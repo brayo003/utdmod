@@ -29,13 +29,13 @@ public class ChunkTensionData extends PersistentState {
         DECOUPLED
     }
 
-    // Tension thresholds for state transitions (aligned with DiagnosticLogs approximate ladder)
-    private static final double T1 = 0.95;
+    // Tension thresholds for state transitions (shared with TensionThresholds)
+    private static final double T1 = TensionThresholds.CHUNK_STRAINED_THRESHOLD;
     /** FRACTURED: sustained regional mining (~2–4 min hotspot). */
-    private static final double T2 = 1.28;
-    private static final double T3 = 3.0;
+    private static final double T2 = TensionThresholds.CHUNK_FRACTURED_THRESHOLD;
+    private static final double T3 = TensionThresholds.CHUNK_DECOUPLED_THRESHOLD;
     /** Downgrade hysteresis so states persist briefly as tension falls (spatial memory). */
-    private static final double STATE_HYSTERESIS = 0.22;
+    private static final double STATE_HYSTERESIS = TensionThresholds.CHUNK_STATE_HYSTERESIS;
 
     public static final PersistentState.Type<ChunkTensionData> TYPE = new PersistentState.Type<>(
         ChunkTensionData::new,
@@ -151,9 +151,10 @@ public class ChunkTensionData extends PersistentState {
     }
 
     public void addInstantaneousImpulse(ChunkPos pos, double amount) {
-        if (amount <= 0.0) {
-            return;
-        }
+        // Removed negative-value rejection to enable sleep relief (negative impulses).
+        // Signed impulses are aggregated using Double::sum, which correctly handles
+        // both positive and negative values. The production clamp in SubstrateState
+        // ensures activation cannot go below zero after integration.
         instantaneousImpulses.merge(pos, amount, Double::sum);
     }
 
@@ -286,7 +287,7 @@ public class ChunkTensionData extends PersistentState {
             double t = ss != null ? SubstrateObservationModel.computeLocalTension(ss) : 0.0;
             int cLv = getContaminationLevel(pos);
             long effectiveTimeout = timeoutMs;
-            if (t >= 0.85) effectiveTimeout = Math.max(effectiveTimeout, 4L * 60L * 60L * 1000L);
+            if (t >= TensionThresholds.PRUNE_HIGH_TENSION_GUARD) effectiveTimeout = Math.max(effectiveTimeout, 4L * 60L * 60L * 1000L);
             if (cLv >= 2)  effectiveTimeout = Math.max(effectiveTimeout, 6L * 60L * 60L * 1000L);
             else if (cLv >= 1) effectiveTimeout = Math.max(effectiveTimeout, 5L * 60L * 60L * 1000L);
             if (age > effectiveTimeout) toRemove.add(pos);
@@ -386,34 +387,72 @@ public class ChunkTensionData extends PersistentState {
             int z = chunkNbt.getInt("z");
             ChunkPos pos = new ChunkPos(x, z);
             int stateOrdinal = chunkNbt.getInt("state");
-            data.chunkStates.put(pos, ChunkState.values()[stateOrdinal]);
+            // D1 fix: Validate stateOrdinal bounds before accessing enum values array
+            ChunkState state;
+            if (stateOrdinal >= 0 && stateOrdinal < ChunkState.values().length) {
+                state = ChunkState.values()[stateOrdinal];
+            } else {
+                // Fallback to STABLE for invalid ordinals (negative, out-of-range, or missing)
+                // This prevents ArrayIndexOutOfBoundsException on corrupted or hand-edited saves
+                state = ChunkState.STABLE;
+            }
+            data.chunkStates.put(pos, state);
+            // D2 fix: Validate miningRate is finite before storing
             double miningRate = chunkNbt.getDouble("miningRate");
-            if (miningRate > 0) data.recentMiningRate.put(pos, miningRate);
+            if (Double.isFinite(miningRate) && miningRate > 0) {
+                data.recentMiningRate.put(pos, miningRate);
+            }
             if (chunkNbt.getBoolean("stormActive")) data.stormActive.put(pos, true);
-            if (chunkNbt.contains("cPeak")) data.contaminationPeak.put(pos, chunkNbt.getDouble("cPeak"));
+            // D2 fix: Validate cPeak is finite before storing
+            if (chunkNbt.contains("cPeak")) {
+                double cPeak = chunkNbt.getDouble("cPeak");
+                if (Double.isFinite(cPeak)) {
+                    data.contaminationPeak.put(pos, cPeak);
+                }
+            }
             if (chunkNbt.contains("cLv"))  data.contaminationLevel.put(pos, chunkNbt.getByte("cLv"));
             if (chunkNbt.contains("sActivation")) {
-                SubstrateState loaded = new SubstrateState(
-                    chunkNbt.getDouble("sActivation"),
-                    chunkNbt.getDouble("sMemory"),
-                    chunkNbt.getDouble("sTransport"),
-                    chunkNbt.getDouble("sFieldDepth"),
-                    chunkNbt.contains("sBaseline") ? chunkNbt.getDouble("sBaseline") : 0.0
-                );
-                loaded.restoreFromPersistence(
-                    chunkNbt.getDouble("sActivation"),
-                    chunkNbt.getDouble("sMemory"),
-                    chunkNbt.getDouble("sTransport"),
-                    chunkNbt.getDouble("sFieldDepth"),
-                    chunkNbt.contains("sBaseline") ? chunkNbt.getDouble("sBaseline") : 0.0,
-                    chunkNbt.contains("sExternalInput") ? chunkNbt.getDouble("sExternalInput") : 0.0,
-                    chunkNbt.contains("sReadiness") ? chunkNbt.getDouble("sReadiness") : loaded.getReadiness(),
-                    chunkNbt.contains("sRadius") ? chunkNbt.getDouble("sRadius") : loaded.getRadius(),
-                    chunkNbt.contains("sCapacity") ? chunkNbt.getDouble("sCapacity") : loaded.getCapacity(),
-                    chunkNbt.contains("sPeakActivation") ? chunkNbt.getDouble("sPeakActivation") : loaded.getPeakActivation(),
-                    chunkNbt.contains("sConvergence") ? chunkNbt.getDouble("sConvergence") : loaded.getConvergence()
-                );
+                // D2 fix: Validate all substrate state values are finite before using them
+                double sActivation = chunkNbt.getDouble("sActivation");
+                double sMemory = chunkNbt.getDouble("sMemory");
+                double sTransport = chunkNbt.getDouble("sTransport");
+                double sFieldDepth = chunkNbt.getDouble("sFieldDepth");
+                double sBaseline = chunkNbt.contains("sBaseline") ? chunkNbt.getDouble("sBaseline") : 0.0;
+                
+                // Default to 0.0 for non-finite substrate state values
+                if (!Double.isFinite(sActivation)) sActivation = 0.0;
+                if (!Double.isFinite(sMemory)) sMemory = 0.0;
+                if (!Double.isFinite(sTransport)) sTransport = 0.0;
+                if (!Double.isFinite(sFieldDepth)) sFieldDepth = 0.0;
+                if (!Double.isFinite(sBaseline)) sBaseline = 0.0;
+                
+                SubstrateState loaded = new SubstrateState(sActivation, sMemory, sTransport, sFieldDepth, sBaseline);
+                
+                // D2 fix: Validate derived observables and metadata are finite before restoring
+                double sExternalInput = chunkNbt.contains("sExternalInput") ? chunkNbt.getDouble("sExternalInput") : 0.0;
+                double sReadiness = chunkNbt.contains("sReadiness") ? chunkNbt.getDouble("sReadiness") : loaded.getReadiness();
+                double sRadius = chunkNbt.contains("sRadius") ? chunkNbt.getDouble("sRadius") : loaded.getRadius();
+                double sCapacity = chunkNbt.contains("sCapacity") ? chunkNbt.getDouble("sCapacity") : loaded.getCapacity();
+                double sPeakActivation = chunkNbt.contains("sPeakActivation") ? chunkNbt.getDouble("sPeakActivation") : loaded.getPeakActivation();
+                double sConvergence = chunkNbt.contains("sConvergence") ? chunkNbt.getDouble("sConvergence") : loaded.getConvergence();
+                
+                // Default to constructor-calculated values for non-finite derived observables
+                if (!Double.isFinite(sExternalInput)) sExternalInput = 0.0;
+                if (!Double.isFinite(sReadiness)) sReadiness = loaded.getReadiness();
+                if (!Double.isFinite(sRadius)) sRadius = loaded.getRadius();
+                if (!Double.isFinite(sCapacity)) sCapacity = loaded.getCapacity();
+                if (!Double.isFinite(sPeakActivation)) sPeakActivation = loaded.getPeakActivation();
+                if (!Double.isFinite(sConvergence)) sConvergence = loaded.getConvergence();
+                
+                loaded.restoreFromPersistence(sActivation, sMemory, sTransport, sFieldDepth, sBaseline,
+                                               sExternalInput, sReadiness, sRadius, sCapacity,
+                                               sPeakActivation, sConvergence);
                 data.substrateStates.put(pos, loaded);
+                // D3 fix: Touch restored chunks so they have a lastAccessMs timestamp
+                // Without a timestamp, restored chunks are invisible to pruneInactive() and cannot be pruned
+                // This ensures they can participate in the normal TTL pruning lifecycle
+                data.touch(pos);
+            }
             }
         }
         return data;
