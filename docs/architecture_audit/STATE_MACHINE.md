@@ -22,13 +22,13 @@ All discrete states and transitions in the tension architecture.
 
 | Constant | Value | Source |
 |---|---|---|
-| `T1` | 0.95 | `ChunkTensionData` |
-| `T2` | 1.28 | `ChunkTensionData` |
-| `T3` | 3.0 | `ChunkTensionData` |
+| `T1` | 0.35 | `TensionThresholds.CHUNK_STRAINED_THRESHOLD` |
+| `T2` | 0.60 | `TensionThresholds.CHUNK_FRACTURED_THRESHOLD` |
+| `T3` | 0.72 | `TensionThresholds.CHUNK_DECOUPLED_THRESHOLD` |
 
 ### Hysteresis (downgrade)
 
-`STATE_HYSTERESIS = 0.22` — chunk must drop 0.22 below its tier threshold to leave that state.
+`STATE_HYSTERESIS = 0.08` — chunk must drop 0.08 below its tier threshold to leave that state.
 
 ### Transition logic
 
@@ -36,12 +36,12 @@ All discrete states and transitions in the tension architecture.
 
 ```
 tension <= 0                                 → STABLE
-tension >= T3 (3.0)                          → DECOUPLED
-current DECOUPLED && tension >= T3 - 0.22   → stay DECOUPLED
-tension >= T2 (1.28)                         → FRACTURED
-current FRACTURED && tension >= T2 - 0.22   → stay FRACTURED
-tension >= T1 (0.95)                         → STRAINED
-current STRAINED && tension >= T1 - 0.22    → stay STRAINED
+tension >= T3 (0.72)                         → DECOUPLED
+current DECOUPLED && tension >= T3 - 0.08   → stay DECOUPLED
+tension >= T2 (0.60)                         → FRACTURED
+current FRACTURED && tension >= T2 - 0.08   → stay FRACTURED
+tension >= T1 (0.35)                         → STRAINED
+current STRAINED && tension >= T1 - 0.08    → stay STRAINED
 else                                         → STABLE
 ```
 
@@ -129,10 +129,10 @@ Source: `com.utdmod.core.Region.getState()`
 
 | Level | Set when T(x) >= |
 |---|---|
-| 1 (medium) | 1.15 |
-| 2 (heavy) | 1.35 |
+| 1 (medium) | 0.55 |
+| 2 (heavy) | 0.68 |
 
-Decay: `tickContaminationMemory()` — when T(x) < 0.42, level decrements (staggered, 1/200 chunk slots per tick).
+Decay: `tickContaminationMemory()` — when T(x) < 0.35, level decrements (staggered, 1/200 chunk slots per tick). Guarded when T(x) > 0.50.
 
 Effect on effective decay multiplier:
 - Level 0: 1.0 (normal)

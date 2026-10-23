@@ -106,10 +106,10 @@ Activation hard clamp: v2ClampMax = 4.0 (applies to all four state variables)
 
 | Name | Value | Source |
 |---|---|---|
-| T1 (STRAINED) | 0.95 | `ChunkTensionData.T1` |
-| T2 (FRACTURED) | 1.28 | `ChunkTensionData.T2` |
-| T3 (DECOUPLED) | 3.0 | `ChunkTensionData.T3` |
-| STATE_HYSTERESIS | 0.22 | `ChunkTensionData.STATE_HYSTERESIS` |
+| T1 (STRAINED) | 0.35 | `TensionThresholds.CHUNK_STRAINED_THRESHOLD` |
+| T2 (FRACTURED) | 0.60 | `TensionThresholds.CHUNK_FRACTURED_THRESHOLD` |
+| T3 (DECOUPLED) | 0.72 | `TensionThresholds.CHUNK_DECOUPLED_THRESHOLD` |
+| STATE_HYSTERESIS | 0.08 | `TensionThresholds.CHUNK_STATE_HYSTERESIS` |
 | Chunk storm onset | 0.95 | `TensionServerTick.updateChunkStateFromMetric()` |
 | Chunk storm off | 0.25 | `TensionServerTick.updateChunkStateFromMetric()` |
 | Active chunk threshold | 0.15 | `SubstrateState.ACTIVE_TENSION_THRESHOLD` |
@@ -120,10 +120,10 @@ Activation hard clamp: v2ClampMax = 4.0 (applies to all four state variables)
 
 | Level | T(x) >= |
 |---|---|
-| 1 (medium) | 1.15 |
-| 2 (heavy) | 1.35 |
+| 1 (medium) | 0.55 |
+| 2 (heavy) | 0.68 |
 
-Decay: level decrements when T(x) < 0.42, staggered over 200-tick slots.
+Decay: level decrements when T(x) < 0.35, guarded when T(x) > 0.50, staggered over 200-tick slots.
 
 Effective decay multipliers: level 1 → 0.68, level 2 → 0.38.
 
