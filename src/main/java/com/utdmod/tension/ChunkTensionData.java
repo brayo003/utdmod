@@ -51,7 +51,7 @@ public class ChunkTensionData extends PersistentState {
     private final Map<ChunkPos, Boolean> stormActive = new HashMap<>();
     // Contamination memory (slow recovery); persisted per chunk
     private final Map<ChunkPos, Double> contaminationPeak = new HashMap<>();
-    /** 0 none, 1 medium (>=1.15), 2 heavy (>=1.35) */
+    /** 0 none, 1 medium (>=CONTAMINATION_MEDIUM_THRESHOLD), 2 heavy (>=CONTAMINATION_HEAVY_THRESHOLD) */
     private final Map<ChunkPos, Byte> contaminationLevel = new HashMap<>();
     // First-class substrate state mirroring the laboratory activation/memory/transport/field-depth structure
     private final Map<ChunkPos, SubstrateState> substrateStates = new HashMap<>();
@@ -239,12 +239,12 @@ public class ChunkTensionData extends PersistentState {
     }
 
     public void tickContaminationMemory(ChunkPos pos, double tension, long worldTick) {
-        if (tension > 0.56) return;
+        if (tension > TensionThresholds.CONTAMINATION_DECAY_GUARD) return;
         int slot = Math.floorMod(pos.x + pos.z * 31, 200);
         if (worldTick % 200 != slot) return;
         Byte lv = contaminationLevel.get(pos);
         if (lv == null || lv <= 0) return;
-        if (tension < 0.42) {
+        if (tension < TensionThresholds.CONTAMINATION_DECAY_CLEAR) {
             contaminationLevel.put(pos, (byte) (lv - 1));
             markDirty();
         }
@@ -254,9 +254,9 @@ public class ChunkTensionData extends PersistentState {
         if (tension <= 0.0) return;
         contaminationPeak.merge(pos, tension, Math::max);
         byte lv = contaminationLevel.getOrDefault(pos, (byte) 0);
-        if (tension >= 1.35) {
+        if (tension >= TensionThresholds.CONTAMINATION_HEAVY_THRESHOLD) {
             contaminationLevel.put(pos, (byte) 2);
-        } else if (tension >= 1.15) {
+        } else if (tension >= TensionThresholds.CONTAMINATION_MEDIUM_THRESHOLD) {
             contaminationLevel.put(pos, (byte) Math.max(1, lv));
         }
     }
