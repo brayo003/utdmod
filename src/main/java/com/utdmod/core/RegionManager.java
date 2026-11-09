@@ -3,6 +3,7 @@ package com.utdmod.core;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateObservationModel;
 import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
@@ -88,7 +89,7 @@ public final class RegionManager {
                 ChunkPos pos = entry.getKey();
                 if (!world.isChunkLoaded(pos.x, pos.z)) continue;
                 double t = SubstrateObservationModel.computeLocalTension(entry.getValue());
-                if (t > SubstrateState.ACTIVE_TENSION_THRESHOLD) {
+                if (t > TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
                     activeChunks.put(pos, t);
                 }
             }

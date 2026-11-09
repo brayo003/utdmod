@@ -21,6 +21,7 @@ SUBSTRATE_FIELDS = [
     "activation", "memory", "transport", "field_depth",
     "readiness", "radius", "capacity", "peak_activation",
     "convergence", "baseline", "external_input",
+    "chunk_state",  # Added Phase 3: nullable, defaults to null for backward compatibility
 ]
 
 INTERP_FIELDS = [
@@ -71,6 +72,7 @@ for run_id, run_num, label in RUNS:
                     "convergence":    d.get("convergence", 0.0),
                     "baseline":       d.get("baseline", 0.0),
                     "external_input": d.get("external_input", 0.0),
+                    "chunk_state":    d.get("chunk_state", None),  # Nullable, defaults to None for backward compatibility
                 })
 
             elif ev == "interpretation_snapshot":

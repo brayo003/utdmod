@@ -24,6 +24,8 @@ public final class SubstrateInterpretationEngine {
     double readiness = center.getReadiness();
     double capacity = center.getCapacity();
     double convergence = center.getConvergence();
+    double evidence = SubstrateState.computeEvidence(
+        activation, memory, fieldDepth, transport, baseline);
 
     SpatialStencil stencil = SpatialStencil.fromChunkNeighbors(pos, center, snapshot);
     double localGradient = Math.max(stencil.activationGradient,
@@ -33,12 +35,20 @@ public final class SubstrateInterpretationEngine {
     double corridorStrength = computeCorridorStrength(pos, center, snapshot);
     double[] transportBias = computeTransportBias(pos, center, snapshot);
 
-    double ecologicalStress = clamp01(readiness * 0.55 + localGradient * 8.0 + (1.0 - capacity) * 0.25);
-    double environmentalStability = clamp01((1.0 - readiness) * 0.45 + capacity * 0.35 + convergence * 0.20);
+    // Evidence gates the reference-condition terms only: readiness (high for any
+    // low-memory chunk, including an untouched one) and the capacity/convergence
+    // reference values (both saturated for an empty field). Terms driven by actual
+    // perturbation (gradient, capacity depletion) stay direct. With recorded history
+    // evidence ~= 1, so established non-zero interpretations are preserved.
+    double ecologicalStress = clamp01(
+        evidence * readiness * 0.55 + localGradient * 8.0 + (1.0 - capacity) * 0.25);
+    double environmentalStability = clamp01(
+        (1.0 - readiness) * 0.45 + evidence * (capacity * 0.35 + convergence * 0.20));
     double migrationPressure = clamp01((1.0 - capacity) * 0.50 + localGradient * 4.0 + readiness * 0.20);
     double territorialPressure = clamp01(localGradient * 10.0 + activation * 0.25);
     double recoveryState = clamp01((1.0 - memory / Math.max(0.01, memory + 1.0)) * 0.40
         + capacity * 0.35 + convergence * 0.25);
+    // Prosperity still uses raw fieldDepth (legacy actuator compatibility); deepHistory is separate.
     double prosperityPotential = clamp01(memory * 0.35 + capacity * 0.30 + fieldDepth * 0.20 + baseline * 0.15);
     double explorationTendency = clamp01(localGradient * 12.0 + transport * 0.30 + activation * 0.15);
     double conflictTendency = clamp01(localGradient * 14.0 + readiness * 0.30
@@ -49,7 +59,15 @@ public final class SubstrateInterpretationEngine {
     double expansionTendency = clamp01(readiness * 0.35 + localGradient * 8.0 + activation * 0.20);
     double collapseTendency = clamp01(memory * 0.35 + (1.0 - capacity) * 0.35 + readiness * 0.30);
 
+    double activationNorm = DepthNormalization.saturating01(activation);
+    double memoryNorm = DepthNormalization.saturating01(memory);
+    double deepHistory = DepthNormalization.deepHistory(fieldDepth);
+    double resistance = DepthNormalization.clamp01(center.getStructuralResistance());
+    double regionalPressure = DepthNormalization.saturating01(baseline);
+
     return new SubstrateSemantics(
+        DepthNormalization.SCHEMA_VERSION,
+        activationNorm, memoryNorm, deepHistory, resistance, regionalPressure, fieldDepth,
         ecologicalStress, environmentalStability, migrationPressure, corridorStrength,
         territorialPressure, recoveryState, prosperityPotential, explorationTendency,
         conflictTendency, settlementTendency, roadFormationTendency, tradeTendency,

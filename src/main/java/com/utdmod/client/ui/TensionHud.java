@@ -48,6 +48,20 @@ public class TensionHud {
             context.drawText(mc.textRenderer, "STORM ACTIVE", 10, 25, 0xFF0000, true);
         }
 
+        // Modal intensities — multi-vector live instrument
+        double extractive = TensionSyncState.CLIENT_MODAL_EXTRACTIVE;
+        double combative  = TensionSyncState.CLIENT_MODAL_COMBATIVE;
+        if (extractive > 0.01 || combative > 0.01) {
+            int extractColor = extractive > 0.6 ? 0xFFAA00
+                             : extractive > 0.3 ? 0xFFFF55 : 0xAAFFAA;
+            int combatColor  = combative  > 0.6 ? 0xFF5555
+                             : combative  > 0.3 ? 0xFF8844 : 0xFFCCAA;
+            String dominant = TensionSyncState.CLIENT_MODAL_DOMINANT;
+            String modalLine = String.format("Modal  EXT:%.2f  CMB:%.2f  [%s]",
+                extractive, combative, dominant.isBlank() ? "neutral" : dominant);
+            context.drawText(mc.textRenderer, modalLine, 10, 82, extractive >= combative ? extractColor : combatColor, true);
+        }
+
         // Optional region HUD (disabled by default)
         if (com.utdmod.client.RegionHudConfig.SHOW_REGION_HUD) {
             int x = 10;

@@ -9,6 +9,7 @@ import com.utdmod.research.PerturbationType;
 import com.utdmod.research.ResearchPerturbationBridge;
 import com.utdmod.tick.TensionLogger;
 import com.utdmod.tension.ChunkTensionManager;
+import com.utdmod.tension.TensionThresholds;
 import com.utdmod.UTDMod;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -76,11 +77,22 @@ public final class TensionEvents {
             double g0 = TensionManager.getTension();
             double before = ChunkTensionManager.getLocalTension(sw, cp);
             String action = state.isIn(BlockTags.LOGS) ? "LOG_BREAK" : "BLOCK_BREAK";
+
+            // CAUSAL INSTRUMENTATION: log raw player block-break event
+            UTDMod.LOGGER.info("[CAUSAL-CHAIN] PlayerBlockBreakEvents.AFTER tick={} chunk={},{} pos={} block={}",
+                TensionTraceClock.getServerTick(), cp.x, cp.z, pos, blockId);
+
+            boolean accepted;
             if (state.isIn(BlockTags.LOGS)) {
-                ResearchPerturbationBridge.applyForestryPerturbation(sw, cp, pos, sp, true);
+                accepted = ResearchPerturbationBridge.applyForestryPerturbation(sw, cp, pos, sp, true);
             } else {
-                ResearchPerturbationBridge.applyMiningPerturbation(sw, cp, pos, sp, blockId);
+                accepted = ResearchPerturbationBridge.applyMiningPerturbation(sw, cp, pos, sp, blockId);
             }
+
+            // CAUSAL INSTRUMENTATION: log bridge acceptance/rejection
+            UTDMod.LOGGER.info("[CAUSAL-CHAIN] ResearchPerturbationBridge returned accepted={} tick={} chunk={},{}",
+                accepted, TensionTraceClock.getServerTick(), cp.x, cp.z);
+
             double after = ChunkTensionManager.getLocalTension(sw, cp);
             double g1 = TensionManager.getTension();
             TensionLogger.traceWithGlobals(
@@ -154,7 +166,7 @@ public final class TensionEvents {
             ServerWorld sw = sp.getServerWorld();
             ChunkPos cp = new ChunkPos(sleepingPos);
             double effective = Math.max(TensionManager.getTension(), ChunkTensionManager.getLocalTension(sw, cp));
-            if (effective > 1.12) {
+            if (effective > TensionThresholds.CHUNK_FRACTURED_THRESHOLD) {
                 return PlayerEntity.SleepFailureReason.OTHER_PROBLEM;
             }
             return null;

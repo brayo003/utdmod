@@ -33,7 +33,10 @@ public class TensionSyncPacket {
         int regionAge,
         double regionMaturity,
         int regionChunkCount,
-        int regionStateOrdinal
+        int regionStateOrdinal,
+        double extractiveIntensity,
+        double combativeIntensity,
+        String dominantAspect
     ) {
         if (player == null) return;
 
@@ -48,6 +51,10 @@ public class TensionSyncPacket {
         buf.writeDouble(regionMaturity);
         buf.writeInt(regionChunkCount);
         buf.writeInt(regionStateOrdinal);
+        // Modal intensities (added in multi-vector session)
+        buf.writeDouble(extractiveIntensity);
+        buf.writeDouble(combativeIntensity);
+        buf.writeString(dominantAspect != null ? dominantAspect : "");
 
         ServerPlayNetworking.send(player, TENSION_SYNC_ID, buf);
     }
@@ -72,7 +79,21 @@ public class TensionSyncPacket {
                 regionChunkCount = r.getChunkCount();
                 regionState = r.getState().ordinal();
             }
-            sendToPlayer(player, tension, stormActive, local, rAvg, rMax, regionId, regionAge, regionMaturity, regionChunkCount, regionState);
+            // Extract modal intensities for the player's current chunk
+            double extractive = 0.0;
+            double combative  = 0.0;
+            String dominant   = "";
+            com.utdmod.interpretation.ChunkInterpretation interp =
+                com.utdmod.interpretation.InterpretationService.get(player.getServerWorld(), cp);
+            if (interp != null && interp.modalSemantics != null) {
+                extractive = interp.modalSemantics.extractiveIntensity;
+                combative  = interp.modalSemantics.combativeIntensity;
+                dominant   = interp.modalSemantics.dominantAspect != null
+                    ? interp.modalSemantics.dominantAspect.name() : "";
+            }
+            sendToPlayer(player, tension, stormActive, local, rAvg, rMax,
+                regionId, regionAge, regionMaturity, regionChunkCount, regionState,
+                extractive, combative, dominant);
         }
     }
 
@@ -93,7 +114,15 @@ public class TensionSyncPacket {
         double regionMaturity = buf.readableBytes() >= 8 ? buf.readDouble() : 0.0;
         int regionChunkCount = buf.readableBytes() >= 4 ? buf.readInt() : 0;
         int regionStateOrdinal = buf.readableBytes() >= 4 ? buf.readInt() : 0;
-        client.execute(() -> TensionSyncState.applySnapshot(tension, stormActive, localTension, regionAvg, regionMax, regionId, regionAge, regionMaturity, regionChunkCount, regionStateOrdinal));
+        // Modal intensities (optional — old server won't send these)
+        double extractive = buf.readableBytes() >= 8 ? buf.readDouble() : 0.0;
+        double combative  = buf.readableBytes() >= 8 ? buf.readDouble() : 0.0;
+        String dominant   = buf.readableBytes() > 0  ? buf.readString(32) : "";
+        client.execute(() -> {
+            TensionSyncState.applySnapshot(tension, stormActive, localTension, regionAvg, regionMax,
+                regionId, regionAge, regionMaturity, regionChunkCount, regionStateOrdinal);
+            TensionSyncState.applyModalSnapshot(extractive, combative, dominant);
+        });
     }
 
     public static PacketByteBuf write(double tension, boolean stormActive, double localTension, double regionAvg, double regionMax) {

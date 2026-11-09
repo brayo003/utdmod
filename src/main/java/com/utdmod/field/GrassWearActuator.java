@@ -32,8 +32,11 @@ public final class GrassWearActuator implements FieldActuator {
     if (intent == IntentType.INITIATE_TRADE || intent == IntentType.CREATE_ROAD) {
       steps = Math.max(steps, 4);
     }
-    SpatialBehaviorHelper.wearCorridorSegment(world, interpretation.chunkPos, interpretation, steps);
-    return com.utdmod.experiment.ActuatorOutcome.SUCCESS;
+    int worn = SpatialBehaviorHelper.wearCorridorSegment(world, interpretation.chunkPos, interpretation, steps);
+    if (worn > 0) {
+      return com.utdmod.experiment.ActuatorOutcome.SUCCESS;
+    }
+    return com.utdmod.experiment.ActuatorOutcome.NO_CHANGE;
   }
 
   @Override

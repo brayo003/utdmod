@@ -1,7 +1,8 @@
 package com.utdmod.entity;
 
-import com.utdmod.core.TensionManager;
-import com.utdmod.tension.ChunkTensionManager;
+import com.utdmod.tension.ChunkTensionData;
+import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.goal.*;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
@@ -20,6 +21,8 @@ public class TensionWraithEntity extends HostileEntity {
     private int avoidanceCooldownTicks = 0;
     private static final int PENALTY_DURATION = 200;
     private boolean hasLoggedSpawnDistance = false;
+    private static final double LOCK_ON_EXTERNAL_INPUT_THRESHOLD = 0.05;
+    private static final double UNLOCK_DISTANCE = 48.0;
 
     public TensionWraithEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
@@ -36,10 +39,11 @@ public class TensionWraithEntity extends HostileEntity {
     @Override
     protected void initGoals() {
         this.goalSelector.add(1, new SwimGoal(this));
-        this.goalSelector.add(2, new MeleeAttackGoal(this, 1.2D, false));
-        this.goalSelector.add(3, new WanderAroundFarGoal(this, 1.0D, 0.0F));
-        this.goalSelector.add(4, new LookAroundGoal(this));
+        // Warden-style: start in patrol mode, not targeting by default
+        this.goalSelector.add(2, new WanderAroundFarGoal(this, 1.0D, 0.0F));
+        this.goalSelector.add(3, new LookAroundGoal(this));
 
+        // Target selector exists but only activated by tick() logic based on external input
         this.targetSelector.add(1, new ActiveTargetGoal<>(this, PlayerEntity.class, true));
     }
 
@@ -57,17 +61,27 @@ public class TensionWraithEntity extends HostileEntity {
             this.avoidanceCooldownTicks--;
         }
 
-        if (!getWorld().isClient && getWorld() instanceof ServerWorld sw && this.age % 30 == 0) {
-            double tGlobal = TensionManager.getTension();
-            double tLocal = ChunkTensionManager.getLocalTension(sw, new ChunkPos(getBlockPos()));
-            double t = Math.max(tGlobal, tLocal * 0.92);
-            if (t > 1.1 && getTarget() == null) {
-                PlayerEntity nearest = sw.getClosestPlayer(this, 40.0);
-                if (nearest != null && !nearest.isCreative() && !nearest.isSpectator()) {
-                    long tick = sw.getTime();
-                    double probability = Math.min(0.4, (t - 1.0) * 0.2);
-                    if (deterministicDouble(getBlockPos(), tick, 0) < probability) {
+        if (!getWorld().isClient && getWorld() instanceof ServerWorld sw) {
+            ChunkPos chunkPos = new ChunkPos(getBlockPos());
+            ChunkTensionData data = ChunkTensionData.getServerState(sw);
+            SubstrateState state = data.getSubstrateState(chunkPos);
+            
+            if (state != null) {
+                double externalInput = state.getExternalInput();
+                boolean shouldLockOn = externalInput >= LOCK_ON_EXTERNAL_INPUT_THRESHOLD;
+                
+                // Warden-style lock-on: target player only when substantial external input detected
+                if (shouldLockOn && getTarget() == null) {
+                    PlayerEntity nearest = sw.getClosestPlayer(this, 64.0);
+                    if (nearest != null && !nearest.isCreative() && !nearest.isSpectator()) {
                         setTarget(nearest);
+                    }
+                }
+                
+                // Unlock if target is dead or too far away
+                if (getTarget() instanceof PlayerEntity player) {
+                    if (player.isDead() || distanceTo(player) > UNLOCK_DISTANCE) {
+                        setTarget(null);
                     }
                 }
             }

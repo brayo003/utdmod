@@ -1,0 +1,116 @@
+{
+  "stage": "E",
+  "date": "2026-10-28",
+  "runtime": "Minecraft 1.20.4 / Fabric Loom 1.4.6 / Java 17",
+  "evidence_hierarchy": [
+    "production_java_tests",
+    "offline_semantic_replay",
+    "minerl_reward_confirmed_mapping",
+    "manual_minecraft_checklist"
+  ],
+  "gates": [
+    {
+      "id": 1,
+      "name": "single_event_impulse",
+      "status": "pass",
+      "evidence": "FieldContractDynamicsTest.singleEventDepthIncrementIsNegligible; StageEAcceptanceGateTest.oneMiningActionRaisesBriefAWithoutMeaningfulScar"
+    },
+    {
+      "id": 2,
+      "name": "sustained_memory_qualification",
+      "status": "pass",
+      "evidence": "FieldContractDynamicsTest.sustainedActivationFormsMemoryAfterQualification"
+    },
+    {
+      "id": 3,
+      "name": "interrupted_memory_timer",
+      "status": "pass",
+      "evidence": "FieldContractDynamicsTest.interruptedActivationResetsMemoryTimer"
+    },
+    {
+      "id": 4,
+      "name": "recovery_timescales",
+      "status": "pass",
+      "evidence": "StageEAcceptanceGateTest.recoveryAFasterThanMFasterThanD"
+    },
+    {
+      "id": 5,
+      "name": "sparse_repeated_builds_depth",
+      "status": "pass",
+      "evidence": "FieldDepthDynamicsTest; StageEAcceptanceGateTest.sustainedMiningBuildsMoreActivationThanSparseEqualCount"
+    },
+    {
+      "id": 6,
+      "name": "corridor_abs_flow",
+      "status": "pass",
+      "evidence": "FieldDepthDynamicsTest absolute-throughput corridor case; TransportConservationTest"
+    },
+    {
+      "id": 7,
+      "name": "burst_vs_plateau_S",
+      "status": "pass",
+      "evidence": "StructuralResistanceTest.sharpImpulseDamagesSMoreThanTinyPulses"
+    },
+    {
+      "id": 8,
+      "name": "resistance_attenuation",
+      "status": "pass",
+      "evidence": "StructuralResistanceTest.resistanceAttenuatesInput"
+    },
+    {
+      "id": 9,
+      "name": "aspect_distinction",
+      "status": "pass",
+      "evidence": "MultiAspectApiTest; OfflineFieldReplayTest.equalAggregateIndustrialVsArcaneRemainDistinct"
+    },
+    {
+      "id": 10,
+      "name": "persistence_save_reload",
+      "status": "pass",
+      "evidence": "ChunkTensionPersistenceTest; ModalPersistenceTest; StructuralResistanceTest.sSerializesAndRestores"
+    },
+    {
+      "id": 11,
+      "name": "migration_old_world",
+      "status": "pass",
+      "evidence": "MultiAspectApiTest migration; StructuralResistanceTest.oldSaveWithoutSLoadsNeutral"
+    },
+    {
+      "id": 12,
+      "name": "transport_balance_law",
+      "status": "pass",
+      "evidence": "TransportConservationTest; RegionalBaselineTest"
+    },
+    {
+      "id": 13,
+      "name": "bounds_finite",
+      "status": "pass",
+      "evidence": "FieldContractDynamicsTest.allStatesRemainFiniteAndBounded; StageEAcceptanceGateTest.longRunningMineStaysBounded"
+    },
+    {
+      "id": 14,
+      "name": "multiplayer_event_density_scaling",
+      "status": "not_validated",
+      "evidence": "Requires live multiplayer / multi-agent event-density sessions; checklist only"
+    },
+    {
+      "id": 15,
+      "name": "performance_smoke",
+      "status": "pass_soft",
+      "evidence": "StageEAcceptanceGateTest.performanceSmokeTenThousandSteps (<5s single-chunk); not a loaded-world profile"
+    }
+  ],
+  "minerl": {
+    "dataset": "MineRLTreechop-v0",
+    "zip": "data/minerl_minimal/MineRLTreechop-v0.zip",
+    "converter": "tools/minerl_treechop_to_semantic.py",
+    "mapping": "reward>0 → FORESTRY_LOG_ACQUIRED @ forestry magnitude 0.0085; attack-without-reward not mapped to Depth",
+    "calibrate_coefficients": false,
+    "fixture": "src/test/resources/replay/minerl_treechop_reward_confirmed.jsonl",
+    "test": "MineRLSemanticBridgeTest"
+  },
+  "commands": [
+    "./gradlew test --tests 'com.utdmod.tension.*' --tests 'com.utdmod.research.*' --tests 'com.utdmod.interpretation.*' --tests 'com.utdmod.replay.*'",
+    "python3 tools/minerl_treechop_to_semantic.py --zip data/minerl_minimal/MineRLTreechop-v0.zip --out-dir data/minerl_minimal/derived --max-demos 5"
+  ]
+}

@@ -19,6 +19,7 @@ import com.utdmod.network.ResearchSyncPacket;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.ChunkTensionManager;
 import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
@@ -170,7 +171,7 @@ public final class ResearchObserver {
             Math.max(1, activeRegions)
         );
         ResearchSyncPacket.sendToAllPlayers(world.getServer(), snapshot);
-        if (maxTension > 1.4) {
+        if (maxTension > TensionThresholds.CHUNK_FRACTURED_THRESHOLD) {
             addNarration(String.format("High activation detected at tick %d (%.3f)", tick, maxTension));
         }
         if (meanMemory > 1.0) {

@@ -4,6 +4,7 @@ import com.utdmod.diag.DiagnosticLogs;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.ChunkTensionManager;
 import com.utdmod.tension.SubstrateObservationModel;
+import com.utdmod.tension.TensionThresholds;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.ChunkPos;
@@ -47,8 +48,8 @@ public final class RegionDiagnosticsManager {
         }
 
         public EcoState ecoState() {
-            if (max > 1.35) return EcoState.FRACTURED;
-            if (avg > 1.0) return EcoState.STRAINED;
+            if (max > TensionThresholds.CHUNK_FRACTURED_THRESHOLD) return EcoState.FRACTURED;
+            if (avg > TensionThresholds.CHUNK_STRAINED_THRESHOLD) return EcoState.STRAINED;
             return EcoState.CALM;
         }
     }

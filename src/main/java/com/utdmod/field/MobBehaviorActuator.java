@@ -24,6 +24,8 @@ import java.util.UUID;
 public final class MobBehaviorActuator implements FieldActuator {
   private static final UUID UTD_SPEED = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000001");
   private static final UUID UTD_FOLLOW = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000002");
+  private static final UUID UTD_MODAL_SPEED  = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000003");
+  private static final UUID UTD_MODAL_FOLLOW = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000004");
 
   @Override
   public com.utdmod.experiment.ActuatorOutcome actuate(ServerWorld world, ChunkInterpretation interpretation) {
@@ -89,6 +91,21 @@ public final class MobBehaviorActuator implements FieldActuator {
   private void actuateHostile(ServerWorld world, HostileEntity mob, SubstrateSemantics semantics, IntentType intent,
                             ChunkInterpretation interpretation) {
     applyStressModifiers(mob, semantics);
+
+    // D-MODAL-1 fix: COMBATIVE modal intensity drives aggression escalation.
+    // When combativeIntensity > 0.4 the region has a history of kills; hostile
+    // mobs should be faster and actively hunt the nearest player.
+    if (interpretation.modalSemantics != null
+        && interpretation.modalSemantics.combativeIntensity > 0.4) {
+      applyModalCombatBoost(mob, interpretation.modalSemantics.combativeIntensity);
+      // Point the mob at the nearest player so it actively engages rather than wandering.
+      net.minecraft.entity.player.PlayerEntity nearest =
+          world.getClosestPlayer(mob, 24.0);
+      if (nearest != null && mob.getTarget() == null) {
+        mob.setTarget(nearest);
+      }
+    }
+
     if (intent == IntentType.ENGAGE_COMBAT || semantics.conflictTendency > 0.55) {
       mob.setTarget(null);
       moveTo(mob, SpatialBehaviorHelper.corridorTarget(world, mob.getPos(), interpretation, 20.0), 1.2);
@@ -96,6 +113,49 @@ public final class MobBehaviorActuator implements FieldActuator {
     }
     if (semantics.environmentalStability > 0.7 && semantics.conflictTendency < 0.25) {
       moveTo(mob, SpatialBehaviorHelper.fleeFromCorridor(mob.getPos(), interpretation, 16.0), 0.85);
+    }
+  }
+
+  /**
+   * Extra speed and follow-range boost driven by COMBATIVE modal intensity.
+   * Scales linearly from 0 at combativeIntensity=0.4 to +0.12 speed / +12 follow at intensity=1.0.
+   * Uses a separate UUID so it never conflicts with the stress modifier from applyStressModifiers().
+   */
+  private void applyModalCombatBoost(MobEntity mob, double combativeIntensity) {
+    double scale = Math.max(0.0, combativeIntensity - 0.4) / 0.6; // 0..1 over the 0.4..1.0 range
+    double speedBoost  = scale * 0.12;
+    double followBoost = scale * 12.0;
+
+    EntityAttributeInstance move   = mob.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+    EntityAttributeInstance follow = mob.getAttributeInstance(EntityAttributes.GENERIC_FOLLOW_RANGE);
+
+    // Remove modifiers when intensity drops below threshold
+    if (combativeIntensity <= 0.4) {
+      if (move != null && move.getModifier(UTD_MODAL_SPEED) != null) {
+        move.removeModifier(UTD_MODAL_SPEED);
+      }
+      if (follow != null && follow.getModifier(UTD_MODAL_FOLLOW) != null) {
+        follow.removeModifier(UTD_MODAL_FOLLOW);
+      }
+      return;
+    }
+
+    // When intensity is above threshold, add or update modifiers
+    if (move != null && speedBoost > 0.001) {
+      // Remove existing modifier before re-adding to update magnitude
+      if (move.getModifier(UTD_MODAL_SPEED) != null) {
+        move.removeModifier(UTD_MODAL_SPEED);
+      }
+      move.addTemporaryModifier(new EntityAttributeModifier(UTD_MODAL_SPEED,
+          "utd_modal_combative_speed", speedBoost, EntityAttributeModifier.Operation.ADDITION));
+    }
+    if (follow != null && followBoost > 0.1) {
+      // Remove existing modifier before re-adding to update magnitude
+      if (follow.getModifier(UTD_MODAL_FOLLOW) != null) {
+        follow.removeModifier(UTD_MODAL_FOLLOW);
+      }
+      follow.addTemporaryModifier(new EntityAttributeModifier(UTD_MODAL_FOLLOW,
+          "utd_modal_combative_follow", followBoost, EntityAttributeModifier.Operation.ADDITION));
     }
   }
 

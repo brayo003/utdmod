@@ -5,7 +5,10 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 
+import java.util.UUID;
+
 public final class SubstratePerturbation {
+    public final String eventId;
     public final long tick;
     public final String worldId;
     public final String dimension;
@@ -26,6 +29,7 @@ public final class SubstratePerturbation {
         String detail,
         double magnitude
     ) {
+        this.eventId = UUID.randomUUID().toString();
         this.tick = tick;
         this.worldId = world == null ? "unknown" : world.getRegistryKey().getValue().toString();
         this.dimension = world == null ? "unknown" : world.getRegistryKey().getValue().toString();
@@ -40,7 +44,8 @@ public final class SubstratePerturbation {
     @Override
     public String toString() {
         return String.format(
-            "[PERTURB] tick=%d world=%s chunk=%d,%d pos=%d,%d,%d player=%s type=%s detail=%s mag=%.5f",
+            "[PERTURB] eventId=%s tick=%d world=%s chunk=%d,%d pos=%d,%d,%d player=%s type=%s detail=%s mag=%.5f",
+            eventId,
             tick,
             worldId,
             chunk.x,

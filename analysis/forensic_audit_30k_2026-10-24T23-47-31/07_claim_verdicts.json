@@ -1,0 +1,133 @@
+{
+  "run_id": "2026-10-24T23-47-31",
+  "claims": [
+    {
+      "id": 1,
+      "claim": "Real gameplay events reach the intended production entry point.",
+      "verdict": "VERIFIED",
+      "evidence": "TensionEvents.java registers PlayerBlockBreakEvents.AFTER and END_SERVER_TICK. Both route to ResearchPerturbationBridge which calls addInstantaneousImpulse() or addMiningTension(). 874 MINING and 2940 MOVEMENT perturbations appear in the JSONL, confirming events were processed.",
+      "counterevidence": "None.",
+      "confidence": "HIGH"
+    },
+    {
+      "id": 2,
+      "claim": "The intended general impulse is applied exactly once.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "applyLocalPerturbation() calls addInstantaneousImpulse() once per perturbation event. consumeInstantaneousImpulse() removes and zeroes the value per integration step. No double-application path found.",
+      "counterevidence": "MINING magnitude=0.0 in telemetry; actual impulse via addMiningTension() is untracked. Cannot verify mining impulse magnitude from logs. Also: TensionServerTick.trackPlayerMovement() has a fallback 'else' path that also calls addInstantaneousImpulse() after ResearchPerturbationBridge has already been called and returned false for some conditions. This could cause double-injection for non-research paths.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 3,
+      "claim": "The production equations update the state according to their declared rules.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "FieldDerivative.computeUnified() implements the documented equations. Euler integration in SubstrateState.applyUnifiedFieldStep(). Observed state evolution in telemetry (activation rises after perturbations, memory forms after sustained activity, depth grows over time). Field_summaries confirm activation_mean rises from ~0 at tick 1000 to ~0.11 by tick 30000. Memory_mean rises from 0 to positive values.",
+      "counterevidence": "v2ActivationDecay=0.45 in ParameterSet but it's NOT used directly in computeUnified. The dissipation uses (0.015 + 0.025*memorySusceptibility + 0.020*depthSusceptibility)*A + 0.04*A^2, not a simple 0.45 decay. This means the v2ActivationDecay config value is UNUSED in production. Source code independent check cannot be done without running the code.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 4,
+      "claim": "The state remains within intended bounds.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "All state values clamped to [0, v2ClampMax=4.0]. Observed max activation in sampled snapshots: 1.0333. Observed max memory: 2.0597. Observed max depth: 2.5607. Cover sheet max_depth=2.5608, which exceeds configured_substrate_clamp_max=1.5 but is below effective v2ClampMax=4.0.",
+      "counterevidence": "configured_substrate_clamp_max=1.5 is not the operative clamp. Since gameplay tuning is disabled, v2ClampMax=4.0 applies. The state exceeded the config value (1.5), which may indicate a calibration gap.",
+      "confidence": "HIGH"
+    },
+    {
+      "id": 5,
+      "claim": "Memory responds to activity and recovers as designed.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Memory formation observed: memory_mean rises from 0 at tick 1000 to 1.2368 at final tick. Peak memory in sampled snapshots: 2.0597. Memory formation requires activation > 0.02 (memoryFormationThreshold). Memory is non-zero in 11403/16642 sampled snapshots. Memory decay (memoryDecayRate=0.0002) is slow by design.",
+      "counterevidence": "v2MemoryDecay=0.001 is deprecated/unused. Memory decay is implemented via computeMemoryDecayRate() in FieldDerivative, not the config field. Cannot fully verify recovery rate without longer post-input observation.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 6,
+      "claim": "Spatial transport changes neighboring chunks.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Transport values are non-zero in 11383/16642 snapshots. Neighboring chunks of source chunk (-19, 26) show elevated activation: {'(-20, 25)': {'max_activation': 0.45466001320086363, 'mean_activation': 0.2326901670592203, 'snapshot_count': 31}, '(-20, 26)': {'max_activation': 0.6043114681545388, 'mean_activation': 0.475797732129794, 'snapshot_count': 15}, '(-19, 25)': {'max_activation': 0.6007532490327231, 'mean_activation': 0.21528442553562027, 'snapshot_count': 41}, '(-19, 27)': {'max_activation': 0.5796144135336219, 'mean_activation': 0.2974493785110552, 'snapshot_count': 22}, '(-18, 25)': {'max_activation': 0.5188436555327449, 'mean_activation': 0.20180654373865395, 'snapshot_count': 28}, '(-18, 26)': {'max_activation': 0.5918861590559488, 'mean_activation': 0.23282980440478504, 'snapshot_count': 36}, '(-18, 27)': {'max_activation': 0.4874343713247156, 'mean_activation': 0.2661369163618783, 'snapshot_count': 18}}. SubstrateTransport.computeIncoming() is called for each chunk using snapshot of all neighbors. The transport mechanism is implemented and running.",
+      "counterevidence": "Telemetry does not log individual transport events. Correlation with neighbors is consistent with transport but cannot exclude simultaneous independent perturbation to neighboring chunks. Only one chunk (15,-2) receives perturbations \u2014 true spatial propagation test would require observing state in chunks with zero direct perturbation input.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 7,
+      "claim": "The system distinguishes ordinary activity from exceptional disturbance.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Region classification distinguishes STABLE, STRAINED, FRACTURED, DECOUPLED. Cover sheet shows 2 STRAINED regions at run end with mean_tension=0.46 and 0.38. STRAINED threshold is 0.35, so both exceed it. Contamination memory further differentiates post-disturbance chunks.",
+      "counterevidence": "Only 2 regions formed. No FRACTURED or DECOUPLED chunks observed. The system did not reach the higher-intensity states during this run.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 8,
+      "claim": "Interpretation scores remain differentiated rather than constantly saturating.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "ecological_stress ranges from ~0.55 to higher values. Max ecological_stress: 1.0000. Mean: 0.8505. 74.2% of snapshots have stress > 0.60. Scores do differentiate beyond the resting baseline.",
+      "counterevidence": "19.4% of snapshots cluster near the default value 0.55. Differentiation is modest rather than dramatic. corridor_strength is 0.0 in all sampled snapshots (no corridors formed). interpretation_corridor_chunks=0 throughout.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 9,
+      "claim": "Gameplay intents correspond to meaningful state conditions.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Weather intent START_RAIN fires when 'aggregated stress with moderate stability' is detected. This corresponds to ecological_stress above a threshold. The condition was reached (6082 invocations after ~tick 78705 in separate decision log shows this corresponds to a real state threshold crossing).",
+      "counterevidence": "Most actuator_invocation events in the JSONL have intent=THRESHOLD_NOT_MET. This is the dominant outcome \u2014 most chunks remain below action thresholds. Cannot verify all intent conditions without reading all 317k invocation records.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 10,
+      "claim": "Actuators cause actual gameplay changes.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "resource_regeneration: 2,654 successes likely represent actual block placements. settlement_structure: 391 successes. mob_behavior: 36,655 successes (mob attribute modifications). weather_regional: rain started once (confirmed by setRaining(true) effect logged).",
+      "counterevidence": "grass_wear: 0 successes out of 317,672 invocations \u2014 NO world changes. village: 0 successes out of 317,672 \u2014 NO world changes. particle_visual: 317,672 'successes' are packet sends, not visible effects (no human client). Total verifiable block/world-state changes: ~3,046 out of 1,913,503 invocations (0.16%).",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 11,
+      "claim": "Visual effects are visible and spatially appropriate.",
+      "verdict": "NOT DETERMINABLE FROM AVAILABLE DATA",
+      "evidence": "Particle packets are sent (317,672 times).",
+      "counterevidence": "No human player was connected during the automated run. Particle visibility requires a connected Minecraft client. Cannot determine if particles appeared at correct spatial locations. ParticleVisualActuator logic not fully traced for position calculation.",
+      "confidence": "LOW"
+    },
+    {
+      "id": 12,
+      "claim": "The state persists for its intended duration.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Field depth D=2.56 at run end with decay rate 0.00002 (half-life ~5 min = 6000 ticks at 20 TPS). Over 30,414 ticks with ongoing activity, depth accumulated to above its configured maximum. Memory persists across many ticks as designed (memoryDecayRate=0.0002).",
+      "counterevidence": "Cannot verify long-duration persistence without a longer relaxation-only phase. Run ended by server_stop, not natural decay.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 13,
+      "claim": "The state survives save and reload.",
+      "verdict": "NOT TESTED",
+      "evidence": "ChunkTensionData serializes all state variables to NBT (confirmed in source). fromNbt() includes D1/D2/D3 fixes for robustness.",
+      "counterevidence": "No server restart or reload occurred during this run. run_end.status='server_stop', no run_start following it. Save/reload persistence cannot be verified from this experiment.",
+      "confidence": "N/A"
+    },
+    {
+      "id": 14,
+      "claim": "The system supports stable or organized regions, not only disturbance.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "2 STRAINED regions at run end. Regions are persistent (no births/merges/splits logged in cover_sheet-equivalent data). Region 1: 42 chunks, active_fraction=1.00, mean_depth=1.97 (organized). Region 2: 2 chunks, STRAINED. The system demonstrates spatial organization, not just global disturbance.",
+      "counterevidence": "Regions form because the single bot stays near the same chunk. 42 chunks in one region with all 1 chunk (15,-2) receiving perturbations suggests the 'region' grows from transport radiating from one source. True autonomous spatial organization would require multiple independent foci.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 15,
+      "claim": "The telemetry is adequate to reproduce and evaluate the experiment.",
+      "verdict": "PARTIALLY VERIFIED",
+      "evidence": "Full JSONL (799MB) contains all perturbation, substrate snapshot, and actuator records. Configuration is fully recorded. Field summaries at 1000-tick intervals provide timeline.",
+      "counterevidence": "Mining impulse magnitudes are missing from perturbation records (all 0.0). git_commit=unknown prevents source pinning. Working tree is dirty. Substrate snapshots in ZIP are sampled (every 100 ticks), not complete. Actuator success definitions vary, making total 'successes' misleading. Threshold crossings 'not recorded' per cover sheet.",
+      "confidence": "MEDIUM"
+    },
+    {
+      "id": 16,
+      "claim": "The experiment is reproducible from the repository and recorded configuration.",
+      "verdict": "NOT DETERMINABLE FROM AVAILABLE DATA",
+      "evidence": "Configuration fully recorded. Determinism note says substrate field is deterministic given fixed inputs.",
+      "counterevidence": "git_commit=unknown. Working tree is dirty (modified .java class files in bin/). Determinism note explicitly flags ecology block mutations and TTL pruning as using wall-clock time. Bot movement seed=0 is recorded, so bot actions should be reproducible. Full reproduction requires matching source revision which is unknown.",
+      "confidence": "LOW"
+    }
+  ]
+}

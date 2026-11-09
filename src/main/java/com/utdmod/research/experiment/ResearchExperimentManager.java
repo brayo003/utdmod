@@ -9,6 +9,7 @@ import com.utdmod.research.player.ResearchPlayerPersistence;
 import com.utdmod.research.player.ResearchPlayerRegistry;
 import com.utdmod.research.player.ResearchPlayerLogger;
 import com.utdmod.research.player.ResearchPlayerSnapshot;
+import com.utdmod.tension.ParameterSet;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
@@ -37,6 +38,7 @@ public final class ResearchExperimentManager {
       case "TUNED" -> UTDConfig.substrateGameplayTuningEnabled = true;
       default -> UTDConfig.substrateGameplayTuningEnabled = false;
     }
+    ParameterSet.resetRuntimeCache();
   }
 
   public static void reserveClientAgent(ServerWorld world, String agentId, ResearchExperimentConfig cfg, BlockPos start) {

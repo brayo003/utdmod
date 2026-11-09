@@ -34,6 +34,7 @@ dependencies {
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(17))
+    withSourcesJar()
 }
 
 tasks.withType(JavaCompile) {
@@ -45,3 +46,96 @@ tasks.withType(JavaCompile) {
 test {
     useJUnitPlatform()
 }
+
+// ---------------------------------------------------------------------------
+// Build provenance manifest (consumed by com.utdmod.provenance.SessionProvenance).
+//
+// The manifest is generated from the actual build inputs at build time and embedded as a
+// classpath resource, so a stale jar always carries its own stale manifest and can never
+// report the current working-tree state. Compiled class fingerprints are deliberately NOT
+// baked in here: loom remaps class bytecode between compilation and packaging, so class
+// identity is computed at runtime from the loaded classes instead.
+// ---------------------------------------------------------------------------
+def provenanceDir = layout.buildDirectory.dir('generated/provenance')
+
+def generateBuildProvenance = tasks.register('generateBuildProvenance') {
+    group = 'build'
+    description = 'Generates the UTD build provenance manifest embedded in the jar.'
+    def outDir = provenanceDir
+    outputs.dir(outDir)
+    doLast {
+        def runGit = { List<String> args ->
+            try {
+                def stdout = new ByteArrayOutputStream()
+                def result = exec {
+                    commandLine(['git'] + args)
+                    standardOutput = stdout
+                    errorOutput = new ByteArrayOutputStream()
+                    ignoreExitValue = true
+                }
+                return result.exitValue == 0 ? stdout.toString('UTF-8').trim() : ''
+            } catch (Exception ignored) {
+                return ''
+            }
+        }
+
+        def commit = runGit(['rev-parse', 'HEAD'])
+        def branch = runGit(['rev-parse', '--abbrev-ref', 'HEAD'])
+        def dirtyScoped = runGit(['status', '--porcelain', '--', 'src/main', 'build.gradle', 'gradle.properties'])
+        def dirtyTree = runGit(['status', '--porcelain'])
+
+        // Source fingerprint: path + content hash over the model implementation and build files.
+        def roots = ['src/main/java', 'src/main/resources', 'build.gradle'].collect { file(it) }
+        def sourceFiles = []
+        roots.each { root ->
+            if (root.isDirectory()) {
+                root.eachFileRecurse(groovy.io.FileType.FILES) { sourceFiles << it }
+            } else if (root.isFile()) {
+                sourceFiles << root
+            }
+        }
+        sourceFiles.sort { it.absolutePath }
+        def digest = java.security.MessageDigest.getInstance('SHA-256')
+        sourceFiles.each { f ->
+            def rel = rootDir.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            digest.update(rel.getBytes('UTF-8')); digest.update((byte) '\n')
+            digest.update(f.bytes); digest.update((byte) '\n')
+        }
+        def sourceFingerprint = digest.digest().encodeHex().toString()
+
+        def now = new Date()
+        def manifest = new StringBuilder()
+        manifest.append('# UTD build provenance manifest - generated at build time.\n')
+        manifest.append('# Read at runtime by com.utdmod.provenance.SessionProvenance.\n')
+        manifest.append('provenance.version=').append(1).append('\n')
+        manifest.append('utd.version=').append(project.version).append('\n')
+        manifest.append('build.id=')
+            .append(now.format('yyyyMMdd_HHmmss', TimeZone.getTimeZone('UTC'))).append('\n')
+        manifest.append('build.timestamp=')
+            .append(now.format("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone('UTC'))).append('\n')
+        manifest.append('git.commit=').append(commit ?: 'unknown').append('\n')
+        manifest.append('git.branch=').append(branch ?: 'unknown').append('\n')
+        manifest.append('git.dirty=').append(dirtyScoped ? 'true' : 'false').append('\n')
+        manifest.append('git.dirty.tree=').append(dirtyTree ? 'true' : 'false').append('\n')
+        manifest.append('source.fingerprint=').append(sourceFingerprint).append('\n')
+        manifest.append('source.file.count=').append(sourceFiles.size()).append('\n')
+        manifest.append('class.hash.stage=runtime_loaded\n')
+
+        def target = outDir.get().asFile
+        target.mkdirs()
+        new File(target, 'utd_build_provenance.properties')
+            .write(manifest.toString(), 'UTF-8')
+        logger.lifecycle("[provenance] commit=${commit ?: 'unknown'} dirty=${dirtyScoped ? 'true' : 'false'} " +
+            "source=${sourceFingerprint.substring(0, 12)} files=${sourceFiles.size()}")
+    }
+}
+
+sourceSets.main.resources.srcDir(provenanceDir)
+tasks.named('processResources') {
+    dependsOn generateBuildProvenance
+    // Keep the mod's declared version identical to the build version so the runtime
+    // version cross-check in SessionProvenance is meaningful (no permanent mismatch).
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+tasks.named('sourcesJar') { dependsOn generateBuildProvenance }

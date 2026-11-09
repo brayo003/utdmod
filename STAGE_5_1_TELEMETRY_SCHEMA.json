@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://utdmod/replay/schemas/semantic_actuator_evaluation.schema.json",
+  "title": "UTD semantic_actuator_evaluation",
+  "description": "Stage 5.1 observational record of a single ResourceRegenerationActuator evaluation. Emitted once per actuator evaluation when semantic telemetry is enabled. Purely additive: existing semantic event types are unchanged and this record alters no decision. Persisted as one JSON object per line (JSONL) in utd_logs/semantic_telemetry/<session>/semantic.jsonl.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event",
+    "schema_version",
+    "session_id",
+    "actuator_id",
+    "evaluation_id",
+    "evaluation_seq",
+    "tick",
+    "dimension",
+    "chunk_x",
+    "chunk_z",
+    "substrate",
+    "mining_potential",
+    "mining_potential_contributions",
+    "eligibility_threshold",
+    "intent",
+    "continue_mining_bypass",
+    "substrate_potential_pass",
+    "eligible",
+    "outcome_stage",
+    "cooldown",
+    "placement"
+  ],
+  "properties": {
+    "event": {
+      "type": "string",
+      "const": "semantic_actuator_evaluation",
+      "description": "Event type discriminator (SemanticTelemetrySchema.EVENT_ACTUATOR_EVALUATION)."
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Semantic telemetry schema version (SemanticTelemetrySchema.VERSION)."
+    },
+    "session_id": {
+      "type": ["string", "null"],
+      "description": "Durable semantic-telemetry session identifier (timestamp directory name). Null when no durable session is open. Reset by SemanticTelemetry.flushAndClosePersist(), so it cannot leak across consecutive world sessions."
+    },
+    "actuator_id": {
+      "type": "string",
+      "const": "resource_regeneration",
+      "description": "Actuator identity (FieldActuator.getId())."
+    },
+    "evaluation_id": {
+      "type": "string",
+      "pattern": "^.+-?\\d+,-?\\d+@\\d+#\\d+$",
+      "description": "Stable correlation key for this evaluation: '{dimension}:{chunk_x},{chunk_z}@{tick}#{evaluation_seq}'. Also reused as the placement attempt_id when a placement is attempted."
+    },
+    "evaluation_seq": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per-JVM evaluation sequence number (AtomicLong). Guarantees stable, unique evaluation ids."
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Server tick of the evaluation (world.getTime() at actuate() entry)."
+    },
+    "dimension": {
+      "type": "string",
+      "description": "World/dimension registry id, e.g. 'minecraft:overworld'."
+    },
+    "chunk_x": {
+      "type": "integer",
+      "description": "Chunk X coordinate of the evaluated chunk."
+    },
+    "chunk_z": {
+      "type": "integer",
+      "description": "Chunk Z coordinate of the evaluated chunk."
+    },
+    "substrate": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The exact five-field substrate state consumed by the actuator decision (read from interpretation.substrate, not reconstructed).",
+      "required": ["activation", "memory", "field_depth", "baseline", "structural_resistance", "transport", "capacity"],
+      "properties": {
+        "activation": { "type": "number", "description": "A - short-term activation." },
+        "memory": { "type": "number", "description": "M - accumulated memory." },
+        "field_depth": { "type": "number", "description": "D - field depth." },
+        "baseline": { "type": "number", "description": "B - regional baseline." },
+        "structural_resistance": { "type": "number", "description": "S - structural resistance." },
+        "transport": { "type": "number", "description": "Transport component of the substrate state." },
+        "capacity": { "type": "number", "description": "Capacity component of the substrate state." }
+      }
+    },
+    "mining_potential": {
+      "type": "number",
+      "description": "Calculated mining potential = field_depth*0.35 + memory*0.40 + activation*0.25. Value used by the eligibility gate."
+    },
+    "mining_potential_contributions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Individual weighted contributions to mining_potential, captured from the decision path (not recomputed for telemetry).",
+      "required": ["depth", "memory", "activation"],
+      "properties": {
+        "depth": { "type": "number", "description": "field_depth * 0.35" },
+        "memory": { "type": "number", "description": "memory * 0.40" },
+        "activation": { "type": "number", "description": "activation * 0.25" }
+      }
+    },
+    "eligibility_threshold": {
+      "type": "number",
+      "const": 0.05,
+      "description": "Configured ORE_DEPOSIT_THRESHOLD above which the substrate-potential condition passes."
+    },
+    "intent": {
+      "type": ["string", "null"],
+      "description": "Current IntentType name (interpretation.primaryIntent.type) or null when no intent is present."
+    },
+    "continue_mining_bypass": {
+      "type": "boolean",
+      "description": "True when intent == CONTINUE_MINING, i.e. the eligibility bypass applies regardless of mining_potential."
+    },
+    "substrate_potential_pass": {
+      "type": "boolean",
+      "description": "True when mining_potential > eligibility_threshold."
+    },
+    "eligible": {
+      "type": "boolean",
+      "description": "Final eligibility result = continue_mining_bypass OR substrate_potential_pass. Gate MET does not imply placement was attempted."
+    },
+    "outcome_stage": {
+      "type": "string",
+      "description": "The five evaluation stages distinguished without collapsing them into one boolean.",
+      "enum": [
+        "ELIGIBILITY_DENIED",
+        "ELIGIBILITY_GRANTED",
+        "COOLDOWN_BLOCKED",
+        "NO_VALID_CANDIDATE",
+        "PLACEMENT_FAILED",
+        "PLACEMENT_SUCCEEDED"
+      ]
+    },
+    "cooldown": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Cooldown state for the evaluated chunk. Distinguishes gate failure from rate-limiting.",
+      "required": ["evaluated", "blocked", "remaining_ticks", "proceeds_to_placement"],
+      "properties": {
+        "evaluated": { "type": "boolean", "description": "True when the eligibility gate passed (cooldown was consulted)." },
+        "blocked": { "type": "boolean", "description": "True when an active per-chunk deposit cooldown blocked the evaluation." },
+        "remaining_ticks": { "type": "integer", "description": "Ticks remaining before the chunk may deposit again; -1 when no cooldown query was made." },
+        "proceeds_to_placement": { "type": "boolean", "description": "True when the evaluation advanced to a placement attempt (candidate search)." }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Placement sub-operation, linked to the originating evaluation through attempt_id == evaluation_id.",
+      "required": [
+        "attempted",
+        "attempt_id",
+        "target_block_type",
+        "target_position",
+        "target_valid",
+        "world_accepted",
+        "result",
+        "failure_reason",
+        "blocks_placed",
+        "target_vein_size",
+        "final_vein_size"
+      ],
+      "properties": {
+        "attempted": { "type": "boolean", "description": "True when the candidate-search/placement path was entered." },
+        "attempt_id": { "type": ["string", "null"], "description": "Equal to evaluation_id when attempted, else null." },
+        "target_block_type": { "type": ["string", "null"], "description": "Ore block translation key selected for placement, e.g. 'block.minecraft.diamond_ore'." },
+        "target_position": { "type": ["string", "null"], "description": "Target block position as 'x,y,z'." },
+        "target_valid": { "type": "boolean", "description": "True when an eligible STONE/DEEPSLATE candidate host was found." },
+        "world_accepted": { "type": "boolean", "description": "True when at least one world.setBlockState actually changed the block." },
+        "result": {
+          "type": "string",
+          "description": "Placement sub-operation result.",
+          "enum": ["NOT_ATTEMPTED", "BLOCKED_COOLDOWN", "NO_TARGET", "PLACEMENT_NOT_ACCEPTED", "SUCCESS"]
+        },
+        "failure_reason": {
+          "type": ["string", "null"],
+          "description": "Explicit reason when no placement occurred.",
+          "enum": [
+            "eligibility_denied",
+            "cooldown_active",
+            "no_valid_candidate_position",
+            "placement_not_accepted",
+            null
+          ]
+        },
+        "blocks_placed": { "type": "integer", "minimum": 0, "description": "Number of blocks actually placed (server-observed state change)." },
+        "target_vein_size": { "type": "integer", "minimum": 0, "description": "Vein size selected for this attempt (0 when not attempted)." },
+        "final_vein_size": { "type": "integer", "minimum": 0, "description": "Actual vein size realised (equals blocks_placed)." }
+      }
+    }
+  }
+}

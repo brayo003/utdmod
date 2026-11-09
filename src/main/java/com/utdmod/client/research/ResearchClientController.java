@@ -9,7 +9,12 @@ import net.minecraft.util.math.BlockPos;
 
 /**
  * Client-side research agent controller.
- * Receives high-level objectives from the server and delegates execution to Baritone.
+ * Receives high-level objectives from the server and delegates execution to an executor.
+ *
+ * <p>The executor is resolved through {@link BaritoneClientIntegration}: a Baritone-backed executor
+ * when the Baritone mod is installed, otherwise a {@link NoOpClientResearchExecutor} that keeps the
+ * agent registered and idle. Baritone is an optional integration, so this controller must never
+ * reference the Baritone API (directly or on the class path) during ticking.
  */
 public final class ResearchClientController {
   private static final ResearchClientController INSTANCE = new ResearchClientController();
@@ -20,7 +25,7 @@ public final class ResearchClientController {
   private boolean registered;
   private boolean handlersInstalled;
   private long lastObjectiveId = -1;
-  private ClientBaritoneExecutor executor;
+  private ClientResearchExecutor executor;
 
   private ResearchClientController() {}
 
@@ -72,10 +77,10 @@ public final class ResearchClientController {
     if (!registered) {
       ResearchAgentRegisterPacket.send(agentId, experimentId, botSeed);
       registered = true;
-      executor = new ClientBaritoneExecutor(client);
+      executor = BaritoneClientIntegration.createExecutor(client);
     }
     if (executor == null) {
-      executor = new ClientBaritoneExecutor(client);
+      executor = BaritoneClientIntegration.createExecutor(client);
     }
     executor.tick();
 
@@ -111,7 +116,7 @@ public final class ResearchClientController {
     }
     lastObjectiveId = objectiveId;
     if (executor == null && client != null) {
-      executor = new ClientBaritoneExecutor(client);
+      executor = BaritoneClientIntegration.createExecutor(client);
     }
     if (executor != null) {
       executor.applyObjective(type, target, centerX, centerZ, blockNames);

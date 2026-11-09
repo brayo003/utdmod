@@ -1,8 +1,10 @@
 package com.utdmod.interpretation;
 
+import com.utdmod.config.UTDConfig;
 import com.utdmod.core.TensionTraceClock;
 import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.tension.ChunkTensionData;
+import com.utdmod.tension.ModalState;
 import com.utdmod.tension.SubstrateState;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.ChunkPos;
@@ -47,9 +49,17 @@ public final class InterpretationService {
       SubstrateSemantics semantics = SubstrateInterpretationEngine.computeSemantics(pos, substrate, snapshot);
       GameplayIntent candidate = SubstrateInterpretationEngine.inferIntent(tick, pos, substrate, semantics, persistence);
       GameplayIntent intent = selector.select(tick, key, candidate);
+
+      // Modal interpretation (when enabled)
+      ModalSemantics modalSemantics = null;
+      if (UTDConfig.modalEnabled) {
+        ModalState modal = data.getModalState(pos);
+        modalSemantics = ModalInterpretationEngine.compute(modal);
+      }
+
       ChunkInterpretation interpretation = new ChunkInterpretation(
           pos, substrate, com.utdmod.tension.SpatialStencil.fromChunkNeighbors(pos, substrate, snapshot),
-          semantics, intent);
+          semantics, intent, modalSemantics);
       interpretations.put(pos, interpretation);
       ExperimentLogger.logInterpretationSnapshot(tick, world, interpretation);
     }

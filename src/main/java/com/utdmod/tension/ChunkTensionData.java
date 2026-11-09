@@ -7,6 +7,8 @@ import com.utdmod.core.TensionTraceLogger;
 import com.utdmod.diag.DiagnosticLogs;
 import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.experiment.ExperimentTelemetry;
+import com.utdmod.replay.SemanticFieldSnapshot;
+import com.utdmod.replay.SemanticTelemetry;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.server.world.ServerWorld;
@@ -57,6 +59,8 @@ public class ChunkTensionData extends PersistentState {
     private final Map<ChunkPos, SubstrateState> substrateStates = new HashMap<>();
     // Transient per-tick impulses consumed during substrate integration.
     private final Map<ChunkPos, Double> instantaneousImpulses = new HashMap<>();
+    // Modal state per chunk (aspect intensities)
+    private final Map<ChunkPos, ModalState> modalStates = new HashMap<>();
     // Map of ChunkPos to last access timestamp (ms) for TTL-based pruning
     private final Map<ChunkPos, Long> lastAccessMs = new HashMap<>();
 
@@ -155,7 +159,60 @@ public class ChunkTensionData extends PersistentState {
         // Signed impulses are aggregated using Double::sum, which correctly handles
         // both positive and negative values. The production clamp in SubstrateState
         // ensures activation cannot go below zero after integration.
+        //
+        // Lazy substrate creation: TensionServerTick schedules integration exclusively from
+        // substrateStates keys. Without creating state here, impulses on virgin / neighbor
+        // chunks would remain queued forever and never be consumed.
+        getOrCreateSubstrateState(pos);
         instantaneousImpulses.merge(pos, amount, Double::sum);
+    }
+
+    /**
+     * Add a modal contribution for a specific aspect.
+     * This is separate from the general impulse and does not affect FieldDerivative.
+     */
+    public void addModalContribution(ChunkPos pos, AspectType aspect, double intensity) {
+        if (!UTDConfig.modalEnabled) {
+            return;  // No-op when modal is disabled
+        }
+        // Ensure the chunk enters the integration candidate set so modal.integrateStep runs.
+        getOrCreateSubstrateState(pos);
+        ModalState modal = modalStates.computeIfAbsent(pos, ignored -> new ModalState());
+        modal.addInput(aspect, intensity);
+    }
+
+    /**
+     * Chunks that currently have a queued (unconsumed) instantaneous impulse.
+     * Used by tests and diagnostics; production scheduling relies on substrate-state
+     * presence after {@link #addInstantaneousImpulse}.
+     */
+    public java.util.Set<ChunkPos> getPendingImpulsePositions() {
+        return java.util.Collections.unmodifiableSet(instantaneousImpulses.keySet());
+    }
+
+    /**
+     * Collect loaded chunks that participate in the next integration pass.
+     * Candidates are substrate-state keys (created lazily on impulse / modal touch).
+     */
+    public java.util.List<ChunkPos> collectLoadedIntegrationCandidates(
+            java.util.function.BiPredicate<Integer, Integer> isChunkLoaded) {
+        java.util.List<ChunkPos> out = new java.util.ArrayList<>();
+        for (ChunkPos pos : substrateStates.keySet()) {
+            if (isChunkLoaded == null || isChunkLoaded.test(pos.x, pos.z)) {
+                out.add(pos);
+            }
+        }
+        return out;
+    }
+
+    public ModalState getOrCreateModalState(ChunkPos pos) {
+        touch(pos);
+        return modalStates.computeIfAbsent(pos, ignored -> new ModalState());
+    }
+
+    public ModalState getModalState(ChunkPos pos) {
+        touch(pos);
+        return modalStates.get(pos);
     }
 
     /**
@@ -199,6 +256,16 @@ public class ChunkTensionData extends PersistentState {
             snapshot.computeIfAbsent(pos, ignored -> new SubstrateState());
         }
 
+        // Decay recentMiningRate for all chunks (every integration step = every 5 ticks).
+        // Exponential decay with half-life ~35 steps (175 ticks ≈ 8.75 s at 20 TPS).
+        // This prevents the rate multiplier from growing unboundedly — a miner who
+        // pauses briefly gets no lasting escalation. Sustained rapid mining still builds
+        // a meaningful multiplier while active.
+        // Decay factor per step: exp(-ln2/35) ≈ 0.980.
+        final double MINING_RATE_DECAY = 0.980;
+        recentMiningRate.replaceAll((pos, rate) -> rate * MINING_RATE_DECAY);
+        recentMiningRate.entrySet().removeIf(e -> e.getValue() < 0.01);
+
         Map<ChunkPos, SubstrateState> nextStates = new HashMap<>();
         for (ChunkPos pos : positions) {
             if (!world.isChunkLoaded(pos.x, pos.z)) {
@@ -210,24 +277,77 @@ public class ChunkTensionData extends PersistentState {
             }
             SpatialStencil stencil = SpatialStencil.fromChunkNeighbors(pos, current, snapshot);
             double incomingTransport = SubstrateTransport.computeIncoming(pos, current, parameters, snapshot);
+            double absoluteThroughput = SubstrateTransport.computeAbsoluteThroughput(
+                pos, current, parameters, snapshot);
+            RegionalBaseline.AspectHistoryLookup aspectLookup = samplePos -> {
+                ModalState m = modalStates.get(samplePos);
+                return m == null ? 0.0 : m.meanExposure();
+            };
+            double regionalBaseline = RegionalBaseline.mooreNeighborhoodTarget(
+                pos, current, snapshot::get, aspectLookup,
+                parameters.baselineAspectHistoryWeight, parameters.baselineRegionRadius);
+            ModalState localModal = modalStates.get(pos);
+            double aspectExposure = localModal == null ? 0.0 : localModal.meanExposure();
             double externalInput = consumeInstantaneousImpulse(pos);
             if (UTDConfig.substrateGameplayTuningEnabled) {
                 externalInput += UTDConfig.substrateLocalTensionBias * getLocalTension(pos);
             }
-            SubstrateState next = current.integrateCopy(externalInput, incomingTransport, stencil, parameters);
+            SubstrateState next = current.integrateCopy(
+                externalInput, incomingTransport, absoluteThroughput, regionalBaseline,
+                aspectExposure, stencil, parameters);
             nextStates.put(pos, next);
         }
 
+        long telemetryTick = TensionTraceClock.getServerTick();
         for (Map.Entry<ChunkPos, SubstrateState> entry : nextStates.entrySet()) {
             substrateStates.put(entry.getKey(), entry.getValue());
             touch(entry.getKey());
-            ExperimentLogger.logSubstrateSnapshot(TensionTraceClock.getServerTick(), world, entry.getKey(), entry.getValue());
+            ExperimentLogger.logSubstrateSnapshot(telemetryTick, world, entry.getKey(), entry.getValue());
+            // Patch B: per-step forced snapshot for designated diagnostic chunks only.
+            // The periodic guard is bypassed for these chunks so every integration step is visible.
+            if (ExperimentLogger.isDiagnosticChunk(entry.getKey())) {
+                ExperimentLogger.logSubstrateSnapshot(telemetryTick, world, entry.getKey(), entry.getValue(), true);
+            }
             if (Boolean.getBoolean("utd.diag.substrate")) {
-                DiagnosticLogs.substrateSnapshot(TensionTraceClock.getServerTick(), entry.getKey(), entry.getValue());
+                DiagnosticLogs.substrateSnapshot(telemetryTick, entry.getKey(), entry.getValue());
             }
         }
         if (!nextStates.isEmpty()) {
             markDirty();
+        }
+
+        // Modal integration pass (after general substrate)
+        if (UTDConfig.modalEnabled) {
+            long modalStart = System.nanoTime();
+            ModalParams modalParams = new ModalParams();
+            boolean anyModalUpdated = false;
+            for (ChunkPos pos : positions) {
+                if (!world.isChunkLoaded(pos.x, pos.z)) {
+                    continue;
+                }
+                ModalState modal = getOrCreateModalState(pos);
+                modal.integrateStep(modalParams);
+                touch(pos);
+                anyModalUpdated = true;
+            }
+            long modalElapsedNs = System.nanoTime() - modalStart;
+            com.utdmod.experiment.ExperimentLogger.recordModalIntegrationTiming(modalElapsedNs);
+            if (anyModalUpdated) {
+                markDirty();
+            }
+        }
+
+        // Semantic snapshots after substrate apply + modal step so values share one phase.
+        // Contract: integration_phase = post_substrate_post_modal (modal may be null/absent
+        // when modalEnabled is false — then aspect maps are empty).
+        final boolean semanticTelemetryOn = SemanticTelemetry.isEnabled();
+        if (semanticTelemetryOn && !nextStates.isEmpty()) {
+            for (Map.Entry<ChunkPos, SubstrateState> entry : nextStates.entrySet()) {
+                ChunkPos cp = entry.getKey();
+                SemanticTelemetry.recordFieldSnapshot(SemanticFieldSnapshot.from(
+                    telemetryTick, cp.x, cp.z, entry.getValue(), modalStates.get(cp),
+                    SemanticFieldSnapshot.PHASE_POST_SUBSTRATE_POST_MODAL));
+            }
         }
     }
 
@@ -301,6 +421,7 @@ public class ChunkTensionData extends PersistentState {
             contaminationLevel.remove(pos);
             substrateStates.remove(pos);
             instantaneousImpulses.remove(pos);
+            modalStates.remove(pos);
             removed++;
         }
         if (removed > 0) {
@@ -369,6 +490,20 @@ public class ChunkTensionData extends PersistentState {
             chunkNbt.putDouble("sCapacity", ss.getCapacity());
             chunkNbt.putDouble("sPeakActivation", ss.getPeakActivation());
             chunkNbt.putDouble("sConvergence", ss.getConvergence());
+            chunkNbt.putDouble("sResistance", ss.getStructuralResistance());
+            chunkNbt.putDouble("sMemoryTimer", ss.getMemoryTimerSeconds());
+            chunkNbt.putDouble("sStabilityTimer", ss.getStabilityTimerSeconds());
+            chunkNbt.putDouble("sBurstEwma", ss.getBurstEwma());
+            chunkNbt.putDouble("sActivationExposure", ss.getActivationExposure());
+            chunkNbt.putDouble("sFlowExposure", ss.getFlowExposure());
+            chunkNbt.putInt("fieldContractVersion", 2);
+
+            // Modal state persistence (optional sub-tag)
+            ModalState modal = modalStates.get(pos);
+            if (modal != null && UTDConfig.modalEnabled) {
+                chunkNbt.put("modal", modal.toNbt());
+            }
+
             chunkList.add(chunkNbt);
         }
         nbt.put("substrateChunks", chunkList);
@@ -435,6 +570,8 @@ public class ChunkTensionData extends PersistentState {
                 double sCapacity = chunkNbt.contains("sCapacity") ? chunkNbt.getDouble("sCapacity") : loaded.getCapacity();
                 double sPeakActivation = chunkNbt.contains("sPeakActivation") ? chunkNbt.getDouble("sPeakActivation") : loaded.getPeakActivation();
                 double sConvergence = chunkNbt.contains("sConvergence") ? chunkNbt.getDouble("sConvergence") : loaded.getConvergence();
+                // Missing sResistance → neutral 0.5 (field contract). Explicit 0.0 is preserved.
+                double sResistance = chunkNbt.contains("sResistance") ? chunkNbt.getDouble("sResistance") : 0.5;
                 
                 // Default to constructor-calculated values for non-finite derived observables
                 if (!Double.isFinite(sExternalInput)) sExternalInput = 0.0;
@@ -443,16 +580,38 @@ public class ChunkTensionData extends PersistentState {
                 if (!Double.isFinite(sCapacity)) sCapacity = loaded.getCapacity();
                 if (!Double.isFinite(sPeakActivation)) sPeakActivation = loaded.getPeakActivation();
                 if (!Double.isFinite(sConvergence)) sConvergence = loaded.getConvergence();
+                if (!Double.isFinite(sResistance)) sResistance = 0.5;
+
+                double sMemoryTimer = chunkNbt.contains("sMemoryTimer") ? chunkNbt.getDouble("sMemoryTimer") : 0.0;
+                double sStabilityTimer = chunkNbt.contains("sStabilityTimer") ? chunkNbt.getDouble("sStabilityTimer") : 0.0;
+                double sBurstEwma = chunkNbt.contains("sBurstEwma") ? chunkNbt.getDouble("sBurstEwma") : 0.0;
+                double sActivationExposure = chunkNbt.contains("sActivationExposure")
+                    ? chunkNbt.getDouble("sActivationExposure") : 0.0;
+                double sFlowExposure = chunkNbt.contains("sFlowExposure")
+                    ? chunkNbt.getDouble("sFlowExposure") : 0.0;
+                if (!Double.isFinite(sMemoryTimer)) sMemoryTimer = 0.0;
+                if (!Double.isFinite(sStabilityTimer)) sStabilityTimer = 0.0;
+                if (!Double.isFinite(sBurstEwma)) sBurstEwma = 0.0;
+                if (!Double.isFinite(sActivationExposure)) sActivationExposure = 0.0;
+                if (!Double.isFinite(sFlowExposure)) sFlowExposure = 0.0;
                 
                 loaded.restoreFromPersistence(sActivation, sMemory, sTransport, sFieldDepth, sBaseline,
                                                sExternalInput, sReadiness, sRadius, sCapacity,
-                                               sPeakActivation, sConvergence);
+                                               sPeakActivation, sConvergence, sResistance,
+                                               sMemoryTimer, sStabilityTimer, sBurstEwma,
+                                               sActivationExposure, sFlowExposure);
                 data.substrateStates.put(pos, loaded);
                 // D3 fix: Touch restored chunks so they have a lastAccessMs timestamp
                 // Without a timestamp, restored chunks are invisible to pruneInactive() and cannot be pruned
                 // This ensures they can participate in the normal TTL pruning lifecycle
                 data.touch(pos);
-            }
+
+                // Modal state loading (optional sub-tag); v1→v2 migration inside ModalState.fromNbt
+                if (chunkNbt.contains("modal")) {
+                    data.modalStates.put(pos, ModalState.fromNbt(chunkNbt.getCompound("modal")));
+                }
+                // If "modal" key is absent: no ModalState entry created.
+                // getOrCreateModalState() will return a fresh zero-initialized ModalState.
             }
         }
         return data;

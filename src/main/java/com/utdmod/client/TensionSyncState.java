@@ -46,6 +46,12 @@ public final class TensionSyncState {
     public static volatile double CLIENT_PRESENTATION_TRANSPORT_BIAS_X = 0.0;
     public static volatile double CLIENT_PRESENTATION_TRANSPORT_BIAS_Z = 0.0;
 
+    // Modal intensities (from ModalSemantics; 0.0 when modal disabled or no events yet)
+    public static volatile double CLIENT_MODAL_EXTRACTIVE = 0.0;
+    public static volatile double CLIENT_MODAL_COMBATIVE  = 0.0;
+    /** Name of the dominant aspect ("EXTRACTIVE", "COMBATIVE", or "" when neutral). */
+    public static volatile String CLIENT_MODAL_DOMINANT   = "";
+
     /** Exponential smoothing targets for experiential feedback (audio / overlay). */
     private static double smoothedGlobal = 0.0;
     private static double smoothedLocal = 0.0;
@@ -135,5 +141,19 @@ public final class TensionSyncState {
     /** Legacy callers without local chunk data. */
     public static void applySnapshot(double tension, boolean storm) {
         applySnapshot(tension, storm, 0.0);
+    }
+
+    /**
+     * Apply modal intensity snapshot from server.
+     * Called from TensionSyncPacket receiver on the client thread.
+     *
+     * @param extractive EXTRACTIVE aspect intensity [0, 1]
+     * @param combative  COMBATIVE aspect intensity [0, 1]
+     * @param dominant   dominant aspect name, or "" when neutral
+     */
+    public static void applyModalSnapshot(double extractive, double combative, String dominant) {
+        CLIENT_MODAL_EXTRACTIVE = extractive;
+        CLIENT_MODAL_COMBATIVE  = combative;
+        CLIENT_MODAL_DOMINANT   = dominant != null ? dominant : "";
     }
 }

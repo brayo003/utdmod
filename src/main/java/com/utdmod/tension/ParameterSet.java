@@ -15,6 +15,7 @@ public class ParameterSet {
     public static final double DEFAULT_STORM_THRESHOLD = 0.95;
     public static final double DEFAULT_STORM_END_THRESHOLD = 0.25;
     public static final double DEFAULT_REGION_ACTIVE_TENSION_THRESHOLD = 0.35;
+    // Legacy defaults retained for backward compatibility; use TensionThresholds for current values
     public static final double DEFAULT_T1 = 0.95;
     public static final double DEFAULT_T2 = 1.28;
     public static final double DEFAULT_T3 = 3.0;
@@ -92,6 +93,97 @@ public class ParameterSet {
     public long seed;
     public double validationMaxHotspotRadius;
     public CouplingMatrix couplingMatrix;
+    
+    // Structural resistance parameters
+    public double sResistanceRho = 0.60;
+    /** @deprecated Prefer sBuildGain / sImpulseGain / sBurstGain / sRecenterRate (field contract). */
+    @Deprecated
+    public double sGrowthTimescale = 2000.0;
+    /** @deprecated Prefer sImpulseThreshold. */
+    @Deprecated
+    public double sDamageTimescale = 50.0;
+    /** @deprecated Prefer sImpulseThreshold. */
+    @Deprecated
+    public double sDamageThreshold = 0.05;
+    /** @deprecated Prefer sRecenterRate (passive return to neutral 0.5). */
+    @Deprecated
+    public double sDecayRate = 0.00005;
+    public double depthSelfDamping = 0.0001;  // tuned: was hardcoded 0.008 (80x stronger)
+
+    /**
+     * Game seconds represented by one substrate Euler step.
+     * Integration runs every 5 server ticks at 20 TPS → 0.25 s.
+     */
+    public static final double INTEGRATION_DT_SECONDS = 0.25;
+
+    /** Continuous above-threshold A required before Memory formation begins (game seconds). */
+    public double memoryQualificationSeconds = 10.0;
+    /** Smooth ramp duration after qualification before full Memory formation gain (game seconds). */
+    public double memoryFormationRampSeconds = 5.0;
+
+    /** Neutral structural resistance (contract: 0.5). */
+    public double sNeutral = 0.5;
+    /** Per-step gain for elevated S formation under stable coherent conditions. */
+    public double sBuildGain = 0.0015;
+    /** Impulse damage gain: loss ∝ max(0, impulse − threshold)². */
+    public double sImpulseGain = 12.0;
+    public double sImpulseThreshold = 0.060;
+    /** Burst-rate EWMA damage gain (per step). */
+    public double sBurstGain = 1.5;
+    public double sBurstRateThreshold = 0.04;
+    /** EWMA time constant for burst rate (game seconds). */
+    public double sBurstEwmaTauSeconds = 5.0;
+    /** Passive recenter rate toward sNeutral (fraction of gap closed per step). */
+    public double sRecenterRate = 1.0 / (6.0 * 3600.0 / INTEGRATION_DT_SECONDS); // ~6h game time
+    /** Continuous stable-condition time before elevated S may form (game seconds). */
+    public double sStabilityQualificationSeconds = 120.0;
+    public double sStabilityRampSeconds = 180.0;
+    public double sStableActivationMin = 0.08;
+    public double sStableActivationMax = 1.0;
+    public double sStableMemoryMin = 0.03;
+    public double sStableDepthMin = 0.05;
+
+    // ---- Depth ledger (field contract B2) ----
+    /** Low-pass time constant for Activation → exposure filter (game seconds). */
+    public double activationExposureTauSeconds = 30.0;
+    /** Low-pass time constant for absolute transport throughput → exposure (game seconds). */
+    public double flowExposureTauSeconds = 20.0;
+    /** Ledger gain on saturating filtered Activation exposure. */
+    public double depthLedgerActivationGain = 0.00020;
+    /** Ledger gain on saturating Memory gate M/(1+M). */
+    public double depthLedgerMemoryGain = 0.00005;
+    /** Ledger gain on saturating filtered absolute flow exposure. */
+    public double depthLedgerFlowGain = 0.00010;
+    /** Bounded organization×activity modifier retained from the spatial engine. */
+    public double depthLedgerOrganizationGain = 0.0020;
+    /** Weak baseline persistence contribution to the Depth ledger. */
+    public double depthLedgerBaselineGain = 0.00005;
+    /** Filtered multi-aspect exposure contribution to the Depth ledger (Stage C). */
+    public double depthLedgerAspectGain = 0.00008;
+    /**
+     * Bounded A susceptibility boost from mean aspect exposure.
+     * Kept small so idle/zero-aspect fixtures remain unchanged at exposure=0.
+     */
+    public double aspectSusceptibilityGain = 0.05;
+    /** Weight of mean aspect history inside {@code B_region} blend (Stage C). */
+    public double baselineAspectHistoryWeight = 0.15;
+
+    // ---- Baseline local / regional (field contract B3) ----
+    /** Scales local B drive from saturating A/M/D (per Euler step). */
+    public double baselineLocalDriveGain = 0.02;
+    /** Weight of A/(1+A) inside local B drive (must remain small vs M/D). */
+    public double baselineLocalActivationWeight = 0.25;
+    public double baselineLocalMemoryWeight = 0.45;
+    public double baselineLocalDepthWeight = 0.30;
+    /**
+     * Per-step pull of B_local toward B_region.
+     * Structural default (visible in tests); gameplay may later map toward hour-scale TAU_B.
+     */
+    public double baselineRegionalPullRate = 0.002;
+    /** Extra linear damping on B_local. */
+    public double baselineSelfDamping = 0.01;
+    /** Chebyshev radius for Moore-neighborhood B_region estimate (1 → 3×3). */
+    public int baselineRegionRadius = 1;
 
     private static ParameterSet runtimeInstance;
 
@@ -128,15 +220,15 @@ public class ParameterSet {
         this.memoryMaximum = 2.0;
         this.depthMaximum  = 2.0;
         this.depthCapacityFromMemory = 1.0;
-        this.memoryFormationThreshold = 0.05;
+        this.memoryFormationThreshold = 0.02;  // lowered from 0.05: 0.5 bps stone now forms memory
         this.memoryDiffusionGain = 0.002;
         this.memoryDepthRetentionGain = 0.8;
-        this.memoryDecayRate = 0.001;
+        this.memoryDecayRate = 0.0002;  // tuned: 5x slower than original 0.001; memory half-life ~12 min at rest
         this.v2ClampMax = 4.0;  // Safety valve only; must exceed memoryMaximum (2.0) and depthMaximum (2.0)
         this.v3FieldDepthGain = 0.005;
         this.depthGrowthGain = 0.04;
         this.depthErosionGain = 0.03;
-        this.v3FieldDepthDecay = 0.0005;
+        this.v3FieldDepthDecay = 0.00002;  // tuned: 5x slower than 0.0001; depth half-life ~5 min at rest
         this.v3FieldDepthRadius = 0.0;
         this.v3DistanceDecay = 1.0;
         this.v3FieldDepthEffectK = 0.1;
@@ -268,6 +360,45 @@ public class ParameterSet {
         copy.tensionReadinessWeight  = this.tensionReadinessWeight;
         copy.tensionCapacityWeight   = this.tensionCapacityWeight;
         copy.validationMaxHotspotRadius = this.validationMaxHotspotRadius;
+        copy.sResistanceRho = this.sResistanceRho;
+        copy.sGrowthTimescale = this.sGrowthTimescale;
+        copy.sDamageTimescale = this.sDamageTimescale;
+        copy.sDamageThreshold = this.sDamageThreshold;
+        copy.sDecayRate = this.sDecayRate;
+        copy.depthSelfDamping = this.depthSelfDamping;
+        copy.memoryQualificationSeconds = this.memoryQualificationSeconds;
+        copy.memoryFormationRampSeconds = this.memoryFormationRampSeconds;
+        copy.sNeutral = this.sNeutral;
+        copy.sBuildGain = this.sBuildGain;
+        copy.sImpulseGain = this.sImpulseGain;
+        copy.sImpulseThreshold = this.sImpulseThreshold;
+        copy.sBurstGain = this.sBurstGain;
+        copy.sBurstRateThreshold = this.sBurstRateThreshold;
+        copy.sBurstEwmaTauSeconds = this.sBurstEwmaTauSeconds;
+        copy.sRecenterRate = this.sRecenterRate;
+        copy.sStabilityQualificationSeconds = this.sStabilityQualificationSeconds;
+        copy.sStabilityRampSeconds = this.sStabilityRampSeconds;
+        copy.sStableActivationMin = this.sStableActivationMin;
+        copy.sStableActivationMax = this.sStableActivationMax;
+        copy.sStableMemoryMin = this.sStableMemoryMin;
+        copy.sStableDepthMin = this.sStableDepthMin;
+        copy.activationExposureTauSeconds = this.activationExposureTauSeconds;
+        copy.flowExposureTauSeconds = this.flowExposureTauSeconds;
+        copy.depthLedgerActivationGain = this.depthLedgerActivationGain;
+        copy.depthLedgerMemoryGain = this.depthLedgerMemoryGain;
+        copy.depthLedgerFlowGain = this.depthLedgerFlowGain;
+        copy.depthLedgerOrganizationGain = this.depthLedgerOrganizationGain;
+        copy.depthLedgerBaselineGain = this.depthLedgerBaselineGain;
+        copy.depthLedgerAspectGain = this.depthLedgerAspectGain;
+        copy.aspectSusceptibilityGain = this.aspectSusceptibilityGain;
+        copy.baselineAspectHistoryWeight = this.baselineAspectHistoryWeight;
+        copy.baselineLocalDriveGain = this.baselineLocalDriveGain;
+        copy.baselineLocalActivationWeight = this.baselineLocalActivationWeight;
+        copy.baselineLocalMemoryWeight = this.baselineLocalMemoryWeight;
+        copy.baselineLocalDepthWeight = this.baselineLocalDepthWeight;
+        copy.baselineRegionalPullRate = this.baselineRegionalPullRate;
+        copy.baselineSelfDamping = this.baselineSelfDamping;
+        copy.baselineRegionRadius = this.baselineRegionRadius;
         copy.copyUnifiedDynamicsFrom(this);
         return copy;
     }

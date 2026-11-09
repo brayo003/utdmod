@@ -63,7 +63,15 @@ public final class ExperimentLogger {
     private static final Map<String, Long> perturbationCounts = new TreeMap<>();
     private static final Map<String, Long> actuatorTimingNs = new TreeMap<>();
     private static final Map<ChunkPos, Long> recentChainByChunk = new HashMap<>();
-    
+
+    // Modal integration performance tracking (updated by ChunkTensionData each substrate tick)
+    private static long modalTimingTotalNs = 0L;
+    private static long modalTimingMaxNs   = 0L;
+    private static long modalTimingSamples = 0L;
+    // Rolling p99 window — last 1000 samples
+    private static final long[] MODAL_TIMING_WINDOW = new long[1000];
+    private static int modalTimingWindowHead = 0;
+
     // Region statistics
     private static final Map<Integer, RegionStats> regionStats = new HashMap<>();
 
@@ -121,6 +129,9 @@ public final class ExperimentLogger {
         startEvent.put("bot_seed", ResearchConfig.getBotSeed());
         startEvent.put("bot_type", ResearchConfig.getBotType());
         startEvent.put("configuration", buildConfigurationMap());
+        // Provenance: binds this run to the exact source state, loaded artifact, compiled
+        // substrate classes, runtime environment, and effective model configuration.
+        startEvent.put("provenance", com.utdmod.provenance.SessionProvenance.capture());
         startEvent.put("sampling_period_ticks", SUBSTRATE_SNAPSHOT_PERIOD);
         writeJsonLine(startEvent);
     }
@@ -148,7 +159,7 @@ public final class ExperimentLogger {
     ) {
         ensureInitialized(world != null ? world.getServer() : null);
         incrementActuatorCount(actuatorId);
-        if (outcome == ActuatorOutcome.SUCCESS || outcome == ActuatorOutcome.NO_CHANGE) {
+        if (outcome == ActuatorOutcome.SUCCESS) {
             incrementActuatorSuccess(actuatorId);
         } else if (outcome == ActuatorOutcome.FAILED) {
             incrementActuatorFailure(actuatorId);
@@ -269,6 +280,104 @@ public final class ExperimentLogger {
         writeJsonLine(entry);
     }
 
+    // Diagnostic chunk set (Patch B) — per-step forced snapshots for designated chunks only.
+    // Populated via /utdexp diag add; cleared by /utdexp reset.
+    private static final java.util.Set<ChunkPos> diagnosticChunks = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    /**
+     * Register a chunk (and optionally its four cardinal neighbours) for per-step forced snapshots.
+     * Uses read-only accessor {@link com.utdmod.tension.ChunkTensionData#getSubstrateState}
+     * to avoid creating substrate state if it doesn't exist.
+     */
+    public static synchronized void addDiagnosticChunk(ChunkPos pos, ServerWorld world) {
+        diagnosticChunks.add(pos);
+        if (world != null) {
+            com.utdmod.tension.ChunkTensionData.getServerState(world).getSubstrateState(pos);
+        }
+    }
+
+    /**
+     * Remove a chunk from the diagnostic set.
+     */
+    public static synchronized void removeDiagnosticChunk(ChunkPos pos) {
+        diagnosticChunks.remove(pos);
+    }
+
+    /**
+     * Clear all diagnostic chunks (called on /utdexp reset).
+     */
+    public static synchronized void clearDiagnosticChunks() {
+        diagnosticChunks.clear();
+    }
+
+    /**
+     * Returns true if the given chunk is registered for per-step forced snapshots.
+     */
+    public static boolean isDiagnosticChunk(ChunkPos pos) {
+        return diagnosticChunks.contains(pos);
+    }
+
+    /**
+     * Log the actual impulse applied to the substrate for a perturbation (Patch A).
+     * Written immediately after the call to addMiningTension / addSlaughterTension / addForestryTension.
+     *
+     * @param tick               tick at which the perturbation was recorded (C_prev, not C_integration)
+     * @param world              server world
+     * @param chunk              chunk where the impulse was injected
+     * @param type               perturbation type
+     * @param detail             block ID or entity ID
+     * @param baseMagnitude      block/entity base value before rate multiplier
+     * @param rateMultiplier     1.0 + currentRate × 0.12 at time of injection
+     * @param effectiveMagnitude actual value queued via addInstantaneousImpulse
+     */
+    public static synchronized void logPerturbationApplied(
+        long tick,
+        ServerWorld world,
+        ChunkPos chunk,
+        com.utdmod.research.PerturbationType type,
+        String detail,
+        double baseMagnitude,
+        double rateMultiplier,
+        double effectiveMagnitude
+    ) {
+        ensureInitialized(world != null ? world.getServer() : null);
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("event", "perturbation_applied");
+        entry.put("tick", tick);
+        entry.put("run_id", runId);
+        if (world != null) {
+            entry.put("dimension", world.getRegistryKey().getValue().toString());
+        }
+        entry.put("chunk", chunkToMap(chunk));
+        entry.put("perturbation_type", type != null ? type.name() : "UNKNOWN");
+        entry.put("detail", detail != null ? detail : "");
+        entry.put("base_magnitude", baseMagnitude);
+        entry.put("rate_multiplier", rateMultiplier);
+        entry.put("effective_magnitude", effectiveMagnitude);
+        writeJsonLine(entry);
+    }
+
+    /**
+     * Log a substrate integration step marker (Patch C).
+     * Written once per world per tickSubstrate call, before the per-chunk loop.
+     *
+     * @param tick             current tick (C_integration = C_prev + 1)
+     * @param world            server world
+     * @param chunksScheduled  number of chunks in the integration batch
+     */
+    public static synchronized void logIntegrationStep(long tick, ServerWorld world, int chunksScheduled) {
+        ensureInitialized(world != null ? world.getServer() : null);
+        Map<String, Object> entry = new LinkedHashMap<>();
+        entry.put("event", "integration_step");
+        entry.put("tick", tick);
+        entry.put("run_id", runId);
+        if (world != null) {
+            entry.put("dimension", world.getRegistryKey().getValue().toString());
+        }
+        entry.put("chunks_scheduled", chunksScheduled);
+        writeJsonLine(entry);
+    }
+
     /**
      * Log substrate state snapshot (periodic).
      */
@@ -289,6 +398,7 @@ public final class ExperimentLogger {
         entry.put("chain_id", chainId >= 0 ? chainId : null);
         entry.put("run_id", runId);
         entry.put("chunk", chunkToMap(chunk));
+        entry.put("schema_version", com.utdmod.replay.SemanticTelemetrySchema.VERSION);
         entry.put("activation", substrate.getActivation());
         entry.put("memory", substrate.getMemory());
         entry.put("transport", substrate.getTransport());
@@ -297,9 +407,33 @@ public final class ExperimentLogger {
         entry.put("radius", substrate.getRadius());
         entry.put("capacity", substrate.getCapacity());
         entry.put("peak_activation", substrate.getPeakActivation());
+        entry.put("structural_resistance", substrate.getStructuralResistance());
         entry.put("convergence", substrate.getConvergence());
         entry.put("baseline", substrate.getBaseline());
         entry.put("external_input", substrate.getExternalInput());
+        entry.put("activation_exposure", substrate.getActivationExposure());
+        entry.put("flow_exposure", substrate.getFlowExposure());
+        entry.put("memory_timer_seconds", substrate.getMemoryTimerSeconds());
+        entry.put("stability_timer_seconds", substrate.getStabilityTimerSeconds());
+        entry.put("burst_ewma", substrate.getBurstEwma());
+        
+        // Add chunk state classification if available
+        if (world != null) {
+            com.utdmod.tension.ChunkTensionData tensionData = com.utdmod.tension.ChunkTensionData.getServerState(world);
+            if (tensionData != null) {
+                com.utdmod.tension.ChunkTensionData.ChunkState state = tensionData.getChunkState(chunk);
+                if (state != null) {
+                    entry.put("chunk_state", state.name());
+                } else {
+                    entry.put("chunk_state", null);
+                }
+            } else {
+                entry.put("chunk_state", null);
+            }
+        } else {
+            entry.put("chunk_state", null);
+        }
+        
         writeJsonLine(entry);
     }
 
@@ -334,6 +468,29 @@ public final class ExperimentLogger {
             entry.put("intent_persistence", interpretation.primaryIntent.persistenceTicks);
             entry.put("intent_reason", interpretation.primaryIntent.reason);
         }
+        // Modal intensities — null when modal is disabled or no events accumulated yet.
+        // These are the primary multi-vector telemetry fields for live session analysis.
+        entry.put("schema_version", com.utdmod.replay.SemanticTelemetrySchema.VERSION);
+        if (interpretation.modalSemantics != null) {
+            entry.put("extractive_intensity", interpretation.modalSemantics.extractiveIntensity);
+            entry.put("combative_intensity", interpretation.modalSemantics.combativeIntensity);
+            entry.put("modal_dominant_aspect",
+                interpretation.modalSemantics.dominantAspect != null
+                    ? interpretation.modalSemantics.dominantAspect.name() : null);
+            entry.put("modal_dominance_magnitude", interpretation.modalSemantics.dominanceMagnitude);
+            if (interpretation.modalSemantics.aspectSignature != null
+                && !interpretation.modalSemantics.aspectSignature.isEmpty()) {
+                java.util.Map<String, Double> signature = new LinkedHashMap<>();
+                interpretation.modalSemantics.aspectSignature.forEach(
+                    (k, v) -> signature.put(k.contractId, v));
+                entry.put("aspect_signature", signature);
+            }
+        } else {
+            entry.put("extractive_intensity", null);
+            entry.put("combative_intensity", null);
+            entry.put("modal_dominant_aspect", null);
+            entry.put("modal_dominance_magnitude", null);
+        }
         writeJsonLine(entry);
     }
 
@@ -365,8 +522,10 @@ public final class ExperimentLogger {
         }
         if (world != null && perturbation.chunk != null) {
             ChunkTensionData tensionData = ChunkTensionData.getServerState(world);
-            SubstrateState substrate = tensionData.getOrCreateSubstrateState(perturbation.chunk);
-            logSubstrateSnapshot(perturbation.tick, world, perturbation.chunk, substrate, true);
+            SubstrateState substrate = tensionData.getSubstrateState(perturbation.chunk);
+            if (substrate != null) {
+                logSubstrateSnapshot(perturbation.tick, world, perturbation.chunk, substrate, true);
+            }
         }
     }
 
@@ -472,6 +631,31 @@ public final class ExperimentLogger {
         }
 
         entry.put("top_unstable_regions", topUnstableRegionCoordinates(regions, 3));
+        
+        // Modal integration performance (accumulated since last field_summary reset)
+        if (modalTimingSamples > 0) {
+            long meanNs = modalTimingTotalNs / modalTimingSamples;
+            // Compute p99 from rolling window
+            int windowFilled = (int) Math.min(modalTimingSamples, MODAL_TIMING_WINDOW.length);
+            long[] windowCopy = new long[windowFilled];
+            for (int i = 0; i < windowFilled; i++) {
+                windowCopy[i] = MODAL_TIMING_WINDOW[(modalTimingWindowHead - windowFilled + i + MODAL_TIMING_WINDOW.length) % MODAL_TIMING_WINDOW.length];
+            }
+            java.util.Arrays.sort(windowCopy);
+            long p99Ns = windowCopy[(int) Math.floor(windowFilled * 0.99)];
+            Map<String, Object> modalTiming = new LinkedHashMap<>();
+            modalTiming.put("samples", modalTimingSamples);
+            modalTiming.put("mean_ns", meanNs);
+            modalTiming.put("max_ns", modalTimingMaxNs);
+            modalTiming.put("p99_ns", p99Ns);
+            modalTiming.put("mean_us", meanNs / 1_000.0);
+            modalTiming.put("max_us", modalTimingMaxNs / 1_000.0);
+            entry.put("modal_integration_timing", modalTiming);
+            // Reset accumulators for next window
+            modalTimingTotalNs = 0L;
+            modalTimingMaxNs   = 0L;
+            modalTimingSamples = 0L;
+        }
         
         // Per-region breakdowns
         List<Map<String, Object>> regionList = new ArrayList<>();
@@ -898,6 +1082,22 @@ public final class ExperimentLogger {
         perturbationCounts.merge(type, 1L, Long::sum);
     }
 
+    /**
+     * Record a single modal integration pass duration.
+     * Called by {@link com.utdmod.tension.ChunkTensionData} after every modal integration pass.
+     *
+     * @param elapsedNs nanosecond duration of the modal pass for all loaded chunks
+     */
+    public static synchronized void recordModalIntegrationTiming(long elapsedNs) {
+        modalTimingTotalNs += elapsedNs;
+        if (elapsedNs > modalTimingMaxNs) {
+            modalTimingMaxNs = elapsedNs;
+        }
+        modalTimingSamples++;
+        MODAL_TIMING_WINDOW[modalTimingWindowHead % MODAL_TIMING_WINDOW.length] = elapsedNs;
+        modalTimingWindowHead++;
+    }
+
     private static long getWorldSeed(MinecraftServer server) {
         if (server == null) {
             return -1;
@@ -925,6 +1125,14 @@ public final class ExperimentLogger {
         config.put("substrate_field_depth_decay", UTDConfig.substrateFieldDepthDecay);
         config.put("substrate_field_depth_radius", UTDConfig.substrateFieldDepthRadius);
         config.put("substrate_field_depth_effect_k", UTDConfig.substrateFieldDepthEffectK);
+        // Effective depth parameters from runtime ParameterSet
+        config.put("depth_maximum", com.utdmod.tension.ParameterSet.runtime().depthMaximum);
+        config.put("depth_capacity_from_memory", com.utdmod.tension.ParameterSet.runtime().depthCapacityFromMemory);
+        config.put("depth_growth_gain", com.utdmod.tension.ParameterSet.runtime().depthGrowthGain);
+        // Legacy field for backward compatibility with analysis scripts (e.g. utd_audit_tests.py).
+        // Contains the effective runtime value, not the configured UTDConfig value.
+        config.put("substrate_clamp_max", com.utdmod.tension.ParameterSet.runtime().v2ClampMax);
+        // New fields for disambiguation between configured and effective values.
         config.put("configured_substrate_clamp_max", UTDConfig.substrateClampMax);
         config.put("effective_v2_clamp_max", com.utdmod.tension.ParameterSet.runtime().v2ClampMax);
         config.put("substrate_gameplay_tuning_enabled", UTDConfig.substrateGameplayTuningEnabled);

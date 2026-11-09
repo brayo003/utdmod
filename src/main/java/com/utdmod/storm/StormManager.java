@@ -7,6 +7,7 @@ import com.utdmod.core.TensionManager;
 import com.utdmod.core.TensionTraceClock;
 import com.utdmod.diag.DiagnosticLogs;
 import com.utdmod.ritual.RitualHandler;
+import com.utdmod.tension.TensionThresholds;
 import com.utdmod.tension.ChunkTensionData;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
@@ -67,7 +68,7 @@ public final class StormManager {
             case ANCIENT -> 0.12;
             default -> 0.06;
         };
-        double tensionBias = Math.min(1.0, region.getAverageTension() / 1.35);
+        double tensionBias = Math.min(1.0, region.getAverageTension() / TensionThresholds.CHUNK_DECOUPLED_THRESHOLD);
         double densityBias = Math.min(1.0, region.getFracturedDensity() * 1.8 + region.getStormDensity() * 0.8);
         return Math.min(1.0, 0.65 * stateBias + 0.25 * tensionBias + 0.10 * densityBias);
     }

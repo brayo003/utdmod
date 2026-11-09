@@ -1,5 +1,6 @@
 package com.utdmod.core;
 
+import com.utdmod.tension.TensionThresholds;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.world.World;
@@ -163,15 +164,14 @@ public final class Region {
         if (maturity > 2.25 && age > 3200) {
             return RegionState.ANCIENT;
         }
-        if (meanTension >= 1.05 && chunkCount >= 6
+        if (meanTension >= TensionThresholds.CHUNK_FRACTURED_THRESHOLD && chunkCount >= 6
                 && fracturedChunks >= Math.max(1, chunkCount / 8)) {
             return RegionState.FRACTURED;
         }
-        if (meanTension >= 0.78 || maturity > 1.15
-                || getFracturedDensity() > 0.16 || getStormDensity() > 0.12) {
+        if (meanTension >= TensionThresholds.CHUNK_STRAINED_THRESHOLD || maturity > 0.5 || age > 900) {
             return RegionState.STRAINED;
         }
-        if (meanTension >= 0.35 || maturity > 0.5 || age > 900) {
+        if (meanTension >= 0.35 || maturity > 0.35) {
             return RegionState.GROWING;
         }
         return RegionState.DORMANT;

@@ -30,8 +30,10 @@ public final class ChunkTensionManager {
     /**
      * Mining contribution injected as a substrate impulse.
      * The impulse is consumed during the next substrate integration tick.
+     *
+     * @return AppliedImpulse record containing baseMagnitude, rateMultiplier, and effectiveMagnitude
      */
-    public static void addMiningTension(ServerWorld world, ChunkPos pos, String blockId) {
+    public static AppliedImpulse addMiningTension(ServerWorld world, ChunkPos pos, String blockId) {
         String id = blockId.toLowerCase();
         double baseAmount;
         if (id.contains("ancient_debris")) {
@@ -65,9 +67,10 @@ public final class ChunkTensionManager {
         if (com.utdmod.UTDMod.LOGGER.isDebugEnabled()) {
             com.utdmod.UTDMod.LOGGER.debug("Mining {} +{} impulse @ {},{}", blockId, applied, pos.x, pos.z);
         }
+        return new AppliedImpulse(baseAmount, multiplier, applied);
     }
 
-    public static void addForestryTension(ServerWorld world, ChunkPos pos, boolean matureTree) {
+    public static AppliedImpulse addForestryTension(ServerWorld world, ChunkPos pos, boolean matureTree) {
         double baseAmount = matureTree ? 0.0085 : 0.0055;
         ChunkTensionData data = ChunkTensionData.getServerState(world);
         data.addInstantaneousImpulse(pos, baseAmount);
@@ -76,6 +79,7 @@ public final class ChunkTensionManager {
         for (int[] d : dirs) {
             data.addInstantaneousImpulse(new ChunkPos(pos.x + d[0], pos.z + d[1]), baseAmount * 0.42);
         }
+        return new AppliedImpulse(baseAmount, 1.0, baseAmount);
     }
 
     public static void addDeforestationTension(ServerWorld world, ChunkPos pos) {
@@ -84,8 +88,10 @@ public final class ChunkTensionManager {
 
     /**
      * Combat kills inject local tension at the victim's chunk (target activity scale ~0.015 per typical kill).
+     *
+     * @return AppliedImpulse record containing baseMagnitude, rateMultiplier (always 1.0), and effectiveMagnitude
      */
-    public static void addSlaughterTension(ServerWorld world, ChunkPos pos, String entityType) {
+    public static AppliedImpulse addSlaughterTension(ServerWorld world, ChunkPos pos, String entityType) {
         String id = entityType.toLowerCase();
         double amount = 0.015;
         if (id.contains("villager")) amount = 0.06;
@@ -96,7 +102,17 @@ public final class ChunkTensionManager {
         // Inject as substrate impulse
         ChunkTensionData data = ChunkTensionData.getServerState(world);
         data.addInstantaneousImpulse(pos, amount);
+        return new AppliedImpulse(amount, 1.0, amount);
     }
+
+    /**
+     * Carries the three values needed for a {@code perturbation_applied} telemetry record.
+     *
+     * @param baseMagnitude      block/entity base impulse before rate multiplier
+     * @param rateMultiplier     {@code 1.0 + currentRate × 0.12} at time of injection
+     * @param effectiveMagnitude actual value passed to {@code addInstantaneousImpulse}
+     */
+    public record AppliedImpulse(double baseMagnitude, double rateMultiplier, double effectiveMagnitude) {}
 
     public static int pruneInactive(ServerWorld world, long timeoutMs) {
         ChunkTensionData data = ChunkTensionData.getServerState(world);

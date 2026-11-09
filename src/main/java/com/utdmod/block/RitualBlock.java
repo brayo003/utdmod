@@ -2,9 +2,8 @@ package com.utdmod.block;
 
 import com.mojang.serialization.MapCodec;
 import com.utdmod.core.TensionActivityLedger;
-import com.utdmod.core.TensionTraceClock;
-import com.utdmod.tick.TensionLogger;
-import com.utdmod.tension.ChunkTensionManager;
+import com.utdmod.research.PerturbationType;
+import com.utdmod.research.ResearchPerturbationBridge;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.BlockWithEntity;
@@ -52,12 +51,10 @@ public class RitualBlock extends BlockWithEntity {
         if (!world.isClient() && hand == Hand.MAIN_HAND && player instanceof ServerPlayerEntity sp) {
             ServerWorld sw = (ServerWorld) world;
             ChunkPos cp = new ChunkPos(pos);
-            double before = ChunkTensionManager.getLocalTension(sw, cp);
-            // Inject as substrate impulse
-            com.utdmod.tension.ChunkTensionData.getServerState(sw).addInstantaneousImpulse(cp, 0.03);
-            double after = ChunkTensionManager.getLocalTension(sw, cp);
+            // Single production path: impulse + ARCANE aspect (when modal enabled).
+            ResearchPerturbationBridge.applyLocalPerturbation(
+                sw, cp, pos, sp, PerturbationType.RITUAL, "ritual_block_activation", 0.03);
             TensionActivityLedger.addRitual(0.03);
-            TensionLogger.log(TensionTraceClock.getServerTick(), "RITUAL", "ritual_block_activation", 0.03, before, after, cp, sp, sw);
             player.sendMessage(Text.literal("Ritual invoked. Local tension rises..."), true);
             world.updateListeners(pos, state, state, 3);
             return ActionResult.CONSUME;

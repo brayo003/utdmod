@@ -1,0 +1,164 @@
+# Audited Repository State
+
+## Repository Information
+
+**Path:** `/home/lenovo/Git/new_world`
+**Branch:** `main`
+**HEAD commit:** `71cdc88` - "docs: update threshold tables to match TensionThresholds constants"
+**origin/main commit:** `a828d42` - "Add demo files and research artifacts"
+**Commits ahead:** 3
+**Commits behind:** 0
+
+## Modified Tracked Files
+
+### Source files modified (43 files):
+- UTDMod.java
+- Multiple tension/, core/, field/, interpretation/, event/, experiment/, research/, network/ packages
+- fabric.mod.json
+- utd-mod-config.properties
+- ResourceRegenerationActuatorTest.java
+- ZeroInputBaselineTest.java
+
+### Analysis data modified:
+- run1_ts.parquet through run4_ts.parquet
+- stage1_extract.py
+
+### Build artifacts modified:
+- bin/main/ directory (extensive .class file modifications)
+- bin/test/ directory (extensive .class file additions)
+
+### Deleted files:
+- demo/sinele/ directory (multiple markdown and Python files)
+- Gemini-generated texture assets (8 PNG files)
+
+## Untracked Files - Source Inventory
+
+### Major new subsystems (6 additions):
+
+**1. API Layer (3 files)**
+- src/main/java/com/utdmod/api/SubstrateEvent.java
+- src/main/java/com/utdmod/api/SubstrateEventSink.java
+- src/main/java/com/utdmod/api/SubstrateEventValidator.java
+
+**2. Provenance System (1 file)**
+- src/main/java/com/utdmod/provenance/SessionProvenance.java
+
+**3. Replay System (10 files)**
+- src/main/java/com/utdmod/replay/BehavioralMetrics.java
+- src/main/java/com/utdmod/replay/BehavioralPerturbationTransforms.java
+- src/main/java/com/utdmod/replay/EventProvenance.java
+- src/main/java/com/utdmod/replay/OfflineFieldReplay.java
+- src/main/java/com/utdmod/replay/ScenarioCatalog.java
+- src/main/java/com/utdmod/replay/SemanticFieldSnapshot.java
+- src/main/java/com/utdmod/replay/SemanticReplayEvent.java
+- src/main/java/com/utdmod/replay/SemanticReplayFixtureLoader.java
+- src/main/java/com/utdmod/replay/SemanticTelemetry.java
+- src/main/java/com/utdmod/replay/SemanticTelemetrySchema.java
+
+**4. Modal Multi-Aspect Substrate (8 files)**
+- src/main/java/com/utdmod/tension/AspectType.java
+- src/main/java/com/utdmod/tension/ModalState.java
+- src/main/java/com/utdmod/tension/ModalParams.java
+- src/main/java/com/utdmod/tension/RegionalBaseline.java
+- src/main/java/com/utdmod/research/AspectContributionTable.java
+- src/main/java/com/utdmod/tension/FieldStepContext.java
+- src/main/java/com/utdmod/tension/HarnessFieldMetrics.java
+- src/main/java/com/utdmod/tension/ChunkTensionManager$AppliedImpulse.java
+
+**5. Enhanced Interpretation (2 files)**
+- src/main/java/com/utdmod/interpretation/ModalInterpretationEngine.java
+- src/main/java/com/utdmod/interpretation/ModalSemantics.java
+- src/main/java/com/utdmod/interpretation/DepthNormalization.java
+
+**6. Harness and Validation (3 files)**
+- src/main/java/com/utdmod/validation/AutoMiningValidator.java
+- src/main/java/com/utdmod/command/HarnessCommands.java
+- src/main/java/com/utdmod/command/HeadlessTestCommands.java
+- src/main/java/com/utdmod/command/ServerConsoleTestCommands.java
+- src/main/java/com/utdmod/experiment/harness/ (entire directory)
+
+**7. Enhanced Research Automation (4 files)**
+- src/main/java/com/utdmod/client/research/BaritoneClientIntegration.java
+- src/main/java/com/utdmod/client/research/HarnessInterventionClient.java
+- src/main/java/com/utdmod/client/research/NoOpClientResearchExecutor.java
+- src/main/java/com/utdmod/client/research/ClientResearchExecutor.java
+- src/main/java/com/utdmod/client/visual/SubstrateOverlayRenderer.java
+
+**8. Enhanced Networking (3 files)**
+- src/main/java/com/utdmod/network/HarnessInterventionReportPacket.java
+- src/main/java/com/utdmod/network/HarnessInterventionRequestPacket.java
+- src/main/java/com/utdmod/network/SubstrateOverlayPacket.java
+
+### Test additions (multiple new test classes):
+- bin/test/com/utdmod/provenance/ (entire directory)
+- bin/test/com/utdmod/replay/ (entire directory)
+- bin/test/com/utdmod/research/AspectEventWiringTest.class
+- bin/test/com/utdmod/research/EventMagnitudeTest.class
+- bin/test/com/utdmod/research/NegativeSleepReliefTest.class
+- bin/test/com/utdmod/research/SleepReliefPerturbationTest.class
+- bin/test/com/utdmod/tension/ModalConfigTest.class
+- bin/test/com/utdmod/tension/ModalIntegrationLoopTest.class
+- bin/test/com/utdmod/tension/ModalPersistenceTest.class
+- bin/test/com/utdmod/tension/ModalStateTest.class
+- bin/test/com/utdmod/tension/StructuralResistancePositiveFormationTest.class
+- bin/test/com/utdmod/tension/StructuralResistanceTest.class
+- bin/test/com/utdmod/interpretation/DeepHistoryNormalizationTest.class
+- bin/test/com/utdmod/interpretation/ModalInterpretationEngineTest.class
+- bin/test/com/utdmod/interpretation/RegionalWeatherCoordinatorTest.class
+- bin/test/com/utdmod/field/MobModalModifierTest.class
+- bin/test/com/utdmod/field/SettlementStructureActuatorTest.class
+- bin/test/com/utdmod/field/VillageActuatorTest.class
+
+## Generated Files
+
+- bin/main/utd_build_provenance.properties (generated by Gradle)
+- bin/main/ directory (compiled classes - extensive modifications)
+- bin/test/ directory (compiled test classes - extensive additions)
+
+## Current Build Version
+
+**Version:** 1.3
+**Build ID:** From build.gradle (computed at build time)
+**Latest artifact:** `/home/lenovo/Git/new_world/build/libs/utdmod-1.3.jar`
+**SHA-256:** `5406b2a7b6221b7fb1c499a4afe8c5f9b563c54721230c6a923fbd877b5fec20`
+
+## Current Configuration
+
+**utd-mod-config.properties:**
+- modal_enabled=true
+- semantic_telemetry_enabled=true
+- semantic_telemetry_persist=true
+- Various gameplay balance parameters
+
+## Source Inventory Classification
+
+### Committed additions (3 commits ahead of origin):
+- TensionThresholds.java (98 lines) - NEW
+- TensionThresholdsTest.java (164 lines) - NEW
+- ZeroInputBaselineTest.java extended (+332 lines)
+- ChunkTensionData.java modified
+- Documentation updates
+
+### Modified tracked files:
+- 43 source files modified
+- Analysis data files modified
+- Build artifacts (bin/) modified
+
+### Untracked additions (6 major subsystems, ~30 source files):
+- API layer: 3 files
+- Provenance: 1 file
+- Replay: 10 files
+- Modal substrate: 8 files
+- Harness/validation: 4 files + harness/ directory
+- Enhanced automation: 4 files
+
+### Generated files:
+- Gradle build provenance
+- Compiled classes (bin/)
+
+## Discrepancy Note
+
+The working tree shows extensive modifications to `bin/` (compiled classes). This is expected for compiled artifacts, but the modifications suggest the working tree may have built artifacts from source that has since changed. The `bin/` directory should typically be `.gitignore`'d and regenerated from current source.
+
+---
+*END OF SECTION 1*

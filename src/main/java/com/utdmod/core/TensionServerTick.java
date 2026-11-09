@@ -1,11 +1,15 @@
 package com.utdmod.core;
 
 import com.utdmod.diag.DiagnosticLogs;
+import com.utdmod.entity.TensionSerpentEntity;
+import com.utdmod.entity.TensionWraithEntity;
+import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.experiment.ExperimentTelemetry;
 import com.utdmod.field.FieldActuatorRegistry;
 import com.utdmod.interpretation.InterpretationService;
 import com.utdmod.interpretation.RegionalWeatherCoordinator;
 import com.utdmod.interpretation.WorldPresentationState;
+import com.utdmod.network.SubstrateOverlayPacket;
 import com.utdmod.network.TensionSyncPacket;
 import com.utdmod.research.PerturbationType;
 import com.utdmod.research.ResearchBotManager;
@@ -18,6 +22,7 @@ import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.ChunkTensionManager;
 import com.utdmod.tension.SubstrateObservationModel;
 import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
 import com.utdmod.tick.TensionLogger;
 import com.utdmod.UTDMod;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -116,6 +121,12 @@ public final class TensionServerTick {
         // 4. Global metric recompute from substrate (every tick, cheap)
         TensionManager.recompute(server);
 
+        // 4.5. Wraith spawn trigger (every tick, probabilistic)
+        tickWraithSpawns(server);
+
+        // 4.6. Serpent spawn trigger (every tick, probabilistic)
+        tickSerpentSpawns(server);
+
         // 5. Region diagnostics (every 200 ticks)
         if (tickCounter % 200 == 0) {
             RegionDiagnosticsManager.refresh(server, tickCounter);
@@ -168,6 +179,10 @@ public final class TensionServerTick {
         // 9. Sync to clients (every 20 ticks)
         if (tickCounter % 20 == 0) {
             TensionSyncPacket.sendToAllPlayers(server, TensionManager.getTension(), TensionManager.isStormActive());
+            // Send substrate overlay data to each player
+            for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
+                SubstrateOverlayPacket.sendToPlayer(player, player.getServerWorld());
+            }
         }
 
         // 10. Storm tick
@@ -196,14 +211,16 @@ public final class TensionServerTick {
         for (ServerWorld sw : server.getWorlds()) {
             ChunkTensionData chunkData = ChunkTensionData.getServerState(sw);
 
-            List<ChunkPos> loadedSubstrateChunks = new ArrayList<>();
-            for (ChunkPos pos : chunkData.getSubstrateStatesView().keySet()) {
-                if (sw.isChunkLoaded(pos.x, pos.z)) {
-                    loadedSubstrateChunks.add(pos);
-                }
-            }
+            // Candidates = substrate-state keys (created lazily on impulse/modal enqueue).
+            List<ChunkPos> loadedSubstrateChunks = chunkData.collectLoadedIntegrationCandidates(
+                (x, z) -> sw.isChunkLoaded(x, z));
 
             // Substrate PDE integration (gather/apply double-buffer)
+            // Patch C: write integration_step marker before integration runs.
+            // tick here is C_integration (= C_prev + 1), written after tickCounter++.
+            ExperimentLogger.logIntegrationStep(
+                com.utdmod.core.TensionTraceClock.getServerTick(), sw, loadedSubstrateChunks.size()
+            );
             chunkData.integrateAllSubstrateStates(sw, loadedSubstrateChunks);
 
             // Interpretation and actuators
@@ -242,7 +259,7 @@ public final class TensionServerTick {
                                                     double t, ServerWorld world) {
         // Storm flag on chunk
         boolean stormHere = chunkData.isStormActive(pos);
-        if (t > 0.95 && !stormHere) {
+        if (t > TensionThresholds.STORM_READINESS_THRESHOLD && !stormHere) {
             chunkData.setStormActive(pos, true);
             triggerLocalStorm(pos, world);
         }
@@ -273,7 +290,10 @@ public final class TensionServerTick {
         PlayerStateIntegrator.onServerPlayerTick(player);
 
         ServerWorld world = player.getServerWorld();
-        double[] last = lastPlayerPos.computeIfAbsent(player.getUuid(), ignored -> new double[3]);
+        double[] last = lastPlayerPos.computeIfAbsent(player.getUuid(), ignored -> {
+            // Initialize cache to current coordinates on first observation for all game modes
+            return new double[] { player.getX(), player.getY(), player.getZ() };
+        });
         double cx = player.getX(), cy = player.getY(), cz = player.getZ();
 
         if (player.isSpectator() || player.isCreative()) {
@@ -293,15 +313,82 @@ public final class TensionServerTick {
 
             boolean applied = ResearchPerturbationBridge.applyLocalPerturbation(
                 world, chunkPos, player.getBlockPos(), player, PerturbationType.MOVEMENT, moveAction, amount);
-            if (!applied) {
-                // Inject as substrate impulse rather than legacy localTension
-                chunkData(world).addInstantaneousImpulse(chunkPos, amount);
-                TensionLogger.log(tickCounter, "MOVEMENT", moveAction, amount, 0.0, amount, chunkPos, player, world);
-            }
+            // No fallback: if bridge returns false (suppressed), no substrate mutation occurs
             addCumulativeSource("MOVEMENT", amount);
             TensionActivityLedger.addMovement(amount);
         }
         last[0] = cx; last[1] = cy; last[2] = cz;
+    }
+
+    /**
+     * Probabilistic wraith spawn trigger.
+     * Checks each loaded chunk in STRAINED/FRACTURED/DECOUPLED state and rolls a spawn probability.
+     */
+    private static void tickWraithSpawns(MinecraftServer server) {
+        for (ServerWorld sw : server.getWorlds()) {
+            ChunkTensionData data = ChunkTensionData.getServerState(sw);
+            
+            // Count existing wraiths for cap
+            int existingWraithCount = 0;
+            for (var entity : sw.iterateEntities()) {
+                if (entity instanceof TensionWraithEntity) {
+                    existingWraithCount++;
+                }
+            }
+            
+            // Cap at 5 wraiths
+            if (existingWraithCount >= 5) continue;
+            
+            // Apply exponential cap penalty
+            double capMultiplier = Math.pow(0.5, existingWraithCount);
+            
+            for (var entry : data.getSubstrateStatesView().entrySet()) {
+                ChunkPos pos = entry.getKey();
+                if (!sw.isChunkLoaded(pos.x, pos.z)) continue;
+                
+                ChunkTensionData.ChunkState state = data.getChunkState(pos);
+                if (state == ChunkTensionData.ChunkState.STABLE) continue;
+                
+                double t = SubstrateObservationModel.computeLocalTension(entry.getValue());
+                double baseProbability = 0.0002;
+                double scaledProbability = baseProbability * (t / TensionThresholds.CHUNK_STRAINED_THRESHOLD) * capMultiplier;
+                
+                if (sw.getRandom().nextFloat() < scaledProbability) {
+                    TensionManager.triggerWraithEvent(sw);
+                    break; // Only one spawn attempt per world per tick
+                }
+            }
+        }
+    }
+
+    /**
+     * Probabilistic serpent spawn trigger.
+     * Checks global tension and rolls a spawn probability for the overworld.
+     */
+    private static void tickSerpentSpawns(MinecraftServer server) {
+        double globalTension = TensionManager.getTension();
+        
+        // Skip if below threshold
+        if (globalTension < TensionThresholds.SERPENT_SPAWN_THRESHOLD) return;
+        
+        // Check for existing serpent (single-instance cap)
+        for (ServerWorld sw : server.getWorlds()) {
+            for (var entity : sw.iterateEntities()) {
+                if (entity instanceof TensionSerpentEntity) {
+                    return; // Serpent already exists, skip
+                }
+            }
+        }
+        
+        // Roll probability
+        double baseProbability = 0.00005;
+        double scaledProbability = baseProbability * (globalTension / TensionThresholds.SERPENT_SPAWN_THRESHOLD);
+        
+        // Get overworld for spawn
+        ServerWorld overworld = server.getWorld(World.OVERWORLD);
+        if (overworld != null && overworld.getRandom().nextFloat() < scaledProbability) {
+            TensionManager.triggerSerpentEvent(overworld);
+        }
     }
 
     private static ChunkTensionData chunkData(ServerWorld world) {

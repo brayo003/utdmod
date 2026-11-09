@@ -1,0 +1,150 @@
+{
+  "run_id": "2026-10-24T23-47-31",
+  "run_identification": {
+    "selected_run": "2026-10-24T23-47-31",
+    "basis": "Largest experiment.jsonl (799MB, 2,079,955 lines); latest timestamp; summary explicitly named 30k",
+    "start_time": "2026-10-24T21:13:07.848Z",
+    "start_time_utc": "2026-10-24T20:47:31.605Z",
+    "runtime_seconds": 1536.243,
+    "final_tick": 30414,
+    "what_30k_counts": "final_tick=30,414 integration steps (each at 5-tick intervals = ~10 min wall clock @ 20 TPS). NOT 30k unique events; NOT 30k perturbations. Total JSONL lines = 2,079,955 covering substrate_snapshot, actuator_invocation, actuator_decision, perturbation, field_summary, run_start, run_end record types."
+  },
+  "files": [
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/experiment.jsonl",
+      "size_bytes": 799813546,
+      "format": "JSONL",
+      "role": "primary_raw_telemetry",
+      "line_count": 2079955,
+      "sha256": "7308c933d1a974d93a2d8c2f8a41ca4fb8d06c0ba06d7364869939c738f65316"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/summary.json",
+      "size_bytes": 981,
+      "format": "JSON",
+      "role": "aggregated_run_summary"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/metadata.json",
+      "size_bytes": 973,
+      "format": "JSON",
+      "role": "build_and_version_metadata"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/configuration.json",
+      "size_bytes": 787,
+      "format": "JSON",
+      "role": "runtime_parameters"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/actuator_counts.csv",
+      "size_bytes": 288,
+      "format": "CSV",
+      "role": "aggregated_actuator_invocations"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/perturbations.csv",
+      "size_bytes": 62,
+      "format": "CSV",
+      "role": "aggregated_perturbation_type_counts"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/region_summary.csv",
+      "size_bytes": 333,
+      "format": "CSV",
+      "role": "final_region_states"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/run/logs/utd_experiments/2026-10-24T23-47-31/cover_sheet.txt",
+      "size_bytes": 577,
+      "format": "TXT",
+      "role": "human_readable_run_summary"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/utd_session_30k_full_raw.zip",
+      "size_bytes": 54462159,
+      "format": "ZIP/JSONL",
+      "role": "full_raw_telemetry_archive (same experiment.jsonl compressed)"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/utd_session_30k_summary.zip",
+      "size_bytes": 2998287,
+      "format": "ZIP/JSON",
+      "role": "pre-extracted_summary_data"
+    },
+    {
+      "path": "/tmp/utd_audit_30k/utd_session_30k/substrate_snapshots_sampled.json",
+      "size_bytes": 10175160,
+      "format": "JSON",
+      "role": "sampled_substrate_states (every 100 ticks per chunk)"
+    },
+    {
+      "path": "/tmp/utd_audit_30k/utd_session_30k/field_summaries.json",
+      "size_bytes": 74450,
+      "format": "JSON",
+      "role": "field_global_summaries (every 1000 ticks)"
+    },
+    {
+      "path": "/tmp/utd_audit_30k/utd_session_30k/interpretation_snapshots_sampled.json",
+      "size_bytes": 9579608,
+      "format": "JSON",
+      "role": "sampled_interpretation_scores"
+    },
+    {
+      "path": "/tmp/utd_audit_30k/utd_session_30k/perturbations_all.json",
+      "size_bytes": 1631853,
+      "format": "JSON",
+      "role": "all_perturbation_events"
+    },
+    {
+      "path": "/tmp/utd_audit_30k/utd_session_30k/actuator_decisions.json",
+      "size_bytes": 3550817,
+      "format": "JSON",
+      "role": "actuator_decision_records"
+    }
+  ],
+  "event_type_counts_in_main_jsonl": {
+    "run_start": 1,
+    "actuator_decision": 7471,
+    "actuator_invocation": 1906032,
+    "substrate_snapshot": 83210,
+    "interpretation_snapshot": 79395,
+    "field_summary": 30,
+    "perturbation": 3815,
+    "run_end": 1
+  },
+  "total_jsonl_lines": 2079955,
+  "unique_chunks_in_jsonl": 339,
+  "tick_range_in_jsonl": {
+    "first": 5,
+    "last": 109110
+  },
+  "record_classification": {
+    "unique_game_events_perturbations": 3815,
+    "substrate_integration_steps_recorded": 83210,
+    "interpretation_evaluations": 79395,
+    "actuator_invocations": 1906032,
+    "actuator_decision_records": 7471,
+    "field_summaries": 30,
+    "run_lifecycle": 2,
+    "note": "substrate_snapshot count \u2260 integration steps because only loaded chunks are logged per step"
+  },
+  "anomalies_detected": [
+    {
+      "type": "ZERO_MINING_MAGNITUDE",
+      "count": 874,
+      "total_mining": 874,
+      "severity": "HIGH",
+      "impact": "Cannot compute applied mining impulse from telemetry magnitude field. Mining impulse is injected via ChunkTensionManager.addMiningTension() using hard-coded block-specific rates, NOT the perturbation magnitude."
+    }
+  ],
+  "git": {
+    "HEAD": "71cdc8875e712b838ddfa55b88f0e2c9638e3411",
+    "branch": "main",
+    "dirty": true,
+    "git_commit_in_run_metadata": "unknown",
+    "note": "Run metadata records git_commit=unknown. Cannot confirm exact source revision. Working tree is DIRTY (modified .parquet files, bin/ class files, deleted textures)."
+  },
+  "version_mismatch_note": "configuration.json records substrate_clamp_max=4.0 but configured_substrate_clamp_max=1.5. This means the EFFECTIVE clamp (v2ClampMax=4.0) differs from the CONFIG-LEVEL parameter (1.5). Confirmed in source: UTDConfig.substrateClampMax=1.5 but ParameterSet defaults v2ClampMax=4.0 and gameplay tuning is DISABLED (substrate_gameplay_tuning_enabled=false), so the 4.0 value applies.",
+  "perturbation_magnitude_anomaly": "CRITICAL: ALL 874 MINING perturbations have magnitude=0.0. applyMiningPerturbation() passes magnitude=0.0 by design, routing mining through addMiningTension() in ChunkTensionManager. The MOVEMENT perturbations supply actual magnitudes (~0.0015-0.0035). The telemetry field 'magnitude' for MINING is therefore systematically misleading."
+}

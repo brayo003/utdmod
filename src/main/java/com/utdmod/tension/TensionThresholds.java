@@ -66,6 +66,13 @@ public final class TensionThresholds {
     public static final double WRAITH_AGGRESSION_THRESHOLD = 0.40;
 
     /**
+     * T(x) threshold for event-triggered Serpent spawn.
+     * Higher than wraith — serpent is a boss-tier event.
+     * Serpent only manifests when at least one chunk has crossed into FRACTURED state.
+     */
+    public static final double SERPENT_SPAWN_THRESHOLD = 0.60;
+
+    /**
      * Storm readiness threshold.
      * Storms become possible when regional tension exceeds this value.
      */

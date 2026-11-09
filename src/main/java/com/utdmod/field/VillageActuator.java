@@ -16,6 +16,11 @@ import java.util.List;
 
 /**
  * Village evolution driven by interpreted prosperity, collapse, trade, and settlement intents.
+ *
+ * <p>D2 correction: This actuator influences villager behavior through breeding age and navigation
+ * but does not call restock() directly. Vanilla Minecraft's restock mechanics (workstation-based,
+ * daily limits, and cooldown) are preserved. The actuator reports SUCCESS only when it makes
+ * observable changes to villager state (breeding age, navigation targets).
  */
 public final class VillageActuator implements FieldActuator {
 
@@ -39,57 +44,71 @@ public final class VillageActuator implements FieldActuator {
         VillagerEntity.class, chunkArea, v -> v.isAlive() && v.getNavigation() != null);
 
     if (villagers.isEmpty()) return com.utdmod.experiment.ActuatorOutcome.NO_TARGET;
+    boolean acted = false;
     for (VillagerEntity villager : villagers) {
-      actuateVillager(world, villager, interpretation, semantics, intent);
+      if (actuateVillager(world, villager, interpretation, semantics, intent)) {
+        acted = true;
+      }
     }
-    return com.utdmod.experiment.ActuatorOutcome.SUCCESS;
+    return acted ? com.utdmod.experiment.ActuatorOutcome.SUCCESS
+                 : com.utdmod.experiment.ActuatorOutcome.NO_CHANGE;
   }
 
-  private void actuateVillager(ServerWorld world, VillagerEntity villager, ChunkInterpretation interpretation,
+  private boolean actuateVillager(ServerWorld world, VillagerEntity villager, ChunkInterpretation interpretation,
                                SubstrateSemantics semantics, IntentType intent) {
+    boolean changed = false;
     if (intent == IntentType.COLLAPSE || semantics.collapseTendency > 0.7) {
       villager.setBreedingAge(6000);
       villager.getNavigation().stop();
+      changed = true;
       ExperimentLogger.logActuatorDecision(world.getTime(), world, interpretation.chunkPos, getId(),
           interpretation.substrate, "VILLAGE_COLLAPSE", "collapse tendency",
           "breeding paused; hold position", "", null, 0L, ActuatorOutcome.SUCCESS);
-      return;
+      return changed;
     }
     if (intent == IntentType.RECOVER || semantics.recoveryState > 0.6) {
       if (villager.getBreedingAge() > 0) {
         villager.setBreedingAge(Math.max(0, villager.getBreedingAge() - 200));
+        changed = true;
       }
     }
     if (intent == IntentType.CREATE_SETTLEMENT || semantics.settlementTendency > 0.55) {
       if (villager.getBreedingAge() > 0) {
         villager.setBreedingAge(0);
+        changed = true;
+        ExperimentLogger.logActuatorDecision(world.getTime(), world, interpretation.chunkPos, getId(),
+            interpretation.substrate, "SETTLEMENT_GROWTH", "settlement tendency",
+            "breeding enabled", "", null, 0L, ActuatorOutcome.SUCCESS);
       }
-      villager.restock();
-      ExperimentLogger.logActuatorDecision(world.getTime(), world, interpretation.chunkPos, getId(),
-          interpretation.substrate, "SETTLEMENT_GROWTH", "settlement tendency",
-          "breeding enabled; restock", "", null, 0L, ActuatorOutcome.SUCCESS);
     }
     if (intent == IntentType.INITIATE_TRADE || semantics.tradeTendency > 0.5) {
-      villager.restock();
       Vec3d tradeTarget = SpatialBehaviorHelper.corridorTarget(world, villager.getPos(), interpretation, 32.0);
       villager.getNavigation().startMovingTo(tradeTarget.x, tradeTarget.y, tradeTarget.z, 0.85);
-      return;
+      changed = true;
+      ExperimentLogger.logActuatorDecision(world.getTime(), world, interpretation.chunkPos, getId(),
+          interpretation.substrate, "TRADE_ROUTE", "trade tendency",
+          "set trade target", "", null, 0L, ActuatorOutcome.SUCCESS);
+      return changed;
     }
     if (semantics.migrationPressure > 0.6 && semantics.prosperityPotential < 0.35) {
       villager.setBreedingAge(6000);
       Vec3d migration = SpatialBehaviorHelper.corridorTarget(world, villager.getPos(), interpretation, 28.0);
       villager.getNavigation().startMovingTo(migration.x, migration.y, migration.z, 0.9);
-      return;
+      changed = true;
+      return changed;
     }
     if (semantics.ecologicalStress > 0.65) {
       villager.getNavigation().stop();
-      return;
+      changed = true;
+      return changed;
     }
     if (semantics.prosperityPotential > 0.45 && semantics.environmentalStability > 0.4) {
       if (villager.getBreedingAge() > 0) {
         villager.setBreedingAge(0);
+        changed = true;
       }
     }
+    return changed;
   }
 
   @Override

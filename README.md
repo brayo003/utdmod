@@ -1,12 +1,12 @@
 # UTD Mod — Unified Tension Dynamics
 
-**Minecraft 1.20.4** • **Fabric** • **Java 17** • **Research Prototype**
+**Minecraft 1.20.4** • **Fabric** • **Java 17** • **Research Prototype (v1.3)**
 
 A server-authoritative substrate simulation for Minecraft that enables the world to accumulate memory, organize into persistent spatial regions, and evolve in response to player activity.
 
 Unlike conventional sandbox mechanics that respond only to the current game state, UTD introduces a persistent dynamical field distributed across chunks. Every meaningful player action perturbs this field, producing long-lived spatial structure that can influence gameplay through ecology, weather, entities, resources, and presentation.
 
-The project combines a nonlinear substrate simulation, a gameplay interpretation layer, and a complete telemetry pipeline for analysing field behaviour inside a live Minecraft world.
+The project combines a nonlinear substrate simulation, a gameplay interpretation layer, a set of field-driven actuators, and a complete telemetry/replay pipeline for analysing field behaviour inside a live Minecraft world.
 
 The theoretical foundation is described in **Substrate X — Theory of Information Gravity**:
 
@@ -30,35 +30,39 @@ Minecraft serves as the initial implementation and experimental environment for 
 
 # Substrate Model
 
-Each active chunk stores four coupled state variables.
+Each active chunk stores a coupled, continuously integrated dynamical field.
 
 | Variable | Purpose |
 |----------|---------|
 | **Activation (A)** | Short-term excitation produced by player activity. |
 | **Memory (M)** | Persistent history of sustained activation. |
-| **Depth (D)** | Long-term structural consolidation of disturbance. |
+| **Transport** | Inter-chunk flux moved by the spatial stencil. |
+| **Field Depth (D)** | Long-term structural consolidation of disturbance. |
 | **Baseline (B)** | Slowly adapting equilibrium state. |
+| **Structural Resistance (S)** | Stability accumulated under sustained calm; resists further change. |
 
-From these variables the system derives:
+State is integrated every five server ticks using nonlinear activation dynamics, thresholded memory formation, logistic saturation, depth/saturation ledgers, spatial transport, diffusion/anti-diffusion sharpening, structural-resistance formation, and adaptive baseline evolution. History auxiliaries (memory-qualification timer, stability timer, activation/flow exposure) are persisted with the chunk.
+
+From the field the system derives, on demand:
 
 - Local tension **T(x)**
 - Readiness **R**
-- Region maturity
+- Region maturity and state
 - Global field statistics
 - Storm and corruption metrics
-
-The substrate integrates these variables every five server ticks using nonlinear activation dynamics, thresholded memory formation, logistic saturation, depth-dependent retention, spatial transport, diffusion, anti-diffusion sharpening, and adaptive baseline evolution.
 
 Complete equations and parameter documentation are available in:
 
 - `docs/architecture_audit/EQUATIONS.md`
 - `docs/architecture_audit/PARAMETER_CATALOG.md`
 
+The chunk-state thresholds and shared constants are centralised in `com.utdmod.tension.TensionThresholds`.
+
 ---
 
 # Architecture
 
-The runtime executes on the server thread through a single `END_SERVER_TICK` handler.
+The runtime executes on the server thread through a single server-tick handler.
 
 ```text
 Player Actions
@@ -69,19 +73,16 @@ Perturbation Injection
         │
         ▼
 Substrate Integration
-A, M, D, B
+A, M, transport, D, B, S
         │
         ▼
 Interpretation Layer
+(substrate semantics + primary intent)
         │
         ▼
 Gameplay Actuators
-Weather
-Ecology
-Resources
-Entities
-Villages
-Particles
+Weather · Ecology · Resources
+Entities · Villages · Particles
         │
         ▼
 Chunk Classification
@@ -94,9 +95,14 @@ Global Metrics
         │
         ▼
 Client Synchronisation
+        │
+        ▼
+Semantic Telemetry / Replay
 ```
 
 The server is authoritative. Clients never simulate the substrate; they render synchronized state received from the server for HUD, audio, and visual presentation.
+
+**Observational telemetry is orthogonal to the model.** The substrate and actuators emit semantic JSONL records (field snapshots, provenance, actuator evaluations) that record what happened; telemetry is gated so that disabling it performs no additional allocation or writes and cannot change field evolution or actuator decisions.
 
 ---
 
@@ -104,29 +110,47 @@ The server is authoritative. Clients never simulate the substrate; they render s
 
 ## Simulation
 
-- Persistent four-state substrate (A, M, D, B)
-- Coupled nonlinear field integration
-- Inter-chunk transport
-- Region reconstruction
-- Persistent save/load support
+- Persistent six-quantity substrate (A, M, transport, D, B, S) plus capacity
+- Coupled nonlinear field integration on a fixed 5-tick cadence
+- Inter-chunk transport with a bounded spatial stencil
+- Region reconstruction and chunk classification
+- Full NBT save/load persistence (verified by a persistence audit)
 
 ## Gameplay Integration
 
-- Ecology mutations
-- Weather coupling
-- Spawn modifiers
-- Loot modifiers
-- Villager behaviour modifiers
-- Interpretation layer connecting substrate state to gameplay systems
+- Weather coupling (hysteretic rain/thunder transitions)
+- Ecology mutations and resource crystallisation
+- Spawn / loot / villager modifiers via the interpretation layer
+- Presentation layer (client HUD, audio, visual overlays)
 
-## Research Infrastructure
+## Actuator Layer
 
-- JSONL telemetry pipeline
-- Automated experiment player
-- Region statistics
-- Time-series analysis
-- Python analysis toolkit
-- Parameter experimentation framework
+- Registry-driven actuation (`FieldActuatorRegistry`) iterating interpreted chunks
+- `ResourceRegenerationActuator` — substrate-conditioned ore crystallisation (block-placement-backed)
+- Settlement, village, grass-wear, mob-behaviour and weather actuators
+- Authoritative mining measurement via server-observed block removals
+
+## Research Infrastructure & Telemetry
+
+- Semantic telemetry pipeline (durable JSONL, per-session provenance, schema versioning)
+- Per-evaluation actuator instrumentation (`semantic_actuator_evaluation`)
+- Automated experiment operator + experiment harness
+- Optional, client-side Baritone integration for automated mining interventions
+- Time-series extraction, statistics and plotting toolkit (`analysis/`)
+
+---
+
+# Research Harness (optional Baritone)
+
+The experiment harness can request concrete actions (e.g. mine *N* blocks of a given type) from a **client-side** operator over a correlated server↔client protocol, while the server measures results independently through observed world changes.
+
+Baritone is an **optional** integration:
+
+- It is never a compile-time or bundled dependency; the executor is resolved reflectively.
+- The server never loads a client-only Baritone class.
+- If Baritone is absent or API-incompatible, the client reports `UNAVAILABLE` and the harness records `NOT_EXECUTED` — UTD still launches and runs normally.
+
+See `BARITONE_INTEGRATION_REPAIR_REPORT.md`.
 
 ---
 
@@ -146,9 +170,18 @@ Measured results include:
 - **Stable spatial topology.** Four regions persisted throughout the relaxation experiment with no births, merges, splits, or deletions.
 - **Temporal scale hierarchy.** Activation evolves over ticks, memory over hundreds of ticks, and depth over thousands of ticks.
 
-Known implementation investigations are documented in:
+Additional, more recent investigations (each with its own report):
 
-`docs/SUBSTRATE_AUDIT.md`
+| Area | Report |
+|------|--------|
+| Substrate audit / failure modes | `docs/SUBSTRATE_AUDIT.md` |
+| Zero-input baseline + persistence audit | `analysis/PHASE_A1_REPORT.md`, `analysis/PHASE_B1_PERSISTENCE_AUDIT.md` |
+| Ore crystallisation validation path | `CRYSTALLIZATION_VALIDATION_PROTOCOL.md`, `CRYSTALLIZATION_VALIDATION_REPAIR.md` |
+| Live mining ↔ tension diagnosis | `LATEST_LIVE_MINING_AND_TENSION_DIAGNOSIS.md` |
+| Actuator telemetry instrumentation (Stage 5.1) | `STAGE_5_1_ACTUATOR_INSTRUMENTATION_REPORT.md` |
+| Baritone intervention integration | `BARITONE_INTEGRATION_DIAGNOSIS.md`, `BARITONE_INTEGRATION_REPAIR_REPORT.md` |
+
+These reports distinguish **directly observed evidence** from **inferred conclusions** and record known limitations explicitly; they are not all equivalent in verification status.
 
 ---
 
@@ -160,6 +193,7 @@ This project investigates whether a persistent nonlinear substrate can:
 - retain memory across gameplay sessions
 - generate emergent regional behaviour
 - support gameplay through continuous dynamics rather than scripted events
+- condition actuator behaviour in a way that is not reducible to raw action counts and recency
 - remain computationally practical inside a real-time sandbox game
 
 ---
@@ -168,11 +202,13 @@ This project investigates whether a persistent nonlinear substrate can:
 
 | Directory | Purpose |
 |-----------|---------|
-| `src/` | Minecraft implementation |
-| `docs/` | Verified technical documentation |
-| `analysis/` | Telemetry extraction, statistics, and plotting |
-| `simulation_lab/` | Standalone parameter-characterisation environment |
-| `tools/` | Development utilities |
+| `src/main/java` | Minecraft implementation (substrate, interpretation, actuators, telemetry, harness) |
+| `src/test/java` | JUnit test suite |
+| `docs/` | Verified technical documentation (`docs/INDEX.md` lists trust status per file) |
+| `analysis/` | Telemetry extraction, statistics, plots and analysis reports |
+| `simulation_lab/` | Standalone parameter-characterisation environment (separate from the runtime) |
+| `tools/` | Development utilities, build monitors and analysis scripts |
+| `.github/agents/` | Agent role definitions for lab/experiment workflows |
 
 Documentation begins with:
 
@@ -186,7 +222,8 @@ Documentation begins with:
 ./gradlew build
 ```
 
-Requires Java 17.
+Requires Java 17. The build embeds a provenance manifest (git commit, dirty state and a source
+fingerprint) used by the runtime session-provenance check.
 
 The compiled mod is produced in:
 
@@ -198,20 +235,31 @@ To start a development server:
 ./gradlew runServer
 ```
 
+Run the test suite:
+
+```bash
+./gradlew test
+```
+
 ---
 
 # Current Status
 
-The substrate architecture is implemented and operational.
+The substrate architecture is implemented and operational, with a live telemetry/replay pipeline
+and a field-driven actuator layer.
 
 Current development focuses on:
 
-- expanding gameplay systems
-- parameter balancing
+- establishing the causal link from substrate state to actuator behaviour (instrumentation first, then live validation)
+- parameter balancing without disturbing the experimental controls
+- persistence and provenance integrity
+- the optional automated-operator harness
 - presentation and visualisation
-- optimisation
-- large-scale evaluation
+- optimisation and large-scale evaluation
 - external technical review
+
+Known issues and pending validations are tracked in the individual reports above rather than hidden
+here; several live (in-game) validations remain outstanding.
 
 ---
 
@@ -241,8 +289,8 @@ Performance optimisation, scalability, and deterministic replay.
 
 Areas where technical review is particularly valuable:
 
-- substrate architecture
-- dynamical behaviour
+- substrate architecture and the field→actuator causal chain
+- dynamical behaviour and parameter identifiability
 - gameplay implications of persistent world memory
 - relationship between the standalone simulation and the Minecraft implementation
 

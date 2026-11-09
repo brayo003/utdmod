@@ -3,11 +3,15 @@ package com.utdmod.core;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateObservationModel;
 import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
+import net.minecraft.registry.tag.BiomeTags;
 import net.minecraft.server.MinecraftServer;
 import java.util.Map;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
 
 /**
@@ -159,8 +163,73 @@ public final class TensionManager {
     @Deprecated
     public static void tickGlobalDynamics(double a, double b, long c, double d, double e) {}
 
-    public static void triggerWraithEvent(World world) {}
-    public static void triggerSerpentEvent(World world) {}
+    public static void triggerWraithEvent(World world) {
+        if (!(world instanceof ServerWorld sw)) return;
+        
+        ChunkTensionData data = ChunkTensionData.getServerState(sw);
+        ChunkPos highestTensionChunk = null;
+        double maxTension = 0.0;
+        
+        for (Map.Entry<ChunkPos, SubstrateState> entry : data.getSubstrateStatesView().entrySet()) {
+            ChunkPos pos = entry.getKey();
+            if (!sw.isChunkLoaded(pos.x, pos.z)) continue;
+            
+            double t = SubstrateObservationModel.computeLocalTension(entry.getValue());
+            if (t > com.utdmod.tension.TensionThresholds.WRAITH_AGGRESSION_THRESHOLD && t > maxTension) {
+                maxTension = t;
+                highestTensionChunk = pos;
+            }
+        }
+        
+        if (highestTensionChunk == null) return;
+        
+        int x = highestTensionChunk.getStartX() + 8;
+        int z = highestTensionChunk.getStartZ() + 8;
+        int y = sw.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+        BlockPos pos = new BlockPos(x, y, z);
+        
+        com.utdmod.entity.TensionWraithEntity wraith = com.utdmod.registry.ModEntities.TENSION_WRAITH.create(sw);
+        if (wraith != null) {
+            wraith.refreshPositionAfterTeleport(x + 0.5, y, z + 0.5);
+            sw.spawnEntity(wraith);
+        }
+    }
+
+    public static void triggerSerpentEvent(World world) {
+        if (!(world instanceof ServerWorld sw)) return;
+        
+        ChunkTensionData data = ChunkTensionData.getServerState(sw);
+        ChunkPos highestTensionChunk = null;
+        double maxTension = 0.0;
+        
+        for (Map.Entry<ChunkPos, SubstrateState> entry : data.getSubstrateStatesView().entrySet()) {
+            ChunkPos pos = entry.getKey();
+            if (!sw.isChunkLoaded(pos.x, pos.z)) continue;
+            
+            // Serpent only spawns in ocean biomes
+            BlockPos chunkCenter = new BlockPos(pos.getStartX() + 8, 64, pos.getStartZ() + 8);
+            if (!sw.getBiome(chunkCenter).isIn(BiomeTags.IS_OCEAN)) continue;
+            
+            double t = SubstrateObservationModel.computeLocalTension(entry.getValue());
+            if (t > TensionThresholds.SERPENT_SPAWN_THRESHOLD && t > maxTension) {
+                maxTension = t;
+                highestTensionChunk = pos;
+            }
+        }
+        
+        if (highestTensionChunk == null) return;
+        
+        int x = highestTensionChunk.getStartX() + 8;
+        int z = highestTensionChunk.getStartZ() + 8;
+        int y = sw.getTopY(Heightmap.Type.OCEAN_FLOOR, x, z);
+        BlockPos pos = new BlockPos(x, y, z);
+        
+        com.utdmod.entity.TensionSerpentEntity serpent = com.utdmod.registry.ModEntities.TENSION_SERPENT.create(sw);
+        if (serpent != null) {
+            serpent.refreshPositionAfterTeleport(x + 0.5, y, z + 0.5);
+            sw.spawnEntity(serpent);
+        }
+    }
 
     public static TensionManager getServerState(MinecraftServer server) {
         return new TensionManager();

@@ -1,0 +1,383 @@
+{
+  "run_id": "2026-10-24T23-47-31",
+  "timeline": {
+    "field_summary_ticks": [
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      "...",
+      26000,
+      27000,
+      28000,
+      29000,
+      30000
+    ],
+    "first_field_summary_tick": 1000,
+    "last_field_summary_tick": 30000,
+    "total_field_summaries": 30,
+    "first_perturbation_tick": 1215,
+    "last_perturbation_tick": 22195,
+    "regions_formed_by_tick": {
+      "4000": 1,
+      "7000": 1,
+      "8000": 1,
+      "9000": 1,
+      "10000": 1,
+      "11000": 1,
+      "12000": 1,
+      "13000": 1,
+      "14000": 1,
+      "15000": 5,
+      "16000": 3,
+      "17000": 2,
+      "18000": 2,
+      "19000": 3,
+      "20000": 3,
+      "21000": 3,
+      "22000": 3,
+      "23000": 3,
+      "24000": 2,
+      "25000": 2,
+      "26000": 2,
+      "27000": 2,
+      "28000": 2,
+      "29000": 2,
+      "30000": 2
+    }
+  },
+  "perturbation_accounting": {
+    "total_by_type": {
+      "MINING": 874,
+      "BULK_BUILD": 1,
+      "MOVEMENT": 2940
+    },
+    "magnitude_stats_by_type": {
+      "MINING": {
+        "name": "MINING",
+        "count": 874,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "std": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p99": 0.0,
+        "frac_zero": 1.0,
+        "frac_nonfinite": 0.0,
+        "frac_at_clamp_4": 0.0,
+        "frac_at_clamp_1_5": 0.0
+      },
+      "BULK_BUILD": {
+        "name": "BULK_BUILD",
+        "count": 1,
+        "min": 0.01,
+        "max": 0.01,
+        "mean": 0.01,
+        "median": 0.01,
+        "std": 0.0,
+        "p10": 0.01,
+        "p25": 0.01,
+        "p75": 0.01,
+        "p90": 0.01,
+        "p99": 0.01,
+        "frac_zero": 0.0,
+        "frac_nonfinite": 0.0,
+        "frac_at_clamp_4": 0.0,
+        "frac_at_clamp_1_5": 0.0
+      },
+      "MOVEMENT": {
+        "name": "MOVEMENT",
+        "count": 2940,
+        "min": 0.0015,
+        "max": 0.0035,
+        "mean": 0.003062517006802721,
+        "median": 0.0035,
+        "std": 0.0007582301912003977,
+        "p10": 0.0015,
+        "p25": 0.0022,
+        "p75": 0.0035,
+        "p90": 0.0035,
+        "p99": 0.0035,
+        "frac_zero": 0.0,
+        "frac_nonfinite": 0.0,
+        "frac_at_clamp_4": 0.0,
+        "frac_at_clamp_1_5": 0.0
+      }
+    },
+    "chunks_receiving_perturbations": 262,
+    "top_5_perturbed_chunks": [
+      {
+        "chunk": "(15, -2)",
+        "count": 268
+      },
+      {
+        "chunk": "(-15, 66)",
+        "count": 251
+      },
+      {
+        "chunk": "(-19, 26)",
+        "count": 205
+      },
+      {
+        "chunk": "(16, -2)",
+        "count": 178
+      },
+      {
+        "chunk": "(-14, 65)",
+        "count": 104
+      }
+    ],
+    "CRITICAL_anomaly": "ALL MINING perturbations have magnitude=0.0 in telemetry. Actual mining impulse is injected via ChunkTensionManager.addMiningTension() with block-specific rates not logged in the perturbation record."
+  },
+  "substrate_state_distributions": {
+    "activation": {
+      "name": "activation",
+      "count": 16642,
+      "min": 0.0,
+      "max": 1.0333278359136708,
+      "mean": 0.20677445490478208,
+      "median": 0.2465787292653911,
+      "std": 0.17135551130649562,
+      "p10": 0.0,
+      "p25": 0.007802142416175161,
+      "p75": 0.3413352009307204,
+      "p90": 0.41341743040139833,
+      "p99": 0.5194347007468368,
+      "frac_zero": 0.15863477947362095,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "memory": {
+      "name": "memory",
+      "count": 16642,
+      "min": 0.0,
+      "max": 2.059685476481024,
+      "mean": 0.7762402735506471,
+      "median": 0.7081689864442169,
+      "std": 0.7293846994368258,
+      "p10": 0.0,
+      "p25": 1.9831353743418872e-95,
+      "p75": 1.4961372395146841,
+      "p90": 1.7509355549108747,
+      "p99": 2.0186802439944316,
+      "frac_zero": 0.22941954092056244,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.25351520249969955
+    },
+    "field_depth": {
+      "name": "field_depth",
+      "count": 16642,
+      "min": 0.0,
+      "max": 2.5607332984696,
+      "mean": 0.9098318163214971,
+      "median": 0.7482382775962515,
+      "std": 0.8798782298693931,
+      "p10": 0.0,
+      "p25": 0.0011220594068002908,
+      "p75": 1.6923578827121104,
+      "p90": 2.226741366714108,
+      "p99": 2.518914835143611,
+      "frac_zero": 0.23494772262949165,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.31636822497295997
+    },
+    "baseline": {
+      "name": "baseline",
+      "count": 16642,
+      "min": 0.0,
+      "max": 1.1981971241225264,
+      "mean": 0.5875804478978178,
+      "median": 0.7803937800562142,
+      "std": 0.43880636642031257,
+      "p10": 0.0,
+      "p25": 0.018520989022515387,
+      "p75": 0.9858928321373569,
+      "p90": 1.0404528933861574,
+      "p99": 1.1191065150381423,
+      "frac_zero": 0.16602571806273284,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "structural_resistance": {
+      "name": "structural_resistance",
+      "count": 16642,
+      "min": 0.0,
+      "max": 0.7047426522675639,
+      "mean": 0.1367419578941898,
+      "median": 0.04387126653047119,
+      "std": 0.17538665276369783,
+      "p10": 0.0,
+      "p25": 6.413096173473809e-185,
+      "p75": 0.2562070405718715,
+      "p90": 0.4395795410718338,
+      "p99": 0.5609206798059122,
+      "frac_zero": 0.24960942194447783,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "readiness": {
+      "name": "readiness",
+      "count": 16642,
+      "min": 0.1274940634707953,
+      "max": 1.0,
+      "mean": 0.5834187831051765,
+      "median": 0.49254523189941957,
+      "std": 0.35597929620153057,
+      "p10": 0.17361144441051501,
+      "p25": 0.22399372558822264,
+      "p75": 1.0,
+      "p90": 1.0,
+      "p99": 1.0,
+      "frac_zero": 0.0,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "derived_tension_T": {
+      "name": "derived_T",
+      "count": 16642,
+      "min": 0.0,
+      "max": 0.42853568525001384,
+      "mean": 0.21340476040712594,
+      "median": 0.2726552995336211,
+      "std": 0.16173302199171657,
+      "p10": 0.0,
+      "p25": 0.008619887613033415,
+      "p75": 0.3681352831222518,
+      "p90": 0.38739737557295967,
+      "p99": 0.41868925271345564,
+      "frac_zero": 0.15863477947362095,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "notes": {
+      "snapshots_are_sampled": "substrate_snapshots_sampled.json samples every 100 ticks per chunk, not all ticks",
+      "total_sampled_snapshots": 16642,
+      "unique_chunks_in_snapshots": 338
+    }
+  },
+  "spatial_transport": {
+    "snapshots_with_nonzero_transport": 11383,
+    "total_snapshots": 16642,
+    "fraction_nonzero_transport": 0.6839923086167528,
+    "transport_distribution": {
+      "name": "transport",
+      "count": 16642,
+      "min": 0.0,
+      "max": 0.04783863595657187,
+      "mean": 0.013954983382059213,
+      "median": 0.013998936697747747,
+      "std": 0.012738759157221469,
+      "p10": 0.0,
+      "p25": 0.00021448777360917034,
+      "p75": 0.022100167489152542,
+      "p90": 0.03217291835426736,
+      "p99": 0.04504653916245915,
+      "frac_zero": 0.16446340584064414,
+      "frac_nonfinite": 0.0,
+      "frac_at_clamp_4": 0.0,
+      "frac_at_clamp_1_5": 0.0
+    },
+    "source_chunk_analyzed": "(-19, 26)",
+    "source_chunk_max_activation": 1.0333278359136708,
+    "neighbor_activations": {
+      "(-20, 25)": {
+        "max_activation": 0.45466001320086363,
+        "mean_activation": 0.2326901670592203,
+        "snapshot_count": 31
+      },
+      "(-20, 26)": {
+        "max_activation": 0.6043114681545388,
+        "mean_activation": 0.475797732129794,
+        "snapshot_count": 15
+      },
+      "(-19, 25)": {
+        "max_activation": 0.6007532490327231,
+        "mean_activation": 0.21528442553562027,
+        "snapshot_count": 41
+      },
+      "(-19, 27)": {
+        "max_activation": 0.5796144135336219,
+        "mean_activation": 0.2974493785110552,
+        "snapshot_count": 22
+      },
+      "(-18, 25)": {
+        "max_activation": 0.5188436555327449,
+        "mean_activation": 0.20180654373865395,
+        "snapshot_count": 28
+      },
+      "(-18, 26)": {
+        "max_activation": 0.5918861590559488,
+        "mean_activation": 0.23282980440478504,
+        "snapshot_count": 36
+      },
+      "(-18, 27)": {
+        "max_activation": 0.4874343713247156,
+        "mean_activation": 0.2661369163618783,
+        "snapshot_count": 18
+      }
+    },
+    "conclusion": "Transport field is recorded. 11383/16642 snapshots show nonzero transport. Neighbor data shows elevated activation around the source chunk ((-19, 26)), consistent with spatial propagation, but telemetry does not log individual transport events so direct causal attribution is not possible."
+  },
+  "memory_and_persistence": {
+    "memory_formation_threshold": 0.02,
+    "snapshots_above_formation_threshold": 11614,
+    "snapshots_with_positive_memory": 11403,
+    "peak_memory_observed": 2.059685476481024,
+    "save_reload_in_run": "NOT_PRESENT \u2014 run ended by server_stop, no reload event detected in JSONL. Save/reload persistence is UNTESTED by this run.",
+    "persistence_across_ticks": "CONFIRMED by monitoring contiguous ticks showing non-zero M and D values persisting across many integration steps"
+  },
+  "phases": {
+    "early_0_to_5k": {
+      "tick_range": "0-5000",
+      "mean_activation": 0.19506264550189897,
+      "mean_memory": 0.23335212145955267,
+      "mean_regions": 0.2,
+      "perturbation_count": 273
+    },
+    "mid_5k_to_20k": {
+      "tick_range": "5000-20000",
+      "mean_activation": 0.16314154860875651,
+      "mean_memory": 0.44994890960658473,
+      "mean_regions": 1.7333333333333334,
+      "perturbation_count": 3347
+    },
+    "late_20k_to_30k": {
+      "tick_range": "20000-30414",
+      "mean_activation": 0.2446936745468327,
+      "mean_memory": 1.1984856009494689,
+      "mean_regions": 2.3,
+      "perturbation_count": 195
+    }
+  },
+  "global_evolution_summary": {
+    "activation_mean_early_vs_late": {
+      "early": 0.19506264550189897,
+      "late": 0.2446936745468327
+    },
+    "memory_mean_early_vs_late": {
+      "early": 0.23335212145955267,
+      "late": 1.1984856009494689
+    },
+    "regions_formed": {
+      "max_regions": 5,
+      "final_regions": 2
+    },
+    "final_state": {
+      "mean_activation": 0.21668174534947915,
+      "mean_memory": 1.2367798596682644,
+      "readiness": 0.4176503929982315
+    }
+  }
+}

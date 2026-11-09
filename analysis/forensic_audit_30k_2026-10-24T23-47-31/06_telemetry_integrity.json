@@ -1,0 +1,92 @@
+{
+  "run_id": "2026-10-24T23-47-31",
+  "reconciliation_table": [
+    {
+      "metric": "total_actuator_invocations",
+      "reported_total": 1913503,
+      "reconstructed_total": 1906032,
+      "difference": -7471,
+      "explanation": "Summary counts all actuator_invocation events. JSONL count should match. Actuator_decisions (SUCCESS-only records) are separate."
+    },
+    {
+      "metric": "sum_individual_actuator_counts",
+      "reported_total": 1913503,
+      "reconstructed_total": 1913503,
+      "difference": 0,
+      "explanation": "Sum of per-actuator invocations in run_end vs reported total."
+    },
+    {
+      "metric": "total_actuator_successes",
+      "reported_total": 363454,
+      "reconstructed_total": 363454,
+      "difference": 0,
+      "explanation": "Sum of per-actuator success counts vs reported total."
+    },
+    {
+      "metric": "total_perturbations",
+      "reported_total": 3815,
+      "reconstructed_total": 3815,
+      "difference": 0,
+      "explanation": "perturbations_all.json count vs run_end.total_perturbations."
+    },
+    {
+      "metric": "perturbations_by_type_sum",
+      "reported_total": 3815,
+      "reconstructed_total": 3815,
+      "difference": 0,
+      "explanation": "Sum of type-level counts in perturbations_all.json."
+    },
+    {
+      "metric": "actuator_decisions_in_jsonl",
+      "reported_total": "not separately reported in summary",
+      "reconstructed_total": 7471,
+      "difference": "N/A",
+      "explanation": "actuator_decision events in JSONL. These are SUCCESS-flagged events that capture reason, effect, and outcome. NOT the same as invocations."
+    },
+    {
+      "metric": "weather_invocations_vs_cover_sheet",
+      "reported_total": "6082 (JSONL) vs 0 (cover_sheet weather_events)",
+      "reconstructed_total": 6082,
+      "difference": 6082,
+      "explanation": "GENUINE COUNTER SEMANTIC MISMATCH: cover_sheet tracks distinct weather state changes; JSONL counts every setRaining() call. One rain event = 6082 repeated invocations."
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "title": "MINING perturbation magnitude=0.0",
+      "severity": "HIGH",
+      "description": "All 874 mining perturbations log magnitude=0.0. The actual impulse injected by ChunkTensionManager.addMiningTension() is block-type-dependent but NEVER logged. The perturbation telemetry record cannot be used to reconstruct the applied mining impulse.",
+      "affected_records": 874,
+      "scientific_impact": "Cannot independently verify mining impulse magnitude from telemetry. Mining contribution to substrate state is unverifiable from logs alone."
+    },
+    {
+      "id": "D2",
+      "title": "Actuator success definition varies by actuator",
+      "severity": "MEDIUM",
+      "description": "particle_visual reports 100% success (packet sent); weather_regional reports success per-call even when idempotent; grass_wear/village report 0% despite being invoked; mob_behavior reports success when mob found. 'Success' has different semantics per actuator.",
+      "scientific_impact": "Total success count (363,454) is not a meaningful measure of world-state changes. Only resource_regeneration (2,654) and settlement_structure (391) represent potentially concrete block-level changes."
+    },
+    {
+      "id": "D3",
+      "title": "git_commit=unknown in run metadata",
+      "severity": "MEDIUM",
+      "description": "The run metadata records git_commit=unknown, preventing exact source-to-telemetry tracing. Working tree is DIRTY at HEAD 71cdc88.",
+      "scientific_impact": "Cannot confirm whether run was produced by current HEAD code or a modified tree. Source analysis applies to current code which may differ from the run code."
+    },
+    {
+      "id": "D4",
+      "title": "Weather counter semantic mismatch",
+      "severity": "LOW",
+      "description": "cover_sheet says '0 weather events'. JSONL shows 6082 weather_regional invocations. These count different things. Not data corruption \u2014 counter semantics differ.",
+      "scientific_impact": "Misleading if cover_sheet is treated as the authoritative weather record."
+    },
+    {
+      "id": "D5",
+      "title": "Clamp parameter mismatch",
+      "severity": "MEDIUM",
+      "description": "configuration.json records configured_substrate_clamp_max=1.5 but effective_v2_clamp_max=4.0. Since gameplay tuning is DISABLED, the code uses ParameterSet default (4.0), not UTDConfig.substrateClampMax (1.5). This means states CAN reach values up to 4.0 despite config suggesting 1.5.",
+      "scientific_impact": "State space is wider than the config file implies. The run DID reach depth=2.56 (above 1.5). The config file gives a false impression of the operating range."
+    }
+  ]
+}

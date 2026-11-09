@@ -1,10 +1,13 @@
 package com.utdmod.tension;
 
 /**
- * Substrate state: activation, memory, transport, field depth, baseline.
+ * Substrate state: activation, memory, transport, field depth, baseline, structural resistance.
  * This is the only evolving dynamical field.
  *
  * Local tension is NOT stored here. It is computed on demand via computeLocalTension().
+ *
+ * History auxiliaries (Memory qualification timer, S stability timer, burst EWMA) are part of
+ * the field-contract integration path and are persisted with the chunk.
  */
 public class SubstrateState {
     private double activation;
@@ -18,6 +21,18 @@ public class SubstrateState {
     private double capacity;
     private double peakActivation;
     private double convergence;
+    private double structuralResistance;
+
+    /** Continuous above-threshold Activation exposure (game seconds). Resets when A drops below threshold. */
+    private double memoryTimerSeconds;
+    /** Continuous stable-condition exposure for elevated S formation (game seconds). */
+    private double stabilityTimerSeconds;
+    /** Smoothed discrete-impulse burstiness signal. */
+    private double burstEwma;
+    /** Low-pass filtered Activation history for the Depth ledger (E_A). */
+    private double activationExposure;
+    /** Low-pass filtered absolute transport throughput for the Depth ledger (E_abs_flow). */
+    private double flowExposure;
 
     /**
      * Threshold above which a chunk is considered "active" for region formation
@@ -41,6 +56,12 @@ public class SubstrateState {
         this.fieldDepth = fieldDepth;
         this.baseline = baseline;
         this.externalInput = 0.0;
+        this.structuralResistance = 0.5; // field-contract neutral
+        this.memoryTimerSeconds = 0.0;
+        this.stabilityTimerSeconds = 0.0;
+        this.burstEwma = 0.0;
+        this.activationExposure = 0.0;
+        this.flowExposure = 0.0;
         refreshDerivedObservables(ParameterSet.runtime());
     }
 
@@ -73,40 +94,161 @@ public class SubstrateState {
         SubstrateState copy = new SubstrateState();
         copy.restoreFromPersistence(
             activation, memory, transport, fieldDepth, baseline, externalInput,
-            readiness, radius, capacity, peakActivation, convergence);
+            readiness, radius, capacity, peakActivation, convergence, structuralResistance,
+            memoryTimerSeconds, stabilityTimerSeconds, burstEwma,
+            activationExposure, flowExposure);
         return copy;
     }
 
     /** Integrate on a copy without mutating this instance (apply-phase). */
     public SubstrateState integrateCopy(double externalInput, double incomingTransport,
                                         SpatialStencil stencil, ParameterSet parameters) {
+        return integrateCopy(externalInput, incomingTransport, 0.0,
+            RegionalBaseline.persistentContribution(this), stencil, parameters);
+    }
+
+    /**
+     * Integrate on a copy with absolute edge throughput for the Depth ledger.
+     * {@code absoluteThroughput} must be non-cancelling |flux| (see
+     * {@link SubstrateTransport#computeAbsoluteThroughput}).
+     */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput,
+                                        SpatialStencil stencil, ParameterSet parameters) {
+        return integrateCopy(externalInput, incomingTransport, absoluteThroughput,
+            RegionalBaseline.persistentContribution(this), stencil, parameters);
+    }
+
+    /**
+     * Full integrate-copy with Depth abs-throughput and regional Baseline target.
+     */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput, double regionalBaselineTarget,
+                                        SpatialStencil stencil, ParameterSet parameters) {
+        return integrateCopy(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, 0.0, stencil, parameters);
+    }
+
+    /** Integrate-copy with multi-aspect exposure for the Depth ledger. */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput, double regionalBaselineTarget,
+                                        double aspectExposure,
+                                        SpatialStencil stencil, ParameterSet parameters) {
         SubstrateState next = snapshotCopy();
-        next.applyUnifiedFieldStep(externalInput, incomingTransport, stencil, parameters);
+        next.applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters);
         return next;
     }
 
     /** Euler integration step using the canonical unified field derivative. */
     public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
                                       SpatialStencil stencil, ParameterSet parameters) {
+        applyUnifiedFieldStep(externalInput, incomingTransport, 0.0,
+            RegionalBaseline.persistentContribution(this), 0.0, stencil, parameters);
+    }
+
+    /**
+     * Euler integration with absolute transport throughput for Depth ledger exposures.
+     */
+    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
+                                      double absoluteThroughput,
+                                      SpatialStencil stencil, ParameterSet parameters) {
+        applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
+            RegionalBaseline.persistentContribution(this), 0.0, stencil, parameters);
+    }
+
+    /**
+     * Euler integration with Depth exposures and regional Baseline attractor.
+     */
+    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
+                                      double absoluteThroughput, double regionalBaselineTarget,
+                                      SpatialStencil stencil, ParameterSet parameters) {
+        applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, 0.0, stencil, parameters);
+    }
+
+    /**
+     * Euler integration with Depth exposures, regional Baseline, and aspect exposure.
+     */
+    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
+                                      double absoluteThroughput, double regionalBaselineTarget,
+                                      double aspectExposure,
+                                      SpatialStencil stencil, ParameterSet parameters) {
         double prevA = activation;
         double prevM = memory;
         double prevD = fieldDepth;
         double prevB = baseline;
+        double prevS = structuralResistance;
+
+        double dt = ParameterSet.INTEGRATION_DT_SECONDS;
+        double impulse = Math.max(0.0, externalInput);
+        double absFlow = Math.max(0.0, absoluteThroughput);
+
+        // Burst EWMA tracks discrete impulse magnitude per step (V9 uses impulse/DT with DT=1).
+        double alpha = Math.min(1.0, dt / Math.max(1e-6, parameters.sBurstEwmaTauSeconds));
+        burstEwma = burstEwma + (impulse - burstEwma) * alpha;
+
+        // Depth ledger exposures: low-pass A and absolute flow (cannot cancel inbound/outbound).
+        double alphaA = Math.min(1.0, dt / Math.max(1e-6, parameters.activationExposureTauSeconds));
+        activationExposure = activationExposure + (prevA - activationExposure) * alphaA;
+        double alphaF = Math.min(1.0, dt / Math.max(1e-6, parameters.flowExposureTauSeconds));
+        flowExposure = flowExposure + (absFlow - flowExposure) * alphaF;
+
+        // Memory qualification: continuous above-threshold A (use pre-step A; gate applies this step).
+        if (prevA >= parameters.memoryFormationThreshold) {
+            memoryTimerSeconds += dt;
+        } else {
+            memoryTimerSeconds = 0.0;
+        }
+        double memoryGate = rampGate(memoryTimerSeconds,
+            parameters.memoryQualificationSeconds, parameters.memoryFormationRampSeconds);
+
+        // Elevated S requires ongoing non-bursty activity plus mature M/D.
+        boolean stable = prevA >= parameters.sStableActivationMin
+                && prevA <= parameters.sStableActivationMax
+                && prevM >= parameters.sStableMemoryMin
+                && prevD >= parameters.sStableDepthMin
+                && burstEwma < parameters.sBurstRateThreshold;
+        if (stable) {
+            stabilityTimerSeconds += dt;
+        } else {
+            stabilityTimerSeconds = 0.0;
+        }
+        double stabilityGate = rampGate(stabilityTimerSeconds,
+            parameters.sStabilityQualificationSeconds, parameters.sStabilityRampSeconds);
+
+        double disorder = FieldDerivative.computeFieldErosion(
+            prevA, prevB, prevD, stencil, externalInput, incomingTransport);
+        double coherenceGate = 1.0 / (1.0 + disorder);
+
+        FieldStepContext ctx = new FieldStepContext(
+            memoryGate, stabilityGate, burstEwma, coherenceGate, impulse,
+            activationExposure, flowExposure, Math.max(0.0, regionalBaselineTarget),
+            Math.max(0.0, aspectExposure));
 
         FieldDerivative deriv = FieldDerivative.computeUnified(
-            prevA, prevM, prevD, prevB,
-            stencil, externalInput, incomingTransport, parameters);
+            prevA, prevM, prevD, prevB, prevS,
+            stencil, externalInput, incomingTransport, parameters, ctx);
 
         activation  = clamp(prevA + deriv.dActivation, 0.0, parameters.v2ClampMax);
         memory      = clamp(prevM + deriv.dMemory,     0.0, parameters.v2ClampMax);
         fieldDepth  = clamp(prevD + deriv.dDepth,      0.0, parameters.v2ClampMax);
         baseline    = clamp(prevB + deriv.dBaseline,   0.0, parameters.v2ClampMax);
+        structuralResistance = clamp(prevS + deriv.dStructuralResistance, 0.0, 1.0);
         transport   = Math.max(0.0, incomingTransport);
         this.externalInput = externalInput;
 
         peakActivation = Math.max(peakActivation, activation);
         convergence = 1.0 / (1.0 + Math.abs(activation - prevA) + memory + fieldDepth);
         refreshDerivedObservables(parameters);
+    }
+
+    static double rampGate(double timerSeconds, double qualifySeconds, double rampSeconds) {
+        if (timerSeconds < qualifySeconds) {
+            return 0.0;
+        }
+        double ramp = Math.max(1e-6, rampSeconds);
+        return Math.min(1.0, (timerSeconds - qualifySeconds) / ramp);
     }
 
     private void refreshDerivedObservables(ParameterSet parameters) {
@@ -118,7 +260,36 @@ public class SubstrateState {
     public void restoreFromPersistence(double activation, double memory, double transport,
                                        double fieldDepth, double baseline, double externalInput,
                                        double readiness, double radius, double capacity,
-                                       double peakActivation, double convergence) {
+                                       double peakActivation, double convergence,
+                                       double structuralResistance) {
+        restoreFromPersistence(activation, memory, transport, fieldDepth, baseline, externalInput,
+            readiness, radius, capacity, peakActivation, convergence, structuralResistance,
+            0.0, 0.0, 0.0, 0.0, 0.0);
+    }
+
+    public void restoreFromPersistence(double activation, double memory, double transport,
+                                       double fieldDepth, double baseline, double externalInput,
+                                       double readiness, double radius, double capacity,
+                                       double peakActivation, double convergence,
+                                       double structuralResistance,
+                                       double memoryTimerSeconds,
+                                       double stabilityTimerSeconds,
+                                       double burstEwma) {
+        restoreFromPersistence(activation, memory, transport, fieldDepth, baseline, externalInput,
+            readiness, radius, capacity, peakActivation, convergence, structuralResistance,
+            memoryTimerSeconds, stabilityTimerSeconds, burstEwma, 0.0, 0.0);
+    }
+
+    public void restoreFromPersistence(double activation, double memory, double transport,
+                                       double fieldDepth, double baseline, double externalInput,
+                                       double readiness, double radius, double capacity,
+                                       double peakActivation, double convergence,
+                                       double structuralResistance,
+                                       double memoryTimerSeconds,
+                                       double stabilityTimerSeconds,
+                                       double burstEwma,
+                                       double activationExposure,
+                                       double flowExposure) {
         this.activation     = activation;
         this.memory         = memory;
         this.transport      = transport;
@@ -130,6 +301,25 @@ public class SubstrateState {
         this.capacity       = capacity;
         this.peakActivation = peakActivation;
         this.convergence    = convergence;
+        this.structuralResistance = structuralResistance;
+        this.memoryTimerSeconds = Math.max(0.0, memoryTimerSeconds);
+        this.stabilityTimerSeconds = Math.max(0.0, stabilityTimerSeconds);
+        this.burstEwma = Math.max(0.0, burstEwma);
+        this.activationExposure = Math.max(0.0, activationExposure);
+        this.flowExposure = Math.max(0.0, flowExposure);
+    }
+
+    /**
+     * Backward-compatible overload for callers not yet providing structuralResistance.
+     * Defaults structuralResistance to neutral (field contract) for old saves.
+     */
+    public void restoreFromPersistence(double activation, double memory, double transport,
+                                       double fieldDepth, double baseline, double externalInput,
+                                       double readiness, double radius, double capacity,
+                                       double peakActivation, double convergence) {
+        restoreFromPersistence(activation, memory, transport, fieldDepth, baseline, externalInput,
+                              readiness, radius, capacity, peakActivation, convergence,
+                              ParameterSet.runtime().sNeutral);
     }
 
     // ---- Derived tension metric ----
@@ -168,6 +358,34 @@ public class SubstrateState {
         return 1.0 / (1.0 + 0.5 * Math.max(0.0, activationValue));
     }
 
+    /**
+     * Reference recorded magnitude at which substrate history counts as established
+     * for the evidence signal. Deliberately small so that any meaningful activity
+     * drives evidence to ~1, while a pristine or fully decayed chunk stays near 0.
+     */
+    public static final double EVIDENCE_REFERENCE = 0.05;
+
+    /**
+     * Evidence (validity/confidence) signal in [0,1]: how much recorded substrate
+     * history exists at this chunk, aggregated from the field components that only
+     * become non-zero through perturbation (activation, memory, depth, transport,
+     * baseline).
+     *
+     * <p>Zero for an untouched chunk; smooth and monotonic in recorded magnitude so
+     * that numerically negligible residuals also decay toward 0 rather than latching
+     * a "has history" state. Used to distinguish "no recorded history" from genuine
+     * ecological conditions without introducing new persisted state.
+     */
+    public static double computeEvidence(double activation, double memory, double fieldDepth,
+                                         double transport, double baseline) {
+        double magnitude = Math.max(0.0, activation) + Math.max(0.0, memory)
+            + Math.max(0.0, fieldDepth) + Math.max(0.0, transport) + Math.abs(baseline);
+        if (!Double.isFinite(magnitude) || magnitude <= 0.0) {
+            return 0.0;
+        }
+        return 1.0 - Math.exp(-magnitude / EVIDENCE_REFERENCE);
+    }
+
     private double clamp(double value, double min, double max) {
         return Math.max(min, Math.min(max, value));
     }
@@ -187,4 +405,10 @@ public class SubstrateState {
     public double getCapacity()       { return capacity; }
     public double getPeakActivation() { return peakActivation; }
     public double getConvergence()    { return convergence; }
+    public double getStructuralResistance() { return structuralResistance; }
+    public double getMemoryTimerSeconds() { return memoryTimerSeconds; }
+    public double getStabilityTimerSeconds() { return stabilityTimerSeconds; }
+    public double getBurstEwma() { return burstEwma; }
+    public double getActivationExposure() { return activationExposure; }
+    public double getFlowExposure() { return flowExposure; }
 }

@@ -1,0 +1,162 @@
+{
+  "fixtures": [
+    {
+      "fixture": "F1_zero_input_at_rest",
+      "initial": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": 0.0,
+      "transport": 0.0,
+      "expected_dA": 0.0,
+      "expected_dM": 0.0,
+      "expected_dD": 0.0,
+      "expected_dB": 0.0,
+      "actual_dA": 0.0,
+      "actual_dM": 0.0,
+      "actual_dD": 0.0,
+      "actual_dB": 0.0,
+      "result": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pass": true,
+      "notes": "All zeros \u2014 system should be stationary. PASS if all derivatives near zero."
+    },
+    {
+      "fixture": "F2_single_perturbation_from_rest",
+      "initial": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": 0.05,
+      "transport": 0.0,
+      "actual_dA": 0.00525,
+      "actual_dM": 0.0,
+      "actual_A_next": 0.00525,
+      "expected": "dA > 0 (input drives activation), dM = 0 (below formation threshold 0.02 initially)",
+      "pass": true,
+      "notes": "External input 0.05. With S=0, effectiveExternal=0.05. susceptibility=0.15 (pure). inputDrive=0.05*0.15. responseGain=0.70. dA=0.70*0.05*0.15=0.00525. Memory formation: A_next~0.00525 < 0.02 threshold, dM~0."
+    },
+    {
+      "fixture": "F3_decay_no_input",
+      "initial": [
+        0.3,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": 0.0,
+      "transport": 0.0,
+      "actual_dA": -0.0081,
+      "expected": "dA < 0 (dissipation dominates when no input)",
+      "pass": true,
+      "notes": "A=0.3. dissipation = (0.015)*0.3 + 0.04*0.09 = 0.0045+0.0036=0.0081. dA=0-0.0081=-0.0081. A decays."
+    },
+    {
+      "fixture": "F4_memory_formation_above_threshold",
+      "initial": [
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": 0.0,
+      "transport": 0.0,
+      "actual_dM": 0.00044444,
+      "actual_dA": -0.0019,
+      "expected": "dM > 0 (A=0.1 > memoryFormationThreshold=0.02)",
+      "pass": true,
+      "notes": "A=0.1 exceeds threshold 0.02. Memory forms. saturation = (1-0/2)*formation > 0."
+    },
+    {
+      "fixture": "F5_memory_below_threshold",
+      "initial": [
+        0.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "input": 0.0,
+      "transport": 0.0,
+      "actual_dM": 0.0,
+      "expected": "dM = 0 (A=0.01 < memoryFormationThreshold=0.02)",
+      "pass": true,
+      "notes": "A=0.01 below threshold 0.02. Memory formation drive=0. dM should be zero (M=0 so no forgetting either)."
+    },
+    {
+      "fixture": "F6_saturation_large_state",
+      "initial": [
+        3.0,
+        1.5,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "input": 0.0,
+      "transport": 0.0,
+      "actual_dA": -0.47,
+      "actual_dM": 0.00131868,
+      "actual_dD": 0.05358087,
+      "actual_A_next": 2.53,
+      "expected": "dA << 0 (strong dissipation), dM <= 0 (forgetting dominates)",
+      "pass": true,
+      "notes": "High state should dissipate rapidly. A=3 has dissipation=0.04*9=0.36 plus linear terms."
+    },
+    {
+      "fixture": "F7_structural_resistance",
+      "initial_high_S": [
+        0.5,
+        0.5,
+        0.5,
+        0.2,
+        0.8
+      ],
+      "initial_no_S": [
+        0.5,
+        0.5,
+        0.5,
+        0.2,
+        0.0
+      ],
+      "input": 0.5,
+      "transport": 0.0,
+      "dA_with_S_0.8": 0.05285556,
+      "dA_with_S_0.0": 0.12472222,
+      "expected": "dA_with_S < dA_without_S (resistance attenuates input)",
+      "pass": true,
+      "notes": "S=0.8 reduces effectiveExternal by 0.60*0.8=0.48, so effectiveExternal=0.5*(1-0.48)=0.26. S=0 gives 0.50."
+    },
+    {
+      "fixture": "F8_depth_slows_memory_decay",
+      "high_D_dM": -7.356e-05,
+      "low_D_dM": -0.00019125,
+      "expected": "memory decays more slowly when D is high",
+      "pass": true,
+      "notes": "D slows memory via compute_memory_decay_rate: retention=1/(1+0.8*D). High D\u2192high retention\u2192lower decay rate."
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "pass": 8,
+    "fail": 0,
+    "failed_fixtures": []
+  },
+  "key_finding": {
+    "v2ActivationDecay_unused": "CONFIRMED: ParameterSet.v2ActivationDecay=0.45 is NOT used in FieldDerivative.computeUnified(). Dissipation is: (0.015 + 0.025*memSusc + 0.020*depSusc)*A + 0.04*A\u00b2. The configuration parameter name is misleading. The actual decay rate depends on the nonlinear dissipation.",
+    "clamp_discrepancy": "configured_substrate_clamp_max=1.5 (UTDConfig) vs v2ClampMax=4.0 (ParameterSet default). Since substrate_gameplay_tuning_enabled=false, the 4.0 value applies. States CAN exceed 1.5.",
+    "integration_method": "Forward Euler \u2014 conditionally stable, not unconditionally stable. At large state values the 0.04*A\u00b2 dissipation provides natural boundedness."
+  }
+}

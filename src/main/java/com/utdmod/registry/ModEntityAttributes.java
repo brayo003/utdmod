@@ -12,12 +12,13 @@ public class ModEntityAttributes {
     }
 
     public static void registerTensionWraithAttributes() {
+        // Use the entity's own builder which extends HostileEntity.createHostileAttributes().
+        // HostileEntity includes GENERIC_FOLLOW_RANGE, required by MobEntity's pathfinding
+        // navigation constructor. Using LivingEntity.createLivingAttributes() omits it and
+        // causes IllegalArgumentException: Can't find attribute generic.follow_range at spawn.
         FabricDefaultAttributeRegistry.register(
             ModEntities.TENSION_WRAITH,
-            net.minecraft.entity.LivingEntity.createLivingAttributes()
-                .add(EntityAttributes.GENERIC_MAX_HEALTH, 20.0)
-                .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, 6.0)
-                .add(EntityAttributes.GENERIC_MOVEMENT_SPEED, 0.7)
+            com.utdmod.entity.TensionWraithEntity.createTensionWraithAttributes()
         );
         // Wraith attributes registered
     }

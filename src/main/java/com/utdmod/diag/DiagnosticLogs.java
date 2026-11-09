@@ -6,6 +6,7 @@ import com.utdmod.core.Region;
 import com.utdmod.core.RegionState;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateState;
+import com.utdmod.tension.TensionThresholds;
 
 import net.minecraft.util.math.ChunkPos;
 
@@ -14,9 +15,10 @@ import net.minecraft.util.math.ChunkPos;
  */
 public final class DiagnosticLogs {
 
-    private static final double T1 = 0.95;
-    private static final double T2 = 1.28;
-    private static final double T3 = 3.0;
+    // Use shared threshold definitions
+    private static final double T1 = TensionThresholds.CHUNK_STRAINED_THRESHOLD;
+    private static final double T2 = TensionThresholds.CHUNK_FRACTURED_THRESHOLD;
+    private static final double T3 = TensionThresholds.CHUNK_DECOUPLED_THRESHOLD;
     private static final boolean DEBUG_PER_CHUNK_LOGS = Boolean.getBoolean("utd.diag.perChunk");
     private static final boolean DEBUG_GLOBAL_FLOW_LOGS = Boolean.getBoolean("utd.diag.globalFlow");
 

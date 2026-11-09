@@ -18,8 +18,12 @@ import java.util.List;
 
 /**
  * Client-side Baritone actuator. The only place on the client that invokes Baritone processes.
+ *
+ * <p>This class references the Baritone API directly and must therefore only be loaded when the
+ * Baritone mod is present. It is instantiated exclusively through {@link BaritoneClientIntegration},
+ * which reflects on it so that this class is never linked on a Baritone-less client.
  */
-final class ClientBaritoneExecutor {
+final class ClientBaritoneExecutor implements ClientResearchExecutor {
   private final MinecraftClient client;
   private String currentTask = "idle";
   private boolean buildingActive;
@@ -30,7 +34,29 @@ final class ClientBaritoneExecutor {
     this.client = client;
   }
 
-  void applyObjective(
+  @Override
+  public boolean isAvailable() {
+    return baritone() != null;
+  }
+
+  @Override
+  public void mineBlocks(String blockId, int count) {
+    IBaritone baritone = baritone();
+    if (baritone == null || blockId == null || blockId.isBlank()) {
+      return;
+    }
+    currentTask = "mine";
+    buildingActive = false;
+    IMineProcess mine = baritone.getMineProcess();
+    if (count > 0) {
+      mine.mineByName(count, blockId);
+    } else {
+      mine.mineByName(blockId);
+    }
+  }
+
+  @Override
+  public void applyObjective(
       ResearchObjectiveType type,
       BlockPos target,
       int centerX,
@@ -78,7 +104,8 @@ final class ClientBaritoneExecutor {
     }
   }
 
-  void tick() {
+  @Override
+  public void tick() {
     IBaritone baritone = baritone();
     if (baritone == null) return;
     if (isIdle(baritone)) {
@@ -86,7 +113,8 @@ final class ClientBaritoneExecutor {
     }
   }
 
-  boolean isAtTarget(double tolerance) {
+  @Override
+  public boolean isAtTarget(double tolerance) {
     if (client.player == null || navTarget == BlockPos.ORIGIN) {
       return true;
     }
@@ -96,26 +124,31 @@ final class ClientBaritoneExecutor {
     return Math.sqrt(dx * dx + dz * dz) <= tolerance;
   }
 
-  boolean isIdle() {
+  @Override
+  public boolean isIdle() {
     IBaritone baritone = baritone();
     return baritone == null || isIdle(baritone);
   }
 
-  boolean isMining() {
+  @Override
+  public boolean isMining() {
     IBaritone baritone = baritone();
     return baritone != null && baritone.getMineProcess().isActive();
   }
 
-  boolean isExploring() {
+  @Override
+  public boolean isExploring() {
     IBaritone baritone = baritone();
     return baritone != null && baritone.getExploreProcess().isActive();
   }
 
-  boolean isBuilding() {
+  @Override
+  public boolean isBuilding() {
     return buildingActive;
   }
 
-  boolean isBuildComplete() {
+  @Override
+  public boolean isBuildComplete() {
     IBaritone baritone = baritone();
     if (!buildingActive || baritone == null) {
       return true;
@@ -123,7 +156,8 @@ final class ClientBaritoneExecutor {
     return !baritone.getBuilderProcess().isActive();
   }
 
-  String currentTask() {
+  @Override
+  public String currentTask() {
     return currentTask;
   }
 

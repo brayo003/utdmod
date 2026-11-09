@@ -3,19 +3,21 @@ package com.utdmod.tension;
 /**
  * Unified field derivative representation.
  * Computed synchronously from identical local state.
- * All four state variables have their time derivatives computed in parallel.
+ * All five state variables have their time derivatives computed in parallel.
  */
 public class FieldDerivative {
     public double dActivation;
     public double dMemory;
     public double dDepth;
     public double dBaseline;
+    public double dStructuralResistance;
 
     public FieldDerivative() {
         this.dActivation = 0.0;
         this.dMemory = 0.0;
         this.dDepth = 0.0;
         this.dBaseline = 0.0;
+        this.dStructuralResistance = 0.0;
     }
 
     public FieldDerivative(double dA, double dM, double dD, double dB) {
@@ -23,6 +25,15 @@ public class FieldDerivative {
         this.dMemory = dM;
         this.dDepth = dD;
         this.dBaseline = dB;
+        this.dStructuralResistance = 0.0;
+    }
+
+    public FieldDerivative(double dA, double dM, double dD, double dB, double dS) {
+        this.dActivation = dA;
+        this.dMemory = dM;
+        this.dDepth = dD;
+        this.dBaseline = dB;
+        this.dStructuralResistance = dS;
     }
 
     /**
@@ -34,25 +45,51 @@ public class FieldDerivative {
      *        the hard clamp never fires in normal operation.
      *   D  — carrying-capacity factor max(0, 1 - D/Dmax) attenuates all positive growth terms
      *        so D approaches Dmax asymptotically; decay and diffusion are unaffected.
-     *   B  — coupling inflow replaced with saturating forms x/(1+x) so A, M, D contribute
-     *        progressively less additional baseline as they grow.
+     *   B  — B_local: saturating local A/M/D drive (A weighted weakly) plus slow pull
+     *        toward B_region; self-damping; no resting-org recovery term.
+     *   S  — structural resistance: grows with organisation, damaged by large external inputs,
+     *        attenuates external input but not transport.
      */
-    public static FieldDerivative computeUnified(double A, double M, double D, double B,
+    public static FieldDerivative computeUnified(double A, double M, double D, double B, double S,
                                                   SpatialStencil stencil,
                                                   double external, double transport,
                                                   ParameterSet parameters) {
+        return computeUnified(A, M, D, B, S, stencil, external, transport, parameters,
+            FieldStepContext.fullyQualified().withImpulse(external));
+    }
+
+    /**
+     * Canonical unified field derivative with sustained-Memory / S-stability context.
+     *
+     * {@code ctx.memoryFormationGate} must come from a sustained above-threshold timer;
+     * a single threshold crossing with gate=0 must not form Memory.
+     */
+    public static FieldDerivative computeUnified(double A, double M, double D, double B, double S,
+                                                  SpatialStencil stencil,
+                                                  double external, double transport,
+                                                  ParameterSet parameters,
+                                                  FieldStepContext ctx) {
+        if (ctx == null) {
+            ctx = FieldStepContext.fullyQualified().withImpulse(external);
+        }
+
+        // ---- Apply structural resistance attenuation to external input only ----
+        double effectiveExternal = external * (1.0 - parameters.sResistanceRho * S);
+
         // ---- Shared susceptibility terms (unchanged) ----
         double memorySusceptibility  = M / (1.0 + M);
         double depthSusceptibility   = D / (1.0 + D);
         double baselineSusceptibility = B / (1.0 + B);
 
-        // ---- Activation (A) — unchanged ----
+        // ---- Activation (A) — unchanged except uses effectiveExternal ----
         double diffusionA   = parameters.v3DepthTransportGain * stencil.activationLaplacian;
+        double aspectGate = ctx.aspectExposure / (1.0 + ctx.aspectExposure);
         double susceptibility = 0.15
                 + 0.35 * memorySusceptibility
                 + 0.20 * depthSusceptibility
-                + 0.20 * baselineSusceptibility;
-        double inputDrive    = external * susceptibility;
+                + 0.20 * baselineSusceptibility
+                + parameters.aspectSusceptibilityGain * aspectGate;
+        double inputDrive    = effectiveExternal * susceptibility;
         double transportDrive = transport + 0.35 * diffusionA;
         double responseGain  = 0.70 + 0.20 * memorySusceptibility + 0.15 * depthSusceptibility;
         double dissipation   = (0.015 + 0.025 * memorySusceptibility + 0.020 * depthSusceptibility)
@@ -62,18 +99,18 @@ public class FieldDerivative {
                 + 0.75 * transportDrive
                 - dissipation;
 
-        // ---- Memory (M) — logistic saturation unchanged; v2ClampMax > memoryMaximum ----
+        // ---- Memory (M) — sustained-exposure gate × logistic saturation ----
         double activationPeakStrength = Math.max(0.0, -stencil.activationLaplacian)
                 / (0.1 + Math.abs(stencil.activationLaplacian));
         double formation  = computeMemoryFormation(A, B, D, parameters)
-                * (0.30 + 0.70 * activationPeakStrength);
+                * (0.30 + 0.70 * activationPeakStrength)
+                * ctx.memoryFormationGate;
         double saturation = (1.0 - (M / Math.max(1e-6, parameters.memoryMaximum))) * formation;
         double activityForgettingFactor = 2.0 + 3.0 * (1.0 - Math.min(1.0, Math.max(0.0, A)));
-        double forgetting = -0.4 * computeMemoryDecayRate(D, parameters) * M * activityForgettingFactor;
+        double decayShapeFactor = 0.3 + 0.7 * (1.0 - Math.pow(M / Math.max(1e-6, parameters.memoryMaximum), 2));
+        double forgetting = -0.4 * computeMemoryDecayRate(D, parameters) * M * activityForgettingFactor * decayShapeFactor;
 
         // Spatial sharpening should only occur while activation is present.
-        // When A -> 0 the sharpening process stops, allowing diffusion and
-        // forgetting to relax the memory field back toward zero.
         double activityGateForSpatialM = A / (1.0 + A);
 
         double antiDiffusion =
@@ -81,20 +118,15 @@ public class FieldDerivative {
                 * activityGateForSpatialM
                 * stencil.memoryLaplacian;
 
-        // Leave ordinary diffusion UNCHANGED.
-        // Diffusion should continue smoothing spatial memory gradients even
-        // after activation has ceased.
         double diffusionM =
                 0.25 * parameters.memoryDiffusionGain
                 * stencil.memoryLaplacian;
 
         double dM = saturation + forgetting + antiDiffusion + diffusionM;
 
-        // ---- Field Depth (D) — memory-dependent carrying capacity ----
-        // dynamicDmax = depthMaximum + depthCapacityFromMemory * memoryGate
-        // When M=0: dynamicDmax = depthMaximum (original behaviour preserved).
-        // As M increases: dynamicDmax grows smoothly, allowing deeper consolidation
-        // in regions with perturbation history. Hard clamp (v2ClampMax) is unaffected.
+        // ---- Field Depth (D) — explicit slow ledger + spatial modifiers ----
+        // L_D from filtered Activation, Memory, absolute flow, organization, baseline.
+        // Capacity attenuates positive ledger growth only; it must not clamp existing D downward.
         double organization  = computeFieldOrganization(A, B, D, stencil, external, transport);
         double erosion       = computeFieldErosion(A, B, D, stencil, external, transport);
         double activityGate  = A / (1.0 + A);
@@ -102,43 +134,74 @@ public class FieldDerivative {
         double dynamicDmax   = parameters.depthMaximum
                              + parameters.depthCapacityFromMemory * memoryGate;
         double growthFactor  = Math.max(0.0, 1.0 - D / Math.max(1e-6, dynamicDmax));
-        double depthGrowth   = organization * activityGate
-                             * (parameters.v3FieldDepthGain + parameters.depthGrowthGain)
-                             * growthFactor;
-        // Coupling row 2 positive terms also attenuated by growthFactor.
-        // B contributes to D only when there is evidence of recent perturbation.
-        // baselinePersistence blends current activity (activityGate) with recent-activity
-        // memory (memoryGate), so idle chunks (A=0, M=0) receive zero B→D inflow and D
-        // decays to zero, while post-activity consolidation continues until M fades.
-        // memoryGate already computed above for dynamicDmax; reuse here.
         double baselinePersistence = 0.2 * activityGate + 0.8 * memoryGate;
-        double couplingD     = 0.04 * (A / (1.0 + A)) * growthFactor
-                             + 0.02 * (M / (1.0 + M)) * growthFactor
-                             - 0.008 * D
-                             + 0.01  * (B / (1.0 + B)) * baselinePersistence * growthFactor;
-        double depthDecay    = parameters.v3FieldDepthDecay * D
-                             + parameters.depthErosionGain * erosion;
+
+        double aExp = ctx.activationExposure;
+        double fExp = ctx.flowExposure;
+        double aExpSat = aExp / (1.0 + aExp);
+        double flowNorm = fExp / (fExp + 0.002);
+        double flowSat = flowNorm / (1.0 + flowNorm);
+
+        double aspectSat = ctx.aspectExposure / (1.0 + ctx.aspectExposure);
+        double ledger = parameters.depthLedgerActivationGain * aExpSat
+                + parameters.depthLedgerMemoryGain * memoryGate
+                + parameters.depthLedgerFlowGain * flowSat
+                + parameters.depthLedgerAspectGain * aspectSat
+                + parameters.depthLedgerOrganizationGain * organization * activityGate
+                + parameters.depthLedgerBaselineGain
+                    * (ctx.regionalBaselineTarget / (1.0 + ctx.regionalBaselineTarget))
+                    * baselinePersistence;
+
+        // Erosion scales with existing Depth so empty cells are not scarred by disorder alone.
+        double depthDecay = parameters.v3FieldDepthDecay * D
+                + parameters.depthSelfDamping * D
+                + parameters.depthErosionGain * erosion * (D / (0.25 + D));
         double depthDiffusion = parameters.v3FieldDepthDiffusionGain * stencil.depthLaplacian;
-        double dD = couplingD
-                + depthGrowth
+        double dD = ledger * growthFactor
                 - depthDecay
                 + depthDiffusion;
 
-        // ---- Baseline (B) — saturating coupling inflow ----
-        // Linear coupling 0.05·A + 0.02·M + 0.01·D replaced with x/(1+x) forms so that
-        // large A, M, D contribute progressively less additional baseline.
-        // The negative self-coupling (-0.03·B) and resting recovery are unchanged.
-        double baselineCouplingIn = 0.05 * (A / (1.0 + A))
-                                  + 0.02 * (M / (1.0 + M))
-                                  + 0.01 * (D / (1.0 + D));
-        double decayB          = -parameters.v2BaselineRelaxation * B;
-        double restingRecovery = parameters.v2BaselineResting * (1.0 - B);
-        double dB = baselineCouplingIn
-                - 0.03 * B
-                + decayB
-                + restingRecovery;
+        // ---- Baseline (B_local) — local drive + slow pull toward B_region ----
+        // Regional target excludes transient A (see RegionalBaseline). Feedback into A/M
+        // remains weak via existing susceptibility terms.
+        double localDrive = parameters.baselineLocalDriveGain * (
+                parameters.baselineLocalActivationWeight * (A / (1.0 + A))
+                + parameters.baselineLocalMemoryWeight * (M / (1.0 + M))
+                + parameters.baselineLocalDepthWeight * (D / (1.0 + D)));
+        double regionalPull = (ctx.regionalBaselineTarget - B) * parameters.baselineRegionalPullRate;
+        double decayB = -parameters.v2BaselineRelaxation * B
+                - parameters.baselineSelfDamping * B;
+        double dB = localDrive + regionalPull + decayB;
 
-        return new FieldDerivative(dA, dM, dD, dB);
+        // ---- Structural Resistance (S) — contract: neutral at sNeutral ----
+        // Impulse + burst-rate damage; elevated build only with stability gate + current A;
+        // passive recenter toward neutral (not toward 1.0). M/D alone cannot raise S above neutral.
+        double organisation = Math.min(M / (1.0 + M), D / (1.0 + D));
+        double impulse = ctx.discreteImpulse;
+        double impulseExcess = Math.max(0.0, impulse - parameters.sImpulseThreshold);
+        double impulseLoss = parameters.sImpulseGain * impulseExcess * impulseExcess;
+        double burstExcess = Math.max(0.0, ctx.burstEwma - parameters.sBurstRateThreshold);
+        double rateLoss = parameters.sBurstGain * burstExcess * burstExcess;
+        double organizationBuild = parameters.sBuildGain
+                * organisation
+                * ctx.stabilityFormationGate
+                * ctx.coherenceGate
+                * (1.0 - S);
+        double recenter = -(S - parameters.sNeutral) * parameters.sRecenterRate;
+        double dS = organizationBuild + recenter - impulseLoss - rateLoss;
+
+        return new FieldDerivative(dA, dM, dD, dB, dS);
+    }
+
+    /**
+     * Backward-compatible overload for callers not yet providing structuralResistance.
+     * Defaults S to neutral (no elevated resistance, no full compromise).
+     */
+    public static FieldDerivative computeUnified(double A, double M, double D, double B,
+                                                  SpatialStencil stencil,
+                                                  double external, double transport,
+                                                  ParameterSet parameters) {
+        return computeUnified(A, M, D, B, parameters.sNeutral, stencil, external, transport, parameters);
     }
 
     static double computeFieldOrganization(double activation, double baseline, double depth,
