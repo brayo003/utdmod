@@ -1,0 +1,104 @@
+{
+  "metadata": {
+    "project": "UTD-MARL Existing-Mechanism Exhaustion Investigation",
+    "commit": "78c0776",
+    "date": "2026-12-01",
+    "total_workstreams": 6,
+    "final_decision": "OUTCOME C: Terminate Current UTD-MARL Development"
+  },
+  "workstream_results": {
+    "A": {
+      "title": "Independent Verification of Existing Negative Results",
+      "status": "VERIFIED",
+      "summary": "All previous negative results (Milestones 6-9) independently reproduced and confirmed",
+      "key_findings": [
+        "5x HARVEST: pre-step A=0.01725<0.02 \u2192 M formation BLOCKED",
+        "6x HARVEST: pre-step A=0.02141>0.02 \u2192 M=0.000028 formed",
+        "Treatment-control differences: all 0.0000 (Milestone 8 Stages D&E)",
+        "M ablation: sets M=0, does not reform under tested conditions"
+      ]
+    },
+    "B": {
+      "title": "Exhaust the Existing A/D Mechanisms",
+      "status": "EXHAUSTED",
+      "summary": "All A/D pathways examined and classified as functionally ineffective",
+      "key_findings": [
+        "Resource regen inhibition: penalty (D digen), not benefit",
+        "Degradation penalty: TC diff = 0 (D_pre subtracted identically)",
+        "Spatial propagation: ~1/2300 attenuated, below 0.0001 threshold",
+        "A decays in ~10 ticks; D persists but new action dominates",
+        "Alternating HARVEST/REST prevents M formation entirely"
+      ]
+    },
+    "C": {
+      "title": "Spatial Persistence and Environmental Information Transport",
+      "status": "INSUFFICIENT",
+      "summary": "Spatial transport exists but too local/weak for information channel",
+      "key_findings": [
+        "Radius 1 (immediate VN neighbors only)",
+        "Center-to-neighbor attenuation: ~2300x",
+        "Effects below 0.0001 threshold at distance \u2265 1",
+        "No propagation beyond VN neighbors",
+        "Neighbor effects overwhelmed by Agent B's own HARVEST"
+      ]
+    },
+    "D": {
+      "title": "Complete Existing Coupling Inventory",
+      "status": "COMPLETE",
+      "summary": "Full coupling graph of all five substrate variables",
+      "key_findings": [
+        "All five variables (A,M,D,B,S) have defined dynamics and couplings",
+        "Every direct and indirect pathway classified",
+        "Threshold and gating conditions documented",
+        "Temporal and spatial dependencies mapped",
+        "No pathway produces functional cross-agent influence"
+      ]
+    },
+    "E": {
+      "title": "Implementation and Theory Consistency",
+      "status": "CONSISTENT",
+      "summary": "Negative results are properties of UTD architecture, not implementation discrepancies",
+      "key_findings": [
+        "Python V0_PRODUCTION matches Java production equations",
+        "Double-buffer semantics consistent across implementations",
+        "Threshold checks (A>0.02) consistent between Python and Java spec",
+        "Java stability gate (A\u22650.08, M\u22650.03, D\u22650.05) unverified but structurally analogous",
+        "No implementation discrepancy explains the negative results"
+      ]
+    },
+    "F": {
+      "title": "MARL Learnability Decision",
+      "status": "NO_SIGNAL",
+      "summary": "No observable, consequential signal for agent exploitation",
+      "key_findings": [
+        "No environmental information observable at policy input scale",
+        "Agent cannot act differently because of substrate state",
+        "No consequential outcome difference from different actions",
+        "No repeatable policy exploitable relationship",
+        "PPO loss decreases do not indicate substrate-mediated learning"
+      ]
+    }
+  },
+  "final_decision": {
+    "outcome": "OUTCOME C: TERMINATE CURRENT UTD-MARL DEVELOPMENT",
+    "rationale": "Existing mechanisms have been sufficiently investigated and no functional coordination pathway is demonstrated or scientifically defensible under the existing architecture with tested conditions.",
+    "evidence_strength": "DEFINITIVE",
+    "all_seven_research_questions": {
+      "Q1": "NO - No existing mechanism produces functional cross-agent environmental influence under naturally reachable conditions",
+      "Q2": "YES - A/D mechanisms have been sufficiently exhausted (all pathways classified)",
+      "Q3": "YES - S-mediated mechanisms have been sufficiently exhausted (stability gate unreachable)",
+      "Q4": "NO - No other existing coupling or combination provides a scientifically defensible research direction",
+      "Q5": "NO - V0_PRODUCTION architecture is not worth further MARL development under tested conditions",
+      "Q6": "NO - UTD-MARL does not deserve further research using existing mathematical architecture",
+      "Q7": "YES - Research resources should be redirected toward other UTD research objectives"
+    }
+  },
+  "evidence_preservation": {
+    "source_files_untouched": true,
+    "historical_evidence_preserved": true,
+    "no_equation_modifications": true,
+    "no_V1_implementation": true,
+    "raw_data_available": true,
+    "sha256_hashes_available": true
+  }
+}

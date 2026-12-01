@@ -1,0 +1,52 @@
+VARIANT: V0_PRODUCTION
+============================================================
+
+PARAMETERS
+  memoryFormationThreshold : 0.02
+  memoryDecayRate          : 0.0002
+  depthDecay               : 2e-05
+  depthSelfDamping         : 0.0001
+  sResistanceRho           : 0.6
+  sGrowthTimescale         : 2000.0
+  sDamageTimescale         : 50.0
+  sDamageThreshold         : 0.05
+  sDecayRate               : 5e-05
+  sBuildGain               : 0.0015
+  sImpulseThreshold        : 0.06
+  sImpulseGain             : 12.0
+  sBurstGain               : 1.5
+  sBurstRateThreshold      : 0.04
+  retention law            : V0_PRODUCTION
+
+PEAK VALUES (all phases)
+  peak A  : 0.00441000
+  peak M  : 0.00000000
+  peak D  : 0.02032745
+  peak B  : 0.01303857
+  peak S  : 0.02490142
+
+FINAL VALUES (tick 5500)
+  final A  : 0.00000000
+  final M  : 0.00000000
+  final D  : 0.01167833
+  final B  : 0.00757020
+  final S  : 0.02490142
+
+CONVERGENCE (< 1e-6 at end)
+  A converged : YES
+  M converged : YES
+  D converged : NO — DIVERGED
+  B converged : NO — DIVERGED
+  S converged : NO — DIVERGED
+
+HALF-LIVES (probe phase)
+  A half-life : 45 ticks (2.2 seconds at 20TPS)
+  M half-life : 0 ticks (0.0 seconds at 20TPS)
+  D half-life : NOT REACHED within probe window
+  B half-life : NOT REACHED within probe window
+
+CORRECTNESS CHECK
+  First impulse ΔA : 0.004410  (predicted 0.00441, ratio 1.000)
+  → PASS: within 20% of clean-state prediction
+
+Simulation time: 0.0 ms

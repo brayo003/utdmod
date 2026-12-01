@@ -1,0 +1,35 @@
+{
+  "M_formation": {
+    "equation": "activationDrive=max(0,A-0.02); formation if drive>0",
+    "strictly_greater": true,
+    "threshold": 0.02,
+    "uses": "pre-transition A"
+  },
+  "agent_timing": "PettingZoo parallel; both agents act same env step; shared chunk state after swap",
+  "authority_for_experiment": "Python V0_PRODUCTION (MARL freeze)",
+  "commit": "78c0776fe36ce736ce27bc8e64c326c9a2dda605",
+  "files": {
+    "utd_marl_env.py": {
+      "functions": {
+        "UTDParallelEnv.step": "actions \u2192 external_input \u2192 _step_substrate \u2192 rewards \u2192 obs",
+        "_apply_actions_resources": "HARVEST adds impulse 0.042; REST no-op",
+        "_compute_rewards_after_substrate": "resource/degradation/survival/recovery",
+        "_get_obs": "local 6 + neighbors 24 + pos 2",
+        "_step_substrate": "transport then step() then clamp/swap"
+      },
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/utd_marl_env.py",
+      "sha256": "7b62e58f787bfe7af6bbba284611c964b6ba7eac0a4a8536465a88dac1734f5b"
+    },
+    "utd_substrate_sim.py": {
+      "functions": {
+        "make_params": "variant V0_PRODUCTION",
+        "step": "L208-338 M formation uses pre-step A vs threshold 0.02"
+      },
+      "path": "/home/lenovo/Git/new_world/simulation_lab/utd_substrate_sim.py",
+      "sha256": "208a99802bfb9f2f5dcd8645d8be97fdcc535816edba614c66c2a3ae6d12fa3f"
+    }
+  },
+  "java_limitation": "Java SubstrateState.applyUnifiedFieldStep multiplies formation by memoryFormationGate requiring ~10s qualification + 5s ramp at A>=0.02. Python V0_PRODUCTION step() has no timer/gate; formation is immediate when pre-step A > 0.02. This experiment verifies the frozen MARL pipeline, not Minecraft/Java runtime.",
+  "java_production_executed": false,
+  "shared_substrate": true
+}

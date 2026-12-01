@@ -1,0 +1,35 @@
+{
+  "m_causal_influence_detail": {
+    "exposure_TC_non_M": {
+      "A": 0.0,
+      "B": 0.0,
+      "D": 0.0,
+      "S": 0.0,
+      "resource": 0.0
+    },
+    "exposure_TC_treatment_vs_ablation": {
+      "A": 0.0,
+      "B": 0.0,
+      "D": 0.0,
+      "M": 0.0007179942331276834,
+      "S": 0.0,
+      "resource": 0.0
+    },
+    "non_m_exposure_effect": false,
+    "obs_effect_non_m": false,
+    "reward_effect": false,
+    "transition_effect": false
+  },
+  "note": "Classifier in run_decisive_m_experiment.py now applies ablation criterion 5 with legacy floor 1e-4.",
+  "outcome": "D",
+  "outcome_text": "Agent B is influenced, but M is not causal",
+  "research_answers": {
+    "1_forms_M_after_six": true,
+    "2_M_persists_after_A_stops": true,
+    "3_B_encounters_resulting_state": true,
+    "4_B_outcome_measurably_changes": true,
+    "5_effect_specifically_depends_on_M": false,
+    "6_functional_cross_agent_environmental_memory": false,
+    "7_next_research_decision": "The failed causal link is M\u2192consequence coupling under Agent B interaction, not M formation. Treatment\u2013control differences (6 vs 5 harvest) are explained by non-M confounds (A/D/B/resource); M-ablation leaves those differences intact. Do not attribute cross-agent effects to M; do not launch a learning experiment on this pathway."
+  }
+}
