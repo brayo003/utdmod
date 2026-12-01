@@ -35,7 +35,12 @@ public final class HarnessAnalysis {
     out.put("completion_reason", record.metadata.completionReason);
     out.put("intervention_completion", interventionCompletion(record));
     out.put("missing_observations", missingObservations(record));
-    out.put("intervention_vs_control", interventionVsControl(record));
+    // A5: explicit coverage classification before any comparison is reported.
+    // A missing control or baseline must not silently produce a zero-valued comparison.
+    ExperimentClassification classification = classify(record);
+    out.put("experiment_classification", classification.label);
+    out.put("classification_reasons", classification.reasons);
+    out.put("intervention_vs_control", interventionVsControl(record, classification));
     out.put("spatial_response", spatialResponse(record));
     out.put("recovery", recovery(record));
     out.put("note", "Observed differences are descriptive only; they are not causal proof.");
@@ -43,6 +48,125 @@ public final class HarnessAnalysis {
     group.add(record);
     out.put("reproducibility", reproducibility(group));
     return out;
+  }
+
+  // -----------------------------------------------------------------------
+  // A5 — Experiment classification
+  // -----------------------------------------------------------------------
+
+  /**
+   * Experiment classification labels. These distinguish the five outcomes that were previously
+   * collapsed into a single boolean or left implicit.
+   */
+  public enum ClassificationLabel {
+    /** Target and control both have valid baseline and intervention observations. */
+    VALID_CONTROLLED,
+    /** Intervention completed and target observed, but no valid control observations exist. */
+    INCOMPLETE_MISSING_CONTROL,
+    /** No valid baseline observations for the target chunk. */
+    INCOMPLETE_MISSING_BASELINE,
+    /** No valid target chunk observations at all. */
+    INCOMPLETE_MISSING_TARGET,
+    /**
+     * Observations exist but are insufficient to draw a comparison (e.g. single phase only,
+     * or chunk identity / timestamp inconsistency).
+     */
+    INCONCLUSIVE,
+    /** The intervention itself did not complete (NOT_EXECUTED, FAILED, CANCELLED). */
+    FAILED_INTERVENTION,
+  }
+
+  /** Immutable classification result with label and human-readable reasons. */
+  public static final class ExperimentClassification {
+    public final ClassificationLabel label;
+    public final List<String> reasons;
+
+    ExperimentClassification(ClassificationLabel label, List<String> reasons) {
+      this.label = label;
+      this.reasons = List.copyOf(reasons);
+    }
+  }
+
+  /**
+   * Classifies the experiment based on actual observation coverage.
+   *
+   * <p>A5-remediation: previously a missing control or baseline silently produced null values in
+   * the comparison output with no gate preventing callers from treating those nulls as measured
+   * zeros.  This method makes the coverage state explicit so downstream consumers can distinguish:
+   * <ul>
+   *   <li>Completed intervention.
+   *   <li>Valid observation.
+   *   <li>Valid controlled experiment (requires target + control baseline + intervention coverage).
+   *   <li>Inconclusive experiment.
+   *   <li>Failed intervention.
+   * </ul>
+   */
+  public static ExperimentClassification classify(HarnessRecord record) {
+    List<String> reasons = new ArrayList<>();
+
+    // 1. Intervention outcome
+    HarnessInterventionOutcome o = record.outcome;
+    if (o != null && (o.status == HarnessInterventionOutcome.Status.NOT_EXECUTED
+        || o.status == HarnessInterventionOutcome.Status.FAILED
+        || o.status == HarnessInterventionOutcome.Status.CANCELLED)) {
+      reasons.add("intervention status=" + o.status.name());
+      return new ExperimentClassification(ClassificationLabel.FAILED_INTERVENTION, reasons);
+    }
+
+    // 2. Target chunk baseline coverage
+    boolean hasTargetBaseline = hasValidObservations(record, "target", "BASELINE");
+    if (!hasTargetBaseline) {
+      reasons.add("no valid BASELINE observations for target chunk");
+      // Check if there are any target observations at all
+      boolean hasAnyTarget = hasValidObservations(record, "target", null);
+      if (!hasAnyTarget) {
+        return new ExperimentClassification(ClassificationLabel.INCOMPLETE_MISSING_TARGET, reasons);
+      }
+      return new ExperimentClassification(ClassificationLabel.INCOMPLETE_MISSING_BASELINE, reasons);
+    }
+
+    // 3. Target chunk intervention/observation coverage
+    boolean hasTargetIntervention = hasValidObservations(record, "target", "INTERVENTION")
+        || hasValidObservations(record, "target", "OBSERVATION");
+    if (!hasTargetIntervention) {
+      reasons.add("no valid INTERVENTION or OBSERVATION phase observations for target chunk");
+      return new ExperimentClassification(ClassificationLabel.INCONCLUSIVE, reasons);
+    }
+
+    // 4. Control chunk coverage
+    boolean hasControlChunks = !record.metadata.controlChunks.isEmpty();
+    boolean hasControlBaseline = hasValidObservations(record, "control", "BASELINE");
+    boolean hasControlIntervention = hasValidObservations(record, "control", "INTERVENTION")
+        || hasValidObservations(record, "control", "OBSERVATION");
+
+    if (!hasControlChunks) {
+      reasons.add("no control chunks configured — experiment has no comparison design");
+      return new ExperimentClassification(ClassificationLabel.INCOMPLETE_MISSING_CONTROL, reasons);
+    }
+    if (!hasControlBaseline) {
+      reasons.add("no valid BASELINE observations for control chunk");
+      return new ExperimentClassification(ClassificationLabel.INCOMPLETE_MISSING_CONTROL, reasons);
+    }
+    if (!hasControlIntervention) {
+      reasons.add("no valid INTERVENTION/OBSERVATION observations for control chunk");
+      return new ExperimentClassification(ClassificationLabel.INCOMPLETE_MISSING_CONTROL, reasons);
+    }
+
+    // 5. All coverage gates passed
+    reasons.add("target and control have valid baseline and intervention observations");
+    return new ExperimentClassification(ClassificationLabel.VALID_CONTROLLED, reasons);
+  }
+
+  /** Returns true if the record has at least one valid observation for the given role and phase.
+   *  Pass {@code null} for phase to check any phase. */
+  private static boolean hasValidObservations(HarnessRecord record, String role, String phase) {
+    for (HarnessObservation obs : record.observations) {
+      if (!obs.valid) continue;
+      if (!obs.role.equals(role)) continue;
+      if (phase != null && !obs.phase.equals(phase)) continue;
+      return true;
+    }
+    return false;
   }
 
   private static Map<String, Object> interventionCompletion(HarnessRecord record) {
@@ -100,8 +224,24 @@ public final class HarnessAnalysis {
     return m;
   }
 
-  private static Map<String, Object> interventionVsControl(HarnessRecord record) {
+  private static Map<String, Object> interventionVsControl(HarnessRecord record,
+                                                            ExperimentClassification classification) {
     Map<String, Object> m = new LinkedHashMap<>();
+    // A5: only produce a comparison when coverage is sufficient.
+    // A missing control or baseline must not produce a zero-valued comparison.
+    if (classification.label != ClassificationLabel.VALID_CONTROLLED) {
+      m.put("comparison_valid", false);
+      m.put("comparison_suppressed_reason",
+          "experiment_classification=" + classification.label.name()
+              + ": " + String.join("; ", classification.reasons));
+      m.put("target_mean_peak_activation", null);
+      m.put("control_mean_peak_activation", null);
+      m.put("target_mean_delta_activation", null);
+      m.put("control_mean_delta_activation", null);
+      m.put("observed_delta_difference", null);
+      return m;
+    }
+    m.put("comparison_valid", true);
     Double targetPeak = meanPeakActivation(record, "target");
     Double controlPeak = meanPeakActivation(record, "control");
     Double targetDelta = meanDeltaActivation(record, "target");

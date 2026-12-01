@@ -24,8 +24,10 @@ class Params:
     memoryDiffusionGain         = 0.002
     memoryDepthRetentionGain    = 0.8
     memoryDecayRate             = 0.001
-    v2ClampMax                  = 1.5   # NOTE: default is 4.0 in ParameterSet but run3/4 had 1.5
-    # NOTE: run_start config says substrate_clamp_max=1.5, overriding the hardcoded default of 4.0
+    v2ClampMax                  = 4.0   # Actual runtime default (ParameterSet constructor).
+    # EVIDENCE: run3/4 telemetry contains activation=3.24 (impossible if clamp were 1.5).
+    # run_start config shows substrate_clamp_max=1.5 but substrateGameplayTuningEnabled=false
+    # so applyConfigOverrides() was never called; the constructor default of 4.0 was used.
     v3DepthTransportGain        = 0.20
     v3FieldDepthEffectK         = 0.1   # memoryDepthEffectK alias
     v3FieldDepthGain            = 0.005
@@ -215,7 +217,7 @@ def test_memory_decay_rate_high_depth():
     assert abs(r - expected) < 1e-15, f"Expected {expected:.12f}, got {r:.12f}"
 
 def test_euler_clamp():
-    """Hard clamp at v2ClampMax=1.5 prevents exceeding bound."""
+    """Hard clamp at v2ClampMax=4.0 (actual runtime default) prevents exceeding bound."""
     # Use huge external to drive A past clamp
     stencil = zero_stencil()
     A2, M2, D2, B2, *_ = euler_step(1.4, 1.3, 1.2, 0.8, stencil, 100.0, 0.0)
@@ -459,8 +461,9 @@ def test_tension_thresholds():
     Since T_max=1.0 < T2=1.28 < T3=3.0, both T2 and T3 are mathematically
     unreachable regardless of substrate values.
     
-    With v2ClampMax=1.5 (run3/4 config), practical T_max = T(1.5,1.5,1.5) = 0.6.
-    This means T1=0.95 is also unreachable in practice under these runs.
+    With v2ClampMax=4.0 (actual runtime default, proven by telemetry activation=3.24),
+    practical T_max = T(4.0,4.0,4.0) = 0.80.
+    This means T1=0.95 is also unreachable in practice under the recorded runs.
     
     T1 is theoretically reachable only when A,M,D ≈ 19 (each x/(1+x)≈0.95),
     which requires v2ClampMax ≥ 19.
@@ -479,17 +482,17 @@ def test_tension_thresholds():
     print(f"    T2 ({T2}) > T_max ({T_max:.4f}) → UNREACHABLE by formula")
     print(f"    T3 ({T3}) > T_max ({T_max:.4f}) → UNREACHABLE by formula")
     
-    # At run3/4 v2ClampMax=1.5
-    A = M = D = 1.5
+    # At actual runtime v2ClampMax=4.0 (proven by telemetry)
+    A = M = D = 4.0
     T_clamped = compute_local_tension(A, M, D)
-    print(f"\n    With v2ClampMax=1.5 (run3/4): T(1.5,1.5,1.5) = {T_clamped:.6f}")
+    print(f"\n    With v2ClampMax=4.0 (actual runtime): T(4.0,4.0,4.0) = {T_clamped:.6f}")
     print(f"      T1 ({T1}) reachable: {T_clamped >= T1}")
-    print(f"      → T1 is also unreachable under run3/4 clamp configuration")
+    print(f"      → T1 is also unreachable under runtime clamp=4.0 (T_max_practical=0.80)")
     
     # What A,M,D values achieve T1?
     # x/(1+x) = 0.95 → x = 19.0
     print(f"\n    For T=T1=0.95: need each x/(1+x) ≈ 0.95 → x ≈ 19.0")
-    print(f"    Requires v2ClampMax ≥ 19 (run3/4 had clampMax=1.5 → T_max_practical=0.6)")
+    print(f"    Requires v2ClampMax ≥ 19 (runtime had clampMax=4.0 → T_max_practical=0.80)")
     
     T_at_19 = compute_local_tension(19.0, 19.0, 19.0)
     print(f"    T(19,19,19) = {T_at_19:.6f}  (confirms T1 reachable only at x≈19)")
@@ -502,12 +505,12 @@ def test_tension_thresholds():
     assert T_max == 1.0, f"T_max should be 1.0, got {T_max}"
     assert T_max < T2, f"T2={T2} should be unreachable (T_max={T_max})"
     assert T_max < T3, f"T3={T3} should be unreachable (T_max={T_max})"
-    assert T_clamped < T1, f"At clampMax=1.5, T({T_clamped:.4f}) should not reach T1={T1}"
+    assert T_clamped < T1, f"At clampMax=4.0, T({T_clamped:.4f}) should not reach T1={T1}"
     assert abs(T_at_19 - T1) < 1e-9, f"T1 achievable at x=19 — T_at_19={T_at_19:.8f}"
     
     print(f"\n    FINDING: T2=1.28 and T3=3.0 are PERMANENTLY unreachable.")
     print(f"    T1=0.95 is theoretically reachable but requires x/(1+x)=0.95 → x≈19 for all state vars.")
-    print(f"    Under run3/4 config (clampMax=1.5), T_max_practical=0.6 → all three thresholds unreachable.")
+    print(f"    Under runtime clamp=4.0, T_max_practical=0.80 → all three original thresholds unreachable.")
     print(f"    CHUNKSTATE transitions to STRAINED, FRACTURED, DECOUPLED cannot occur in any tested run.")
 
 # ============================================================
@@ -668,7 +671,7 @@ TESTS = [
 if __name__ == "__main__":
     print("=" * 70)
     print("UTD AUDIT TEST SUITE — Memory, Tension, Resource, TensionManager")
-    print("Parameters: exact ParameterSet defaults, v2ClampMax=1.5 (run3/4 config)")
+    print("Parameters: exact ParameterSet defaults, v2ClampMax=4.0 (actual runtime, proven by telemetry)")
     print("=" * 70)
     
     passed = 0

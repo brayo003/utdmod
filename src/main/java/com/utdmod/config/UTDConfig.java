@@ -38,6 +38,19 @@ public class UTDConfig {
     // SubstrateState.computeReadiness to enable combined readiness.
     public static double substrateFieldDepthReadinessScale = 1.0;
 
+    /**
+     * AWE-3 direct ecological reinforcement of Structural Resistance (S). Disabled by default.
+     * This flag is independent of {@link #substrateGameplayTuningEnabled}: enabling it does not
+     * activate the other gameplay overrides.
+     */
+    public static boolean substrateEcologicalStructuralResistanceEnabled = false;
+
+    /**
+     * Per-integration-step gain for the ecological S contribution. Safe documented range
+     * {@code [0, 0.01]}; default 0.0002. Non-finite or negative values are treated as zero.
+     */
+    public static double substrateEcologicalStructuralResistanceGain = 0.0002;
+
     // Modal substrate configuration
     public static boolean modalEnabled = false;
     public static double modalExtractiveDecayRate = 0.001;  // half-life ~3 min at 20 TPS
@@ -55,4 +68,24 @@ public class UTDConfig {
      * I/O failures never abort field simulation.
      */
     public static boolean semanticTelemetryPersist = false;
+
+    /**
+     * Opt-in causal-mutation attribution buffer ({@link com.utdmod.experiment.CausalMutationTelemetry}).
+     * When enabled, every UTD-owned world mutation (and its causal stages: mining history, policy
+     * evaluation) is attributed to a subsystem/class/method with previous and resulting block states.
+     */
+    public static boolean causalTelemetryEnabled = false;
+
+    /**
+     * When true (and {@link #causalTelemetryEnabled}), append attribution records to
+     * {@code utd_logs/causal_mutations/<session>/mutations.jsonl}. Default false.
+     * I/O failures never change simulation behaviour.
+     */
+    public static boolean causalTelemetryPersist = false;
+
+    /**
+     * Free-text experiment identifier stamped into the causal session metadata
+     * ({@code session.json}) so a telemetry bundle can be tied to a named experiment.
+     */
+    public static String causalExperimentId = "";
 }

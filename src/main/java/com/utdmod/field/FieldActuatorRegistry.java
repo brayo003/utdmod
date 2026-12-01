@@ -54,6 +54,14 @@ public final class FieldActuatorRegistry {
             interpretation.primaryIntent != null ? interpretation.primaryIntent.type.name() : "ambient",
             System.nanoTime() - startNs,
             outcome);
+        if (outcome != ActuatorOutcome.THRESHOLD_NOT_MET && outcome != ActuatorOutcome.UNKNOWN) {
+          com.utdmod.api.UTDEventProvider.emit(
+              com.utdmod.api.UTDEvent.actuatorExecuted(
+                  world.getRegistryKey().getValue().toString(),
+                  com.utdmod.core.TensionTraceClock.getServerTick(),
+                  interpretation.chunkPos.x, interpretation.chunkPos.z,
+                  actuator.getId(), outcome.name()));
+        }
       }
     }
   }
@@ -67,5 +75,16 @@ public final class FieldActuatorRegistry {
     register(new ParticleVisualActuator());
     register(new GrassWearActuator());
     register(new SettlementStructureActuator());
+    register(new EcologicalVegetationActuator());
+  }
+
+  /** Immutable view of the registered actuator ids, for reachability evidence. */
+  public static java.util.Set<String> registeredIds() {
+    return java.util.Collections.unmodifiableSet(new java.util.HashSet<>(ACTUATORS.keySet()));
+  }
+
+  /** Registered actuator count, for reachability evidence. */
+  public static int registeredCount() {
+    return ACTUATORS.size();
   }
 }

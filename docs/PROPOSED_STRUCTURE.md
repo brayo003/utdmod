@@ -2,6 +2,11 @@
 
 **Principle:** Every file that can be read by an external engineer must contain only statements verifiable against the current source code. Historical and lab-specific material is preserved but clearly labeled.
 
+> **Status note (2026-11-09):** partially applied. The pre-refactor docs were moved to `docs/archive/`
+> and the two audits were consolidated (`docs/audits/SUBSTRATE_PORT_AUDIT.md`). The full `architecture_audit/`
+> → `architecture/` rename and the lab-report reshuffle below were **not** performed. This document is
+> therefore a target design, not a description of the current layout — see `docs/INDEX.md` for the actual state.
+
 ```
 docs/
 ├── README.md                        [NEW] top-level index

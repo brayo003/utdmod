@@ -94,21 +94,43 @@ public class ResourceRegenerationActuatorTest {
 
     @Test
     void targetDepthIsBoundedAndMonotonic() {
-        assertEquals(-32, ResourceRegenerationActuator.computeOreTargetY(0.0),
-            "Zero potential must map to the deepest target");
-        assertEquals(-1, ResourceRegenerationActuator.computeOreTargetY(1.0),
-            "Maximum potential must map to the shallowest target");
-        // 0.4574 is the live-observed peak potential region: floor(0.4574*32)=14 -> y=-18.
-        assertEquals(-18, ResourceRegenerationActuator.computeOreTargetY(0.4574),
-            "Live-observed potential must map to a valid deep y");
+        // computeOreTargetY maps potential linearly from Y=-1 (at threshold) to Y=-32 (at saturation 0.42).
+        // Potential below threshold clamps to Y=-1.  Potential above 0.42 clamps to Y=-32.
 
-        int previous = Integer.MIN_VALUE;
+        // At exactly threshold (0.05): t = 0, Y = -1
+        assertEquals(-1, ResourceRegenerationActuator.computeOreTargetY(0.05),
+            "At threshold potential, ore must be placed at Y=-1");
+        // At saturation (0.42): t = 1, Y = -32
+        assertEquals(-32, ResourceRegenerationActuator.computeOreTargetY(0.42),
+            "At saturation potential, ore must be placed at Y=-32");
+        // Below threshold clamps to -1
+        assertEquals(-1, ResourceRegenerationActuator.computeOreTargetY(0.0),
+            "Zero potential must clamp to Y=-1");
+        // Above saturation clamps to -32
+        assertEquals(-32, ResourceRegenerationActuator.computeOreTargetY(1.0),
+            "Maximum potential must clamp to Y=-32");
+
+        // Result must stay within [-32, -1] for all potential values in [0, 1]
         for (int i = 0; i <= 100; i++) {
             int y = ResourceRegenerationActuator.computeOreTargetY(i / 100.0);
-            assertTrue(y >= -32 && y <= -1, "Target y must stay within [-32,-1], was " + y);
-            assertTrue(y >= previous, "Target y must be non-decreasing in potential");
-            previous = y;
+            assertTrue(y >= -32 && y <= -1,
+                "Ore Y must remain within [-32, -1], was " + y + " for potential=" + (i / 100.0));
         }
+
+        // Must be monotonically non-increasing (higher potential → deeper Y)
+        int prev = ResourceRegenerationActuator.computeOreTargetY(0.0);
+        for (int i = 1; i <= 100; i++) {
+            int cur = ResourceRegenerationActuator.computeOreTargetY(i / 100.0);
+            assertTrue(cur <= prev,
+                "computeOreTargetY must be non-increasing in potential (got " + cur + " after " + prev + ")");
+            prev = cur;
+        }
+
+        // Must be deterministic
+        assertEquals(
+            ResourceRegenerationActuator.computeOreTargetY(0.2),
+            ResourceRegenerationActuator.computeOreTargetY(0.2),
+            "computeOreTargetY must be deterministic");
     }
 
     @Test

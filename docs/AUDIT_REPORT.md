@@ -5,6 +5,11 @@
 **Scope:** All Markdown files under `docs/` cross-referenced against `src/main/java/com/utdmod/`  
 **Verdict format:** Implemented / Partially Implemented / Deprecated / Incorrect / Historical
 
+> **Status note (2026-11-09):** this is a historical meta-record of the 2026-07-15 doc audit.
+> Its recommended cleanups were applied on 2026-11-09: the pre-refactor files it lists under
+> §B now live in `docs/archive/`, and the two audits it lists for merging were consolidated into
+> `docs/audits/SUBSTRATE_PORT_AUDIT.md`. See `docs/INDEX.md` for the current map.
+
 ---
 
 ## Summary of Findings

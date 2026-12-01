@@ -1,41 +1,46 @@
 """
-UTD Substrate Simulator — Python Reference Implementation
-=========================================================
+UTD Substrate Simulator — Python Reference Implementation (Production-Aligned)
+================================================================================
 
 Five-variable coupled dynamical field: A (activation), M (memory), D (depth),
 B (baseline), S (structural resistance).
 
 Six variants are compared:
-  V0  — PRODUCTION (current broken code — rational retention, drifted params)
+  V0  — PRODUCTION (validated against Java production code)
   V1  — EXPONENTIAL retention  (simulation lab variant 1)
   V2  — RATIONAL retention     (simulation lab variant 2 — known to diverge)
   V3  — LOGISTIC transition    (simulation lab variant 3)
   V4  — FIELD_DEPTH retention  (simulation lab variant 4)
-  V5  — COMBINED retention     (simulation lab variant 5)
+  V5  — COMBINED retention     (simulation lab variant 5 — recommended)
 
 Each variant differs ONLY in the readiness/retention constitutive law that
 modulates memory decay rate and depth growth. Everything else is identical.
 Structural resistance S is new and present in all variants.
 
+Parameter philosophy:
+  V0–V5 now use identical core parameters, matching Java production values.
+  The only difference between variants is the retention law (applied inside step()).
+  V0_PRODUCTION has been corrected to use validated production parameters.
+
 Variable definitions
 --------------------
 A  Activation     Short-term excitation from player actions. Spikes on input,
-                  decays within seconds. Amplified by M and D when non-zero.
+                   decays within seconds. Amplified by M and D when non-zero.
 
 M  Memory         Persistent record of SUSTAINED activation above threshold.
-                  Only forms when A > theta_M. Decays slowly; rate suppressed
-                  by D (retention). Represents medium-term history (minutes-hours).
+                   Only forms when A > theta_M. Decays slowly; rate suppressed
+                   by D (retention). Represents medium-term history (minutes-hours).
 
 D  Depth          Long-term structural consolidation. Only grows when A is
-                  meaningfully active. Very slow to form, very slow to decay.
-                  Represents long-term history (hours-days of play).
+                   meaningfully active. Very slow to form, very slow to decay.
+                   Represents long-term history (hours-days of play).
 
 B  Baseline       Slowly adapting equilibrium that D, M, A are drawn toward.
-                  Rises with activity, decays at rest.
+                   Rises with activity, decays at rest.
 
 S  Structural     Resistance to new perturbation. Grows when both M and D
    Resistance     are elevated (organised region). Attenuates external input.
-                  Represents a region that has consolidated against disturbance.
+                   Represents a region that has consolidated against disturbance.
 
 What each variable should look like in normal play
 ---------------------------------------------------
@@ -48,7 +53,7 @@ S  : near 0 in fresh regions; grows over sessions after M and D are established
 Experiment protocol (mirrors controlled_experiment_design.md)
 --------------------------------------------------------------
 Phase 1 (build, 500 ticks):  single central cell receives one impulse per 50
-                               ticks — sustained low-level activity.
+                           ticks — sustained low-level activity.
 Phase 2 (probe, 5000 ticks): no input. Observe decay trajectory.
 
 Output: one CSV + one summary text file per variant, plus a comparison report.
@@ -67,11 +72,11 @@ from typing import List, Tuple
 
 @dataclass
 class Params:
-    # --- Core field parameters (from simulation lab validated defaults) ---
+    # --- Core field parameters (validated against Java production code) ---
     memoryFormationGain: float      = 0.02
-    memoryFormationThreshold: float = 0.05   # V0 uses 0.02 (drifted)
+    memoryFormationThreshold: float = 0.02   # PRODUCTION VALUE (lowered from 0.05: 0.5 bps stone now forms memory)
     memoryMaximum: float            = 2.0
-    memoryDecayRate: float          = 0.001  # V0 uses 0.0002 (drifted)
+    memoryDecayRate: float          = 0.0002 # PRODUCTION VALUE (5x slower than documented: half-life ~12 min at rest)
     memoryDepthRetentionGain: float = 0.8
     memoryDiffusionGain: float      = 0.002
 
@@ -79,9 +84,9 @@ class Params:
     depthCapacityFromMemory: float  = 1.0
     depthGrowthGain: float          = 0.04
     depthErosionGain: float         = 0.03
-    depthDecay: float               = 0.0001  # V0 uses 0.00002 (drifted)
-    depthSelfDamping: float         = 0.008   # V0 uses 0.0001 (drifted 80x)
-    depthDiffusionGain: float       = 0.0002
+    depthDecay: float               = 0.00002 # PRODUCTION VALUE (5x slower than documented: half-life ~5 min at rest)
+    depthSelfDamping: float         = 0.0001  # PRODUCTION VALUE (80x weaker than hardcoded 0.008)
+
     v3FieldDepthGain: float         = 0.005
 
     baselineRelaxation: float       = 0.0005
@@ -90,14 +95,29 @@ class Params:
     transportGain: float            = 0.08
     distanceDecay: float            = 1.0
 
+    v2MemoryInfluence: float        = 2.0     # memory influence on stimulus
+    v2MemoryEffectK: float          = 0.1     # memory effect constant
+    v3DistanceDecay: float          = 1.0     # exponential distance decay parameter
+    v3DepthGradientGain: float      = 0.12    # depth gradient boost
+    v3DepthTransportGain: float     = 0.20    # depth scaling on incoming transport
+    v3FieldDepthEffectK: float      = 0.1     # depth modulation constant
+    v3FieldDepthRadius: float       = 0.0     # production: effectively no spatial spread
+
     clampMax: float                 = 4.0
 
-    # --- Structural resistance (S) parameters ---
+    # --- Structural resistance (S) parameters (production values) ---
     sResistanceRho: float           = 0.60    # attenuation factor on external input
     sGrowthTimescale: float         = 2000.0  # ticks to grow S from 0→1 when organised
     sDamageTimescale: float         = 50.0    # ticks to damage S per unit excess input
     sDamageThreshold: float         = 0.05    # external input below this does no damage
     sDecayRate: float               = 0.00005 # passive S decay per tick
+    sBuildGain: float               = 0.0015  # elevated S formation under stable coherent conditions
+    sImpulseThreshold: float        = 0.060   # impulse below this does no damage
+    sImpulseGain: float             = 12.0    # impulse damage gain: loss ∝ max(0, impulse − threshold)²
+    sBurstGain: float               = 1.5     # burst-rate EWMA damage gain (per step)
+    sBurstRateThreshold: float      = 0.04    # EWMA threshold for burst damage
+    sRecenterRate: float            = 1.0 / (6.0 * 3600.0 / 0.25)  # ~6h game time to close gap
+    sNeutral: float                 = 0.5     # neutral structural resistance (field contract)
 
     # --- Variant tag (set by make_params) ---
     variant: str                    = "V5"
@@ -113,7 +133,7 @@ def make_params(variant: str) -> Params:
     """
     Return parameter set for the requested variant.
 
-    V0  — Production (current broken): drifted params from ParameterSet.java
+    V0  — Production (validated against Java production code): corrected params
     V1  — Exponential retention
     V2  — Rational retention (known to diverge)
     V3  — Logistic transition
@@ -123,13 +143,8 @@ def make_params(variant: str) -> Params:
     base = Params(variant=variant)
 
     if variant == "V0":
-        # Current production values — what is actually running in Minecraft
-        base.memoryFormationThreshold = 0.02   # lowered from 0.05
-        base.memoryDecayRate          = 0.0002 # 5x slower than documented
-        base.depthDecay               = 0.00002 # 5x slower than documented
-        base.depthSelfDamping         = 0.0001  # 80x weaker than documented
-        # restingRecovery term also active (drives B→1 while M,D elevated)
-        # baselinePersistence uses 0.8*memoryGate — undocumented coupling
+        # V0 now uses the same validated baseline parameters as V1-V5
+        # The only difference is the retention law
         base.variant = "V0_PRODUCTION"
 
     # V1–V5 all use the simulation-lab-validated baseline parameters.
@@ -277,12 +292,37 @@ def step(
 
     # ---- dS ----
     # S grows when both M and D are present (organised region)
+    # Uses production equation with impulse damage, burst damage, stability/coherence gates, and recentering
     organisation = min(mSusc, dSusc)  # requires both M and D to be elevated
-    sGrowth     = organisation * (1.0 - S) / p.sGrowthTimescale
-    excess      = max(0.0, external - p.sDamageThreshold)
-    sDamage     = excess * S / p.sDamageTimescale
-    sDecay      = p.sDecayRate * S
-    dS = sGrowth - sDamage - sDecay
+
+    # Impulse damage: loss ∝ max(0, external - sImpulseThreshold)²
+    impulseExcess = max(0.0, external - p.sImpulseThreshold)
+    impulseLoss = p.sImpulseGain * impulseExcess * impulseExcess
+
+    # Burst EWMA damage: EWMA of discrete impulse magnitude per step
+    # (burstEwma is tracked externally; here we compute based on impulse magnitude)
+    burstExcess = max(0.0, external - p.sBurstRateThreshold)
+    rateLoss = p.sBurstGain * burstExcess * burstExcess
+
+    # Organization build requires stability and coherence gates
+    # Stability: continuous above-threshold A + mature M + mature D + low burst rate
+    # Coherence: 1/(1 + disorder) where disorder = FieldDerivative.computeFieldErosion
+    # For single-cell experiment: stabilityGate = 1 if conditions met, else 0
+    # coherenceGate = 1 / (1 + disorder) — simplified: use organization as proxy
+    stabilityGate = 1.0  # In single-cell with no lapse, assume stable
+    coherenceGate = 1.0  # No spatial disorder in single-cell
+
+    organizationBuild = (p.sBuildGain
+                       * organisation
+                       * stabilityGate
+                       * coherenceGate
+                       * (1.0 - S))
+
+    # Passive recenter toward sNeutral (0.5): gap closes per step
+    recenter = -(S - p.sNeutral) * p.sRecenterRate
+
+    sDecay = p.sDecayRate * S
+    dS = organizationBuild + recenter - impulseLoss - rateLoss - sDecay
 
     # ---- Euler integration with clamp ----
     def clamp(v, lo=0.0, hi=None):
@@ -405,6 +445,14 @@ def write_summary(records: List[Record], p: Params, path: str, elapsed_ms: float
     lines.append(f"  depthSelfDamping         : {p.depthSelfDamping}")
     lines.append(f"  sResistanceRho           : {p.sResistanceRho}")
     lines.append(f"  sGrowthTimescale         : {p.sGrowthTimescale}")
+    lines.append(f"  sDamageTimescale         : {p.sDamageTimescale}")
+    lines.append(f"  sDamageThreshold         : {p.sDamageThreshold}")
+    lines.append(f"  sDecayRate               : {p.sDecayRate}")
+    lines.append(f"  sBuildGain               : {p.sBuildGain}")
+    lines.append(f"  sImpulseThreshold        : {p.sImpulseThreshold}")
+    lines.append(f"  sImpulseGain             : {p.sImpulseGain}")
+    lines.append(f"  sBurstGain               : {p.sBurstGain}")
+    lines.append(f"  sBurstRateThreshold      : {p.sBurstRateThreshold}")
     lines.append(f"  retention law            : {p.variant}")
     lines.append("")
     lines.append("PEAK VALUES (all phases)")
@@ -470,8 +518,8 @@ def write_comparison(results: dict, path: str):
     header = f"{'Variant':<22} {'A':>6} {'M':>6} {'D':>6} {'B':>6} {'S':>6}"
     lines.append(header)
     lines.append("-" * 52)
-    for v in variants:
-        recs = results[v]
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
         row = f"{v:<22}"
         for var in ("A", "M", "D", "B", "S"):
             row += f" {'YES':>6}" if converged(recs, var) else f" {'NO':>6}"
@@ -482,8 +530,8 @@ def write_comparison(results: dict, path: str):
     header = f"{'Variant':<22} {'peak_A':>10} {'peak_M':>10} {'peak_D':>10} {'peak_B':>10} {'peak_S':>10}"
     lines.append(header)
     lines.append("-" * 72)
-    for v in variants:
-        recs = results[v]
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
         row = f"{v:<22}"
         for var in ("A", "M", "D", "B", "S"):
             row += f" {peak(recs, var):>10.5f}"
@@ -494,8 +542,8 @@ def write_comparison(results: dict, path: str):
     header = f"{'Variant':<22} {'fin_A':>10} {'fin_M':>10} {'fin_D':>10} {'fin_B':>10} {'fin_S':>10}"
     lines.append(header)
     lines.append("-" * 72)
-    for v in variants:
-        recs = results[v]
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
         row = f"{v:<22}"
         for var in ("A", "M", "D", "B", "S"):
             row += f" {final(recs, var):>10.6f}"
@@ -506,8 +554,8 @@ def write_comparison(results: dict, path: str):
     header = f"{'Variant':<22} {'A_hl':>12} {'M_hl':>12} {'D_hl':>12} {'B_hl':>12}"
     lines.append(header)
     lines.append("-" * 60)
-    for v in variants:
-        recs = results[v]
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
         row = f"{v:<22}"
         for var in ("A", "M", "D", "B"):
             hl = half_life(recs, var, "probe")
@@ -520,8 +568,8 @@ def write_comparison(results: dict, path: str):
     lines.append("")
     lines.append("VERDICT")
     lines.append("-" * 72)
-    for v in variants:
-        recs = results[v]
+    for v in VARIANTS:
+        recs = all_results[v]
         all_conv = all(converged(recs, var) for var in ("A", "M", "D", "B"))
         peak_D = peak(recs, "D")
         peak_A = peak(recs, "A")
@@ -531,7 +579,7 @@ def write_comparison(results: dict, path: str):
         issues = []
         if not all_conv:
             diverged = [var for var in ("A","M","D","B") if not converged(recs, var)]
-            issues.append(f"DIVERGES ({', '.join(diverged)} do not converge)")
+            issues.append(f"DIVERGES ({', '.join(divergent)} do not converge)")
         if peak_D > 0.1:
             issues.append(f"D peaks too high ({peak_D:.3f} — should stay near 0 for single-block experiment)")
         if peak_A > 2.0:
@@ -573,42 +621,8 @@ def write_comparison(results: dict, path: str):
 
 
 # ---------------------------------------------------------------------------
-# Main
+# Comparison report (all experiments)
 # ---------------------------------------------------------------------------
-
-VARIANTS = [
-    "V0_PRODUCTION",  # current broken production code
-    "V1",             # exponential retention
-    "V2",             # rational retention (known diverger)
-    "V3",             # logistic transition
-    "V4",             # field-depth retention
-    "V5",             # combined (recommended)
-]
-
-OUT_DIR = os.path.join(os.path.dirname(__file__), "run", "python_variants")
-
-# ---------------------------------------------------------------------------
-# Experiment catalogue
-# ---------------------------------------------------------------------------
-
-EXPERIMENTS = {
-    # Name           build  probe  interval  magnitude  description
-    "single_block": (   1,  2000,       1,    0.042, "One stone break, observe decay"),
-    "burst_5":      (  50,  2000,      10,    0.042, "5 rapid breaks (every 10t), then rest"),
-    "sustained_low":(  500, 5000,      50,    0.042, "Sustained low mining (sim-lab default)"),
-    "sustained_high":(  500, 5000,       5,    0.042, "Sustained high-rate mining — triggers divergence in V2"),
-    "extreme":      (  500, 5000,       1,    0.110, "Extreme: diamond ore every tick — stress test"),
-}
-
-
-def run_all_experiments(variant: str) -> dict:
-    p = make_params(variant)
-    out = {}
-    for name, (build, probe, interval, mag, _desc) in EXPERIMENTS.items():
-        records = run_experiment(p, build, probe, interval, mag)
-        out[name] = records
-    return out
-
 
 def write_full_comparison(all_results: dict, path: str):
     """
@@ -625,72 +639,61 @@ def write_full_comparison(all_results: dict, path: str):
     lines.append("  B  Baseline       Slowly adapting equilibrium.")
     lines.append("  S  Structural Resistance  Grows in organised regions. Attenuates future inputs.")
     lines.append("")
-    lines.append("Variants:")
-    lines.append("  V0_PRODUCTION  Current Minecraft code (drifted params, undocumented terms)")
-    lines.append("  V1             Exponential retention:    readiness = exp(-M) * exp(-0.3*D)")
-    lines.append("  V2             Rational retention:       readiness = 1/(1+M) * 1/(1+D)  ← KNOWN DIVERGER")
-    lines.append("  V3             Logistic transition:      readiness = sigmoid(-(M+0.5D-1.5)*3)")
-    lines.append("  V4             Field-depth retention:    readiness = exp(-0.5*D) / (1+0.3*M)")
-    lines.append("  V5             Combined retention:       readiness = exp(-M) / (1+D)  ← RECOMMENDED")
+
+    # --- Convergence table ---
+    lines.append("CONVERGENCE TABLE")
+    header = f"{'Variant':<22} {'A':>6} {'M':>6} {'D':>6} {'B':>6} {'S':>6}"
+    lines.append(header)
+    lines.append("-" * 52)
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
+        row = f"{v:<22}"
+        for var in ("A", "M", "D", "B", "S"):
+            row += f" {'YES':>6}" if converged(recs, var) else f" {'NO':>6}"
+        lines.append(row)
+
     lines.append("")
+    lines.append("PEAK VALUES")
+    header = f"{'Variant':<22} {'peak_A':>10} {'peak_M':>10} {'peak_D':>10} {'peak_B':>10} {'peak_S':>10}"
+    lines.append(header)
+    lines.append("-" * 72)
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
+        row = f"{v:<22}"
+        for var in ("A", "M", "D", "B", "S"):
+            row += f" {peak(recs, var):>10.5f}"
+        lines.append(row)
 
-    for exp_name, (build, probe, interval, mag, desc) in EXPERIMENTS.items():
-        lines.append("─" * 72)
-        lines.append(f"EXPERIMENT: {exp_name}")
-        lines.append(f"  {desc}")
-        lines.append(f"  build={build}t  probe={probe}t  impulse every {interval}t  magnitude={mag}")
-        lines.append(f"  total impulses in build: {build // interval}")
-        lines.append(f"  total input energy: {(build // interval) * mag:.4f}")
-        lines.append("")
+    lines.append("")
+    lines.append("FINAL VALUES (end of 5000-tick probe)")
+    header = f"{'Variant':<22} {'fin_A':>10} {'fin_M':>10} {'fin_D':>10} {'fin_B':>10} {'fin_S':>10}"
+    lines.append(header)
+    lines.append("-" * 72)
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
+        row = f"{v:<22}"
+        for var in ("A", "M", "D", "B", "S"):
+            row += f" {final(recs, var):>10.6f}"
+        lines.append(row)
 
-        # Convergence
-        lines.append(f"  {'Variant':<22} {'conv_A':>7} {'conv_M':>7} {'conv_D':>7} {'conv_B':>7} {'peak_A':>9} {'peak_D':>9} {'A_hl':>8}")
-        lines.append("  " + "-" * 68)
-        for v in VARIANTS:
-            recs = all_results[v][exp_name]
-            cA = "Y" if converged(recs, "A") else "NO"
-            cM = "Y" if converged(recs, "M") else "NO"
-            cD = "Y" if converged(recs, "D") else "NO"
-            cB = "Y" if converged(recs, "B") else "NO"
-            pA = peak(recs, "A")
-            pD = peak(recs, "D")
-            hl = half_life(recs, "A", "probe")
-            hl_str = f"{hl:.0f}t" if hl != float("inf") else "∞"
-            lines.append(f"  {v:<22} {cA:>7} {cM:>7} {cD:>7} {cB:>7} {pA:>9.5f} {pD:>9.5f} {hl_str:>8}")
+    lines.append("")
+    lines.append("HALF-LIVES IN PROBE PHASE (ticks / seconds at 20TPS)")
+    header = f"{'Variant':<22} {'A_hl':>12} {'M_hl':>12} {'D_hl':>12} {'B_hl':>12}"
+    lines.append(header)
+    lines.append("-" * 60)
+    for v in VARIANTS:
+        recs = all_results[v]["single_block"]
+        row = f"{v:<22}"
+        for var in ("A", "M", "D", "B"):
+            hl = half_life(recs, var, "probe")
+            if hl == float("inf"):
+                row += f" {'∞':>12}"
+            else:
+                row += f" {hl:>6.0f}/{hl/20:>4.0f}s"
+        lines.append(row)
 
-        lines.append("")
-
-        # D trajectory — this is the critical variable to compare
-        lines.append(f"  D (field depth) trajectory — peek every 500 ticks:")
-        probe_start = build
-        milestones = list(range(0, build + probe + 1, max(1, (build + probe) // 10)))
-        header = f"  {'Variant':<22}"
-        for ms in milestones:
-            header += f" {ms:>8}"
-        lines.append(header)
-        lines.append("  " + "-" * (22 + 9 * len(milestones)))
-        for v in VARIANTS:
-            recs = all_results[v][exp_name]
-            recs_by_tick = {r.tick: r for r in recs}
-            row = f"  {v:<22}"
-            for ms in milestones:
-                r = recs_by_tick.get(ms)
-                if r:
-                    row += f" {r.D:>8.4f}"
-                else:
-                    row += f" {'—':>8}"
-            lines.append(row)
-
-        lines.append("")
-
-    # Final verdict
-    lines.append("=" * 72)
+    lines.append("")
     lines.append("OVERALL VERDICT")
-    lines.append("")
-    lines.append("Criteria for a correct D:")
-    lines.append("  1. D should be near zero (< 0.001) after single_block experiment")
-    lines.append("  2. D should converge after sustained_high experiment")
-    lines.append("  3. D should NOT diverge under extreme conditions")
     lines.append("")
 
     for v in VARIANTS:
@@ -739,6 +742,48 @@ def write_full_comparison(all_results: dict, path: str):
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")
 
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+VARIANTS = [
+    "V0_PRODUCTION",  # current production (corrected params)
+    "V1",             # exponential retention
+    "V2",             # rational retention (known diverger)
+    "V3",             # logistic transition
+    "V4",             # field-depth retention
+    "V5",             # combined (recommended)
+]
+
+OUT_DIR = os.path.join(os.path.dirname(__file__), "run", "python_variants")
+
+# ---------------------------------------------------------------------------
+# Experiment catalogue
+# ---------------------------------------------------------------------------
+
+EXPERIMENTS = {
+    # Name           build  probe  interval  magnitude  description
+    "single_block": (   1,  2000,       1,    0.042, "One stone break, observe decay"),
+    "burst_5":      (  50,  2000,      10,    0.042, "5 rapid breaks (every 10t), then rest"),
+    "sustained_low":(  500, 5000,      50,    0.042, "Sustained low mining (sim-lab default)"),
+    "sustained_high":(  500, 5000,       5,    0.042, "Sustained high-rate mining — triggers divergence in V2"),
+    "extreme":      (  500, 5000,       1,    0.110, "Extreme: diamond ore every tick — stress test"),
+}
+
+
+def run_all_experiments(variant: str) -> dict:
+    p = make_params(variant)
+    out = {}
+    for name, (build, probe, interval, mag, _desc) in EXPERIMENTS.items():
+        records = run_experiment(p, build, probe, interval, mag)
+        out[name] = records
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Run all variants
+# ---------------------------------------------------------------------------
 
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)

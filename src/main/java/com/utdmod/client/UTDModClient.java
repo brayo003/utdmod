@@ -1,24 +1,40 @@
 package com.utdmod.client;
 
+import com.utdmod.UTDMod;
 import com.utdmod.client.audio.UTDAudioManager;
+import com.utdmod.client.model.TensionWraithModel;
 import com.utdmod.client.research.HarnessInterventionClient;
 import com.utdmod.client.research.ResearchClientController;
 import com.utdmod.client.ui.TensionHud;
 import com.utdmod.client.visual.ClientRegionalAtmosphere;
 import com.utdmod.client.visual.SubstrateOverlayRenderer;
+import com.utdmod.client.visual.TensionSerpentRenderer;
 import com.utdmod.network.ExperimentClientReportPacket;
 import com.utdmod.network.ResearchSyncPacket;
 import com.utdmod.network.SubstrateOverlayPacket;
 import com.utdmod.network.TensionSyncPacket;
+import com.utdmod.registry.ModEntities;
+import com.utdmod.renderer.TensionWraithRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.entity.mob.HostileEntity;
 
 public class UTDModClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Client-only entity rendering. Without these registrations the
+        // EntityRenderDispatcher looks up a null renderer for a tracked UTD
+        // entity and throws a NullPointerException on the render thread.
+        EntityModelLayerRegistry.registerModelLayer(
+                TensionWraithModel.LAYER_LOCATION, TensionWraithModel::getTexturedModelData);
+        EntityRendererRegistry.register(ModEntities.TENSION_WRAITH, TensionWraithRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TENSION_SERPENT, TensionSerpentRenderer::new);
+        UTDMod.LOGGER.info("[UTDMod] Registered entity renderers: tension_wraith, tension_serpent (with wraith model layer)");
+
         TensionSyncPacket.registerReceiver();
         ResearchSyncPacket.registerReceiver();
         com.utdmod.network.PresentationSyncPacket.registerReceiver();

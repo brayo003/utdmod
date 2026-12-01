@@ -1,0 +1,1587 @@
+C. The existing defects are real architectural concerns
+The report identifies several issues that should be treated as prerequisites for a stable public API:
+1. Region events dispatched before the updated region list is published.
+2. Missing substrate state represented by a synthetic default state.
+3. Inefficient regional history lookup.
+4. Static listener lifecycle across server restarts.
+5. Incomplete validation of external substrate events.
+6. burstMagnitude accepted but not applied.
+7. Mutable internal substrate-map exposure.
+These are not all equally urgent. The first, second, fourth, and sixth directly affect the correctness of an external contract. The history lookup affects performance. The mutable-map exposure needs to be examined in terms of who can actually access it
+
+
+
+3. Other useful integration points outside the API package
+
+This is where the source inspection becomes more interesting. Some of UTD's most valuable extension points are currently located outside api.
+A. Interpretation engine
+
+Relevant files:
+
+    interpretation/SubstrateInterpretationEngine.java
+
+    interpretation/InterpretationService.java
+
+    interpretation/SubstrateSemantics.java
+
+    interpretation/GameplayIntent.java
+
+    interpretation/ChunkInterpretation.java
+
+    interpretation/ModalSemantics.java
+
+UTD does not merely store numerical substrate values. It translates those values into interpretable conditions.
+
+SubstrateSemantics already exposes:
+
+Semantic category
+	
+
+Available values
+
+Basic conditions
+	
+
+Activation, memory, deep history, resistance, regional pressure
+
+Ecological conditions
+	
+
+Ecological stress, environmental stability, recovery
+
+Movement and geography
+	
+
+Migration pressure, corridor strength, local gradient, local density
+
+Social behaviour
+	
+
+Territorial pressure, prosperity, exploration, conflict, settlement
+
+Development
+	
+
+Road formation, trade, expansion, collapse
+
+Spatial transport
+	
+
+Neighbour transport and directional transport bias
+
+This is exceptionally useful for integration.
+
+Consider the difference:
+
+    A mod reading activation = 0.8 receives a numerical measurement.
+
+    A mod reading conflict tendency = 0.8 receives an interpreted behavioural signal.
+
+The second is much easier to use when integrating with an AI or gameplay system.
+
+GameplayIntent adds another layer: a selected intent, confidence, reason and persistence duration.
+
+My conclusion: the public state API should eventually expose an immutable semantic snapshot, not just raw substrate measurements.
+
+We should not expose ChunkInterpretation directly because it contains SubstrateState, which is mutable internal implementation state.
+B. Ecological subsystem
+
+Relevant files:
+
+    ecology/RegionEcologyManager.java
+
+    ecology/LocalEcologyState.java
+
+    ecology/SuccessionState.java
+
+    ecology/RegionHistory.java
+
+    ecology/SpatialEcology.java
+
+    ecology/DormantEvolution.java
+
+    environment/EnvironmentalState.java
+
+    environment/EnvironmentContext.java
+
+    environment/EnvironmentalScheduler.java
+
+I found an especially useful existing method:
+
+RegionEcologyManager.localEcologySnapshot(ServerWorld, ChunkPos)
+
+It returns an immutable LocalEcologySnapshot.
+
+Its fields include:
+
+    Succession stage and stage index.
+
+    Whether the ecosystem is mature.
+
+    Whether it is recovering.
+
+    Vegetation condition.
+
+    Regeneration potential.
+
+    Soil maturity.
+
+    Ground disturbance.
+
+    Local disturbance.
+
+    Litter.
+
+    Total vegetation cover.
+
+    Woody vegetation cover.
+
+It returns null when no local ecological unit exists. It does not create one merely to answer a query.
+
+This is already a good example of the kind of read-only boundary we want.
+
+There is more information inside EnvironmentalState:
+
+    Pioneer abundance.
+
+    Grass abundance.
+
+    Shrub abundance.
+
+    Tree abundance.
+
+    Nutrients.
+
+    Litter.
+
+    Habitat complexity.
+
+These seven environmental indices are normalized to [0,1], with a vegetation-cover partition constraint.
+
+Not all of them are currently included in LocalEcologySnapshot.
+
+That gives us another opportunity: expose a fuller ecological snapshot without exposing the mutable ecological objects.
+C. Regional system
+
+Relevant files:
+
+    core/Region.java
+
+    core/RegionManager.java
+
+    core/RegionState.java
+
+    core/RegionPersistentState.java
+
+    ecology/RegionHistory.java
+
+UTD has substantially more regional information than the current API exposes.
+
+Region already provides:
+
+    Stable region identity.
+
+    Region state.
+
+    Chunk membership.
+
+    Mean and maximum tension.
+
+    Tension variance.
+
+    Active fraction.
+
+    Mean depth, memory and activation.
+
+    Maximum activation.
+
+    Fractured, decoupled and storm chunk counts.
+
+    Centroid coordinates.
+
+    Age.
+
+    Maturity.
+
+    Potential.
+
+    Contribution.
+
+RegionPersistentState preserves regional identity and historical information across world reloads.
+
+This matters for JustQuests and other systems that need to recognize a particular region over time.
+
+We should use identityId, not the ordinary region id, as the external identity. The source explicitly distinguishes them: the ordinary ID can be reassigned during refresh, while identityId is intended to remain stable across refreshes.
+D. Global state
+
+core/TensionManager.java exposes global derived metrics:
+
+    Mean tension.
+
+    Maximum tension.
+
+    Variance.
+
+    Active fraction.
+
+    Mean and maximum depth.
+
+    Mean memory.
+
+    Mean activation.
+
+    Storm status.
+
+    Corruption level.
+
+These would be useful for systems that need to react to broad world conditions rather than individual chunks.
+
+One caveat: the current global recomputation iterates across server worlds. Any public global snapshot must document that aggregation scope rather than imply that its values describe one dimension.
+E. Existing mob-conditioning system
+
+Relevant files:
+
+    mob/MobConditioningEngine.java
+
+    mob/MobConditioningService.java
+
+    mob/SpeciesConditioning.java
+
+    mob/MobConditioningConfig.java
+
+    mob/MobConditioningMetrics.java
+
+    field/MobBehaviorActuator.java
+
+UTD already has an internal mob-conditioning system.
+
+Its architecture is worth preserving:
+
+    It receives interpreted substrate semantics.
+
+    It evaluates species-specific behavioural conditions.
+
+    It uses bounded hysteresis bands.
+
+    It maintains a small engagement latch.
+
+    It applies differences rather than continuously rewriting entity attributes.
+
+    It removes temporary modifiers when conditions recover.
+
+    It avoids replacing or clearing vanilla mob targets.
+
+The service is disabled by default through its configuration.
+
+This is relevant to Mob Awareness because we must avoid creating two competing systems that both control the same mobs.
+
+The integration should establish which system owns each behavioural decision. Mob Awareness could consume UTD's environmental and semantic signals while retaining responsibility for its own awareness calculations.
+F. Existing actuator system
+
+Relevant files:
+
+    field/FieldActuator.java
+
+    field/FieldActuatorRegistry.java
+
+    field/MobBehaviorActuator.java
+
+    field/VillageActuator.java
+
+    field/ResourceRegenerationActuator.java
+
+    field/EcologicalVegetationActuator.java
+
+    field/GrassWearActuator.java
+
+    field/SettlementStructureActuator.java
+
+    field/WeatherActuator.java
+
+There is already an internal actuation architecture.
+
+The FieldActuator interface receives a ServerWorld and ChunkInterpretation, then returns an ActuatorOutcome.
+
+The registry initializes eight actuator implementations and runs them through actuateAll().
+
+This proves that UTD already separates interpretation from world effects.
+
+However, I would not expose FieldActuatorRegistry directly as the third-party API. An external actuator would receive access to the Minecraft world and be invoked across interpreted chunks on the simulation cadence. That is much broader authority than a companion mod should automatically receive.
+
+Our external actuation interface should be request-based and validated. UTD should retain control over execution.
+G. Endogenous coupling
+
+Relevant files:
+
+    coupling/EndogenousProvider.java
+
+    coupling/EndogenousSource.java
+
+    coupling/EndogenousCoupling.java
+
+    ecology/EcologicalEndogenousCoupling.java
+
+This is another useful extension point.
+
+UTD has a provider interface for supplying endogenous ecological forcing to the substrate integration.
+
+The existing production provider maps ecological conditions into:
+
+    Organic memory forcing.
+
+    Structural depth forcing.
+
+The coupling adds these contributions to Memory and Depth, not Activation, Baseline or Structural Resistance.
+
+This is useful architectural precedent: external systems can supply bounded information to an internal UTD mechanism without taking ownership of the mechanism itself.
+
+However, EndogenousCoupling currently has one process-wide provider. Installing another provider replaces the existing one. We must not let a companion integration accidentally replace UTD's own ecological provider.
+H. Research and perturbation system
+
+Relevant files:
+
+    research/ResearchPerturbationBridge.java
+
+    research/AspectContributionTable.java
+
+    research/SubstratePerturbation.java
+
+    research/PerturbationRecorder.java
+
+    research/ResearchObserver.java
+
+    research/ResearchConfig.java
+
+This subsystem already contains mappings from gameplay disturbances to substrate inputs.
+
+Examples include mining, forestry, combat, portal use, enchanting, rituals and sleep.
+
+ResearchPerturbationBridge is an important internal integration point, but its existing methods are not a clean third-party API. Some depend on player-specific Minecraft objects, research configuration and internal telemetry.
+
+The external event sink is a better boundary for companion mods.
+4. Problems I found in the existing API
+
+These are not reasons to abandon it. They are the areas that need attention before we declare it a reliable integration contract.
+
+Important
+ 1. The state snapshot has an avoidable scaling problem.
+
+UTDEnvironmentApi.historyFor() calls:
+
+RegionEcologyManager.snapshotForPersistence()
+
+That method copies the ecology state for every region identity.
+
+Consequently, a single chunk snapshot can trigger a copy of the entire regional ecology map just to retrieve one region's history.
+
+Additionally, RegionManager.getRegionForChunk() loops through the region list instead of using a direct chunk-to-region lookup.
+
+A companion mod querying many chunks could therefore generate unnecessary repeated work.
+
+The API needs efficient snapshot retrieval and cached or indexed lookups.
+
+Important
+ 2. Region notifications can expose stale state.
+
+I found a sequencing issue in RegionManager.refresh().
+
+The manager sends region-change notifications before publishing the new region list:
+
+regions = Collections.unmodifiableList(nextRegions);
+
+This assignment occurs after the notification loop.
+
+A listener that receives a region-change event and immediately calls UTDEnvironmentApi.snapshot() can therefore observe the previous region state.
+
+The publication of the new region state should occur before callbacks are dispatched, with a clearly defined event ordering contract.
+
+Important
+ 3. Missing substrate state is not distinguished clearly.
+
+UTDEnvironmentApi.snapshot() creates a new default SubstrateState when the chunk has no stored substrate entry.
+
+That means a chunk with no recorded substrate state can look like a chunk with neutral substrate values.
+
+Availability.NO_REGION does not fully distinguish those situations.
+
+We should introduce an explicit indication of whether substrate state actually exists.
+
+Needs correction
+ 4. The external event contract has validation gaps.
+
+I checked the validator against the sink.
+
+Event property
+	
+
+Current behaviour
+
+Source ID
+	
+
+Checks that it exists
+
+Event type
+	
+
+Checks that it exists
+
+Mapping version
+	
+
+Checks that it is at least 1
+
+Aspect values
+	
+
+Validates finite values and bounds
+
+Disturbance magnitude
+	
+
+Validates finite values and bounds
+
+Burst magnitude
+	
+
+Validates finite values and bounds
+
+Dimension
+	
+
+Not checked against the target world
+
+Game time
+	
+
+Not validated for stale or future events
+
+Source registration
+	
+
+No source-registration check
+
+Event rate
+	
+
+No per-source rate limit
+
+Duplicate submission
+	
+
+No explicit event-id deduplication
+
+Server thread
+	
+
+No explicit thread enforcement
+
+There is also a specific discrepancy: burstMagnitude is validated but is not applied by SubstrateEventSink.
+
+The sink applies aspect contributions and disturbanceMagnitude. The substrate's burst EWMA is calculated internally from the actual impulse during integration.
+
+We need to decide whether burstMagnitude is an intended independent input or an unused field that should be removed from the contract. We should not silently give it new physical meaning.
+
+The sink also does not explicitly reject an unloaded target chunk. Its current mutation methods can create substrate entries for a coordinate without requiring the chunk to be loaded. That does not establish that the chunk is force-loaded, but the API needs a documented policy for unloaded targets.
+
+Needs correction
+ 5. Some internal state is publicly accessible outside the API.
+
+For example:
+
+    ChunkTensionData.getSubstrateStatesView() returns the underlying mutable map.
+
+    ChunkTensionData.getOrCreateSubstrateState() returns a mutable SubstrateState.
+
+    Some ecological accessors return mutable state objects.
+
+    The actuator registry exposes registration and execution methods.
+
+This means the intended API boundary is not yet a strict encapsulation boundary.
+
+We should distinguish supported public integration contracts from implementation classes that happen to have public Java methods.
+
+Needs correction
+ 6. Event coverage is incomplete.
+
+The current region event listener is useful, but other systems cannot yet subscribe through one coherent UTD event interface to:
+
+    Substrate perturbations.
+
+    Chunk tension-state transitions.
+
+    Ecological succession transitions.
+
+    Ecological disturbance events.
+
+    Regional membership changes.
+
+    Other meaningful simulation lifecycle events.
+
+These need typed event records, documented delivery order and listener lifecycle management.
+5. What the three interfaces should become
+
+Based on the actual source, I would retain the original three-interface architecture but build it around the capabilities UTD already has.
+
+1. UTDStateProvider
+Read
+
+Build on UTDEnvironmentApi.
+
+Its responsibilities:
+
+    Chunk substrate snapshots.
+
+    Interpreted semantic snapshots.
+
+    Regional snapshots and stable identities.
+
+    Local ecological snapshots.
+
+    Global world-condition snapshots.
+
+    API version and capability discovery.
+
+It must return immutable DTOs, not mutable internal objects.
+
+2. UTDEventProvider
+Subscribe
+
+Build on RegionChangeListener.
+
+Its responsibilities:
+
+    Region lifecycle events.
+
+    Chunk state transitions.
+
+    Substrate disturbances.
+
+    Ecological succession events.
+
+    Environmental changes.
+
+    Other explicitly supported simulation events.
+
+It needs listener registration, unregistration, event ordering, server-thread guarantees and lifecycle cleanup.
+
+3. UTDActuationProvider
+Request changes
+
+Build on SubstrateEvent and SubstrateEventSink.
+
+Its responsibilities:
+
+    Submit validated external disturbances.
+
+    Submit bounded aspect contributions.
+
+    Request supported ecological interactions.
+
+    Request other explicitly authorized operations.
+
+    Return structured acceptance, rejection and execution results.
+
+It must not expose unrestricted mutation of UTD's internal equations.
+
+I would also introduce API capability discovery, either as part of the main API or as a small registration interface. This lets companion mods determine which features are actually available instead of assuming that every UTD version supports every capability.
+
+
+UTD — The Three External Integration Interfaces
+
+The three interfaces should form the foundation of UTD's external integration API.
+
+They represent three different responsibilities:
+
+    State Interface: What is happening inside UTD?
+
+    Event Interface: What is changing inside UTD, and what just happened?
+
+    Actuation Interface: What can an external mod ask UTD to do, and how does it report the result?
+
+These are proposed public contracts, not claims that the interfaces already exist in the Dropbox source.
+
+The important architectural decision is that these are shared interfaces. MobAwareness, Nox, Scriptor and JustQuests should not each receive a separate implementation of UTD's underlying mechanics.
+UTD Integration Architecture
+
+External mods
+
+MobAwareness · Nox · Scriptor · JustQuests
+
+1. State API
+
+Read UTD's world and simulation state
+
+2. Event API
+
+Subscribe to changes and occurrences
+
+3. Actuation API
+
+Submit validated interventions and receive outcomes
+
+UTD internal architecture
+
+Substrate · Tension · Interpretation · Ecology · AWE · Coupling · Research · World systems
+
+The interfaces must not expose mutable internal simulation objects directly. They should expose stable, validated representations of those objects.
+1. State Interface — UTDStateProvider
+Read access
+
+This is the most important interface for mods that need to understand the world.
+
+An external mod should be able to ask UTD about a particular chunk, region, entity context or spatial neighbourhood.
+
+It should not need to know how UTD calculates those values internally.
+Proposed Java interface
+
+
+package com.utdmod.api.integration;
+
+import java.util.Optional;
+import java.util.Collection;
+
+public interface UTDStateProvider {
+
+    // API information
+    int getApiVersion();
+
+    boolean isAvailable();
+
+    // Individual chunk state
+    Optional<ChunkSnapshot> getChunkState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Regional state
+    Optional<RegionSnapshot> getRegionState(
+        WorldContext world,
+        RegionPosition position
+    );
+
+    // Spatial context
+    SpatialSnapshot getSpatialState(
+        WorldContext world,
+        ChunkPosition center,
+        int radius
+    );
+
+    // Substrate state
+    Optional<SubstrateSnapshot> getSubstrateState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Modal / aspect state
+    Optional<ModalSnapshot> getModalState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Semantic interpretation
+    Optional<SemanticSnapshot> getSemanticState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Environmental state (AWE)
+    Optional<EnvironmentSnapshot> getEnvironmentState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Ecological succession
+    Optional<EcologySnapshot> getEcologyState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Regional historical information
+    Optional<RegionHistorySnapshot> getRegionHistory(
+        WorldContext world,
+        RegionPosition position
+    );
+
+    // Entity-related contextual state
+    Optional<EntityContextSnapshot> getEntityContext(
+        WorldContext world,
+        EntityReference entity
+    );
+
+    // Research and diagnostic observations
+    Optional<ResearchSnapshot> getResearchState(
+        WorldContext world,
+        ChunkPosition position
+    );
+
+    // Available capabilities
+    Collection<CapabilityDescriptor> getCapabilities();
+}
+
+What this actually exposes
+
+Domain
+	
+
+Information available
+
+Substrate
+	
+
+Activation, Memory, Depth, transport, resistance and other existing state
+
+Modal
+	
+
+Aspect values, signatures and dominance
+
+Interpretation
+	
+
+Semantic outputs and behavioural tendencies
+
+Spatial
+	
+
+Neighbourhood and spatial relationships
+
+Regions
+	
+
+Identity, maturity, age and regional state
+
+AWE
+	
+
+Environmental variables and environmental initialization
+
+Succession
+	
+
+Degradation, recovery, vegetation, soil maturity and stability
+
+History
+	
+
+Trees cut, fires, mining, construction, harvesting and other recorded activity
+
+Research
+	
+
+Supported research observations and snapshots
+
+Entities
+	
+
+Relevant contextual information where an entity integration is supported
+
+An important distinction: these are different snapshot types. A mod should not receive a fabricated environmental snapshot when the environmental state has not been initialized.
+
+The API should also distinguish unavailable, unloaded and uninitialized state.
+2. Event Interface — UTDEventProvider
+Observation and subscription
+
+The State API answers:
+
+"What is happening?"
+
+The Event API answers:
+
+"What happened, what changed, and when?"
+
+This is important because external mods should not have to repeatedly poll every chunk to discover changes.
+
+For example:
+
+    A region transitions from healthy to degraded.
+
+    A substrate aspect changes significantly.
+
+    A new environmental disturbance occurs.
+
+    A succession stage changes.
+
+    A region splits or merges.
+
+    A semantic interpretation changes.
+
+    A native actuator executes an intervention.
+
+    An ecological process completes.
+
+Proposed Java interface
+
+
+package com.utdmod.api.integration;
+
+import java.util.function.Consumer;
+import java.util.Set;
+
+public interface UTDEventProvider {
+
+    // API information
+    int getApiVersion();
+
+    // Subscribe to selected event categories
+    EventSubscription subscribe(
+        Set<UTDEventType> eventTypes,
+        Consumer<UTDEvent> listener
+    );
+
+    // Subscribe to all supported events
+    EventSubscription subscribeAll(
+        Consumer<UTDEvent> listener
+    );
+
+    // Subscribe to events affecting a specific chunk
+    EventSubscription subscribeToChunk(
+        WorldContext world,
+        ChunkPosition position,
+        Set<UTDEventType> eventTypes,
+        Consumer<UTDEvent> listener
+    );
+
+    // Subscribe to regional events
+    EventSubscription subscribeToRegion(
+        WorldContext world,
+        RegionPosition position,
+        Set<UTDEventType> eventTypes,
+        Consumer<UTDEvent> listener
+    );
+
+    // Unregister an existing subscription
+    void unsubscribe(EventSubscription subscription);
+
+    // Event category availability
+    Set<UTDEventType> getSupportedEventTypes();
+}
+
+Proposed event categories
+
+These should be extensible rather than hardcoded to the needs of the first integrations.
+
+Category
+	
+
+Example
+
+SUBSTRATE_CHANGED
+	
+
+Activation or Memory changes
+
+MODAL_CHANGED
+	
+
+Aspect signature changes
+
+SEMANTIC_CHANGED
+	
+
+Migration pressure changes
+
+REGION_CREATED
+	
+
+New region identified
+
+REGION_CHANGED
+	
+
+Regional state changes
+
+REGION_SPLIT
+	
+
+Region divides
+
+REGION_MERGED
+	
+
+Regions combine
+
+ECOLOGY_CHANGED
+	
+
+Local ecological condition changes
+
+SUCCESSION_CHANGED
+	
+
+Succession stage changes
+
+ENVIRONMENT_UPDATED
+	
+
+AWE processing completes
+
+DISTURBANCE_OCCURRED
+	
+
+Fire, mining or another disturbance
+
+ENTITY_CONTEXT_CHANGED
+	
+
+Relevant entity context changes
+
+ACTUATOR_EXECUTED
+	
+
+An intervention completes
+
+RESEARCH_OBSERVATION
+	
+
+Research observation recorded
+Common event structure
+
+
+package com.utdmod.api.integration;
+
+public interface UTDEvent {
+
+    String getEventId();
+
+    UTDEventType getType();
+
+    WorldContext getWorld();
+
+    long getWorldTick();
+
+    long getTimestamp();
+
+    EventSource getSource();
+
+    EventPayload getPayload();
+
+    EventProvenance getProvenance();
+}
+
+EventPayload should contain a typed payload appropriate to the event category, rather than forcing all event information into arbitrary strings.
+
+EventProvenance should identify the origin of the event where known: native simulation, player action, external intervention, environmental processing or another source.
+Subscription lifecycle
+
+The subscription system also needs:
+
+    Explicit unsubscription.
+
+    Duplicate-subscription protection.
+
+    Listener isolation.
+
+    Defined thread-delivery guarantees.
+
+    Bounded queues and overflow policies.
+
+    Event ordering guarantees within their documented scope.
+
+    No uncontrolled callbacks into the simulation thread.
+
+This is particularly important because an external mod should not be able to destabilize UTD by registering a poorly behaved event listener.
+3. Actuation Interface — UTDActuationProvider
+Controlled interaction
+
+This interface allows external mods to interact with UTD through supported intervention mechanisms.
+
+It is not simply a command interface.
+
+It is a controlled bridge between external decisions and UTD's internal simulation.
+
+For example:
+
+    An external mod observes ecological degradation.
+
+    It decides that a restoration intervention is appropriate.
+
+    It submits a validated intervention request.
+
+    UTD checks whether that intervention is supported and permitted.
+
+    UTD executes the intervention through an authorized native mechanism.
+
+    UTD returns an execution outcome.
+
+    The external mod can observe the resulting changes.
+
+Proposed Java interface
+
+
+package com.utdmod.api.integration;
+
+import java.util.Collection;
+import java.util.Optional;
+
+public interface UTDActuationProvider {
+
+    // API information
+    int getApiVersion();
+
+    // Available intervention mechanisms
+    Collection<ActuatorDescriptor> getAvailableActuators();
+
+    // Retrieve a particular actuator
+    Optional<ActuatorDescriptor> getActuator(
+        String actuatorId
+    );
+
+    // Check whether an intervention is currently permitted
+    ValidationResult validate(
+        ActuationRequest request
+    );
+
+    // Submit an intervention
+    ActuationSubmission submit(
+        ActuationRequest request
+    );
+
+    // Retrieve execution status
+    Optional<ActuatorOutcome> getOutcome(
+        String executionId
+    );
+
+    // Retrieve supported intervention categories
+    Collection<ActuationCategory> getSupportedCategories();
+}
+
+Proposed intervention categories
+
+Category
+	
+
+Purpose
+
+SUBSTRATE_PERTURBATION
+	
+
+Submit supported substrate perturbations
+
+ENVIRONMENTAL_INTERVENTION
+	
+
+Submit supported environmental inputs
+
+ECOLOGICAL_INTERVENTION
+	
+
+Request supported ecological interventions
+
+REGION_INTERVENTION
+	
+
+Interact with supported regional mechanisms
+
+SEMANTIC_INTERVENTION
+	
+
+Submit supported semantic or behavioural influences
+
+FIELD_ACTUATION
+	
+
+Execute registered native field actuators
+
+RESEARCH_PERTURBATION
+	
+
+Perform authorized research interventions
+
+These categories describe potential integration capabilities, not permission to arbitrarily overwrite internal simulation state.
+Common request structure
+
+
+package com.utdmod.api.integration;
+
+public interface ActuationRequest {
+
+    String getRequestId();
+
+    String getActuatorId();
+
+    WorldContext getWorld();
+
+    ChunkPosition getTarget();
+
+    ActuationCategory getCategory();
+
+    ActuationParameters getParameters();
+
+    String getRequesterId();
+
+    RequestProvenance getProvenance();
+}
+
+Execution outcome
+
+
+package com.utdmod.api.integration;
+
+public interface ActuatorOutcome {
+
+    String getExecutionId();
+
+    String getRequestId();
+
+    ExecutionStatus getStatus();
+
+    String getActuatorId();
+
+    long getExecutionTick();
+
+    String getFailureReason();
+
+    ActuationResult getResult();
+
+    OutcomeProvenance getProvenance();
+}
+
+The execution status should distinguish:
+
+    ACCEPTED
+
+    PENDING
+
+    EXECUTING
+
+    COMPLETED
+
+    PARTIALLY_COMPLETED
+
+    REJECTED
+
+    FAILED
+
+    CANCELLED
+
+An accepted request must never be reported as successfully executed until the actual execution has been confirmed.
+
+This distinction is essential for research integrity and reliable external automation.
+4. Shared contract types
+
+The three interfaces depend on common types. These should live in a shared API package rather than be duplicated across integrations.
+
+Proposed package structure:
+com.utdmod.api.integration/
+│
+├── UTDStateProvider.java
+├── UTDEventProvider.java
+├── UTDActuationProvider.java
+│
+├── WorldContext.java
+├── ChunkPosition.java
+├── RegionPosition.java
+├── EntityReference.java
+│
+├── ChunkSnapshot.java
+├── RegionSnapshot.java
+├── SpatialSnapshot.java
+├── SubstrateSnapshot.java
+├── ModalSnapshot.java
+├── SemanticSnapshot.java
+├── EnvironmentSnapshot.java
+├── EcologySnapshot.java
+├── RegionHistorySnapshot.java
+├── EntityContextSnapshot.java
+├── ResearchSnapshot.java
+│
+├── CapabilityDescriptor.java
+├── EventSubscription.java
+├── UTDEvent.java
+├── UTDEventType.java
+├── EventPayload.java
+├── EventProvenance.java
+│
+├── ActuationRequest.java
+├── ActuationSubmission.java
+├── ActuatorDescriptor.java
+├── ActuatorOutcome.java
+├── ActuationParameters.java
+├── ActuationResult.java
+├── ActuationCategory.java
+├── ExecutionStatus.java
+├── ValidationResult.java
+│
+└── UTDIntegration.java
+
+The snapshot types should be immutable. They should carry schema versions, world identity, relevant simulation timestamps and explicit availability information.
+5. How the four external mods use the same three interfaces
+
+The interfaces are shared, but the integrations consume different capabilities.
+
+MobAwareness
+
+Mob intelligence and contextual awareness
+
+    State: semantic interpretation, spatial context, ecological conditions and regional information.
+
+    Events: environmental changes, disturbances, semantic transitions.
+
+    Actuation: supported entity-contextual or field interventions.
+
+Nox
+
+World-state awareness and environmental interaction
+
+    State: substrate, environmental state, ecology and region information.
+
+    Events: environmental updates, succession and regional transitions.
+
+    Actuation: supported environmental and ecological interventions.
+
+Scriptor
+
+World interaction and contextual content
+
+    State: regional history, semantic interpretation, ecological and spatial context.
+
+    Events: disturbances, regional changes and semantic events.
+
+    Actuation: supported field and environmental interventions.
+
+JustQuests
+
+World-aware objectives and progression
+
+    State: regional history, ecological conditions, substrate and research observations.
+
+    Events: disturbances, succession transitions, regional changes.
+
+    Actuation: authorized research or other supported interventions.
+
+These are proposed integration responsibilities, not verified compatibility claims about the four mods' internal code.
+6. What must remain outside the interfaces
+
+There are several boundaries I would enforce.
+
+Boundary
+	
+
+Reason
+
+No direct mutation of SubstrateState
+	
+
+Protect simulation invariants
+
+No direct mutation of EnvironmentalState
+	
+
+Preserve AWE process integrity
+
+No direct mutation of SuccessionState
+	
+
+Preserve progression and hysteresis
+
+No direct access to internal region managers
+	
+
+Protect lifecycle and persistence
+
+No arbitrary actuator execution
+	
+
+Enforce permissions and validation
+
+No fabricated research observations
+	
+
+Preserve experimental provenance
+
+No synchronous external callbacks inside critical simulation updates
+	
+
+Protect server stability
+
+External integrations should interact through supported contracts, not internal implementation details.
+7. The most important architectural distinction
+
+State API
+Read
+
+Access existing UTD knowledge.
+
+Event API
+Observe
+
+Receive information about changes in UTD.
+
+Actuation API
+Influence
+
+Submit controlled interventions and receive verified outcomes.
+
+This gives you a separation between observation, notification and intervention.
+
+It also allows a fourth, fifth or tenth external mod to integrate without requiring a redesign of UTD's internal simulation.
+
+
+
+
+
+
+
+
+A. UTD already has a much richer interpretation object than its public API suggests
+I found ChunkInterpretation.java.
+
+It already combines:
+- SubstrateState
+- SpatialStencil
+- SubstrateSemantics
+- GameplayIntent
+- ModalSemantics
+- Traversal exposure
+- Traversal direction
+This is significant.
+
+We should not create an entirely new interpretation engine or duplicate all these outputs in another subsystem.
+
+The existing interpretation bundle should become one of the principal sources for the public API.
+B. SubstrateSemantics already exposes substantial behavioural intelligence
+SubstrateSemantics.java contains considerably more than the five substrate fields.
+
+It includes:
+Existing semantic output	Potential consumers
+Ecological stress	Mob AI, quests
+Environmental stability	Magic, mob AI
+Migration pressure	Mob AI
+Corridor strength	Mob AI
+Territorial pressure	Mob AI
+Recovery state	Quests, ecology
+Prosperity potential	Quests, settlements
+Exploration tendency	Mob AI, quests
+Conflict tendency	Mob AI
+Settlement tendency	Quest generation
+Road formation tendency	Settlement systems
+Trade tendency	Quest generation
+Expansion tendency	Mob AI, quests
+Collapse tendency	Mob AI, quests
+Local gradient and density	Spatial behaviour
+Neighbour transport and directional bias	Mob AI, environmental interactions
+
+These are already calculated semantic values.
+
+This changes the API implementation strategy: expose the existing semantic result comprehensively, including its schema version, instead of independently designing equivalent fields.
+C. The full aspect vector already exists in ModalSemantics
+I confirmed:
+
+ModalInterpretationEngine.compute() iterates through every AspectType, constructs the full signature and calculates dominant and secondary aspects.
+
+ModalSemantics retains:
+- Full aspect signature.
+- Dominant aspect.
+- Secondary aspect.
+- Dominance magnitude.
+- Total intensity.
+- Legacy extractive and combative accessors.
+This means the multi-aspect interpretation is already richer internally than the current EnvironmentSnapshot.
+
+The API should expose this existing object faithfully.
+
+One distinction: ModalState also contains accumulated inputs and filtered exposure, whereas ModalSemantics currently represents intensity-derived interpretation. Both should be made available as separate data categories.
+D. AWE has more state than the previous blueprint specified
+The source confirms two connected state structures:
+
+EnvironmentalState
+- Pioneer abundance.
+- Grass abundance.
+- Shrub abundance.
+- Tree biomass.
+- Nutrients.
+- Litter.
+- Habitat complexity.
+- Initialization status.
+SuccessionState
+- Succession stage.
+- Degradation progress.
+- Recovery progress.
+- Ground disturbance.
+- Vegetation condition.
+- Regeneration potential.
+- Ecological stability.
+- Soil maturity.
+- Last succession update.
+These are contained in LocalEcologyState, which is chunk-level.
+
+That last detail matters: a region can contain multiple local ecological conditions.
+
+The API must preserve chunk-level ecological variation instead of reducing everything to a regional ecological score.
+E. Endogenous coupling is a separate capability worth exposing
+I inspected:
+- EndogenousSource
+- EndogenousCoupling
+- EcologicalEndogenousCoupling
+The implementation has a defined feedback relationship:
+- Ecological organic matter contributes to substrate Memory.
+- Soil maturity and woody structure contribute to substrate Depth.
+Activation, Baseline and Structural Resistance deliberately do not receive this endogenous source.
+
+This distinction should appear in the public capability metadata and provenance.
+
+External mods should be able to observe ecological coupling and its resulting substrate state without being given authority to change the coupling mechanics.
+F. The existing actuator framework is a foundation
+FieldActuator and FieldActuatorRegistry already establish an internal contract.
+
+Actuators consume ChunkInterpretation and return ActuatorOutcome.
+
+The registry currently registers eight native actuators:
+1. Mob behaviour.
+2. Village.
+3. Weather.
+4. Resource regeneration.
+5. Particle visualization.
+6. Grass wear.
+7. Settlement structures.
+8. Ecological vegetation.
+This means we should extend the existing actuator architecture rather than create an unrelated second registry.
+
+External actuators should be distinguishable from native actuators while using a compatible dispatch and execution-result model.
+3. Three concrete issues the new API must address
+Confirmed defect
+Burst magnitude is accepted but ignored
+
+SubstrateEvent defines burstMagnitude, and SubstrateEventValidator validates it.
+
+However, SubstrateEventSink.apply() only applies aspect contributions and disturbance magnitude.
+
+The burst field is not applied.
+
+
+Performance concern
+Snapshot history retrieval is expensive
+
+UTDEnvironmentApi.historyFor() calls RegionEcologyManager.snapshotForPersistence() to obtain one region's history.
+
+That means a single chunk snapshot can trigger a snapshot of the entire regional ecology persistence state.
+
+The new API should provide efficient targeted reads and avoid repeated full-world copies.
+
+
+API limitation
+Interpretation is not yet a stable external DTO
+
+ChunkInterpretation contains internal objects, including SubstrateState and SpatialStencil.
+
+We should create immutable public DTOs that copy the relevant values without exposing internal objects directly.
+
+
+4. Revised architecture decision
+After checking these actual files, I would refine the previous blueprint as follows:
+Existing implementation	New API responsibility
+SubstrateState	Complete substrate snapshot
+ModalState	Full modal intensity, input and exposure snapshot
+ModalSemantics	Full aspect interpretation
+SpatialStencil	Spatial relationship snapshot
+Region	Regional intelligence snapshot
+EnvironmentalState	Environmental state snapshot
+LocalEcologyState	Chunk-level ecological snapshot
+SuccessionState	Succession and recovery snapshot
+EndogenousSource	Endogenous coupling observation
+SubstrateSemantics	Complete semantic snapshot
+GameplayIntent	Intent snapshot
+ChunkInterpretation	Unified interpretation snapshot
+FieldActuatorRegistry	Native actuator discovery
+FieldActuator	Native actuator contract
+UTDEnvironmentApi	Existing public API compatibility layer
+
+This is a much stronger implementation blueprint because it reuses the actual architecture.
+5. What I would change in the eventual mega-prompt
+The implementation agent should be explicitly prohibited from:
+- Reimplementing substrate calculations in the API.
+- Reimplementing semantic interpretation.
+- Reconstructing modal interpretations independently.
+- Collapsing chunk-level ecology into regional averages.
+- Exposing mutable internal simulation objects.
+- Replacing the existing actuator framework without justification.
+- Creating a narrow ecology-only API.
+- Making any external mod a mandatory dependency of UTD.
+It should instead build public immutable representations of the existing internal capabilities, then establish the shared actuator and adapter infrastructure.
+
+My conclusion: this second Dropbox source check strengthens the architecture plan. In particular, SubstrateSemantics, ModalSemantics, ChunkInterpretation and LocalEcologyState give us existing implementation structures from which to build the comprehensive API.
+
+JustQuests also belongs in the planned integration set. Its adapter should consume UTD's semantic events and persistent regional history to support emergent objectives.
+
+4. How the mods would actually adopt the interface
+
+There are three implementation approaches.
+
+Approach
+	
+
+How it works
+	
+
+When to use
+
+Native API integration
+	
+
+Mod directly implements or consumes UTD interfaces
+	
+
+When its source can be modified
+
+Compatibility adapter
+	
+
+A separate UTD integration module translates between APIs
+	
+
+When keeping the original mod untouched
+
+Mixin-based bridge
+	
+
+Hooks into internal behaviour where no public extension point exists
+	
+
+Only when necessary
+
+I would favour compatibility adapters.
+
+For example, the project could eventually contain:
+utd/
+├── utd-api/
+│   └── public interfaces and DTOs
+├── utd-core/
+│   └── actual UTD implementation
+└── integrations/
+    ├── mobawareness/
+    ├── nox/
+    ├── justquests/
+    └── scriptor/
+
+The adapters would depend on UTD's API and the relevant target mod. They would translate between the two systems.
+
+This also avoids modifying third-party JARs directly, which makes updates and debugging substantially easier.
+
+
+1. UTD becomes observable in-game through Jade
+Jade Mod for Minecraft | Indus Appstore
+Jade 🔍 Mod for Minecraft [1.19.2][1.18.2][1.17.1][1.16.5][1.12.2]
+Jade mod support — Sapixcraft Resource Pack
+
+Players will be able to inspect UTD conditions directly in Minecraft.
+
+For example, looking at a block or location could display:
+UTD
+  Region: MATURE
+  Identity: region_...
+  Age: 5400
+
+Substrate
+  Tension: 0.72
+  Activation: 0.61
+  Memory: 0.84
+  Field Depth: 0.53
+
+Ecology
+  Succession: RECOVERY
+  Stability: 0.78
+
+These are illustrative values, not predicted simulation results.
+
+2. UTD becomes part of the quest system through JustQuests

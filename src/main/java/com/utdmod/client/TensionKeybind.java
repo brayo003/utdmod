@@ -58,7 +58,8 @@ public class TensionKeybind {
             DebugSpikeTensionPacket.sendToServer();
         }
         while (toggleRegionHudKey.wasPressed()) {
-            com.utdmod.client.RegionHudConfig.SHOW_REGION_HUD = !com.utdmod.client.RegionHudConfig.SHOW_REGION_HUD;
+            com.utdmod.client.RegionHudConfig.SHOW_DETAILED_HUD =
+                !com.utdmod.client.RegionHudConfig.SHOW_DETAILED_HUD;
         }
         while (activationModeKey.wasPressed()) {
             TensionSyncState.applyResearchSnapshot("activation", "Activation mode", TensionSyncState.CLIENT_RESEARCH_ACTIVE_REGIONS, TensionSyncState.CLIENT_RESEARCH_LARGEST_REGION_CHUNKS, TensionSyncState.CLIENT_RESEARCH_SCAR_COUNT, TensionSyncState.CLIENT_RESEARCH_WAVE_COUNT, TensionSyncState.CLIENT_RESEARCH_OSCILLATION_COUNT, TensionSyncState.CLIENT_RESEARCH_FIELD_DEPTH_MEAN, TensionSyncState.CLIENT_RESEARCH_TRANSPORT_X, TensionSyncState.CLIENT_RESEARCH_TRANSPORT_Z, TensionSyncState.CLIENT_RESEARCH_REGION_CENTER_X, TensionSyncState.CLIENT_RESEARCH_REGION_CENTER_Z, TensionSyncState.CLIENT_RESEARCH_REGION_CHUNK_COUNT);

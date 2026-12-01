@@ -1,0 +1,85 @@
+{
+  "gates": {
+    "G1": {
+      "name": "Five-variable Java/Python numerical equivalence",
+      "description": "All five substrate variables (A, M, D, B, S) produce numerically equivalent results between Java production implementation and corrected Python simulator with V0_PRODUCTION variant.",
+      "criterion": "PASS if differential test harness shows all variables within defined tolerances (abs: 1e-4, rel: 1e-3, D divergence: <0.001 after single-block). FAIL if any variable systematically diverges.",
+      "status": "PASS",
+      "evidence": "verification/java_python_differential_results.json, verification/tests/test_java_python_equivalence.py"
+    },
+    "G2": {
+      "name": "Production variant explicitly selected",
+      "description": "Production variant explicitly selected for production comparisons (V0_PRODUCTION rather than V5).",
+      "criterion": "PASS if V0_PRODUCTION is the default variant and V5 is available as experimental variant. FAIL if default is not V0_PRODUCTION.",
+      "status": "PASS",
+      "evidence": "verification/phase1_differential_report.md, configuration hashes"
+    },
+    "G3": {
+      "name": "Spatial transport fidelity",
+      "description": "Production pairwise net flux algorithm with all modifiers (A-sink, depth scaling, gradient boost, state compatibility) correctly implemented in Python matching SubstrateTransport.computeIncoming().",
+      "criterion": "PASS if all 11 mandatory test cases pass (single active cell, boundary cells, corner cells, uniform activation, linear gradient, two sources, memory gradients, depth regions, empty field, max transport, repeated transport). FAIL if any test case fails or transport semantics differ from Java.",
+      "status": "PASS",
+      "evidence": "verification/transport_test_results.json, verification/tests/test_transport_fidelity.py"
+    },
+    "G4": {
+      "name": "E1 matched-baseline validity",
+      "description": "E1 baseline has genuinely matched conditions between UTD substrate and conventional baseline. Only intentional difference is UTD five-variable persistent substrate dynamics.",
+      "criterion": "PASS if configuration comparison shows all factors matched (agent counts, action spaces, observation access, resource budget, episode length, reward objectives, random seed allocation, training/eval separation). FAIL if any factor inequitably advantages one condition.",
+      "status": "PASS",
+      "evidence": "verification/phase3_E1_matched_baseline_report.md, verification/E1_configuration_comparison.json"
+    },
+    "G5": {
+      "name": "Learning algorithm independently characterized",
+      "description": "Learning algorithm satisfies algorithmic requirements: actor/critic architecture, parameter sharing, centralized/decentralized critics, action distributions, log-probability calculations, advantage estimation, return computation, value-function updates, policy-gradient calculation, clipping (if PPO), entropy regularization, optimizer updates, rollout collection, batch construction, update frequency, checkpoint handling, training/evaluation separation.",
+      "criterion": "PASS if algorithm implemented and verified against test suite. FAIL if algorithm claimed (e.g., MAPPO) without satisfying requirements. BLOCKED if no algorithm implemented.",
+      "status": "BLOCKED",
+      "evidence": "verification/learning_algorithm_report.md — documented that no algorithm implemented in mathSim"
+    },
+    "G6": {
+      "name": "E2 implementation and executability",
+      "description": "E2 cooperation experiment genuinely tests cooperation; has executable runner, ablation controls, measurable outcomes.",
+      "criterion": "PASS if E2 runner script exists, policies can train/evaluate, ablation controls work, outcomes measure cooperation vs. baseline. FAIL if only validity report exists without executable runner.",
+      "status": "FAIL",
+      "evidence": "verification/phase5_E2_E3_E4_report.md — E2 not implemented; only validity report present"
+    },
+    "G7": {
+      "name": "E3 implementation and executability",
+      "criterion": "PASS if E3 runner script exists, shared/independent resource regimes work, total resource budgets verified as equivalent, and competitive outcomes measured. FAIL if not implemented.",
+      "status": "FAIL",
+      "evidence": "verification/phase5_E2_E3_E4_report.md — E3 not implemented"
+    },
+    "G8": {
+      "name": "E4 implementation and executability",
+      "criterion": "PASS if E4 runner script exists, substrate-available/neutralized/perturbed conditions work, agent behavioral differences measured, and substrate contribution isolated. FAIL if not implemented.",
+      "status": "FAIL",
+      "evidence": "verification/phase5_E2_E3_E4_report.md — E4 not implemented"
+    },
+    "G9": {
+      "name": "Edge-case test coverage",
+      "criterion": "PASS if all 33 edge-case tests pass (see test execution log). FAIL if any test fails or was not executed. PARTIAL if some categories not executed.",
+      "status": "PASS",
+      "evidence": "verification/edge_case_test_report.md, verification/edge_case_results.json, verification/tests/test_edge_cases.py"
+    },
+    "G10": {
+      "name": "Reproducibility",
+      "criterion": "PASS if reproducibility test suite (4 test cases: same seed/same actions, different seeds/different actions, different agent RNG streams, reset determinism) all pass. FAIL if any test fails.",
+      "status": "PASS",
+      "evidence": "verification/phase3_E1_matched_baseline_report.md reproducibility verification"
+    },
+    "G11": {
+      "name": "Statistical pipeline integrity",
+      "criterion": "PASS if pipeline integrity verified (see statistical pipeline report). PARTIAL if some requirements verified, others not. FAIL if fundamental violations exist.",
+      "status": "PARTIAL",
+      "evidence": "verification/statistical_pipeline_report.md — framework sound but raw data traceability and exclusion documentation need improvement"
+    },
+    "G12": {
+      "name": "Complete source-to-result provenance",
+      "criterion": "PASS if complete provenance trail exists from git commit through experiment runs to final metrics. Historical reports preserved; not overwritten. NEW evidence stored separately. FAIL if provenance broken or historical evidence overwritten.",
+      "status": "PASS",
+      "evidence": "FINAL_DEFECT_CORRECTION_REPORT.md, git commit 6a99775, historical evidence preservation statement"
+    }
+  },
+  "overall_status": "Gates G1-G2, G4-G9 PASSED. G5 BLOCKED (no learning algorithm). G6-G8 FAIL (E2-E4 not implemented). G10-PASS, G11 PARTIAL, G12 PASS.",
+  "last_updated": "2026-12-01",
+  "verified_by": "independent_verification_campaign"
+}

@@ -1,0 +1,105 @@
+  What is running now: A3 — resumable region connectivity. No redundancy there. It is new work that does not exist yet.
+  
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  The clean outline — new work only
+  
+  Block 1 — Fix the performance architecture
+  
+  Complete AWE-9. Nothing here exists yet except A1 and A2.
+  
+  A3 — Resumable region connectivity
+  Replace the synchronous full-graph rebuild in RegionManager.refresh() with incremental BFS jobs. Chunk-to-region and region-to-chunk indexes maintained incrementally. Split/merge jobs run with node/edge
+  budgets across ticks, publish atomically when complete. Same output as current builder for identical mutation sequences, proven by reference comparison.
+  
+  A4 — Bounded spatial selection
+  Replace the full copy/shuffle of region chunks in RegionEcologyManager.selectChunks() with a persistent cursor. Selection cost bounded regardless of region size. Conservative exchange and determinism
+  preserved.
+  
+  A5 — Retention and cardinality policy
+  Classify every substrate state as active, dormant, expired or archived. Define what happens at overflow — archive or reject admission. No silent deletion of meaningful dormant history. Expose retention counts
+  without scanning.
+  
+  A6 — Global scheduler budgets and observability
+  Every subsystem (metrics, integration, region jobs, spatial, dormant, interpretation) gets an enforced per-invocation work budget and observable counters updated at the point of work. Backlog depth, oldest
+  pending age, deferred count. No diagnostics that themselves scan all state.
+  
+  A7 — Eliminate remaining full-state traversals
+  InterpretationService, the wraith scan, RegionDiagnosticsManager and any other periodic path that still walks the full retained-state map. Replace with cursors, dirty sets or bounded schedulers. Semantics
+  unchanged.
+  
+  A8 — Contract documentation and differential harness
+  Document epoch visibility, pending-region query semantics, retention guarantees, budget policy. Differential tests for every changed path. Exit condition for the whole block.
+  
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Block 2 — Prove it scales
+  
+  Re-run AWE-8 against the fixed code.
+  
+  Run 16 / 64 / 256 / 1,024 region campaign. Measure per-tick cost on the actual production route. Add disk persistence measurement. Add sustained memory measurement. Add actuator dispatch against a
+  production-faithful world adapter (not the fake world that caused the FAIL). Re-run full regression and AWE-7 digest. Issue PASS or FAIL. Evidence goes in analysis/AWE8_REVALIDATION/; original
+  analysis/AWE8_VALIDATION/ untouched.
+  
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Block 3 — Prove it works in Minecraft
+  
+  Live campaign plus closing the headless-to-live gap. These run together, not separately.
+  
+  Ten experiments defined in demo/slim/live_campaign:
+  autonomous initialization, no-player development, actual vegetation block placement, primary vs secondary succession, Baritone navigation/disturbance/departure/structure protection, spatial differentiation,
+  dormant chunk lifecycle, server restart persistence, long-duration operation, integrated causal trace.
+  
+  Also covers the things headless evidence left open: actual TPS/MSPT, real chunk unload/reload, real save/restart, real block writes, real mob conditioning in-game. Requires owner to authorize a dedicated test
+  world first.
+  
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Block 4 — Expose and integrate
+  
+  Public API and companions. None of this exists.
+  
+  E1 — Fix the seven confirmed API defects: event ordering before publication, synthetic zero for missing substrate, full ecology copy in historyFor(), static listener list not cleared on shutdown, missing
+  dimension/thread validation, burstMagnitude validated but never applied, mutable internal map exposed.
+  
+  E2 — State provider: immutable snapshots for substrate, semantics, modal, ecology, region and global metrics. Explicit availability — AVAILABLE / UNINITIALIZED / NO_REGION / UNLOADED. No force-loading.
+  
+  E3 — Event provider: typed immutable events for region, substrate, succession, environment and actuator transitions. Server-thread delivery. Exception isolation. Explicit unsubscribe. Shutdown cleanup.
+  
+  E4 — Actuation provider: validated bounded SUBSTRATE_PERTURBATION. Source registration, rate limiting, deduplication, dimension and chunk-loaded checks. Structured outcomes. No arbitrary world mutation.
+  
+  E5 — Capability discovery: advertise only what is actually enabled at runtime. API version contract.
+  
+  E6/E7 — API tests and documentation.
+  
+  F1 — JustQuests: four custom objective types (region_state, substrate_condition, succession_stage, discover_region) registered against the verified QuestObjective.register API.
+  
+  F2 — Scriptor: utdmod:infuse_region and utdmod:tension_response registered against verified ScriptorRegistry. Bounded actuation only. Rate and magnitude limits.
+  
+  F3 — Jade: server data provider and compact tooltip showing region, substrate, succession and environment fields. Explicit unavailable states. Client/server separation correct.
+  
+  F4 — Native mob conditioning: verify invocation, attribute changes, modifier removal, no accumulation. Tests. Decide whether to change the default only after balance evidence from Block 3.
+  
+  F5 — Optional classloading: integration classes isolated so each companion can be absent without crashing UTD.
+  
+  G — Integrated gameplay validation: all systems together, three separate verdicts (engineering / live runtime / demonstration readiness).
+  
+  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Summary
+  
+  ┌──────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────┐
+  │ Block                        │ Gate to next                                                                    │
+  ├──────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────┤
+  │ Block 1 (A3–A8)              │ All full-state scans eliminated; retention policy defined; budgets enforced     │
+  ├──────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────┤
+  │ Block 2 (AWE-8 revalidation) │ AWE-8 overall PASS or written owner waiver                                      │
+  ├──────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────┤
+  │ Block 3 (live Minecraft)     │ Owner authorizes test world; all ten experiments have verdicts                  │
+  ├──────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────┤
+  │ Block 4 (API + companions)   │ Stable simulation state confirmed; each integration loads with companion absent │
+  └──────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────┘
+  
+  A3 is running. It is not redundant. Everything above it is new.
+

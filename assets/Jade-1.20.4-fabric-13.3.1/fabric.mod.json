@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "jade",
+  "version": "13.3.1",
+  "name": "Jade",
+  "description": "Minecraft mod shows what you are looking at. (Hwyla fork)",
+  "authors": [
+    "Snownee"
+  ],
+  "contributors": [
+    "TehNut",
+    "ProfMobius",
+    "kalkafox"
+  ],
+  "icon": "icon.png",
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/jade",
+    "sources": "https://github.com/Snownee/Jade",
+    "issues": "https://github.com/Snownee/Jade/issues"
+  },
+  "license": "CC BY-NC-SA 4.0",
+  "entrypoints": {
+    "main": [
+      "snownee.jade.util.CommonProxy"
+    ],
+    "client": [
+      "snownee.jade.util.ClientProxy"
+    ],
+    "jade": [
+      "snownee.jade.addon.core.CorePlugin",
+      "snownee.jade.addon.vanilla.VanillaPlugin",
+      "snownee.jade.addon.universal.UniversalPlugin",
+      "snownee.jade.addon.debug.DebugPlugin"
+    ],
+    "modmenu": [
+      "snownee.jade.compat.ModMenuCompat"
+    ],
+    "jei_mod_plugin": [
+      "snownee.jade.compat.JEICompat"
+    ]
+  },
+  "mixins": [
+    "jade.mixins.json"
+  ],
+  "accessWidener": "jade.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.14",
+    "minecraft": ">=1.20.3",
+    "java": ">=17"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/KzGQW7a"
+      }
+    }
+  }
+}

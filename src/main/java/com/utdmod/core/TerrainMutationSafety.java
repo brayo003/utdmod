@@ -1,0 +1,197 @@
+package com.utdmod.core;
+
+import com.utdmod.experiment.WorldMutationAudit;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.math.BlockPos;
+
+/**
+ * Shared terrain-mutation safety contract for the two surface-mutating subsystems: organic road
+ * wear (workstream A) and progressive ecological succession (workstream B).
+ *
+ * <p>Both subsystems write blocks directly through {@code world.setBlockState} from the server
+ * thread, so they are governed by a single set of ownership rules. This class is the single source
+ * of truth for:
+ * <ul>
+ *   <li>{@link #isNaturalSoil(Block)} — natural ground surfaces ecology treats as mutable
+ *       substrate (used to select columns and to gate ecological treatment).</li>
+ *   <li>{@link #canWearAsRoad(Block)} — natural ground surfaces road wear may convert.</li>
+ *   <li>{@link #isRoadSurface(Block)} / {@link #canEcologicallyMutate(Block)} —
+ *       the established road surface ({@code DIRT_PATH}) that ecological succession must never
+ *       restore or replace.</li>
+ * </ul>
+ *
+ * <h2>Interaction between the two systems</h2>
+ * Road wear and ecological ground disturbance remain semantically distinct: road wear expresses
+ * repeated traversal (progressive wear), ecological succession expresses disturbance-and-recovery
+ * history. Where both legitimately influence the same column, the rules are:
+ * <ul>
+ *   <li>The road's durable surface is {@code DIRT_PATH}. Ecology never rewrites it, so an
+ *       established road is not silently eroded by recovery.</li>
+ *   <li>{@code DIRT} and {@code COARSE_DIRT} are transitional materials produced by <em>both</em>
+ *       systems (road wear and ecological bare ground). Either may reclaim them without erasing
+ *       the other's persisted state: the road's durable-wear ledger and the ecological unit state
+ *       are independent, so re-wearing or re-greening a transitional column never destroys
+ *       persistence.</li>
+ *   <li>Neither subsystem writes through an event hook, so a system-generated block change is
+ *       never misread as a player construction/traversal event and cannot feed an event loop.</li>
+ *   <li>Both call sites re-read the current block immediately before writing.</li>
+ * </ul>
+ *
+ * <h2>Testability seam</h2>
+ * The eligibility rules are expressed as pure predicates over {@link GroundMaterial}, the
+ * block-free classification the two subsystems share. Only {@link #classify(Block)} converts a
+ * live {@link Block} to that classification; the Minecraft block registry cannot be initialised
+ * from the unit-test source set, so the ownership rules are unit-tested through the
+ * {@link GroundMaterial} predicates while the {@link Block} adapters (and {@link #classify}) are
+ * exercised at runtime. This keeps one definition of each rule rather than a duplicated
+ * test-only copy.
+ *
+ * <p><b>Shared limitation.</b> With no block-placement provenance, eligibility is conservative and
+ * type-based: a player-placed natural soil block cannot be distinguished from natural soil. Both
+ * call sites document this.
+ */
+public final class TerrainMutationSafety {
+    private TerrainMutationSafety() {}
+
+    /**
+     * Block-free ground classification shared by both subsystems. It is the single source of truth
+     * the eligibility predicates are defined against; {@link #classify(Block)} is the only member
+     * that references the Minecraft block registry.
+     */
+    public enum GroundMaterial {
+        GRASS_BLOCK,
+        DIRT,
+        COARSE_DIRT,
+        STONE,
+        SAND,
+        GRAVEL,
+        /** The established organic road surface ({@code DIRT_PATH}) — road-owned. */
+        ROAD_SURFACE,
+        /** Anything else: functional, valuable, protected, support, fluid or player-placed. */
+        OTHER
+    }
+
+    /**
+     * Classify a live block into a {@link GroundMaterial}. This is the only member that reads the
+     * Minecraft block registry, so it is the boundary the unit tests cannot cross; every rule below
+     * is defined on {@link GroundMaterial} and can therefore be tested without a running game.
+     */
+    public static GroundMaterial classify(Block block) {
+        if (block == Blocks.GRASS_BLOCK) return GroundMaterial.GRASS_BLOCK;
+        if (block == Blocks.DIRT) return GroundMaterial.DIRT;
+        if (block == Blocks.COARSE_DIRT) return GroundMaterial.COARSE_DIRT;
+        if (block == Blocks.STONE) return GroundMaterial.STONE;
+        if (block == Blocks.SAND) return GroundMaterial.SAND;
+        if (block == Blocks.GRAVEL) return GroundMaterial.GRAVEL;
+        if (block == Blocks.DIRT_PATH) return GroundMaterial.ROAD_SURFACE;
+        return GroundMaterial.OTHER;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Pure ownership rules (testable without the block registry)
+    // ---------------------------------------------------------------------------------------------
+
+    /** Established road surface: road-owned and never restored or replaced by ecological succession. */
+    public static boolean isRoadSurface(GroundMaterial material) {
+        return material == GroundMaterial.ROAD_SURFACE;
+    }
+
+    /** Natural ground surfaces the ecological model treats as mutable substrate. */
+    public static boolean isNaturalSoil(GroundMaterial material) {
+        return switch (material) {
+            case GRASS_BLOCK, DIRT, COARSE_DIRT, STONE, SAND, GRAVEL -> true;
+            case ROAD_SURFACE, OTHER -> false;
+        };
+    }
+
+    /** Natural ground ecology may mutate; established road surfaces are excluded. */
+    public static boolean canEcologicallyMutate(GroundMaterial material) {
+        return isNaturalSoil(material) && !isRoadSurface(material);
+    }
+
+    /**
+     * Natural ground on which a single-block plant may be established. This is narrower than
+     * {@link #isNaturalSoil}: stone, sand and gravel are valid ecological <em>substrate</em> for
+     * exposure/weathering but do not support the herbaceous or woody cover the AWE-5 vegetation
+     * actuator places. The predicate is the shared contract that keeps the vegetation actuator
+     * from writing onto a surface vanilla itself would reject.
+     */
+    public static boolean isPlantableSoil(GroundMaterial material) {
+        return material == GroundMaterial.GRASS_BLOCK
+            || material == GroundMaterial.DIRT
+            || material == GroundMaterial.COARSE_DIRT;
+    }
+
+    /**
+     * Natural ground road wear may convert to a worn material. Established road surfaces are
+     * excluded (wear is idempotent); the transitional materials already produced by wear are
+     * excluded too, matching the idempotency check in the road mutation path.
+     */
+    public static boolean canWearAsRoad(GroundMaterial material) {
+        return material == GroundMaterial.GRASS_BLOCK || material == GroundMaterial.DIRT;
+    }
+
+    /**
+     * Transitional degraded ground an ecological recovery step may restore to grass. Excludes the
+     * established road surface, so recovery can never remove road persistence.
+     */
+    public static boolean isRecoverableGround(GroundMaterial material) {
+        return material == GroundMaterial.DIRT || material == GroundMaterial.COARSE_DIRT;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // Block adapters (behaviour identical to the rules above; used by the two subsystems)
+    // ---------------------------------------------------------------------------------------------
+
+    public static boolean isRoadSurface(Block block) {
+        return isRoadSurface(classify(block));
+    }
+
+    public static boolean isNaturalSoil(Block block) {
+        return isNaturalSoil(classify(block));
+    }
+
+    public static boolean canEcologicallyMutate(Block block) {
+        return canEcologicallyMutate(classify(block));
+    }
+
+    public static boolean isPlantableSoil(Block block) {
+        return isPlantableSoil(classify(block));
+    }
+
+    public static boolean canWearAsRoad(Block block) {
+        return canWearAsRoad(classify(block));
+    }
+
+    public static boolean isRecoverableGround(Block block) {
+        return isRecoverableGround(classify(block));
+    }
+
+    /**
+     * TOCTOU-safe restoration of degraded ground to {@code GRASS_BLOCK}. Mutates only when the
+     * current block is still a recoverable transitional ground material (never an established road
+     * surface), re-reading the block immediately before writing — mirroring the road path's
+     * guarded write so both subsystems obey one mutation-safety contract.
+     *
+     * @return {@code true} when the block was mutated
+     */
+    public static boolean restoreGroundToGrass(ServerWorld world, BlockPos pos) {
+        BlockState current = world.getBlockState(pos);
+        if (!isRecoverableGround(current.getBlock())) {
+            return false;
+        }
+        // Re-read immediately before mutation so a block changed since the eligibility check
+        // (e.g. an established road surface) is never overwritten.
+        if (world.getBlockState(pos).getBlock() != current.getBlock()) {
+            return false;
+        }
+        world.setBlockState(pos, Blocks.GRASS_BLOCK.getDefaultState());
+        WorldMutationAudit.mutation(world, "recovery", TerrainMutationSafety.class.getName(),
+            "TerrainMutationSafety.restoreGroundToGrass", pos, "GROUND_RESTORATION",
+            current, Blocks.GRASS_BLOCK.getDefaultState());
+        return true;
+    }
+}

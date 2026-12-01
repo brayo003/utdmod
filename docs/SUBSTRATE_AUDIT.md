@@ -171,7 +171,7 @@ M(t+1) = clamp(
 
 ### 3. Difference Between Documented Equation and Implemented Equation
 
-The telemetry analysis (and `CANONICAL_SUBSTRATE_AUDIT.md`) compared against:
+The telemetry analysis (and `audits/SUBSTRATE_PORT_AUDIT.md`, Part 1) compared against:
 
 ```
 dM/dt = gain · A − decay · M        [simplified theoretical]

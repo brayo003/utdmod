@@ -116,6 +116,10 @@ public class SemanticTelemetryBufferTest {
         // Second session (new session ID)
         SemanticTelemetry.recordRunMeta("session2", "second");
         Path path2 = SemanticTelemetry.persistPath();
+        // Persistence is asynchronous (dedicated writer thread); flush to drain and close before
+        // reading, so the assertions below observe a fully written session rather than a queue.
+        SemanticTelemetry.flushAndClosePersist();
+        assertNotNull(path2);
 
         assertNotEquals(path1, path2, "new session must use different directory");
         assertTrue(Files.exists(path1), "first session file must persist");

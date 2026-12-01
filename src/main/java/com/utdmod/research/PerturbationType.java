@@ -12,6 +12,7 @@ public enum PerturbationType {
     DEEP_MINING,
     RITUAL,
     FATIGUE,
+    EXPLORATION,
     BOT,
     SYNTHETIC
 }

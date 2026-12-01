@@ -16,7 +16,6 @@ public final class SubstrateEvent {
     public static final int SCHEMA_VERSION = 1;
     public static final double MAX_ASPECT_INPUT = 1.0;
     public static final double MAX_DISTURBANCE = 2.0;
-    public static final double MAX_BURST = 2.0;
 
     public final Identifier sourceId;
     public final int mappingVersion;
@@ -26,7 +25,6 @@ public final class SubstrateEvent {
     public final long gameTime;
     public final Map<AspectType, Double> aspectInputs;
     public final double disturbanceMagnitude;
-    public final double burstMagnitude;
 
     public SubstrateEvent(Identifier sourceId,
                           int mappingVersion,
@@ -35,8 +33,7 @@ public final class SubstrateEvent {
                           ChunkPos chunk,
                           long gameTime,
                           Map<AspectType, Double> aspectInputs,
-                          double disturbanceMagnitude,
-                          double burstMagnitude) {
+                          double disturbanceMagnitude) {
         this.sourceId = sourceId;
         this.mappingVersion = mappingVersion;
         this.eventType = eventType;
@@ -49,6 +46,5 @@ public final class SubstrateEvent {
         }
         this.aspectInputs = Collections.unmodifiableMap(copy);
         this.disturbanceMagnitude = disturbanceMagnitude;
-        this.burstMagnitude = burstMagnitude;
     }
 }

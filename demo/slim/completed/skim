@@ -1,0 +1,465 @@
+# AWE ADDITIONAL IMPLEMENTATION DIRECTIVE — ECOLOGICAL SUCCESSION
+
+## 1. Purpose
+
+Extend the existing Autonomous World Evolution (AWE) implementation to include ecological succession as a first-class environmental process within UTD.
+
+This directive supplements the original AWE mega-prompt. It does not replace it, restart its completed stages, authorize an architectural redesign, or introduce an independent ecology engine.
+
+The objective is to enable Minecraft environments to undergo autonomous ecological development, maturation, disturbance and recovery through interacting environmental processes coupled to the existing UTD substrate.
+
+Ecological succession must be an emergent consequence of environmental conditions and system history, not a predetermined sequence of block placements.
+
+## 2. Architectural preservation
+
+Before implementation:
+
+1. Inspect the existing AWE implementation and identify which stages have already been completed.
+2. Inspect the existing UTD ecology, vegetation, resource regeneration, soil, terrain, substrate, interpretation and actuator systems.
+3. Identify existing implementations that can support succession.
+4. Reuse existing state, scheduling, persistence and actuator infrastructure wherever appropriate.
+5. Do not duplicate existing environmental processes.
+6. Do not replace functioning UTD field equations or existing world behaviours without demonstrated mathematical or architectural necessity.
+
+Ecological succession must integrate with:
+
+- Existing substrate state: A, M, D, B and S.
+- Existing field evolution and transport.
+- Existing interpretation services.
+- Existing actuator registry.
+- Existing environmental and ecological systems.
+- AWE endogenous environmental forcing.
+- AWE persistence and dormant evolution.
+
+Any changes to existing systems must have a documented technical justification and regression evidence.
+
+## 3. Ecological succession model
+
+Implement a mathematical model capable of representing both primary and secondary succession.
+
+The conceptual environmental state is:
+
+E = (P, G, Hs, V, N, L, C)
+
+Where:
+
+- P = pioneer organism abundance.
+- G = grass and herbaceous vegetation abundance.
+- Hs = shrub abundance.
+- V = tree and larger vegetation biomass.
+- N = available environmental nutrients.
+- L = organic litter and decomposable material.
+- C = habitat structural complexity.
+
+These variables represent proposed ecological state, not additional UTD substrate variables.
+
+The implementation must determine which variables require independent numerical integration and which can be derived from existing state.
+
+Do not introduce unnecessary state dimensions.
+
+All variables must have:
+- Explicit definitions.
+- Defined units or normalized scales.
+- Valid numerical bounds.
+- Documented initialization conditions.
+- Documented transition and interaction mechanisms.
+- Persistence behaviour where required.
+
+## 4. Primary succession
+
+Primary succession represents development in an environment initially lacking developed soil.
+
+Implement a process that can represent:
+
+1. Initial barren or minimally developed substrate.
+2. Pioneer establishment.
+3. Organic matter accumulation.
+4. Progressive soil development.
+5. Establishment of grasses and herbaceous vegetation.
+6. Shrub establishment where conditions permit.
+7. Larger vegetation establishment where environmental conditions support it.
+8. Progressive development of habitat complexity.
+
+Important constraints:
+
+- Pioneer establishment must depend on suitable environmental conditions.
+- Soil development must depend on actual accumulation and transformation processes.
+- Later vegetation must depend on resource availability and environmental suitability.
+- Transition rates must not be fixed stage timers.
+- The model must allow arrested succession where conditions are unsuitable.
+
+A region must not automatically become a forest merely because sufficient simulation time has elapsed.
+
+## 5. Secondary succession
+
+Secondary succession represents recovery after disturbance where developed soil or other ecological legacies remain.
+
+Implement disturbance-aware recovery.
+
+Relevant disturbances may include:
+
+- Vegetation removal.
+- Resource depletion.
+- Fire or destructive environmental events where supported by existing UTD systems.
+- Terrain modification.
+- Persistent player activity.
+- Other disturbances already represented by existing environmental systems.
+
+The implementation must distinguish between:
+
+- Complete or near-complete ecological reset.
+- Vegetation removal with retained soil.
+- Partial biomass reduction.
+- Resource depletion.
+- Temporary disturbance followed by recovery.
+
+Secondary succession should use retained environmental state rather than restarting from primary succession conditions.
+
+For example, clearing a forest should not automatically erase its soil development, accumulated litter, or all historical substrate information.
+
+The recovery trajectory must depend on what remains after disturbance.
+
+## 6. Ecological interaction mechanisms
+
+Succession must emerge from interacting processes.
+
+At minimum, investigate and implement the following relationships where supported by the existing model:
+
+### 6.1 Vegetation growth
+
+Vegetation growth must depend on:
+- Environmental suitability.
+- Available resources.
+- Soil development.
+- Water or moisture availability where represented.
+- Competition.
+- Existing biomass.
+
+### 6.2 Competition
+
+Different vegetation classes must interact through resource competition and ecological suitability.
+
+Do not simply make every vegetation class grow independently.
+
+The model must permit different ecological outcomes, including grassland, shrubland and woodland, depending on environmental conditions.
+
+### 6.3 Organic matter and decomposition
+
+Vegetation mortality and litter production must contribute to organic matter accumulation.
+
+Decomposition must transform organic material and contribute to nutrient availability.
+
+Ensure mass and resource accounting are internally consistent within the chosen model.
+
+### 6.4 Soil development
+
+Soil development must be associated with organic matter accumulation and other justified soil-forming mechanisms.
+
+Do not treat soil maturity as an arbitrary timer.
+
+### 6.5 Habitat complexity
+
+Habitat complexity should respond to vegetation structure and ecological development.
+
+Where appropriate, this may influence existing mob behaviour, spawning ecology or other UTD environmental interpretations.
+
+Do not introduce new gameplay effects without identifying their existing integration points and validation requirements.
+
+## 7. Environmental coupling with UTD
+
+Ecological succession must influence the existing UTD substrate.
+
+Use the existing AWE endogenous coupling architecture.
+
+Conceptually:
+
+dX/dt = F_UTD(X, ∇X) + G_endo(X, E) + U_ext
+
+Where:
+
+- X is the existing UTD substrate state.
+- F_UTD is the existing substrate dynamics.
+- G_endo is endogenous environmental forcing.
+- U_ext represents external perturbations.
+
+This is an architectural relationship, not permission to replace existing equations.
+
+Determine mathematically which ecological processes should influence:
+
+- Activation.
+- Memory.
+- Field depth.
+- Regional baseline.
+- Structural resistance.
+
+Do not assume every ecological variable directly contributes to every substrate variable.
+
+For example:
+
+- Organic matter accumulation may contribute to environmental memory and structural development.
+- Persistent ecological structures may influence field depth or structural resistance.
+- Active disturbance and ecological disequilibrium may generate activation.
+- Stable mature vegetation must not continuously generate maximal activation simply because it exists.
+
+Distinguish ecological activity from ecological stability.
+
+The coupling must be bounded, interpretable and numerically validated.
+
+## 8. Spatial succession
+
+Ecological development must be spatially heterogeneous.
+
+Adjacent chunks should not all undergo identical succession at identical rates.
+
+Consider:
+- Biome characteristics.
+- Terrain and elevation.
+- Moisture distribution.
+- Soil conditions.
+- Existing vegetation.
+- Neighbouring ecological state.
+- Disturbance history.
+- Environmental resource availability.
+
+Implement spatial interaction using justified mechanisms.
+
+Avoid artificial uniformity and arbitrary random variation.
+
+If stochastic processes are used, ensure reproducibility through deterministic seeds where appropriate.
+
+## 9. Minecraft world representation
+
+The mathematical ecological model must remain distinct from its Minecraft representation.
+
+Do not equate every numerical increase in biomass with immediate block placement.
+
+Implement a controlled translation layer that determines when ecological state changes justify actual world modifications.
+
+Examples include:
+
+- Pioneer establishment represented by suitable early vegetation.
+- Increasing herbaceous biomass represented by grass or appropriate vegetation.
+- Shrub development represented by suitable vegetation structures.
+- Mature vegetation represented by trees where suitable.
+- Ecological disturbance represented by changes to existing vegetation.
+- Secondary succession represented by gradual recovery.
+
+Important requirements:
+
+1. Respect biome and terrain suitability.
+2. Respect existing world-generation and player-modification protections.
+3. Do not overwrite player-built structures.
+4. Do not bypass existing terrain mutation safety.
+5. Avoid excessive block updates.
+6. Prevent vegetation from appearing instantaneously when the mathematical state changes.
+7. Use existing actuators where appropriate.
+8. Preserve existing road, settlement and structure behaviours.
+
+The translation layer must be bounded and budgeted.
+
+## 10. Disturbance and player interaction
+
+The player must become one possible ecological disturbance source, not the sole cause of environmental change.
+
+Player actions may influence:
+
+- Vegetation removal.
+- Biomass depletion.
+- Soil disturbance.
+- Resource extraction.
+- Habitat fragmentation.
+- Recovery trajectories.
+
+However, ecological processes must continue independently of player presence.
+
+An abandoned region must retain its ecological history and continue evolving under the AWE simulation model.
+
+Do not make succession dependent on player proximity.
+
+## 11. Persistence and dormant evolution
+
+Integrate ecological state with the AWE persistence architecture.
+
+Persist sufficient information to reconstruct ecological history after:
+
+- Chunk unloading.
+- Region unloading.
+- Server restart.
+- Player departure.
+- Extended periods without direct interaction.
+
+Dormant evolution must be bounded and numerically justified.
+
+Do not approximate long-duration ecological evolution using an unrestricted single Euler step.
+
+Use validated substeps, analytical solutions where justified, or a stable coarse integration method.
+
+Preserve distinctions between active simulation and dormant progression.
+
+## 12. Numerical validation
+
+Before gameplay implementation is considered complete, create dedicated succession experiments.
+
+### Experiment S1 — Primary succession
+
+Initialize an environment without developed soil.
+
+Verify whether pioneer establishment, organic matter accumulation and subsequent vegetation development emerge under suitable conditions.
+
+### Experiment S2 — Secondary succession
+
+Initialize a developed ecosystem, apply a disturbance and observe recovery.
+
+Verify that retained soil and environmental history produce a different trajectory from primary succession.
+
+### Experiment S3 — Resource limitation
+
+Reduce available nutrients or another relevant resource.
+
+Verify that succession slows, changes direction or becomes arrested where appropriate.
+
+### Experiment S4 — Competition
+
+Initialize competing vegetation classes.
+
+Verify that competition affects their relative abundance and that the model does not simply grow every class independently.
+
+### Experiment S5 — Stable ecosystem
+
+Run a mature ecosystem over an extended period.
+
+Verify bounded behaviour, stable resource cycling and the absence of unbounded biomass or substrate accumulation.
+
+### Experiment S6 — Disturbance and recovery
+
+Apply repeated disturbances.
+
+Verify that the model responds to disturbance intensity and frequency rather than resetting to a predetermined sequence.
+
+### Experiment S7 — Spatial heterogeneity
+
+Initialize neighbouring regions with different environmental conditions.
+
+Verify differentiated ecological trajectories.
+
+### Experiment S8 — Dormant evolution
+
+Unload or deactivate a region, advance simulation time using the dormant integrator, then reactivate it.
+
+Compare the resulting state against a validated active-integration reference within documented tolerances.
+
+### Experiment S9 — No-player autonomy
+
+Run the ecological model without external player perturbations.
+
+Verify that ecological development occurs from valid initial environmental conditions.
+
+### Experiment S10 — Substrate integration
+
+Verify that ecological development influences the existing UTD substrate and that substrate interpretation produces the intended downstream effects.
+
+Do not count numerical ecological development alone as proof of successful UTD integration.
+
+## 13. Scientific and engineering safeguards
+
+- Do not fabricate ecological parameters or describe arbitrary coefficients as empirically established.
+- Document parameter provenance and assumptions.
+- Perform sensitivity analysis.
+- Verify non-negativity and upper bounds.
+- Verify numerical stability.
+- Check conservation or accounting relationships where applicable.
+- Distinguish simulated ecological state from actual Minecraft block state.
+- Distinguish model validation from gameplay validation.
+- Do not weaken existing tests to make succession pass.
+- Do not hide failed experiments.
+- Do not claim ecological realism merely because vegetation visually changes.
+
+The implementation must identify its modelling assumptions and limitations.
+
+## 14. Integration with the original AWE milestones
+
+Integrate this directive into the original implementation sequence as follows:
+
+- AWE-0: Existing architecture and mathematical baseline.
+- AWE-1: Autonomous environmental initialization.
+- AWE-2: Foundational environmental processes and resource turnover.
+- AWE-2.5: Primary and secondary ecological succession.
+- AWE-3: Endogenous UTD substrate coupling.
+- AWE-4: Spatial interaction.
+- AWE-5: Existing interpretation and actuator integration.
+- AWE-6: Persistence and dormant evolution.
+- AWE-7: Integrated numerical validation.
+- AWE-8: Performance validation and pre-gameplay gate.
+
+Do not repeat completed work. Establish the actual implementation status of each milestone before proceeding.
+
+If succession requires an architectural dependency to be implemented earlier, document and resolve that dependency without abandoning the staged structure.
+
+## 15. Required deliverables
+
+Create or update the following documentation within the established AWE documentation structure:
+
+1. `AWE_ECOLOGICAL_SUCCESSION_MODEL.md`
+   - State variables.
+   - Mathematical relationships.
+   - Assumptions.
+   - Initialization.
+   - Primary and secondary succession.
+
+2. `AWE_SUCCESSION_PARAMETER_AUDIT.md`
+   - Parameter definitions.
+   - Units and bounds.
+   - Parameter provenance.
+   - Sensitivity analysis.
+   - Numerical constraints.
+
+3. `AWE_SUCCESSION_VALIDATION_REPORT.md`
+   - Experiments S1–S10.
+   - Results.
+   - Failed tests.
+   - Numerical evidence.
+   - Remaining limitations.
+
+4. `AWE_SUCCESSION_GAMEPLAY_INTEGRATION.md`
+   - Ecological state to Minecraft representation.
+   - Actuator integration.
+   - Mutation safety.
+   - Performance constraints.
+   - Gameplay validation status.
+
+Update the existing AWE final implementation report to include ecological succession.
+
+## 16. Completion criteria
+
+Ecological succession is not complete merely because a succession class exists or vegetation blocks can be placed.
+
+Completion requires evidence that:
+
+1. Primary succession can develop from suitable undeveloped initial conditions.
+2. Secondary succession responds differently because of retained ecological history.
+3. Vegetation classes interact through environmental constraints.
+4. Resource cycling supports ecological development.
+5. Succession can stabilize or become arrested under unsuitable conditions.
+6. Disturbance changes the subsequent ecological trajectory.
+7. Different regions can develop different ecological outcomes.
+8. Ecological state couples into the existing UTD substrate.
+9. Existing interpretation and actuators respond to that substrate.
+10. Ecological history persists across unloading and restart.
+11. Dormant progression remains numerically bounded.
+12. The simulation remains computationally bounded as regional coverage increases.
+
+Report each criterion as PASS, FAIL or NOT TESTED, with evidence.
+
+## 17. Execution instruction
+
+This is an implementation directive, not a request for another conceptual proposal.
+
+Inspect the current repository and AWE implementation, determine the actual completion state, and integrate ecological succession into the existing program.
+
+Execute the required work incrementally, preserving existing functioning architecture and unrelated changes.
+
+Do not launch Minecraft or perform live gameplay testing unless separately authorized.
+
+Do not claim gameplay validation based on unit tests or numerical experiments.
+
+The final result must demonstrate that ecological succession is a functioning environmental process within UTD's autonomous world evolution architecture, rather than a standalone vegetation-growth simulator.

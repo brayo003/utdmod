@@ -1,0 +1,2097 @@
+# UTD — COMPREHENSIVE LIVE MINECRAFT VALIDATION CAMPAIGN v2
+## Authoritative execution specification for the incoming agent
+
+Repository: /home/lenovo/Git/new_world
+Branch: main
+
+This document is the sole governing specification for the live Minecraft validation run.
+Do not substitute any earlier version of this document or any other campaign file.
+Do not begin without reading this document in full.
+
+## OWNER AUTHORIZATION — STATUS: AUTHORIZED
+
+This campaign is the owner's explicit authorization for Run 1. The owner has
+authorized the incoming agent to execute this document autonomously, including
+starting a local Minecraft 1.20.4 client and dedicated server, operating the
+research harness, and driving in-world actions through Baritone.
+
+Authorized scope (amendment K):
+
+  - Disposable test worlds only.
+  - Local controlled Minecraft 1.20.4 runtime.
+  - Initial scope no greater than 64 loaded regions.
+  - No production or shared server.
+  - No deployment to real users.
+  - No 1,024-region campaign.
+  - Stop at the end of Run 1.
+
+Recorded authorization: `analysis/AWE_LIVE_VALIDATION/OWNER_AUTHORIZATION.md`.
+This block resolves the B-27 / LIVE_TEST_READINESS ambiguity in favour of the
+owner's explicit authorization above. The appended LIVE_TEST_READINESS wording
+requiring separate authorization is satisfied by this block.
+
+---
+
+# SECTION 0 — EXECUTION MODEL: AUTONOMOUS FIRST RUN
+
+## Who runs this campaign
+
+The incoming agent runs this campaign deterministically and autonomously.
+The owner does not participate during the first run. There is no manual player in the game.
+
+The agent operates as:
+  - The server operator (starts, configures, restarts the dedicated server)
+  - The observing researcher (reads server logs, telemetry, Jade data)
+  - The in-game actor (drives all player-required actions through the research harness)
+
+The owner reviews the completed evidence package after the run finishes, then
+conducts a second run to verify and polish based on what the first run found.
+The agent must not pause the campaign to ask the owner for decisions except in
+the specific cases listed in Section 13 (simulation-semantics defects).
+
+## The research harness — how the agent acts in-game
+
+UTD has a built-in automated experiment operator. The agent uses this, not manual play.
+
+The harness consists of:
+  - ExperimentHarness — deterministic lifecycle state machine (INITIALIZING → BASELINE →
+    INTERVENTION → OBSERVATION → RECOVERY → COMPLETED)
+  - HarnessCommands — /utdharness server commands that launch and monitor experiments
+  - ResearchAgentInterventionRunner — server-side runner backed by ResearchAgentController
+  - ClientBaritoneExecutor / BaritoneClientIntegration — client-side Baritone delegation
+    (resolved reflectively; absent Baritone degrades to NOT_EXECUTED, not a crash)
+  - Baritone — the in-game player: handles navigation, mining, path traversal
+
+The harness is server-authoritative. The server independently measures world changes
+(block removals, placements, substrate deltas) through observed world events, not
+through Baritone's own reporting. Baritone is the actor; UTD is the observer.
+
+## Harness commands the agent will use
+
+  /utdharness start mining <block> <count> [controlDx controlDz]
+    — Requests Baritone to mine <count> of <block> at the player position.
+      Sets up target chunk, observation chunks (neighbour ring), and an optional
+      control chunk offset by (controlDx, controlDz).
+
+  /utdharness start movement <steps>
+    — Requests Baritone to traverse a route of <steps> chunks from current position.
+      Used for terrain wear and dormancy experiments.
+
+  /utdharness start construction <block> <count>
+    — NOTE: construction has no reliable automated executor. Reports NOT_EXECUTED.
+      Do not plan experiments that depend on construction via the harness.
+
+  /utdharness list
+    — List all active and completed experiment IDs.
+
+  /utdharness status [id]
+    — Show lifecycle state of a harness experiment.
+
+  /utdharness report <id>
+    — Write the full HarnessRecord to analysis/AWE_LIVE_VALIDATION/ as a JSON artifact.
+
+## What Baritone can and cannot do
+
+Baritone CAN:
+  - Navigate to a target BlockPos (/utdharness start movement)
+  - Mine a specified block type for a specified count (/utdharness start mining)
+  - Walk a repeated route for path wear experiments
+
+Baritone CANNOT (reliably in this integration):
+  - Cut trees specifically (use mining with minecraft:oak_log etc. as block type)
+  - Construct structures (use manual fallback or skip — see construction note above)
+  - Execute companion spell actions (Scriptor spells must be cast via /utd debug commands
+    or server-side test commands if available)
+  - Complete JustQuests objectives through Baritone movement alone — it must navigate to
+    the qualifying chunk and stand there for DRIVER_INTERVAL_TICKS
+
+## Fallback for actions Baritone cannot perform
+
+For every experiment where Baritone cannot execute the required action, the agent uses
+server-side alternatives in this order:
+  1. /utd debug commands (if implemented for the specific action)
+  2. ServerConsoleTestCommands (read the class to discover available commands)
+  3. UTDIntegrationActuation.submit() through a test listener (for substrate events)
+  4. Direct world manipulation via Fabric server console (only as a last resort,
+     and only for setup — never for the action being measured)
+
+If none of the above is possible, the experiment is marked BLOCKED and the reason
+is documented. BLOCKED is a valid verdict. The agent does not invent workarounds.
+
+## Two-run structure
+
+Run 1 (this document, executed by the agent autonomously):
+  - Deterministic: same seed, same mod versions, same harness commands, in order
+  - Goal: produce a complete evidence package with verdicts for every experiment
+  - The agent records everything, fixes structural bugs, stops on semantic defects
+  - Output: analysis/AWE_LIVE_VALIDATION/ with all evidence
+
+Run 2 (conducted by the owner after reviewing Run 1):
+  - Verification: the owner re-runs selected experiments to confirm key results
+  - Polish: visual inspection of block placements, weather, mob behaviour
+  - Companion UX: the owner experiences JustQuests, Scriptor, Jade as a player
+  - Any defects found in Run 1 that required owner decisions are addressed here
+
+The agent must NOT attempt to do Run 2 work. Run 1 is complete when every
+experiment has a verdict (PASS / FAIL / BLOCKED / INCONCLUSIVE) and
+FINAL_REPORT.md is written. Stop there.
+
+---
+
+# SECTION 1 — MISSION AND SCOPE
+
+This campaign establishes whether every UTD system that has been implemented and headlessly
+tested operates correctly inside an actual Minecraft 1.20.4 runtime.
+
+It is not an ecological demonstration. It is a full-system engineering validation.
+
+Systems under validation:
+- Five-variable substrate field (A, M, D, B, S) and its integration
+- AWE ecological succession and endogenous coupling
+- All eight registered field actuators
+- RegionEcologyManager visual surface treatment (disturbance, recovery, ancient)
+- GrassWearActuator path and terrain wear
+- WeatherActuator / RegionalWeatherCoordinator
+- ResourceRegenerationActuator ore crystallisation
+- MobBehaviorActuator / MobConditioningEngine / MobConditioningService
+- UTDStateProvider and all seven snapshot methods
+- UTDEventProvider event delivery
+- SubstrateSourceRegistry enforcement
+- JustQuests companion integration (four objective types)
+- Scriptor companion integration (four word types)
+- Jade companion integration (tooltip + server-authoritative sync)
+- Region creation, state progression, split, merge, history, persistence
+- Dormant evolution and chunk lifecycle
+- Server performance under live load
+
+---
+
+# SECTION 2 — BEFORE TOUCHING ANYTHING: REPOSITORY INSPECTION
+
+The agent must inspect the actual repository before setting up the test environment.
+
+Read every file listed here and record the findings:
+
+  demo/slim/blaac             — governing companion integration directive
+  demo/slim/pre_live          — bounded-work remediation spec and Phase 0 audit
+  demo/slim/bblob             — API architecture blueprint
+  demo/slim/usff              — source inspection and DTO field lists
+  analysis/AWE9_VALIDATION/AWE9_FINAL_VERDICT.md
+  analysis/POST_G_COMPLETION_PROGRAMME/ (read index)
+  src/main/java/com/utdmod/ecology/RegionEcologyManager.java
+    — read SurfaceTreatment enum, treatmentFor(), applyEarlyDisturbance(),
+      applyStrained(), applySevereDegradation(), applyFractured(),
+      applyRecoveryStage(), applyGrowing(), applyAncient(), bareGroundFor()
+  src/main/java/com/utdmod/field/EcologicalVegetationActuator.java
+    — read all threshold constants and coverBlock()
+  src/main/java/com/utdmod/field/VegetationEstablishment.java
+    — read all threshold constants (MIN_DEEP_HISTORY, MIN_MEMORY, MAX_STRESS,
+      EVALUATION_INTERVAL_TICKS, PLACEMENT_COOLDOWN_TICKS, etc.)
+  src/main/java/com/utdmod/field/GrassWearActuator.java
+    — read TRAVERSAL_WEAR_THRESHOLD, CORRIDOR_STRENGTH_THRESHOLD, block mappings
+  src/main/java/com/utdmod/interpretation/RegionalWeatherCoordinator.java
+    — read all threshold constants (RAIN_STRESS_START, RAIN_STRESS_STOP,
+      THUNDER_STRESS_START, THUNDER_ACTIVATION, THUNDER_TRANSPORT)
+  src/main/java/com/utdmod/field/ResourceRegenerationActuator.java
+    — read ORE_DEPOSIT_THRESHOLD and deposit-depth formula
+  src/main/java/com/utdmod/mob/MobConditioningEngine.java
+    — read every BAND_* constant, every ConditioningBand, and the full
+      conditioning logic so you know what attribute each band modifies
+  src/main/java/com/utdmod/mob/MobConditioningService.java
+    — read conditionChunk(), modifier application and removal logic
+  src/main/java/com/utdmod/mob/MobConditioningConfig.java
+    — read default value of enabled
+  src/main/java/com/utdmod/integration/justquests/UTDJustQuestsIntegration.java
+    — read the tick driver and how QuestProgressService.advance is called
+  src/main/java/com/utdmod/integration/scriptor/UTDScriptorIntegration.java
+    — read how words are registered
+  src/main/java/com/utdmod/field/FieldActuatorRegistry.java
+    — read initialize() to get the exact list of all eight registered actuators
+
+After this inspection, produce a one-page PRE_CAMPAIGN_FINDINGS.md under
+analysis/AWE_LIVE_VALIDATION/ recording:
+  - Git HEAD and branch
+  - Every threshold constant that an acceptance criterion will use
+  - Exact mob conditioning band-to-attribute mappings
+  - Exact JustQuests evaluation path (who calls advance and when)
+  - All eight registered actuator IDs
+  - Exact default value of mob_conditioning_enabled
+  - Any discrepancy between this document and the current source
+
+If a discrepancy is found between this document and the source, the source governs.
+Update the acceptance criteria in PRE_CAMPAIGN_FINDINGS.md to match the source.
+Do not proceed to world setup until PRE_CAMPAIGN_FINDINGS.md is written.
+
+
+# CAMPAIGN V2 — FINAL COVERAGE AND EXECUTION CORRECTIONS
+
+These amendments extend the existing campaign. They do not replace its six stages, experiments, acceptance criteria or defect protocol.
+
+The existing campaign remains authoritative except where an explicit correction below resolves a contradiction.
+
+## A. Additional mandatory source inspection
+
+Before environment setup, inspect the actual source for the following components. Locate their current paths rather than assuming package locations.
+
+### Production scheduling and publication
+
+- ProductionEpochScheduler
+- BoundedInterpretationScheduler
+- IntegrationEpoch
+- TensionServerTick
+- ChunkTensionData
+- TickBudget
+- TickBudgetDiagnostics
+- Production scheduler initialization and shutdown hooks
+- Published substrate epoch and interpretation epoch accessors
+
+Record:
+
+- Exact integration boundary and commit cadence.
+- Slice budgets and work-unit definitions.
+- Epoch creation, commit, abort and shutdown behaviour.
+- Interpretation job creation, supersession and commit behaviour.
+- Published substrate epoch identifiers.
+- Published interpretation epoch identifiers.
+- Maximum observable interpretation staleness.
+- Behaviour when a newer substrate epoch arrives during interpretation.
+- Scheduler lifecycle across dimensions and server restarts.
+- Whether synchronous fallback can activate and how that activation is detected.
+
+### Research harness and Baritone protocol
+
+Inspect:
+
+- ExperimentHarness
+- HarnessCommands
+- ResearchAgentInterventionRunner
+- ResearchAgentController
+- ClientBaritoneExecutor
+- BaritoneClientIntegration
+- HarnessInterventionRequestPacket
+- HarnessInterventionReportPacket
+- ExperimentLogger
+- HarnessRecord and related measurement DTOs
+
+Verify:
+
+- The actual harness lifecycle and timeout behaviour.
+- Whether a reported intervention was independently observed in the world.
+- How server/client request correlation works.
+- How failed, missing and late Baritone responses are handled.
+- Whether control chunks are genuinely independent.
+- Whether measurement records survive server shutdown.
+- Whether a harness experiment can accidentally continue after being marked failed or completed.
+
+Do not treat Baritone reporting an action as proof that the world changed. The independent world-observation mechanism remains authoritative.
+
+### Public API and event contracts
+
+Inspect:
+
+- UTDStateProvider
+- UTDEventProvider
+- UTDActuationProvider
+- UTDIntegrationActuation
+- SubstrateSourceRegistry
+- ActuationRateLimiter
+- Every public snapshot DTO.
+- Every registered event type and payload.
+
+Record the exact method and event inventories in PRE_CAMPAIGN_FINDINGS.md.
+
+## B. Correct the execution-mode contradiction
+
+The current Section 0 statement that Stages 1 and 2 and all observation phases run server-only is incorrect.
+
+Use the following rule:
+
+- Server-only operation is sufficient for experiments that use server logs, commands, telemetry and world-state inspection.
+- A Minecraft client is mandatory whenever Jade tooltip inspection, Baritone navigation/mining, client particles or other client-rendered behaviour is being evaluated.
+- S1-C requires a client for Jade cross-reference.
+- S3-A requires a client if Jade is used to inspect preconditions.
+- S3-D and S4-A require a client for Baritone movement.
+- S5-C requires a client for Jade.
+- S6-C requires a client for the integrated demonstration.
+- S5-D must verify dedicated-server operation separately from client-dependent tests.
+
+Record the actual execution mode for every experiment. Never mark a client-dependent experiment PASS using server-only evidence.
+
+## C. Explicit actuator coverage
+
+Appendix A requires every registered actuator to receive an explicit acceptance test. S3-G's simultaneous-operation test alone is insufficient unless each actuator's individual trigger and output are independently demonstrated.
+
+Create an actuator coverage matrix before Stage 3.
+
+It must contain all eight actual registered actuator IDs and, for each:
+
+1. Exact source implementation.
+2. Required trigger conditions.
+3. Relevant thresholds and cooldowns.
+4. Expected world or observable output.
+5. Control condition.
+6. Evidence proving execution.
+7. Acceptance verdict.
+
+Pay particular attention to explicit individual coverage for:
+
+- village — VillageActuator
+- particle_visual — ParticleVisualActuator
+- settlement — SettlementStructureActuator
+- mob_behavior — MobBehaviorActuator
+
+Do not assume these are adequately tested by MobConditioningService or by another actuator.
+
+Add dedicated experiments where the existing S3-A through S3-G procedures do not provide explicit coverage. Name them S3-H, S3-I and so on as necessary.
+
+For particle_visual, use a client and record actual rendering or an equivalent authoritative dispatch observation. For block and structure actuators, record exact before/after block states and positions.
+
+Retain S3-G as the combined interference and safety test.
+
+## D. Ancient ecological surface treatment
+
+Extend S3-B or add a dedicated experiment.
+
+Explicitly exercise the ANCIENT treatment implemented by RegionEcologyManager.applyAncient().
+
+Verify:
+
+- The region genuinely reaches the required source-defined state.
+- The ancient treatment is actually selected.
+- The resulting block treatment matches the source implementation.
+- An adjacent non-ancient control does not receive the same treatment.
+- No player-placed blocks are overwritten.
+
+Do not assume that reaching a mature region automatically means the ANCIENT treatment has executed.
+
+## E. Production scheduler lifecycle tests
+
+Extend Stage 4 with dedicated live-runtime checks.
+
+### S4-F: Active integration and interpretation lifecycle
+
+Exercise the production schedulers during actual server operation.
+
+1. Confirm ProductionEpochScheduler is initialized.
+2. Confirm the synchronous fallback is not silently handling normal integration.
+3. Observe an active integration epoch.
+4. Observe an active interpretation job.
+5. Trigger normal server shutdown while work is pending, where this can be done safely.
+6. Restart the same test world.
+7. Verify no partially committed epoch is exposed.
+8. Verify no duplicate integration or interpretation commit occurs.
+9. Verify the next completed epoch is coherent.
+10. Verify backlog and abort diagnostics accurately describe the shutdown and restart.
+
+If a pending-work state cannot be reproduced deterministically, record BLOCKED or NOT EXERCISED rather than claiming success.
+
+### S4-G: Chunk lifecycle and dimension isolation
+
+Verify:
+
+- Chunk unload during or around an active integration epoch.
+- Chunk load while an epoch is active.
+- No duplicate processing or lost logical evolution.
+- No cross-dimension substrate contamination.
+- Independent scheduler and publication state for each supported dimension.
+- Correct lifecycle cleanup when a dimension or server is removed.
+
+Record actual loaded/ticking status and epoch identifiers.
+
+## F. Complete public API coverage
+
+### State provider
+
+For all seven actual UTDStateProvider snapshot methods:
+
+- Invoke the method against initialized state.
+- Invoke it against an uninitialized location.
+- Verify unloaded-chunk behaviour.
+- Verify dimension handling.
+- Verify returned data corresponds to authoritative server state.
+- Verify immutability and absence of fabricated neutral values.
+
+Produce a method-by-method PASS/FAIL/BLOCKED matrix.
+
+### Event provider
+
+Enumerate every actual registered UTDEventProvider event type from source.
+
+For every event type:
+
+- Identify the production event that triggers it.
+- Trigger that event.
+- Verify delivery to a registered listener.
+- Verify payload fields and world tick.
+- Verify listener lifecycle cleanup.
+
+If an event cannot be triggered by an available experiment, mark it NOT EXERCISED and explain why.
+
+Do not claim complete event-system validation after testing only three event types.
+
+### Actuation provider
+
+Exercise every actual production validation rejection reason exposed by UTDActuationProvider.
+
+At minimum, derive from source and test applicable cases involving:
+
+- Unregistered source.
+- Rate limiting.
+- Invalid magnitude.
+- Invalid dimension or target.
+- Unloaded target chunk.
+- Invalid or unsupported payload.
+- Server-thread restrictions.
+
+Verify both rejection reason and absence of unintended substrate changes.
+
+Do not invent rejection reasons. Use the actual source-defined validation contract.
+
+## G. Complete mob-conditioning band coverage
+
+The source audit must enumerate every actual ConditioningBand and its mechanical effect.
+
+For each implemented band:
+
+1. Establish the source-defined triggering conditions.
+2. Record the relevant entity attributes, AI goals or behaviour flags before conditioning.
+3. Make the triggering conditions true.
+4. Observe the actual mechanical change.
+5. Remove the triggering conditions.
+6. Verify the change is removed or reversed as specified.
+7. Verify repeated conditioning does not accumulate duplicate modifiers.
+
+Do not treat an attribute modifier as proof of an AI behaviour change.
+
+Do not treat an AI goal as proof of an attribute modification.
+
+If a band cannot be reliably activated in the live environment, report that individual band as BLOCKED or NOT EXERCISED.
+
+Preserve the default-disabled verification and separate enabled test from the default configuration.
+
+## H. Live scheduler and workload measurements
+
+Extend S6-B and the appended epoch-scheduler checks.
+
+For every performance sample, record all of:
+
+- Loaded chunks.
+- Ticking chunks.
+- Loaded regions.
+- Active regions.
+- Substrate candidate count.
+- Integration work units.
+- Publication work units.
+- Interpretation work units.
+- Integration committed epoch.
+- Interpretation committed epoch.
+- Interpretation staleness.
+- Superseded interpretation jobs.
+- Completed interpretation jobs.
+- Integration backlog.
+- Interpretation backlog.
+- MSPT distribution.
+- TickBudgetDiagnostics output.
+
+Region count and chunk count must never be used interchangeably.
+
+The initial live campaign must remain within the authorized controlled scope of no more than 64 loaded regions unless a separate owner decision expands it.
+
+Do not attempt the 1,024-region live workload under the current OD-01 status.
+
+For interpretation, report the measured distribution and maximum of:
+
+published substrate epoch minus completed interpretation epoch.
+
+Record whether staleness remains bounded or grows continuously.
+
+Do not invent a new acceptable staleness threshold.
+
+## I. Build and repository provenance
+
+Before building:
+
+- Record Git HEAD and branch.
+- Record `git status --short`.
+- Record existing staged and unstaged changes.
+- Record existing untracked files.
+- Record relevant stashes without changing them.
+
+Build the exact source state that will be used in the campaign.
+
+Record:
+
+- Gradle command and result.
+- Exact UTD JAR path.
+- JAR SHA-256.
+- Minecraft, Fabric Loader, Fabric API and Java versions.
+- Every companion JAR version and SHA-256.
+- Baritone version and SHA-256.
+
+Do not reset, clean, stash, discard or overwrite existing repository work.
+
+No production source modifications are permitted during an active experiment. If a permitted structural defect is fixed between experiments, rebuild, rerun the complete regression suite and isolated AWE-7 digest check, and record the new build identity.
+
+## J. Correct the evidence manifest command
+
+The current Section 11 manifest command does not explicitly write the manifest into the specified evidence directory and does not explicitly exclude the manifest itself.
+
+Use:
+
+```bash
+find analysis/AWE_LIVE_VALIDATION -type f \
+  ! -name 'AWE_LIVE_MANIFEST.sha256' \
+  -print0 | sort -z | xargs -0 sha256sum \
+  > analysis/AWE_LIVE_VALIDATION/AWE_LIVE_MANIFEST.sha256
+```
+
+Verify every listed checksum independently after generation.
+
+## K. Resolve B-27 authorization wording
+
+The campaign currently contains two conflicting statements:
+
+- Appendix C says executing this document constitutes B-27 authorization.
+- The appended LIVE_TEST_READINESS.md says the owner must separately authorize the campaign before any client or server is started.
+
+These cannot both govern execution.
+
+Before the agent starts Minecraft, the campaign must contain one unambiguous owner authorization status.
+
+If this campaign is intended to be the owner's explicit authorization, state that explicitly at the top of the document, including the authorized scope:
+
+- Disposable test worlds only.
+- Local controlled Minecraft 1.20.4 runtime.
+- Initial scope no greater than 64 loaded regions.
+- No production or shared server.
+- No deployment to real users.
+- No 1,024-region campaign.
+- Stop at the end of Run 1.
+
+If authorization has not been granted, the agent must complete repository inspection and preparation but must not launch Minecraft.
+
+The agent cannot infer authorization merely from the existence of this file.
+
+## L. Final coverage rule
+
+The campaign must not declare the entire system validated when an implemented system or registered actuator has not actually been exercised.
+
+Every item in Section 1 must map to at least one experiment and one evidence artifact.
+
+Every registered actuator, public API method, event type, companion integration and implemented mob-conditioning band must appear in a coverage matrix.
+
+Use PASS, FAIL, BLOCKED, NOT EXERCISED or INCONCLUSIVE truthfully.
+
+Do not modify simulation equations, coefficients, thresholds or ecological rates to obtain a PASS.
+
+These additions complete the campaign's coverage specification. They do not authorize a new engineering redesign or an expansion beyond the controlled live-test scope.
+---
+
+# SECTION 3 — ENVIRONMENT SETUP
+
+## 3.1 Required versions (verify, do not assume)
+
+  Minecraft:    1.20.4
+  Fabric Loader: as declared in fabric.mod.json
+  Fabric API:   as installed
+  Java:         17
+  UTD mod:      built from current HEAD — ./gradlew build, use build/libs/utdmod-*.jar
+  JustQuests:   assets/JustQuests-fabric-1.20.4-0.5.3.jar
+  Scriptor:     assets/scriptor-1.2.1-1.20.4-fabric-sgd.jar
+  Jade:         assets/Jade-1.20.4-fabric-13.3.1.jar
+  Baritone:     install a 1.20.4-compatible build on the CLIENT; record exact version
+
+Baritone is a CLIENT-SIDE mod. It runs in the Minecraft client, not the server.
+The server-side research harness communicates with the Baritone client over the
+UTD correlated server↔client protocol (HarnessInterventionRequestPacket /
+HarnessInterventionReportPacket). Both server and client must be running for
+harness-driven experiments (Stages 3, 4 where movement or mining is required).
+
+Stages 1, 2, and the observation phases of all stages run with the server only.
+The Jade tooltip requires a client. Establish whether you are running headlessly
+or with a client before each stage and record it.
+
+Record all versions in PRE_CAMPAIGN_FINDINGS.md.
+
+## 3.2 Server configuration
+
+Before starting the server, record every UTD configuration value:
+  - mob_conditioning_enabled (default false — do NOT change until Section 8)
+  - scriptor_actuation_enabled
+  - scriptor_max_magnitude
+  - UTDConfig.modalEnabled
+  - Any other UTD-specific properties in utd-mod-config.properties
+
+Do not change any configuration value without an explicit instruction in this document.
+Every configuration change must be documented with the tick at which it took effect.
+
+## 3.3 World management rules
+
+Rule 1: Never use an existing personal or production world.
+Rule 2: Use a dedicated world per destructive experiment set (see per-experiment notes).
+Rule 3: Back up the world directory before every experiment that modifies blocks.
+Rule 4: Record the world seed for every world used.
+Rule 5: Use a fixed seed across comparable experiments so results can be contrasted.
+
+Recommended world layout:
+  WORLD_A — Stage 1 and Stage 2 (smoke tests, autonomous ecology, no destruction)
+  WORLD_B — Stage 3 (physical world effects: mining, wear, disturbance) — destructive
+  WORLD_C — Stage 4 (lifecycle: chunk unload, restart, region topology) — destructive
+  WORLD_D — Stage 5 (companions and mobs) — destructive for some experiments
+  WORLD_E — Stage 6 (sustained long-duration run)
+
+Back up each world before starting its stage.
+
+## 3.4 Observability setup
+
+Before any experiment, verify these diagnostic surfaces are available:
+  - Server log at INFO level (all UTD diagnostic messages visible)
+  - Jade tooltip showing UTD section (requires Jade on the client)
+  - /utd commands if present (inspect substrate and ecology state)
+  - Telemetry output directory (check ExperimentLogger output path)
+
+If a diagnostic surface is unavailable, document it. Do not substitute inferred values.
+
+---
+
+# SECTION 4 — WHAT TO RECORD FOR EVERY EXPERIMENT
+
+For every experiment, record:
+  1. World name and seed
+  2. Chunk coordinates (chunkX, chunkZ) of every measured location
+  3. World tick at every measurement
+  4. Whether each measured chunk is currently loaded and ticking (verify, do not assume)
+  5. Substrate state: A, M, D, B, S
+  6. Ecological state: pioneer, grass, shrub, tree, nutrients, litter, habitat complexity,
+     soil maturity, succession stage, degradation progress, recovery progress
+  7. Endogenous coupling snapshot: organicMemoryForcing, structuralDepthForcing
+  8. Region snapshot: identityId, state, age, maturity
+  9. Any blocks placed or removed by UTD actuators (position, block type, world tick)
+  10. Any configuration changes in effect
+  11. Any /utdharness commands executed: ID, protocol type, harness lifecycle outcome,
+      Baritone execution status (COMPLETED / NOT_EXECUTED / UNAVAILABLE),
+      and /utdharness report <id> JSON artifact path
+  12. Server log excerpts around the relevant ticks
+  13. Jade tooltip screenshots for key states
+
+Record the CONTROL state for every experiment that claims causality.
+A control is an equivalent location where the intervention did NOT occur.
+Without a control, an observation does not establish causality.
+
+Verdict options: PASS / FAIL / NOT EXERCISED / BLOCKED / INCONCLUSIVE
+
+A result is PASS only when the stated acceptance criteria are met with recorded evidence.
+A result is INCONCLUSIVE when the evidence exists but cannot establish the criterion.
+Do not use PASS when evidence is missing.
+
+---
+
+# SECTION 5 — STAGE 1: RUNTIME SMOKE TESTS
+
+Purpose: establish that the actual mod environment loads correctly before
+any destructive or long-duration tests. All experiments in this stage use WORLD_A.
+
+## S1-A: Server startup and mod initialization
+
+Procedure:
+  1. Start dedicated server with all companions installed
+  2. Observe startup log
+  3. Verify UTD mod init messages appear (substrate, ecology, endogenous provider,
+     actuator registry, integration manager, all companions)
+  4. Verify no ERROR or WARN log entries from UTD or companions
+  5. Record all loaded mod IDs from the fabric loader list
+
+Acceptance:
+  - Server starts to ready state without errors
+  - UTD registers 8 actuators (verify exact IDs from FieldActuatorRegistry.initialize())
+  - IntegrationManager reports each companion as loaded or absent (not errored)
+  - EndogenousCoupling.installProvider confirms ecological provider installed
+  - No ClassNotFoundException, NoClassDefFoundError, or Throwable swallowed in IntegrationManager
+
+## S1-B: Optional dependency isolation
+
+For each companion (JustQuests, Scriptor, Jade), one at a time:
+  1. Remove that companion JAR from the mods folder
+  2. Start server
+  3. Verify UTD starts with no errors
+  4. Verify the absent companion's integration registers as "off" not as "crashed"
+  5. Verify all other companions still work correctly
+  6. Restore the JAR
+
+Acceptance:
+  - UTD starts and runs without each companion
+  - No crash, no broken startup sequence
+  - IntegrationManager.loadIfPresent returns false without throwing
+
+## S1-C: State provider live reads (Jade cross-reference)
+
+With a player standing in a loaded chunk that has been ticking for at least 100 ticks:
+  1. Record substrate state from Jade tooltip
+  2. Record ecological state from Jade tooltip
+  3. Record region state from Jade tooltip
+  4. If server commands expose substrate state, compare against Jade values
+  5. Find an uninitialized chunk (never visited) — verify Jade shows UNINITIALIZED
+     for substrate and ecology, not zero values
+
+Acceptance:
+  - Jade tooltip renders a UTD section with non-fabricated values
+  - Every field in the tooltip corresponds to a real snapshot field (cross-referenced
+    against the DTO field list from usff)
+  - UNINITIALIZED displayed correctly for uninitialised chunks, not zero
+  - No client-side UTD calculation (all values come from server NBT)
+
+## S1-D: Baseline performance measurement
+
+Before any UTD activity:
+  1. Start WORLD_A with no players
+  2. Run for 100 ticks
+  3. Record median and peak MSPT
+  4. Connect one player, run for 100 ticks
+  5. Record median and peak MSPT
+  6. This is the vanilla baseline — record it as BASELINE_MSPT
+
+---
+
+# SECTION 6 — STAGE 2: AUTONOMOUS SUBSTRATE AND ECOLOGY
+
+IMPORTANT DISTINCTION maintained throughout this stage:
+  Loaded evolution: chunk is loaded and ticking — UTD processes it every 4 ticks
+  Dormant evolution: chunk unloaded — UTD advances state only when chunk reloads
+
+These are different mechanisms. Never conflate them. Record chunk-loaded status at
+every measurement.
+
+## S2-A: Deterministic initialization (two-world comparison)
+
+This tests initialization determinism, not persistence.
+
+Procedure:
+  1. Generate WORLD_A with seed S and record initial ecological state of chunk (CX, CZ)
+     at tick 0 (before any server ticks if possible, or at tick 1)
+  2. Generate a separate WORLD_A2 with the same seed S and identical server.properties
+  3. Record initial ecological state of the same chunk (CX, CZ) in WORLD_A2
+  4. Compare: initial state must be identical between the two worlds
+
+Do NOT use save-and-reload for this test. That tests persistence, not initialization.
+Save-and-reload is tested separately in S4-C.
+
+Acceptance:
+  - Identical ecological initial state at same coordinates across two fresh worlds
+    with the same seed
+  - Different biome chunks show differentiated initial conditions
+  - No duplicate initialization (state not set twice for the same chunk)
+  - No unexpected block mutations during initialization (server log check)
+
+## S2-B: Loaded autonomous development (no player)
+
+This tests that UTD evolves inside loaded chunks without any player interaction.
+Chunks must remain loaded throughout — verify this using the server simulation distance
+or by keeping a player at spawn (record all player positions and confirm they are not
+near the test chunks).
+
+Procedure:
+  1. Select 4 test chunks in WORLD_A with different biome conditions:
+     Chunk F — fertile (forest or plains biome with good moisture)
+     Chunk D — dry (desert or savanna)
+     Chunk C — cold (taiga or snowy)
+     Chunk B — initially bare (recently reset or naturally sparse)
+  2. For each chunk, record at tick T0:
+     - Chunk loaded and ticking: YES (verify)
+     - Full ecological state
+     - Full substrate state
+     - Endogenous coupling snapshot (organicMemoryForcing, structuralDepthForcing)
+  3. Keep all 4 chunks loaded with no player activity nearby
+     (use force-load command if needed: /forceload add <cx> <cz>)
+  4. Record at tick T0 + 1000, T0 + 5000, T0 + 20000
+  5. For each measurement, record the same fields
+
+Expected trajectories (verify against actual, do not assume):
+  Chunk F: ecological state should develop — pioneer→grass→shrub progression,
+           nutrients cycling, soil maturity increasing, Memory and Depth responding
+  Chunk D: succession should be slower or arrested — record actual rates
+  Chunk C: succession constrained by environmental suitability — record actual rates
+  Chunk B: should show pioneer establishment if conditions permit
+
+Control: identify one more chunk of similar biome to Chunk F but NOT force-loaded.
+Compare its state at the same intervals. If it shows identical evolution, record that
+(it means the server ticked it anyway). If it shows no evolution, record that.
+
+Acceptance:
+  - Chunk F shows measurable ecological change without any player action
+  - Memory and Depth in Chunk F differ from Chunk D and C in the expected direction
+  - No ecological saturation (all variables stay within [0, 1])
+  - UTD heartbeat log message appears every 1200 ticks (proves ecology tick is live)
+
+## S2-C: Endogenous coupling with matched control
+
+This tests causality: ecological state must demonstrably cause substrate Memory/Depth
+changes, not merely correlate with them.
+
+This is not the same as S2-B. S2-B observes trajectories. S2-C isolates the cause.
+
+Procedure:
+  Condition A — Developed ecology:
+    1. Use Chunk F from S2-B after it has developed (soil maturity > 0, litter > 0)
+    2. Record: organicMemoryForcing (GM), structuralDepthForcing (GD), Memory (M), Depth (D)
+    3. Record at 5 intervals over 2000 ticks
+    4. Record all OTHER active perturbations (player activity, neighbouring transport)
+       to distinguish endogenous forcing from other sources
+
+  Condition B — Bare/disturbed ecology:
+    1. Select or create a chunk with minimal ecology (bare ground, low litter, low soil)
+    2. Record: GM, GD, M, D at the same 5 intervals
+    3. Record the same OTHER perturbations
+
+  Condition C — Matched control (no endogenous difference, same substrate start):
+    1. Use two chunks with nearly identical initial substrate state but different ecology
+    2. Record both over the same interval
+    3. The substrate divergence between them, beyond what transport and other sources explain,
+       is the endogenous coupling contribution
+
+  At each measurement record: GM, GD, M, D, A, S, any external perturbation active.
+  Record the SIGN and MAGNITUDE of GM and GD at every interval, not just start and end.
+
+Acceptance:
+  - Condition A shows higher GM and GD than Condition B
+  - Condition A Memory and Depth grow faster than Condition B over the same interval
+  - The difference cannot be fully explained by transport from neighbours or external perturbation
+  - No other provider has replaced the ecological endogenous provider
+    (verify: EndogenousCoupling.installProvider was called by RegionEcologyManager, not overwritten)
+
+## S2-D: Spatial ecological differentiation
+
+Procedure:
+  1. Select 3 adjacent regions (or chunk groups) with different initial conditions
+  2. Record ecological state of all 3 at T0
+  3. Keep all loaded for 10000 ticks without player activity
+  4. Record at T0 + 5000 and T0 + 10000
+  5. Specifically measure:
+     - Propagule pressure on the border between a developed and bare region
+     - Litter exchange values between neighbours
+     - Whether disturbance from one chunk has measurably spread to its neighbour
+  6. Place a third region between two dissimilar regions — record whether it develops
+     intermediate characteristics or one of the two extremes
+
+Acceptance:
+  - Adjacent regions develop different ecological trajectories
+  - Propagule pressure is non-zero at a border between a developed and bare region
+  - Litter exchange transfers measurable litter from high-litter to low-litter neighbours
+  - No artificial rectangular edges — region boundaries are irregular
+
+## S2-E: Controlled perturbation and recovery
+
+This tests the full causal chain from a known input to a measurable substrate response.
+
+Procedure:
+  1. Record baseline of test chunk and one control chunk (same biome, no intervention)
+  2. Submit a bounded substrate disturbance to the test chunk using the registered
+     source utdmod:justquests_reward through UTDIntegrationActuation
+     (or via a /utd debug command if available)
+     Magnitude: 0.3 (bounded, well below the 2.0 cap)
+  3. Record substrate state immediately after submission
+  4. Record substrate state at 100-tick intervals for 2000 ticks
+  5. Record ecological disturbance response as ecology processes the perturbed substrate
+  6. Stop all further perturbations after the initial one
+  7. Record recovery trajectory
+
+Control chunk: record at the same intervals. Confirm it does not change.
+
+Acceptance:
+  - Activation increases in the test chunk within 5 ticks of submission
+  - Activation increase is proportional to the submitted magnitude
+  - Control chunk shows no corresponding change
+  - Ecological disturbance registers in test chunk (localDisturbance increases)
+  - Recovery begins when perturbation stops (activation decays, succession stabilises)
+  - Source ID was enforced (record whether a fake/unregistered source was rejected)
+
+---
+
+# SECTION 7 — STAGE 3: PHYSICAL WORLD EFFECTS
+
+All destructive experiments in Stage 3 use WORLD_B.
+Back up WORLD_B before each sub-experiment.
+
+## S3-A: Vegetation actuator block placement
+
+This confirms world.setBlockState actually fires. This is the most critical single test.
+
+Precondition (must verify before waiting for placement):
+  - Target chunk has: deepHistory ≥ MIN_DEEP_HISTORY, memory ≥ MIN_MEMORY,
+    ecologicalStress ≤ MAX_STRESS, vegetationCondition ≥ MIN_VEGETATION_CONDITION
+  - These thresholds must be read from VegetationEstablishment.java constants,
+    not assumed from this document
+  - Chunk has been loaded for at least EVALUATION_INTERVAL_TICKS ticks since last evaluation
+
+Procedure:
+  1. Identify a chunk meeting the precondition (use Jade to verify values)
+  2. Record the full surface state (block types at surface and one above) at T0
+  3. Wait for EVALUATION_INTERVAL_TICKS + 50 ticks
+  4. Inspect the chunk — record any new blocks (SHORT_GRASS, FERN, OAK_SAPLING, MOSS_CARPET)
+  5. Record: exact position, block type, world tick
+  6. Check server log for setBlockState causal-chain log entries
+  7. Verify placement is in air above plantable natural soil (not player-placed blocks)
+  8. Wait for PLACEMENT_COOLDOWN_TICKS — verify no second placement on same chunk
+  9. Test with a chunk that does NOT meet the substrate precondition — verify nothing placed
+
+Acceptance:
+  - At least one block appears that was not there before
+  - Block type corresponds to the ecological state (SHORT_GRASS for low score,
+    OAK_SAPLING for woody substrate conditions — from VegetationEstablishment.decide())
+  - Placement is bounded (MAX_PLACEMENTS_PER_EVALUATION per evaluation)
+  - Cooldown respected (no re-placement within PLACEMENT_COOLDOWN_TICKS)
+  - No block placed when substrate precondition is not met
+  - No player-placed block was overwritten
+
+## S3-B: Forestry disturbance surface treatment
+
+This tests what actually happens when you cut trees.
+
+Procedure:
+  1. Record initial surface state of test area (grass blocks, ferns, grass, etc.)
+  2. Record succession stage and regional state
+  3. Use the research harness to cut trees:
+       /utdharness start mining minecraft:oak_log 100
+     (replace oak_log with the dominant log type in the test biome)
+     Record the harness ID. Wait for COMPLETED. Use /utdharness report <id> to confirm
+     the block count actually removed.
+     Record: exact blocks removed, coordinates, world tick
+  4. Record disturbance type logged by UTD (should be FORESTRY → EXPOSE_DIRT treatment)
+  5. After at least one full REGION_STEP (4 ticks), record surface state changes:
+     - Which GRASS_BLOCK converted to COARSE_DIRT (not gravel — gravel is mining only)
+     - Which cover blocks were thinned (SHORT_GRASS, FERN removed)
+     - Whether DEAD_BUSH appeared (only after progression to STRAINED or worse)
+  6. Continue cutting until SEVERELY_DEGRADED — record additional surface changes
+  7. Stop cutting, leave area, return after 5000 ticks
+  8. Record recovery: DEAD_BUSH clearing, COARSE_DIRT restoring to GRASS_BLOCK,
+     cover re-establishing
+
+Control: adjacent area of same biome where no trees were cut.
+
+Acceptance:
+  - COARSE_DIRT appears where GRASS_BLOCK was exposed (not GRAVEL)
+  - GRAVEL does NOT appear (gravel is mining treatment only — verify this)
+  - DEAD_BUSH appears at STRAINED+ severity, not at HEALTHY
+  - Pattern is irregular (VisualPattern intactness field produces patchy, not rectangular)
+  - Recovery begins within 2000 ticks of disturbance stopping
+  - Recovery is visibly staged: ground restores before cover re-establishes
+  - Control area unchanged
+
+## S3-C: Mining disturbance vs forestry disturbance — visual distinction
+
+This confirms different disturbance types produce different visual outcomes.
+
+Procedure:
+  1. In one area, mine stone/ore heavily for 200 blocks
+     Record: disturbance type = MINING → SurfaceTreatment.EXPOSE_GRAVEL
+     Record surface changes: GRASS_BLOCK → GRAVEL, any COBBLESTONE scars (FRACTURED only)
+  2. In an adjacent area, cut trees heavily
+     Record: disturbance type = FORESTRY → SurfaceTreatment.EXPOSE_DIRT
+     Record surface changes: GRASS_BLOCK → COARSE_DIRT
+  3. Compare the two areas visually and by block type
+
+Acceptance:
+  - Mining area shows GRAVEL; forestry area shows COARSE_DIRT
+  - The two areas are visually distinguishable
+  - No GRAVEL in the forestry area; no COARSE_DIRT dominating the mining area
+
+## S3-D: Terrain wear and path formation
+
+Procedure:
+  1. Use the research harness to walk the same route repeatedly:
+       /utdharness start movement 8
+     This walks Baritone 8 chunks east. After completing, issue the same command again
+     to return, then repeat. Run at least 10 round-trips.
+     Record the harness report for each run to confirm movement was executed.
+  2. Record traversal exposure increasing in the substrate via Jade
+  3. After traversal exposure ≥ TRAVERSAL_WEAR_THRESHOLD (read from GrassWearActuator):
+     - Verify DIRT_PATH appears on the most-traversed segment
+     - Verify DIRT appears at the edges
+  4. Verify the path is not a uniform rectangle — it follows actual movement
+
+Control: parallel route that was not walked — verify no wear.
+
+Acceptance:
+  - DIRT_PATH appears only where traversal threshold was met
+  - Pattern follows actual traversal, not a grid
+  - No wear in the control route
+  - Traversal exposure ledger persists after chunk reload
+
+## S3-E: Resource regeneration
+
+Procedure:
+  1. In a controlled isolated area, mine all stone blocks in a 3×3×3 volume at Y=-10
+  2. Record initial substrate state
+  3. Leave the area for a sufficient time interval (mine potential must exceed
+     ORE_DEPOSIT_THRESHOLD = read from ResourceRegenerationActuator source)
+  4. Return and inspect Y=-1 to Y=-32 range for newly placed ore blocks
+  5. Record block type, position, world tick
+
+Do NOT use this test near existing ore veins that could be confused with natural generation.
+Create a clean test volume with no ore before starting.
+
+Acceptance:
+  - Ore block appears below the surface
+  - Placement depth corresponds to substrate potential formula (read from source)
+  - Ore appears only in the abandoned mining area, not in the control area
+  - No ore placed at or above Y=-1
+
+## S3-F: Weather coupling
+
+This tests that weather is driven by actual substrate values, not vanilla randomness.
+
+Procedure:
+  1. Record regional substrate state: ecologicalStress (from SemanticSnapshot), activation, transport
+  2. Set weather to clear (vanilla command) to establish a known starting state
+  3. Apply sustained disturbance to push stress toward RAIN_STRESS_START threshold
+     (read exact value from RegionalWeatherCoordinator source)
+  4. Observe: does rain begin when stress crosses the threshold?
+  5. Continue disturbance to push toward THUNDER_STRESS_START with activation > THUNDER_ACTIVATION
+  6. Observe: does thunder begin?
+  7. Stop all disturbance, allow stress to decay below RAIN_STRESS_STOP
+  8. Observe: does weather clear?
+  9. Record all stress values, activation values, and weather state at each transition
+
+Do NOT accept a single weather change as proof. Record at least 3 cycles.
+Verify that the transitions correspond to the actual threshold values in the source.
+
+Acceptance:
+  - Rain begins when measured stress exceeds RAIN_STRESS_START (read from source)
+  - Rain stops when stress drops below RAIN_STRESS_STOP (read from source)
+  - Thunder requires both high stress AND activation and transport above thresholds
+  - Hysteresis is real: rain does not oscillate at the threshold boundary
+  - Weather tracks regional (not global) substrate state
+
+## S3-G: Actuator interference and safety
+
+This tests all eight actuators operating simultaneously in the same area.
+
+Procedure:
+  1. Create a test zone where the following conditions are simultaneously met:
+     - Substrate deepHistory and memory above vegetation thresholds
+     - Traversal exposure approaching wear threshold
+     - Regional stress approaching weather threshold
+     - Mining potential approaching ore threshold
+     - Mob conditioning enabled, entities present
+  2. Run the zone for 5000 ticks without player intervention
+  3. Record all block changes (type, position, tick)
+  4. Record all mob attribute changes
+
+Verify:
+  - No actuator overwrites another actuator's block placement (e.g. vegetation placed then
+    immediately replaced by gravel)
+  - Cooldowns are respected for each actuator
+  - No endless mutation loop (same block toggled back and forth)
+  - Player-placed test structure nearby was not modified
+
+Place a small clearly-identified test structure (3×3 wool platform) in the test zone.
+Verify at the end: no blocks of this structure were changed by any actuator.
+
+Acceptance:
+  - Test structure intact after 5000 ticks
+  - No block toggling detected (check log for repeated setBlockState at same position)
+  - Each actuator fired at least once (verify via log or Jade actuator outcome events)
+  - No exceptions logged
+
+---
+
+# SECTION 8 — STAGE 4: LIFECYCLE AND STRUCTURAL INTEGRITY
+
+All experiments in Stage 4 use WORLD_C unless stated otherwise.
+
+## S4-A: Dormant evolution — chunk actually unloads
+
+IMPORTANT: separate experiment from S2-B (loaded evolution).
+This experiment specifically verifies the dormant path.
+
+Procedure:
+  1. Develop a chunk to have non-zero ecological state and substrate state
+  2. Record: ecological state, substrate state, succession stage, world tick T_unload
+  3. Use the research harness to move far from the test chunk:
+       /utdharness start movement 20
+     This walks Baritone 20 chunks away — well outside simulation distance.
+     Wait for COMPLETED, then verify the target chunk unloaded in the server log.
+  4. VERIFY the chunk actually unloaded: check server log for chunk unload event
+     Do NOT proceed if unload cannot be confirmed
+  5. Run server for a measured real-world time interval (record T_unload to T_reload)
+  6. Use the harness to return: /utdharness start movement 20 (walking back)
+     Verify chunk load event in server log
+  7. Record: ecological state, substrate state, succession stage, world tick T_reload
+  8. Compare elapsed world time (T_reload - T_unload) against ecological change
+     The change must be consistent with dormant evolution processing that interval
+
+Repeat with 3 different absence durations: short (200 ticks equivalent), medium (2000),
+long (10000+).
+
+Control: a force-loaded chunk that never unloaded — compare its trajectory against the
+dormant chunk over the same interval. They should converge within documented tolerance.
+
+Acceptance:
+  - Chunk actually unloaded (confirmed in server log)
+  - Ecological state on reload reflects elapsed time — not frozen at T_unload, not reset
+  - No duplicate elapsed time (state did not advance twice)
+  - No unexpected block writes during dormancy
+  - Dormant trajectory within documented tolerance of force-loaded trajectory
+    (tolerance is defined in AWE-6 evidence — read analysis/AWE6_VALIDATION/ if present)
+
+## S4-B: Persistence across server restart
+
+Procedure:
+  1. Develop four distinct test regions:
+     Region R1 — GROWING, recently disturbed
+     Region R2 — DORMANT, undisturbed for 5000+ ticks
+     Region R3 — STRAINED, ecologically disturbed
+     Region R4 — ANCIENT, fully mature
+  2. For each, record: identityId, state, ecological state, substrate state, all history
+     counters, succession stage, world tick
+  3. Issue /save-all command
+  4. Stop server cleanly (not kill)
+  5. Restart server with identical configuration
+  6. For each region, record the same fields immediately after reload
+  7. Compare pre-restart and post-restart states field by field
+
+Acceptance:
+  - All four regions restore with identical identityId, state, ecological state,
+    substrate state, history counters and succession stage
+  - No region reverts to default/zero state
+  - Timestamps are consistent (no future timestamps, no past-timestamp regression)
+  - Region history counters (treesCut, blocksMined, etc.) were not reset
+
+## S4-C: Persistence vs. initialization (save-reload test)
+
+This is the complement to S2-A. It tests that reloading restores saved state,
+not that it re-runs initialization.
+
+Procedure:
+  1. Use WORLD_A from Stage 2, which has evolved ecological state
+  2. Record full ecological and substrate state of chunk (CX, CZ) at tick T
+  3. Save and reload the world
+  4. Record the same chunk immediately after reload
+  5. Compare: state must be identical to pre-reload state, not reset to initial state
+
+Acceptance:
+  - Evolved ecological state is preserved across save/reload
+  - State is NOT the same as the initial state from S2-A (proves it was saved, not re-init)
+
+## S4-D: Restart during pending work
+
+Procedure:
+  1. Trigger a region rebuild by modifying chunk membership (mine/place blocks in a
+     region boundary area to cause the region graph to change)
+  2. While a region rebuild job is in progress (verify via server log), force-save
+     and restart the server
+  3. After restart, verify:
+     - No partially published region snapshot was restored
+     - The region graph is in a consistent state (all chunks belong to exactly one region)
+     - No substrate state or region history was silently lost
+     - The rebuild completes correctly after restart
+
+Acceptance:
+  - Region graph is consistent after restart
+  - No "orphan" chunks belonging to no region
+  - No chunk belonging to two regions simultaneously
+  - Region history from before the restart is intact
+
+## S4-E: Region identity through structural changes
+
+Procedure:
+  1. Create Region A by sustained disturbance of a connected group of chunks
+  2. Record: identityId, state, age, all history counters
+  3. Create a gap in the middle of Region A by removing disturbance from a central chunk
+  4. Wait for a region rebuild — observe region A splits into A1 and A2
+  5. Record: new identityIds, what happened to the old history counters
+  6. Create Region B adjacent to Region A1
+  7. Connect them through disturbance of the intervening chunk
+  8. Wait for rebuild — observe merge into single region
+  9. Record: resulting identityId, what happened to history counters from both A1 and B
+
+Acceptance:
+  - Region split produces two new regions with new identityIds
+  - Old history is either preserved on one of the successors (the larger one, or by documented rule)
+     or explicitly zeroed — the choice must match the RegionManager contract from the source
+  - Region merge produces one region with an identityId and history consistent with the contract
+  - No history is silently zeroed without documented justification
+  - Save/restart after each step confirms persistence of the new state
+
+---
+
+# SECTION 9 — STAGE 5: COMPANION AND MOB INTEGRATION
+
+All experiments in Stage 5 use WORLD_D.
+
+## S5-A: JustQuests — before testing anything, verify the evaluation path
+
+MANDATORY PRE-STEP: before testing any objective, read and confirm from source:
+  1. How often UTDJustQuestsIntegration calls QuestProgressService.advance
+     (the DRIVER_INTERVAL_TICKS constant and the END_SERVER_TICK hook)
+  2. The exact signature of the lambda passed to advance
+  3. Whether completion is persisted by JustQuests or UTD
+  4. Whether completion is idempotent (second completion does not re-trigger reward)
+
+Record findings in PRE_CAMPAIGN_FINDINGS.md before proceeding.
+
+Procedure:
+  1. Create or install quest definitions using each UTD objective type:
+     - utdmod:region_state  with a specified state and minAge
+     - utdmod:substrate_condition  with a specified memory threshold
+     - utdmod:succession_stage  with a specified succession stage
+     - utdmod:discover_region  with a specified region criteria
+
+  For utdmod:region_state:
+    2. Find a region with the required state
+    3. Stand in the region for at least 2 × DRIVER_INTERVAL_TICKS
+    4. Verify quest advances
+    5. Stand in a non-qualifying region for the same duration
+    6. Verify quest does NOT advance
+
+  For utdmod:substrate_condition:
+    7. Stand in a chunk with memory at or above the configured threshold
+    8. Verify advancement after DRIVER_INTERVAL_TICKS
+    9. Stand in a chunk with memory below threshold
+    10. Verify no advancement
+
+  For utdmod:succession_stage:
+    11. Stand in a chunk at the required succession stage
+    12. Verify advancement
+    13. Stand in a different stage — verify no advancement
+
+  For utdmod:discover_region:
+    14. Enter a qualifying region for the first time
+    15. Verify completion
+    16. Leave and re-enter the same region
+    17. Verify no duplicate completion
+
+  For actuation on completion:
+    18. Configure a quest to submit disturbance on completion
+    19. Complete the quest
+    20. Record substrate activation change at the target chunk
+    21. Verify the disturbance magnitude matches configuration
+
+Acceptance:
+  - Each objective type advances exactly when its condition is met
+  - No advancement when condition is not met
+  - Duplicate completion does not re-trigger reward
+  - Quest completion actuation produces measurable substrate change
+  - UTD loads and runs normally without JustQuests installed (re-test from S1-B)
+
+## S5-B: Scriptor — verify registration and word execution
+
+MANDATORY PRE-STEP: read the Scriptor word registration from source:
+  UTDScriptorIntegration.register() — when is it called?
+  ScriptorRegistry.register(Identifier, Word) — confirm signature and timing
+
+Procedure:
+  For utdmod:infuse_region:
+    1. Record substrate activation at target chunk (Jade)
+    2. Cast a spell using utdmod:infuse_region action targeting that chunk
+    3. Record substrate activation after casting
+    4. Verify activation increased by the bounded magnitude
+    5. Cast again immediately on the same chunk
+    6. Verify rate limit rejects the second cast within the same window (5 ticks)
+    7. Wait for window expiry, cast again
+    8. Verify acceptance
+
+  For utdmod:tension_response:
+    9. Find a low-tension chunk, cast the spell, record effect magnitude
+    10. Find a high-tension chunk, cast the same spell, record effect magnitude
+    11. Verify effect magnitude scales with tension (high tension → larger effect)
+    12. Verify effect is bounded (does not exceed scriptor_max_magnitude)
+
+  For utdmod:regional:
+    13. Cast a spell with this descriptor in a MATURE region, record spell output
+    14. Cast the same spell with this descriptor in a FRACTURED region
+    15. Verify behaviour differs between the two regional states
+
+  For utdmod:region_target:
+    16. Use this subject targeting a chunk with an active UTD region — verify spell resolves
+    17. Use this subject targeting a chunk with no UTD region — verify graceful failure
+
+  For safety:
+    18. Cast utdmod:infuse_region with Scriptor absent — verify UTD does not crash
+    19. Cast targeting an unloaded chunk — verify graceful CHUNK_UNLOADED rejection
+    20. Verify source ID utdmod:scriptor_spell is enforced
+        (attempt a submission without registering — verify UNREGISTERED_SOURCE)
+
+Acceptance:
+  - infuse_region perturbs substrate at correct location
+  - tension_response output scales with tension
+  - Rate limit is enforced (second cast within window rejected)
+  - regional descriptor produces different behaviour by region state
+  - region_target fails gracefully with no active region
+  - UTD runs normally without Scriptor
+
+## S5-C: Jade tooltip cross-reference
+
+Procedure:
+  1. Stand in a chunk with known state (use force-load and controlled development)
+  2. Record every field in the Jade UTD tooltip section
+  3. For each field, trace it to its source snapshot DTO and verify the value matches
+     the actual server state (use server log or commands to get ground truth)
+     Fields to verify:
+       Region: identityId, state, age, maturity
+       Substrate: tension, activation, memory, fieldDepth, structuralResistance
+       Ecology: succession stage, ecologicalStability (or vegetationCondition)
+       EndogenousCoupling: organicMemoryForcing, structuralDepthForcing (if shown)
+  4. Move to an unloaded chunk (not force-loaded) — verify CHUNK_UNLOADED shown
+  5. Move to a loaded but uninitialised chunk — verify UNINITIALIZED shown
+  6. Test on dedicated server without a Jade client — verify server startup is clean
+
+Acceptance:
+  - Every tooltip field matches the server ground truth value
+  - No fabricated or zero values shown when state is absent
+  - Explicit availability states shown correctly
+  - Server starts cleanly without Jade
+
+## S5-D: Optional dependency matrix
+
+Test each configuration:
+  Config 1: UTD alone (no companions)
+  Config 2: UTD + Jade
+  Config 3: UTD + JustQuests
+  Config 4: UTD + Scriptor
+  Config 5: UTD + all companions
+  Config 6: UTD + Jade only absent
+  Config 7: UTD + JustQuests only absent
+  Config 8: UTD + Scriptor only absent
+
+For each: record startup log, verify no crash, verify UTD ecology tick is active.
+Also verify on a dedicated server without a physical client (Jade client test only).
+
+## S5-E: Mob conditioning — attribute mapping
+
+MANDATORY PRE-STEP: before this experiment, extract the exact attribute/behaviour
+mapping from MobConditioningEngine.java and MobConditioningService.java:
+  BAND_STRESS → what attribute is modified? what modifier UUID? what operation?
+  BAND_MIGRATE → what happens to passive mobs? is it an AI goal or an attribute?
+  BAND_EXPLORE → same question
+  BAND_BREED → what exactly enables breeding? is it an attribute or an AI flag?
+  BAND_WANDER → what changes?
+  BAND_AVOID → what happens? flee goal, or attribute?
+  BAND_MODAL → what combative boost is applied?
+
+Do NOT assume a band name means a mob will visibly "behave" differently.
+Document the actual mechanical changes from the source, then design the test to
+detect those specific mechanics.
+
+Procedure with mob_conditioning_enabled=false (verify this is the initial state):
+  1. Place hostile and passive mobs in a high-tension chunk
+  2. Record their attributes via /data get entity command
+  3. Verify no UTD attribute modifiers are present
+  4. Verify no BAND_* modifiers are visible
+
+Enable mob_conditioning_enabled=true (record the tick this change takes effect):
+  5. Wait one conditioning cycle (5 ticks)
+  6. Record mob attributes again
+  7. Verify UTD modifier is now present (if BAND_STRESS conditions are met)
+  8. Record the exact modifier: UUID, operation, value
+  9. Move mobs out of the high-tension area
+  10. Wait one conditioning cycle
+  11. Record mob attributes — verify modifier was removed, not accumulated
+  12. Place mobs back in high-tension area and move them out 5 times
+  13. Verify modifier value does not compound (stays at same value each cycle)
+
+Acceptance:
+  - Default disabled: no UTD modifiers on any mob
+  - Enabled: correct modifier appears when conditioning band conditions are met
+  - Modifier removed when entity leaves conditioned area
+  - No accumulation across multiple cycles
+  - modifier UUID matches the constant in MobConditioningService
+
+## S5-F: Mob conditioning causal chain
+
+This tests the full chain: ecology → substrate → semantics → mob behaviour.
+
+Procedure:
+  1. Develop a mature region with low ecologicalStress, high prosperityPotential
+  2. Record these semantic values from Jade
+  3. Record mob attributes in this region (conditioning enabled)
+  4. Apply heavy disturbance — push ecologicalStress high and conflictTendency high
+  5. Record semantic values after disturbance
+  6. Record mob attributes after disturbance (wait one conditioning cycle)
+  7. Verify that the modifier change corresponds to the ecological→semantic shift
+  8. Leave area for 10000 ticks, return
+  9. Record semantic values (should have partially recovered)
+  10. Record mob attributes (should reflect recovery)
+
+Acceptance:
+  - Mob attributes shift in the direction predicted by BAND_STRESS / BAND_AVOID
+    conditions when ecologicalStress increases
+  - Shift is proportional to the actual conditioning band thresholds (from source)
+  - Recovery of ecology leads to corresponding change in mob attributes
+
+## S5-G: Event system live delivery
+
+This requires a diagnostic listener. Build a small test command or addon that:
+  - Subscribes to all UTDEventProvider event types
+  - Counts events received per type
+  - Logs the payload of each event (worldId, worldTick, chunkX, chunkZ, etc.)
+
+Procedure:
+  1. Register the diagnostic listener at server start
+  2. Trigger a succession stage change (disturbance or development) in a known chunk
+  3. Verify SUCCESSION_CHANGED event was received with correct previousStage, newStage,
+     chunkX, chunkZ, worldTick
+  4. Submit a substrate disturbance via UTDIntegrationActuation
+  5. Verify SUBSTRATE_DISTURBED event received with correct magnitude, chunkX, chunkZ
+  6. Allow EcologicalVegetationActuator to execute a placement
+  7. Verify ACTUATOR_EXECUTED event received with actuatorId and outcome
+  8. Stop the server
+  9. Restart — verify listener was cleared (no events from previous session delivered to new one)
+
+Acceptance:
+  - Each event type fires with correct payload
+  - worldTick in event matches the actual tick at which the transition occurred
+  - SERVER_STOPPING cleared subscriptions (no stale listener after restart)
+
+## S5-H: SubstrateSourceRegistry enforcement
+
+Procedure:
+  1. Attempt to submit a substrate event from a string that is NOT registered
+     (e.g. "fakemods:test_source") through UTDIntegrationActuation.submit()
+  2. Verify rejection with UNREGISTERED_SOURCE reason
+  3. Submit from utdmod:scriptor_spell twice within 5 ticks on the same chunk
+  4. Verify second submission returns RATE_LIMITED
+  5. Wait 6 ticks, submit again from the same source on the same chunk
+  6. Verify acceptance
+
+Acceptance:
+  - Unregistered source rejected
+  - Rate limit enforced at 5-tick window
+  - Acceptance after window expires
+
+---
+
+# SECTION 10 — STAGE 6: SUSTAINED RUNTIME AND DEMONSTRATION
+
+All experiments in Stage 6 use WORLD_E (fresh, long-duration world).
+
+## S6-A: Long-duration autonomous operation
+
+Purpose: establish stability over extended time — no memory leak, no runaway actuators,
+no accumulating region state, no progressive degradation.
+
+Procedure:
+  1. Start WORLD_E with no players
+  2. Force-load 20 chunks (mix of biomes and development states)
+  3. Run for a minimum of 20000 ticks (or the longest feasible interval)
+  4. Sample at intervals of 1000 ticks:
+     - TPS and MSPT (median and peak)
+     - JVM heap used and post-GC heap
+     - Number of active regions
+     - Number of loaded substrate states
+     - Block mutation count (cumulative)
+     - Any exceptions in the log
+  5. Record ecological state trajectory at 5 fixed chunk locations
+
+Acceptance:
+  - TPS does not fall below 18 sustained over any 100-tick window
+  - Heap does not grow continuously (must plateau or stabilise)
+  - No runaway block placement (block mutation rate stays bounded)
+  - No accumulation of orphan regions or stale substrate states
+  - Ecology continues advancing in loaded chunks (not frozen)
+  - No exceptions in the log after the initial startup
+
+## S6-B: Performance under combined load
+
+Purpose: establish MSPT profile across load levels.
+
+Using the BASELINE_MSPT from S1-D, measure at each load configuration:
+
+  Load 1: 20 loaded chunks, no players, UTD active
+  Load 2: 50 loaded chunks, no players
+  Load 3: 100 loaded chunks, no players
+  Load 4: 20 loaded chunks, 1 player moving (Baritone)
+  Load 5: 50 loaded chunks, 1 player + all companions active
+
+For each load, measure over 500 ticks:
+  - Median MSPT
+  - P95 MSPT
+  - P99 MSPT
+  - Maximum MSPT
+  - TPS
+
+Also record per-subsystem cost where available from UTD diagnostics.
+
+Report the load at which MSPT first exceeds 10 ms sustained. This establishes the
+practical operating envelope for the first version of the production server.
+
+NOTE: OD-01 (formal numeric MSPT thresholds) is unresolved. Do NOT invent a pass/fail
+threshold. Report the measured numbers and flag them for owner review.
+The owner must review these numbers and define the acceptance threshold
+before Stage 6 can receive a PASS verdict.
+
+## S6-C: Demonstration readiness check
+
+This is the final integration check before claiming demonstration readiness.
+
+In a single session in WORLD_E:
+  1. Use the research harness to mine a forest area:
+       /utdharness start mining minecraft:oak_log 150
+     Record harness ID and confirm COMPLETED.
+  2. Leave the area for 5000 ticks
+  3. Return — observe:
+     - Path formation where you walked
+     - COARSE_DIRT and DEAD_BUSH in the disturbed area
+     - GRASS and SHORT_GRASS beginning to establish in the edges
+     - Regional stress still elevated from disturbance
+     - Weather heavier than the adjacent undisturbed area
+     - Mobs more stressed in the disturbed area (conditioning enabled)
+  4. Find the adjacent undisturbed forest:
+     - More vegetation cover
+     - Calmer weather
+     - Mobs less stressed or positively conditioned
+  5. Open Jade on a block in each area and compare the tooltips side by side
+  6. Complete a JustQuests objective by standing in a qualifying region
+  7. Cast a Scriptor spell and observe the substrate change in Jade
+
+This is not a new technical test. It is a walkthrough of everything working together
+at the same time. Record it as a narrative description with screenshots.
+
+---
+
+# SECTION 11 — EVIDENCE PACKAGE
+
+Create analysis/AWE_LIVE_VALIDATION/ with the following structure:
+
+  PRE_CAMPAIGN_FINDINGS.md     — from Section 2 (must exist before any experiment)
+  STAGE1/                      — S1-A through S1-D
+  STAGE2/                      — S2-A through S2-E
+  STAGE3/                      — S3-A through S3-G
+  STAGE4/                      — S4-A through S4-E
+  STAGE5/                      — S5-A through S5-H
+  STAGE6/                      — S6-A through S6-C
+  FINAL_REPORT.md
+  ACCEPTANCE_MATRIX.csv
+  AWE_LIVE_MANIFEST.sha256
+
+For each experiment, produce a markdown file containing:
+  - Procedure executed (record deviations from spec)
+  - Initial conditions (all fields from Section 4)
+  - Control state
+  - Observations with timestamps
+  - Server log excerpts
+  - Jade tooltip screenshots
+  - Block-state before/after
+  - Verdict and justification
+
+Do NOT alter or regenerate any historical evidence (AWE-0 through AWE-9, A1–A4, E, F, G).
+
+## Generating the manifest
+
+After writing all evidence files, generate AWE_LIVE_MANIFEST.sha256 using:
+  find analysis/AWE_LIVE_VALIDATION -type f | sort | xargs sha256sum > AWE_LIVE_MANIFEST.sha256
+
+---
+
+# SECTION 12 — ACCEPTANCE MATRIX
+
+The agent must populate this table in ACCEPTANCE_MATRIX.csv.
+Verdicts: PASS / FAIL / NOT EXERCISED / BLOCKED / INCONCLUSIVE
+
+Stage 1 — Runtime smoke tests
+  S1-A  Server startup and mod initialization
+  S1-B  Optional dependency isolation (each companion)
+  S1-C  State provider live reads and Jade cross-reference
+  S1-D  Baseline MSPT established
+
+Stage 2 — Autonomous substrate and ecology
+  S2-A  Deterministic initialization (two-world comparison)
+  S2-B  Loaded autonomous development without player
+  S2-C  Endogenous coupling with matched control
+  S2-D  Spatial ecological differentiation
+  S2-E  Controlled perturbation and recovery
+
+Stage 3 — Physical world effects
+  S3-A  Vegetation actuator block placement
+  S3-B  Forestry disturbance surface treatment
+  S3-C  Mining vs forestry visual distinction
+  S3-D  Terrain wear and path formation
+  S3-E  Resource regeneration
+  S3-F  Weather coupling with hysteresis
+  S3-G  Actuator interference and safety
+
+Stage 4 — Lifecycle and structural integrity
+  S4-A  Dormant evolution (chunk actually unloaded)
+  S4-B  Persistence across server restart
+  S4-C  Persistence vs. initialization
+  S4-D  Restart during pending work
+  S4-E  Region identity through structural changes
+
+Stage 5 — Companion and mob integration
+  S5-A  JustQuests — evaluation path verified + all four objectives
+  S5-B  Scriptor — registration + all four words
+  S5-C  Jade tooltip cross-reference
+  S5-D  Optional dependency matrix (8 configurations)
+  S5-E  Mob conditioning — attribute mapping
+  S5-F  Mob conditioning — full causal chain
+  S5-G  Event system live delivery
+  S5-H  SubstrateSourceRegistry enforcement
+
+Stage 6 — Sustained runtime and demonstration
+  S6-A  Long-duration autonomous operation (stability)
+  S6-B  Performance under combined load
+  S6-C  Demonstration readiness walkthrough
+
+---
+
+# SECTION 13 — FAILURE HANDLING AND DEFECT PROTOCOL
+
+## 13.1 When an experiment fails
+
+For every FAIL or INCONCLUSIVE verdict:
+  1. Capture the full server log from the relevant tick window
+  2. Record world coordinates and game tick
+  3. Back up the world state immediately — do not continue experiments that may
+     contaminate the failure evidence
+  4. Identify the specific production component responsible
+  5. Classify the failure as one of:
+       TEST-DESIGN — the experiment assumed something wrong; the system is correct
+       CONFIGURATION — the system needs enabling or a threshold needs documenting
+       SOURCE-BUG — the production code has a defect
+       LIVE-ONLY — works headlessly, fails in Minecraft runtime
+  6. Record the classification and evidence for it
+  7. Apply the response from Section 13.2 based on classification
+  8. After any source change, rerun the full Gradle test suite
+  9. After any source change, rerun the isolated AWE-7 digest check to confirm
+     numerical behaviour is unchanged
+  10. Then rerun the failed experiment
+
+## 13.2 Defect response by classification
+
+### TEST-DESIGN failure
+The agent misread the source or made a wrong assumption in the experiment setup.
+The system is actually correct.
+  - Correct the experiment procedure
+  - Document the correction in the experiment evidence file
+  - Rerun the corrected experiment
+  - No source change. No owner notification required.
+
+### CONFIGURATION failure
+A feature is disabled by default, or a property is set to a value that makes the
+experiment condition unreachable.
+  - Document the exact configuration change needed and why
+  - Apply the change
+  - Document the tick at which the change took effect
+  - Rerun the experiment
+  - No source change. Flag in FINAL_REPORT.md for owner awareness.
+
+### SOURCE-BUG — PERMITTED to fix without owner approval
+These are defects in integration wiring, missing registrations, lifecycle hooks,
+null pointer guards, or other structural issues that have no effect on simulation
+equations, coefficients, or ecological rates:
+  - Missing null check that causes a crash
+  - Integration class not registered in the tick pipeline
+  - Lifecycle hook not clearing state on SERVER_STOPPING
+  - Wrong return type or missing method in an adapter
+  - A companion integration that crashes when the companion is absent
+
+For these:
+  1. Write a defect report: what, where in source, root cause
+  2. Apply the minimal fix
+  3. Run ./gradlew test --offline to confirm suite passes
+  4. Run the isolated AWE-7 rerun to confirm digest unchanged
+  5. Document fix in evidence package
+  6. Continue the campaign
+
+### SOURCE-BUG — MUST STOP AND REPORT to owner before fixing
+These defects require owner decision because they affect simulation behaviour,
+gameplay balance, or the scientific claims of the system:
+  - Any substrate integration equation or coefficient
+  - Any ecological succession rate or threshold
+  - Any endogenous coupling equation (GM, GD formulas)
+  - Any VisualPattern constant that changes which blocks appear
+  - Any actuator threshold that determines when an effect fires
+  - Any change that would alter the AWE-7 numerical digest
+  - Any change that affects the headless test results
+
+For these:
+  1. Stop the campaign
+  2. Write DEFECT_REPORT.md under analysis/AWE_LIVE_VALIDATION/ describing:
+       - What the defect is
+       - What the current behaviour is
+       - What the correct behaviour should be
+       - What the minimal fix would be
+       - Why it requires a simulation-semantics decision
+  3. Do NOT apply the fix
+  4. Do NOT continue the campaign until the owner approves the fix
+  5. Present DEFECT_REPORT.md to the owner and wait
+
+### LIVE-ONLY failure
+The system works headlessly but fails in Minecraft runtime.
+This is the most important category — it means the headless tests did not
+catch something real.
+  1. Write a LIVE_ONLY_DEFECT_REPORT.md with full evidence
+  2. Classify whether it is a Minecraft API assumption, a threading issue,
+     a Fabric lifecycle issue, or a production tick-ordering issue
+  3. If the fix is structural (non-semantic): apply after Gradle suite passes
+  4. If the fix touches simulation semantics: stop and report to owner
+
+## 13.3 What the agent must NEVER do
+
+  - Change any simulation equation, coefficient, threshold, or rate and call it a "fix"
+  - Tune a threshold upward because a visual result looked "not dramatic enough"
+  - Silently apply a change and continue as if nothing happened
+  - Change acceptance criteria after observing a failure to make the failure disappear
+  - Attribute a pre-existing code issue to a new experiment failure without evidence
+  - Skip a mandatory experiment because a related system failed
+
+## 13.4 Stage-gate suspensions
+
+A FAIL or BLOCKED in an earlier stage suspends dependent experiments:
+  - FAIL in S1-A (startup)         → suspend everything until resolved
+  - FAIL in S2-C (endogenous coupling) → suspend S3-A, S3-B, S5-F
+  - FAIL in S4-A (dormant evolution)   → suspend S4-B, S4-C
+  - FAIL in S5-E (mob attribute mapping) → suspend S5-F
+
+Document every suspension in the evidence package with the reason.
+
+---
+
+# SECTION 14 — CONSTRAINTS
+
+These constraints are mandatory. Do not deviate without recording the deviation.
+
+  Run 1 is fully autonomous — no owner interaction except on simulation-semantics defects
+  All in-game actions use the research harness (/utdharness) backed by Baritone
+  No manual player action substituted for a harness action without recording why
+  If Baritone reports UNAVAILABLE or NOT_EXECUTED, record it and try the fallback chain
+    (see Section 0 — do not invent a workaround, do not silently skip the experiment)
+  One dedicated test world per destructive experiment set
+  Fixed seed per experiment set
+  Fixed Minecraft, Fabric, Java and mod versions throughout campaign
+  No harness-driven actions in autonomous experiments (Stage 2 is observation only)
+  Harness-driven actions (mining, movement) only in Stages 3, 4, 5 where stated
+  Record chunk loaded/ticking status at every measurement
+  Record exact world tick at every measurement
+  Record all configuration values before each run
+  Back up each world before destructive experiments
+  No production code changes during an active experiment
+  No tuning of thresholds or coefficients after observing a failure
+  Acceptance criteria must be derived from source constants, not assumed
+  Do not use a single world for the entire campaign
+  Stop at the end of Run 1 — do not begin Run 2 work
+
+---
+
+# SECTION 15 — FINAL REPORT
+
+Produce analysis/AWE_LIVE_VALIDATION/FINAL_REPORT.md containing:
+
+  1. Executive summary
+  2. Git HEAD and all mod versions used
+  3. World seeds for each stage
+  4. PRE_CAMPAIGN_FINDINGS summary (confirmed thresholds and mappings)
+  5. Results for every experiment (reference per-experiment files)
+  6. Any deviations from this specification and their justification
+  7. Performance numbers from S6-B (flagged for owner review per OD-01)
+  8. All failures and their diagnosed causes
+  9. Full acceptance matrix
+  10. Repository integrity statement (HEAD unchanged, no commits/resets)
+  11. Remaining work identified during the campaign
+
+Conclude with three separate verdicts. Each must be supported by specific experiments:
+
+  Engineering validation
+  Are the implemented mechanisms correct and integrated?
+  Supported by: S1, S2, S3, S4, S5-E, S5-G, S5-H
+
+  Live runtime validation
+  Does the actual Minecraft runtime produce the intended behaviour across all systems?
+  Supported by: S2-B, S3-A, S3-B, S3-F, S4-A, S4-B, S5-A, S5-B, S5-C, S6-A
+
+  Demonstration readiness
+  Is there sufficient reproducible evidence to demonstrate UTD as a living,
+  physically-grounded world to another developer or player?
+  Supported by: S6-C plus screenshots from S3-B, S3-D, S5-C
+
+Do not collapse these into one PASS.
+Do not issue PASS on any verdict if a mandatory experiment has FAIL or NOT EXERCISED.
+
+---
+
+# APPENDIX A — REGISTERED ACTUATORS (verify from source before campaign)
+
+Read FieldActuatorRegistry.initialize() and confirm this list matches exactly:
+  1. mob_behavior      — MobBehaviorActuator
+  2. village           — VillageActuator
+  3. weather           — WeatherActuator
+  4. resource_regen    — ResourceRegenerationActuator
+  5. particle_visual   — ParticleVisualActuator
+  6. grass_wear        — GrassWearActuator
+  7. settlement        — SettlementStructureActuator
+  8. ecological_veg    — EcologicalVegetationActuator
+
+If the actual names differ, update this list in PRE_CAMPAIGN_FINDINGS.md.
+Every registered actuator must receive at least one explicit acceptance test in Stage 3.
+Actuators not covered by an experiment in Stage 3 must be noted in FINAL_REPORT.md.
+
+---
+
+# APPENDIX B — KEY SOURCE CONSTANTS TO VERIFY
+
+Read these values from source before the campaign begins. Record in PRE_CAMPAIGN_FINDINGS.md.
+Do not use the values written here as acceptance criteria — read from source.
+
+  VegetationEstablishment.java:
+    MIN_DEEP_HISTORY, MIN_MEMORY, MAX_STRESS, MIN_VEGETATION_CONDITION
+    MIN_ESTABLISHMENT_SCORE, WOODY_DEEP_HISTORY, WOODY_MEMORY
+    EVALUATION_INTERVAL_TICKS, PLACEMENT_COOLDOWN_TICKS
+
+  GrassWearActuator.java:
+    TRAVERSAL_WEAR_THRESHOLD, CORRIDOR_STRENGTH_THRESHOLD, ROAD_FORMATION_THRESHOLD
+
+  RegionalWeatherCoordinator.java:
+    RAIN_STRESS_START, RAIN_STRESS_STOP, RAIN_STABILITY_START, RAIN_STABILITY_STOP
+    THUNDER_STRESS_START, THUNDER_STRESS_STOP, THUNDER_ACTIVATION, THUNDER_TRANSPORT
+
+  ResourceRegenerationActuator.java:
+    ORE_DEPOSIT_THRESHOLD and deposit-depth formula
+
+  RegionEcologyManager.java:
+    REGION_STEP, CHUNKS_PER_REGION, BLOCKS_PER_CHUNK
+
+  MobConditioningConfig.java:
+    enabled (default value)
+
+  MobConditioningService.java:
+    BAND_STRESS → attribute UUID and operation
+    BAND_MIGRATE, BAND_EXPLORE, BAND_BREED, BAND_WANDER, BAND_AVOID, BAND_MODAL
+
+  UTDJustQuestsIntegration.java:
+    DRIVER_INTERVAL_TICKS
+
+---
+
+# APPENDIX C — OPEN DECISIONS THAT AFFECT THIS CAMPAIGN
+
+These decisions are unresolved and affect specific experiments. Do not block the
+campaign on them, but record them in FINAL_REPORT.md.
+
+  OD-01 — No MSPT thresholds defined
+  Impact: S6-B cannot produce a PASS verdict. Report numbers, flag for owner.
+
+  OD-06 — Mob conditioning default decision unresolved
+  Impact: S5-E and S5-F require mob_conditioning_enabled=true which departs from default.
+  Document this deviation explicitly. The default-off behaviour must be verified first
+  (S5-E procedure step 1-4), then the enabled state tested separately.
+
+  B-27 — This document IS B-27 authorization when you are executing it
+  The act of executing this campaign is the authorized live Minecraft run.
+  Do not treat B-27 as a separate unresolved blocker during execution.
+░▒▓   ~  ❯ cat /home/lenovo/Git/new_world/analysis/FINAL_AWE9_CLOSURE/LIVE_TEST_READINESS.md
+# LIVE_TEST_READINESS.md
+
+Programme: `FINAL_AWE9_CLOSURE`
+Evidence directory: `analysis/FINAL_AWE9_CLOSURE/`
+
+---
+
+## Readiness answers
+
+| Question | Answer |
+|---|---|
+| Is production epoch integration implemented? | **YES.** `ProductionEpochScheduler` wired into `TensionServerTick`. Divisor=1. |
+| Is bounded interpretation implemented? | **YES.** `BoundedInterpretationScheduler`, budget=128 pos/tick. |
+| Is the stale-state contract established? | **YES.** Documented in `INTERPRETATION_TEMPORAL_CONTRACT.md`. Consumers see last fully committed snapshot only. |
+| Is the production cadence validated? | **YES.** 300-step sustained run: 300/300 epochs committed, maxBacklog=1, 0 aborts at all 4 scales. |
+| Does sustained backlog remain stable? | **YES.** MaxBacklog=1 at all scales over 300 steps. No growth. |
+| Does numerical equivalence pass? | **YES.** 17 scenarios, maxAbs=0.00000, SLICED_FULL + SLICED_4. |
+| Does the complete regression suite pass? | **YES.** 1,410 tests, 0 failures. |
+| Are historical records preserved? | **YES.** HEAD unchanged. No historical `.md` rewritten. |
+| Is the build ready for a controlled Minecraft launch? | **YES** (at ≤256 regions). **CONDITIONAL** (at 1024 regions — OD-01 required). |
+| What specific risks remain for live observation? | See §2 below. |
+
+---
+
+## Engineering readiness statement
+
+**ENGINEERING READY FOR CONTROLLED LIVE TESTING.**
+
+This is a readiness determination, not permission to launch. The owner must review this
+document and explicitly authorize the live campaign before any Minecraft client or server
+is started.
+
+---
+
+## §2. Specific risks for live observation
+
+### R-1. Live MSPT unknown (all scales)
+
+All performance figures are headless component timings. Live MSPT includes entity ticking,
+chunk I/O, GC, networking, and all other Fabric/Minecraft overhead on top of UTD.
+The first live run should monitor MSPT directly and compare against the nominal 50 ms budget.
+
+**Recommended initial scale:** ≤64 loaded regions, single player, local server.
+
+### R-2. 1024-region scale unvalidated for live use
+
+Headless P99 = 60 ms at 9216 chunks (integration slice alone). Full UTD tick cost would
+be higher. OD-01 (approved MSPT threshold) is required before 1024-region live deployment.
+
+### R-3. BoundedInterpretationScheduler supersede frequency unknown
+
+Under rapid substrate epoch commits (high-activity server), interpretation jobs may be
+superseded repeatedly, leaving some chunks with stale interpretation until load reduces.
+The first live run should log `supersededJobs()` and `committedJobs()` to characterise
+actual supersede frequency.
+
+### R-4. `divisor > 1` not enabled
+
+With divisor=1, interpretation and integration both run O(N) per epoch. For large N the
+per-tick cost may still be significant even after bounding. If live MSPT is too high,
+enabling `divisor > 1` requires calling `runSlice` every tick (not just every 5 ticks).
+This is a one-line change, architecturally ready.
+
+### R-5. Actuator dispatch dominates at large scale
+
+Prior headless data (FINAL_PRE_LIVE_CLOSURE) showed actuator dispatch at 606 ms median
+for 1024 regions. Actuators are unchanged in this programme. At large scale, actuator
+cost will dominate UTD's tick contribution in live use.
+
+### R-6. No persistence or restart under live conditions
+
+NBT save/load, world reload, and server restart have been validated in headless tests but
+not under a live Minecraft world. The first live run should include a save/reload cycle.
+
+---
+
+## §3. Authorized live test scope
+
+The engineering evidence supports the following initial live test scope:
+
+- Local single-player Minecraft 1.20.4 server.
+- Fabric + UTD mod installed.
+- Monitor MSPT and UTD diagnostic logs.
+- Initial activity: normal gameplay in a fresh world, 1–4 players.
+- Target loaded region count: ≤64.
+- Observe: substrate field evolution, region formation, interpretation, actuator behaviour.
+- Record: MSPT per tick, UTD `TickBudgetDiagnostics` output, telemetry JSONL.
+
+**Do not deploy to a production or shared server before reviewing live MSPT data.**
+
+---
+
+## §4. Epoch scheduler — what to check in a live run
+
+The live agent must verify that the production epoch scheduler is behaving as designed.
+Check the following after the server has been running for several minutes:
+
+**A. Scheduler initialisation**
+
+Confirm `ChunkTensionData.getProductionScheduler()` returns a non-null scheduler for the
+overworld on the first tick after world load. If it returns null, `tickSubstrateSynchronous`
+(the synchronous fallback) is running instead — this is functional but unbounded.
+
+**B. Epoch commit cadence**
+
+`ProductionEpochScheduler.committedSteps()` should increment by 1 every 5 ticks. Over
+100 server ticks, expect ~20 committed steps. A significantly lower count means epochs are
+not completing (backlog growing).
+
+**C. Backlog depth**
+
+`ProductionEpochScheduler.backlogDepth()` should be 0 or 1 during normal play. A value
+consistently above 1 means the server cannot keep up — reduce loaded region count or
+increase the slice budget.
+
+**D. Interpretation scheduler**
+
+`BoundedInterpretationScheduler.committedJobs()` should track close to `committedSteps()`.
+A large gap (many substrate epochs committed but few interpretations committed) means
+interpretation is being superseded repeatedly — a sign of excessive integration frequency
+relative to the interpretation budget. Check `supersededJobs()`.
+
+**E. Published epoch ID staleness**
+
+`ChunkTensionData.getPublishedEpochId()` vs `BoundedInterpretationScheduler.publishedSubstrateEpoch()`:
+the difference should be 0 or 1 during normal play. A growing gap means interpretation is
+falling behind the substrate.
+
+**F. Abort count**
+
+`ProductionEpochScheduler.abortedEpochs()` should remain 0 during normal play. Any non-zero
+value means the server stop listener fired mid-epoch (expected only on shutdown) or something
+unexpected triggered `abortForShutdown`.
+
+**G. TickBudget diagnostics**
+
+`TickBudgetDiagnostics` logs subsystem work-unit counts periodically. Confirm:
+- `SUBSTRATE_INTEGRATION` work units ≈ loaded substrate chunk count per epoch
+- `PUBLICATION` work units ≈ same (staged-only publication)
+- `INTERPRETATION` work units ≈ same (positions processed per job)
+
+If these are unexpectedly large (multiples of chunk count), something is re-triggering work.
+
+---
+
+## §5. What this readiness determination does not authorize
+
+- Launching Minecraft without explicit owner authorization.
+- Deploying to a server with real users before the initial controlled test.
+- Scaling to 1024 regions without OD-01 approval.
+- Enabling `divisor > 1` without differential validation at the chosen divisor.
+░▒▓   ~  ❯ 
+
+
+---
+
+# OFFLINE COMPLETION STATUS — 2026-11-30 (additive; does not change any criterion)
+
+This section records what was completed **without launching Minecraft**. It does not modify Stages
+1–6, any acceptance criterion, any threshold, any equation or any prior evidence. The live campaign
+is **not complete**.
+
+## Completed offline (WP1–WP7)
+
+- **WP1 / G-01…G-14:** all 14 gaps reviewed. 9 `FIXED_AND_TESTED`; 2
+  `FIXED_BUT_NOT_FULLY_VERIFIED` (G-02, G-04); 1 `REMAINS_UNRESOLVED` (G-13); 2 `RUNTIME_ONLY`
+  (G-11, G-14); 0 `NO_LONGER_APPLICABLE`. G-03's plain-terrain Jade sub-item is separately
+  `RUNTIME_ONLY`.
+- **WP1 implementation:** G-01 integration-actuation ecological disturbance; G-02 GM/GD/GS
+  diagnostics; G-03 Jade block-entity/plain-block components and coupling fields; G-04 scheduler
+  telemetry.
+- **WP2:** third-party integration audit complete. JustQuests `0.5.3` is the primary
+  state/event/actuation adapter; Scriptor `1.2.1` and Jade `13.3.1` are audited. Loading gates,
+  missing-mod behaviour and init-failure containment verified from source.
+- **WP3-A:** EXTRACTIVE and COMBATIVE `OPERATIVE`; ARCANE and BIOLOGICAL `INTERPRETIVE_ONLY`;
+  THERMAL and HYDROLOGICAL `UNUSED`; none `UNRESOLVED`. Equal-total-exposure counterfactuals run.
+- **WP3-B:** decay implementation measured against `I(0)e^{-λt}` and `ln2/λ`. λ is applied per
+  0.25 s step with no `dt`; measured time is `0.25 × ln2/λ` (~75 % shorter); Euler error ≤0.223 %.
+  Reported only; no rate changed.
+- **WP3-C:** actual purpose and responsibility documented per aspect; no gameplay role invented.
+- **WP4:** AWE-3 M/D coupled vs uncoupled at low/developing/high maturity. High maturity changes the
+  active-threshold class (0.063 → 0.176). No model change.
+- **WP5:** four S variants at three structure levels. Low/developing
+  `INDEPENDENT_CONTRIBUTION_SUPPORTED`; high `INSUFFICIENT_EVIDENCE` because matched-total D
+  saturates at 2.0. S remains disabled by default.
+- **WP6:** ancient rule verified as `maturity > 2.25 && age > 3200`, strict both sides; M/D ignored.
+- **WP7:** consistency findings documented (dead/duplicated 0.35, unreachable GROWING clause,
+  ambiguous decay units, shared `ANCIENT` label, `core`↔`ecology` cycle, `getMeanDepth()` doc
+  error). No redesign.
+- **Evidence tooling:** five item-level coverage matrices, `PROVENANCE_TABLE.md`, and
+  `analysis/AWE_LIVE_VALIDATION/AWE_LIVE_MANIFEST.sha256` generated and verified.
+- **Checks:** `./gradlew test` **PASSED** (1,514 tests, 0 failures, 0 errors, 0 skipped);
+  `./gradlew runOfflineVerification` **PASSED** (7 CSVs); `./gradlew build -x test` **PASSED**;
+  manifest `sha256sum -c` **PASSED**.
+
+The authoritative offline package is
+`analysis/AWE_LIVE_VALIDATION/OFFLINE_COMPLETION/`, starting at `MASTER_REPORT.md` and
+`RESUME_HERE.md`.
+
+## Not completed — still live/runtime
+
+- **S3-B full gate remains OUTSTANDING.** Rerun 4 confirmed the uniform-degradation fix but first
+  ground restoration was tick 2,168 vs the 2,000-tick bound, the control was not independent, and
+  ancient was not observed.
+- S3-C…S3-L, S4-A…S4-G, S5-A…S5-H and S6-A…S6-D are not exercised.
+- G-11 (`Regions=0`, mining timeouts), G-13 (rectangular-edge acceptance) and G-14 (four missing
+  S5-D configurations) remain live/owner items.
+- Jade plain-terrain server data is impossible through Jade 13.3.1 without a block entity and
+  remains runtime-only.
+- Owner decisions remain open on modal decay units, S-channel default and the OD-01 MSPT threshold.
+
+## Next action
+
+Run the S3-B full gate in a fresh disposable world with an independent control region, only after
+the campaign owner explicitly authorizes the next live session. Do not restart from S1. Do not
+repeat completed offline investigations. Do not rerun criteria already supported by sufficient
+evidence. Do not launch Minecraft until that authorization is given.

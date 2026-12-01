@@ -8,11 +8,17 @@
     "environment": "*",
     "entrypoints": {
         "main": ["com.utdmod.UTDMod"],
-        "client": ["com.utdmod.client.UTDModClient"]
+        "client": ["com.utdmod.client.UTDModClient"],
+        "jade": ["com.utdmod.integration.jade.UTDJadePlugin"]
     },
     "depends": {
         "minecraft": "1.20.4",
         "fabricloader": ">=0.15.10",
         "fabric-api": "*"
+    },
+    "suggests": {
+        "justquests": "*",
+        "scriptor": "*",
+        "jade": "*"
     }
 }

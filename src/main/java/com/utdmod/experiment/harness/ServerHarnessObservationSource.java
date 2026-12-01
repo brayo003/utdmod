@@ -9,12 +9,24 @@ import com.utdmod.tension.SubstrateState;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.ChunkPos;
 
-import java.util.List;
 import java.util.Map;
 
 /**
- * Production {@link HarnessObservationSource}: reads the substrate field and interpretation layer
- * for a single chunk, read-only.
+ * Production {@link HarnessObservationSource}: reads the substrate field for a single chunk,
+ * read-only.
+ *
+ * <p>A4-remediation: the previous implementation called
+ * {@link InterpretationService#interpretWorld}, which mutates the per-world
+ * {@link com.utdmod.interpretation.BehaviorSelector} persistence counter, writes to the
+ * {@code LATEST} static cache, and calls {@code ExperimentLogger.logInterpretationSnapshot}.
+ * Observation must not advance intent-persistence state, trigger logging, or change any
+ * production state.
+ *
+ * <p>The read-only path derives ecological stress and environmental stability from the already-
+ * computed {@link InterpretationService#get} cache (the last value written by the production
+ * integration tick) rather than by re-running interpretation.  When no cached interpretation
+ * exists for the chunk the semantics fields default to 0.0 — the observation is still valid; it
+ * simply lacks semantic decoration for that tick.
  *
  * <p>Missing telemetry (world absent, chunk unloaded, no substrate state) yields an invalid
  * observation with a reason, never a zero-valued observation and never a silently created chunk
@@ -61,14 +73,15 @@ public final class ServerHarnessObservationSource implements HarnessObservationS
     double erosion = HarnessFieldMetrics.erosion(state, stencil);
     double diffusion = HarnessFieldMetrics.diffusion(state, stencil);
 
+    // A4: read semantic values from the last cached interpretation produced by the production
+    // integration tick.  This is a pure cache read — it does not call interpretWorld, does not
+    // advance BehaviorSelector persistence counters, and does not trigger any logging.
     double stress = 0.0;
     double stability = 0.0;
-    Map<ChunkPos, ChunkInterpretation> interpretations =
-        InterpretationService.interpretWorld(world, List.of(chunk));
-    ChunkInterpretation interpretation = interpretations.get(chunk);
-    if (interpretation != null && interpretation.semantics != null) {
-      stress = interpretation.semantics.ecologicalStress;
-      stability = interpretation.semantics.environmentalStability;
+    ChunkInterpretation cached = InterpretationService.get(world, chunk);
+    if (cached != null && cached.semantics != null) {
+      stress = cached.semantics.ecologicalStress;
+      stability = cached.semantics.environmentalStability;
     }
 
     ChunkTensionData.ChunkState chunkState = data.getChunkState(chunk);

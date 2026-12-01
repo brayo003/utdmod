@@ -29,9 +29,9 @@ as a scalar `double`.
 
 ## What replaced it?
 
-The current system is a 4-variable substrate field per chunk:
+The current system is a six-quantity substrate field per chunk:
 
-- **State:** activation (A), memory (M), field depth (D), baseline (B) per `SubstrateState`
+- **State:** activation (A), memory (M), transport, field depth (D), baseline (B), structural resistance (S) per `SubstrateState`
 - **Update:** `FieldDerivative.computeUnified()` — a coupled nonlinear Euler step
 - **Tension:** derived metric T(x) = `SubstrateObservationModel.computeLocalTension()` — not stored
 - **Global:** spatial mean of T(x) recomputed from loaded chunks each tick by `TensionManager.recompute()`

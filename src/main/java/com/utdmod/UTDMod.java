@@ -4,6 +4,7 @@ import com.utdmod.command.ExperimentCommands;
 import com.utdmod.command.ResearchBotCommands;
 import com.utdmod.command.ResearchCommands;
 import com.utdmod.config.UTDConfig;
+import com.utdmod.core.RegionManager;
 import com.utdmod.core.TensionServerTick;
 import com.utdmod.ecology.RegionEcologyManager;
 import com.utdmod.ecology.TensionSpawnEcology;
@@ -11,6 +12,8 @@ import com.utdmod.event.TensionEvents;
 import com.utdmod.event.TensionMobHooks;
 import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.field.FieldActuatorRegistry;
+import com.utdmod.mob.MobConditioningConfig;
+import com.utdmod.mob.MobConditioningService;
 import com.utdmod.network.DebugSpikeTensionPacket;
 import com.utdmod.network.ExperimentClientReportPacket;
 import com.utdmod.network.ResearchAgentRegisterPacket;
@@ -25,6 +28,8 @@ import com.utdmod.registry.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -64,6 +69,10 @@ public class UTDMod implements ModInitializer {
         com.utdmod.command.HarnessCommands.register();
         com.utdmod.command.HeadlessTestCommands.register();
         com.utdmod.command.ServerConsoleTestCommands.register();
+        // Optional companion integrations (JustQuests, Scriptor, Jade). Companion-free entry point:
+        // it loads each isolated integration class reflectively only when the mod is present, so
+        // this entrypoint never statically references an optional dependency.
+        com.utdmod.integration.IntegrationManager.registerOptionalIntegrations();
         // AutoMiningValidator disabled - bypasses PlayerBlockBreakEvents.AFTER and substrate path
         // com.utdmod.validation.AutoMiningValidator.register();
         ExperimentClientReportPacket.registerServer();
@@ -76,20 +85,81 @@ public class UTDMod implements ModInitializer {
             ResearchClientAgentManager.onPlayerDisconnect(handler.player);
             com.utdmod.experiment.harness.HarnessInterventionRegistry.onPlayerDisconnect(
                 handler.player.getUuid());
+            // Clear cached position so a reconnecting player does not produce a false
+            // movement impulse on their first tick (stale position → large dx/dy/dz).
+            TensionServerTick.clearPlayerPosition(handler.player.getUuid());
+            // Clear any pending action-bar messages so stale UUIDs don't accumulate.
+            com.utdmod.core.ActionBarQueue.onPlayerDisconnect(handler.player.getUuid());
         });
-        // Independent ecology/supplemental spawn systems are disabled in the deterministic substrate validation path.
-        // TensionSpawnEcology.register();
-        // RegionEcologyManager.register();
-
+        // Independent ecology and contextual-spawn systems. Registered after TensionServerTick so
+        // the substrate has been integrated and RegionManager refreshed in the same server tick
+        // before succession steps. RegionEcologyManager.register() is idempotent.
         UseCrystalPacket.registerReceiver();
         DebugSpikeTensionPacket.registerServerReceiver();
 
         FieldActuatorRegistry.initialize();
+        // Per-entity conditioning latch cleanup (ENTITY_UNLOAD) + server-stop reset. Registered
+        // here so it is guaranteed present before the first substrate tick can condition a mob.
+        MobConditioningService.registerLifecycle();
         TensionServerTick.register();
+        TensionSpawnEcology.register();
+        RegionEcologyManager.register();
         com.utdmod.experiment.harness.ExperimentHarnessManager.register();
+        ServerChunkEvents.CHUNK_LOAD.register((world, chunk) ->
+            com.utdmod.tension.ChunkTensionData.getServerState(world)
+                .onChunkLoaded(chunk.getPos(), world));
+        ServerChunkEvents.CHUNK_UNLOAD.register((world, chunk) ->
+            com.utdmod.tension.ChunkTensionData.getServerState(world)
+                .onChunkUnloaded(chunk.getPos()));
+        ServerLifecycleEvents.SERVER_STARTED.register(server ->
+            // The public source registry is cleared on stop; re-assert every integration source so
+            // the integration-layer and public-registry views of allowed sources never diverge
+            // across a same-JVM world reload.
+            com.utdmod.integration.IntegrationSourceRegistry.resyncPublicRegistry());
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             ExperimentLogger.logRunEnd(server, TensionServerTick.getTickCounter(), "server_stop");
+            // Discard any in-flight bounded region-discovery slice before the world set is torn
+            // down, so a partially-built graph cannot survive into a later same-JVM server.
+            RegionManager.abortPendingRegionBuild();
+            // Capture the exact final regional identity/age/history before vanilla saves worlds.
+            RegionManager.persistNow(server);
             com.utdmod.replay.SemanticTelemetry.flushAndClosePersist();
+            // Close the causal-attribution session gracefully so session.json records a clean stop.
+            if (UTDConfig.causalTelemetryEnabled && UTDConfig.causalTelemetryPersist) {
+                com.utdmod.experiment.CausalMutationTelemetry.getInstance().close(true);
+            }
+            com.utdmod.core.TensionManager.resetMetrics();
+            // Drop companion region-change listeners so the static list cannot leak across a
+            // server restart within the same JVM.
+            com.utdmod.api.UTDEnvironmentApi.clearListeners();
+            // Drop UTDEventProvider subscriptions for the same reason.
+            com.utdmod.api.UTDEventProvider.clearSubscriptions();
+            // Drop the public actuation provider's recorded-outcome history for the same reason.
+            com.utdmod.api.UTDActuationProvider.clearOutcomes();
+            // Clear source registry rate-limit state on server stop.
+            com.utdmod.api.SubstrateSourceRegistry.clearAll();
+        });
+        // Reinitialize the experiment logger whenever a world is loaded.  This handles the
+        // dual-world-in-one-JVM pattern (e.g. implement → inna) where SERVER_STOPPING never
+        // fires between worlds, leaving the previous session's closed BufferedWriter in place
+        // and causing a cascade of "Stream closed" IOExceptions for the entire next session.
+        ServerWorldEvents.LOAD.register((server, world) -> {
+            // Only reinitialize on the overworld load to avoid duplicate inits for nether/end.
+            if (world.getRegistryKey().equals(net.minecraft.world.World.OVERWORLD)) {
+                ExperimentLogger.reinitializeForWorldLoad(server);
+                com.utdmod.core.ActionBarQueue.clear();
+                // Open the causal-attribution session once per loaded world. The causal telemetry
+                // store is inert (dir == null) until beginSession runs, so this is the gate that
+                // makes causal mutation records actually persist at runtime.
+                if (UTDConfig.causalTelemetryEnabled && UTDConfig.causalTelemetryPersist
+                    && com.utdmod.experiment.CausalMutationTelemetry.getInstance().sessionDir() == null) {
+                    String experimentId = UTDConfig.causalExperimentId;
+                    String session = com.utdmod.experiment.CausalMutationTelemetry.getInstance()
+                        .beginSession(experimentId == null ? "" : experimentId);
+                    LOGGER.info("[UTDMod] Causal mutation telemetry session opened: {} (experimentId={})",
+                        session, experimentId);
+                }
+            }
         });
 
         System.out.println("[UTDMod] Mod initialized!");
@@ -105,6 +175,13 @@ public class UTDMod implements ModInitializer {
                     props.getProperty("semantic_telemetry_enabled", "false"));
                 UTDConfig.semanticTelemetryPersist = Boolean.parseBoolean(
                     props.getProperty("semantic_telemetry_persist", "false"));
+                UTDConfig.causalTelemetryEnabled = Boolean.parseBoolean(
+                    props.getProperty("causal_telemetry_enabled", "false"));
+                UTDConfig.causalTelemetryPersist = Boolean.parseBoolean(
+                    props.getProperty("causal_telemetry_persist", "false"));
+                UTDConfig.causalExperimentId = props.getProperty("causal_experiment_id", "");
+                MobConditioningConfig.load(props);
+                com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             }
         } catch (IOException e) {
             LOGGER.warn("[UTDMod] Failed to load config: " + e.getMessage());

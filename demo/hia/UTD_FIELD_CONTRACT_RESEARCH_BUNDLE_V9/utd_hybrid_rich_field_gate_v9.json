@@ -1,0 +1,250 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "single_event_bounded_and_negligible_history",
+      "passed": true
+    },
+    {
+      "name": "sparse_events_no_memory_but_depth_accumulates",
+      "passed": true
+    },
+    {
+      "name": "corridor_throughput_contributes_to_depth",
+      "passed": true
+    },
+    {
+      "name": "sustained_activation_forms_memory",
+      "passed": true
+    },
+    {
+      "name": "memory_depth_without_current_A_only_recovers_toward_neutral",
+      "passed": true
+    },
+    {
+      "name": "sharp_burst_damage_exceeds_distributed_small_pulses",
+      "passed": true
+    },
+    {
+      "name": "stable_plateau_can_form_resistance",
+      "passed": true
+    },
+    {
+      "name": "equal_aggregate_vectors_remain_distinguishable",
+      "passed": true
+    },
+    {
+      "name": "pairwise_transport_conservative",
+      "passed": true
+    },
+    {
+      "name": "all_six_aspects_present_and_bounded",
+      "passed": true
+    }
+  ],
+  "details": [
+    {
+      "test": "single_event",
+      "A_1h": 1.3707723408403264e-26,
+      "M_1h": 0.0,
+      "D_1h": 0.00013509007128904315
+    },
+    {
+      "test": "sparse_mining_3h",
+      "M": 0.001105362607719066,
+      "D": 0.12905734385393,
+      "aspect_industrial": 0.03485683301784087
+    },
+    {
+      "test": "corridor_3h",
+      "D_center_no_direct_events": 0.1498114593507183,
+      "D_edge_source": 0.16262791901783852
+    },
+    {
+      "test": "sustained_industry_10m",
+      "M": 0.7056074962152505,
+      "A": 0.29278204553642195
+    },
+    {
+      "test": "S_no_A_1h",
+      "S_before": 0.3,
+      "S_after": 0.3307043081902565,
+      "A": 0.0,
+      "M": 0.010310999470255558,
+      "D": 0.6095925822969577
+    },
+    {
+      "test": "equal_total_impulse_proxy",
+      "S_after_single_sharp": 0.48592325,
+      "S_after_8_small": 0.5
+    },
+    {
+      "test": "stable_plateau_3h",
+      "S": 0.7009761851011403,
+      "M": 1.1048243749572182,
+      "D": 0.20153742050641982,
+      "A": 0.25584491941728277
+    },
+    {
+      "test": "equal_aggregate_aspect_vectors",
+      "sum_a": 0.65,
+      "sum_b": 0.65,
+      "dominant_a": "industrial",
+      "dominant_b": "arcane"
+    },
+    {
+      "test": "transport_conservation",
+      "sum_error": 0.0,
+      "net_sum": 0.0
+    },
+    {
+      "test": "aspect_channels",
+      "channels": [
+        "industrial",
+        "thermal",
+        "arcane",
+        "entropic",
+        "biological",
+        "hydrological"
+      ],
+      "count": 6
+    }
+  ],
+  "scenario_summaries": [
+    {
+      "scenario": "single_mining",
+      "duration_s": 3600,
+      "center_A": 1.3707723408403264e-26,
+      "center_M": 0.0,
+      "center_D": 0.00013509007128904315,
+      "center_S": 0.5,
+      "center_B": 2.0503310187540147e-05,
+      "center_modal_dominant": "industrial",
+      "center_provenance_events": 1,
+      "max_A": 1.3707788826881186e-26,
+      "max_M": 0.0,
+      "max_D": 0.00013509007128904315,
+      "min_S": 0.5,
+      "max_S": 0.5
+    },
+    {
+      "scenario": "sparse_mining",
+      "duration_s": 10800,
+      "center_A": 0.14875308430353035,
+      "center_M": 0.001105362607719066,
+      "center_D": 0.12905734385393,
+      "center_S": 0.5102754807820724,
+      "center_B": 0.06504076106700037,
+      "center_modal_dominant": "industrial",
+      "center_provenance_events": 5400,
+      "max_A": 0.14875308430353035,
+      "max_M": 0.001105362607719066,
+      "max_D": 0.12905734385393,
+      "min_S": 0.5,
+      "max_S": 0.5102754807820724
+    },
+    {
+      "scenario": "corridor",
+      "duration_s": 10800,
+      "center_A": 0.13893674488503405,
+      "center_M": 0.14204404243199967,
+      "center_D": 0.1498114593507183,
+      "center_S": 0.5659552083702346,
+      "center_B": 0.11054555931597251,
+      "center_modal_dominant": "industrial",
+      "center_provenance_events": 0,
+      "max_A": 0.14999597110498789,
+      "max_M": 0.6886723187919096,
+      "max_D": 0.16262791901783852,
+      "min_S": 0.5194919801841552,
+      "max_S": 0.6192823116340943
+    },
+    {
+      "scenario": "sustained_industry",
+      "duration_s": 600,
+      "center_A": 0.29278204553642195,
+      "center_M": 0.7056074962152505,
+      "center_D": 0.010539756291968539,
+      "center_S": 0.5,
+      "center_B": 0.0058250494231223676,
+      "center_modal_dominant": "none",
+      "center_provenance_events": 0,
+      "max_A": 0.29278204553642195,
+      "max_M": 0.7056074962152505,
+      "max_D": 0.010539756291968539,
+      "min_S": 0.5,
+      "max_S": 0.5
+    },
+    {
+      "scenario": "sharp_magic_burst",
+      "duration_s": 3600,
+      "center_A": 2.7719353941086994e-26,
+      "center_M": 0.0,
+      "center_D": 0.0002200375779061546,
+      "center_S": 0.48808378267485736,
+      "center_B": 4.861519109185426e-05,
+      "center_modal_dominant": "arcane",
+      "center_provenance_events": 1,
+      "max_A": 2.7719547195639775e-26,
+      "max_M": 0.0,
+      "max_D": 0.0002200375779061546,
+      "min_S": 0.48808378267485736,
+      "max_S": 0.5
+    },
+    {
+      "scenario": "repeated_bursts",
+      "duration_s": 600,
+      "center_A": 1.3306771918318849e-05,
+      "center_M": 0.12162405112695227,
+      "center_D": 0.0031834092034177084,
+      "center_S": 0.012245140069030143,
+      "center_B": 0.0024954428979404365,
+      "center_modal_dominant": "arcane",
+      "center_provenance_events": 60,
+      "max_A": 1.3334016446978587e-05,
+      "max_M": 0.12162405112695227,
+      "max_D": 0.0031834092034177084,
+      "min_S": 0.012245140069030143,
+      "max_S": 0.5
+    },
+    {
+      "scenario": "stable_plateau",
+      "duration_s": 10800,
+      "center_A": 0.25584491941728277,
+      "center_M": 1.1048243749572182,
+      "center_D": 0.20153742050641982,
+      "center_S": 0.7009761851011403,
+      "center_B": 0.18710237751039785,
+      "center_modal_dominant": "none",
+      "center_provenance_events": 0,
+      "max_A": 0.25584491941728277,
+      "max_M": 1.1048243749572182,
+      "max_D": 0.20153742050641982,
+      "min_S": 0.5844479618349879,
+      "max_S": 0.7009761851011403
+    },
+    {
+      "scenario": "mixed_hybrid",
+      "duration_s": 1800,
+      "center_A": 0.4384000631577375,
+      "center_M": 1.268702740727537,
+      "center_D": 0.04396210184494417,
+      "center_S": 0.0,
+      "center_B": 0.032692798104221515,
+      "center_modal_dominant": "industrial",
+      "center_provenance_events": 1800,
+      "max_A": 0.4384000631577375,
+      "max_M": 1.268702740727537,
+      "max_D": 0.04396210184494417,
+      "min_S": 0.0,
+      "max_S": 0.5
+    }
+  ],
+  "limits": [
+    "Research model only; not production Java/Fabric.",
+    "Parameters are provisional and not gameplay-calibrated.",
+    "Spatial tests use a 5x5 grid, not Minecraft chunk lifecycle or unloaded-chunk behavior.",
+    "The aspect taxonomy and event weights are illustrative.",
+    "The in-memory provenance map is bounded but not persisted."
+  ]
+}

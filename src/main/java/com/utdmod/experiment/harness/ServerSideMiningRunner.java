@@ -4,8 +4,10 @@ import com.utdmod.research.PerturbationType;
 import com.utdmod.research.ResearchPerturbationBridge;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
+import net.minecraft.registry.Registries;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 
@@ -152,19 +154,21 @@ public final class ServerSideMiningRunner implements HarnessInterventionRunner {
 
     private Block parseBlockId(String blockId) {
         if (blockId == null || blockId.isBlank()) return Blocks.STONE;
-        try {
-            // Simple mapping for common blocks
-            return switch (blockId.replace("minecraft:", "")) {
-                case "stone" -> Blocks.STONE;
-                case "deepslate" -> Blocks.DEEPSLATE;
-                case "coal_ore" -> Blocks.COAL_ORE;
-                case "iron_ore" -> Blocks.IRON_ORE;
-                case "gold_ore" -> Blocks.GOLD_ORE;
-                case "diamond_ore" -> Blocks.DIAMOND_ORE;
-                default -> Blocks.STONE;
-            };
-        } catch (Exception e) {
-            return Blocks.STONE;
+        // Diagnostic runner: resolve any registered block id so cross-dimension validation
+        // (netherrack, end_stone, …) exercises the production perturbation path instead of
+        // silently falling back to stone. Unknown ids fall back to stone, preserving prior
+        // behaviour for malformed input.
+        String normalized = blockId.trim();
+        if (!normalized.contains(":")) {
+            normalized = "minecraft:" + normalized;
         }
+        Identifier identifier = Identifier.tryParse(normalized);
+        if (identifier != null) {
+            Block resolved = Registries.BLOCK.get(identifier);
+            if (resolved != Blocks.AIR) {
+                return resolved;
+            }
+        }
+        return Blocks.STONE;
     }
 }

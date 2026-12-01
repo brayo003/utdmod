@@ -5,9 +5,7 @@ import com.utdmod.entity.TensionWraithEntity;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.MobEntityRenderer;
 import net.minecraft.util.Identifier;
-import com.utdmod.client.model.TensionWraithModel; // Placeholder for the model we will create next
-
-// NOTE: The Model Class (TensionWraithModel) is currently missing and will cause a compiler error until defined.
+import com.utdmod.client.model.TensionWraithModel;
 
 public class TensionWraithRenderer extends MobEntityRenderer<TensionWraithEntity, TensionWraithModel> {
 

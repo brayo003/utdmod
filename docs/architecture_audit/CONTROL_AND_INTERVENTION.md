@@ -620,4 +620,4 @@ The design ensures **agency without trivialization**: players matter, but the wo
 
 ---
 
-**See also**: DYNAMICS_AND_STABILITY.md for equilibrium analysis, SYSTEM_OVERVIEW.md for intervention mechanics overview.
+**See also**: `../archive/DYNAMICS_AND_STABILITY.md` for equilibrium analysis (pre-refactor, historical), SYSTEM_OVERVIEW.md for intervention mechanics overview.

@@ -39,7 +39,7 @@ Each active chunk stores a coupled, continuously integrated dynamical field.
 | **Transport** | Inter-chunk flux moved by the spatial stencil. |
 | **Field Depth (D)** | Long-term structural consolidation of disturbance. |
 | **Baseline (B)** | Slowly adapting equilibrium state. |
-| **Structural Resistance (S)** | Stability accumulated under sustained calm; resists further change. |
+| **Structural Resistance (S)** | Organisation-dependent field consolidation. Grows when both Memory and Depth are elevated, gated by stability and coherence conditions; damaged by large discrete impulses and burst-rate excess; recenters toward a neutral value. Not a calmness variable — an undisturbed chunk holds the neutral value, not an elevated one. |
 
 State is integrated every five server ticks using nonlinear activation dynamics, thresholded memory formation, logistic saturation, depth/saturation ledgers, spatial transport, diffusion/anti-diffusion sharpening, structural-resistance formation, and adaptive baseline evolution. History auxiliaries (memory-qualification timer, stability timer, activation/flow exposure) are persisted with the chunk.
 
@@ -73,7 +73,8 @@ Perturbation Injection
         │
         ▼
 Substrate Integration
-A, M, transport, D, B, S
+A, M, D, B, S (5 evolving variables)
++ transport (inter-chunk flux)
         │
         ▼
 Interpretation Layer
@@ -110,7 +111,7 @@ The server is authoritative. Clients never simulate the substrate; they render s
 
 ## Simulation
 
-- Persistent six-quantity substrate (A, M, transport, D, B, S) plus capacity
+- Persistent five-variable substrate (A, M, D, B, S) plus inter-chunk transport and capacity
 - Coupled nonlinear field integration on a fixed 5-tick cadence
 - Inter-chunk transport with a bounded spatial stencil
 - Region reconstruction and chunk classification
@@ -164,8 +165,8 @@ The complete analysis is available in:
 
 Measured results include:
 
-- **Bistability.** Small perturbations decay naturally, while sufficiently large perturbations move the substrate into a distinct stable attractor.
-- **Hysteresis.** After 25,786 ticks of zero external input following a large perturbation run, the field remained in the non-trivial attractor rather than returning to baseline.
+- **Persistent post-perturbation dynamics.** Small perturbations decay; sufficiently large perturbations drive the substrate into a non-trivial state that sustains itself over 25,786 ticks of zero further input. Whether this constitutes a second stable attractor (bistability) or a very long transient cannot be determined from the current data — memory was still slowly increasing at the end of the relaxation window.
+- **Non-return to baseline.** After 25,786 ticks of zero external input following a large perturbation run, activation, memory, and depth remained well above their original values. The system did not return to baseline. Whether this is genuine hysteresis or slow relaxation through a long transient requires a controlled reverse sweep to distinguish.
 - **Autonomous organisation.** Transport variability decreased from 0.73 during externally driven activity to 0.045 during relaxation, indicating self-organised internal dynamics.
 - **Stable spatial topology.** Four regions persisted throughout the relaxation experiment with no births, merges, splits, or deletions.
 - **Temporal scale hierarchy.** Activation evolves over ticks, memory over hundreds of ticks, and depth over thousands of ticks.
@@ -245,6 +246,12 @@ Run the test suite:
 
 # Current Status
 
+**v1.3.1-phase9.1 release-closure candidate.** See [`CHANGELOG.md`](CHANGELOG.md) and the
+[`docs/release/`](docs/release/README.md) documentation set for installation, configuration,
+commands, API, gameplay, limitations and performance measurement. The Phase 9 baseline
+(`utdmod-1.3.jar`) and its evidence under
+`simulation_lab/reference/phase9_release_hardening/` are preserved unchanged.
+
 The substrate architecture is implemented and operational, with a live telemetry/replay pipeline
 and a field-driven actuator layer.
 
@@ -281,7 +288,7 @@ Reviewing equations, analysing parameter space, and evaluating emergent behaviou
 
 **Artificial life and complex systems researchers**
 
-Studying bistability, hysteresis, spatial self-organisation, and persistent memory.
+Studying potential bistability and hysteresis (not yet confirmed — open questions requiring further experiments), spatial self-organisation, and persistent memory.
 
 **Engine programmers**
 

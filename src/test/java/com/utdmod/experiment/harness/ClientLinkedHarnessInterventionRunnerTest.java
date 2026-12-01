@@ -159,7 +159,7 @@ class ClientLinkedHarnessInterventionRunnerTest {
     String id = transport.started.get(0);
     report(transport, id, HarnessInterventionState.RUNNING);
 
-    // Only two qualifying removals actually changed the world.
+    // Only two qualifying removals actually changed the world (requested was 64).
     InterventionBlockLedger.record(transport.target, "minecraft:stone", 1, 60, 1);
     InterventionBlockLedger.record(transport.target, "minecraft:stone", 2, 60, 1);
     // A non-matching block must not be counted.
@@ -167,15 +167,19 @@ class ClientLinkedHarnessInterventionRunnerTest {
     report(transport, id, HarnessInterventionState.COMPLETED);
 
     HarnessInterventionOutcome outcome = runner.poll(200);
-    assertEquals(HarnessInterventionOutcome.Status.COMPLETED, outcome.status);
+    // A2-remediation: 2 removals < 64 requested → FAILED, not COMPLETED.
+    // Partial completion must not be classified as success.
+    assertEquals(HarnessInterventionOutcome.Status.FAILED, outcome.status,
+        "2 observed removals out of 64 requested must not be classified as COMPLETED");
     assertTrue(outcome.executed);
-    assertTrue(outcome.countsAvailable, "server-observed counts are available");
-    assertEquals(2, outcome.blocksMined, "must use measured removals, not the requested 64");
+    assertTrue(outcome.countsAvailable, "server-observed counts are available even on partial completion");
+    assertEquals(2, outcome.blocksMined, "partial count must be preserved for evidence");
     assertEquals(2, outcome.affectedCoordinates.size());
     Map<String, Object> verification = outcome.verification;
     assertEquals(2, verification.get("blocks_removed"));
     assertEquals(64, verification.get("requested_block_count"));
-    assertEquals(Boolean.TRUE, verification.get("verified"));
+    // verified=false: observed count did not meet requested count
+    assertEquals(Boolean.FALSE, verification.get("verified"));
     assertEquals(id, outcome.interventionId);
   }
 
@@ -323,8 +327,12 @@ class ClientLinkedHarnessInterventionRunnerTest {
     assertFalse(accepted);
 
     HarnessInterventionOutcome outcome = runner.poll(200);
-    assertEquals(HarnessInterventionOutcome.Status.COMPLETED, outcome.status);
-    assertEquals(1, outcome.blocksMined);
+    // A2-remediation: 1 removal < 64 requested → FAILED.
+    // The stale report must not corrupt the outcome (that invariant is unchanged).
+    assertEquals(HarnessInterventionOutcome.Status.FAILED, outcome.status,
+        "1 observed removal out of 64 requested must be classified as FAILED, not COMPLETED");
+    assertEquals(1, outcome.blocksMined,
+        "the single observed removal must still be preserved in the outcome");
   }
 
   @Test

@@ -57,7 +57,8 @@ public final class ResearchObserver {
                 if (!world.isChunkLoaded(pos.x, pos.z)) continue;
                 double tension = ChunkTensionManager.getLocalTension(world, pos);
                 ChunkTensionData.ChunkState state = data.getChunkState(pos);
-                SubstrateState substrateState = data.getOrCreateSubstrateState(pos);
+                SubstrateState substrateState = data.getSubstrateState(pos);
+                if (substrateState == null) continue;
                 Region region = RegionManager.getRegionForChunk(world, pos);
                 int regionId = region != null ? region.getId() : 0;
                 double memory = substrateState.getMemory();

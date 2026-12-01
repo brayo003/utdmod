@@ -70,8 +70,35 @@ public final class ChunkTensionManager {
         return new AppliedImpulse(baseAmount, multiplier, applied);
     }
 
+    /**
+     * Forestry perturbation: felling a tree injects a substrate impulse at the center chunk and
+     * a weaker pulse to its four cardinal neighbours.
+     *
+     * <p><b>Parameter values (v1.4 calibration):</b>
+     * <ul>
+     *   <li>matureTree=true  → 0.025 (up from 0.0085)</li>
+     *   <li>matureTree=false → 0.015 (up from 0.0055)</li>
+     * </ul>
+     *
+     * <p><b>Rationale:</b> At the previous values (0.0085/0.0055), 500 rapid tree cuts produced
+     * T≈0.033, far below even the new CHUNK_REGION_FORMATION_THRESHOLD (0.02) and completely
+     * unable to form a region.  With the updated values, ~30–50 concentrated tree cuts produce
+     * peak T ≈ 0.02–0.04, allowing a region to form at the 0.02 threshold.  The GROWING ecology
+     * policy then becomes reachable from forestry alone, while STRAINED ecology (T ≥ 0.35) still
+     * requires sustained combined-mechanic pressure.
+     *
+     * <p><b>Scale comparison:</b> A single diamond block mined injects 0.11; one felled mature
+     * tree at 0.025 is ~23 % of that impulse, which is consistent with the relative physical
+     * disruption.
+     *
+     * <p><b>Side-effects on mining:</b> Negligible.  Mining impulses (0.078–0.11) are 3–4 × the
+     * forestry impulse, so a forestry-only substrate state cannot trigger ore crystallisation on
+     * its own (would need T·MP > 0.05 purely from activation, which requires A > 0.20).
+     *
+     * <p>Change logged in: INTEGRATED_MECHANICS_READINESS/PARAMETER_CHANGE_REGISTER.md
+     */
     public static AppliedImpulse addForestryTension(ServerWorld world, ChunkPos pos, boolean matureTree) {
-        double baseAmount = matureTree ? 0.0085 : 0.0055;
+        double baseAmount = matureTree ? 0.025 : 0.015;
         ChunkTensionData data = ChunkTensionData.getServerState(world);
         data.addInstantaneousImpulse(pos, baseAmount);
         // Spread weaker impulse to cardinal neighbors

@@ -1,0 +1,2746 @@
+  UTD Source Audit, Companion-Mod Capability Assessment, and API Architecture Proposal
+  
+  Preliminary verification
+  
+  ┌────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Item               │ Value                                                                                              │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Repository root    │ /home/lenovo/Git/new_world                                                                         │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Branch             │ main                                                                                               │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Commit             │ 6a997755b235b5bd84590bc8d583b8cd8560973e                                                           │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Initial git status │ ~160 pre-existing modifications, deletions, and untracked files. None were caused by this session. │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ demo/slim/bblob    │ Present, 12 187 bytes, 2026-11-19                                                                  │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ demo/slim/usff     │ Present, 39 439 bytes, 2026-11-19                                                                  │
+  ├────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Companion mod JARs │ All five present in assets/                                                                        │
+  └────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────┘
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  demo/slim/bblob and demo/slim/usff — what they are
+  
+  Both files are plain-text working documents, not compiled artifacts. They appear to be an evolving internal design record for the UTD external API, produced over multiple working sessions.
+  
+  bblob (12 KB) is a blueprint document titled "UTD integration blueprint — capability exposure and actuator architecture". It was written after reviewing six previous audit reports
+  (04_UTD_CAPABILITY_INVENTORY.md through 10_IMPLEMENTATION_AND_INTEGRATION_ROADMAP.md). Its key contributions:
+  
+  - Establishes the central design principle: a general-purpose UTD API with capability discovery, not an interface built to match the four companion mods.
+  - Identifies that the existing UTDEnvironmentApi (v1) is a functional but narrow starting point.
+  - Catalogues seven internal implementation objects whose state should be exposed through the API: ChunkInterpretation, SubstrateSemantics, ModalSemantics, ModalState, SpatialStencil,
+  LocalEcologyState, and SuccessionState.
+  - Confirms a concrete defect: SubstrateEvent.burstMagnitude is validated but never applied by SubstrateEventSink.
+  - Identifies a performance defect: UTDEnvironmentApi.historyFor() calls RegionEcologyManager.snapshotForPersistence(), which copies the full ecology map to retrieve a single region's
+  history.
+  - Identifies an event-ordering defect in RegionManager.refresh(): listeners are notified before the new region list is published, so a listener calling snapshot() immediately observes
+  stale state.
+  - Lists additional capability families beyond the substrate: research observation, perturbation recording, aspect contribution mapping, semantic replay, offline field replay, and session
+  provenance.
+  - Proposes the three-interface architecture: UTDStateProvider, UTDEventProvider, UTDActuationProvider.
+  - Argues that adapters for the four companion mods should be separate compatibility modules, not modifications to UTD core.
+  
+  usff (39 KB) is a more detailed second-pass document. It revisits the same architecture after a deeper source inspection and adds:
+  
+  - Precise field lists for EnvironmentalState (seven stored variables: pioneer, grass, shrub, tree, nutrients, litter, habitat complexity) and SuccessionState (stage, degradation progress,
+  recovery progress, ground disturbance, vegetation condition, regeneration potential, ecological stability, soil maturity).
+  - The confirmed EcologicalEndogenousCoupling equations: E_memory = 0.60L + 0.40S_m and E_depth = 0.65S_m + 0.35·min(1, V + 0.5H). Memory and Depth receive endogenous ecological forcing;
+  Activation, Baseline, and Structural Resistance do not.
+  - A complete inventory of SubstrateSemantics outputs (26 fields including ecological stress, migration pressure, corridor strength, territorial pressure, prosperity potential,
+  exploration/conflict/settlement/trade/expansion/collapse tendencies, and spatial transport biases).
+  - Proposed Java interface signatures for all three providers and their supporting DTOs.
+  - Detailed validation deficiency table for SubstrateEventSink: dimension not checked, game time not validated, no source registration, no rate limit, no deduplication, no server-thread
+  enforcement, burstMagnitude not applied.
+  - A proposed package structure com.utdmod.api.integration with ~40 types.
+  - Per-companion-mod integration responsibility table.
+  
+  Both files are design documentation in progress, not final specifications. They correctly identify the actual source defects I verified independently below.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  REPORT A — Local UTD Source Audit
+  
+  A.1 Repository identity and project structure
+  
+  Fabric mod id: utdmod — Minecraft 1.20.4, Fabric Loader ≥0.15.10, Fabric API *, Java 17.
+  
+  Entrypoints:
+  
+  - Server: com.utdmod.UTDMod (implements ModInitializer)
+  - Client: com.utdmod.client.UTDModClient
+  
+  Single mixin: SpawnHelperMixin — injects @At("HEAD") and @At("TAIL") into SpawnHelper.spawnEntitiesInChunk(...) to push/pop a TensionSpawnEcology context. This is the only mixin in the
+  entire mod.
+  
+  Package inventory (source-confirmed):
+  
+  ┌────────────────────────────────┬─────────────────────────────────────────────────────┬──────────────────────────────┐
+  │ Package                        │ Role                                                │ Status                       │
+  ├────────────────────────────────┼─────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod                     │ Entrypoint, initialization                             │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.api                 │ Public API surface                                     │ Partial — 4 files            │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.api.example         │ Example adapter                                        │ Unregistered demo            │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.tension             │ Substrate state, integration, parameters               │ Active core                  │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.core                │ Region management, server tick, persistence            │ Active core                  │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.interpretation      │ Semantic derivation, gameplay intent                   │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.ecology             │ Local ecology, succession, spatial ecology             │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.environment         │ AWE environmental state and processes                  │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.coupling            │ Endogenous ecological-to-substrate forcing             │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.field               │ Field actuators and registry                           │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.mob                 │ Mob conditioning engine and service                    │ Present, disabled by default │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.event               │ Server-side event wiring                               │ Active                       │
+  ├────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.research            │ Perturbation bridge, aspect contributions, observer    │ Active (server-only)         │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.research.player                                   │ Research bot player controller                         │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.research.agent                                    │ Remote research agent protocol                         │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.research.experiment                               │ Named experiment types                                 │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.experiment                                        │ Experiment logger and telemetry                        │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.experiment.harness                                │ Automated intervention harness                         │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.replay                                            │ Semantic telemetry, offline replay, behavioral metrics │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.provenance                                        │ Session provenance and fingerprinting                  │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.storm                                             │ Storm detection                                        │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.network                                           │ Server↔client sync packets                             │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.command                                           │ Server commands                                        │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.diag                                              │ Tick profiler, invocation profiler                     │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.client                                            │ Client HUD, audio, visuals                             │ Client-only                  │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.ai                                                │ Custom mob AI goals                                    │ Present, partially active    │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.entity                                            │ Custom entities (Wraith, Serpent)                      │ Present                      │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.registry                                          │ Fabric registrations                                   │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.config                                            │ Config loading                                         │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.validation                                        │ AutoMiningValidator                                    │ Present, disabled            │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.mixin                                             │ SpawnHelperMixin only                                  │ Active                       │
+  ├──────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ com.utdmod.signals, com.utdmod.tick, com.utdmod.ritual, etc. │ Legacy stubs                                           │ Mostly stub                  │
+  └──────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────┴──────────────────────────────┘
+  
+  Deleted mixins confirmed by git status: CatEntityPhantomMixin, EndermanEntityMixin, LootTableMixin, PiglinBrainMixin, RaidManagerMixin, VillagerEntityTradeMixin — all removed in current
+  working tree. UTD's own mixin surface is now minimal: one mixin, one injection target.
+  
+  A.2 Architecture and execution flow
+  
+  Initialization order in UTDMod.onInitialize():
+  
+  1. Config load (UTDConfig, MobConditioningConfig).
+  2. Block, block entity, item, item group, entity attribute registrations.
+  3. TensionEvents.registerEvents() — Fabric event listeners for player actions.
+  4. FieldActuatorRegistry.initialize() — registers 8 native actuators.
+  5. MobConditioningService.registerLifecycle() — entity unload/stop cleanup.
+  6. TensionServerTick.register() — primary tick loop via ServerTickEvents.END_SERVER_TICK.
+  7. TensionSpawnEcology.register() — spawn ecology context.
+  8. RegionEcologyManager.register() — ecology manager and endogenous provider installation.
+  9. Various lifecycle hooks for chunk load/unload, server stop, world load.
+  
+  Tick pipeline (every server tick, TensionServerTick.onEndServerTick()):
+  
+  - Player activity sampling (movement, mining, combat detection).
+  - ResearchPerturbationBridge — maps player actions to substrate impulses via AspectContributionTable.
+  - ChunkTensionData.integrate() — 5-tick cadence substrate integration (A, M, D, B, S + transport).
+  - RegionManager.refresh() — region reconstruction every 200 ticks.
+  - InterpretationService — derives ChunkInterpretation per loaded chunk.
+  - FieldActuatorRegistry.actuateAll() — iterates all loaded chunks, dispatches 8 actuators.
+  - TensionManager global metrics update.
+  - TensionSyncPacket → client sync.
+  
+  A.3 Existing API inventory
+  
+  com.utdmod.api.UTDEnvironmentApi (source file confirmed, 7 787 bytes, 2026-11-16):
+  
+  - API_VERSION = 1 (static int, public)
+  - snapshot(ServerWorld, ChunkPos) → EnvironmentSnapshot — read-only, never force-loads, server-thread only
+  - EnvironmentSnapshot — Java record with 22 fields: availability, world, chunkX/Z, localTension, activation, memory, fieldDepth, transport, structuralResistance, traversalExposure,
+  regionIdentity, regionState, regionAge, regionMaturity, regionChunks, plus six RegionHistory counters
+  - Availability enum: AVAILABLE, NO_REGION, CHUNK_UNLOADED, UNAVAILABLE
+  - registerRegionChangeListener(RegionChangeListener) → Runnable — returns unregister handle
+  - RegionChange record and RegionChangeType enum: CREATED, STATE_CHANGED, DESTROYED, MERGED
+  - notifyRegionChange(RegionChange) — public hook used by RegionManager
+  
+  com.utdmod.api.SubstrateEvent (confirmed):
+  
+  - Immutable data carrier: sourceId, mappingVersion, eventType, dimension, chunk, gameTime, aspectInputs, disturbanceMagnitude, burstMagnitude
+  - Schema version 1, max aspect input 1.0, max disturbance/burst 2.0
+  
+  com.utdmod.api.SubstrateEventValidator (confirmed):
+  
+  - Validates null checks, magnitudes, aspect values, mapping version
+  - 10 RejectReason enum values
+  - Does not validate: dimension identity, game time staleness, source registration, rate, deduplication, server thread
+  
+  com.utdmod.api.SubstrateEventSink (confirmed):
+  
+  - apply(ServerWorld, SubstrateEvent) → ApplyResult
+  - Calls validate(), then applies aspectInputs to ChunkTensionData.addModalContribution() (only when modalEnabled = true)
+  - Applies disturbanceMagnitude via ChunkTensionData.addInstantaneousImpulse()
+  - burstMagnitude is validated but never applied. Confirmed defect.
+  
+  com.utdmod.api.example.CompanionCropGrowthAdapter (confirmed):
+  
+  - Unregistered example, not invoked anywhere in UTD
+  - Demonstrates correct API usage pattern: null-safe, checks Availability, returns neutral on missing data
+  - Consumes only UTDEnvironmentApi.EnvironmentSnapshot — no internal imports
+  
+  A.4 Verified API defects
+  
+  ┌───────────────────────────────────────────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Defect                                                        │ Evidence                                                                                                               │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ burstMagnitude validated, not applied                         │ SubstrateEventSink.apply() lines confirmed — only disturbanceMagnitude passed to addInstantaneousImpulse()             │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Region notification precedes list publication                 │ RegionManager.refresh() — notifyRegionChange() called in notification loop, regions =                                  │
+  │                                                               │ Collections.unmodifiableList(nextRegions) assigned after                                                               │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Missing substrate not distinguished from zero substrate       │ UTDEnvironmentApi.snapshot() line: if (substrate == null) { substrate = new SubstrateState(); } — creates synthetic    │
+  │                                                               │ zero state                                                                                                             │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ historyFor() copies entire ecology map per call               │ Calls RegionEcologyManager.snapshotForPersistence(), which snapshots all regions                                       │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ No dimension validation in sink                               │ SubstrateEventSink.apply() does not check event.dimension against world                                                │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ No server-thread enforcement                                  │ No Thread.currentThread() or Fabric ThreadExecutor.onThread() assertion anywhere in API                                │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Static LISTENERS list leaks across server restarts            │ LISTENERS is a static CopyOnWriteArrayList — not cleared on SERVER_STOPPING                                            │
+  ├───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ChunkTensionData.getSubstrateStatesView() returns mutable map │ Directly exposes the internal Map<ChunkPos, SubstrateState>                                                            │
+  └───────────────────────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+  
+  A.5 State-provider candidates
+  
+  The following exist internally and can be safely exposed as immutable snapshots:
+  
+  Substrate (per chunk): activation, memory, fieldDepth, transport, structuralResistance, baseline — from SubstrateState. Available but only partially exposed (all 6 fields reachable from
+  EnvironmentSnapshot, though baseline is not currently included).
+  
+  Semantic interpretation (per chunk): 26 fields from SubstrateSemantics — normalized activation/memory/deepHistory, resistance, regionalPressure, plus 19 ecological/behavioural semantics.
+  Currently not exposed in API.
+  
+  Modal state (per chunk): aspect signature, dominant/secondary aspects, dominance magnitude, total intensity — from ModalSemantics. Currently not exposed.
+  
+  Regional state: identity, identityId, state, age, maturity, meanTension, maxTension, varianceTension, activeFraction, meanDepth, meanMemory, meanActivation, maxActivation, fracturedChunks,
+  decoupledChunks, stormChunks, centroidX/Z, chunkCount, potential — from Region. All available. Only a subset exposed by current API.
+  
+  Ecological state (per chunk): succession stage, degradation/recovery progress, ground disturbance, vegetation condition, regeneration potential, ecological stability, soil maturity — from
+  SuccessionState. Not exposed.
+  
+  Environmental state (per chunk): pioneer, grass, shrub, tree abundance, nutrients, litter, habitat complexity — from EnvironmentalState. Not exposed.
+  
+  Endogenous coupling: organicMemoryForcing, structuralDepthForcing, provenance — from EndogenousSource. Not exposed.
+  
+  Global metrics: mean/max tension, variance, activeFraction, meanDepth, meanMemory, meanActivation, stormStatus, corruptionLevel — from TensionManager. Not exposed.
+  
+  A.6 Event-provider candidates
+  
+  Currently only RegionChangeListener exists as an external subscription mechanism. The following transitions occur internally but have no external notification:
+  
+  - Chunk state transitions (DORMANT → ACTIVE, etc.) — ChunkTensionData
+  - Substrate disturbance impulses — ChunkTensionData.addInstantaneousImpulse()
+  - Ecological succession stage changes — SuccessionProcess
+  - Environmental initialization completion — EnvironmentalInitializer
+  - Actuator execution outcomes — ExperimentLogger.logActuatorInvocation() (logs only, no event)
+  - Region membership changes — RegionManager.refresh() (fires CREATED/DESTROYED but not membership diff)
+  - Mob conditioning state transitions — MobConditioningEngine (internal state machine, no events)
+  - Research perturbation recordings — PerturbationRecorder (internal)
+  
+  A.7 Actuation candidates
+  
+  Currently supported external inputs:
+  
+  - SubstrateEventSink.apply() — aspect contributions and disturbance impulse (burst: validated, unapplied)
+  
+  Internal-only mechanisms usable as controlled external inputs:
+  
+  - EndogenousCoupling.installProvider() — could allow an external mod to supply an additional endogenous source, but current architecture allows only one provider (replacing it would remove
+  the ecological provider)
+  - FieldActuatorRegistry.register() — currently open (adds to map), but granting external mods actuator registration gives them unrestricted access to ServerWorld per interpreted chunk —
+  unsafe as a general API
+  - ChunkTensionManager.applyImpulse() — bounded impulse, could be a controlled actuation path
+  - RegionEcologyManager.localEcologySnapshot() — read-only access to LocalEcologySnapshot
+  
+  Should remain inaccessible to companion mods:
+  
+  - Direct SubstrateState mutation
+  - EnvironmentalState direct write
+  - SuccessionState direct write
+  - RegionManager lifecycle control
+  - Raw substrate integration parameters
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  REPORT B — Companion-mod capability audit
+  
+  B.1 Mob Awareness 1.0.0
+  
+  Artifact: assets/mobawareness-1.20.4-fabric-1.0.0.jar (396 560 bytes). Extracted directory present.
+  
+  Fabric mod id: mobawareness. Environment: *. Depends: Fabric Loader ≥0.19.3, Minecraft 1.20.4, Java ≥17. No hard dependency on Architectury in fabric.mod.json (uses it via bundled JARs).
+  
+  Mixins (4): LivingEntityMixin, MonsterGoalMixin, PlayerMixin, ServerPlayerGameModeMixin.
+  
+  Architecture: Implements mob awareness (light-based detection, sound-based alerting, player behaviour tracking) through direct mixin injection into vanilla mob AI and player state. The
+  mixins override the vanilla flee/target decision-making and add alertness state to living entities.
+  
+  Public API: None found. The mod has no public Java interface files or service registries. All state is held in entity NBT data or mixin-injected fields.
+  
+  Integration limitation: No external mod can read its alertness or awareness state without mixining into the same vanilla classes. No event bus. No query interface.
+  
+  Conflict risk with UTD: UTD's mob conditioning (MobConditioningService + MobConditioningEngine) is disabled by default (mobConditioningEnabled = false in config). When enabled, both
+  systems modify entity attributes on the same vanilla mob types. Mixin targets do not overlap (Mob Awareness: LivingEntity, UTD's removed mixins; UTD: none on entities), but the AI goal
+  modifications and attribute changes occur to the same entities. The risk is additive escalation in high-tension regions, not a crash.
+  
+  B.2 Nox: Renoxed 2.7.1+1.20.4
+  
+  Artifact: assets/nox-2.7.1+1.20.4.jar (750 303 bytes). Extracted directory present.
+  
+  Fabric mod id: nox. Environment: *. Hard dependency on midnightlib ≥1.4.1, which is absent from assets/. The mod will refuse to load without it.
+  
+  Mixins (65+): Covers nearly every hostile mob class, all major projectile types, EntityMixin, LivingEntityMixin, HostileEntityMixin, MobEntityMixin, ServerPlayerEntityMixin, biome spawn
+  settings.
+  
+  Architecture: Difficulty overhaul. Modifies AI goals, attack rates, targeting ranges, and damage values across all hostile entities. Configuration likely driven by midnightlib-based JSON
+  config.
+  
+  Public API: None found. No external event bus or query interface.
+  
+  Integration limitation: No public extension points. Any integration would require a mixin bridge.
+  
+  Conflict risk with UTD: Nox does not touch SpawnHelper.spawnEntitiesInChunk, so no mixin clash with UTD's spawn ecology hook. Nox's spawn-related work is in SpawnSettings$Builder (biome
+  tables). The main concern is difficulty stacking: Nox-buffed mobs in UTD-conditioned high-tension regions. Missing midnightlib dependency is a hard blocker for running this mod at all.
+  
+  B.3 JustQuests 0.5.3
+  
+  Artifact: assets/JustQuests-fabric-1.20.4-0.5.3.jar (837 921 bytes). Extracted directory present.
+  
+  Fabric mod id: justquests. Environment: *. Depends: Fabric Loader ≥0.16, Minecraft 1.20.4, Java ≥17, Fabric API *. Bundles fabric-permissions-api.
+  
+  Mixins (10): AnimalBreedMixin, AnvilMenuMixin, BlockItemPlaceMixin, FurnaceResultSlotMixin, GrindstoneClickMixin, LivingEntityConsumeMixin, ItemEntityPickupMixin, PlayerAdvancementsMixin,
+  ResultSlotMixin, TamableAnimalMixin — all standard crafting/inventory/progression hooks.
+  
+  Architecture: Lightweight datapack-driven quest system. Quest definitions live in justquests_genv2/ as JSON (templates, rewards, themes, balance, tags). Objectives are evaluated against
+  standard Minecraft statistics (advancements, item pickups, crafting results, etc.).
+  
+  Public API: fabric-permissions-api integration is present. The main Java package is com.erikedits.justquests. No external extension registry or custom-condition interface was found in the
+  extracted directory. Quest conditions appear to be evaluated against vanilla Minecraft game state, not arbitrary external state.
+  
+  Integration opportunity: JustQuests can react to standard Minecraft statistics and advancement triggers. If UTD wanted to drive quest objectives, it would need to either (a) fire Minecraft
+  advancements from UTD events, or (b) write a JustQuests-specific extension. The first option requires no changes to JustQuests. The second depends on whether JustQuests exposes a
+  custom-condition API — not confirmed from available artifacts.
+  
+  Conflict risk with UTD: None. No mixin targets overlap.
+  
+  B.4 Scriptor 1.2.1-1.20.4
+  
+  Artifact: assets/scriptor-1.2.1-1.20.4-fabric-sgd.jar (729 562 bytes). Extracted directory present. Signed jar (RSA signature present in META-INF).
+  
+  Fabric mod id: scriptor. Depends: fabric *, Minecraft ≥1.19.2, Architectury ≥6.2.43 (satisfied by bundled architectury-11.1.17).
+  
+  Mixins (7 server + 4 client): BlockRenderDispatcherAccessor, EditWritableSpellbookMixin, GiveCommandCommunityMixin, LecternBlockEntitySpellbookMixin, ReloadResourcesMixin,
+  ServerGamePacketInvoker, SheepColorableInject. No entity AI, no spawn, no block-break hooks.
+  
+  Architecture: A datapack-driven spell/language system. Script content is defined in datapack JSON/data files (under data/scriptor/). The main logic is in com.ssblur.scriptor. An access
+  widener is present (scriptor.accesswidener). The mod uses Architectury for cross-platform abstraction.
+  
+  Scripting engine: Scriptor implements a custom in-game language system (spellbooks, spells). It is not a general-purpose external scripting engine (not Lua, not Groovy, not JavaScript).
+  Spells are defined in data packs and executed within the game. External Java bindings would require modification to Scriptor.
+  
+  Public API: No public registry or scripting facade found in the extracted artifacts. The package com.ssblur.scriptor.fabric.ScriptorModFabric is the entrypoint; no external integration
+  interface confirmed.
+  
+  Integration limitation: Scriptor cannot directly query an external Java API from spell scripts. Any UTD→Scriptor integration would require either (a) modifying Scriptor to add a UTD
+  binding, or (b) detecting Scriptor's API and injecting a custom word/effect type, if such a registry exists.
+  
+  Conflict risk with UTD: None. Mixin targets are entirely in block rendering, lectern UI, and resource loading.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  REPORT C — Integration feasibility matrix
+  
+  ┌───────────────┬─────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────┬──────────────────────────────┐
+  │ Mod           │ UTD → Companion (state read)                                        │ UTD Events → Companion (subscription)                           │ Companion → UTD (actuation)  │
+  ├───────────────┼─────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ Mob Awareness │ Adapter required — no public API; companion can call                │ Adapter required — registerRegionChangeListener exists; full    │ Unsupported — no Mob         │
+  │               │ UTDEnvironmentApi.snapshot() or a richer future UTDStateProvider to │ event types (disturbance, succession) not yet emitted           │ Awareness extension point    │
+  │               │ read semantic signals; no native mechanism for Mob Awareness to     │                                                                 │ exists for external state    │
+  │               │ consume them                                                        │                                                                 │ submission                   │
+  ├───────────────┼─────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ Nox           │ Adapter required — same mechanism as above; Nox has no input API    │ Adapter required — region events only; broader events not yet   │ Unsupported — no Nox         │
+  │               │                                                                     │ emitted                                                         │ extension point; also        │
+  │               │                                                                     │                                                                 │ blocked by missing           │
+  │               │                                                                     │                                                                 │ midnightlib dependency       │
+  ├───────────────┼─────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ JustQuests    │ Adapter required — JustQuests currently evaluates vanilla           │ Adapter required + target-mod support unverified — UTD could    │ Unsupported — no confirmed   │
+  │               │ statistics; consuming UTD state would require UTD firing Minecraft  │ fire advancements on regional events, which JustQuests tracks   │ quest-completion → UTD       │
+  │               │ advancements, or a JustQuests custom-condition API not confirmed    │ via PlayerAdvancementsMixin; custom condition API not confirmed │ submission path              │
+  ├───────────────┼─────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────┼──────────────────────────────┤
+  │ Scriptor      │ Adapter required + target-mod support required — Scriptor has no    │ Adapter required + target-mod support required — same           │ Unsupported currently — same │
+  │               │ confirmed external binding registry; would require Scriptor         │ constraint                                                      │                              │
+  │               │ modification or a data-driven integration via effects/words         │                                                                 │                              │
+  └───────────────┴─────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────┴──────────────────────────────┘
+  
+  Confidence levels: Mob Awareness and Nox assessments are high confidence (source confirmed, no public APIs). JustQuests and Scriptor assessments are medium confidence — full decompilation
+  of class bytecode was not performed; a custom condition/binding API may exist in class files not visible from the extracted directory structure.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  REPORT D — Proposed API architecture
+  
+  D.1 Module structure
+  
+  utd-core/          (existing: com.utdmod.*)
+  utd-api/           (new: com.utdmod.api.integration.*)
+  integrations/
+      mobawareness/  (new: com.utdmod.integration.mobawareness.*)
+      nox/           (new: com.utdmod.integration.nox.*)
+      justquests/    (new: com.utdmod.integration.justquests.*)
+      scriptor/      (new: com.utdmod.integration.scriptor.*)
+  
+  The utd-api module owns only interfaces, immutable DTOs, and enum types. It has no dependency on utd-core internals. utd-core implements the interfaces. Each integration module depends on
+  utd-api and optionally on the target mod.
+  
+  D.2 Three provider interfaces
+  
+  UTDStateProvider — read-only, server-thread, never force-loads chunks.
+  
+  - int getApiVersion()
+  - Optional<SubstrateSnapshot> getSubstrate(ServerWorld, ChunkPos)
+  - Optional<SemanticSnapshot> getSemantics(ServerWorld, ChunkPos)
+  - Optional<EcologySnapshot> getEcology(ServerWorld, ChunkPos)
+  - Optional<RegionSnapshot> getRegion(ServerWorld, ChunkPos)
+  - Optional<GlobalSnapshot> getGlobal(ServerWorld)
+  - Collection<CapabilityDescriptor> getCapabilities()
+  
+  Each snapshot is an immutable record. Fields include an availability indicator, a worldTick, and schema version. Optional.empty() signals unloaded chunk; a present snapshot with
+  availability = UNINITIALIZED signals no stored state.
+  
+  UTDEventProvider — subscription-based, server-thread delivery.
+  
+  - EventSubscription subscribe(Set<UTDEventType>, Consumer<UTDEvent>)
+  - void unsubscribe(EventSubscription)
+  - Set<UTDEventType> getSupportedEventTypes()
+  
+  Events carry: eventId, type, worldId, worldTick, source, and a typed payload. Delivery is on the server thread. Listeners must not call back into UTD mutation paths. Subscriptions survive
+  world reload if persistent = true. Static listener list must be cleared on SERVER_STOPPING.
+  
+  UTDActuationProvider — validated, bounded, source-identified.
+  
+  - ValidationResult validate(ActuationRequest)
+  - ActuationSubmission submit(ActuationRequest)
+  - Optional<ActuatorOutcome> getOutcome(String executionId)
+  
+  Requests carry: requestId, actuatorId, sourceId, world, target, parameters. Execution outcomes distinguish ACCEPTED, PENDING, EXECUTING, COMPLETED, REJECTED, FAILED. burstMagnitude defect
+  must be resolved (either apply it or remove the field) before this interface is declared stable.
+  
+  D.3 Key DTOs
+  
+  ┌───────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬────────────────────────┐
+  │ DTO               │ Key fields                                                                                                                                │ Source class           │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ SubstrateSnapshot │ A, M, D, T, S, B, localTension, schemaVersion                                                                                             │ SubstrateState         │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ SemanticSnapshot  │ All 26 SubstrateSemantics fields + GameplayIntent                                                                                         │ ChunkInterpretation    │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ ModalSnapshot     │ aspectSignature, dominantAspect, dominanceMagnitude, totalIntensity                                                                       │ ModalSemantics         │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ EcologySnapshot   │ All SuccessionState + all EnvironmentalState fields                                                                                       │ LocalEcologyState      │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ RegionSnapshot    │ identityId, state, age, maturity, meanTension, maxTension, varianceTension, activeFraction, meanDepth, meanMemory, meanActivation,        │ Region + RegionHistory │
+  │                   │ fracturedChunks, centroidX/Z, chunkCount, history counters                                                                                │                        │
+  ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────┤
+  │ GlobalSnapshot    │ meanTension, maxTension, variance, activeFraction, meanDepth, meanMemory, stormStatus, corruptionLevel                                    │ TensionManager         │
+  └───────────────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴────────────────────────┘
+  
+  All DTOs are Java records. All carry worldId: String and worldTick: long. Nullable or optional fields use OptionalDouble or sentinel values documented in Javadoc, not silent zeros.
+  
+  D.4 Security and stability
+  
+  - No direct SubstrateState mutation from external code.
+  - Server-thread enforcement via Preconditions-style check at entry points (use MinecraftServer.isOnThread()).
+  - Dimension validation in sink: check event.dimension matches world.getRegistryKey().
+  - Rate limiting per sourceId: configurable maximum events per tick.
+  - burstMagnitude resolution: either apply it correctly to the burst EWMA, or remove it from SubstrateEvent before declaring a stable API.
+  - Static listener list cleanup: register SERVER_STOPPING hook to clear LISTENERS.
+  - Region state publication order: in RegionManager.refresh(), assign regions = ... before dispatching notifyRegionChange().
+  - Chunk-loading policy: never force-load; document Optional.empty() as the contract for unloaded chunks.
+  - API versioning: API_VERSION bumped on breaking contract changes; additive fields do not bump.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  REPORT E — Markdown specification (proposed UTD_COMPANION_API_ARCHITECTURE.md)
+  
+  │ Return in report body — do not write to repository.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  # UTD Companion API Architecture
+  
+  ## Purpose
+  
+  This document specifies the external API for companion mods that want to interact with the
+  Unified Tension Dynamics (UTD) substrate simulation. It describes what the API exposes, how
+  companion mods access it, what they can and cannot do, and how the API is versioned.
+  
+  The API is not built around any specific companion mod. It exposes UTD's existing capabilities
+  faithfully so that any mod can discover and use what is relevant to it.
+  
+  ## Relationship to UTD core
+  
+  UTD core (`utd-core`) owns all simulation state. The companion API (`utd-api`) is a separate
+  contract layer. It contains only interfaces, immutable data types, and enums. It has no
+  dependency on UTD core internals.
+  
+  UTD core implements the API interfaces. Companion mods and integration adapters depend only on
+  `utd-api`, never on `utd-core`.
+  
+  utd-api          ← interfaces, DTOs, enums only
+  utd-core         ← implements utd-api; owns all simulation state
+  integrations/    ← per-companion adapters (depend on utd-api only)
+  
+  ## The three provider interfaces
+  
+  ### UTDStateProvider — read access
+  
+  Provides immutable snapshots of UTD state without force-loading chunks and without exposing
+  mutable internal objects.
+  
+  **Available snapshots:**
+  
+  | Method | Returns | Source data |
+  |---|---|---|
+  | `getSubstrate(world, pos)` | `SubstrateSnapshot` | Activation, Memory, Depth, Transport, Structural Resistance, Baseline, local tension |
+  | `getSemantics(world, pos)` | `SemanticSnapshot` | All 26 SubstrateSemantics fields plus primary gameplay intent |
+  | `getModal(world, pos)` | `ModalSnapshot` | Aspect signature, dominant aspect, total intensity |
+  | `getEcology(world, pos)` | `EcologySnapshot` | Succession stage, vegetation, soil maturity, pioneer/grass/shrub/tree abundance, nutrients, litter |
+  | `getRegion(world, pos)` | `RegionSnapshot` | Region identity, state, age, maturity, tension statistics, history counters |
+  | `getGlobal(world)` | `GlobalSnapshot` | World-wide tension mean/max/variance, storm status, corruption |
+  | `getCapabilities()` | `Collection<CapabilityDescriptor>` | Available API features and their versions |
+  
+  All methods return `Optional.empty()` for unloaded chunks. Present snapshots with
+  `availability = UNINITIALIZED` indicate a loaded chunk with no stored substrate state.
+  No method ever creates substrate state to answer a query.
+  
+  All methods must be called from the server thread.
+  
+  ### UTDEventProvider — event subscription
+  
+  Delivers typed, immutable events when UTD state changes.
+  
+  ```java
+  EventSubscription sub = eventProvider.subscribe(
+      Set.of(UTDEventType.REGION_CREATED, UTDEventType.SUCCESSION_CHANGED),
+      event -> handleEvent(event)
+  );
+  // later:
+  eventProvider.unsubscribe(sub);
+  
+  Supported event categories:
+  
+  ┌──────────────────────┬─────────────────────────────────────────┐
+  │ Type                 │ Trigger                                 │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ SUBSTRATE_DISTURBED  │ An impulse is applied to a chunk        │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ REGION_CREATED       │ A new region forms                      │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ REGION_STATE_CHANGED │ Region transitions between states       │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ REGION_DESTROYED     │ A region dissolves                      │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ REGION_MERGED        │ Two regions combine                     │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ SUCCESSION_CHANGED   │ Ecological succession stage transitions │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ ENVIRONMENT_UPDATED  │ AWE environmental processing completes  │
+  ├──────────────────────┼─────────────────────────────────────────┤
+  │ ACTUATOR_EXECUTED    │ A native actuator produces an outcome   │
+  └──────────────────────┴─────────────────────────────────────────┘
+  
+  Events carry: eventId, type, worldId, worldTick, source (SIMULATION, PLAYER,
+  EXTERNAL_ADAPTER), and a typed payload.
+  
+  Listeners run on the server thread. They must not mutate world state, substrate state, or
+  ecological state. They may call UTDStateProvider read methods to observe the post-transition
+  state.
+  
+  Subscriptions are automatically removed on SERVER_STOPPING. Persistent subscriptions
+  (survives world reload) must be explicitly re-registered.
+  
+  UTDActuationProvider — controlled interaction
+  
+  Allows external systems to submit validated, bounded requests that UTD executes through its
+  existing mechanisms.
+  
+  ActuationRequest req = ActuationRequest.builder()
+      .requestId(UUID.randomUUID().toString())
+      .actuatorId("substrate_disturbance")
+      .sourceId("my_mod:crop_blight")
+      .world(world)
+      .target(chunkPos)
+      .parameter("disturbanceMagnitude", 0.4)
+      .build();
+  
+  ActuationSubmission submission = actuationProvider.submit(req);
+  // submission.status() == ACCEPTED or REJECTED
+  
+  Supported actuation categories:
+  
+  ┌─────────────────────────┬────────────────────────────────────────┬─────────────────────────────────────────────────────┐
+  │ Category                │ Mechanism                              │ Constraints                                         │
+  ├─────────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────┤
+  │ SUBSTRATE_PERTURBATION  │ SubstrateEventSink.apply()             │ Bounded by API caps; no burst until defect resolved │
+  ├─────────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────┤
+  │ ECOLOGICAL_INTERVENTION │ Bounded ecological disturbance request │ Rate-limited per source                             │
+  └─────────────────────────┴────────────────────────────────────────┴─────────────────────────────────────────────────────┘
+  
+  External mods cannot register new FieldActuators, cannot modify SuccessionState directly,
+  and cannot mutate SubstrateState fields.
+  
+  How adapters access the API
+  
+  Adapters discover the API through UTD's service registration on SERVER_STARTED:
+  
+  UTDIntegration api = UTDIntegration.getOrNull();
+  if (api == null) return; // UTD not installed or incompatible version
+  if (api.getApiVersion() < REQUIRED_API_VERSION) return; // too old
+  
+  UTDStateProvider state = api.stateProvider();
+  UTDEventProvider events = api.eventProvider();
+  UTDActuationProvider actuation = api.actuationProvider();
+  
+  No class in utd-core should be imported directly by an adapter.
+  
+  Per-companion integration design
+  
+  Mob Awareness
+  
+  Can read from UTD: SemanticSnapshot — particularly migrationPressure, corridorStrength,
+  territorialPressure, conflictTendency. SubstrateSnapshot for activation and memory.
+  RegionSnapshot for regional state.
+  
+  Can receive from UTD events: REGION_STATE_CHANGED, SUBSTRATE_DISTURBED,
+  SUCCESSION_CHANGED.
+  
+  Can submit to UTD: SUBSTRATE_PERTURBATION with bounded disturbance from mob combat events
+  (optional, subject to rate limit).
+  
+  Cannot do without Mob Awareness source modification: Expose its own awareness/alertness state
+  to UTD. Mob Awareness has no public API. Any awareness-state sharing requires a Mob Awareness
+  source modification or a mixin bridge.
+  
+  Integration pattern: Adapter reads UTD semantic signals each tick per mob chunk, injects
+  them as contextual multipliers into Mob Awareness behavior. No Mob Awareness modification
+  required for a one-direction integration (UTD → Mob Awareness).
+  
+  Nox
+  
+  Can read from UTD: SubstrateSnapshot, SemanticSnapshot, RegionSnapshot. Useful for
+  scaling Nox difficulty bonuses per-region rather than applying them globally.
+  
+  Can receive from UTD events: REGION_STATE_CHANGED, REGION_CREATED.
+  
+  Cannot do without Nox source modification: Consume UTD state at runtime. Nox has no extension
+  API; a compatibility adapter would need to mixin into Nox's difficulty-calculation methods.
+  
+  Blocked by: Missing midnightlib ≥1.4.1 dependency.
+  
+  JustQuests
+  
+  Can read from UTD: RegionSnapshot (identityId for stable quest region tracking), history
+  counters (treesCut, blocksMined, etc.), EcologySnapshot for succession stage conditions.
+  
+  Can receive from UTD events: REGION_CREATED, REGION_STATE_CHANGED, SUCCESSION_CHANGED.
+  UTD could fire Minecraft advancements on these events, which JustQuests already tracks via
+  PlayerAdvancementsMixin — this is a viable zero-modification integration path.
+  
+  Can submit to UTD: Optionally, quest completion could trigger a bounded disturbance via
+  UTDActuationProvider.
+  
+  Cannot do without JustQuests modification: Define custom quest objective conditions that
+  query UTD state directly. This requires JustQuests to support a custom condition API, which
+  was not confirmed.
+  
+  Recommended approach: Use advancement-based integration as the primary path. Confirm
+  whether JustQuests supports custom conditions before pursuing direct state query.
+  
+  Scriptor
+  
+  Can read from UTD: None currently. Scriptor's spell language has no confirmed external
+  Java binding registry.
+  
+  Can receive from UTD events: None currently without Scriptor modification.
+  
+  Can submit to UTD: None currently.
+  
+  What would enable integration: Scriptor exposing a word/effect binding registration API
+  that UTD could populate with spell words corresponding to substrate conditions (e.g., a word
+  whose effect scales with conflictTendency). This requires Scriptor source modification.
+  
+  Recommended approach: Treat Scriptor as a future integration. It could eventually provide
+  a scripting facade for UTD, but the prerequisite is Scriptor exposing external bindings.
+  
+  Compatibility and versioning
+  
+  UTDIntegration.getApiVersion() returns an integer. Adapters should declare a minimum version
+  and refuse to initialize if the installed version is lower. Additive fields do not bump the
+  version. Breaking changes (removed methods, changed semantics) bump it.
+  
+  Known limitations
+  
+  1. burstMagnitude in SubstrateEvent is validated but not applied. Do not use it until this
+  
+     defect is documented as resolved.
+  
+  2. Region notifications currently precede region-list publication. A listener calling
+  
+     UTDStateProvider immediately in a region event will observe the previous region state.
+     This will be fixed in the API implementation; until then, listeners should defer queries by
+     one tick.
+  
+  3. Missing substrate state is not distinguished from zero substrate state in the current v1 API.
+  
+     The new API uses an explicit availability indicator on all snapshots.
+  
+  4. The static listener list is not cleared on server stop. This will be fixed before the API
+  
+     is declared stable.
+  
+  5. Nox requires midnightlib ≥1.4.1, which is not currently available.
+  
+  Implementation stages
+  
+  Stage 1 — Fix existing defects before creating stable contracts
+  
+  - Resolve burstMagnitude (apply or remove).
+  - Fix region-list publication order.
+  - Fix listener list lifecycle (clear on SERVER_STOPPING).
+  - Fix historyFor() performance (targeted lookup, not full snapshot).
+  
+  Stage 2 — Extend state provider
+  
+  - Add SemanticSnapshot, ModalSnapshot, EcologySnapshot, GlobalSnapshot.
+  - Distinguish uninitialized substrate from zero substrate.
+  
+  Stage 3 — Extend event provider
+  
+  - Add SUBSTRATE_DISTURBED, SUCCESSION_CHANGED, ENVIRONMENT_UPDATED, ACTUATOR_EXECUTED.
+  - Add listener lifecycle and duplicate-registration protection.
+  
+  Stage 4 — Extend actuation provider
+  
+  - Add source registration, rate limiting, dimension validation.
+  - Add deduplication and structured outcome receipts.
+  
+  Stage 5 — Integration adapters
+  
+  - Mob Awareness adapter (UTD semantics → awareness context).
+  - JustQuests adapter (UTD events → Minecraft advancements).
+  - Nox adapter (UTD region state → difficulty multiplier, pending Nox source access).
+  - Scriptor adapter (deferred pending Scriptor binding registry).
+  
+  
+  ---
+  
+  # REPORT F — Implementation readiness
+  
+  ## Already available
+  
+  - `UTDEnvironmentApi.snapshot()` — functional read path, correct null handling, correct unloaded-chunk policy.
+  - `registerRegionChangeListener()` — functional subscription with unregister handle.
+  - `SubstrateEventSink.apply()` — functional disturbance injection (minus burst defect).
+  - `SubstrateEventValidator` — comprehensive structural validation.
+  - `FieldActuatorRegistry` — 8 native actuators registered and executing.
+  - `EndogenousProvider` interface — provider pattern already established.
+  - `RegionHistory` counters — 6 historical activity counters already in `EnvironmentSnapshot`.
+  - `CompanionCropGrowthAdapter` — demonstrates correct API usage pattern.
+  
+  ## Must be added to UTD
+  
+  - Fix: publish region list before dispatching `notifyRegionChange()`.
+  - Fix: clear `LISTENERS` static list on `SERVER_STOPPING`.
+  - Fix: resolve `burstMagnitude` semantics.
+  - Fix: `historyFor()` efficient targeted lookup.
+  - New: `SemanticSnapshot` DTO from `SubstrateSemantics` and `GameplayIntent`.
+  - New: `EcologySnapshot` DTO from `LocalEcologyState`.
+  - New: `RegionSnapshot` DTO exposing full `Region` read surface via `identityId`.
+  - New: `GlobalSnapshot` DTO from `TensionManager`.
+  - New: event emission hooks in `SuccessionProcess`, `EnvironmentalScheduler`, and `FieldActuatorRegistry`.
+  - New: server-thread assertion in all API entry points.
+  - New: dimension validation in `SubstrateEventSink`.
+  
+  ## Can be implemented entirely in adapters
+  
+  - Mob Awareness adapter: reads `SemanticSnapshot`, scales behavior per chunk. No UTD or Mob Awareness modification required for read-only direction.
+  - JustQuests adapter: fires Minecraft advancements from UTD `RegionChangeListener`. Requires no JustQuests modification.
+  
+  ## Requires target-mod support
+  
+  - JustQuests custom condition API: unconfirmed. Must inspect class bytecode before assuming it exists.
+  - Scriptor binding registry: not present in current artifacts. Requires Scriptor modification.
+  - Nox state consumption: requires Nox modification or mixin bridge. Also blocked by `midnightlib`.
+  - Mob Awareness state export: requires Mob Awareness modification.
+  
+  ## Requires mixins
+  
+  - Nox difficulty adapter: no public extension point. Would require mixin into Nox's specific difficulty-calculation method. **Confidence: low** without full Nox class decompilation.
+  - Scriptor spell-word injection: requires Scriptor modification or mixin into spell execution. Not recommended until confirmed.
+  
+  ## Blocked or unverified
+  
+  - Nox integration: blocked by missing `midnightlib` dependency.
+  - JustQuests custom conditions: unverified — requires bytecode inspection.
+  - Scriptor external bindings: unverified — requires bytecode inspection.
+  - `burstMagnitude` physical meaning: design decision required before API finalization.
+  
+  ## Tests required before implementation
+  
+  - Region notification ordering (listener observes post-publication state).
+  - Listener lifecycle (no listeners survive server stop/restart).
+  - `SubstrateEventSink` dimension validation.
+  - Rate-limit enforcement per sourceId.
+  - `SemanticSnapshot` immutability (no field references to live `SubstrateState`).
+  - `EcologySnapshot` immutability (no field references to live `LocalEcologyState`).
+  - `UTDStateProvider.getSubstrate()` returns `Optional.empty()` for unloaded chunk.
+  - `UTDStateProvider.getSubstrate()` returns present snapshot with `UNINITIALIZED` for loaded chunk with no substrate entry.
+  
+  ---
+  
+  ## Final verification
+  
+  | Check | Result |
+  |---|---|
+  | Git status before investigation | ~160 pre-existing modifications, logged above |
+  | Git status after investigation | Identical — confirmed by read-only operations only |
+  | Any tracked project files changed | No |
+  | Any mod JARs changed | No |
+  | Any project files created or modified | No |
+  | Minecraft launched | No |
+  | Dependencies installed | No |
+  | Gradle tasks executed | No |
+
+# UTD Companion Integration Implementation — JustQuests, Scriptor, Jade and Native Mob Systems
+
+## Mission
+
+Implement the complete, functional companion-integration layer for the Unified Tension Dynamics (UTD) Fabric mod.
+
+This is an implementation task, not another theoretical architecture review.
+
+The objective is to make UTD's internal physical, ecological, regional and semantic systems accessible to other Minecraft mods through controlled, documented integration points.
+
+The integrations must demonstrate that UTD is a functioning simulation system whose state can:
+
+1. Be inspected by players in-game.
+2. Be consumed by external gameplay systems.
+3. Influence quest objectives and progression.
+4. Influence spell behaviour and bounded world perturbations.
+5. Influence native mob conditioning and environmental behaviour.
+
+Implement the integrations against the exact versions of the companion mods currently available in the project.
+
+Do not introduce unnecessary dependencies, modify companion-mod source code, or use mixins to force integrations where a genuine public API exists.
+
+---
+
+# PART I — ENVIRONMENT AND INSTALLED DEPENDENCIES
+
+## 1. Target environment
+
+Target:
+
+- Minecraft: 1.20.4
+- Fabric Loader: retain the version constraints already established by the project.
+- Fabric API: 0.97.3+1.20.4
+- Java: 17
+- UTD mod ID: `utdmod`
+
+The current local assets directory contains:
+
+```text
+assets/
+├── architectury-11.1.17-fabric/
+├── architectury-11.1.17-fabric.jar
+├── fabric-api-0.97.3+1.20.4.jar
+├── JustQuests-fabric-1.20.4-0.5.3/
+├── JustQuests-fabric-1.20.4-0.5.3.jar
+├── Jade-1.20.4-fabric-13.3.1/
+├── Jade-1.20.4-fabric-13.3.1.jar
+├── scriptor-1.2.1-1.20.4-fabric-sgd/
+└── scriptor-1.2.1-1.20.4-fabric-sgd.jar
+```
+
+The companion-mod set has deliberately been reduced.
+
+Do not reintroduce:
+
+- Mob Awareness
+- Nox
+- FTB Quests
+- SpellEngine
+- Custom Entity Attributes
+
+The intended integrations are JustQuests, Scriptor and Jade, alongside UTD's own native mob systems.
+
+## 2. Initial repository inspection
+
+Before modifying anything:
+
+1. Identify the actual repository root.
+2. Inspect `settings.gradle`, `build.gradle`, `gradle.properties`, `fabric.mod.json`, source sets and existing integration packages.
+3. Establish the actual UTD API and internal architecture from source.
+4. Inspect the exact installed companion JARs.
+5. Determine whether extracted companion directories contain source, decompiled source or other inspection material.
+6. Inspect the current Git status and existing modifications.
+
+Use `jar tf`, `javap`, decompilation or equivalent bytecode inspection to establish exact method signatures, constructors, inheritance, registry behaviour and lifecycle requirements.
+
+The installed JARs are the authority for companion API compatibility. Do not rely on documentation for a different Minecraft version.
+
+Do not overwrite, clean, reset, discard or regenerate pre-existing user changes.
+
+Record the initial Git status and preserve it throughout implementation.
+
+---
+
+# PART II — IMPLEMENTATION ARCHITECTURE
+
+## 3. UTD API foundation
+
+The external integration layer must consume UTD through a controlled public API.
+
+The intended package boundary is:
+
+```text
+com.utdmod.api
+```
+
+External adapters must not directly access UTD implementation internals.
+
+The existing `UTDEnvironmentApi` is the starting point, not something to discard and replace without reason.
+
+Inspect the actual implementation before deciding which additions are necessary.
+
+The intended API responsibilities are:
+
+### 3.1 Read-only state access
+
+Provide immutable snapshots of relevant UTD state.
+
+The API must support access to:
+
+- Substrate state.
+- Substrate semantics.
+- Modal information, where enabled.
+- Region identity and state.
+- Region history.
+- Succession stage and progression.
+- Ecological condition.
+- Relevant environmental variables.
+- Global simulation metrics.
+
+Candidate information includes:
+
+**Substrate**
+- Local tension.
+- Activation.
+- Memory.
+- Field depth.
+- Transport.
+- Structural resistance.
+- Baseline, if meaning and availability are verified.
+
+**Region**
+- Stable identity ID.
+- Region state.
+- Age.
+- Maturity.
+- Chunk count.
+- Region history counters.
+- Mean and maximum tension.
+- Variance.
+- Active fraction.
+- Mean memory and activation.
+- Relevant ecological statistics.
+
+**Succession**
+- Current stage.
+- Degradation progress.
+- Recovery progress.
+- Ground disturbance.
+- Vegetation condition.
+- Regeneration potential.
+- Ecological stability.
+- Soil maturity.
+
+**Environment**
+- Pioneer vegetation.
+- Grass.
+- Shrub.
+- Tree.
+- Nutrients.
+- Litter.
+- Habitat complexity.
+
+**Global**
+- Mean tension.
+- Maximum tension.
+- Variance.
+- Active fraction.
+- Mean depth.
+- Mean memory.
+- Mean activation.
+- Storm status.
+- Corruption level.
+- Explicit `hasData` indicator.
+
+Do not expose mutable internal state objects or mutable map references.
+
+Do not force-load chunks.
+
+Return an explicit availability state for missing or unavailable information. Do not silently convert missing state into neutral numerical values.
+
+At minimum, distinguish:
+
+- AVAILABLE
+- UNINITIALIZED
+- NO_REGION
+- UNLOADED
+
+Only use statuses that match the actual API and data model. Document any necessary refinements.
+
+All server-world queries must execute on the server thread. Unloaded chunks must not be loaded as a side effect of querying.
+
+Use stable `identityId` for region references. Never use ephemeral region numbering as a persistent identifier.
+
+### 3.2 Event access
+
+Implement typed, immutable events for meaningful state transitions.
+
+Potential event types:
+
+- REGION_CREATED
+- REGION_STATE_CHANGED
+- REGION_DESTROYED
+- REGION_MERGED
+- SUBSTRATE_DISTURBED
+- SUCCESSION_CHANGED
+- ENVIRONMENT_INITIALIZED
+- ACTUATOR_EXECUTED
+
+Verify which transitions are actually available in the source.
+
+Instrument missing events only where the underlying transition can be identified reliably.
+
+Do not emit continuous semantic updates every five ticks as events. Those values should be polled through snapshots.
+
+Listeners must:
+
+- Execute on the server thread.
+- Receive immutable event payloads.
+- Be isolated so one failing listener cannot break simulation execution.
+- Have explicit subscription handles.
+- Be unregisterable.
+- Be cleared on server shutdown.
+
+Fix the existing region-notification ordering issue if still present: publish the new region collection before notifying listeners.
+
+### 3.3 Bounded actuation
+
+Implement a controlled external-input mechanism.
+
+The external API must not expose arbitrary world mutation, mutable substrate objects or `FieldActuatorRegistry.register()`.
+
+Supported initial operation:
+
+`SUBSTRATE_PERTURBATION`
+
+It must use the existing substrate event/impulse mechanism where possible.
+
+The event should carry:
+
+- Source identifier.
+- Event identifier/type.
+- Target dimension.
+- Target chunk.
+- Aspect inputs, where supported.
+- Bounded disturbance magnitude.
+
+Remove `burstMagnitude` from the external event contract if the source audit is still accurate. It currently has no defined independent input path.
+
+Validation must include:
+
+- Registered/non-null source identity.
+- Valid dimension.
+- Valid target chunk.
+- Target chunk loaded.
+- Finite numerical values.
+- Magnitude bounds.
+- Aspect input bounds.
+- Per-source rate limiting.
+- Duplicate submission protection where applicable.
+- Server-thread execution.
+
+Use the default rate limit proposed in the audit as a starting point: one event per source per chunk per five ticks. Verify that this is appropriate for the actual simulation and make it configurable only if necessary.
+
+Off-thread submissions must be scheduled onto the server thread and report a pending result rather than pretending they have already executed.
+
+Return structured outcomes, including:
+
+- ACCEPTED
+- PENDING
+- COMPLETED
+- FAILED
+- REJECTED
+
+Include rejection reasons.
+
+Do not implement ecological disturbance as a public operation unless the required internal ecological instrumentation is actually implemented and tested.
+
+### 3.4 Capability discovery
+
+Provide a public capability check where necessary.
+
+Candidate capabilities:
+
+- `semantics`
+- `modal`
+- `ecology`
+- `actuation`
+- `events`
+
+A capability must accurately reflect runtime availability.
+
+For example, modal access must not be advertised as available when the relevant UTD configuration disables it.
+
+Do not expose internal configuration classes merely to let adapters inspect feature flags.
+
+### 3.5 API versioning
+
+Retain the existing API versioning scheme if it is compatible with the changes.
+
+However, do not assume adding fields to Java records is binary-compatible. Assess the actual compatibility consequences of every public DTO change.
+
+Do not unnecessarily change the API version for purely additive capabilities if the existing contract genuinely remains compatible.
+
+Document breaking changes and schema versions.
+
+---
+
+# PART III — JUSTQUESTS INTEGRATION
+
+## 4. Objective
+
+Implement a UTD-specific JustQuests integration.
+
+The integration must allow quest definitions to evaluate actual UTD state in the player's current location.
+
+The desired result is that quests can require players to discover, visit, observe or interact with particular UTD regional and ecological conditions.
+
+## 5. Verify the exact JustQuests API
+
+The earlier bytecode audit identified the following apparent extension point:
+
+```java
+QuestObjective.register(
+    String typeId,
+    MapCodec<? extends QuestObjective> codec
+);
+```
+
+It also identified:
+
+```java
+QuestObjective.ADDED
+```
+
+These signatures must be verified against:
+
+```text
+JustQuests-fabric-1.20.4-0.5.3.jar
+```
+
+Inspect:
+
+- `QuestObjective`.
+- Existing objective implementations.
+- Objective evaluation methods.
+- Objective serialization.
+- `MapCodec` patterns.
+- Registry initialization.
+- Resource reload behaviour.
+- Quest completion behaviour.
+- Reward execution.
+- Player context and server access.
+
+Do not assume the method signature or registration lifecycle from the earlier report without checking the actual JAR.
+
+Determine exactly when custom objective types must be registered so datapack quest definitions can decode them correctly.
+
+If registration must occur during mod initialization or before resource loading, do not defer it to `SERVER_STARTED`.
+
+The earlier lifecycle recommendation for querying UTD state must not be blindly applied to registry registration. These are different operations.
+
+## 6. Implement UTD quest objectives
+
+Implement at least the following objective types, provided the exact JustQuests API supports them.
+
+### 6.1 Region-state objective
+
+Proposed identifier:
+
+```text
+utdmod:region_state
+```
+
+It should support conditions such as:
+
+- Required region state.
+- Minimum region age.
+- Minimum maturity.
+- Minimum chunk count, if useful.
+- Required region presence.
+
+Example conceptual quest configuration:
+
+```json
+{
+  "type": "utdmod:region_state",
+  "state": "ANCIENT",
+  "minAge": 5000
+}
+```
+
+This is an illustrative schema, not a guaranteed JustQuests JSON format. Implement the exact serialization structure required by the installed version.
+
+The objective must evaluate the player's current dimension and chunk.
+
+It must not evaluate a different dimension or accidentally use global aggregates.
+
+It must handle unavailable and uninitialized UTD state correctly.
+
+### 6.2 Substrate-condition objective
+
+Proposed identifier:
+
+```text
+utdmod:substrate_condition
+```
+
+Allow quests to require conditions such as:
+
+- Minimum local tension.
+- Minimum activation.
+- Minimum memory.
+- Minimum field depth.
+- Minimum structural resistance.
+
+Only include variables that are actually available and meaningful in the public snapshot.
+
+Avoid requiring exact floating-point equality.
+
+Use explicit comparison thresholds.
+
+### 6.3 Succession objective
+
+Proposed identifier:
+
+```text
+utdmod:succession_stage
+```
+
+Allow quests to require a particular ecological succession stage.
+
+If the objective evaluation model supports progress, provide meaningful progress reporting. Otherwise implement a reliable completion condition.
+
+### 6.4 Region discovery objective
+
+Proposed identifier:
+
+```text
+utdmod:discover_region
+```
+
+Complete when the player encounters a valid UTD region meeting the configured criteria.
+
+Avoid completing repeatedly or granting duplicate rewards.
+
+### 6.5 Advancement-based alternative
+
+Investigate whether UTD can register genuine Minecraft advancements for meaningful region transitions.
+
+The earlier audit found that JustQuests has an advancement-based objective.
+
+If the installed API confirms this route is reliable, it may be used as an additional integration mechanism.
+
+Do not add unnecessary advancements merely to avoid implementing the custom objective API.
+
+## 7. Quest-to-UTD actuation
+
+Investigate the JustQuests completion and reward lifecycle.
+
+Determine whether a quest completion callback can safely submit a bounded UTD actuation.
+
+If supported, implement one controlled example:
+
+A completed quest submits a configured, bounded substrate perturbation through the public UTD actuation API.
+
+Requirements:
+
+- No direct mutation of UTD internals.
+- No direct arbitrary world mutation.
+- Source identity must be registered.
+- Duplicate completion must not submit repeated perturbations.
+- Failed submissions must be logged and handled.
+- The quest must not claim a successful actuation if the UTD API rejected it.
+
+If the reward API cannot safely support this, do not force it. Document the limitation and complete the read-only objective integration first.
+
+---
+
+# PART IV — SCRIPTOR INTEGRATION
+
+## 8. Objective
+
+Implement UTD-aware Scriptor spell words.
+
+The purpose is to make Scriptor spells interact with UTD's actual local substrate and regional conditions.
+
+The integration should demonstrate that magic is conditioned by the physical state of the environment rather than behaving as an unrelated fixed-effect system.
+
+## 9. Verify the exact Scriptor API
+
+The earlier bytecode audit identified:
+
+```java
+com.ssblur.scriptor.api.ScriptorRegistry
+```
+
+with apparent methods:
+
+```java
+register(String, Word)
+register(Identifier, Word)
+```
+
+It also identified:
+
+```java
+com.ssblur.scriptor.api.word.Word
+com.ssblur.scriptor.api.word.Action
+com.ssblur.scriptor.api.word.Descriptor
+com.ssblur.scriptor.api.word.Subject
+```
+
+And an apparent action method:
+
+```java
+void apply(
+    Targetable caster,
+    Targetable target,
+    Descriptor[] descriptors
+);
+```
+
+Verify all of these against:
+
+```text
+scriptor-1.2.1-1.20.4-fabric-sgd.jar
+```
+
+Inspect:
+
+- Constructors.
+- Abstract methods.
+- `Word.Cost`.
+- `Targetable`.
+- Action invocation.
+- Descriptor processing.
+- Subject targeting.
+- Word registration timing.
+- Spell execution lifecycle.
+- Error handling.
+- Any available caster/target world and position access.
+
+Do not assume that descriptor cost can dynamically depend on the caster or target. Verify the actual method context.
+
+Do not invent an API that Scriptor does not expose.
+
+## 10. Implement UTD spell words
+
+Register UTD-specific words using the genuine public registry.
+
+Namespace:
+
+```text
+utdmod
+```
+
+### 10.1 UTD disturbance action
+
+Proposed identifier:
+
+```text
+utdmod:infuse_region
+```
+
+This action should:
+
+1. Resolve the caster or target's actual world and position.
+2. Resolve the corresponding loaded chunk.
+3. Query the UTD snapshot.
+4. Determine whether the location has valid substrate state.
+5. Calculate a bounded effect using documented UTD variables.
+6. Submit a disturbance through the public actuation API.
+7. Handle accepted and rejected results correctly.
+
+The action must never directly modify internal substrate state.
+
+The effect must be bounded and configurable.
+
+It must not force-load chunks.
+
+### 10.2 Tension-conditioned action
+
+Proposed identifier:
+
+```text
+utdmod:tension_response
+```
+
+Implement an action whose output depends on local tension.
+
+For example, a spell effect may be attenuated or amplified within explicit safe limits according to local substrate tension.
+
+Do not invent physical meaning for an arbitrary formula.
+
+Use an explicitly documented mapping, with bounded output and tests.
+
+### 10.3 Region-conditioned descriptor
+
+Proposed identifier:
+
+```text
+utdmod:regional
+```
+
+Only implement this if the actual Descriptor API supports meaningful contextual behaviour.
+
+It may distinguish regional states or condition a spell according to regional maturity.
+
+Do not implement a descriptor that merely exists but has no effect.
+
+### 10.4 Regional subject
+
+Proposed identifier:
+
+```text
+utdmod:region_target
+```
+
+Only implement this if Scriptor's Subject API genuinely supports the required targeting behaviour.
+
+It should select or validate targets using UTD regional conditions.
+
+Do not introduce fake targeting behaviour to increase the apparent number of integration features.
+
+## 11. Spell integration safety
+
+All spell-originated actuation must:
+
+- Use a registered source ID.
+- Use the actual caster/target dimension.
+- Validate chunk loading.
+- Respect the actuation rate limit.
+- Respect magnitude limits.
+- Run on the correct thread.
+- Handle missing UTD state.
+- Handle missing Scriptor.
+- Prevent repeated execution from causing uncontrolled impulses.
+
+The integration must not break normal Scriptor spell execution when UTD is absent.
+
+---
+
+# PART V — JADE INTEGRATION
+
+## 12. Objective
+
+Implement a player-facing UTD inspection interface using Jade 13.3.1.
+
+Jade is an observation and visualization surface, not a replacement for Scriptor or JustQuests.
+
+The player should be able to inspect UTD state in the world without using debug commands or external log files.
+
+## 13. Verify the exact Jade API
+
+Inspect:
+
+```text
+Jade-1.20.4-fabric-13.3.1.jar
+```
+
+Verify the exact 1.20.4 API signatures for:
+
+- `IWailaPlugin`.
+- Plugin registration.
+- Server data providers.
+- Client tooltip components.
+- Block/entity provider registration.
+- Server-to-client data synchronization.
+- Client-only registration.
+- Relevant Fabric entrypoints.
+
+Do not use Jade 1.20.5+ API signatures unless the installed 1.20.4 JAR confirms compatibility.
+
+Do not introduce client-only class references into server-loaded classes.
+
+## 14. Implement the UTD Jade plugin
+
+Provide a working Jade plugin that displays relevant UTD information when the player inspects a suitable world target.
+
+The interface should show, where available:
+
+**Substrate**
+- Local tension.
+- Activation.
+- Memory.
+- Field depth.
+- Structural resistance.
+
+**Region**
+- Region identity.
+- Region state.
+- Age.
+- Maturity.
+- Chunk count.
+
+**Succession**
+- Succession stage.
+- Recovery/degradation condition.
+- Ecological stability.
+
+**Environment**
+- Relevant vegetation and ecological indicators.
+
+Do not overload the tooltip with every internal variable.
+
+Use a compact hierarchy:
+
+```text
+UTD
+  Region: [state]
+  Identity: [stable identity]
+  Age: [age]
+
+  Substrate
+    Tension: [value]
+    Activation: [value]
+    Memory: [value]
+    Field depth: [value]
+
+  Ecology
+    Succession: [stage]
+    Stability: [value]
+```
+
+The exact presentation may be adjusted to Jade's supported component API.
+
+Display unavailable or uninitialized state explicitly rather than showing fabricated zero values.
+
+Use server-provided information where the inspected target requires server state.
+
+Do not rely on client-side guesses of server-authoritative simulation values.
+
+The plugin must work on a dedicated server and a client/server integrated world.
+
+---
+
+# PART VI — NATIVE MOB SYSTEMS
+
+## 15. Objective
+
+UTD must demonstrate its own mob conditioning and environmental response systems.
+
+Mob Awareness and Nox have been removed from the intended dependency set.
+
+Do not create adapters for either mod.
+
+The earlier source audit identified:
+
+- `MobConditioningEngine`
+- `MobConditioningService`
+- `MobBehaviorActuator`
+- `FieldActuatorRegistry`
+
+The native conditioning system is the intended replacement for the removed external mob-behaviour mods.
+
+## 16. Verify actual runtime behaviour
+
+Inspect the actual source and establish:
+
+1. Whether mob conditioning is disabled by default.
+2. Which configuration option enables it.
+3. When the service registers lifecycle hooks.
+4. When conditioning is evaluated.
+5. Whether it operates per entity, per chunk or per tick.
+6. Which attributes are changed.
+7. Whether changes are reversible.
+8. Whether changes are recalculated as UTD state evolves.
+9. Whether `MobBehaviorActuator` is registered and invoked by the field actuator pipeline.
+10. Which actual effects it produces.
+11. Whether those effects change AI decisions or only attributes/difficulty.
+
+Do not describe attribute scaling as advanced AI behaviour.
+
+Separate the following:
+
+- Attribute conditioning.
+- Mob behaviour changes.
+- Environmental difficulty changes.
+- Regional ecological effects.
+
+## 17. Implement necessary native improvements
+
+Where the existing implementation is incomplete, implement only changes supported by the current architecture.
+
+Requirements:
+
+- Conditioning must use actual UTD semantic or substrate conditions.
+- It must be deterministic where the existing design requires deterministic behaviour.
+- It must not accumulate attribute modifiers on every update.
+- It must remove or update obsolete modifiers correctly.
+- It must not affect entities outside the intended conditions.
+- It must respect existing configuration controls.
+- It must not introduce a permanent difficulty increase after an entity leaves a region unless that is explicitly intended and documented.
+
+If the native mob systems already work correctly, do not rewrite them.
+
+Add tests for the actual conditioning behaviour.
+
+Do not claim that UTD has sophisticated mob AI unless the implementation genuinely changes AI decision-making.
+
+---
+
+# PART VII — LIFECYCLE, OPTIONAL DEPENDENCIES AND REGISTRATION
+
+## 18. Optional integration architecture
+
+The companion integrations must not become mandatory dependencies for UTD.
+
+The mod must continue working if any or all of JustQuests, Scriptor or Jade are absent.
+
+Inspect the existing build configuration and choose the least disruptive architecture.
+
+Possible structure:
+
+```text
+com.utdmod.api
+    UTDEnvironmentApi
+    UTDStateProvider
+    UTDEventProvider
+    UTDActuationProvider
+    snapshots
+    events
+    results
+
+com.utdmod.integration
+    IntegrationManager
+
+com.utdmod.integration.justquests
+    UTDRegionStateObjective
+    UTDSubstrateConditionObjective
+    UTDSuccessionObjective
+    UTDJustQuestsIntegration
+
+com.utdmod.integration.scriptor
+    UTDInfuseRegionAction
+    UTDTensionResponseAction
+    UTDRegionalDescriptor
+    UTDRegionTarget
+    UTDScriptorIntegration
+
+com.utdmod.integration.jade
+    UTDJadePlugin
+    UTDServerDataProvider
+    UTDClientTooltip
+
+com.utdmod.mob
+    existing native mob conditioning implementation
+```
+
+Adapt this to the actual repository rather than creating duplicate or redundant packages.
+
+Keep the public API inside the UTD JAR unless there is a concrete build or distribution reason to split it into another artifact.
+
+## 19. Optional classloading
+
+This is critical.
+
+`FabricLoader.isModLoaded()` alone does not guarantee safe optional integration if a class referencing an absent dependency is eagerly loaded.
+
+Use isolated integration classes and ensure they are only loaded after the relevant mod is confirmed present.
+
+For example:
+
+- JustQuests-specific types must remain inside the JustQuests integration.
+- Scriptor-specific types must remain inside the Scriptor integration.
+- Jade client-specific types must remain inside the appropriate Jade/client integration.
+
+Do not make UTD's main entrypoint statically reference optional classes.
+
+Inspect the actual Fabric entrypoint requirements of each companion mod.
+
+Use optional dependency metadata where appropriate, but do not turn soft dependencies into hard dependencies.
+
+## 20. Registration lifecycle
+
+Separate registry registration from runtime state access.
+
+The earlier audit recommended `SERVER_STARTED` for querying initialized UTD state. That does not mean every custom registry should be registered at server start.
+
+Determine the correct lifecycle for each integration:
+
+- JustQuests objective types must be registered before quest definitions are decoded.
+- Scriptor words must be registered before spell definitions or registry-dependent resources are loaded.
+- Jade plugin registration must follow Jade's actual plugin lifecycle.
+- UTD state listeners and runtime subscriptions must be established at the correct server lifecycle point.
+- All runtime listeners must be removed at server shutdown.
+
+Do not apply one lifecycle event indiscriminately to every integration.
+
+Verify registration timing by inspecting the exact companion implementations and testing actual resource loading.
+
+---
+
+# PART VIII — SECURITY, PERFORMANCE AND CORRECTNESS
+
+## 21. Non-negotiable rules
+
+Never:
+
+- Expose mutable UTD internal state.
+- Expose internal mutable maps.
+- Expose unrestricted actuator registration.
+- Force-load chunks to obtain snapshots.
+- Directly mutate substrate internals from companion integrations.
+- Directly modify arbitrary world state through the public API.
+- Assume missing data is zero.
+- Assume a region's ephemeral numeric ID is stable.
+- Perform unbounded work on every tick.
+- Emit high-frequency events for continuously changing variables.
+- Swallow exceptions without logging.
+- Claim an integration works without a test demonstrating it.
+
+## 22. Performance
+
+Use snapshots and event subscriptions appropriately.
+
+Polling is suitable for current local state.
+
+Events are suitable for meaningful transitions.
+
+Avoid repeatedly calculating region-wide statistics for every player every tick.
+
+Cache only where invalidation is well-defined.
+
+Do not introduce unnecessary global scans.
+
+Do not create one listener per chunk when a shared listener or controlled query is sufficient.
+
+Avoid excessive network synchronization through Jade.
+
+---
+
+# PART IX — TESTING AND VERIFICATION
+
+## 23. Build verification
+
+Run the project's existing Gradle build and test tasks.
+
+At minimum:
+
+- Compile with Java 17.
+- Verify Fabric metadata.
+- Verify the final mod JAR.
+- Verify optional dependencies are not accidentally mandatory.
+- Verify all integration classes compile against the exact installed JARs.
+
+Do not silently change Minecraft, Fabric API or companion-mod versions to make compilation succeed.
+
+## 24. API tests
+
+Test:
+
+- Snapshot availability.
+- Uninitialized state.
+- Unloaded chunks.
+- Missing regions.
+- Invalid dimensions.
+- Server-thread enforcement.
+- Immutable DTO behaviour.
+- Listener subscription and unsubscription.
+- Listener exception isolation.
+- Shutdown cleanup.
+- Actuation validation.
+- Rate limiting.
+- Duplicate submissions.
+- Off-thread submission handling.
+
+## 25. JustQuests tests
+
+Demonstrate:
+
+1. JustQuests loads with UTD installed.
+2. The custom objective types register successfully.
+3. Quest definitions containing UTD objective types decode.
+4. A valid player location is evaluated against the correct dimension and chunk.
+5. An unmet condition remains incomplete.
+6. A met condition completes correctly.
+7. Missing UTD state does not produce false completion.
+8. Resource reload does not cause duplicate registration or crashes.
+
+If quest-to-UTD actuation is implemented, test its idempotency and rejection handling separately.
+
+## 26. Scriptor tests
+
+Demonstrate:
+
+1. Scriptor loads with UTD installed.
+2. Custom words register successfully.
+3. Spell definitions can resolve those words.
+4. Actions receive the expected caster/target context.
+5. UTD state is queried from the correct location.
+6. A valid bounded actuation is submitted.
+7. Invalid or unavailable targets are handled safely.
+8. Rate limits are respected.
+9. Normal Scriptor functionality remains intact.
+
+## 27. Jade tests
+
+Demonstrate:
+
+1. Jade discovers the UTD plugin.
+2. Server-side state is synchronized correctly.
+3. The tooltip displays actual UTD state.
+4. Uninitialized and unavailable states are represented correctly.
+5. Client/server separation is correct.
+6. Dedicated-server startup does not crash.
+7. Jade being absent does not affect UTD.
+
+## 28. Mob tests
+
+Demonstrate:
+
+1. The correct configuration enables conditioning.
+2. Conditioning is actually invoked at runtime.
+3. A relevant UTD condition produces the intended mob effect.
+4. Leaving the condition removes or updates the effect correctly.
+5. No modifier accumulation occurs.
+6. Disabled configuration prevents conditioning.
+7. `MobBehaviorActuator` produces its documented effect, if it is genuinely registered and active.
+
+Separate automated verification from in-game verification.
+
+Do not claim an in-game test was performed unless Minecraft was actually launched and the test was observed.
+
+---
+
+# PART X — DOCUMENTATION AND DELIVERABLES
+
+## 29. Documentation
+
+Create or update appropriate documentation explaining:
+
+- Public UTD API.
+- Snapshot structures.
+- Availability semantics.
+- Event types.
+- Actuation operations.
+- Validation rules.
+- API versioning.
+- JustQuests objective types and example definitions.
+- Scriptor words and example spell definitions.
+- Jade tooltip fields.
+- Mob conditioning configuration.
+- Optional dependency behaviour.
+- Known limitations.
+
+Examples must match the actual implementation and exact companion versions.
+
+Do not document hypothetical functionality as implemented.
+
+## 30. Final implementation report
+
+At completion, provide a structured report with:
+
+### A. Files changed
+
+List every created, modified and deleted file.
+
+Explain why each modification was necessary.
+
+### B. API implementation
+
+Identify the actual public API methods, DTOs, events and actuation operations implemented.
+
+### C. JustQuests
+
+List implemented objective types, their exact serialization fields and test results.
+
+### D. Scriptor
+
+List implemented words, their exact behaviour and test results.
+
+### E. Jade
+
+Describe the implemented tooltip and the state fields displayed.
+
+### F. Native mob systems
+
+Describe what actually changes in mob attributes or behaviour, how it is enabled and what was tested.
+
+### G. Build and test results
+
+Report exact commands and outcomes.
+
+Distinguish:
+
+- Compiled.
+- Automated test passed.
+- Runtime test passed.
+- In-game test passed.
+- Not tested.
+
+### H. Remaining limitations
+
+List incomplete functionality and the precise reason it remains incomplete.
+
+### I. Git safety
+
+Report the initial and final Git status.
+
+Confirm that unrelated pre-existing modifications were preserved.
+
+---
+
+# PART XI — EXECUTION RULES
+
+## 31. Implementation discipline
+
+Proceed in dependency order:
+
+1. Inspect repository and exact JAR APIs.
+2. Verify current UTD API and internal implementation.
+3. Implement or repair the public UTD API foundation.
+4. Implement and test JustQuests integration.
+5. Implement and test Scriptor integration.
+6. Implement and test Jade integration.
+7. Verify and improve native mob conditioning.
+8. Run complete build and test suite.
+9. Document the finished implementation.
+
+Do not stop after producing an architecture document.
+
+Do not merely create empty adapter classes or registration stubs.
+
+Every integration must have a real implementation and a corresponding verification path.
+
+If an exact API assumption is false, adapt to the actual installed API. Do not fabricate signatures or modify the companion mod.
+
+If a feature cannot be implemented safely through the available public API, document the precise blocker and implement the remaining supported functionality.
+
+Do not silently omit a requested integration.
+
+Do not perform unrelated refactoring.
+
+Do not overwrite pre-existing user work.
+
+Do not reset Git.
+
+Do not clean the repository.
+
+Do not launch Minecraft without explicit authorization.
+
+## 32. Definition of completion
+
+This task is complete only when:
+
+- UTD exposes a safe, usable public integration API.
+- JustQuests can evaluate real UTD state through custom objectives.
+- Scriptor can use real UTD state in custom spell actions and submit bounded effects where supported.
+- Jade displays real server-authoritative UTD state in-game.
+- UTD's own mob conditioning system is verified and operational.
+- Optional integrations do not crash or disable UTD when companion mods are absent.
+- The project builds successfully.
+- The implemented functionality has meaningful tests.
+- Documentation describes the actual implementation rather than the intended design.
+
+The result must be a working UTD integration architecture, not a collection of nominal adapters.
+
+2. The additional task we need
+
+I would make this a mandatory preliminary phase of the larger implementation.
+
+Phase 0 — UTD Simulation Activation and Gameplay Visibility Audit
+
+Before implementing companion adapters, the agent must establish:
+
+    Which existing systems are registered.
+
+    Which are enabled by configuration.
+
+    Which are actually invoked during runtime.
+
+    Which produce measurable simulation changes.
+
+    Which produce visible Minecraft-world changes.
+
+    Which are ineffective because of thresholds, actuator tuning, update frequency or missing connections.
+
+    Which systems are incomplete or broken.
+
+The agent must inspect the actual source, configuration and runtime execution paths. It must not accept previous reports as proof.
+3. What we specifically need to activate and verify
+A. AWE ecological succession
+[Datapack] Dynamic Life [1.21.5 - 1.21.9] - Minecraft-France
+Dynamic Life [1.21.5 - 1.21.11] (Minecraft but with Living Ecosystems) Minecraft Data Pack
+FREE 10k x 10k Survival Map - Farlands | BuiltByBit
+
+The agent must establish whether the complete succession chain is functioning:
+
+    Pioneer establishment.
+
+    Pioneer mortality.
+
+    Litter accumulation.
+
+    Litter decomposition.
+
+    Nutrient availability.
+
+    Grass establishment and competition.
+
+    Shrub establishment.
+
+    Soil maturity accumulation.
+
+    Tree establishment.
+
+    Canopy competition and shading.
+
+    Disturbance and recovery.
+
+It must verify that these are actual interacting ecological processes rather than independent counters.
+
+It must also verify that biome conditions meaningfully constrain succession.
+
+The intended behaviour is that cold or dry conditions can arrest succession while favourable conditions permit further development. The report describes this behaviour, but the agent must verify it against the actual implementation.
+B. Endogenous ecological-substrate coupling
+
+This is particularly important to UTD's identity.
+
+The agent must verify the complete causal path:
+Ecological state→(GM,GD)→Substrate Memory and Depth
+Ecological state→(GM​,GD​)→Substrate Memory and Depth
+
+It must establish whether removing ecological cover actually reduces endogenous forcing and whether Memory and Depth subsequently evolve according to their implemented dynamics.
+
+It must also verify whether ecological recovery restores the endogenous forcing.
+
+Do not accept a visual correlation as proof of coupling. Require numerical evidence from controlled tests.
+C. VisualPattern and landscape actuators
+Realistic Minecraft Worlds — The Art Of Blocks
+Why Parents should set Limits on Minecraft: 5 Strategies for Kids with ADHD and Autism
+Tropicana Reborn | V2.0 | Completely New and Revised! Minecraft Map
+
+The agent must investigate why the existing simulation produces weak visual signals.
+
+For every actuator, determine:
+
+    Is it registered?
+
+    Is it enabled?
+
+    Is its execution condition satisfied?
+
+    Is it called by the tick pipeline?
+
+    Does it select the expected chunks?
+
+    Does it actually modify blocks?
+
+    Are modifications being rejected by protection or validity checks?
+
+    Is its effect too infrequent or too subtle?
+
+    Does it interfere with other actuators?
+
+This includes the reported:
+
+    GrassWearActuator
+
+    EcologicalVegetationActuator
+
+    ResourceRegenerationActuator
+
+    WeatherActuator
+
+    VisualPattern-related block placement.
+
+D. Mob conditioning
+
+The report explicitly says this depends on configuration.
+
+The agent must inspect the actual configuration defaults and determine whether mob conditioning is disabled.
+
+If it is disabled, the agent must:
+
+    Identify why it was disabled.
+
+    Determine whether the implementation is safe and functional.
+
+    Verify that its modifiers do not accumulate.
+
+    Verify removal or recalculation when conditions change.
+
+    Enable it by default only if the implementation and gameplay balance justify doing so.
+
+Do not silently change the default before establishing those facts.
+4. The prompt to add before the integration implementation
+
+This should be inserted at the beginning of the previous implementation prompt, before the JustQuests, Scriptor and Jade work.
+# PHASE 0 — UTD EXISTING SIMULATION ACTIVATION, FUNCTIONALITY AND GAMEPLAY VISIBILITY AUDIT
+
+## Mission
+
+Before implementing the companion integrations, perform a comprehensive audit of UTD's existing simulation systems and make the necessary corrections to ensure that the simulation is genuinely active, operational, observable and capable of producing meaningful in-game consequences.
+
+This is not merely a configuration review.
+
+The objective is to establish whether UTD's existing ecological succession, endogenous coupling, substrate dynamics, field actuators, environmental responses and mob conditioning systems actually operate as intended.
+
+The existing UTD implementation must be treated as the primary simulation. Companion integrations must not be used to compensate for incomplete or inactive native functionality.
+
+The previous source report made several important claims:
+
+- AWE ecological succession evolves continuously.
+- Ecological conditions influence substrate Memory and Depth through endogenous forcing.
+- VisualPattern maps succession stages to block placements.
+- GrassWearActuator produces paths in frequently traversed areas.
+- EcologicalVegetationActuator changes vegetation according to ecological conditions.
+- ResourceRegenerationActuator regenerates resources in eligible abandoned chunks.
+- WeatherActuator responds to high-tension regions.
+- Mob conditioning may be disabled by default.
+- Several of these effects are reportedly too subtle to be noticeable during ordinary gameplay.
+
+These claims must be independently verified against the current repository.
+
+Do not assume the previous report is completely accurate.
+
+## 1. Repository safety
+
+Before inspection:
+
+1. Record the repository root.
+2. Record the current Git branch and commit.
+3. Record the complete initial Git status.
+4. Identify all existing modifications, deletions and untracked files.
+5. Preserve all pre-existing user changes.
+
+Do not:
+
+- Reset Git.
+- Clean the repository.
+- Discard existing changes.
+- Overwrite unrelated files.
+- Regenerate existing project files unnecessarily.
+- Launch Minecraft without explicit authorization.
+
+Perform the audit before making implementation changes.
+
+## 2. Build a complete system activation inventory
+
+Inspect every existing UTD subsystem relevant to simulation and gameplay.
+
+At minimum, investigate:
+
+- AWE ecological succession.
+- EnvironmentalState.
+- SuccessionState.
+- SubstrateState.
+- SubstrateSemantics.
+- EndogenousCoupling.
+- RegionEcologyManager.
+- RegionManager.
+- FieldActuatorRegistry.
+- VisualPattern.
+- GrassWearActuator.
+- EcologicalVegetationActuator.
+- ResourceRegenerationActuator.
+- WeatherActuator.
+- MobConditioningEngine.
+- MobConditioningService.
+- MobBehaviorActuator.
+- TensionServerTick.
+- Chunk tension integration.
+- Environmental initialization.
+- Chunk lifecycle and persistence.
+
+For every relevant system, record:
+
+| Property | Required investigation |
+|---|---|
+| Implemented | Does the implementation actually exist? |
+| Registered | Is it registered in the runtime system? |
+| Enabled | Is it enabled by configuration or feature flags? |
+| Invoked | Is its execution path actually reached? |
+| Preconditions | What conditions must be satisfied? |
+| Update frequency | How often does it execute? |
+| Output | What state or world changes does it produce? |
+| Persistence | Does its state survive unload/reload and world restart? |
+| Visibility | Can a player observe its effects? |
+| Limitations | What prevents the expected effect? |
+
+Classify each subsystem as:
+
+- IMPLEMENTED_AND_ACTIVE
+- IMPLEMENTED_BUT_DISABLED
+- REGISTERED_BUT_NOT_INVOKED
+- INVOKED_BUT_INEFFECTIVE
+- FUNCTIONAL_BUT_VISUALLY_SUBTLE
+- PARTIALLY_IMPLEMENTED
+- BROKEN
+- NOT_IMPLEMENTED
+
+Do not classify a subsystem as active merely because its class exists.
+
+Trace registration, invocation and actual output.
+
+## 3. Audit AWE ecological succession
+
+Establish whether the ecological succession model operates as a continuous state-transition system.
+
+Investigate the complete ecological chain:
+
+1. Pioneer vegetation establishment.
+2. Pioneer mortality.
+3. Litter accumulation.
+4. Litter decomposition.
+5. Nutrient production and availability.
+6. Grass establishment.
+7. Competition between pioneer vegetation and grass.
+8. Shrub establishment.
+9. Soil maturity accumulation.
+10. Tree establishment.
+11. Canopy competition and shading.
+12. Disturbance response.
+13. Recovery following disturbance.
+
+For every transition, identify:
+
+- The governing implementation.
+- Input variables.
+- Output variables.
+- Update frequency.
+- Environmental constraints.
+- Thresholds.
+- Growth and decay rates.
+- Whether the transition is coupled to other ecological variables.
+
+Verify that succession is not simply a timer-based sequence.
+
+Verify that environmental conditions can produce different outcomes.
+
+The intended behaviour described by the previous report is:
+
+- Cold or dry environments may remain at early succession stages.
+- Favourable environments may progress toward mature vegetation.
+- Disturbance can restart or reverse succession.
+- Existing soil maturity can influence recovery.
+- Mature organic systems can sustain different ecological conditions from bare or disturbed ground.
+
+These are hypotheses to verify against the source and controlled tests, not assumptions to hardcode.
+
+Do not increase all ecological rates indiscriminately.
+
+Determine whether ecological evolution is too slow for ordinary gameplay because of:
+
+- Incorrect update frequency.
+- Excessively conservative coefficients.
+- Missing initialization.
+- Unreachable transition conditions.
+- Incorrect environmental inputs.
+- Incorrect state persistence.
+- Competing equations.
+- Actuator failure.
+
+Correct the actual cause.
+
+## 4. Audit endogenous ecological-substrate coupling
+
+This subsystem is central to UTD's intended identity.
+
+Verify the complete implementation of:
+
+\[
+G_M \rightarrow \text{Memory}
+\]
+
+\[
+G_D \rightarrow \text{Depth}
+\]
+
+where ecological conditions provide endogenous forcing to substrate Memory and Depth.
+
+Establish:
+
+1. Whether the endogenous provider is installed.
+2. Whether the provider is the intended ecological provider.
+3. Whether another provider accidentally replaces it.
+4. Whether the provider is invoked during the simulation update.
+5. Whether ecological variables actually influence its output.
+6. Whether forcing is applied to the correct chunk.
+7. Whether the forcing is bounded and numerically stable.
+8. Whether the forcing is persisted or reproducibly reconstructed.
+9. Whether ecological disturbance reduces the forcing.
+10. Whether ecological recovery restores it.
+
+Pay particular attention to the existing single-provider design in EndogenousCoupling.
+
+Do not introduce a second provider that silently replaces the native ecological provider.
+
+If multiple endogenous contributions are needed, design an explicit compositional mechanism rather than overwriting the existing provider.
+
+### Controlled coupling test
+
+Construct or use a controlled test with equivalent initial substrate conditions.
+
+Compare:
+
+A. A chunk with developed ecological conditions.
+
+B. A chunk with bare or heavily disturbed ecological conditions.
+
+C. A previously developed chunk after ecological disturbance.
+
+D. A disturbed chunk during subsequent ecological recovery.
+
+Record:
+
+- Ecological variables.
+- OrganicMemoryForcing.
+- StructuralDepthForcing.
+- Substrate Memory.
+- Substrate Depth.
+- Relevant decay terms.
+- Simulation time.
+
+Determine whether the expected causal relationships actually occur.
+
+Do not claim ecological coupling merely because Memory and Depth happen to differ between two chunks.
+
+The report must establish that the ecological forcing mechanism causes the observed difference.
+
+## 5. Audit VisualPattern and landscape expression
+
+The simulation must have meaningful in-game expression.
+
+Inspect VisualPattern and every actuator responsible for translating simulation state into Minecraft-world changes.
+
+In particular:
+
+- GrassWearActuator.
+- EcologicalVegetationActuator.
+- ResourceRegenerationActuator.
+- WeatherActuator.
+- Any succession-stage block placement actuator.
+- Any other registered landscape or environmental actuator.
+
+For each actuator, establish:
+
+1. Registration.
+2. Enablement.
+3. Invocation.
+4. Target selection.
+5. Preconditions.
+6. Mutation logic.
+7. Mutation frequency.
+8. Cooldowns.
+9. Failure conditions.
+10. Interaction with other actuators.
+11. Persistence.
+12. Player-visible result.
+
+Investigate whether VisualPattern is actually connected to the active actuator pipeline.
+
+A mapping class existing in the source does not prove that succession changes produce block changes.
+
+Trace the entire path:
+
+```text
+Ecological state
+    -> Succession stage
+        -> VisualPattern selection
+            -> Actuator invocation
+                -> Valid block selection
+                    -> World mutation
+                        -> Persistent visible result
+```
+
+Identify the exact point at which the intended effect becomes weak or disappears.
+
+## 6. Improve landscape visibility without destroying simulation integrity
+
+The objective is to make UTD's environmental processes perceptible during ordinary gameplay.
+
+A player standing on a hill overlooking a developed world should eventually be able to distinguish meaningful landscape histories and conditions.
+
+Potential visual outcomes include:
+
+- Pioneer vegetation on recently disturbed ground.
+- Gradual grass establishment.
+- Shrub development.
+- Mature tree coverage where soil conditions permit.
+- Vegetation thinning in disturbed regions.
+- Persistent ground scars and worn paths.
+- Ecological recovery following abandonment.
+- Spatially differentiated weather responses.
+- Distinct landscape character between mature and degraded regions.
+
+These are desired outcomes, not permission to force arbitrary block placements.
+
+### Tuning requirements
+
+Investigate the actual causes of weak visual effects.
+
+Tune only the responsible parameters.
+
+Consider separate controls for:
+
+- Ecological simulation rate.
+- Environmental actuator execution interval.
+- Visual transition thresholds.
+- Block-change probability.
+- Spatial density.
+- Maximum changes per chunk or tick.
+- Recovery and disturbance response.
+- Visual effect persistence.
+
+Do not solve weak visibility by accelerating every underlying physical or ecological equation.
+
+Preserve the distinction between:
+
+- The simulation's internal evolution.
+- The rate at which players can perceive its consequences.
+- The rate at which world blocks are modified.
+
+Where appropriate, use presentation-level tuning to make legitimate state changes more visible without distorting the underlying simulation.
+
+### Block mutation safety
+
+All landscape actuators must respect:
+
+- Chunk loading.
+- World height limits.
+- Block validity.
+- Existing block properties.
+- Block entities.
+- Player-built structures.
+- Containers.
+- Protected regions.
+- Natural versus player-placed block distinctions where available.
+- Server-thread execution.
+- Per-tick mutation budgets.
+
+Do not destroy player constructions to make ecological effects more dramatic.
+
+Do not regenerate resources inside player bases or protected structures.
+
+Do not allow competing actuators to oscillate blocks indefinitely.
+
+Do not create excessive block updates or network traffic.
+
+## 7. Audit GrassWearActuator
+
+Verify whether player traversal actually produces persistent ground wear.
+
+Determine:
+
+- How traversal is measured.
+- Whether repeated player movement accumulates correctly.
+- Whether wear thresholds are reachable.
+- Whether the actuator selects valid ground blocks.
+- Whether paths persist.
+- Whether vegetation can recover after traversal decreases.
+- Whether the system distinguishes frequent paths from isolated movement.
+
+If the actuator is already functional but too subtle, tune its presentation and execution frequency.
+
+Do not convert every travelled block into dirt.
+
+The result should be spatially meaningful paths rather than uniform terrain degradation.
+
+## 8. Audit EcologicalVegetationActuator
+
+Verify whether ecological conditions produce actual vegetation changes.
+
+Determine:
+
+- Which vegetation types it modifies.
+- How succession stage affects selection.
+- Whether vegetation density responds to ecological variables.
+- Whether disturbance removes vegetation.
+- Whether recovery allows re-establishment.
+- Whether changes are persistent.
+- Whether changes respect biome suitability.
+
+Make vegetation differences sufficiently visible to distinguish meaningful ecological states.
+
+Do not introduce vegetation that is inappropriate for the biome merely to create visual variety.
+
+## 9. Audit ResourceRegenerationActuator
+
+Verify the reported gradual regeneration of resources in abandoned chunks.
+
+Determine:
+
+- Which resources are eligible.
+- What qualifies as an abandoned chunk.
+- Whether player modifications are protected.
+- Whether regeneration uses actual ecological or substrate conditions.
+- Whether regeneration is bounded.
+- Whether resources can regenerate repeatedly without limit.
+- Whether regeneration creates duplicate or exploitable resources.
+- Whether chunk unload/reload changes the result.
+
+Preserve survival balance.
+
+Do not enable resource regeneration globally without understanding its gameplay consequences.
+
+## 10. Audit WeatherActuator
+
+Verify whether weather responds to high-tension regions.
+
+Determine:
+
+- Whether regional or local tension is used.
+- Whether weather selection is actually conditioned by UTD.
+- Whether weather changes are spatially and temporally coherent.
+- Whether the actuator causes excessive weather oscillation.
+- Whether the effects are visible to players.
+- Whether vanilla weather state and multiplayer synchronization are handled correctly.
+
+Do not create arbitrary storms merely because a region has high tension.
+
+The relationship must be grounded in the existing implementation and documented mapping.
+
+## 11. Audit mob conditioning and configuration
+
+Inspect the actual default configuration and runtime registration of:
+
+- MobConditioningEngine.
+- MobConditioningService.
+- MobBehaviorActuator.
+
+Establish whether mob conditioning is disabled by default.
+
+If disabled, determine:
+
+1. Why it was disabled.
+2. Whether the feature is complete.
+3. Whether its attribute modifications are safe.
+4. Whether modifiers are updated rather than accumulated.
+5. Whether effects are removed or recalculated when conditions change.
+6. Whether the system has acceptable performance.
+7. Whether it changes attributes, AI decisions or both.
+
+Do not call attribute modification advanced AI.
+
+If the system is safe and sufficiently complete, enable it by default only after evaluating survival balance.
+
+If it should remain configurable, provide clearly documented configuration options and sensible defaults.
+
+Verify that disabled configuration actually prevents the relevant processing.
+
+## 12. Persistence and long-term simulation
+
+Investigate whether all relevant ecological and substrate states persist correctly across:
+
+- Chunk unload and reload.
+- Server shutdown and restart.
+- World save and reload.
+- Region recomputation.
+- Resource reload where relevant.
+
+A world that appears to evolve but loses its ecological history after restarting is not an acceptable final gameplay experience.
+
+Check for:
+
+- Missing NBT serialization.
+- State reconstruction errors.
+- Duplicate initialization.
+- Lost endogenous forcing.
+- Stale region references.
+- Incorrect default-state creation.
+- Non-deterministic recovery caused by lifecycle ordering.
+
+Do not interpret missing state as zero.
+
+## 13. Testing strategy
+
+Use controlled automated tests and existing simulation harnesses wherever possible.
+
+Do not launch Minecraft without authorization.
+
+At minimum, test:
+
+### AWE
+- Bare chunk development.
+- Mature ecological state.
+- Disturbance.
+- Recovery.
+- Cold/dry environmental constraint.
+- Favourable environmental progression.
+
+### Endogenous coupling
+- Developed ecological state produces measurable forcing.
+- Disturbance reduces forcing.
+- Memory and Depth respond through their actual equations.
+- Recovery restores forcing.
+- No provider replacement occurs.
+
+### Landscape actuators
+- Each actuator registers.
+- Each actuator is invoked.
+- Eligible conditions produce block mutations.
+- Ineligible conditions do not produce mutations.
+- Player-built structures remain protected.
+- Mutation budgets are respected.
+
+### Mob systems
+- Enabled configuration produces the expected effect.
+- Disabled configuration prevents the effect.
+- Modifiers do not accumulate.
+- Changes are recalculated or removed correctly.
+
+### Persistence
+- Ecological state survives chunk reload.
+- Substrate state survives chunk reload.
+- Relevant state survives server restart where persistence is intended.
+
+Separate simulation tests from actual Minecraft in-game tests.
+
+Do not claim that visual results have been verified in-game if only numerical tests were performed.
+
+## 14. Required deliverables
+
+Produce:
+
+### A. Activation matrix
+
+List every relevant subsystem and its actual status.
+
+### B. Configuration audit
+
+List all relevant configuration options, their defaults and their effects.
+
+### C. Execution-path audit
+
+For each system, show registration -> invocation -> output.
+
+### D. Ecological succession report
+
+Explain which succession processes work and which do not.
+
+### E. Endogenous coupling report
+
+Provide numerical evidence that ecological conditions influence Memory and Depth.
+
+### F. Visual actuator report
+
+Explain why visible effects are weak and identify the precise causes.
+
+### G. Mob conditioning report
+
+Establish its actual enablement state and runtime behaviour.
+
+### H. Corrections implemented
+
+List every change and its justification.
+
+### I. Tests
+
+Report exact test commands, inputs and results.
+
+### J. Remaining limitations
+
+Distinguish incomplete functionality, disabled functionality, tuning limitations and unverified in-game effects.
+
+### K. Git safety
+
+Report initial and final Git status and confirm all pre-existing user modifications were preserved.
+
+## 15. Execution boundary
+
+This phase must be completed before the companion integrations are implemented.
+
+The agent may modify UTD code where a verified defect, missing registration, incorrect configuration or inadequate tuning requires correction.
+
+However:
+
+- Do not perform unrelated refactoring.
+- Do not arbitrarily increase coefficients.
+- Do not weaken physical or ecological constraints to create visual effects.
+- Do not introduce scripted stage timers in place of ecological dynamics.
+- Do not force-load chunks.
+- Do not destroy player constructions.
+- Do not change persistent world behaviour without documenting the consequences.
+- Do not launch Minecraft without explicit authorization.
+
+When a change affects simulation behaviour, provide a before-and-after numerical comparison.
+
+When a change affects visual presentation, provide evidence from the actuator path and automated world-mutation tests. Mark actual in-game visibility as unverified until observed in Minecraft.
+
+## Definition of completion
+
+This phase is complete when the agent can demonstrate:
+
+1. Which native UTD systems are genuinely active.
+2. Which systems were disabled and why.
+3. Which systems were registered but not invoked.
+4. Whether AWE succession evolves through interacting ecological processes.
+5. Whether endogenous ecological forcing genuinely influences substrate Memory and Depth.
+6. Whether landscape actuators produce valid and persistent world changes.
+7. Whether mob conditioning is operational and appropriately configured.
+8. Whether the simulation survives chunk and world persistence.
+9. Which corrections were necessary to make the existing simulation operational and perceptible.
+
+Only after this phase is documented and verified should the agent proceed to the JustQuests, Scriptor and Jade integration implementation.
+

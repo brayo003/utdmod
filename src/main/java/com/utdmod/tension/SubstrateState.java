@@ -1,5 +1,7 @@
 package com.utdmod.tension;
 
+import com.utdmod.coupling.EndogenousSource;
+
 /**
  * Substrate state: activation, memory, transport, field depth, baseline, structural resistance.
  * This is the only evolving dynamical field.
@@ -10,6 +12,7 @@ package com.utdmod.tension;
  * the field-contract integration path and are persisted with the chunk.
  */
 public class SubstrateState {
+    private transient Runnable mutationListener;
     private double activation;
     private double memory;
     private double transport;
@@ -134,9 +137,35 @@ public class SubstrateState {
                                         double absoluteThroughput, double regionalBaselineTarget,
                                         double aspectExposure,
                                         SpatialStencil stencil, ParameterSet parameters) {
+        return integrateCopy(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters,
+            EndogenousSource.NONE);
+    }
+
+    /**
+     * Integrate-copy with the additive AWE-3 endogenous source.
+     *
+     * <p>Passing {@link EndogenousSource#NONE} is bit-identical to the uncoupled overload above.
+     */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput, double regionalBaselineTarget,
+                                        double aspectExposure,
+                                        SpatialStencil stencil, ParameterSet parameters,
+                                        EndogenousSource endogenous) {
+        return integrateCopy(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, null);
+    }
+
+    /** Integrate-copy with endogenous source and optional source-attribution collector. */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput, double regionalBaselineTarget,
+                                        double aspectExposure,
+                                        SpatialStencil stencil, ParameterSet parameters,
+                                        EndogenousSource endogenous,
+                                        FieldAttribution attribution) {
         SubstrateState next = snapshotCopy();
         next.applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
-            regionalBaselineTarget, aspectExposure, stencil, parameters);
+            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution);
         return next;
     }
 
@@ -174,6 +203,24 @@ public class SubstrateState {
                                       double absoluteThroughput, double regionalBaselineTarget,
                                       double aspectExposure,
                                       SpatialStencil stencil, ParameterSet parameters) {
+        applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters,
+            EndogenousSource.NONE, null);
+    }
+
+    /**
+     * Euler integration with the additive AWE-3 endogenous source.
+     *
+     * <p>The source is a per-integration-step increment supplied by the caller. It is sampled
+     * once per chunk per integration step and added inside the canonical derivative; it is not
+     * integrated again here or by any other subsystem.
+     */
+    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
+                                      double absoluteThroughput, double regionalBaselineTarget,
+                                      double aspectExposure,
+                                      SpatialStencil stencil, ParameterSet parameters,
+                                      EndogenousSource endogenous,
+                                      FieldAttribution attribution) {
         double prevA = activation;
         double prevM = memory;
         double prevD = fieldDepth;
@@ -228,7 +275,8 @@ public class SubstrateState {
 
         FieldDerivative deriv = FieldDerivative.computeUnified(
             prevA, prevM, prevD, prevB, prevS,
-            stencil, externalInput, incomingTransport, parameters, ctx);
+            stencil, externalInput, incomingTransport, parameters, ctx,
+            endogenous, attribution);
 
         activation  = clamp(prevA + deriv.dActivation, 0.0, parameters.v2ClampMax);
         memory      = clamp(prevM + deriv.dMemory,     0.0, parameters.v2ClampMax);
@@ -241,6 +289,7 @@ public class SubstrateState {
         peakActivation = Math.max(peakActivation, activation);
         convergence = 1.0 / (1.0 + Math.abs(activation - prevA) + memory + fieldDepth);
         refreshDerivedObservables(parameters);
+        notifyMutationListener();
     }
 
     static double rampGate(double timerSeconds, double qualifySeconds, double rampSeconds) {
@@ -307,6 +356,16 @@ public class SubstrateState {
         this.burstEwma = Math.max(0.0, burstEwma);
         this.activationExposure = Math.max(0.0, activationExposure);
         this.flowExposure = Math.max(0.0, flowExposure);
+        notifyMutationListener();
+    }
+
+    /** Attach transient owner notification; it is deliberately excluded from persistence. */
+    public void setMutationListener(Runnable listener) {
+        this.mutationListener = listener;
+    }
+
+    private void notifyMutationListener() {
+        if (mutationListener != null) mutationListener.run();
     }
 
     /**
@@ -392,7 +451,10 @@ public class SubstrateState {
 
     // ---- Accessors ----
 
-    public void setBaseline(double baseline) { this.baseline = baseline; }
+    public void setBaseline(double baseline) {
+        this.baseline = baseline;
+        notifyMutationListener();
+    }
 
     public double getActivation()     { return activation; }
     public double getMemory()         { return memory; }

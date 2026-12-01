@@ -7,6 +7,10 @@ import com.utdmod.interpretation.SubstrateSemantics;
 import com.utdmod.tension.AspectType;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -46,6 +50,53 @@ public class MobBehaviorActuatorTest {
         MobBehaviorActuator actuator = new MobBehaviorActuator();
         assertEquals("mob_behavior", actuator.getId(),
             "Actuator ID must be 'mob_behavior' — used as key in telemetry");
+    }
+
+    // ── registration & reachability (blaac §28.2 / §28.7) ──────────────────────
+
+    /**
+     * Proves the conditioning actuator is genuinely reachable from the field pipeline: the same
+     * {@code initialize()} the server entrypoint calls must register it under its contract id, so
+     * {@code actuateAll} will invoke it. This is the headless half of "conditioning is actually
+     * invoked at runtime"; the world-dependent half requires a live server.
+     */
+    @Test
+    void mobBehaviorActuator_isRegisteredByTheFieldRegistry() {
+        FieldActuatorRegistry.initialize();
+        assertTrue(FieldActuatorRegistry.registeredIds().contains("mob_behavior"),
+            "the field registry must expose the mob conditioning actuator under 'mob_behavior'");
+    }
+
+    /**
+     * Registration is idempotent and bounded: re-running {@code initialize()} must not duplicate
+     * actuators (it clears first), so the pipeline never accumulates executor entries.
+     */
+    @Test
+    void mobBehaviorActuator_registrationIsIdempotent() {
+        FieldActuatorRegistry.initialize();
+        int first = FieldActuatorRegistry.registeredCount();
+        FieldActuatorRegistry.initialize();
+        assertEquals(first, FieldActuatorRegistry.registeredCount(),
+            "re-initialising must not duplicate actuator registrations");
+        assertTrue(first >= 1, "at least the mob conditioning actuator is registered");
+    }
+
+    /**
+     * Source-contract anchor for the delegation wiring: the actuator must delegate to the bounded
+     * conditioning service (not re-implement conditioning), and the registry's {@code initialize()}
+     * must construct it. Mirrors the structural technique used for the companion integrations.
+     */
+    @Test
+    void mobBehaviorActuator_delegatesToTheBoundedService() throws IOException {
+        String actuator = Files.readString(
+            Path.of("src/main/java/com/utdmod/field/MobBehaviorActuator.java"));
+        assertTrue(actuator.contains("MobConditioningService.conditionChunk"),
+            "the actuator must delegate to MobConditioningService.conditionChunk");
+
+        String registry = Files.readString(
+            Path.of("src/main/java/com/utdmod/field/FieldActuatorRegistry.java"));
+        assertTrue(registry.contains("new MobBehaviorActuator()"),
+            "FieldActuatorRegistry.initialize() must register the mob conditioning actuator");
     }
 
     // ── ModalSemantics construction (D-MODAL-1 combative boost path) ──────────

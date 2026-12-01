@@ -506,9 +506,17 @@ public class ChunkTensionPersistenceTest {
         
         NbtCompound written = loaded.writeNbt(new NbtCompound());
         NbtList writtenList = written.getList("substrateChunks", 10);
-        
-        assertEquals(0, writtenList.size(),
-            "chunkStates-only entry should be lost during writeNbt (D4 defect confirmed)");
+
+        assertEquals(1, writtenList.size(),
+            "chunkStates-only legacy entry must survive writeNbt (P0 legacy-record fix)");
+
+        NbtCompound writtenChunk = writtenList.getCompound(0);
+        assertEquals(2, writtenChunk.getInt("state"),
+            "Legacy chunk state must survive the save cycle");
+        assertEquals(0.5, writtenChunk.getDouble("miningRate"), 1e-9,
+            "Legacy mining rate must survive the save cycle");
+        assertFalse(writtenChunk.contains("sActivation"),
+            "Legacy chunk-only record must not fabricate substrate values");
     }
 
     @Test

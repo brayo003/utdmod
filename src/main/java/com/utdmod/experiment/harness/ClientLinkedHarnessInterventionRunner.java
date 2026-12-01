@@ -112,7 +112,8 @@ public final class ClientLinkedHarnessInterventionRunner implements HarnessInter
     }
     HarnessInterventionRegistry.reserve(interventionId, experimentId, transport.targetId(), tick);
     if (spec.type == HarnessProtocolType.MINING) {
-      InterventionBlockLedger.begin(interventionId, transport.targetId(), blockId());
+      InterventionBlockLedger.begin(interventionId, transport.targetId(), blockId(),
+          spec.targetChunk.x, spec.targetChunk.z);
     }
     int centerX = (spec.targetChunk.x << 4) + 8;
     int centerZ = (spec.targetChunk.z << 4) + 8;
@@ -210,12 +211,17 @@ public final class ClientLinkedHarnessInterventionRunner implements HarnessInter
     if (spec != null && spec.type == HarnessProtocolType.MINING) {
       InterventionBlockLedger.Result ledger = InterventionBlockLedger.snapshot(interventionId);
       int removed = ledger == null ? 0 : ledger.removed;
-      HarnessInterventionOutcome.Status status = removed > 0
+      int requested = requestedCount();
+      // A2-remediation: completion requires the full requested count of valid removals.
+      // removed > 0 is insufficient — a request for 64 must not complete after 1 removal.
+      boolean meetsCount = requested > 0 ? removed >= requested : removed > 0;
+      HarnessInterventionOutcome.Status status = meetsCount
           ? HarnessInterventionOutcome.Status.COMPLETED
           : HarnessInterventionOutcome.Status.FAILED;
-      String reason = removed > 0
+      String reason = meetsCount
           ? null
-          : "baritone task stopped but no matching block removals were observed";
+          : "baritone task stopped but only " + removed + " of " + requested
+              + " requested block removals were observed";
       return observedOutcome(status, tick, session, reason);
     }
     long started = session.startedTick >= 0 ? session.startedTick : startTick;
@@ -259,7 +265,7 @@ public final class ClientLinkedHarnessInterventionRunner implements HarnessInter
             ledger.blockId == null || ledger.blockId.isEmpty() ? blockId() : ledger.blockId);
         verification.put("blocks_removed", removed);
         verification.put("requested_block_count", requestedCount());
-        verification.put("verified", removed > 0);
+        verification.put("verified", requestedCount() > 0 ? removed >= requestedCount() : removed > 0);
         verification.put("resulting_state", "minecraft:air");
         verification.put("target_chunk_x", spec.targetChunk.x);
         verification.put("target_chunk_z", spec.targetChunk.z);

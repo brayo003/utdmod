@@ -97,36 +97,36 @@ public class ModalPersistenceTest {
     }
 
     @Test
-    public void F3_modalEnabledWorldSavesCorrectlyWhenDisabled() {
-        // This test verifies that writing with modalEnabled=true and loading with modalEnabled=false
-        // does not cause errors (modal data is silently ignored)
+    public void F3_modalStateSurvivesSaveWhenDisabled() {
+        // modalEnabled gates modal simulation/input. It must not destroy state that was already
+        // recorded before the flag changed.
         UTDConfig.modalEnabled = true;
 
         ChunkTensionData data = new ChunkTensionData();
         ChunkPos pos = new ChunkPos(0, 0);
 
-        // Create substrate state (required for writeNbt)
         SubstrateState substrate = data.getOrCreateSubstrateState(pos);
 
         ModalState modal = data.getOrCreateModalState(pos);
         modal.setIntensity(AspectType.EXTRACTIVE, 0.5);
 
+        // Disable modal before the save. The recorded state must still be written.
+        UTDConfig.modalEnabled = false;
         NbtCompound nbt = new NbtCompound();
         data.writeNbt(nbt);
 
-        // Now disable modal and load
-        UTDConfig.modalEnabled = false;
+        NbtCompound chunk = nbt.getList("substrateChunks", 10).getCompound(0);
+        assertTrue(chunk.contains("modal"), "Modal tag must survive save while disabled");
+
         ChunkTensionData loaded = ChunkTensionData.fromNbt(nbt);
 
-        // Substrate should be intact
         SubstrateState restoredSubstrate = loaded.getSubstrateState(pos);
         assertNotNull(restoredSubstrate, "Substrate state intact");
 
-        // Modal data is not loaded when disabled (but substrate is intact)
         ModalState restored = loaded.getModalState(pos);
-        // When modalEnabled=false, the modal data is still in NBT but we don't use it
-        // The test should verify that loading doesn't crash
-        assertNotNull(restoredSubstrate, "Substrate loaded successfully");
+        assertNotNull(restored, "Modal state must be restored while disabled");
+        assertEquals(0.5, restored.getIntensity(AspectType.EXTRACTIVE), 1e-12,
+            "Recorded modal intensity must round-trip");
     }
 
     @Test
@@ -140,9 +140,9 @@ public class ModalPersistenceTest {
         // A chunk with T(x) = 0 (zero substrate state) and no contamination has no TTL extension,
         // so effectiveTimeout == timeoutMs.
         //
-        // We use NBT round-trip to create a stale chunk: fromNbt() writes lastAccessMs via touch()
-        // at the moment of load. We then immediately call pruneInactive(1) — if more than 1ms has
-        // elapsed since load (it always has), the chunk is pruned.
+        // We use NBT round-trip to create a stale chunk: fromNbt() migrates a missing legacy
+        // timestamp to the load time. We then immediately call pruneInactive(1) — if more than
+        // 1ms has elapsed since load (it always has), the chunk is pruned.
         //
         // The chunk has zero substrate state so T(x) = 0 — no TTL extension fires.
 

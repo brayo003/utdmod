@@ -13,6 +13,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.Heightmap;
 import net.minecraft.world.World;
+import java.util.TreeMap;
 
 /**
  * Global tension summary — a read-only aggregate of substrate metrics.
@@ -41,50 +42,103 @@ public final class TensionManager {
     private static final String[] CORRUPTION_LEVELS = {"Subtle", "Moderate", "Severe", "Catastrophic"};
     private static int currentCorruptionLevel = 0;
 
+    /** Cached contribution for one loaded substrate state; updated by ChunkTensionData events. */
+    public record MetricContribution(double tension, double depth, double memory,
+                                     double activation, boolean active) {}
+
+    private static double sumTension;
+    private static double sumTensionSquared;
+    private static double sumDepth;
+    private static double sumMemory;
+    private static double sumActivation;
+    private static long activeCount;
+    private static long metricCount;
+    private static final TreeMap<Double, Integer> tensionFrequency = new TreeMap<>();
+    private static final TreeMap<Double, Integer> depthFrequency = new TreeMap<>();
+
+    public static MetricContribution metricContribution(SubstrateState state) {
+        double tension = SubstrateObservationModel.computeLocalTension(state);
+        return new MetricContribution(tension, state.getFieldDepth(), state.getMemory(),
+            state.getActivation(), tension > SubstrateState.ACTIVE_TENSION_THRESHOLD);
+    }
+
+    public static void addMetricContribution(MetricContribution contribution) {
+        if (contribution == null) return;
+        sumTension += contribution.tension();
+        sumTensionSquared += contribution.tension() * contribution.tension();
+        sumDepth += contribution.depth();
+        sumMemory += contribution.memory();
+        sumActivation += contribution.activation();
+        if (contribution.active()) activeCount++;
+        metricCount++;
+        increment(tensionFrequency, contribution.tension());
+        increment(depthFrequency, contribution.depth());
+    }
+
+    public static void removeMetricContribution(MetricContribution contribution) {
+        if (contribution == null) return;
+        // resetMetrics() runs on SERVER_STOPPING, which Fabric fires before vanilla unloads
+        // chunks and raises CHUNK_UNLOAD. Once the aggregate has been zeroed there is nothing
+        // left to remove; decrementing the cleared frequency maps would throw and fail the
+        // chunk save. Removal is therefore a no-op after a reset.
+        if (metricCount <= 0) return;
+        sumTension -= contribution.tension();
+        sumTensionSquared -= contribution.tension() * contribution.tension();
+        sumDepth -= contribution.depth();
+        sumMemory -= contribution.memory();
+        sumActivation -= contribution.activation();
+        if (contribution.active()) activeCount--;
+        metricCount--;
+        decrement(tensionFrequency, contribution.tension());
+        decrement(depthFrequency, contribution.depth());
+        if (metricCount < 0 || activeCount < 0) {
+            throw new IllegalStateException("Global substrate metric contribution underflow");
+        }
+        if (metricCount == 0) {
+            sumTension = sumTensionSquared = sumDepth = sumMemory = sumActivation = 0.0;
+            activeCount = 0;
+            tensionFrequency.clear();
+            depthFrequency.clear();
+        }
+    }
+
+    private static void increment(TreeMap<Double, Integer> counts, double value) {
+        counts.merge(value, 1, Integer::sum);
+    }
+
+    private static void decrement(TreeMap<Double, Integer> counts, double value) {
+        Integer count = counts.get(value);
+        if (count == null) throw new IllegalStateException("Missing global metric contribution");
+        if (count == 1) counts.remove(value);
+        else counts.put(value, count - 1);
+    }
+
+    /** Clear transient summaries when a server lifecycle ends. */
+    public static void resetMetrics() {
+        sumTension = sumTensionSquared = sumDepth = sumMemory = sumActivation = 0.0;
+        activeCount = metricCount = 0;
+        tensionFrequency.clear();
+        depthFrequency.clear();
+        globalMeanTension = globalMaxTension = globalVariance = globalActiveFraction = 0.0;
+        globalMeanDepth = globalMaxDepth = globalMeanMemory = globalMeanActivation = 0.0;
+        stormActive = false;
+        currentCorruptionLevel = 0;
+    }
+
     private TensionManager() {}
 
-    /**
-     * Recompute all global metrics from substrate state across all server worlds.
-     * Called once per tick from TensionServerTick after substrate integration.
-     */
+    /** Publish maintained exact aggregates and update hysteresis once at the end of the tick. */
     public static void recompute(MinecraftServer server) {
-        double sumT = 0.0;
-        double sumTSq = 0.0;
-        double maxT = 0.0;
-        double sumDepth = 0.0;
-        double maxDepth = 0.0;
-        double sumMemory = 0.0;
-        double sumActivation = 0.0;
-        int activeCount = 0;
-        int totalCount = 0;
-
-        for (ServerWorld world : server.getWorlds()) {
-            ChunkTensionData data = ChunkTensionData.getServerState(world);
-            for (Map.Entry<ChunkPos, SubstrateState> entry : data.getSubstrateStatesView().entrySet()) {
-                ChunkPos pos = entry.getKey();
-                if (!world.isChunkLoaded(pos.x, pos.z)) continue;
-                SubstrateState ss = entry.getValue();
-                double t = SubstrateObservationModel.computeLocalTension(ss);
-                sumT += t;
-                sumTSq += t * t;
-                if (t > maxT) maxT = t;
-                double d = ss.getFieldDepth();
-                sumDepth += d;
-                if (d > maxDepth) maxDepth = d;
-                sumMemory += ss.getMemory();
-                sumActivation += ss.getActivation();
-                if (t > SubstrateState.ACTIVE_TENSION_THRESHOLD) activeCount++;
-                totalCount++;
-            }
-        }
-
-        if (totalCount > 0) {
-            globalMeanTension = sumT / totalCount;
-            globalVariance = (sumTSq / totalCount) - (globalMeanTension * globalMeanTension);
-            globalMeanDepth = sumDepth / totalCount;
-            globalMeanMemory = sumMemory / totalCount;
-            globalMeanActivation = sumActivation / totalCount;
-            globalActiveFraction = (double) activeCount / totalCount;
+        if (metricCount > 0) {
+            globalMeanTension = sumTension / metricCount;
+            globalVariance = (sumTensionSquared / metricCount)
+                - (globalMeanTension * globalMeanTension);
+            globalMeanDepth = sumDepth / metricCount;
+            globalMeanMemory = sumMemory / metricCount;
+            globalMeanActivation = sumActivation / metricCount;
+            globalActiveFraction = (double) activeCount / metricCount;
+            globalMaxTension = Math.max(0.0, tensionFrequency.lastKey());
+            globalMaxDepth = Math.max(0.0, depthFrequency.lastKey());
         } else {
             globalMeanTension = 0.0;
             globalVariance = 0.0;
@@ -92,9 +146,9 @@ public final class TensionManager {
             globalMeanMemory = 0.0;
             globalMeanActivation = 0.0;
             globalActiveFraction = 0.0;
+            globalMaxTension = 0.0;
+            globalMaxDepth = 0.0;
         }
-        globalMaxTension = maxT;
-        globalMaxDepth = maxDepth;
 
         // Storm flag driven by mean tension with hysteresis
         if (globalMeanTension > STORM_THRESHOLD && !stormActive) stormActive = true;

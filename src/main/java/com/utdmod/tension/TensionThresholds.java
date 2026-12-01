@@ -91,6 +91,28 @@ public final class TensionThresholds {
     public static final double ECOLOGY_ESCALATION_THRESHOLD = 0.45;
 
     /**
+     * Minimum T(x) for a chunk to be included in region formation (BFS seed condition).
+     *
+     * Previously this was set equal to CHUNK_STRAINED_THRESHOLD (0.35), which prevented
+     * regions from ever forming from forestry or movement alone — both activities produce
+     * T(x) well below 0.35. This made ecology and path formation inaccessible unless mining
+     * had already strained the region.
+     *
+     * Lowering this to 0.02 (just above numerical noise floor) allows regions to form
+     * from any meaningful substrate activity. Region STATE (DORMANT/GROWING/STRAINED/FRACTURED)
+     * is still computed from Region.getState() using the original tension thresholds, so
+     * STRAINED ecology actions remain correctly gated behind T >= CHUNK_STRAINED_THRESHOLD.
+     *
+     * Calibration rationale: 50 trees with updated forestry impulse (0.025/tree) produce
+     * peak T ≈ 0.015–0.04. Region formation at 0.02 is reachable from ~30 concentrated trees.
+     * Walking 200+ traversals over the same corridor produces T ≈ 0.005–0.025 per chunk.
+     * Mining 13+ diamonds produces T ≈ 0.05+ (well above this threshold).
+     *
+     * Change logged in: INTEGRATED_MECHANICS_READINESS/PARAMETER_CHANGE_REGISTER.md
+     */
+    public static final double CHUNK_REGION_FORMATION_THRESHOLD = 0.02;
+
+    /**
      * Verify that chunk thresholds are ordered and below the attainable ceiling.
      * @return true if thresholds are valid
      */

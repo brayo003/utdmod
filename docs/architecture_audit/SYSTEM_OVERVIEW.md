@@ -326,8 +326,8 @@ This design produces a **credible persistent world-state** rather than a **react
 
 ## NEXT SECTION
 
-For mathematical validation, see **DYNAMICS_AND_STABILITY.md**
+For mathematical validation, see **`../archive/DYNAMICS_AND_STABILITY.md`** (pre-refactor, historical)
 
-For spatial structure proof, see **SPATIAL_FIELD_ANALYSIS.md**
+For spatial structure proof, see **`../archive/SPATIAL_FIELD_ANALYSIS.md`** (pre-refactor, historical)
 
 For control properties, see **CONTROL_AND_INTERVENTION.md**

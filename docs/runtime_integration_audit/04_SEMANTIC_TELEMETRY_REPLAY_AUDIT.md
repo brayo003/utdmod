@@ -4,7 +4,7 @@
 
 **Status:** RUNTIME_PATH_VERIFIED (telemetry), PARTIALLY_VERIFIED (replay)
 
-Semantic telemetry is integrated into the runtime path and writes field snapshots and perturbation events to JSONL. Offline replay uses duplicated equations to reconstruct field state from events. However, replay fidelity is **NOT verified** against actual runtime trajectories due to lack of comparative test fixtures.
+Semantic telemetry is integrated into the runtime path and writes field snapshots and perturbation events to JSONL. Offline replay reuses production field-implementation code (not duplicated equations) to reconstruct field state from events. However, replay fidelity is **NOT verified** against actual runtime trajectories due to lack of comparative test fixtures.
 
 ## Source Files
 

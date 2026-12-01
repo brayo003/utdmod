@@ -19,7 +19,11 @@ public final class SubstrateEventValidator {
         NEGATIVE_MAGNITUDE,
         MAGNITUDE_OVER_CAP,
         UNKNOWN_ASPECT_KEY,
-        BAD_ASPECT_VALUE
+        BAD_ASPECT_VALUE,
+        DIMENSION_MISMATCH,
+        WRONG_THREAD,
+        UNREGISTERED_SOURCE,
+        RATE_LIMITED
     }
 
     public static final class Result {
@@ -58,14 +62,13 @@ public final class SubstrateEventValidator {
         if (event.mappingVersion < 1) {
             return Result.reject(RejectReason.BAD_MAPPING_VERSION, "mappingVersion must be >= 1");
         }
-        if (!Double.isFinite(event.disturbanceMagnitude) || !Double.isFinite(event.burstMagnitude)) {
-            return Result.reject(RejectReason.NON_FINITE_MAGNITUDE, "magnitudes must be finite");
+        if (!Double.isFinite(event.disturbanceMagnitude)) {
+            return Result.reject(RejectReason.NON_FINITE_MAGNITUDE, "magnitude must be finite");
         }
-        if (event.disturbanceMagnitude < 0.0 || event.burstMagnitude < 0.0) {
-            return Result.reject(RejectReason.NEGATIVE_MAGNITUDE, "magnitudes must be >= 0");
+        if (event.disturbanceMagnitude < 0.0) {
+            return Result.reject(RejectReason.NEGATIVE_MAGNITUDE, "magnitude must be >= 0");
         }
-        if (event.disturbanceMagnitude > SubstrateEvent.MAX_DISTURBANCE
-            || event.burstMagnitude > SubstrateEvent.MAX_BURST) {
+        if (event.disturbanceMagnitude > SubstrateEvent.MAX_DISTURBANCE) {
             return Result.reject(RejectReason.MAGNITUDE_OVER_CAP, "magnitude exceeds API cap");
         }
         for (var entry : event.aspectInputs.entrySet()) {

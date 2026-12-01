@@ -128,10 +128,23 @@ public final class ResearchPerturbationBridge {
             return false;
         }
 
+        // Gate check FIRST — before any substrate mutation or rate-tracker side effect.
+        // Previously addMiningTension (which mutates the rate tracker) was called before this
+        // check, so a disabled MINING event still modified the substrate. Fixed: B-remediation.
+        if (!ResearchConfig.isEnabled(PerturbationType.MINING)) {
+            if (UTDMod.LOGGER.isDebugEnabled()) {
+                UTDMod.LOGGER.debug("[RESEARCH] Suppressed MINING event (disabled): chunk={},{} block={}",
+                    chunkPos.x, chunkPos.z, blockId);
+            }
+            com.utdmod.diag.DiagnosticLogs.causalInfo("[CAUSAL-CHAIN] Perturbation rejected: MINING research disabled tick={} chunk={},{}",
+                TensionTraceClock.getServerTick(), chunkPos.x, chunkPos.z);
+            return false;
+        }
+
         ChunkTensionManager.AppliedImpulse impulse = ChunkTensionManager.addMiningTension(world, chunkPos, blockId);
 
         // CAUSAL INSTRUMENTATION: log impulse injection into substrate
-        UTDMod.LOGGER.info("[CAUSAL-CHAIN] ChunkTensionManager.addMiningTension tick={} chunk={},{} block={} effectiveMagnitude={}",
+        com.utdmod.diag.DiagnosticLogs.causalInfo("[CAUSAL-CHAIN] ChunkTensionManager.addMiningTension tick={} chunk={},{} block={} effectiveMagnitude={}",
             TensionTraceClock.getServerTick(), chunkPos.x, chunkPos.z, blockId, impulse.effectiveMagnitude());
 
         SubstratePerturbation perturbation = new SubstratePerturbation(
@@ -146,17 +159,6 @@ public final class ResearchPerturbationBridge {
         );
         PerturbationRecorder.record(perturbation);
         ExperimentLogger.logPerturbationEvent(world, perturbation);
-
-        if (!ResearchConfig.isEnabled(PerturbationType.MINING)) {
-            if (UTDMod.LOGGER.isDebugEnabled()) {
-                UTDMod.LOGGER.debug("[RESEARCH] Suppressed MINING event: {}", perturbation);
-            }
-            // CAUSAL INSTRUMENTATION: log rejection reason
-            UTDMod.LOGGER.info("[CAUSAL-CHAIN] Perturbation rejected: MINING research disabled tick={} chunk={},{}",
-                TensionTraceClock.getServerTick(), chunkPos.x, chunkPos.z);
-            return false;
-        }
-
         ExperimentLogger.logPerturbationApplied(
             perturbation.tick, world, chunkPos, PerturbationType.MINING, blockId,
             impulse.baseMagnitude(), impulse.rateMultiplier(), impulse.effectiveMagnitude()
@@ -167,12 +169,15 @@ public final class ResearchPerturbationBridge {
         recordLiveSemanticPerturbation(chunkPos, PerturbationType.MINING, blockId, impulse.effectiveMagnitude(), perturbation.eventId);
 
         // CAUSAL INSTRUMENTATION: log successful substrate input
-        UTDMod.LOGGER.info("[CAUSAL-CHAIN] Mining perturbation accepted into substrate tick={} chunk={},{} magnitude={}",
+        com.utdmod.diag.DiagnosticLogs.causalInfo("[CAUSAL-CHAIN] Mining perturbation accepted into substrate tick={} chunk={},{} magnitude={}",
             TensionTraceClock.getServerTick(), chunkPos.x, chunkPos.z, impulse.effectiveMagnitude());
 
         return true;
     }
 
+    /**
+     * Backward-compatible forestry entry point. {@code matureTree=false} means sapling.
+     */
     public static boolean applyForestryPerturbation(
         ServerWorld world,
         ChunkPos chunkPos,
@@ -180,9 +185,44 @@ public final class ResearchPerturbationBridge {
         ServerPlayerEntity player,
         boolean matureTree
     ) {
+        return applyForestryPerturbation(world, chunkPos, blockPos, player, matureTree, null);
+    }
+
+    /**
+     * Forestry perturbation with an explicit telemetry detail label while preserving the
+     * impulse class selected by {@code matureTree}.
+     *
+     * <p>Same-tree logs are still mature wood. They intentionally keep the reduced
+     * neighbouring-log impulse class ({@code matureTree=false}) but are labelled
+     * {@code felled_log} rather than {@code sapling_tree}, which previously conflated
+     * "non-initial log of a grown tree" with "sapling".
+     *
+     * @param matureTree true when the broken log belongs to a grown tree
+     * @param detail     explicit label, or null to use the mature/sapling default
+     */
+    /**
+     * Telemetry label for a forestry perturbation. Package-private so the mature/sapling
+     * classification can be regression-tested without a live server.
+     */
+    static String resolveForestryDetail(boolean matureTree, String detail) {
+        if (detail == null || detail.isBlank()) {
+            return matureTree ? "mature_tree" : "sapling_tree";
+        }
+        return detail;
+    }
+
+    public static boolean applyForestryPerturbation(
+        ServerWorld world,
+        ChunkPos chunkPos,
+        BlockPos blockPos,
+        ServerPlayerEntity player,
+        boolean matureTree,
+        String detail
+    ) {
         if (world == null || chunkPos == null) {
             return false;
         }
+        detail = resolveForestryDetail(matureTree, detail);
 
         SubstratePerturbation perturbation = new SubstratePerturbation(
             TensionTraceClock.getServerTick(),
@@ -191,7 +231,7 @@ public final class ResearchPerturbationBridge {
             blockPos != null ? blockPos : new BlockPos(chunkPos.getStartX(), 0, chunkPos.getStartZ()),
             player,
             PerturbationType.FORESTRY,
-            matureTree ? "mature_tree" : "sapling_tree",
+            detail,
             matureTree ? 0.0085 : 0.0055
         );
         PerturbationRecorder.record(perturbation);
@@ -205,7 +245,7 @@ public final class ResearchPerturbationBridge {
         }
 
         ChunkTensionManager.AppliedImpulse impulse = ChunkTensionManager.addForestryTension(world, chunkPos, matureTree);
-        String forestryDetail = matureTree ? "mature_tree" : "sapling_tree";
+        String forestryDetail = detail;
         ExperimentLogger.logPerturbationApplied(
             perturbation.tick, world, chunkPos, PerturbationType.FORESTRY,
             forestryDetail,
@@ -234,8 +274,19 @@ public final class ResearchPerturbationBridge {
             return false;
         }
 
+        // Gate check FIRST — before addSlaughterTension mutates the rate tracker.
+        // Previously the substrate mutation happened before this check, so a disabled
+        // COMBAT event still modified the substrate. Fixed: B-remediation.
+        if (!ResearchConfig.isEnabled(PerturbationType.COMBAT)) {
+            if (UTDMod.LOGGER.isDebugEnabled()) {
+                UTDMod.LOGGER.debug("[RESEARCH] Suppressed COMBAT event (disabled): chunk={},{} entity={}",
+                    chunkPos.x, chunkPos.z, entityType);
+            }
+            return false;
+        }
+
         ChunkTensionManager.AppliedImpulse impulse = ChunkTensionManager.addSlaughterTension(world, chunkPos, entityType);
-        
+
         SubstratePerturbation perturbation = new SubstratePerturbation(
             TensionTraceClock.getServerTick(),
             world,
@@ -248,14 +299,6 @@ public final class ResearchPerturbationBridge {
         );
         PerturbationRecorder.record(perturbation);
         ExperimentLogger.logPerturbationEvent(world, perturbation);
-
-        if (!ResearchConfig.isEnabled(PerturbationType.COMBAT)) {
-            if (UTDMod.LOGGER.isDebugEnabled()) {
-                UTDMod.LOGGER.debug("[RESEARCH] Suppressed COMBAT event: {}", perturbation);
-            }
-            return false;
-        }
-
         ExperimentLogger.logPerturbationApplied(
             perturbation.tick, world, chunkPos, PerturbationType.COMBAT, entityType,
             impulse.baseMagnitude(), impulse.rateMultiplier(), impulse.effectiveMagnitude()

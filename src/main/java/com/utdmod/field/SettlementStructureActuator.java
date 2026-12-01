@@ -2,6 +2,7 @@ package com.utdmod.field;
 
 import com.utdmod.experiment.ActuatorOutcome;
 import com.utdmod.experiment.ExperimentLogger;
+import com.utdmod.experiment.WorldMutationAudit;
 import com.utdmod.interpretation.ChunkInterpretation;
 import com.utdmod.interpretation.IntentType;
 import com.utdmod.interpretation.InterpretationService;
@@ -191,6 +192,8 @@ public final class SettlementStructureActuator implements FieldActuator {
         BlockState oldState = world.getBlockState(surface);
         world.setBlockState(surface, Blocks.HAY_BLOCK.getDefaultState());
         BlockState newState = world.getBlockState(surface);
+        WorldMutationAudit.mutation(world, "settlement", getClass().getName(),
+            "SettlementStructureActuator.placeHabitationMarker", surface, "SETTLEMENT_MARKER", oldState, newState);
         boolean changed = !newState.equals(oldState);
         if (changed) {
           ExperimentLogger.logActuatorDecision(world.getTime(), world, chunkPos, getId(),
@@ -203,6 +206,8 @@ public final class SettlementStructureActuator implements FieldActuator {
         BlockState oldState = world.getBlockState(surface);
         world.setBlockState(surface, Blocks.CAMPFIRE.getDefaultState());
         BlockState newState = world.getBlockState(surface);
+        WorldMutationAudit.mutation(world, "settlement", getClass().getName(),
+            "SettlementStructureActuator.placeHabitationMarker", surface, "SETTLEMENT_MARKER", oldState, newState);
         boolean changed = !newState.equals(oldState);
         if (changed) {
           ExperimentLogger.logActuatorDecision(world.getTime(), world, chunkPos, getId(),
@@ -240,6 +245,8 @@ public final class SettlementStructureActuator implements FieldActuator {
       BlockState oldState = world.getBlockState(surface);
       world.setBlockState(surface, Blocks.TORCH.getDefaultState());
       BlockState newState = world.getBlockState(surface);
+      WorldMutationAudit.mutation(world, "settlement", getClass().getName(),
+          "SettlementStructureActuator.placeFrontierMarker", surface, "FRONTIER_MARKER", oldState, newState);
       boolean changed = !newState.equals(oldState);
       if (changed) {
         recordFrontierPlacement(dimensionKey, chunkPos, currentTick);
@@ -262,6 +269,8 @@ public final class SettlementStructureActuator implements FieldActuator {
         || current.getBlock() == Blocks.HAY_BLOCK) {
       world.setBlockState(surface, Blocks.DEAD_BUSH.getDefaultState());
       BlockState newState = world.getBlockState(surface);
+      WorldMutationAudit.mutation(world, "settlement", getClass().getName(),
+          "SettlementStructureActuator.markAbandonment", surface, "DEAD_BUSH_PLACEMENT", current, newState);
       return !newState.equals(current) ? PlacementResult.CHANGED : PlacementResult.NO_CHANGE;
     }
     // Surface exists but the block is not a campfire or hay — not eligible for abandonment.

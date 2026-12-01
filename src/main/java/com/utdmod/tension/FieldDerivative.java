@@ -1,9 +1,17 @@
 package com.utdmod.tension;
 
+import com.utdmod.coupling.EndogenousCoupling;
+import com.utdmod.coupling.EndogenousSource;
+
 /**
  * Unified field derivative representation.
  * Computed synchronously from identical local state.
  * All five state variables have their time derivatives computed in parallel.
+ *
+ * <p>AWE-3 adds an additive endogenous contribution owned by
+ * {@link com.utdmod.coupling.EndogenousCoupling}. The endogenous components are recorded
+ * separately on this object and are zero unless a provider supplies a non-zero ecological
+ * signal; a zero signal reproduces the original operator bit-exactly.
  */
 public class FieldDerivative {
     public double dActivation;
@@ -12,28 +20,37 @@ public class FieldDerivative {
     public double dBaseline;
     public double dStructuralResistance;
 
+    /** Additive endogenous contribution per variable (AWE-3); zero on the uncoupled path. */
+    public final double endogenousActivation;
+    public final double endogenousMemory;
+    public final double endogenousDepth;
+    public final double endogenousBaseline;
+    public final double endogenousStructuralResistance;
+
     public FieldDerivative() {
-        this.dActivation = 0.0;
-        this.dMemory = 0.0;
-        this.dDepth = 0.0;
-        this.dBaseline = 0.0;
-        this.dStructuralResistance = 0.0;
+        this(0.0, 0.0, 0.0, 0.0, 0.0);
     }
 
     public FieldDerivative(double dA, double dM, double dD, double dB) {
-        this.dActivation = dA;
-        this.dMemory = dM;
-        this.dDepth = dD;
-        this.dBaseline = dB;
-        this.dStructuralResistance = 0.0;
+        this(dA, dM, dD, dB, 0.0);
     }
 
     public FieldDerivative(double dA, double dM, double dD, double dB, double dS) {
+        this(dA, dM, dD, dB, dS, 0.0, 0.0, 0.0, 0.0, 0.0);
+    }
+
+    public FieldDerivative(double dA, double dM, double dD, double dB, double dS,
+                           double gA, double gM, double gD, double gB, double gS) {
         this.dActivation = dA;
         this.dMemory = dM;
         this.dDepth = dD;
         this.dBaseline = dB;
         this.dStructuralResistance = dS;
+        this.endogenousActivation = gA;
+        this.endogenousMemory = gM;
+        this.endogenousDepth = gD;
+        this.endogenousBaseline = gB;
+        this.endogenousStructuralResistance = gS;
     }
 
     /**
@@ -69,8 +86,46 @@ public class FieldDerivative {
                                                   double external, double transport,
                                                   ParameterSet parameters,
                                                   FieldStepContext ctx) {
+        return computeUnified(A, M, D, B, S, stencil, external, transport, parameters, ctx,
+            EndogenousSource.NONE, null);
+    }
+
+    /**
+     * Canonical unified field derivative with an additive AWE-3 endogenous source.
+     *
+     * <p>The endogenous contribution is computed once per integration step and added to the
+     * Memory, Depth and (when explicitly enabled) Structural Resistance increments. Activation
+     * and Baseline receive no endogenous term; see {@link EndogenousCoupling} for the derivation.
+     */
+    public static FieldDerivative computeUnified(double A, double M, double D, double B, double S,
+                                                  SpatialStencil stencil,
+                                                  double external, double transport,
+                                                  ParameterSet parameters,
+                                                  FieldStepContext ctx,
+                                                  EndogenousSource endogenous) {
+        return computeUnified(A, M, D, B, S, stencil, external, transport, parameters, ctx,
+            endogenous, null);
+    }
+
+    /**
+     * Full derivative with optional source-attribution collector.
+     *
+     * <p>When {@code attribution} is non-null, the exact term-level partition
+     * {@code dX = F_intrinsic + F_transport + G_endo + U_ext} is recorded. When it is null (the
+     * production path), no attribution state is allocated or written.
+     */
+    public static FieldDerivative computeUnified(double A, double M, double D, double B, double S,
+                                                  SpatialStencil stencil,
+                                                  double external, double transport,
+                                                  ParameterSet parameters,
+                                                  FieldStepContext ctx,
+                                                  EndogenousSource endogenous,
+                                                  FieldAttribution attribution) {
         if (ctx == null) {
             ctx = FieldStepContext.fullyQualified().withImpulse(external);
+        }
+        if (endogenous == null) {
+            endogenous = EndogenousSource.NONE;
         }
 
         // ---- Apply structural resistance attenuation to external input only ----
@@ -123,6 +178,11 @@ public class FieldDerivative {
                 * stencil.memoryLaplacian;
 
         double dM = saturation + forgetting + antiDiffusion + diffusionM;
+        double gM = EndogenousCoupling.memorySource(M, parameters.memoryMaximum, endogenous);
+        if (gM != 0.0) {
+            // Appending only when non-zero keeps the uncoupled path bit-exact.
+            dM += gM;
+        }
 
         // ---- Field Depth (D) — explicit slow ledger + spatial modifiers ----
         // L_D from filtered Activation, Memory, absolute flow, organization, baseline.
@@ -160,6 +220,10 @@ public class FieldDerivative {
         double dD = ledger * growthFactor
                 - depthDecay
                 + depthDiffusion;
+        double gD = EndogenousCoupling.depthSource(D, dynamicDmax, endogenous);
+        if (gD != 0.0) {
+            dD += gD;
+        }
 
         // ---- Baseline (B_local) — local drive + slow pull toward B_region ----
         // Regional target excludes transient A (see RegionalBaseline). Feedback into A/M
@@ -190,7 +254,57 @@ public class FieldDerivative {
         double recenter = -(S - parameters.sNeutral) * parameters.sRecenterRate;
         double dS = organizationBuild + recenter - impulseLoss - rateLoss;
 
-        return new FieldDerivative(dA, dM, dD, dB, dS);
+        // ---- Optional AWE-3 direct ecological reinforcement of S ----
+        // Additive and independently switchable. Zero gain (feature disabled) or zero ecological
+        // forcing reproduces the original S equation exactly. The increment is bounded by
+        // (1 - S) and cannot override impulse/burst damage or recentering.
+        double gS = 0.0;
+        if (parameters.substrateEcologicalStructuralResistanceEnabled) {
+            gS = EndogenousCoupling.structuralResistanceSource(
+                S, endogenous, parameters.substrateEcologicalStructuralResistanceGain);
+        }
+        if (gS != 0.0) {
+            dS += gS;
+        }
+
+        if (attribution != null) {
+            attribution.reset();
+            // A: external drive, transport (advective + diffusive), intrinsic dissipation.
+            attribution.set(FieldAttribution.ACTIVATION,
+                -dissipation,
+                0.75 * transportDrive,
+                0.0,
+                responseGain * inputDrive);
+            // M: formation/forgetting are local, spatial terms are transport, litter is endogenous.
+            attribution.set(FieldAttribution.MEMORY,
+                saturation + forgetting,
+                antiDiffusion + diffusionM,
+                gM,
+                0.0);
+            // D: ledger growth/decay is local except the organisation term (transport) and the
+            // explicit depth Laplacian; persistent ecological structure is endogenous.
+            double organizationLedger = parameters.depthLedgerOrganizationGain * organization * activityGate;
+            attribution.set(FieldAttribution.DEPTH,
+                (ledger - organizationLedger) * growthFactor - depthDecay,
+                organizationLedger * growthFactor + depthDiffusion,
+                gD,
+                0.0);
+            // B: local drive/decay are local; regional pull is inter-chunk transport.
+            attribution.set(FieldAttribution.BASELINE,
+                localDrive + decayB,
+                regionalPull,
+                0.0,
+                0.0);
+            // S: organisation build and neutral recentring are local; external impulses damage S.
+            // The optional ecological reinforcement is recorded as a distinct endogenous term.
+            attribution.set(FieldAttribution.STRUCTURAL_RESISTANCE,
+                organizationBuild + recenter,
+                0.0,
+                gS,
+                -(impulseLoss + rateLoss));
+        }
+
+        return new FieldDerivative(dA, dM, dD, dB, dS, 0.0, gM, gD, 0.0, gS);
     }
 
     /**

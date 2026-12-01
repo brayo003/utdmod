@@ -11,6 +11,17 @@ import net.minecraft.client.gui.DrawContext;
 @Environment(EnvType.CLIENT)
 public class TensionHud {
 
+    /**
+     * Player-facing layout (Phase 9.1, G-18):
+     * <ul>
+     *   <li>Default view: tension, a compact region status line, and storm warning. The region
+     *       line appears automatically once a region has formed, so formed state is visible
+     *       without a debug key.</li>
+     *   <li>Detailed view (H): research counters, substrate depth/transport, modal intensities
+     *       and full region metadata. Terminology is unchanged; only placement and gating
+     *       changed, and no simulation value or threshold is affected.</li>
+     * </ul>
+     */
     public static void register() {
         HudRenderCallback.EVENT.register((context, tickDelta) -> {
             ClientRegionPresentation.renderOverlay(context, tickDelta);
@@ -33,51 +44,81 @@ public class TensionHud {
         boolean storm = TensionSyncState.CLIENT_STORM;
 
         int tensionColor = tFeel > 1.5f ? 0xFF5555 : tFeel > 1.0f ? 0xFFFF55 : 0x55FF55;
-        String tensionText = String.format("Tension: %.2f (local %.2f | feel %.2f)", tGlobal, tLocal, tFeel);
-        String researchMode = com.utdmod.client.TensionSyncState.CLIENT_RESEARCH_MODE;
-        String narrative = com.utdmod.client.TensionSyncState.CLIENT_RESEARCH_NARRATIVE;
-        context.drawText(mc.textRenderer, tensionText, 10, 10, tensionColor, true);
-        context.drawText(mc.textRenderer, "Research: " + researchMode, 10, 25, 0x88CCFF, true);
-        context.drawText(mc.textRenderer, String.format("Regions:%d Largest:%d Scars:%d Waves:%d Osc:%d", TensionSyncState.CLIENT_RESEARCH_ACTIVE_REGIONS, TensionSyncState.CLIENT_RESEARCH_LARGEST_REGION_CHUNKS, TensionSyncState.CLIENT_RESEARCH_SCAR_COUNT, TensionSyncState.CLIENT_RESEARCH_WAVE_COUNT, TensionSyncState.CLIENT_RESEARCH_OSCILLATION_COUNT), 10, 40, 0xFFFFFF, true);
-        context.drawText(mc.textRenderer, String.format("Substrate depth:%.3f transport:(%.2f, %.2f)", TensionSyncState.CLIENT_RESEARCH_FIELD_DEPTH_MEAN, TensionSyncState.CLIENT_RESEARCH_TRANSPORT_X, TensionSyncState.CLIENT_RESEARCH_TRANSPORT_Z), 10, 54, 0xFFFFFF, true);
-        if (!narrative.isBlank()) {
-            context.drawText(mc.textRenderer, narrative, 10, 68, 0xFFFFFF, true);
+        context.drawText(mc.textRenderer,
+            String.format("Tension %.2f  local %.2f", tGlobal, tLocal),
+            10, 10, tensionColor, true);
+
+        // Compact, player-facing region status. A region is "formed" when the server has sent a
+        // non-zero chunk count for the player's current position.
+        int regionChunkCount = Math.max(TensionSyncState.CLIENT_REGION_CHUNK_COUNT,
+            TensionSyncState.CLIENT_RESEARCH_REGION_CHUNK_COUNT);
+        if (regionChunkCount > 0) {
+            int stateOrdinal = Math.max(0, Math.min(TensionSyncState.CLIENT_REGION_STATE,
+                com.utdmod.core.RegionState.values().length - 1));
+            String stateName = com.utdmod.core.RegionState.values()[stateOrdinal].name();
+            String regionLine = com.utdmod.client.RegionHudConfig.SHOW_REGION_HUD
+                ? String.format("Region %d  %s  %d chunks  age %d",
+                    TensionSyncState.CLIENT_REGION_ID, stateName, regionChunkCount,
+                    TensionSyncState.CLIENT_REGION_AGE)
+                : "Region formed";
+            context.drawText(mc.textRenderer, regionLine, 10, 22, 0xCCE6FF, true);
+        } else {
+            context.drawText(mc.textRenderer, "No region here", 10, 22, 0xAAAAAA, true);
         }
 
         if (storm) {
-            context.drawText(mc.textRenderer, "STORM ACTIVE", 10, 25, 0xFF0000, true);
+            context.drawText(mc.textRenderer, "Storm active", 10, 34, 0xFF5555, true);
         }
 
-        // Modal intensities — multi-vector live instrument
+        if (!com.utdmod.client.RegionHudConfig.SHOW_DETAILED_HUD) {
+            return;
+        }
+
+        int y = 50;
+        String researchMode = TensionSyncState.CLIENT_RESEARCH_MODE;
+        String narrative = TensionSyncState.CLIENT_RESEARCH_NARRATIVE;
+        context.drawText(mc.textRenderer, "Research: " + researchMode, 10, y, 0x88CCFF, true);
+        y += 12;
+        context.drawText(mc.textRenderer, String.format(
+            "Regions %d  largest %d  scars %d  waves %d  osc %d",
+            TensionSyncState.CLIENT_RESEARCH_ACTIVE_REGIONS,
+            TensionSyncState.CLIENT_RESEARCH_LARGEST_REGION_CHUNKS,
+            TensionSyncState.CLIENT_RESEARCH_SCAR_COUNT,
+            TensionSyncState.CLIENT_RESEARCH_WAVE_COUNT,
+            TensionSyncState.CLIENT_RESEARCH_OSCILLATION_COUNT), 10, y, 0xFFFFFF, true);
+        y += 12;
+        context.drawText(mc.textRenderer, String.format(
+            "Substrate depth %.3f  transport (%.2f, %.2f)",
+            TensionSyncState.CLIENT_RESEARCH_FIELD_DEPTH_MEAN,
+            TensionSyncState.CLIENT_RESEARCH_TRANSPORT_X,
+            TensionSyncState.CLIENT_RESEARCH_TRANSPORT_Z), 10, y, 0xFFFFFF, true);
+        y += 12;
+
         double extractive = TensionSyncState.CLIENT_MODAL_EXTRACTIVE;
-        double combative  = TensionSyncState.CLIENT_MODAL_COMBATIVE;
+        double combative = TensionSyncState.CLIENT_MODAL_COMBATIVE;
         if (extractive > 0.01 || combative > 0.01) {
             int extractColor = extractive > 0.6 ? 0xFFAA00
-                             : extractive > 0.3 ? 0xFFFF55 : 0xAAFFAA;
-            int combatColor  = combative  > 0.6 ? 0xFF5555
-                             : combative  > 0.3 ? 0xFF8844 : 0xFFCCAA;
+                : extractive > 0.3 ? 0xFFFF55 : 0xAAFFAA;
+            int combatColor = combative > 0.6 ? 0xFF5555
+                : combative > 0.3 ? 0xFF8844 : 0xFFCCAA;
             String dominant = TensionSyncState.CLIENT_MODAL_DOMINANT;
-            String modalLine = String.format("Modal  EXT:%.2f  CMB:%.2f  [%s]",
-                extractive, combative, dominant.isBlank() ? "neutral" : dominant);
-            context.drawText(mc.textRenderer, modalLine, 10, 82, extractive >= combative ? extractColor : combatColor, true);
+            context.drawText(mc.textRenderer, String.format(
+                "Modal EXT %.2f  CMB %.2f  [%s]",
+                extractive, combative, dominant.isBlank() ? "neutral" : dominant),
+                10, y, extractive >= combative ? extractColor : combatColor, true);
+            y += 12;
         }
 
-        // Optional region HUD (disabled by default)
-        if (com.utdmod.client.RegionHudConfig.SHOW_REGION_HUD) {
-            int x = 10;
-            int y = 60;
-            String id = String.format("Region: %d", TensionSyncState.CLIENT_REGION_ID);
-            String state = String.format("State: %s", com.utdmod.core.RegionState.values()[Math.max(0, Math.min(TensionSyncState.CLIENT_REGION_STATE, com.utdmod.core.RegionState.values().length - 1))]);
-            String age = String.format("Age: %d", TensionSyncState.CLIENT_REGION_AGE);
-            String mat = String.format("Maturity: %.3f", TensionSyncState.CLIENT_REGION_MATURITY);
-            String avg = String.format("AvgTension: %.3f", TensionSyncState.CLIENT_REGION_AVG);
-            String chunks = String.format("Chunks: %d", TensionSyncState.CLIENT_REGION_CHUNK_COUNT);
-            context.drawText(mc.textRenderer, id, x, y, 0xFFFFFF, true);
-            context.drawText(mc.textRenderer, state, x, y + 12, 0xFFFFFF, true);
-            context.drawText(mc.textRenderer, age, x, y + 24, 0xFFFFFF, true);
-            context.drawText(mc.textRenderer, mat, x, y + 36, 0xFFFFFF, true);
-            context.drawText(mc.textRenderer, avg, x, y + 48, 0xFFFFFF, true);
-            context.drawText(mc.textRenderer, chunks, x, y + 60, 0xFFFFFF, true);
+        if (regionChunkCount > 0) {
+            context.drawText(mc.textRenderer, String.format(
+                "Region detail  maturity %.3f  avg tension %.3f",
+                TensionSyncState.CLIENT_REGION_MATURITY,
+                TensionSyncState.CLIENT_REGION_AVG), 10, y, 0xFFFFFF, true);
+            y += 12;
+        }
+
+        if (!narrative.isBlank()) {
+            context.drawText(mc.textRenderer, narrative, 10, y, 0xFFFFFF, true);
         }
     }
 }

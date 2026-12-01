@@ -21,6 +21,13 @@ public final class DiagnosticLogs {
     private static final double T3 = TensionThresholds.CHUNK_DECOUPLED_THRESHOLD;
     private static final boolean DEBUG_PER_CHUNK_LOGS = Boolean.getBoolean("utd.diag.perChunk");
     private static final boolean DEBUG_GLOBAL_FLOW_LOGS = Boolean.getBoolean("utd.diag.globalFlow");
+    /**
+     * Per-evaluation causal trace lines. These fire for every actuator evaluation/perturbation and
+     * were a measurable log-volume cost in Phase 8 (4/57,025 evaluations exceeded 10 ms, max
+     * ~831 ms, with the causal line emitted on every one). Off by default; enable with
+     * {@code -Dutd.diag.causal=true} while diagnosing.
+     */
+    private static final boolean DEBUG_CAUSAL_LOGS = Boolean.getBoolean("utd.diag.causal");
 
     private static String stateDisplayName(ChunkTensionData.ChunkState state) {
         if (state == ChunkTensionData.ChunkState.STABLE) {
@@ -46,6 +53,31 @@ public final class DiagnosticLogs {
 
     public static boolean isGlobalFlowDebugEnabled() {
         return DEBUG_GLOBAL_FLOW_LOGS;
+    }
+
+    public static boolean isCausalDebugEnabled() {
+        return DEBUG_CAUSAL_LOGS;
+    }
+
+    /**
+     * Emit a {@code [CAUSAL-CHAIN]} line only when causal tracing is enabled. Kept as a method so
+     * disabled call sites do not build/format the message.
+     */
+    public static void causalInfo(String format, Object... args) {
+        if (DEBUG_CAUSAL_LOGS) {
+            com.utdmod.UTDMod.LOGGER.info(format, args);
+        }
+    }
+
+    /**
+     * Emitted when a persisted chunk record cannot be interpreted safely (unsupported contract
+     * version, malformed version tag or missing coordinates). The raw record is preserved; this
+     * line is grep-friendly evidence that interpretation was refused rather than guessed.
+     */
+    public static void persistenceQuarantine(String reason, int x, int z, String version) {
+        System.out.printf(
+            "[PERSISTENCE_QUARANTINE] reason=%s chunk=%d,%d version=%s%n",
+            reason, x, z, version);
     }
 
     public static void substrateSnapshot(long tick, ChunkPos chunk, SubstrateState state) {

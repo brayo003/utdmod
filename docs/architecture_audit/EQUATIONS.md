@@ -18,6 +18,11 @@ Tension is not stored; it is computed on demand.
 | Memory | M | `SubstrateState.memory` | [0, v2ClampMax=4.0] |
 | Field Depth | D | `SubstrateState.fieldDepth` | [0, v2ClampMax=4.0] |
 | Baseline | B | `SubstrateState.baseline` | [0, v2ClampMax=4.0] |
+| Structural Resistance | S | `SubstrateState.structuralResistance` | [0, 1.0] |
+
+**Transport** is an inter-chunk flux moved by the spatial stencil; it is computed from
+neighbour states during integration, not a persistently evolving state variable.  It is
+stored in `SubstrateState.transport` for inspection but does not have its own ODE.
 
 Source: `com.utdmod.tension.SubstrateState`, `com.utdmod.tension.ParameterSet`
 
@@ -128,6 +133,52 @@ $$
 
 Key defaults: v2BaselineRelaxation = 0.0005, v2BaselineResting = 0.02
 
+### 3.5 Structural Resistance (S)
+
+S is an organisation-dependent consolidation variable. It is **not** a calmness measure. An
+undisturbed chunk holds the neutral value `sNeutral`; only a chunk with both elevated Memory and
+elevated Depth can build S above neutral.
+
+$$
+\text{organisation} = \min\!\left(\frac{M}{1+M},\, \frac{D}{1+D}\right)
+$$
+
+$$
+\Delta S = \underbrace{g_S \cdot \text{organisation} \cdot \sigma \cdot \kappa \cdot (1-S)}_{\text{formation}}
+         \underbrace{- (S - S_{\text{neutral}}) \cdot r_S}_{\text{passive recentering}}
+         \underbrace{- g_I \cdot \max(0,\, E - E_{\text{thresh}})^2}_{\text{impulse loss}}
+         \underbrace{- g_B \cdot \max(0,\, \dot{E}_{\text{ewma}} - B_{\text{thresh}})^2}_{\text{burst-rate loss}}
+$$
+
+where:
+
+| Symbol | Parameter | Meaning |
+|--------|-----------|---------|
+| $g_S$ | `sBuildGain` | Organisation build rate |
+| $\sigma$ | `ctx.stabilityFormationGate` | Gate: 0 when field is unstable, 1 when stable |
+| $\kappa$ | `ctx.coherenceGate` | Gate: 0 when spatial coherence is low, 1 when high |
+| $(1-S)$ | — | Remaining headroom; prevents S from exceeding 1 |
+| $S_{\text{neutral}}$ | `sNeutral` | Neutral set-point (passive recentering target) |
+| $r_S$ | `sRecenterRate` | Passive recentering rate toward neutral |
+| $g_I$ | `sImpulseGain` | Quadratic impulse-damage coefficient |
+| $E_{\text{thresh}}$ | `sImpulseThreshold` | Impulse magnitude above which damage begins |
+| $g_B$ | `sBurstGain` | Quadratic burst-damage coefficient |
+| $B_{\text{thresh}}$ | `sBurstRateThreshold` | EWMA burst rate above which damage begins |
+
+**Key properties:**
+- S can only *rise* above neutral when organisation (min(M/(1+M), D/(1+D))) is nonzero AND the
+  stability gate AND coherence gate are both open.  Calm + empty → organisation = 0 → no formation.
+- S *recenters* passively toward `sNeutral` when formation and damage are both zero — it does not
+  stay elevated forever.
+- Large discrete impulses (above `sImpulseThreshold`) apply quadratic damage regardless of formation.
+- Sustained burst-rate excess (burst EWMA above `sBurstRateThreshold`) applies independent
+  quadratic damage.
+- S attenuates the effective external impulse received by A (via `FieldDerivative`), so a chunk
+  with elevated S absorbs disturbances with less activation response.
+
+Source: `com.utdmod.tension.FieldDerivative.computeUnified()` (structural resistance block),
+`com.utdmod.tension.ParameterSet` (all S parameters)
+
 ---
 
 ## 4. Transport
@@ -201,13 +252,13 @@ Driven by T(x), not by a stored tension value.
 
 | Transition | T(x) threshold | Hysteresis (downgrade) |
 |---|---|---|
-| STABLE → STRAINED | > 0.95 | < 0.73 (0.95 - 0.22) |
-| STRAINED → FRACTURED | > 1.28 | < 1.06 (1.28 - 0.22) |
-| FRACTURED → DECOUPLED | > 3.0 | < 2.78 (3.0 - 0.22) |
+| STABLE → STRAINED | > 0.35 | < 0.13 (0.35 - 0.22) |
+| STRAINED → FRACTURED | > 0.60 | < 0.38 (0.60 - 0.22) |
+| FRACTURED → DECOUPLED | > 0.72 | < 0.50 (0.72 - 0.22) |
 
 `STATE_HYSTERESIS = 0.22` — all three upgrade thresholds use the same offset.
 
-Source: `com.utdmod.tension.ChunkTensionData.calculateState()`
+Source: `com.utdmod.tension.TensionThresholds`, `com.utdmod.tension.ChunkTensionData.calculateState()`
 
 ---
 

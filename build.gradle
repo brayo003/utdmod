@@ -4,7 +4,10 @@ plugins {
 }
 
 group = 'com.utdmod'
-version = '1.3'
+// Organic road formation + progressive ecological succession candidate. The Phase 9 baseline
+// (utdmod-1.3.jar) and Phase 9.1 closure (utdmod-1.3.1-phase9.1.jar) artifacts are preserved
+// untouched in build/libs; this build produces a separately named candidate jar.
+version = '1.4.0-road-ecology'
 
 // 1. Unified and complete repository block
 repositories {
@@ -18,6 +21,50 @@ repositories {
     maven { url 'https://libraries.minecraft.net/' }
 }
 
+// ---------------------------------------------------------------------------
+// JustQuests compile-only sanitization (owner decision: "sanitized copy").
+//
+// Loom 1.4.6 hard-rejects ANY jar whose manifest declares Fabric-Loom-Mixin-Remap-Type (an
+// attribute introduced by the newer Loom 1.14.10 used to build JustQuests). To compile against
+// JustQuests without modifying the installed artifact, a build-tree COPY is produced with ONLY
+// that single manifest attribute removed. The original in assets/ is never touched, and every
+// other manifest attribute plus every other entry is copied byte-for-byte.
+//
+// Generated at configuration time because Loom reads mod-dependency manifests during project
+// evaluation, before any task can run.
+// ---------------------------------------------------------------------------
+def justquestsOriginal = new File(file(companion_jars_dir), 'JustQuests-fabric-1.20.4-0.5.3.jar')
+def justquestsSanitized = new File(buildDir, 'companion/JustQuests-fabric-1.20.4-0.5.3-sanitized.jar')
+
+if (!justquestsOriginal.isFile()) {
+    throw new GradleException("JustQuests compile reference is missing: ${justquestsOriginal}")
+}
+
+justquestsSanitized.parentFile.mkdirs()
+new java.util.jar.JarOutputStream(new FileOutputStream(justquestsSanitized)).withCloseable { zout ->
+    new java.util.zip.ZipInputStream(new BufferedInputStream(new FileInputStream(justquestsOriginal))).withCloseable { zin ->
+        def e
+        while ((e = zin.nextEntry) != null) {
+            def outEntry = new java.util.zip.ZipEntry(e.name)
+            outEntry.time = e.time
+            zout.putNextEntry(outEntry)
+            if (!e.isDirectory()) {
+                byte[] bytes = zin.readAllBytes()
+                if (e.name.equalsIgnoreCase('META-INF/MANIFEST.MF')) {
+                    def mf = new java.util.jar.Manifest(new ByteArrayInputStream(bytes))
+                    mf.getMainAttributes().remove(
+                        new java.util.jar.Attributes.Name('Fabric-Loom-Mixin-Remap-Type'))
+                    def baos = new ByteArrayOutputStream()
+                    mf.write(baos)
+                    bytes = baos.toByteArray()
+                }
+                zout.write(bytes)
+            }
+            zout.closeEntry()
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:1.20.4"
     mappings "net.fabricmc:yarn:1.20.4+build.2:v2"
@@ -26,6 +73,16 @@ dependencies {
 
     // Baritone API (compile-time); runtime provided by baritone-fabric mod when present.
     modCompileOnly files("${baritone_api_jar}")
+
+    // Phase G companion integrations (D-G1): compile-only against the exact installed jars in
+    // assets/. These are optional runtime integrations — never bundled, never downloaded.
+    // Architectury is a compile-time requirement of Scriptor.
+    // JustQuests (D-G1): compile-only against the sanitized build-tree copy produced above
+    // (the installed artifact in assets/ is preserved byte-identical; see the block above).
+    modCompileOnly files(justquestsSanitized)
+    modCompileOnly files("${companion_jars_dir}/scriptor-1.2.1-1.20.4-fabric-sgd.jar")
+    modCompileOnly files("${companion_jars_dir}/Jade-1.20.4-fabric-13.3.1.jar")
+    modCompileOnly files("${companion_jars_dir}/architectury-11.1.17-fabric.jar")
 
     // JUnit 5 for tests
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
@@ -139,3 +196,275 @@ tasks.named('processResources') {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 tasks.named('sourcesJar') { dependsOn generateBuildProvenance }
+
+// ---------------------------------------------------------------------------
+// Phase 1 production-faithful reference simulator (headless).
+//
+// This source set is intentionally isolated from the mod's production source
+// sets. It compiles against the real production outputs and Loom's remapped
+// Minecraft classpath, but it never launches a client or server. See
+// simulation_lab/reference/HEADLESS_RUNNER_DESIGN.md and PRODUCTION_CONTRACT.md.
+// ---------------------------------------------------------------------------
+sourceSets {
+    reference {
+        java.srcDirs = ['simulation_lab/reference/java']
+        resources.srcDirs = ['simulation_lab/reference/resources']
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+configurations {
+    referenceImplementation.extendsFrom implementation
+    referenceRuntimeOnly.extendsFrom runtimeOnly
+}
+
+tasks.register('runReference', JavaExec) {
+    group = 'reference'
+    description = 'Runs the headless UTD production-reference simulator (does not launch Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.ReferenceMain'
+    if (project.hasProperty('refArgs')) {
+        args project.property('refArgs').toString().trim().split('\\s+')
+    }
+}
+
+tasks.register('runAwe1Initialization', JavaExec) {
+    group = 'reference'
+    description = 'Generates deterministic AWE-1 environmental initialization evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.environment.Awe1InitializationEvidence'
+}
+
+tasks.register('runAwe2Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-2 environmental process validation and performance evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.environment.Awe2Evidence'
+}
+
+tasks.register('runAwe25Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-2.5 succession validation, audits and performance evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.environment.Awe25Evidence'
+}
+
+tasks.register('runAwe3Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-3 endogenous substrate coupling validation and performance evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.environment.Awe3Evidence'
+}
+
+tasks.register('runAwe4Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-4 spatial transport and ecological connectivity evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.Awe4Evidence'
+}
+
+tasks.register('runAwe5Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-5 observable world effects and substrate-driven gameplay evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.Awe5Evidence'
+}
+
+tasks.register('runAwe6Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs AWE-6 persistence, dormant evolution and retention evidence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.Awe6Evidence'
+}
+
+tasks.register('runAwe7Validation', JavaExec) {
+    group = 'reference'
+    description = 'Runs the AWE-7 integrated no-player causal-chain validation (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.Awe7Evidence'
+}
+
+tasks.register('runCampaignEvidenceAudit', JavaExec) {
+    group = 'reference'
+    description = 'Offline audit of structured live-campaign evidence bundles (does not launch Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.evidence.CampaignEvidenceAudit'
+    if (project.hasProperty('evidenceRoot')) {
+        args project.property('evidenceRoot').toString()
+    }
+}
+
+tasks.register('runS3BTelemetrySmoke', JavaExec) {    group = 'reference'
+    description = 'S3-B observational telemetry smoke fixture: emits all seven §6 event types (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.S3BTelemetrySmokeFixture'
+}
+
+tasks.register('runAwe9ScaleCampaign', JavaExec) {
+    group = 'reference'
+    description = 'Re-runs the AWE-8/AWE-9 scale campaign against current production (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.ecology.Awe9PerformanceEvidence'
+    args 'analysis/FINAL_PRE_LIVE_CLOSURE/scale'
+}
+
+tasks.register('runOfflineVerification', JavaExec) {
+    group = 'reference'
+    description = 'Runs WP3-A/B, WP4, WP5 and WP6 offline scientific verification (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.offline.OfflineVerificationHarness'
+}
+
+tasks.register('verifyReference', JavaExec) {
+    group = 'reference'
+    description = 'Runs the Phase 1 reference self-test harness (contract, arithmetic, cadence, determinism).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.ReferenceSelfTest'
+}
+
+tasks.register('verifyPhase2Arithmetic', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 2 independently derived arithmetic and invariant checks.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.Phase2ArithmeticSelfTest'
+}
+
+tasks.register('verifyProductionParity', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 2 golden fixtures through the production oracle and reference runner.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.ProductionParityHarness'
+    if (project.hasProperty('refArgs')) {
+        args project.property('refArgs').toString().trim().split('\\s+')
+    }
+}
+
+tasks.register('verifyPhase3Regions', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3A region lifecycle and production-versus-reference parity fixtures.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.region.RegionParityHarness'
+}
+
+tasks.register('runRegionBoundedDiscovery', JavaExec) {
+    group = 'reference'
+    description = 'C1 evidence: proves production RegionManager.refresh is resumable and atomic (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.region.RegionBoundedDiscoveryEvidence'
+}
+
+tasks.register('runDirtyQueueDivergence', JavaExec) {
+    group = 'reference'
+    description = 'C2 evidence: measures full-scan vs dirty-candidate integration divergence (no Minecraft).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.dirty.DirtyQueueDivergenceHarness'
+}
+
+tasks.register('verifyPhase3Paths', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3B path decision and mutation-surface fixtures.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.path.PathParityHarness'
+}
+
+tasks.register('verifyPhase3Actuators', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3D actuator decision, geometry, cooldown and catalogue checks.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.actuator.ActuatorParityHarness'
+}
+
+tasks.register('verifyPhase3Events', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3E event-pathway, aspect-vector, magnitude and API-boundary checks.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.event.EventPathwayVerifier'
+}
+
+tasks.register('verifyPhase3Persistence', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3C exact NBT persistence and migration checks.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.persistence.PersistenceVerifier'
+}
+
+tasks.register('verifyPhase3Experiments', JavaExec) {
+    group = 'reference'
+    description = 'Validates F01-F14 specifications, CLASS separation, configs and reproducibility manifests (no sweep).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.experiment.ExperimentFramework'
+}
+
+tasks.register('verifyPhase3', JavaExec) {
+    group = 'reference'
+    description = 'Runs Phase 3 region, path, persistence, actuator and event verification (no F1-F14 sweep).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.Phase3Verification'
+}
+
+tasks.register('runEpochSlicedDifferential', JavaExec) {
+    group = 'reference'
+    description = 'EPOCH_SLICED_INTEGRATION: compares epoch-sliced scheduler against full-scan reference across 17 scenarios.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.epoch.EpochSlicedDifferentialHarness'
+}
+
+tasks.register('refreshReferenceContract', JavaExec) {
+    group = 'reference'
+    description = 'Explicitly refreshes the pinned production source contract. Requires -PconfirmContractRefresh=true.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.contract.ContractRefresh'
+    doFirst {
+        if (!project.hasProperty('confirmContractRefresh') ||
+                project.property('confirmContractRefresh').toString() != 'true') {
+            throw new GradleException(
+                'Contract refresh is a separate authorized action. Re-run with ' +
+                '-PconfirmContractRefresh=true after reviewing the production diff.')
+        }
+    }
+    args '--confirm'
+}
+
+tasks.register('runProductionMigrationPerformance', JavaExec) {
+    group = 'reference'
+    description = 'PRODUCTION_EPOCH_SLICED_MIGRATION: measures ProductionEpochScheduler vs synchronous reference at 4 scales.'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.epoch.ProductionMigrationPerformanceHarness'
+}
+
+tasks.register('runSustainedLoadPerformance', JavaExec) {
+    group = 'reference'
+    description = 'FINAL_AWE9_CLOSURE: sustained-load performance campaign at 4 scales (300 steps).'
+    dependsOn tasks.named('referenceClasses')
+    classpath = sourceSets.reference.runtimeClasspath
+    mainClass = 'com.utdmod.reference.epoch.SustainedLoadPerformanceHarness'
+}

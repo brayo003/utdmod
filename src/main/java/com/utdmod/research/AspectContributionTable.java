@@ -54,6 +54,7 @@ public class AspectContributionTable {
                 return vec(0.04, 0, 0, 0, 0, 0);
             case FATIGUE:
             case MOVEMENT:
+            case EXPLORATION:
             case BOT:
             case SYNTHETIC:
             default:

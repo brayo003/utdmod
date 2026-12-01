@@ -75,6 +75,31 @@ public final class ExperimentLogger {
     // Region statistics
     private static final Map<Integer, RegionStats> regionStats = new HashMap<>();
 
+    // Session-wide extrema sampled at field_summary cadence. The cover sheet previously
+    // reported end-of-run snapshot values under "peak" labels, which understated the session.
+    private static double sessionPeakActivation = 0.0;
+    private static double sessionPeakReadiness = 0.0;
+    private static double sessionPeakDepth = 0.0;
+
+    /** Test-only override for the experiment log root; null means the production default. */
+    private static Path logRootOverride = null;
+
+    static void setLogRootForTests(Path root) {
+        logRootOverride = root;
+    }
+
+    static synchronized void resetForTests() {
+        if (jsonlWriter != null) {
+            try {
+                jsonlWriter.close();
+            } catch (IOException ignored) {
+                // best effort
+            }
+        }
+        resetSessionState();
+        logRootOverride = null;
+    }
+
     private ExperimentLogger() {}
 
     /**
@@ -101,7 +126,7 @@ public final class ExperimentLogger {
         startTimeMs = System.currentTimeMillis();
         startTick = 0;
 
-        experimentDir = Path.of(LOG_ROOT, runId);
+        experimentDir = (logRootOverride != null ? logRootOverride : Path.of(LOG_ROOT)).resolve(runId);
         try {
             Files.createDirectories(experimentDir);
             jsonlWriter = Files.newBufferedWriter(
@@ -119,9 +144,9 @@ public final class ExperimentLogger {
         startEvent.put("event", "run_start");
         startEvent.put("run_id", runId);
         startEvent.put("start_time", Instant.ofEpochMilli(startTimeMs).toString());
-        startEvent.put("git_commit", System.getProperty("git.commit.id", "unknown"));
+        startEvent.put("git_commit", provenanceValue("git.commit", "git.commit.id", "unknown"));
         startEvent.put("minecraft_version", System.getProperty("minecraft.version", "unknown"));
-        startEvent.put("utd_version", System.getProperty("utd.version", "dev"));
+        startEvent.put("utd_version", provenanceValue("utd.version", "utd.version", "dev"));
         startEvent.put("java_version", System.getProperty("java.version", "unknown"));
         startEvent.put("os_name", System.getProperty("os.name", "unknown"));
         worldSeed = getWorldSeed(server);
@@ -133,6 +158,10 @@ public final class ExperimentLogger {
         // substrate classes, runtime environment, and effective model configuration.
         startEvent.put("provenance", com.utdmod.provenance.SessionProvenance.capture());
         startEvent.put("sampling_period_ticks", SUBSTRATE_SNAPSHOT_PERIOD);
+        Map<String, String> campaign = campaignContext();
+        if (!campaign.isEmpty()) {
+            startEvent.put("campaign", campaign);
+        }
         writeJsonLine(startEvent);
     }
 
@@ -247,14 +276,30 @@ public final class ExperimentLogger {
             return;
         }
         ensureInitialized(world != null ? world.getServer() : null);
-        incrementActuatorCount(actuatorId);
-        if (outcome == ActuatorOutcome.SUCCESS) {
-            incrementActuatorSuccess(actuatorId);
-        } else if (outcome == ActuatorOutcome.FAILED) {
-            incrementActuatorFailure(actuatorId);
-        }
-        actuatorTimingNs.merge(actuatorId, executionTimeNs, Long::sum);
+        // Accounting is owned by logActuatorInvocation (FieldActuatorRegistry), which is called
+        // exactly once per actuation. This chunk-scoped decision record is an additional detail
+        // row for the same invocation, so counting it here would double total_actuator_invocations
+        // and total_actuator_successes (observed historically as 76 records -> 152 successes).
+        // Global/world-scoped decisions (chunk == null) keep their own accounting above because
+        // they are emitted instead of an invocation record.
+        writeJsonLine(buildActuatorDecisionEntry(tick, world, chunk, actuatorId, substrate, decision,
+            reason, effect, block, position, executionTimeNs, outcome));
+    }
 
+    private static Map<String, Object> buildActuatorDecisionEntry(
+        long tick,
+        ServerWorld world,
+        ChunkPos chunk,
+        String actuatorId,
+        SubstrateState substrate,
+        String decision,
+        String reason,
+        String effect,
+        String block,
+        BlockPos position,
+        long executionTimeNs,
+        ActuatorOutcome outcome
+    ) {
         long chainId = getChainIdForChunk(chunk);
         Map<String, Object> entry = new LinkedHashMap<>();
         entry.put("event", "actuator_decision");
@@ -277,7 +322,7 @@ public final class ExperimentLogger {
         entry.put("position", position != null ? blockPosToMap(position) : null);
         entry.put("observed_outcome", outcome.name());
         entry.put("execution_time_ns", executionTimeNs);
-        writeJsonLine(entry);
+        return entry;
     }
 
     // Diagnostic chunk set (Patch B) — per-step forced snapshots for designated chunks only.
@@ -567,6 +612,9 @@ public final class ExperimentLogger {
                 SubstrateState substrate = data.getSubstrateState(chunkPos);
                 if (substrate == null) continue;
                 double activation = substrate.getActivation();
+                sessionPeakActivation = Math.max(sessionPeakActivation, activation);
+                sessionPeakReadiness = Math.max(sessionPeakReadiness, substrate.getReadiness());
+                sessionPeakDepth = Math.max(sessionPeakDepth, substrate.getFieldDepth());
                 sumActivation += activation;
                 sumSqActivation += activation * activation;
                 sumMemory += substrate.getMemory();
@@ -664,6 +712,7 @@ public final class ExperimentLogger {
             if (stats != null) {
                 Map<String, Object> regionEntry = new LinkedHashMap<>();
                 regionEntry.put("region_id", region.getId());
+                regionEntry.put("region_identity", region.getIdentityId());
                 regionEntry.put("centroid", new LinkedHashMap<>() {{
                     put("x", region.getCentroidX());
                     put("z", region.getCentroidZ());
@@ -686,6 +735,10 @@ public final class ExperimentLogger {
             }
         }
         entry.put("regions", regionList);
+        
+        // G-04 / S6-D: scheduler and workload telemetry
+        Map<String, Object> schedulerTelemetry = SchedulerTelemetry.capture(server);
+        entry.put("scheduler", schedulerTelemetry);
         
         writeJsonLine(entry);
     }
@@ -762,6 +815,12 @@ public final class ExperimentLogger {
         entry.put("perturbation_counts", new LinkedHashMap<>(perturbationCounts));
         writeJsonLine(entry);
         
+        // Guard: if no session was ever started (server shut down before first tick),
+        // skip telemetry entirely rather than crashing.
+        if (!initialized || experimentDir == null) {
+            return;
+        }
+
         // Flush and close JSONL writer
         try {
             if (jsonlWriter != null) {
@@ -771,8 +830,9 @@ public final class ExperimentLogger {
         } catch (IOException e) {
             System.err.println("Failed to close JSONL writer: " + e.getMessage());
         }
-        
-        // Export metadata, summaries, and CSV files
+
+        // Export metadata, summaries, and CSV files BEFORE resetting state,
+        // because export methods reference experimentDir, runId, etc.
         exportMetadata();
         exportConfiguration();
         exportBuildInfo();
@@ -782,9 +842,136 @@ public final class ExperimentLogger {
         exportActuatorCounts();
         exportPerturbationCounts();
         exportRegionSummary();
+
+        // Reset session state LAST so the next world load / server restart re-initialises cleanly.
+        // resetSessionState() nulls experimentDir and runId — it must run after all export calls.
+        resetSessionState();
+    }
+
+    /**
+     * Reset all per-session state so that the next call to {@code ensureInitialized} opens
+     * a fresh JSONL writer and new log directory.
+     *
+     * <p>Called from {@link #logRunEnd} after the writer has been flushed and closed.
+     * Without this, a server that reloads a world (or stops and restarts without a JVM restart)
+     * will see {@code initialized=true} and skip re-initialisation, causing all subsequent
+     * telemetry writes to throw NPE or silently fail.
+     */
+    private static synchronized void resetSessionState() {
+        initialized      = false;
+        jsonlWriter      = null;
+        experimentDir    = null;
+        runId            = null;
+        startTimeMs      = 0L;
+        startTick        = 0L;
+        worldSeed        = -1L;
+        nextChainId      = 1L;
+        currentChainId.set(-1L);
+        recentChainByChunk.clear();
+        actuatorCounts.clear();
+        actuatorSuccessCounts.clear();
+        actuatorFailureCounts.clear();
+        perturbationCounts.clear();
+        actuatorTimingNs.clear();
+        regionStats.clear();
+        sessionPeakActivation = 0.0;
+        sessionPeakReadiness = 0.0;
+        sessionPeakDepth = 0.0;
+        modalTimingTotalNs     = 0L;
+        modalTimingMaxNs       = 0L;
+        modalTimingSamples     = 0L;
+        modalTimingWindowHead  = 0;
+    }
+
+    /**
+     * Close any open writer, fully reset per-session state, then immediately open a fresh
+     * writer for the new world session.
+     *
+     * <p>This must be called on every world load in the same JVM to handle the case where the
+     * server reloads a world (or switches worlds) without a full JVM restart.  Without it,
+     * {@code initialized} remains {@code true} from the previous world, so
+     * {@link #ensureInitialized} returns early and all writes go to the already-closed
+     * {@code BufferedWriter}, producing a cascade of "Stream closed" IOExceptions.
+     *
+     * <p>Unlike {@link #logRunEnd}, this method does not write a {@code run_end} event —
+     * the previous session may already have been closed normally.  It simply discards any
+     * dangling state and opens a clean session.
+     */
+    public static synchronized void reinitializeForWorldLoad(MinecraftServer server) {
+        // Flush and close any writer that may still be open from a previous world session.
+        if (jsonlWriter != null) {
+            try {
+                jsonlWriter.flush();
+                jsonlWriter.close();
+            } catch (IOException ignored) {
+                // Best-effort: the writer may already be closed.
+            }
+            jsonlWriter = null;
+        }
+        // Reset all session-scoped state so initialize() will open a fresh log directory.
+        resetSessionState();
+        // Open the new session immediately so the first event of this world is captured.
+        initialize(server);
+    }
+
+    /**
+     * Resolves the optional campaign context supplied by the live-campaign launcher.
+     *
+     * <p>All keys are optional. When none are set the returned map is empty and existing
+     * telemetry output is byte-identical to previous builds. This is instrumentation only:
+     * it labels which campaign stage/criterion produced a session so evidence can be
+     * correlated offline; it does not alter any simulation behaviour.
+     */
+    private static Map<String, String> campaignContext() {
+        Map<String, String> context = new LinkedHashMap<>();
+        putIfPresent(context, "campaign_id", System.getProperty("utd.campaign.id"));
+        putIfPresent(context, "stage", System.getProperty("utd.campaign.stage"));
+        putIfPresent(context, "criterion", System.getProperty("utd.campaign.criterion"));
+        putIfPresent(context, "run_label", System.getProperty("utd.campaign.run_label"));
+        return context;
+    }
+
+    private static void putIfPresent(Map<String, String> target, String key, String value) {
+        if (value != null && !value.isBlank()) {
+            target.put(key, value);
+        }
+    }
+
+    /**
+     * Ensures the export directory still exists and belongs to an active session.
+     *
+     * <p>Exports previously assumed the directory created by {@link #initialize} survived the
+     * whole run. If the log tree was removed or replaced while the server was running, every
+     * export failed with a bare path message. Re-creating the directory here makes shutdown
+     * exports durable and degrades to a labelled skip instead of a {@code NullPointerException}
+     * when no session is active.
+     */
+    private static boolean prepareExport(String label) {
+        if (experimentDir == null || runId == null) {
+            System.err.println("Skipped export " + label + ": no active experiment session");
+            return false;
+        }
+        try {
+            Files.createDirectories(experimentDir);
+            return true;
+        } catch (IOException | RuntimeException e) {
+            System.err.println("Failed to prepare export directory for " + label + ": " + e);
+            return false;
+        }
+    }
+
+    private static void writeExport(Path file, String content, String label) {
+        try {
+            Files.writeString(file, content, StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException e) {
+            System.err.println("Failed to export " + label + ": " + e);
+        }
     }
 
     private static void exportCoverSheet(MinecraftServer server, long finalTick, double runtimeSec, String status) {
+        if (!prepareExport("cover sheet")) {
+            return;
+        }
         try {
             int regionCount = RegionManager.getRegions().size();
             long totalPerturbations = perturbationCounts.values().stream().mapToLong(Long::longValue).sum();
@@ -798,22 +985,24 @@ public final class ExperimentLogger {
             double peakReadiness = 0.0;
             double maxDepth = 0.0;
             long sampleCount = 0;
-            for (ServerWorld world : server.getWorlds()) {
-                ChunkTensionData data = ChunkTensionData.getServerState(world);
-                if (data == null) {
-                    continue;
-                }
-                for (ChunkPos chunk : data.getActiveChunkPositions()) {
-                    SubstrateState substrate = data.getSubstrateState(chunk);
-                    if (substrate == null) continue;
-                    double activation = substrate.getActivation();
-                    double readiness = substrate.getReadiness();
-                    double depth = substrate.getFieldDepth();
-                    averageActivation += activation;
-                    peakActivation = Math.max(peakActivation, activation);
-                    peakReadiness = Math.max(peakReadiness, readiness);
-                    maxDepth = Math.max(maxDepth, depth);
-                    sampleCount++;
+            if (server != null) {
+                for (ServerWorld world : server.getWorlds()) {
+                    ChunkTensionData data = ChunkTensionData.getServerState(world);
+                    if (data == null) {
+                        continue;
+                    }
+                    for (ChunkPos chunk : data.getActiveChunkPositions()) {
+                        SubstrateState substrate = data.getSubstrateState(chunk);
+                        if (substrate == null) continue;
+                        double activation = substrate.getActivation();
+                        double readiness = substrate.getReadiness();
+                        double depth = substrate.getFieldDepth();
+                        averageActivation += activation;
+                        peakActivation = Math.max(peakActivation, activation);
+                        peakReadiness = Math.max(peakReadiness, readiness);
+                        maxDepth = Math.max(maxDepth, depth);
+                        sampleCount++;
+                    }
                 }
             }
             if (sampleCount > 0) {
@@ -826,11 +1015,12 @@ public final class ExperimentLogger {
             cover.append("Bot seed: ").append(ResearchConfig.getBotSeed()).append('\n');
             cover.append("Duration (ticks): ").append(finalTick).append('\n');
             cover.append("Perturbations: ").append(totalPerturbations).append('\n');
-            cover.append("Regions formed: ").append(regionCount).append('\n');
-            cover.append("Average activation: ").append(String.format("%.4f", averageActivation)).append('\n');
-            cover.append("Peak activation: ").append(String.format("%.4f", peakActivation)).append('\n');
-            cover.append("Peak readiness: ").append(String.format("%.4f", peakReadiness)).append('\n');
-            cover.append("Maximum depth: ").append(String.format("%.4f", maxDepth)).append('\n');
+            cover.append("Regions formed (cumulative): ").append(RegionManager.getTotalRegionsCreated()).append('\n');
+            cover.append("Regions active at end: ").append(regionCount).append('\n');
+            cover.append("Average activation (final snapshot): ").append(String.format("%.4f", averageActivation)).append('\n');
+            cover.append("Peak activation (session): ").append(String.format("%.4f", sessionPeakActivation)).append('\n');
+            cover.append("Peak readiness (session): ").append(String.format("%.4f", sessionPeakReadiness)).append('\n');
+            cover.append("Maximum depth (session): ").append(String.format("%.4f", sessionPeakDepth)).append('\n');
             cover.append("Weather events: ").append(weatherEvents).append('\n');
             cover.append("Village interventions: ").append(villageEvents).append('\n');
             cover.append("Crop interventions: ").append(cropEvents).append('\n');
@@ -851,13 +1041,16 @@ public final class ExperimentLogger {
             cover.append("Warnings: none\n");
 
             Path coverFile = experimentDir.resolve("cover_sheet.txt");
-            Files.writeString(coverFile, cover.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(coverFile, cover.toString(), "cover sheet");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export cover sheet: " + e.getMessage());
         }
     }
 
     private static void exportMetadata() {
+        if (!prepareExport("metadata")) {
+            return;
+        }
         try {
             Map<String, Object> metadata = new LinkedHashMap<>();
             metadata.put("run_id", runId);
@@ -865,15 +1058,22 @@ public final class ExperimentLogger {
             metadata.put("configuration", buildConfigurationMap());
             metadata.put("bot_seed", ResearchConfig.getBotSeed());
             metadata.put("bot_type", ResearchConfig.getBotType());
+            Map<String, String> campaign = campaignContext();
+            if (!campaign.isEmpty()) {
+                metadata.put("campaign", campaign);
+            }
             
             Path metadataFile = experimentDir.resolve("metadata.json");
-            Files.writeString(metadataFile, toJsonPretty(metadata), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(metadataFile, toJsonPretty(metadata), "metadata");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export metadata: " + e.getMessage());
         }
     }
 
     private static void exportSummary(long finalTick, double runtimeSec) {
+        if (!prepareExport("summary")) {
+            return;
+        }
         try {
             Map<String, Object> summary = new LinkedHashMap<>();
             summary.put("run_id", runId);
@@ -889,22 +1089,28 @@ public final class ExperimentLogger {
             summary.put("top_perturbations", topPerturbations(5));
             
             Path summaryFile = experimentDir.resolve("summary.json");
-            Files.writeString(summaryFile, toJsonPretty(summary), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(summaryFile, toJsonPretty(summary), "summary");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export summary: " + e.getMessage());
         }
     }
 
     private static void exportConfiguration() {
+        if (!prepareExport("configuration")) {
+            return;
+        }
         try {
             Path configurationFile = experimentDir.resolve("configuration.json");
-            Files.writeString(configurationFile, toJsonPretty(buildConfigurationMap()), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(configurationFile, toJsonPretty(buildConfigurationMap()), "configuration");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export configuration: " + e.getMessage());
         }
     }
 
     private static void exportBuildInfo() {
+        if (!prepareExport("build info")) {
+            return;
+        }
         try {
             Map<String, Object> buildInfo = new LinkedHashMap<>();
             buildInfo.put("run_id", runId);
@@ -913,17 +1119,24 @@ public final class ExperimentLogger {
             buildInfo.put("os_name", System.getProperty("os.name", "unknown"));
             buildInfo.put("fabric_loader_version", getModVersion("fabricloader"));
             buildInfo.put("fabric_api_version", getModVersion("fabric-api"));
-            buildInfo.put("utd_version", System.getProperty("utd.version", "dev"));
-            buildInfo.put("git_commit", System.getProperty("git.commit.id", "unknown"));
+            buildInfo.put("utd_version", provenanceValue("utd.version", "utd.version", "dev"));
+            buildInfo.put("git_commit", provenanceValue("git.commit", "git.commit.id", "unknown"));
             buildInfo.put("mappings", System.getProperty("mappings", "unknown"));
+            Map<String, String> campaign = campaignContext();
+            if (!campaign.isEmpty()) {
+                buildInfo.put("campaign", campaign);
+            }
             Path buildFile = experimentDir.resolve("build.txt");
-            Files.writeString(buildFile, toJsonPretty(buildInfo), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(buildFile, toJsonPretty(buildInfo), "build info");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export build info: " + e.getMessage());
         }
     }
 
     private static void exportManifest(long finalTick, double runtimeSec) {
+        if (!prepareExport("manifest")) {
+            return;
+        }
         try {
             StringBuilder manifest = new StringBuilder();
             manifest.append("run_id: ").append(runId).append('\n');
@@ -935,20 +1148,42 @@ public final class ExperimentLogger {
             manifest.append("java_version: ").append(System.getProperty("java.version", "unknown")).append('\n');
             manifest.append("fabric_loader_version: ").append(getModVersion("fabricloader")).append('\n');
             manifest.append("fabric_api_version: ").append(getModVersion("fabric-api")).append('\n');
-            manifest.append("utd_version: ").append(System.getProperty("utd.version", "dev")).append('\n');
-            manifest.append("git_commit: ").append(System.getProperty("git.commit.id", "unknown")).append('\n');
+            manifest.append("utd_version: ").append(provenanceValue("utd.version", "utd.version", "dev")).append('\n');
+            manifest.append("git_commit: ").append(provenanceValue("git.commit", "git.commit.id", "unknown")).append('\n');
             manifest.append("world_seed: ").append(getWorldSeed(null)).append('\n');
             manifest.append("bot_seed: ").append(ResearchConfig.getBotSeed()).append('\n');
             manifest.append("bot_type: ").append(ResearchConfig.getBotType()).append('\n');
+            campaignContext().forEach((key, value) -> manifest.append("campaign_").append(key).append(": ").append(value).append('\n'));
             Path manifestFile = experimentDir.resolve("manifest.txt");
-            Files.writeString(manifestFile, manifest.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(manifestFile, manifest.toString(), "manifest");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export manifest: " + e.getMessage());
         }
     }
 
-    private static String getModVersion(String modId) {
-        try {
+    /**
+     * Resolves build identity from the embedded provenance manifest when the historical
+     * {@code -Dgit.commit.id}/{@code -Dutd.version} system properties are absent (they never
+     * were set by the Gradle run task). The manifest is generated at build time into
+     * {@code utd_build_provenance.properties}; see {@code SessionProvenance.MANIFEST_RESOURCE}.
+     */
+    private static String provenanceValue(String manifestKey, String systemProperty, String fallback) {
+        String property = System.getProperty(systemProperty);
+        if (property != null && !property.isBlank()) {
+            return property;
+        }
+        Map<String, String> manifest =
+            com.utdmod.provenance.SessionProvenance.readManifest(ExperimentLogger.class.getClassLoader());
+        if (manifest != null) {
+            String value = manifest.get(manifestKey);
+            if (value != null && !value.isBlank()) {
+                return value;
+            }
+        }
+        return fallback;
+    }
+
+    private static String getModVersion(String modId) {        try {
             Optional<ModContainer> container = FabricLoader.getInstance().getModContainer(modId);
             return container.map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("unknown");
         } catch (Throwable ignored) {
@@ -957,6 +1192,9 @@ public final class ExperimentLogger {
     }
 
     private static void exportActuatorCounts() {
+        if (!prepareExport("actuator counts")) {
+            return;
+        }
         try {
             StringBuilder csv = new StringBuilder();
             csv.append("actuator,invocations,successes,failures,avg_time_ns\n");
@@ -969,13 +1207,16 @@ public final class ExperimentLogger {
                 csv.append(String.format("%s,%d,%d,%d,%d\n", actuator, invocations, successes, failures, avgTimeNs));
             }
             Path csvFile = experimentDir.resolve("actuator_counts.csv");
-            Files.writeString(csvFile, csv.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(csvFile, csv.toString(), "actuator counts");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export actuator counts: " + e.getMessage());
         }
     }
 
     private static void exportPerturbationCounts() {
+        if (!prepareExport("perturbation counts")) {
+            return;
+        }
         try {
             StringBuilder csv = new StringBuilder();
             csv.append("perturbation_type,count\n");
@@ -983,20 +1224,24 @@ public final class ExperimentLogger {
                 csv.append(String.format("%s,%d\n", e.getKey(), e.getValue()));
             }
             Path csvFile = experimentDir.resolve("perturbations.csv");
-            Files.writeString(csvFile, csv.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(csvFile, csv.toString(), "perturbation counts");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export perturbation counts: " + e.getMessage());
         }
     }
 
     private static void exportRegionSummary() {
+        if (!prepareExport("region summary")) {
+            return;
+        }
         try {
             StringBuilder csv = new StringBuilder();
-            csv.append("region_id,chunk_count,state,mean_tension,max_tension,variance_tension,active_fraction,mean_depth,mean_memory,mean_activation,max_activation,fractured_chunks,storm_chunks\n");
+            csv.append("region_id,region_identity,chunk_count,state,mean_tension,max_tension,variance_tension,active_fraction,mean_depth,mean_memory,mean_activation,max_activation,fractured_chunks,storm_chunks\n");
             List<Region> regions = RegionManager.getRegions();
             for (Region region : regions) {
-                csv.append(String.format("%d,%d,%s,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%d,%d\n",
+                csv.append(String.format("%d,%d,%d,%s,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%.5f,%d,%d\n",
                     region.getId(),
+                    region.getIdentityId(),
                     region.getChunkCount(),
                     region.getState().name(),
                     region.getMeanTension(),
@@ -1012,8 +1257,8 @@ public final class ExperimentLogger {
                 ));
             }
             Path csvFile = experimentDir.resolve("region_summary.csv");
-            Files.writeString(csvFile, csv.toString(), StandardCharsets.UTF_8);
-        } catch (IOException e) {
+            writeExport(csvFile, csv.toString(), "region summary");
+        } catch (RuntimeException e) {
             System.err.println("Failed to export region summary: " + e.getMessage());
         }
     }

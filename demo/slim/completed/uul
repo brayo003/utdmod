@@ -1,0 +1,1472 @@
+# MEGA IMPLEMENTATION PROMPT — AUTONOMOUS WORLD EVOLUTION (AWE)
+## UTD Architectural Extension, Mathematical Integration, Numerical Validation and Pre-Gameplay Verification
+
+You are the implementation and numerical-validation agent working directly inside the existing UTD Minecraft Fabric mod repository.
+
+Your task is to implement the **Autonomous World Evolution (AWE) foundation** as a staged, mathematically coherent extension of the existing UTD architecture.
+
+This is an execution task, not a request for a proposal, roadmap, or list of recommendations.
+
+You must inspect the actual repository, understand the existing implementation, modify the necessary source files, add tests, execute numerical experiments, document results, and produce an evidence-based implementation report.
+
+Do not assume that the architecture described in this prompt perfectly matches the current source. The repository is authoritative. Discover the actual implementation before making changes.
+
+---
+
+# PART I — THE OBJECTIVE
+
+## 1.1 The fundamental objective
+
+UTD must evolve from a system in which player-generated perturbations are the primary practical initiators of substrate activity into a system capable of generating and sustaining environmental evolution autonomously.
+
+A newly generated world must not require a player to begin developing meaningful substrate dynamics.
+
+The world should possess an evolving environmental history before the player arrives.
+
+The player becomes a participant and perturbation source within an already evolving system, rather than the sole cause of environmental development.
+
+When a player leaves a region, its evolution must not conceptually stop merely because the region is unloaded.
+
+When the player returns, the region must retain its previous history and exhibit the consequences of its intervening evolution.
+
+This capability must emerge through the existing UTD architecture.
+
+## 1.2 The existing architectural principle must remain intact
+
+UTD already contains a substrate-field architecture, field interpretation, an actuator registry, and world-facing actuators.
+
+Preserve and extend these layers.
+
+The intended causal architecture is:
+
+Environmental conditions and endogenous processes
+        |
+        v
+Autonomous environmental state
+        |
+        v
+Endogenous source contributions
+        |
+        v
+Existing UTD substrate-field dynamics
+        |
+        v
+Existing field interpretation
+        |
+        v
+Existing actuator registry
+        |
+        v
+Minecraft world effects
+        |
+        v
+Environmental feedback into subsequent evolution
+
+This must be a genuine feedback architecture.
+
+Do not implement AWE as a separate world-generation engine, an independent ecology simulator that bypasses UTD, or a collection of scripted Minecraft events.
+
+Do not create duplicate interpretations of substrate state or parallel actuator systems.
+
+The existing UTD field remains the central representation through which environmental processes acquire persistent structural meaning.
+
+---
+
+# PART II — MANDATORY REPOSITORY AUDIT
+
+## 2.1 Establish the actual baseline
+
+Before implementation, inspect the repository and establish the current state of:
+
+1. Substrate-state representation.
+2. Field variables and their mathematical meanings.
+3. Field derivative computation.
+4. Spatial transport and coupling.
+5. Regional baseline and structural resistance.
+6. Chunk-level substrate initialization.
+7. Substrate persistence and serialization.
+8. Field integration scheduling.
+9. Field interpretation.
+10. Actuator registration and execution.
+11. Existing ecology and environmental processes.
+12. Region management and lifecycle.
+13. Inactivity pruning and state retention.
+14. Existing numerical tests.
+15. Existing telemetry and simulation infrastructure.
+16. Configuration and parameter management.
+
+At minimum, locate and inspect the actual implementations corresponding to:
+
+- FieldDerivative
+- SubstrateState
+- ChunkTensionData
+- RegionalBaseline
+- TensionServerTick
+- InterpretationService
+- FieldActuatorRegistry
+- Existing environmental and ecology actuators
+- RegionManager and relevant persistence classes
+- Existing simulation and numerical test infrastructure
+- UTDMod initialization and registration
+
+These names are starting points, not an exhaustive list. Follow actual dependencies and call paths.
+
+Search for every relevant implementation and registration point.
+
+## 2.2 Produce a baseline architecture map
+
+Create:
+
+`analysis/AWE_BASELINE_ARCHITECTURE.md`
+
+Document:
+
+- Existing components.
+- Their responsibilities.
+- Their dependencies.
+- Their actual runtime registration.
+- Their execution frequency.
+- Their state ownership.
+- Their persistence mechanism.
+- Their relationship to the substrate solver.
+- Their relationship to world mutation.
+
+Explicitly distinguish:
+
+- Implemented source code.
+- Registered and reachable runtime functionality.
+- Functionality covered by automated tests.
+- Functionality verified in an actual Minecraft runtime.
+- Inactive, incomplete, or experimental functionality.
+
+A class existing in the repository does not establish that it participates in runtime execution.
+
+Do not reactivate previously disabled systems simply because their source exists. Inspect their current status and determine whether they are appropriate for AWE.
+
+## 2.3 Recover the exact mathematical baseline
+
+Create:
+
+`analysis/AWE_EXISTING_FIELD_MATHEMATICS.md`
+
+Extract the actual implemented equations from the source.
+
+Identify:
+
+- State variables.
+- Derivative equations.
+- Coefficients.
+- Normalization.
+- Clamps and bounds.
+- Discrete integration method.
+- Time-step assumptions.
+- Spatial boundary conditions.
+- Regional coupling.
+- Initialization rules.
+- Numerical stability safeguards.
+
+Do not substitute simplified equations from documentation when actual source equations are available.
+
+Reproduce the existing zero-input behavior using a numerical test.
+
+Determine precisely which initial conditions produce a stationary state, which produce relaxation, and which produce sustained dynamics.
+
+This is especially important because the existing implementation has previously demonstrated stationary zero-input behavior under particular virgin-state conditions.
+
+Verify that finding against the current source and tests rather than assuming it remains unchanged.
+
+## 2.4 Establish a protected baseline
+
+Before modifying numerical behavior:
+
+- Run the existing relevant test suite.
+- Record the baseline results.
+- Record existing failures.
+- Record the current repository commit.
+- Record the working-tree status.
+- Identify existing user modifications.
+- Identify existing untracked files.
+
+Do not overwrite, delete, reset, stash, commit, or otherwise disturb unrelated user work.
+
+Create:
+
+`analysis/AWE_BASELINE_TEST_RESULTS.md`
+
+If existing tests fail, document them before making changes.
+
+Do not later attribute pre-existing failures to AWE.
+
+---
+
+# PART III — MATHEMATICAL AND ARCHITECTURAL DESIGN
+
+## 3.1 Preserve the existing substrate state
+
+The existing UTD substrate variables remain authoritative.
+
+The anticipated state representation includes:
+
+- A: activation.
+- M: memory.
+- D: field depth.
+- B: regional baseline.
+- S: structural resistance.
+
+Verify their actual definitions and mathematical semantics against the source.
+
+Do not replace these variables with a new ecology-state vector.
+
+AWE introduces environmental process state that interacts with the existing substrate.
+
+The distinction is essential:
+
+Environmental process variables describe evolving environmental conditions.
+
+Substrate variables describe the UTD representation of accumulated, interpreted environmental structure.
+
+They must interact, but they must not become interchangeable.
+
+## 3.2 Extend the existing field equation
+
+Use the following as the conceptual architecture:
+
+\[
+\frac{\partial \mathbf X}{\partial t}
+=
+\mathbf F_{\mathrm{UTD}}(\mathbf X,\nabla\mathbf X)
++
+\mathbf G_{\mathrm{endo}}(\mathbf X,\mathbf E)
++
+\mathbf U_{\mathrm{ext}}
+\]
+
+Where:
+
+- \(\mathbf X\) is the existing UTD substrate state.
+- \(\mathbf F_{\mathrm{UTD}}\) is the existing field evolution.
+- \(\mathbf E\) is autonomous environmental process state.
+- \(\mathbf G_{\mathrm{endo}}\) is endogenous environmental forcing.
+- \(\mathbf U_{\mathrm{ext}}\) is external perturbation, including player-generated effects and other existing external inputs.
+
+This is an architectural decomposition, not permission to replace the current derivative equations with a newly invented solver.
+
+Your implementation must determine how to integrate endogenous contributions into the actual existing numerical pathway.
+
+Preserve existing field behavior unless a change is mathematically necessary and supported by regression tests.
+
+## 3.3 Source attribution is mandatory
+
+Endogenous and external forcing must remain distinguishable.
+
+The implementation must make it possible to determine:
+
+- How much of the field change originated from endogenous processes.
+- How much originated from external perturbations.
+- How much resulted from intrinsic substrate evolution.
+- How much resulted from spatial transport.
+- How much resulted from regional coupling.
+
+Do not combine all contributions into an opaque input value before telemetry.
+
+Introduce an appropriate source-attribution structure.
+
+The exact implementation may be a derivative decomposition, contribution record, telemetry object, or another design consistent with existing UTD architecture.
+
+Avoid unnecessary permanent allocation or excessive per-tick logging.
+
+## 3.4 Establish dimensional and numerical consistency
+
+Before introducing new source terms, establish the units or normalized scales of existing variables and coefficients.
+
+Determine:
+
+- The unit or normalized interpretation of each substrate variable.
+- The unit or normalized interpretation of environmental variables.
+- The time scale of each process.
+- The conversion from environmental process activity to substrate forcing.
+- Whether each source term has the same dimensional scale as the corresponding derivative.
+- Whether numerical integration remains stable.
+
+If the existing UTD variables are dimensionless or normalized, document that explicitly.
+
+Do not invent physical units where none exist.
+
+Do not introduce arbitrary coupling coefficients merely to obtain visible Minecraft effects.
+
+Every new coefficient must have:
+
+1. A documented interpretation.
+2. A defined valid range.
+3. A reason for its initial value.
+4. A sensitivity test.
+5. A stability justification.
+
+Where parameters are not empirically calibrated, explicitly identify them as provisional model parameters.
+
+---
+
+# PART IV — AUTONOMOUS ENVIRONMENTAL INITIALIZATION
+
+## 4.1 Objective
+
+A newly generated region must begin with a deterministic environmental state capable of developing through endogenous processes.
+
+The initialization must depend on actual world context.
+
+Use available information such as:
+
+- World seed.
+- Region or chunk coordinates.
+- Biome.
+- Terrain.
+- Elevation.
+- Existing environmental features.
+- Hydrological context, where available.
+- Other relevant world-generation information.
+
+The exact inputs must be selected based on what the current Minecraft version and UTD architecture can reliably provide.
+
+## 4.2 Deterministic initialization
+
+Implement deterministic initialization:
+
+\[
+\mathbf E_i(0)
+=
+\mathcal I(
+\text{seed},
+\text{coordinates},
+\text{biome},
+\text{terrain},
+\text{environment}
+)
+\]
+
+The initialization must be reproducible.
+
+The same world and environmental context must not produce different initial states simply because a chunk loaded in a different order.
+
+Use deterministic spatial structure rather than independent random values for every chunk.
+
+Adjacent chunks should have coherent environmental relationships without becoming identical.
+
+Do not seed every region with arbitrary positive activation.
+
+Do not disguise random noise as environmental autonomy.
+
+## 4.3 Spatial differentiation
+
+Test whether the initialization generates meaningful differences across:
+
+- Forest environments.
+- Open terrain.
+- Dry environments.
+- Wet environments.
+- Different elevations.
+- Different resource conditions.
+
+Do not assume that every biome must exhibit a different dynamic regime.
+
+The objective is to establish context-sensitive environmental initial conditions, not hardcode a unique behavior for every biome.
+
+## 4.4 Substrate initialization
+
+Determine whether environmental initialization should:
+
+1. Initialize only environmental process state, allowing the existing substrate dynamics to respond.
+2. Establish a bounded, mathematically justified substrate prior.
+3. Use a combination of both.
+
+Prefer the least invasive approach that establishes a genuine causal path.
+
+If a substrate prior is required, document why it is necessary and distinguish it from evolved substrate history.
+
+Do not initialize mature environmental structure artificially.
+
+The system must develop meaningful structure through subsequent dynamics.
+
+---
+
+# PART V — ENDOGENOUS ENVIRONMENTAL PROCESSES
+
+## 5.1 First implementation scope
+
+Implement a minimal but genuine coupled environmental model.
+
+Begin with two interacting processes:
+
+1. Vegetation or biomass dynamics.
+2. Resource turnover and recycling.
+
+Do not attempt to implement every ecological process in the first iteration.
+
+The first model must be sufficiently small to understand, test, and numerically validate.
+
+## 5.2 Environmental state
+
+Introduce a clearly owned environmental state representation.
+
+An initial candidate is:
+
+\[
+\mathbf E=(V,N,L)
+\]
+
+Where:
+
+- \(V\): vegetation or biomass state.
+- \(N\): available resource state.
+- \(L\): organic litter or decomposable material.
+
+Use actual implementation names consistent with the existing codebase.
+
+These variables are environmental process state, not replacements for A, M, D, B, or S.
+
+## 5.3 Vegetation dynamics
+
+Use a bounded ecological growth model.
+
+A candidate formulation is:
+
+\[
+\frac{dV}{dt}
+=
+r_vV
+\left(1-\frac{V}{K}\right)
+f_N(N)f_W(W)
+-
+m_vV
+-
+C(V)
+\]
+
+Where:
+
+- \(r_v\): growth coefficient.
+- \(K\): carrying capacity.
+- \(f_N\): resource suitability.
+- \(f_W\): environmental suitability.
+- \(m_v\): mortality coefficient.
+- \(C(V)\): competition or other bounded losses.
+
+The actual equation must be checked for:
+
+- Nonnegative state preservation.
+- Bounded growth.
+- Correct equilibrium behavior.
+- Stability under the selected integration step.
+- Meaningful response to resource scarcity.
+- Meaningful response to environmental constraints.
+
+Moisture or temperature may initially be derived from biome and terrain conditions rather than introduced as independently evolving variables.
+
+## 5.4 Resource turnover
+
+Use a resource recycling model.
+
+A candidate formulation is:
+
+\[
+\frac{dN}{dt}
+=
+\alpha m_vV
++
+\beta k_dL
+-
+u_vV
+-
+\lambda_NN
+\]
+
+And:
+
+\[
+\frac{dL}{dt}
+=
+m_vV-k_df_W(W)L
+\]
+
+The implementation must ensure that:
+
+- Vegetation consumes resources.
+- Vegetation mortality contributes organic material.
+- Organic material decomposes.
+- Decomposition returns resources.
+- Resource availability affects vegetation growth.
+
+This is a feedback loop, not two independent counters.
+
+The equations are candidate models, not calibrated biological laws. Refine them where necessary to achieve mathematical consistency and robust numerical behavior.
+
+## 5.5 Do not overcomplicate the first model
+
+Do not introduce animals, predators, weather simulation, disease, fire propagation, advanced hydrology, or complex nutrient networks unless required by a demonstrated architectural dependency.
+
+The first implementation should establish a stable two-process environmental subsystem.
+
+Additional environmental processes should be designed as future extensions.
+
+---
+
+# PART VI — COUPLING ENVIRONMENTAL PROCESSES TO UTD
+
+## 6.1 Central requirement
+
+Environmental evolution must affect the existing substrate through the existing UTD field integration pathway.
+
+Do not allow the environmental engine to independently mutate substrate state.
+
+Do not bypass FieldDerivative or the actual authoritative field integration mechanism.
+
+Find the correct integration point in the repository.
+
+## 6.2 Endogenous source model
+
+Introduce a bounded source model that translates environmental process activity into substrate contributions.
+
+Conceptually:
+
+\[
+\mathbf q_{\mathrm{endo}}
+=
+\begin{bmatrix}
+q_A\\
+q_M\\
+q_D\\
+q_B\\
+q_S
+\end{bmatrix}
+\]
+
+However, do not assume every component should receive a direct source.
+
+Establish which variables should respond immediately and which should respond through the existing substrate dynamics.
+
+A reasonable initial design hypothesis is:
+
+- Activation responds to environmental activity and disequilibrium.
+- Memory responds through the existing memory dynamics.
+- Depth responds to persistent accumulated environmental structure.
+- Baseline responds to slow regional environmental conditions.
+- Structural resistance responds to persistent structural formation.
+
+Verify whether these mappings agree with the actual existing equations.
+
+Do not assign arbitrary independent environmental forcing to every variable.
+
+## 6.3 Activation must represent meaningful activity
+
+A mature, stable forest should not continuously produce maximum activation simply because vegetation exists.
+
+Distinguish:
+
+- Environmental activity.
+- Environmental disequilibrium.
+- Long-term environmental structure.
+- Stable environmental conditions.
+
+A candidate source formulation is:
+
+\[
+q_A
+=
+c_1g(V,N)
++
+c_2d(V,N)
++
+c_3\ell(V,N)
+\]
+
+Where the terms represent bounded growth, environmental disequilibrium, and resource turnover.
+
+Refine the formulation to ensure that stable equilibrium does not create perpetual artificial activation.
+
+The source must be causally interpretable.
+
+## 6.4 Source conservation and bounds
+
+All source contributions must have documented bounds.
+
+Test:
+
+- Zero environmental activity.
+- Stable equilibrium.
+- Rapid environmental growth.
+- Resource depletion.
+- High mortality.
+- Recovery after depletion.
+- Abrupt environmental changes.
+
+Ensure that endogenous sources cannot force the substrate into numerical saturation or permanently destabilize it.
+
+---
+
+# PART VII — SPATIAL INTERACTION
+
+## 7.1 Objective
+
+Environmental processes must interact across neighboring regions.
+
+A world in which every chunk evolves independently is not sufficient.
+
+A world in which every chunk converges to the same state is also not sufficient.
+
+## 7.2 Spatial coupling
+
+Implement spatial interaction using an appropriate bounded mechanism.
+
+A candidate structure is:
+
+\[
+\frac{\partial \mathbf E}{\partial t}
+=
+\mathbf R(\mathbf E,\mathbf X)
++
+\nabla\cdot(D_E\nabla\mathbf E)
+\]
+
+However, do not apply identical diffusion indiscriminately to all environmental variables.
+
+Consider the different mechanisms:
+
+- Vegetation colonization or spread.
+- Resource transfer.
+- Local environmental suitability.
+- Disturbance propagation.
+- Habitat connectivity.
+
+Only implement mechanisms that are justified by the initial model.
+
+## 7.3 Spatial validation
+
+Test:
+
+- Uniform initial conditions.
+- Localized environmental perturbations.
+- Different neighboring biomes.
+- Resource-rich and resource-poor regions.
+- Spatially isolated regions.
+- Long-term regional differentiation.
+
+Measure whether spatial coupling produces coherent environmental patterns without homogenizing the world.
+
+---
+
+# PART VIII — EXISTING INTERPRETATION AND ACTUATOR INTEGRATION
+
+## 8.1 Reuse existing interpretation
+
+The existing InterpretationService must remain the authoritative interpretation layer unless repository inspection demonstrates that its current design is unsuitable.
+
+AWE must not introduce a competing interpretation system.
+
+Verify how it currently receives substrate state and determines environmental conditions.
+
+Extend it only where necessary.
+
+## 8.2 Existing actuator architecture
+
+The FieldActuatorRegistry and existing actuators must remain the world-effect execution pathway.
+
+Inspect all relevant registered actuators.
+
+Determine which can already express environmental evolution and which need carefully scoped extensions.
+
+Possible existing actuator categories include:
+
+- Resource regeneration.
+- Grass or vegetation wear.
+- Mob behavior.
+- Village or settlement response.
+- Weather-related effects.
+- Structural or settlement effects.
+- Visual or particle effects.
+
+Use only functionality that is actually registered and reachable.
+
+Do not assume that a source file is active.
+
+## 8.3 Endogenous-to-world causal chain
+
+Demonstrate the following chain:
+
+Environmental process changes
+    -> endogenous source changes
+    -> substrate changes
+    -> interpretation changes
+    -> actuator receives changed interpretation
+    -> observable Minecraft world effect
+
+A successful numerical field simulation alone does not establish this requirement.
+
+The implementation must show that the existing architecture can carry autonomous environmental changes through to the actuator layer.
+
+## 8.4 Preserve actuator safety
+
+Preserve existing safeguards.
+
+Do not permit uncontrolled block replacement, destructive world mutations, excessive entity spawning, or unbounded actuator execution.
+
+Use existing ownership, hysteresis, rate limits, and mutation budgets where available.
+
+If they do not exist, implement the minimum safeguards needed and test them.
+
+Actuator effects must be attributable to interpreted UTD state, not independent scripted events.
+
+---
+
+# PART IX — REGIONAL PERSISTENCE AND DORMANT EVOLUTION
+
+## 9.1 Objective
+
+A region must not lose its environmental history simply because it becomes unloaded.
+
+Inspect the existing chunk and regional persistence architecture before implementing anything.
+
+Reuse existing persistence mechanisms where possible.
+
+## 9.2 Persistent regional state
+
+Persist the minimum state required to reconstruct autonomous evolution.
+
+At minimum, consider:
+
+- Environmental process state.
+- Relevant substrate state.
+- Regional history.
+- Last simulation time.
+- Required model version.
+- Any state needed for deterministic recovery.
+
+Do not duplicate data that is already authoritatively stored elsewhere.
+
+Avoid storing unnecessary per-tick history.
+
+## 9.3 Dormant integration
+
+When a region is unloaded, its state must retain a meaningful temporal relationship to world time.
+
+On reactivation, calculate:
+
+\[
+\Delta t=t_{\mathrm{current}}-t_{\mathrm{last}}
+\]
+
+Then advance the state through a validated evolution operator:
+
+\[
+\mathbf Z(t_{\mathrm{current}})
+=
+\Phi_{\Delta t}(\mathbf Z(t_{\mathrm{last}}))
+\]
+
+Do not use a naive derivative-times-elapsed-time approximation unless mathematically justified and validated.
+
+Use bounded substeps or a validated coarse-grained integration method.
+
+The dormant integrator must:
+
+- Respect numerical bounds.
+- Preserve persistence consistency.
+- Avoid large unbounded catch-up operations.
+- Avoid loading every chunk simply to advance its state.
+- Produce results consistent with equivalent active simulation within documented tolerances.
+
+Initially, use Minecraft world simulation time during server operation.
+
+Do not introduce offline wall-clock evolution unless explicitly required by the existing product design.
+
+## 9.4 Inactivity pruning
+
+Inspect current inactivity pruning behavior.
+
+Determine whether existing pruning can delete substrate histories needed by AWE.
+
+Do not simply disable pruning globally.
+
+Design retention policies that distinguish:
+
+- Truly disposable transient state.
+- Persistent autonomous environmental state.
+- Significant historical state.
+- High-tension or otherwise protected regions.
+
+Document the retention policy and test it.
+
+---
+
+# PART X — MULTI-SCALE SCHEDULING AND PERFORMANCE
+
+## 10.1 Objective
+
+Autonomous evolution must not require every system to execute at full frequency for every region.
+
+Introduce a scheduling architecture consistent with the existing server tick system.
+
+Use separate execution frequencies where justified:
+
+1. Local substrate integration.
+2. Environmental process integration.
+3. Regional aggregation.
+4. Field interpretation.
+5. Actuator evaluation.
+6. Actual world mutation.
+7. Dormant advancement.
+
+Do not create a scheduler that duplicates existing tick management unnecessarily.
+
+## 10.2 Work budgeting
+
+Introduce bounded work budgets for expensive operations.
+
+Examples:
+
+- Maximum autonomous regions processed per tick.
+- Maximum environmental updates per tick.
+- Maximum dormant catch-up work per tick.
+- Maximum interpretation evaluations per tick.
+- Maximum world mutations per tick.
+
+Budgets must be configurable where appropriate.
+
+Avoid arbitrary hard limits that silently prevent evolution.
+
+Track deferred work and ensure that it eventually progresses.
+
+## 10.3 Avoid unnecessary computation
+
+Use the existing architecture's caching and state ownership where possible.
+
+Consider:
+
+- Region-level environmental aggregation.
+- Event-driven interpretation.
+- Dirty-state tracking.
+- Deterministic update scheduling.
+- Different update frequencies for slow and fast processes.
+- Bounded dormant catch-up.
+
+Do not use a full-world scan every tick.
+
+Do not force-load unloaded chunks for autonomous simulation.
+
+## 10.4 Performance telemetry
+
+Track at least:
+
+- Active autonomous regions.
+- Dormant regions.
+- Regions updated per tick.
+- Environmental integration duration.
+- Substrate integration duration.
+- Interpretation duration.
+- Actuator evaluation duration.
+- World mutations per tick.
+- Persistence writes.
+- Dormant catch-up work.
+- Memory usage where measurable.
+
+Performance measurements must distinguish field computation from Minecraft world mutation.
+
+---
+
+# PART XI — STAGED IMPLEMENTATION
+
+Implement the work in the following stages.
+
+Each stage must have its own code changes, tests, documentation, and explicit acceptance decision.
+
+Do not mark a stage complete merely because its classes compile.
+
+## AWE-0 — Mathematical and Architectural Closure
+
+Deliverables:
+
+- Baseline architecture document.
+- Existing mathematical equations.
+- Existing test baseline.
+- Identified endogenous source integration point.
+- Data ownership and persistence map.
+- Initial parameter and dimensional analysis.
+
+Acceptance:
+
+- Exact current field equations are documented.
+- Existing numerical behavior is reproducible.
+- Correct integration points are identified.
+- No parallel architecture has been introduced.
+- Existing regressions are recorded.
+
+Do not begin major mathematical modifications before this stage is closed.
+
+## AWE-1 — Deterministic Autonomous Initialization
+
+Implement:
+
+- Deterministic environmental initialization.
+- Context-sensitive regional state.
+- Spatially coherent initialization.
+- Correct initialization lifecycle.
+- Persistence-compatible initial state.
+
+Tests:
+
+- Same seed and coordinates produce identical initial state.
+- Different contexts can produce different environmental conditions.
+- Chunk load order does not change initialization.
+- Repeated initialization does not overwrite evolved state.
+- Initialization remains bounded and valid.
+
+Acceptance:
+
+A newly generated world has meaningful environmental process initial conditions without player perturbation.
+
+This does not yet establish successful autonomous evolution.
+
+## AWE-2 — Coupled Environmental Processes
+
+Implement:
+
+- Vegetation/biomass dynamics.
+- Resource turnover.
+- Organic litter or equivalent recycling state.
+- Environmental suitability constraints.
+- Bounded numerical integration.
+
+Tests:
+
+- Resource consumption.
+- Growth under suitable conditions.
+- Resource limitation.
+- Mortality.
+- Decomposition and recycling.
+- Recovery.
+- Stable equilibria.
+- Nonnegative state preservation.
+- Long-duration stability.
+
+Acceptance:
+
+The environmental subsystem exhibits a functioning, mathematically stable feedback loop.
+
+## AWE-3 — Endogenous Substrate Coupling
+
+Implement:
+
+- EndogenousSourceModel or an equivalent component.
+- Explicit source attribution.
+- Bounded environmental-to-substrate coupling.
+- Integration through the existing UTD solver.
+
+Tests:
+
+- Virgin substrate with endogenous processes disabled reproduces the baseline.
+- Virgin substrate with endogenous processes enabled exhibits the intended response.
+- Stable environmental equilibrium does not generate artificial perpetual activation.
+- Environmental disequilibrium produces interpretable substrate responses.
+- Source attribution reconciles with actual derivative contributions.
+- No unintended field saturation.
+- Existing external impulse behavior remains valid.
+
+Acceptance:
+
+Environmental processes autonomously initiate and influence UTD substrate dynamics.
+
+## AWE-4 — Spatial Environmental Interaction
+
+Implement:
+
+- Spatial process coupling.
+- Region-level interactions.
+- Context-sensitive boundaries.
+- Bounded update scheduling.
+
+Tests:
+
+- Localized environmental initiation.
+- Neighbor propagation.
+- Resource gradients.
+- Spatial differentiation.
+- Long-duration regional stability.
+- No uncontrolled homogenization.
+
+Acceptance:
+
+Neighboring regions can develop distinct but interacting environmental histories.
+
+## AWE-5 — Interpretation and Actuator Integration
+
+Implement the necessary extensions to existing interpretation and actuator pathways.
+
+Tests:
+
+- Autonomous substrate evolution reaches interpretation.
+- Interpretation produces meaningful state transitions.
+- Existing registered actuators receive those transitions.
+- Observable effects are causally attributable.
+- Hysteresis and mutation limits work.
+- No unintended destructive behavior.
+
+Acceptance:
+
+The autonomous environmental-to-substrate-to-interpretation-to-actuator causal chain is demonstrated in an automated or controlled integration test.
+
+## AWE-6 — Persistence and Dormant Evolution
+
+Implement:
+
+- Persistent environmental process state.
+- Relevant regional history persistence.
+- Last simulation timestamp.
+- Dormant integration.
+- Retention-policy integration.
+- Safe state migration if the persistence schema changes.
+
+Tests:
+
+- Save and reload.
+- Unload and reactivate.
+- Equivalent active versus dormant evolution.
+- Long dormant intervals.
+- Repeated unload/reload.
+- State migration.
+- Pruning and retention.
+- No duplicate initialization.
+
+Acceptance:
+
+Unloaded regions retain and advance their autonomous histories without force-loading their chunks.
+
+## AWE-7 — Integrated Numerical Validation
+
+Integrate all preceding systems.
+
+Run a no-player experiment using a newly initialized world state.
+
+The experiment must include:
+
+1. Autonomous initialization.
+2. Environmental process evolution.
+3. Endogenous substrate coupling.
+4. Spatial interaction.
+5. Field interpretation.
+6. Actuator evaluation or a controlled actuator integration harness.
+7. Persistence.
+8. Dormant evolution.
+
+The experiment must run without player-generated impulses.
+
+Acceptance:
+
+The complete autonomous causal chain is demonstrated numerically, with reproducible evidence and no dependence on player input.
+
+## AWE-8 — Performance and Pre-Gameplay Gate
+
+Test increasing regional coverage.
+
+Use a progression such as:
+
+- 16 regions.
+- 64 regions.
+- 256 regions.
+- 1024 regions.
+
+Adjust scale if repository constraints require it, but explain the deviation.
+
+Measure:
+
+- CPU time.
+- Memory.
+- Work per tick.
+- Deferred work.
+- Integration frequency.
+- Interpretation frequency.
+- Actuator workload.
+- Persistence overhead.
+
+Acceptance:
+
+- Work per tick remains bounded by the scheduler.
+- Deferred work progresses.
+- No full-world scans occur each tick.
+- Unloaded regions are not force-loaded.
+- Dormant integration remains bounded.
+- Existing UTD functionality remains intact.
+
+Only after AWE-0 through AWE-8 pass should the implementation be considered ready for live Minecraft gameplay testing.
+
+Do not launch Minecraft or perform live gameplay tests as part of this task.
+
+---
+
+# PART XII — NUMERICAL EXPERIMENTS
+
+## 12.1 Required experiment harness
+
+Build on the existing numerical test infrastructure.
+
+Do not create a second simulation framework if an appropriate one already exists.
+
+The harness must support:
+
+- Deterministic initial conditions.
+- Configurable simulation duration.
+- Configurable regional coverage.
+- Configurable process parameters.
+- Endogenous forcing enabled/disabled.
+- External forcing enabled/disabled.
+- Spatial coupling enabled/disabled.
+- Active and dormant integration.
+- Telemetry output.
+- Reproducible experiment seeds.
+
+The numerical harness must not require launching Minecraft.
+
+## 12.2 Mandatory experiments
+
+### Experiment A — Baseline zero-input control
+
+Run the existing substrate dynamics with endogenous forcing disabled.
+
+Confirm that the original zero-input behavior is preserved.
+
+### Experiment B — Autonomous virgin-world initiation
+
+Initialize an untouched environmental state.
+
+No player input.
+
+No external impulses.
+
+Run the environmental processes and substrate coupling.
+
+Determine whether meaningful substrate evolution begins.
+
+### Experiment C — Environmental equilibrium
+
+Run an environment toward a stable equilibrium.
+
+Check that the system does not generate unlimited activation merely because the environment exists.
+
+### Experiment D — Resource depletion and recovery
+
+Reduce available resources.
+
+Measure vegetation response, mortality, recycling, and recovery.
+
+Determine whether the substrate retains a meaningful memory of the environmental transition.
+
+### Experiment E — Spatial differentiation
+
+Initialize neighboring regions with different environmental conditions.
+
+Observe whether regional patterns emerge and persist.
+
+### Experiment F — Long-duration stability
+
+Run long enough to expose slow instability.
+
+Monitor:
+
+- NaN and infinity.
+- Negative environmental quantities.
+- Substrate bounds.
+- Saturation.
+- Oscillations.
+- Drift.
+- Unintended collapse.
+- Unintended homogenization.
+
+### Experiment G — Dormant versus active equivalence
+
+Run equivalent regions using:
+
+1. Continuous active integration.
+2. Unload followed by dormant advancement.
+
+Compare final states and quantify error.
+
+### Experiment H — External perturbation superposition
+
+Introduce controlled external perturbations into an already evolving world.
+
+Verify that external and endogenous contributions remain distinguishable.
+
+Verify that the substrate responds through the intended combined dynamics.
+
+### Experiment I — Regional scaling
+
+Run the system at increasing regional coverage.
+
+Measure bounded per-tick work and resource consumption.
+
+## 12.3 Experiment reproducibility
+
+Every experiment must record:
+
+- Experiment identifier.
+- Code revision.
+- Parameter configuration.
+- Initial conditions.
+- Simulation duration.
+- Integration step.
+- Random seed, if applicable.
+- Metrics.
+- Output path.
+- Pass/fail criteria.
+
+Do not rely on visual inspection of plots alone.
+
+Numerical acceptance must use explicit measurable criteria.
+
+---
+
+# PART XIII — NUMERICAL ACCEPTANCE AND SCIENTIFIC INTEGRITY
+
+The implementation must demonstrate the following properties.
+
+## 13.1 Nontriviality
+
+The autonomous system must produce meaningful state evolution from an untouched initialization.
+
+Merely initializing nonzero values is not proof of autonomous evolution.
+
+## 13.2 Stability
+
+The system must not diverge, saturate uncontrollably, or generate invalid state values.
+
+## 13.3 Spatial differentiation
+
+Environmental histories must not collapse into a homogeneous world unless that is the mathematically expected result for the chosen initial conditions and parameters.
+
+## 13.4 Causal attribution
+
+It must be possible to distinguish endogenous forcing, external forcing, intrinsic substrate dynamics, and spatial transport.
+
+## 13.5 Persistence
+
+Autonomous histories must survive unloading and reloading.
+
+## 13.6 Dormant equivalence
+
+Dormant evolution must approximate continuous active evolution within explicitly justified numerical tolerances.
+
+## 13.7 Actuator reachability
+
+Autonomous changes must be able to reach the existing interpretation and actuator systems.
+
+## 13.8 Bounded computation
+
+Regional growth must not result in uncontrolled per-tick computational work.
+
+## 13.9 No fabricated success
+
+A stable but stationary simulation is not evidence of autonomous world evolution.
+
+A visually interesting but unstable simulation is not evidence of a successful model.
+
+A nonzero field generated by arbitrary initialization is not evidence that the environmental processes produce meaningful dynamics.
+
+A passing unit test is not evidence that the entire runtime architecture works.
+
+Report exactly what each experiment establishes and what remains unverified.
+
+---
+
+# PART XIV — SOFTWARE ENGINEERING REQUIREMENTS
+
+## 14.1 Architectural integration
+
+Follow existing repository conventions.
+
+Use existing state-management, serialization, scheduling, numerical, and telemetry infrastructure where appropriate.
+
+Avoid duplicate services.
+
+Avoid excessive abstractions.
+
+Do not create classes simply to match the names in this prompt.
+
+Create only the components required by the actual architecture.
+
+## 14.2 Numerical implementation
+
+Use:
+
+- Explicit state bounds.
+- Validated integration steps.
+- Deterministic calculations where required.
+- Appropriate precision.
+- Documented parameter configuration.
+- Safe handling of invalid states.
+- Tests for boundary conditions.
+
+Do not silently clamp away instability without reporting it.
+
+If a clamp is necessary, document its purpose and measure how often it activates.
+
+## 14.3 Thread safety
+
+Respect Minecraft's server-thread ownership rules.
+
+Do not mutate world state from an arbitrary background thread.
+
+If numerical calculations are moved off-thread, use immutable snapshots and controlled application of results on the server thread.
+
+## 14.4 Persistence compatibility
+
+If serialized state changes:
+
+- Introduce versioning where needed.
+- Implement migration.
+- Test old-state loading.
+- Preserve backward compatibility where practical.
+- Avoid corrupting existing worlds.
+
+## 14.5 Configuration
+
+Expose meaningful parameters through the existing configuration architecture.
+
+Avoid creating an unmanageable configuration surface.
+
+Separate:
+
+- Environmental process parameters.
+- Substrate coupling parameters.
+- Spatial interaction parameters.
+- Scheduling and performance budgets.
+
+Provide documented defaults.
+
+## 14.6 Documentation
+
+Every new subsystem must have a clear responsibility and mathematical description.
+
+Document why it exists, what state it owns, how it integrates with UTD, and how it is validated.
+
+---
+
+# PART XV — REQUIRED DELIVERABLES
+
+Create or update the following documentation under the repository's existing documentation conventions. If the repository uses a more appropriate established location, follow it and document the mapping.
+
+1. `analysis/AWE_BASELINE_ARCHITECTURE.md`
+2. `analysis/AWE_EXISTING_FIELD_MATHEMATICS.md`
+3. `analysis/AWE_IMPLEMENTATION_DESIGN.md`
+4. `analysis/AWE_PARAMETER_AND_STABILITY_AUDIT.md`
+5. `analysis/AWE_NUMERICAL_VALIDATION_REPORT.md`
+6. `analysis/AWE_PERSISTENCE_AND_DORMANT_VALIDATION.md`
+7. `analysis/AWE_PERFORMANCE_REPORT.md`
+8. `analysis/AWE_FINAL_IMPLEMENTATION_REPORT.md`
+
+Add or update automated tests and numerical experiment code in the established test structure.
+
+The final implementation report must contain:
+
+### A. What was implemented
+List actual source files changed and their responsibilities.
+
+### B. Architectural integration
+Explain how the new systems connect to existing UTD components.
+
+### C. Mathematical changes
+Show the actual implemented equations and explain every new source term.
+
+### D. Parameter audit
+List parameter values, ranges, and justification.
+
+### E. Numerical evidence
+Report actual experiment results, not expected outcomes.
+
+### F. Regression evidence
+Report relevant existing tests and their results.
+
+### G. Persistence evidence
+Report save/load and dormant-evolution results.
+
+### H. Performance evidence
+Report measured scaling and work-budget behavior.
+
+### I. Remaining limitations
+List all incomplete stages and unverified behavior.
+
+### J. Live gameplay readiness
+State whether the implementation has passed the pre-gameplay gate.
+
+Do not claim live Minecraft verification because this task explicitly excludes it.
+
+---
+
+# PART XVI — EXECUTION RULES
+
+1. Begin by inspecting the repository and working-tree state.
+2. Do not assume earlier architectural reports are still current.
+3. Use the source as the authority.
+4. Complete AWE-0 before changing core field mathematics.
+5. Implement incrementally.
+6. Run targeted tests after each stage.
+7. Run regression tests after meaningful integration changes.
+8. Run numerical experiments before declaring a stage complete.
+9. Preserve unrelated user modifications.
+10. Do not reset, clean, stash, commit, push, or delete unrelated work.
+11. Do not launch Minecraft.
+12. Do not perform live gameplay tests.
+13. Do not fabricate test results, telemetry, or numerical evidence.
+14. Do not mark unimplemented stages as complete.
+15. Do not bypass existing UTD architecture to obtain a quick demonstration.
+16. Do not add arbitrary forcing merely to make the field nonzero.
+17. Do not silently alter existing coefficients to make tests pass.
+18. Do not weaken existing tests to accommodate new behavior.
+19. If a mathematical instability appears, investigate and document its cause before changing parameters.
+20. If the repository cannot support a stage without a substantial architectural decision, document the evidence and implement only the safe, validated portion.
+
+## Execution must be continuous
+
+Do not stop after writing a design document.
+
+Do not stop after producing a list of planned changes.
+
+Execute the implementation stages in order.
+
+Within the authorized environment, continue through every stage that can be completed safely and validated.
+
+If a stage fails, preserve its results, identify the failure, and determine whether the next stage depends on it.
+
+Do not conceal a failed acceptance gate by proceeding as though it passed.
+
+Where a stage is blocked by a genuine dependency, continue with independent work only when doing so does not compromise the architecture or invalidate the failed gate.
+
+At the end, provide a precise implementation status for every AWE stage.
+
+---
+
+Core scientific extension: AWE-1 through AWE-5
+
+This is where the fundamental advancement happens:
+- Autonomous environmental initialization.
+- Coupled environmental processes.
+- Endogenous substrate forcing.
+- Spatial interaction.
+- Interpretation and actuator integration.
+Infrastructure extension: AWE-6
+
+Persistence and dormant evolution make the system genuinely regional and persistent across chunk lifecycles.
+
+Engineering validation: AWE-7 and AWE-8
+
+These establish whether the complete system works numerically and whether its computational cost is acceptable.
+
+The first level is the essential scientific advancement. The second and third make it viable as an actual Minecraft implementation.
+
+# FINAL OBJECTIVE
+
+The finished AWE foundation must demonstrate that:
+
+A newly generated UTD world can develop environmental processes without player intervention; those processes interact through the existing UTD substrate; substrate evolution reaches the existing interpretation and actuator architecture; regional histories persist; unloaded regions can advance through bounded dormant integration; and the entire system can be validated numerically without requiring a live Minecraft session.
+
+The player should enter a world that already has a history.
+
+The player should influence that history, not be required to create it.
+
+**Implement this as UTD. Preserve the existing architecture. Establish the mathematics. Demonstrate the causal chain. Validate numerically. Do not claim more than the evidence establishes.**

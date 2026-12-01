@@ -1,0 +1,1123 @@
+# AWE-8 — Performance and Pre-Gameplay Gate
+## Repository-Grounded Execution and Evidence Prompt
+
+You are executing the next authorized AWE milestone in the existing UTD/AWE repository.
+
+**Repository:** `/home/lenovo/Git/new_world`
+
+**Authoritative roadmap:** `demo/slim/uul`
+
+**Supplementary context:** `demo/slim/skim`
+
+**Previous milestone:** AWE-7 — Integrated Numerical Validation
+
+**Current milestone:** AWE-8 — Performance and Pre-Gameplay Gate
+
+AWE-7 has been reported complete. Its integrated headless experiment demonstrated the autonomous causal chain without player-generated impulses, with 37 PASS, 0 FAIL, and 1 NOT EXERCISED (actual Minecraft block placement). Its reported deterministic digest is:
+
+`a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f`
+
+AWE-7 also identifies AWE-8 as the next milestone, with the broad objective of scaling from 16 to 1024 regions and establishing a live-path performance budget.
+
+Treat these as supplied historical results. Verify the relevant repository evidence rather than assuming that every reported result remains reproducible.
+
+---
+
+# 1. Primary objective
+
+Execute AWE-8 exactly as defined in the authoritative roadmap.
+
+The objective is to establish whether the integrated AWE architecture can operate within defensible performance and resource constraints as its region count scales from 16 through 1024, and whether the production execution path is sufficiently characterized to proceed to the existing live Minecraft campaign.
+
+This is a performance and readiness gate.
+
+It is not permission to redesign UTD, replace the AWE architecture, invent new ecological mechanisms, or bypass the milestone's acceptance criteria.
+
+Do not begin implementation until you have read the complete AWE-8 specification in `demo/slim/uul` and the relevant supplementary material in `demo/slim/skim`.
+
+# 2. Mandatory repository reconnaissance
+
+Before changing anything:
+
+1. Read the complete AWE-8 section in `demo/slim/uul`.
+2. Read the AWE-7 and preceding milestone sections needed to understand dependencies.
+3. Inspect the existing AWE-7 implementation, harness, reports, evidence, and manifest.
+4. Inspect the existing performance measurement infrastructure.
+5. Inspect the production execution path for:
+   - Environmental initialization.
+   - Environmental process evolution.
+   - Succession.
+   - Endogenous substrate coupling.
+   - Spatial interaction.
+   - Substrate integration.
+   - Field interpretation.
+   - Actuator evaluation.
+   - Persistence.
+   - Dormant evolution.
+6. Inspect the existing test and validation commands.
+7. Inspect the existing campaign documentation under `demo/slim/live_campaign`.
+
+Do not assume that filenames, APIs, thresholds, or acceptance criteria are identical to those in previous reports. Confirm them from the repository.
+
+Before implementation, produce a concise reconnaissance report containing:
+
+- Exact AWE-8 roadmap requirements.
+- Existing implementation components available for reuse.
+- Existing performance infrastructure.
+- Existing test commands.
+- Existing evidence locations.
+- Missing evidence or capabilities.
+- Proposed files to be added or modified.
+- Any conflicts between the roadmap and current repository state.
+
+If the roadmap requires a condition that cannot be satisfied with the current architecture, report the blocker instead of silently weakening the requirement.
+
+# 3. Repository preservation rules
+
+The repository contains substantial pre-existing work and historical evidence.
+
+Preserve it.
+
+Strictly prohibited unless separately authorized:
+
+- `git reset`
+- `git clean`
+- `git stash`
+- `git stash pop`
+- `git checkout`
+- `git restore`
+- deleting or renaming unrelated files
+- overwriting historical milestone evidence
+- changing historical manifests to make them pass
+- modifying frozen campaigns
+- committing or pushing
+- changing branches
+- launching Minecraft
+- modifying personal Minecraft worlds
+
+Record the initial:
+
+- Git branch.
+- HEAD commit.
+- Working-tree status.
+- Existing stash count.
+- Relevant untracked files.
+- Existing AWE-7 evidence state.
+
+Do not attribute pre-existing dirty files to your work.
+
+Keep all AWE-8 outputs within the repository's established documentation and evidence conventions. Do not create a competing campaign structure.
+
+If a required change would affect an unrelated or frozen artifact, stop and report it.
+
+# 4. Performance evaluation
+
+Follow the exact AWE-8 workload and acceptance criteria in `demo/slim/uul`.
+
+The reported scope includes scaling from 16 to 1024 regions. Do not test only a small representative workload and extrapolate to 1024.
+
+Where the roadmap permits or requires it, evaluate intermediate scales, including:
+
+- 16 regions.
+- 32 regions.
+- 64 regions.
+- 128 regions.
+- 256 regions.
+- 512 regions.
+- 1024 regions.
+
+Use the actual production components and execution paths wherever possible.
+
+Do not substitute a simplified model that omits expensive production operations and then describe its results as production performance.
+
+Measure and report the relevant dimensions required by the roadmap. At minimum, investigate:
+
+- Total execution time.
+- Per-region execution cost.
+- Per-tick cost.
+- Scaling behaviour.
+- Throughput.
+- Allocation pressure.
+- Retained memory.
+- Persistence cost.
+- Dormant catch-up cost.
+- Spatial interaction cost.
+- Actuator evaluation cost.
+- Worst-case bounded workload.
+- Cost of increasing active region count.
+- Cost of mixed active and dormant regions.
+
+Use repeated measurements and distinguish warm-up from steady-state execution.
+
+Report measurement methodology, hardware/runtime environment, JVM configuration, workload composition, repetitions, and statistical summaries.
+
+Where relevant, include median, p95, p99, maximum, and variance. Do not report a single best-case measurement as representative performance.
+
+Do not manufacture performance thresholds. Use the exact thresholds in the authoritative roadmap. If the roadmap does not define a threshold for a metric, report the measured result and identify the missing acceptance threshold explicitly.
+
+# 5. Production-path integrity
+
+AWE-8 must not create a second simulation engine or a parallel implementation merely to obtain favourable performance results.
+
+Reuse the existing architecture.
+
+The performance workload must preserve the established causal sequence:
+
+1. Environmental initialization.
+2. Environmental process evolution.
+3. Succession.
+4. Endogenous coupling.
+5. Spatial interaction.
+6. Substrate integration.
+7. Field interpretation.
+8. Actuator evaluation or the exact controlled integration path required by the roadmap.
+9. Persistence.
+10. Dormant evolution.
+
+Verify that performance optimizations do not bypass any of these stages when they are part of the measured workload.
+
+If a benchmark uses a reduced workload, label it explicitly and explain which production operations it excludes.
+
+Do not confuse:
+- A microbenchmark with an integrated workload.
+- A headless harness with a Minecraft server.
+- A simulated block-placement cost with an actual block-placement operation.
+- An average cost with a worst-case cost.
+- A measured workload with a theoretical extrapolation.
+
+# 6. Resource bounds and scaling behaviour
+
+Inspect the existing bounds before proposing changes.
+
+Pay particular attention to:
+
+- Region retention.
+- Active-region scheduling.
+- Dormant evolution limits.
+- Catch-up slice limits.
+- Spatial-neighbour iteration.
+- Candidate inspection limits.
+- Actuator evaluation cadence.
+- Persistence serialization.
+- Memory growth over long runs.
+
+Determine whether the existing bounds remain effective as region count increases.
+
+Do not remove safeguards to improve benchmark throughput.
+
+Do not increase resource limits without demonstrating why the change is necessary and what its consequences are.
+
+If a bottleneck is found, identify its actual source before modifying code.
+
+Any optimization must preserve:
+- Deterministic behaviour where required.
+- Existing numerical semantics.
+- Persistence compatibility.
+- Dormant-time accounting.
+- Spatial conservation properties.
+- Zero-input invariants.
+- Existing production-path behaviour.
+
+Add regression tests for any modified behaviour.
+
+# 7. Numerical and architectural regression
+
+AWE-8 must not invalidate the completed milestones.
+
+Run the applicable existing validation suites and preserve their original meanings.
+
+At minimum, investigate the availability and current results of:
+
+- Full Gradle test suite.
+- Reference arithmetic validation.
+- Production parity validation.
+- Phase 3 validation.
+- AWE-1 validation.
+- AWE-2 validation.
+- AWE-2.5 validation.
+- AWE-3 validation.
+- AWE-4 validation.
+- AWE-5 validation.
+- AWE-6 validation.
+- AWE-7 validation.
+
+Use the existing commands and harnesses. Do not rewrite historical tests to make them pass.
+
+Historical stage-scoped guard failures must be distinguished from new behavioural regressions. Explain them rather than suppressing them.
+
+Re-run AWE-7 where feasible and compare its deterministic digest and numerical outputs with the supplied baseline. If changes legitimately alter the digest, provide a field-level explanation and demonstrate that the relevant invariants still hold.
+
+# 8. Evidence requirements
+
+Produce reproducible AWE-8 evidence using the repository's established conventions.
+
+The evidence must make it possible for another developer to independently understand:
+
+- What was measured.
+- Which production components were exercised.
+- Which region counts were tested.
+- How the workload was constructed.
+- How measurements were collected.
+- Which operations were excluded.
+- What resource bounds were observed.
+- What the results mean.
+- Whether the roadmap acceptance criteria were met.
+
+Include machine-readable outputs where appropriate, such as CSV or JSON, and human-readable reports.
+
+Provide:
+
+1. Architecture and workload description.
+2. Performance methodology.
+3. Scaling results.
+4. Memory/allocation results.
+5. Persistence and dormant-evolution results.
+6. Bottleneck analysis.
+7. Optimization report, if applicable.
+8. Regression results.
+9. Final AWE-8 acceptance matrix.
+10. Pre-gameplay readiness verdict.
+
+Generate a manifest for newly created AWE-8 evidence using the repository's existing manifest conventions.
+
+Do not rewrite historical manifests. Verify existing historical evidence independently and document any pre-existing mismatches.
+
+# 9. Pre-gameplay readiness assessment
+
+Inspect the existing `demo/slim/live_campaign` documentation.
+
+Do not create a new live campaign location or replace the existing campaign structure.
+
+AWE-8 must establish whether the system is ready to proceed to that campaign.
+
+The readiness assessment must distinguish:
+
+**Engineering readiness**
+- Required implementation is complete.
+- Existing safeguards remain intact.
+- Regression tests pass or exceptions are documented.
+
+**Headless production-path readiness**
+- Integrated production components have been exercised.
+- Performance measurements cover the required scales.
+- Resource bounds are demonstrated.
+
+**Live runtime readiness**
+- Minecraft/Fabric integration requirements are understood.
+- Actual runtime-only costs and behaviours are identified.
+- Any untested operations are explicitly listed.
+
+Do not claim live runtime validation if Minecraft has not been launched.
+
+Do not claim that actual vegetation placement works merely because an actuator plan was generated.
+
+Do not claim acceptable server TPS from headless microbenchmarks.
+
+The final report must explicitly identify what remains to be verified in the live campaign.
+
+# 10. Minecraft execution restriction
+
+Do not launch Minecraft during this AWE-8 task unless the exact authoritative AWE-8 specification explicitly requires it.
+
+The existing live campaign is a subsequent validation activity. Preserve its location and documentation.
+
+Do not modify or contaminate the dedicated live-test world.
+
+Do not use Baritone to manufacture ecological outcomes. In the live campaign, Baritone is a player-control instrument for navigation, disturbance, and departure experiments, not an ecological simulator.
+
+# 11. Execution protocol
+
+Work in controlled phases:
+
+**Phase A — Reconnaissance**
+Read the roadmap and repository. Report the exact requirements and proposed scope.
+
+**Phase B — Measurement design**
+Define workloads, metrics, repetitions, environment, and evidence format. Map each workload to the production components it exercises.
+
+**Phase C — Baseline**
+Measure existing behaviour before optimization. Preserve raw results.
+
+**Phase D — Implementation**
+Only implement changes justified by measured bottlenecks and permitted by the roadmap.
+
+**Phase E — Validation**
+Run performance workloads, regression suites, and historical milestone checks.
+
+**Phase F — Evidence**
+Generate reports, raw results, summaries, and manifests.
+
+**Phase G — Gate decision**
+Evaluate every AWE-8 acceptance criterion and issue a clear verdict.
+
+Do not skip phases. Do not begin Phase D before baseline measurements.
+
+If a required phase is blocked, report the exact blocker and stop rather than inventing substitute evidence.
+
+# 12. Final report format
+
+The final report must contain:
+
+1. Executive verdict.
+2. Exact AWE-8 roadmap requirements.
+3. Initial repository state.
+4. Files changed and rationale.
+5. Workload and measurement methodology.
+6. Scaling results for every required region count.
+7. Memory and allocation results.
+8. Persistence and dormant-evolution results.
+9. Bottlenecks identified.
+10. Optimizations implemented, if any.
+11. Regression results.
+12. Evidence inventory and manifest verification.
+13. Unresolved limitations.
+14. Pre-gameplay readiness assessment.
+15. Explicit next-step recommendation.
+
+Use only these verdicts:
+
+- **PASS** — criterion demonstrated with reproducible evidence.
+- **FAIL** — criterion tested and not satisfied.
+- **NOT EXERCISED** — criterion was not tested.
+- **BLOCKED** — a concrete dependency prevented testing.
+- **INCONCLUSIVE** — evidence exists but cannot establish the criterion.
+
+The overall AWE-8 verdict must not be PASS if any mandatory acceptance criterion is FAIL, BLOCKED, NOT EXERCISED, or INCONCLUSIVE.
+
+Do not hide failed or unexercised criteria behind an aggregate score.
+
+# Final instruction
+
+Execute AWE-8 as a repository-grounded performance and pre-gameplay gate.
+
+Preserve the existing architecture and historical evidence. Measure before optimizing. Exercise real production components. Demonstrate scaling rather than extrapolating it. Keep headless evidence separate from live Minecraft evidence.
+
+The purpose is to establish, with reproducible engineering evidence, whether the completed AWE architecture is ready to enter its existing live Minecraft validation campaign.
+
+Do not proceed into the live campaign as a substitute for an incomplete AWE-8 gate.
+# AWE-9 — Production Bounded-Work Architecture Remediation and Revalidation
+
+## Mission
+
+Remediate every production architectural defect identified by AWE-8, establish bounded per-tick processing across the relevant UTD subsystems, preserve simulation semantics and dormant-state behavior, and repeat the complete scale-validation campaign.
+
+This is an implementation and verification task, not a theoretical review.
+
+Work directly against the existing repository. Inspect the actual production code before modifying anything. Do not invent replacement architectures without first understanding the current implementation and its dependencies.
+
+The target is not simply to improve benchmark timings. The target is to ensure that ordinary server-tick work does not grow without a defined bound as the total number of retained substrate states and regions increases.
+
+AWE-8 verdict: FAIL.
+
+The AWE-8 findings identify these primary problems:
+
+1. `TensionManager.recompute()` scans all retained substrate states every tick.
+2. `ChunkTensionData.collectLoadedIntegrationCandidates()` scans the complete substrate-state map every five ticks.
+3. `RegionManager.refresh()` scans stored substrate states and rebuilds region information every 20 ticks.
+4. The substrate-state map has no hard cardinality limit.
+5. The spatial ecology workload exhibits severe scaling deterioration at 1,024 regions.
+6. The AWE-8 headless actuator measurements are diagnostic only because several actuators fail against the fake world.
+7. Disk persistence, sustained memory behavior and live Minecraft tick performance remain unverified.
+
+AWE-8 evidence must remain unchanged.
+
+---
+
+# PHASE 0 — REPOSITORY PRESERVATION AND BASELINE
+
+Before implementation:
+
+1. Inspect the repository's current Git status.
+2. Inspect the AWE-8 validation directory and all relevant reports.
+3. Inspect `ENVIRONMENT_AND_REPOSITORY_STATE.md`.
+4. Identify the unexplained repository changes recorded by AWE-8.
+5. Identify the 171 initial-only paths and 50 final-only paths if the comparison artifacts permit.
+6. Determine which paths are generated evidence, pre-existing modifications, unrelated changes or unexplained asset changes.
+7. Preserve all existing work.
+
+CRITICAL PRESERVATION RULES:
+
+- Do not run `git reset`.
+- Do not run `git clean`.
+- Do not restore files using Git.
+- Do not delete or overwrite unexplained asset changes.
+- Do not overwrite AWE-8 reports, raw samples, manifests or historical evidence.
+- Do not assume that an untracked file is disposable.
+- Do not modify unrelated work.
+- Do not launch Minecraft during the initial implementation stages.
+- Do not change the historical AWE-3 guards to make tests pass.
+
+Create a new validation directory:
+
+`analysis/AWE9_VALIDATION/`
+
+Record:
+
+- Initial Git status.
+- Initial changed-file inventory.
+- Existing AWE-8 evidence inventory.
+- Relevant source-file hashes.
+- Repository preservation limitations.
+- Exact implementation scope.
+
+All new AWE-9 evidence must be written into the new directory.
+
+If repository state cannot be established safely, stop before modifying files and report the blocking issue.
+
+---
+
+# PHASE 1 — PRODUCTION SOURCE AUDIT
+
+Inspect the complete implementations and call paths of:
+
+- `TensionManager`
+- `ChunkTensionData`
+- `SubstrateState`
+- `RegionManager`
+- `Region`
+- `RegionEcologyManager`
+- `DormantEvolution`
+- `EnvironmentalScheduler`
+- `SubstrateInterpretationEngine`
+- `InterpretationService`
+- `FieldActuatorRegistry`
+- Relevant server tick event handlers
+- Relevant persistence and NBT classes
+- Relevant state mutation and lifecycle methods
+
+Also inspect all callers and mutation paths for the relevant state structures.
+
+Do not limit inspection to the methods identified by AWE-8. Establish where substrate states are created, updated, removed, restored, pruned, loaded, unloaded and persisted.
+
+Produce:
+
+`analysis/AWE9_VALIDATION/PRODUCTION_ARCHITECTURE_AUDIT.md`
+
+The audit must document:
+
+1. Every full-state traversal performed in a server-tick path.
+2. Every periodic full-state traversal.
+3. Every unbounded collection or map relevant to simulation state.
+4. Every operation that allocates or copies collections proportional to region or world size.
+5. Every operation that can force-load or access unloaded chunks.
+6. Every existing scheduler budget and its actual enforcement point.
+7. Every operation whose work can be deferred safely.
+8. Every operation whose work cannot be deferred without changing simulation semantics.
+9. Existing invariants that must remain true.
+10. The exact files and methods requiring modification.
+
+Include a call-path diagram for the production tick sequence.
+
+Do not begin the main refactor until this audit is complete.
+
+---
+
+# PHASE 2 — INCREMENTAL GLOBAL SUBSTRATE METRICS
+
+## Problem
+
+`TensionManager.recompute()` currently traverses all retained substrate states every tick.
+
+This creates work proportional to total retained state:
+
+`O(N_retained_states)` per tick.
+
+## Required implementation
+
+Replace repeated complete recomputation with incrementally maintained aggregates wherever mathematically valid.
+
+The implementation must:
+
+1. Maintain aggregate contributions as substrate states change.
+2. Subtract the previous contribution when a state is updated.
+3. Add the new contribution.
+4. Correctly handle state creation.
+5. Correctly handle state deletion and pruning.
+6. Correctly handle persistence restoration.
+7. Correctly separate dimensions/worlds if the existing model requires it.
+8. Prevent duplicate application of a state update.
+9. Handle initialization and migration from existing persisted data.
+10. Preserve the existing metric definitions.
+
+Do not change the meaning of existing global metrics to simplify the implementation.
+
+For additive metrics, use maintained sums and counts.
+
+For nonlinear metrics, determine whether an exact incremental representation exists. If not, use a bounded reconciliation strategy with explicit progress tracking.
+
+Do not silently approximate a metric that was previously exact.
+
+## Reconciliation
+
+If periodic full reconciliation is necessary:
+
+- It must be incremental.
+- It must have a defined per-tick work budget.
+- It must retain a cursor across ticks.
+- It must not restart from the beginning every tick.
+- It must not temporarily monopolize the server thread.
+- It must detect state mutations occurring while reconciliation is in progress.
+- It must eventually produce a consistent aggregate.
+
+## Verification
+
+Build differential tests that execute identical state mutation sequences against:
+
+1. The existing/reference metric calculation.
+2. The new incremental implementation.
+
+Compare every metric after:
+
+- State creation.
+- State updates.
+- State removal.
+- Pruning.
+- Persistence restoration.
+- Multiple-world operations.
+- Repeated updates to the same state.
+- Dormant-state restoration.
+
+Require exact equality where the existing arithmetic permits it. Otherwise define and justify a strict numerical tolerance.
+
+Record:
+
+`analysis/AWE9_VALIDATION/INCREMENTAL_METRICS_REPORT.md`
+
+---
+
+# PHASE 3 — DIRTY-STATE SUBSTRATE INTEGRATION SCHEDULER
+
+## Problem
+
+`ChunkTensionData.collectLoadedIntegrationCandidates()` scans the complete substrate-state map every five ticks.
+
+This must be replaced with explicit candidate tracking.
+
+## Required implementation
+
+Introduce a dirty-state integration mechanism.
+
+Use a queue and deduplication structure or an equivalent implementation appropriate to the existing architecture.
+
+The system must:
+
+1. Mark a substrate state dirty when an operation makes it eligible for integration.
+2. Avoid inserting duplicate pending entries.
+3. Preserve deterministic processing order where required.
+4. Process no more than a configured maximum number of candidates per scheduler invocation.
+5. Preserve unfinished work between ticks.
+6. Avoid rescanning the complete substrate map to discover candidates.
+7. Avoid force-loading unloaded chunks.
+8. Define what happens when a candidate becomes invalid or is removed before processing.
+9. Define what happens when a candidate becomes dirty again while already queued.
+10. Avoid permanently starving candidates.
+11. Expose queue depth and processing statistics for diagnostics.
+
+A candidate that cannot be processed because its chunk is unloaded must be deferred according to a documented policy.
+
+Do not silently discard eligible work.
+
+Do not make unloaded chunks eligible for forced loading merely to drain the queue.
+
+## Queue safety
+
+The queue and deduplication structure must remain consistent after:
+
+- State removal.
+- Chunk unloading.
+- Chunk loading.
+- World unloading.
+- World reload.
+- Persistence restoration.
+- Server shutdown.
+- Failed processing.
+
+Define whether queue entries are reconstructed from persisted dirty flags or rebuilt from authoritative state during a bounded initialization process.
+
+Do not persist transient queue internals unless there is a demonstrated correctness requirement.
+
+## Verification
+
+Test:
+
+- Queue deduplication.
+- Bounded processing.
+- Eventual progress.
+- Unloaded chunk deferral.
+- Repeated dirty notifications.
+- State deletion while queued.
+- World lifecycle changes.
+- Large backlogs.
+- No starvation.
+- Deterministic processing where applicable.
+
+Record:
+
+`analysis/AWE9_VALIDATION/INTEGRATION_SCHEDULER_REPORT.md`
+
+---
+
+# PHASE 4 — INCREMENTAL REGION MANAGEMENT
+
+## Problem
+
+`RegionManager.refresh()` repeatedly scans the substrate-state map and rebuilds region information.
+
+This is not acceptable as a recurring full-map operation.
+
+## Required implementation
+
+Introduce incremental region membership management.
+
+Maintain the appropriate indexes, including where justified:
+
+- Chunk-to-region membership.
+- Region-to-chunk membership.
+- Dirty region identifiers.
+- Pending connectivity operations.
+- Region lifecycle state.
+
+The implementation must:
+
+1. Update membership when a chunk is added.
+2. Update membership when a chunk is removed.
+3. Handle chunk loading and unloading.
+4. Handle region creation.
+5. Handle region merging.
+6. Handle region splitting.
+7. Preserve region identity according to existing rules.
+8. Preserve historical region metadata.
+9. Avoid rebuilding every region on every refresh interval.
+10. Expose bounded progress for expensive connectivity operations.
+
+## Connectivity operations
+
+Region splitting and merging may require examining many chunks.
+
+Do not pretend that arbitrary graph connectivity changes are constant-time.
+
+Instead:
+
+- Represent expensive connectivity operations as resumable jobs.
+- Maintain their intermediate progress.
+- Process a bounded number of nodes or edges per tick.
+- Preserve consistency during the transition.
+- Define how queries behave while a region operation is pending.
+- Prevent duplicate or conflicting operations.
+- Ensure all pending operations eventually complete.
+
+Do not create an inconsistent region graph merely to satisfy a tick budget.
+
+If atomicity is necessary, use an explicit staged result and commit it when complete.
+
+## Verification
+
+Create reference comparisons between the original region-building behavior and the new implementation for identical mutation sequences.
+
+Test:
+
+- Isolated chunks.
+- Adjacent chunks.
+- Multiple disconnected groups.
+- Region merging.
+- Region splitting.
+- Repeated split/merge cycles.
+- Removal of chunks.
+- Dormant regions.
+- World separation.
+- Large connectivity jobs.
+- Deferred jobs spanning many ticks.
+
+Record:
+
+`analysis/AWE9_VALIDATION/REGION_MANAGEMENT_REPORT.md`
+
+---
+
+# PHASE 5 — SPATIAL ECOLOGY SCALING
+
+## Problem
+
+AWE-8 identified severe deterioration in the isolated spatial workload.
+
+The median measurements include approximately:
+
+- 16 regions: 0.66 ms.
+- 64 regions: 0.78 ms.
+- 256 regions: 9.82 ms.
+- 1,024 regions: 151.97 ms.
+
+These are headless component measurements, not live Minecraft tick measurements.
+
+The spatial workload involves snapshotting, neighbour checks, neighbour pressure, planning and litter exchange.
+
+## Required investigation
+
+Profile the individual operations inside `RegionEcologyManager` and related spatial methods.
+
+Identify:
+
+- Full-region collection copies.
+- Collection shuffling.
+- Repeated neighbour discovery.
+- Repeated snapshot creation.
+- Repeated state lookups.
+- Repeated litter exchange calculations.
+- Allocations proportional to total region size.
+- Operations that revisit unchanged neighbours.
+- Any nested traversal that creates quadratic or worse behavior.
+
+The AWE-8 harness notes specifically identify region-wide copying and shuffling as a profiling lead. Verify this in production source rather than assuming it is the only cause.
+
+## Required implementation
+
+Optimize the actual identified bottlenecks.
+
+Where appropriate:
+
+1. Replace full collection copies with deterministic sampling or persistent cursors.
+2. Cache stable neighbourhood relationships.
+3. Invalidate cached information when relevant topology changes.
+4. Recalculate only affected neighbourhoods.
+5. Reuse immutable snapshots where safe.
+6. Avoid unnecessary temporary collection allocation.
+7. Bound spatial work per scheduler invocation.
+8. Preserve the existing ecological equations and exchange semantics.
+9. Preserve deterministic behavior where required.
+10. Prevent stale caches from surviving topology or state changes.
+
+Do not reduce ecological complexity by simply removing neighbour interactions or litter exchange.
+
+Do not change ecological coefficients to improve performance.
+
+Do not change the model's scientific behavior without explicit evidence that the existing implementation is incorrect.
+
+## Verification
+
+Measure the spatial stages independently at all four scales.
+
+Report both:
+
+- Total operation counts.
+- Execution time and allocation.
+
+Record:
+
+`analysis/AWE9_VALIDATION/SPATIAL_SCALING_REPORT.md`
+
+---
+
+# PHASE 6 — SUBSTRATE STATE RETENTION AND CARDINALITY CONTROL
+
+## Problem
+
+The substrate-state map has no hard cardinality limit.
+
+TTL pruning alone does not establish a maximum retained-state count.
+
+## Required implementation
+
+Introduce an explicit retention policy that distinguishes:
+
+1. Active and loaded state.
+2. Dormant but historically relevant state.
+3. Expired and safely reconstructible state.
+4. Archived or compacted state, if the existing persistence architecture supports it.
+
+The retention policy must:
+
+- Preserve meaningful dormant state.
+- Preserve required region history.
+- Avoid silently deleting active state.
+- Avoid discarding information needed for deterministic continuation.
+- Define an explicit overflow policy.
+- Expose counts for each retention class.
+- Define when and how state becomes eligible for eviction.
+- Integrate safely with persistence and reload.
+- Avoid unbounded archival metadata.
+- Avoid unbounded pending queues.
+
+A hard limit must not be implemented as arbitrary deletion of the oldest entries.
+
+If all retained states are meaningful and cannot safely be evicted, define a safe admission or archival policy rather than pretending a hard cap can be enforced without consequences.
+
+Document the actual guarantees and limitations.
+
+## Verification
+
+Test:
+
+- Retention classification.
+- State aging.
+- Dormant-state preservation.
+- Safe eviction.
+- Archival restoration where implemented.
+- Persistence reload.
+- Overflow behavior.
+- Repeated world load/unload.
+- Long-running state growth.
+- No loss of required history.
+
+Record:
+
+`analysis/AWE9_VALIDATION/STATE_RETENTION_REPORT.md`
+
+---
+
+# PHASE 7 — GLOBAL SCHEDULER BUDGETS AND OBSERVABILITY
+
+Establish explicit processing budgets for every relevant production subsystem.
+
+Budgets must be enforced in the production scheduler, not merely in test harnesses.
+
+At minimum, expose:
+
+- Substrate metric updates processed.
+- Integration candidates processed.
+- Region nodes or edges processed.
+- Spatial ecology units processed.
+- Dormant evolution units processed.
+- Queue depth.
+- Oldest pending item age.
+- Deferred work count.
+- Work completed.
+- Work rejected or invalidated.
+- Processing time per subsystem.
+
+Use a consistent diagnostics mechanism.
+
+Do not introduce expensive diagnostics that themselves scan every retained state each tick.
+
+Counters should be updated at the point where work occurs.
+
+The system must define:
+
+- Maximum work per invocation.
+- Queue overflow policy.
+- Scheduling priority.
+- Fairness.
+- Starvation prevention.
+- Lifecycle handling.
+- Behavior during backlog accumulation.
+
+A fixed work-count budget is not sufficient if one individual work item can itself be arbitrarily expensive.
+
+Where necessary, make the individual operation resumable and budget its internal steps.
+
+Do not introduce arbitrary multithreading into Minecraft world mutation. Preserve server-thread safety.
+
+Record:
+
+`analysis/AWE9_VALIDATION/SCHEDULER_BUDGET_REPORT.md`
+
+---
+
+# PHASE 8 — REGRESSION AND SEMANTIC PRESERVATION
+
+The existing Gradle test suite passed 1,131 tests during AWE-8.
+
+Preserve that baseline and extend it.
+
+Run the complete existing test suite.
+
+Do not weaken, remove or bypass existing tests.
+
+Specifically preserve:
+
+- AWE-7 replay digest.
+- AWE-3 historical guard failures and their documentation.
+- Existing ecological equations.
+- Existing substrate equations.
+- Existing state transitions.
+- Existing persistence formats, unless a backward-compatible migration is necessary.
+- Existing region identity semantics.
+- Existing dormant evolution behavior.
+- Existing world isolation.
+- Existing actuator semantics.
+
+If any regression appears:
+
+1. Identify the exact changed behavior.
+2. Determine whether it is an intended correction or an unintended regression.
+3. Preserve the original behavior unless a justified correction is required.
+4. Add a test documenting the intended behavior.
+5. Record the result.
+
+Run replay tests before and after the refactor.
+
+A faster implementation that changes simulation outcomes without justification is not a successful remediation.
+
+Record:
+
+`analysis/AWE9_VALIDATION/REGRESSION_REPORT.md`
+
+---
+
+# PHASE 9 — AWE-9 SCALE VALIDATION
+
+Repeat the AWE-8 scale campaign at:
+
+- 16 regions.
+- 64 regions.
+- 256 regions.
+- 1,024 regions.
+
+Preserve the AWE-8 workload definitions so results remain comparable.
+
+Do not silently alter the workload to obtain better results.
+
+Use the same production components where possible.
+
+Add new tests for:
+
+- Incremental metric maintenance.
+- Dirty queue behavior.
+- Region connectivity jobs.
+- Retention limits.
+- Spatial cache invalidation.
+- Backlog stability.
+- Dormant-state preservation.
+
+Produce:
+
+`analysis/AWE9_VALIDATION/AWE9_PERFORMANCE_AND_GATE_REPORT.md`
+
+`analysis/AWE9_VALIDATION/AWE9_REGRESSION_REPORT.md`
+
+`analysis/AWE9_VALIDATION/ACCEPTANCE_MATRIX.csv`
+
+`analysis/AWE9_VALIDATION/AWE9_MANIFEST.sha256`
+
+Also preserve:
+
+- Raw timing samples.
+- Allocation samples.
+- Workload definitions.
+- Queue-depth measurements.
+- Operation counts.
+- Per-subsystem timing.
+- Relevant JVM and environment details.
+- Exact commands used.
+- Git status snapshots.
+
+## Required gate evidence
+
+The report must answer:
+
+1. Does any ordinary server-tick path still traverse the complete retained substrate map?
+2. Does any periodic production path still perform an unbounded full-state scan?
+3. Are integration candidates discovered incrementally?
+4. Are expensive region connectivity operations resumable?
+5. Is per-invocation work bounded?
+6. Can pending work starve?
+7. Does queue depth remain stable under the declared workloads?
+8. Does the system preserve dormant history?
+9. Is retained-state cardinality governed by an explicit policy?
+10. Does spatial work scale acceptably?
+11. Are allocations controlled?
+12. Does the existing regression suite pass?
+13. Does the AWE-7 replay digest still match?
+14. Are persistence and reload behavior correct?
+15. What remains unverified?
+
+Do not claim a performance gate has passed merely because average timing improved.
+
+A gate can only pass if all mandatory acceptance criteria are supported by actual evidence.
+
+The roadmap has no numeric performance thresholds. Do not invent them. Document the measured behavior and explicitly identify which criteria require project-owner decisions.
+
+---
+
+# PHASE 10 — LIVE MINECRAFT VALIDATION PREPARATION
+
+Do not launch Minecraft automatically.
+
+First complete the headless remediation and report.
+
+Then prepare a separate live validation plan covering:
+
+- Actual Fabric server tick execution.
+- MSPT and tick-overrun measurement.
+- Loaded and unloaded chunk behavior.
+- Region scheduling.
+- Dormant-state catch-up.
+- World save and reload.
+- Sustained memory growth.
+- Queue stability over a prolonged session.
+- Server shutdown and restart.
+- No forced chunk loading.
+- No unintended block or world mutation.
+
+The live validation plan must identify the instrumentation required and how results will be collected.
+
+Do not claim live Minecraft validation has occurred until it actually has.
+
+---
+
+# IMPLEMENTATION RULES
+
+1. Inspect before editing.
+2. Preserve all unrelated repository work.
+3. Modify production code, not just benchmarks.
+4. Do not create a parallel simulation engine to make tests pass.
+5. Do not bypass production schedulers in the validation harness.
+6. Do not hide unbounded work behind larger intervals.
+7. Do not discard dormant state to improve performance.
+8. Do not weaken regression tests.
+9. Do not change scientific coefficients for performance.
+10. Do not silently change simulation semantics.
+11. Do not force-load chunks.
+12. Do not perform unsafe asynchronous world mutation.
+13. Do not claim a test passed unless it actually ran.
+14. Record exact commands and results.
+15. If an implementation decision threatens semantic correctness, stop and document the conflict instead of silently choosing a shortcut.
+
+Use small, logically separated implementation commits only if the existing repository workflow permits them without disturbing pre-existing user changes. Do not commit unrelated changes.
+
+---
+
+# FINAL DELIVERABLE
+
+At completion, provide a concise engineering report containing:
+
+## A. Implementation summary
+Every production subsystem modified and the exact architectural change.
+
+## B. Before/after comparison
+AWE-8 versus AWE-9 measurements at all four scales.
+
+## C. Bounded-work evidence
+Actual maximum work per scheduler invocation, including internal resumable operations.
+
+## D. Correctness evidence
+Regression suite, replay digest, differential metric tests, region tests and dormant-state tests.
+
+## E. Retention evidence
+State cardinality policy, retention classifications, eviction or archival behavior and long-run measurements.
+
+## F. Repository preservation
+Initial and final Git status comparison, unexplained changes and confirmation that unrelated assets were not modified.
+
+## G. Remaining limitations
+Explicitly identify what has not been validated, particularly live Minecraft MSPT, sustained runtime behavior and actual disk persistence if those tests were not performed.
+
+## H. Gate verdict
+Choose exactly one:
+
+- PASS — all mandatory criteria supported by evidence.
+- FAIL — one or more mandatory criteria remain unmet.
+- INCOMPLETE — implementation or validation could not be completed.
+
+Do not award PASS based on improved benchmark numbers alone.
+
+The final objective is a production architecture in which retained world size does not create uncontrolled per-tick work, while UTD preserves its existing substrate, ecological, regional and dormant-state behavior.
+Yes. The remaining fixes should be done in stages, with equivalence checks at each step so bounded work does not silently change UTD behavior.
+
+1. Bound substrate integration. Replace the full candidate scan and full-map copy with a resumable integration epoch. Capture a consistent snapshot in bounded slices, then calculate and publish results in bounded slices. Define how inputs arriving during an epoch are queued for the next one. Compare the epoch results against the existing synchronous integrator across representative worlds, including neighbor transport and baseline coupling.
+2. Bound interpretation and other tick scans. Make interpretation consume the completed integration epoch’s changed or scheduled states. Replace the every-tick wraith scan with a bounded, fair candidate scheduler. Give diagnostics and other periodic scans cursors and explicit work budgets.
+3. Make region rebuilding resumable. Build connected components as staged jobs with node and edge budgets. Keep the previous published region snapshot usable while a job runs; publish the new list and ownership index atomically when complete. Specify how chunk changes during a job invalidate or update it, and test split, merge, unload, and reload sequences against the current region builder.
+4. Define safe state retention. First classify states as active, dormant, expired, or reconstructible. Then add a lossless archive or explicit admission policy. Do not enforce a cap by silently deleting meaningful history. Test save, eviction/archive, reload, and dormant continuation against the existing persistence behavior.
+5. Add shared scheduler observability. Record work processed, backlog depth, oldest item age, deferred/invalidated items, and time per subsystem at the point work occurs. Avoid diagnostics that scan all states. Test fairness and backlog stability at 16, 64, 256, and 1,024 regions.
+6. Re-run the gate. Run differential tests, the complete Gradle suite, AWE-7 replay, persistence checks, and the same four-scale workload. Only then assess live Minecraft readiness; headless results cannot establish server MSPT or real block effects.
+
+The metrics and region-index fixes already made are a start. Completion means the remaining scans and retention gaps are addressed, the regression evidence holds, and each required acceptance criterion has evidence. I stopped before doing those stages; describing them is not the same as completing them.

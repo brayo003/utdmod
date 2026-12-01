@@ -1,0 +1,55 @@
+{
+  "source": "uploaded utd_java_src.zip; constructor defaults; no runtime config overrides",
+  "method": "independent Python transcription of current local source; NumPy used for 9x9 eigenvalues",
+  "linearization": {
+    "per_neighbor_transport_coefficient": 0.01103638323514327,
+    "activation_diffusion_coefficient": 0.05249999999999999,
+    "largest_real_eigenvalue_per_integration_step": 0.01624955553170856,
+    "eigenvalues_real_sorted_desc": [
+      0.01624955553170856,
+      -0.02136934811970526,
+      -0.021369348119705266,
+      -0.06749999999999999,
+      -0.06750000000000003,
+      -0.06750000000000006,
+      -0.11363065188029471,
+      -0.11363065188029473,
+      -0.15124955553170855
+    ],
+    "zero_state_linearly_unstable": true
+  },
+  "seeded_nonlinear_run": {
+    "grid": "3x3 initialized chunks, cardinal adjacency",
+    "seed_impulse": 0.042,
+    "no_input_steps_after_seed": 1000,
+    "total_integration_steps_including_seed": 1001,
+    "center_final": {
+      "A": 0.49523350888224976,
+      "M": 1.607513210461909,
+      "D": 1.2770174681415507,
+      "B": 1.092519699482174,
+      "S": 0.12810685615866688
+    },
+    "grid_mean_final": {
+      "A": 0.4057785952987196,
+      "M": 1.1160214461247273,
+      "D": 1.7594586438875484,
+      "B": 1.0141259177291184,
+      "S": 0.10367407121415696
+    },
+    "grid_max_final": {
+      "A": 0.49523350888224976,
+      "M": 1.607513210461909,
+      "D": 1.9249636344434624,
+      "B": 1.092519699482174,
+      "S": 0.12810685615866688
+    },
+    "external_events_after_seed": 0
+  },
+  "limitations": [
+    "not Java/Fabric execution",
+    "no Minecraft chunk-load/prune/persistence simulation",
+    "no tuning-mode local-tension bias",
+    "grid boundary is finite 3x3 and only initialized cells interact"
+  ]
+}

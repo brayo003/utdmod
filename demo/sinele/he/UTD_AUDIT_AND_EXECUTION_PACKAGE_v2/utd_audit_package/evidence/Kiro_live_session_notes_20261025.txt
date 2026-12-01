@@ -1,0 +1,352 @@
+● Shell ./gradlew test 2>&1 | tail -40
+    ╰ working_dir=/home/lenovo/Git/new_world
+    Starting a Gradle Daemon, 1 incompatible and 1 stopped Daemons could not be reused, use --status for details
+    > Configure project :
+    Fabric Loom: 1.4.6
+    ...+15 lines (ctrl+o to toggle)
+
+● Thought for 4s...
+    ╰ All tests pass. Let me now understand where things stand:
+      
+      1. **Implementation Phases A-F** - All files created (6 source + 4 test), tests pass
+      2. **Remaining Blockers** from `remaining_blockers.md`:
+         - B1: No Minecraft server available (can't do live validation)
+         - B2: D-MODAL-1 — COMBATIVE modal state has no gameplay effect (MobBehaviorActuator not wired)
+         - B3: H4 not live-verified (ore placement in real world)
+         - B4: Save/reload not live-verified
+         - B5: Old-world compatibility not live-verified
+         - B6: Performance not measured
+      
+      The key actionable item that can be done without a live server is:
+      - B2: Wire MobBehaviorActuator to read modal semantics (~10 lines + test)
+      - B6: Add performance profiling timer
+      
+      And the live validation (B1, B3, B4, B5) requires starting a Minecraft server with `./gradlew runServer`.
+      
+      Let me check what the user might mean by "resume" — they want me to continue from where we left off. The implementation is done, tests pass. The remaining work is:
+      
+      1. B2: Wire COMBATIVE to MobBehaviorActuator (actionable now)
+      2. B6: Add performance profiling (actionable now)
+      3. Live validation (requires running server)
+      
+      Let me also check the `continue_or_stop.md` which said the single next action is running a live server validation. But there's also the blocker B2 which can be addressed in code.
+      
+      Let me look at the current MobBehaviorActuator to see if the COMBATIVE wiring is already done or still needed.
+  All tests pass. Here's where things stand:
+  
+  Completed (Phases A-F):
+  
+  - 6 new source files + 4 test files created
+  - All acceptance tests B1-B7, C1-C4, D1-D4, F1-F4 pass
+  - Regression suite passes — no existing behavior broken
+  - Implementation phases A through F are done
+  
+  Remaining blockers (from remaining_blockers.md):
+  
+  ┌───────────────────────────────────────────────────────────────────────┬────────────────────────┬───────────────────────────┐
+  │ Blocker                                                               │ Status                 │ Actionable now?           │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B1 — No Minecraft server running                                      │ Blocks live validation │ Start ./gradlew runServer │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B2 — COMBATIVE has no gameplay effect (MobBehaviorActuator not wired) │ Open                   │ Yes — ~10 lines + 1 test  │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B3 — H4 ore placement not live-verified                               │ Blocked by B1          │ No                        │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B4 — Save/reload not live-verified                                    │ Blocked by B1          │ No                        │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B5 — Old-world compat not live-verified                               │ Blocked by B1          │ No                        │
+  ├───────────────────────────────────────────────────────────────────────┼────────────────────────┼───────────────────────────┤
+  │ B6 — Performance not measured                                         │ Open                   │ Yes — add timer + measure │
+  └───────────────────────────────────────────────────────────────────────┴────────────────────────┴───────────────────────────┘
+  
+  Two things I can do right now without a server:
+  
+  1. Fix B2 — wire MobBehaviorActuator to read modalSemantics.combativeIntensity and apply aggression modifiers. This completes acceptance criterion AC9 (two consumers using modal info).
+  2. Fix B6 — add a nanosecond timer around the modal integration pass and log to telemetry.
+  
+  Want me to tackle B2 and B6 now, then we can start the server for live validation (B1/B3/B4/B5)? Or would you prefer to go straight to running the server?
+
+The creeper did nothing to the substrate. Creeper explosions don't go through applyCombatPerturbation — that only fires when a player lands a killing blow. The explosion has no path into
+  the substrate at all. Zero combat events in the log.
+  
+  The mouse movement is negligible. Your last movement event was at tick 14345 — 1228 ticks before the break. That impulse (0.0015) had 245 integration steps to decay. By tick 15573 the
+  residual activation from it was 0.000004. Effectively zero.
+  
+  The causal chain is clean:
+  
+  tick 15573  perturbation        MINING  minecraft:stone  mag=0.0   (old field, always 0)
+  tick 15573  perturbation_applied  base=0.042  mult=1.0  eff=0.042  ← Patch A confirmed
+  tick 15575  integration_step    k=1 (impulse consumed here)
+  tick 15580  substrate_snapshot  A=0.004395  (one decay step after consumption)
+  
+  Numbers against prediction:
+  
+  ┌─────────────────────────────────┬───────────┬──────────┐
+  │                                 │ Predicted │ Measured │
+  ├─────────────────────────────────┼───────────┼──────────┤
+  │ ΔA (first step)                 │ 0.004410  │ 0.004379 │
+  ├─────────────────────────────────┼───────────┼──────────┤
+  │ A at tick 15580 (after 1 decay) │ 0.004343  │ 0.004395 │
+  ├─────────────────────────────────┼───────────┼──────────┤
+  │ Rate multiplier                 │ 1.000     │ 1.000 ✓  │
+  ├─────────────────────────────────┼───────────┼──────────┤
+  │ Effective impulse               │ 0.042     │ 0.042 ✓  │
+  └─────────────────────────────────┴───────────┴──────────┘
+  
+  Ratio 0.993 — 0.7% deviation from the clean-state prediction. That's within what you'd expect from the baseline not being exactly zero (A₀=0.000016, D₀=0.003587, B₀=0.002352 all contribute
+  small corrections to the derivative terms). The causal chain is verified end-to-end.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Two things still need fixing before you run again:
+  
+  1. Diagnostic chunk mismatch — you were in chunk (-1,0) but /utdexp diag add registered chunk (0,0). The integration snapshot at tick 15575 (where the impulse was actually consumed) has no
+  forced snapshot, so we can't see external_input=0.042 directly. We're inferring from the periodic snapshot 5 ticks later. Run /utdexp diag add while standing in the exact chunk you'll mine
+  in.
+  2. Mob spawning — disable it. You're right. Run this now:
+● Shell python3 /tmp/rcon_client.py "gamerule doMobSpawning false"
+  echo "---"
+  python3 /tmp/rcon_client.py "gamerule mobGriefing false"
+  echo "---"
+  python3 /tmp/rcon_client.py "difficulty peaceful"
+
+  No mobs, no mob griefing, peaceful difficulty. The run was valid though — the result stands. ΔA = 0.004379, predicted 0.004410, 0.7% deviation, causal chain confirmed.
+  
+  Now about global vs local tension being the same — that's a separate thing, tell me what you're seeing and I'll investigate it.
+ 
+  SESSION 2 — COAL ORE REPORT
+  
+  Causal chain:
+  
+  tick 8254  perturbation_applied  MINING / EXTRACTIVE  base=0.056  mult=1.0  eff=0.056
+  tick 8255  integration_step      k=1
+  tick 8255  substrate_snapshot    A=0.261420  ext_input=0.056000  ← impulse confirmed consumed
+  
+  Five-variable state before and after:
+  
+  ┌────────────────┬────────────────────┬─────────────────────────┬──────────────────┐
+  │ Variable       │ Before (tick 8250) │ After break (tick 8255) │ Change           │
+  ├────────────────┼────────────────────┼─────────────────────────┼──────────────────┤
+  │ A (activation) │ 0.242347           │ 0.261420                │ +0.019073        │
+  ├────────────────┼────────────────────┼─────────────────────────┼──────────────────┤
+  │ M (memory)     │ 0.227179           │ 0.229564                │ +0.002385        │
+  ├────────────────┼────────────────────┼─────────────────────────┼──────────────────┤
+  │ D (depth)      │ 1.034935           │ 1.038118                │ +0.003183        │
+  ├────────────────┼────────────────────┼─────────────────────────┼──────────────────┤
+  │ B (baseline)   │ 0.611815           │ 0.614389                │ +0.002574        │
+  ├────────────────┼────────────────────┼─────────────────────────┼──────────────────┤
+  │ ext_input      │ 0.000000           │ 0.056000                │ +0.056 ← impulse │
+  └────────────────┴────────────────────┴─────────────────────────┴──────────────────┘
+  
+  Measured ΔA = 0.019073. Predicted = 0.005880. Ratio = 3.24.
+  
+  The ratio is off because the baseline state before the break was not clean — A was already at 0.242, M at 0.227. When memory is non-zero it amplifies the activation response to new input.
+  The prediction of 0.005880 assumes near-zero starting state. This is not a broken result — it's the memory amplification effect actually working. We'll need to run the dose-response
+  properly with a clean state world.
+
+  Why depth reached 0.997 before you mined anything
+  
+  That was your 40 movement events between tick 5584–5623. You walked to the ore block. Each movement tick injected 0.0015 into chunk (0,0). 40 ticks × 0.0015 = 0.060 total impulse — more
+  than a single stone break (0.042). That pushed A above 0.02, which crossed the memory formation threshold. Once memory starts forming, the field self-accelerates. By tick 8254 (when you
+  actually mined) A was already at 0.242 and M at 0.227 — the field had entered the non-trivial attractor purely from walking.
+  
+  This is the fundamental problem with the current experiment design: movement impulses are the same code path as action impulses, they bypass the perturbation bridge so they don't get
+  logged as perturbation_applied events, and they're large enough relative to the memory threshold that just walking 10 blocks can push a fresh chunk into bistable territory.
+  
+  The world is contaminated for this session. But the data is still valid for what it shows: with A=0.242 and M=0.227 pre-loaded, one coal ore break (0.056) added 0.019 to activation instead
+  of 0.006 — a 3.24× amplification. That's memory doing exactly what it's designed to do.
+  One movement event at tick 1965 injected 0.0015 into chunk (-1,-1). That's it. One step. A spiked to 0.000157, then decayed. But D (field depth) started accumulating from that single
+  0.0015 impulse and by tick 3000 it was already at 0.000727. Then from tick 3000 onward with A near zero, D kept slowly rising on its own — reaching 0.000741 at tick 4000 and continuing to
+  grow autonomously with no further input.
+  
+  Then you mined diamond ore at tick 8916. A jumped to 0.011567. That was enough. A crossed the memory threshold (0.02) within ~1500 ticks from the momentum already building. By tick 10000
+  A=0.036, M=0.005. By tick 11000 A=0.171, M=0.123, D=0.836. By tick 11765 D hit its peak: 1.196. That's what the HUD showed as 0.997 — it peaked and then started descending as D began
+  decaying faster than it was being built.
+  
+  This is a broken equation, not a feature.
+  
+  D is growing from near-zero A values. The depth equation has no lower threshold — any nonzero A, no matter how small (0.000007 at tick 3000), still contributes positively to D. So a single
+  movement impulse that decays over hundreds of ticks leaves a permanent D scar that then self-amplifies when any subsequent activation occurs.
+  
+  What the variables actually mean vs. what they're doing
+  
+  ┌─────────────────┬────────────────────────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Variable        │ Intended meaning                                           │ What's actually happening                                                                               │
+  ├─────────────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ A (activation)  │ Short-term excitation from player activity                 │ Works correctly — spikes on action, decays                                                              │
+  ├─────────────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ M (memory)      │ Persistent record of sustained activation                  │ Forms correctly once A > 0.02, but then self-sustains                                                   │
+  ├─────────────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ D (field depth) │ Long-term structural consolidation of repeated disturbance │ BROKEN — grows from any A > 0, including near-zero residual decay. A single footstep leaves a permanent │
+  │                 │                                                            │ structural scar                                                                                         │
+  ├─────────────────┼────────────────────────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ B (baseline)    │ Slowly adapting equilibrium                                │ Tracks D, also inflated                                                                                 │
+  └─────────────────┴────────────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+  
+  The 5 scars: Each time A crossed some internal threshold during the self-amplification runup (ticks 8916 → 11765), the region classifier registered a state change. 5 crossings = 5 scars.
+  They weren't caused by 5 actions — they were caused by one action triggering a runaway D accumulation that crossed classification thresholds 5 times on the way up.
+  
+  The 0.36 local / 0.26 global tension: Local tension T(x) is derived from A, M, D, B. With D=1.196 and M=1.196, local tension is enormous even with moderate A. Global tension is the field
+  mean across all chunks — one chunk at 0.36 in a mostly empty world still drags the global mean to 0.26. That number is not "subtle" in any meaningful sense. It means the global tension
+  metric is effectively useless as a global indicator when only one chunk has state.
+  
+  The D equation needs a minimum threshold. D should only grow when A is above some meaningful floor — say, 0.005 or 0.01 — not from the tail of a decaying 0.0015 impulse. Otherwise a single
+  step contaminates the substrate permanently and the experiment is impossible to run cleanly.
+  The depth equation, exactly as written:
+  
+  depthGrowth  = organization * activityGate * (depthGain) * growthFactor
+  couplingD    = 0.04 * (A/(1+A)) * growthFactor
+               + 0.02 * (M/(1+M)) * activityGate * growthFactor
+               - depthSelfDamping * D
+               + 0.01 * (B/(1+B)) * baselinePersistence * growthFactor
+  
+  baselinePersistence = 0.2 * activityGate + 0.8 * memoryGate
+  
+  dD = couplingD + depthGrowth - depthDecay + depthDiffusion
+  
+  activityGate = A / (1+A). When A = 0.000157 (from one footstep), activityGate = 0.000157. That's not zero. It's small but not zero. And organization at that moment is 0.30 * (1/(1+0)) +
+  0.25*0 + ... = roughly 0.45 because spatialCoherence is high when the Laplacian is zero (isolated chunk, no neighbors). So depthGrowth = 0.45 * 0.000157 * gains * 1.0 — tiny but positive
+  every single tick for hundreds of ticks while A decays.
+  
+  But the bigger culprit is the baseline persistence term: 0.01 * (B/(1+B)) * baselinePersistence * growthFactor. Once B gets any value from the first movement injection, B decays very
+  slowly (small relaxation rate). B being nonzero keeps feeding D even after A has effectively reached zero. Look at the data: at tick 4000, A=0.000000 (rounded), but D is still growing from
+  0.000741 to 0.000729 — actually it's oscillating around a tiny positive dD because B=0.000487 is still nonzero and feeding in through that term.
+  
+  Then at tick 8916 you mine. A jumps to 0.011567. Now all those gates open simultaneously. depthGrowth fires at full gain. D goes from 0.000613 to 1.196 in ~2800 ticks — a 1950× increase
+  from one mining event.
+  
+  The problem is not a missing threshold. The problem is architectural:
+  
+  D is designed to measure long-term structural consolidation — meaning it should only grow when there is sustained, repeated activation over time. But the equation makes D grow from any
+  nonzero A or B, no matter how small or brief. The baselinePersistence term specifically was designed to keep D growing during post-activity consolidation, but it has no minimum floor for
+  what counts as "activity." A single footstep qualifies.
+  
+  The equation was written to describe one behavior — deep consolidation from sustained use — but it is actually doing something different: it permanently scars the substrate from any
+  transient input, then amplifies catastrophically the next time any real input arrives.
+  
+  This is a design contradiction in the equation itself. The intended semantics of D and the actual mechanics of dD do not match. That is the root cause. What do you want to do about it?
+
+  Memory formation:
+  
+  activationDrive = max(0, A - memoryFormationThreshold)
+  if activationDrive <= 0: return 0
+  formation = memoryFormationGain * (activationDrive/(1+activationDrive)) * depthModulation
+  saturation = (1 - M/memoryMaximum) * formation * (0.30 + 0.70 * activationPeakStrength)
+  
+  Memory only forms when A exceeds memoryFormationThreshold. That threshold exists and works — memory was correctly zero until A got high enough. That part is fine.
+  
+  Memory decay:
+  
+  forgetting = -0.4 * decayRate(D) * M * activityForgettingFactor * decayShapeFactor
+  activityForgettingFactor = 2.0 + 3.0 * (1 - min(1, max(0, A)))
+  
+  When A=0, activityForgettingFactor = 5.0. When A=1, it's 2.0. So memory decays faster when the player is idle. That's counterintuitive — idle periods accelerate forgetting. But there's a
+  problem: decayRate(D) has a retention factor:
+  
+  retention = 1 / (1 + memoryDepthRetentionGain * D)
+  decayRate = memoryDecayRate * retention
+  
+  As D grows, retention shrinks toward zero, which means the memory decay rate approaches zero. Once D is large, memory almost never decays. Look at the data: by tick 11000 D=0.836, memory
+  decay is nearly zero, and M is still climbing past 1.0 — it hits 1.753 by tick 16000 with zero external input.
+  
+  The circular dependency:
+  
+  Memory formation requires A above threshold. ✓
+  But once D is large, memory decay is suppressed. ✓
+  And D grew from a single footstep + one mining event.
+  And large M feeds back into activation susceptibility, making each new input drive A higher.
+  And large A drives D higher faster.
+  
+  So the actual behavior is:
+  
+  1. One footstep → tiny D scar
+  2. One ore break → A spikes → D grows rapidly
+  3. Large D → memory decay suppressed → M keeps rising
+  4. Large M → activation susceptibility multiplied → next input hits harder
+  5. Large M + D → baseline persistence keeps feeding D even with zero input
+  6. Loop accelerates indefinitely
+  
+  Memory's intended meaning: persistent record of sustained activation.
+  What it actually does: once triggered by any large enough impulse, it latches open permanently because D suppresses its own decay mechanism.
+  
+  Both D and M have the same root problem: D grows from trivial inputs and then disables its own decay path by suppressing memory's forgetting term. They are coupled in a way that makes
+  recovery essentially impossible once the system crosses a threshold. The bistability you measured in the telemetry report is real — but the lower attractor is fragile and the upper
+  attractor is essentially a trap with no exit.
+
+  Activation (A)
+  
+  susceptibility = 0.15 + 0.35*(M/(1+M)) + 0.20*(D/(1+D)) + 0.20*(B/(1+B))
+  inputDrive     = effectiveExternal * susceptibility
+  responseGain   = 0.70 + 0.20*(M/(1+M)) + 0.15*(D/(1+D))
+  dissipation    = (0.015 + 0.025*(M/(1+M)) + 0.020*(D/(1+D))) * A + 0.04*A²
+  dA = responseGain * inputDrive + 0.75 * transport - dissipation
+  
+  Clean state (A=0, M=0, D=0, B=0): susceptibility=0.15, responseGain=0.70. A stone break (0.042) gives dA = 0.70 × 0.042 × 0.15 = 0.00441. That's where the clean-state prediction comes
+  from.
+  
+  At the state you were in (M=0.227, D=1.035, B=0.612): susceptibility = 0.15 + 0.35×0.185 + 0.20×0.509 + 0.20×0.380 = 0.15+0.065+0.102+0.076 = 0.393. responseGain = 0.70 + 0.20×0.185 +
+  0.15×0.509 = 0.70+0.037+0.076 = 0.813. dA = 0.813 × 0.056 × 0.393 = 0.0179. That's exactly what was measured (0.019). Activation itself is working correctly — it amplifies in proportion to
+  the existing state, which is the intended design.
+  
+  The activation equation is not broken. It is doing exactly what it says. The problem is that M, D, and B got inflated by the runaway depth accumulation.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Baseline (B)
+  
+  baselineCouplingIn = 0.05*(A/(1+A)) + 0.02*(M/(1+M)) + 0.01*(D/(1+D))
+  decayB             = -0.0005 * B        (v2BaselineRelaxation = 0.0005)
+  restingOrgGate     = min(1, (M/(1+M) + D/(1+D)) * 0.5)
+  restingRecovery    = 0.02 * (1-B) * restingOrgGate
+  dB = baselineCouplingIn - 0.03*B + decayB + restingRecovery
+  
+  The relaxation rate is 0.0005 + 0.03 = 0.0305 per step. But restingRecovery = 0.02*(1-B)*restingOrgGate pushes B upward as long as M and D are nonzero — meaning B is being driven toward
+  1.0 continuously by the restingOrgGate term. Once M and D are large, restingOrgGate approaches 0.5, and restingRecovery ≈ 0.02*(1-B)0.5 = 0.01(1-B). The equilibrium for B is where inflow
+  equals outflow, which ends up being well above zero.
+  
+  B was at 0.61 in the data. With zero player activity it will eventually stabilize somewhere around 0.6-0.7 and sit there indefinitely because restingRecovery keeps refilling it as long as
+  M and D are elevated. B cannot return to zero while M and D are nonzero. And M and D cannot return to zero because D suppresses memory decay and B feeds back into D via
+  baselinePersistence. All four are stuck in a loop together.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  Structural Resistance (S)
+  
+  organisation = min(M/(1+M), D/(1+D))
+  growth       = organisation * (1-S) / sGrowthTimescale     sGrowthTimescale = 2000
+  damage       = max(0, external - sDamageThreshold) * S / sDamageTimescale    sDamageTimescale = 50
+  decay        = sDecayRate * S                               sDecayRate = 0.00005
+  dS           = growth - damage - decay
+  
+  S is the newest variable — added to attenuate external input once a region has consolidated. The design intention is: a well-organised chunk resists new perturbations.
+  
+  The problem: organisation = min(M/(1+M), D/(1+D)). Once the runaway D and M accumulation fires, both gates open fully, organisation approaches 0.5, and S grows toward 1.0 with a timescale
+  of 2000 steps (~10,000 ticks, ~8 minutes). So S eventually reaches near-1.0 and then effectiveExternal = external * (1 - 0.60 * S) attenuates every future input by up to 60%.
+  
+  S doesn't cause the problem — it's downstream of D and M. But it makes recovery even slower: once the region is stuck in the high attractor, S grows and starts blocking the external inputs
+  that would be needed to perturb it back out.
+  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  
+  The complete picture of all five variables:
+  
+  ┌──────────┬────────────────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────┬─────────────────────────────────────────┐
+  │ Variable │ Intended role                      │ Actual behavior                                                                             │ Broken?                                 │
+  ├──────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────┤
+  │ A        │ Short-term excitation              │ Correct. Amplifies proportionally to M, D, B as designed                                    │ No — works correctly                    │
+  ├──────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────┤
+  │ M        │ Memory of sustained activity       │ Forms only above threshold ✓. But D suppresses decay to near-zero once D is large           │ Partially — formation is correct, decay │
+  │          │                                    │                                                                                             │ is not                                  │
+  ├──────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────┤
+  │ D        │ Long-term structural consolidation │ Grows from any nonzero A or B, no matter how small. Grows from decaying residuals. Single   │ Yes — growth has no meaningful floor    │
+  │          │                                    │ footstep leaves permanent scar                                                              │                                         │
+  ├──────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────┤
+  │ B        │ Slowly adapting equilibrium        │ restingRecovery term drives B toward 1.0 whenever M and D are elevated. Cannot return to    │ Yes — cannot decay while the other two  │
+  │          │                                    │ zero while M, D are stuck                                                                   │ are elevated                            │
+  ├──────────┼────────────────────────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────┼─────────────────────────────────────────┤
+  │ S        │ Structural resistance              │ Grows correctly but only after D/M already runaway. Then blocks recovery inputs             │ Downstream casualty — not the cause     │
+  └──────────┴────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────┴─────────────────────────────────────────┘
+  
+  The root is D. Everything else flows from it.
+
+. and to even make the matter worse, there are ambient energy injectors that do not even follow the architecture bridge we put there. i think our main issue was to rely on the use of kiro

@@ -109,13 +109,12 @@ public class MultiAspectApiTest {
             new ChunkPos(0, 0),
             100L,
             okAspects,
-            0.05,
-            0.0);
+            0.05);
         assertTrue(SubstrateEventValidator.validate(good).accepted);
 
         SubstrateEvent neg = new SubstrateEvent(
             new Identifier("utdmod", "demo"), 1, new Identifier("utdmod", "mine"),
-            null, new ChunkPos(0, 0), 0L, okAspects, -0.1, 0.0);
+            null, new ChunkPos(0, 0), 0L, okAspects, -0.1);
         assertFalse(SubstrateEventValidator.validate(neg).accepted);
         assertEquals(SubstrateEventValidator.RejectReason.NEGATIVE_MAGNITUDE,
             SubstrateEventValidator.validate(neg).reason);
@@ -124,7 +123,7 @@ public class MultiAspectApiTest {
         nanMap.put(AspectType.ARCANE, Double.NaN);
         SubstrateEvent nan = new SubstrateEvent(
             new Identifier("utdmod", "demo"), 1, new Identifier("utdmod", "ritual"),
-            null, new ChunkPos(1, 1), 0L, nanMap, 0.0, 0.0);
+            null, new ChunkPos(1, 1), 0L, nanMap, 0.0);
         assertFalse(SubstrateEventValidator.validate(nan).accepted);
     }
 

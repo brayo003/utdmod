@@ -143,6 +143,22 @@ public class ParameterSet {
     public double sStableMemoryMin = 0.03;
     public double sStableDepthMin = 0.05;
 
+    // ---- AWE-3 direct ecological reinforcement of Structural Resistance (S) ----
+    /**
+     * Enables the optional endogenous ecological contribution to S. Disabled by default so the
+     * existing calibrated S balance law remains the production behaviour. Independent of the
+     * Memory/Depth ecological coupling, which is always active when a provider supplies a signal.
+     */
+    public boolean substrateEcologicalStructuralResistanceEnabled = false;
+    /**
+     * Per-integration-step gain for the ecological S contribution: {@code gS = gain·F_S·(1-S)}.
+     * Safe documented range {@code [0, 0.01]}; values outside it are still clamped by the
+     * coupling arithmetic (non-finite or negative gains contribute zero). Default is 0.0002,
+     * roughly 13% of the maximum intrinsic organisation build per step.
+     */
+    public double substrateEcologicalStructuralResistanceGain =
+        com.utdmod.coupling.EndogenousCoupling.STRUCTURAL_RESISTANCE_GAIN_PER_STEP;
+
     // ---- Depth ledger (field contract B2) ----
     /** Low-pass time constant for Activation → exposure filter (game seconds). */
     public double activationExposureTauSeconds = 30.0;
@@ -382,6 +398,10 @@ public class ParameterSet {
         copy.sStableActivationMax = this.sStableActivationMax;
         copy.sStableMemoryMin = this.sStableMemoryMin;
         copy.sStableDepthMin = this.sStableDepthMin;
+        copy.substrateEcologicalStructuralResistanceEnabled =
+            this.substrateEcologicalStructuralResistanceEnabled;
+        copy.substrateEcologicalStructuralResistanceGain =
+            this.substrateEcologicalStructuralResistanceGain;
         copy.activationExposureTauSeconds = this.activationExposureTauSeconds;
         copy.flowExposureTauSeconds = this.flowExposureTauSeconds;
         copy.depthLedgerActivationGain = this.depthLedgerActivationGain;
@@ -413,6 +433,17 @@ public class ParameterSet {
             if (com.utdmod.config.UTDConfig.substrateGameplayTuningEnabled) {
                 runtimeInstance.applyConfigOverrides();
             }
+            // AWE-3 S extension is an independent feature flag: it is not gated behind
+            // substrateGameplayTuningEnabled, so enabling it cannot silently activate the other
+            // gameplay overrides. It defaults to disabled.
+            runtimeInstance.substrateEcologicalStructuralResistanceEnabled =
+                com.utdmod.config.UTDConfig.substrateEcologicalStructuralResistanceEnabled;
+            double ecologicalResistanceGain =
+                com.utdmod.config.UTDConfig.substrateEcologicalStructuralResistanceGain;
+            runtimeInstance.substrateEcologicalStructuralResistanceGain =
+                Double.isFinite(ecologicalResistanceGain) && ecologicalResistanceGain >= 0.0
+                    ? ecologicalResistanceGain
+                    : 0.0;
         }
         return runtimeInstance;
     }
@@ -430,11 +461,24 @@ public class ParameterSet {
      */
     public void applyConfigOverrides() {
         v2TransportGain = UTDConfig.substrateTransportGain;
+        // Legacy/inert fields: retained for binary and config-key compatibility only.
+        // No production computation reads them (see Phase 6 ISSUE_REGISTER P1-2/P2-1).
+        // substrateActivationDecay targets v2ActivationDecay: Activation dissipation is a fixed
+        // term inside FieldDerivative (0.015 + 0.025·M̂ + 0.020·D̂)·A + 0.04·A²; there is no
+        // parameterised equivalent, so wiring this key to an arbitrary new site would change
+        // the verified field core. It is therefore explicitly unsupported.
         v2ActivationDecay = UTDConfig.substrateActivationDecay;
         v2MemoryGain = UTDConfig.substrateMemoryGain;
         v2MemoryDecay = UTDConfig.substrateMemoryDecay;
         v2MemoryInfluence = UTDConfig.substrateMemoryInfluence;
         v2MemoryEffectK = UTDConfig.substrateMemoryEffectK;
+        // Connectivity fix: the Memory equations read memoryFormationGain / memoryDecayRate.
+        // Defaults are identical (0.02 / 0.0002), so this is behaviour-neutral at defaults.
+        memoryFormationGain = UTDConfig.substrateMemoryGain;
+        memoryDecayRate = UTDConfig.substrateMemoryDecay;
+        // substrateFieldDepthGain targets v3FieldDepthGain, which is inert: Depth growth is an
+        // explicit ledger (depthLedger*Gain). Mapping it to a ledger term would be a semantic
+        // change to the verified Depth equation, so it remains explicitly unsupported.
         v3FieldDepthGain = UTDConfig.substrateFieldDepthGain;
         v3FieldDepthDecay = UTDConfig.substrateFieldDepthDecay;
         v3FieldDepthRadius = UTDConfig.substrateFieldDepthRadius;
@@ -442,6 +486,7 @@ public class ParameterSet {
         v3DistanceDecay = UTDConfig.substrateTransportDistanceDecay;
         v2ClampMax = UTDConfig.substrateClampMax;
         readinessMemoryScale = UTDConfig.substrateReadinessScale;
+        // readinessFieldScale is inert: computeReadiness() currently depends on Memory only.
         readinessFieldScale = UTDConfig.substrateFieldDepthReadinessScale;
     }
 

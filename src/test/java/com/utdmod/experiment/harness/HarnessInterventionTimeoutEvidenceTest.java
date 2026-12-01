@@ -125,7 +125,9 @@ class HarnessInterventionTimeoutEvidenceTest {
     assertTrue(outcome.failureReason.contains("exceeded"));
     assertEquals(3, outcome.verification.get("blocks_removed"));
     assertEquals(64, outcome.verification.get("requested_block_count"));
-    assertEquals(Boolean.TRUE, outcome.verification.get("verified"));
+    // A2-remediation: verified=false because 3 observed removals < 64 requested.
+    // The timeout failure already makes status=FAILED; verified tracks whether the count was met.
+    assertEquals(Boolean.FALSE, outcome.verification.get("verified"));
     assertEquals(id, outcome.interventionId);
     assertNotNull(outcome.verification.get("affected_chunks"));
   }
@@ -170,7 +172,7 @@ class HarnessInterventionTimeoutEvidenceTest {
         outcome.verification.get("count_unavailable_reason"));
   }
 
-  // ---- §6 (7): the normal completion criterion is unchanged ----
+  // ---- §6 (7): partial completion is FAILED; full count is required ----
 
   @Test
   void normalCompletionRequiresAtLeastOneObservedRemoval() {
@@ -187,9 +189,12 @@ class HarnessInterventionTimeoutEvidenceTest {
     report(transport, id, HarnessInterventionState.COMPLETED, "baritone task stopped");
 
     HarnessInterventionOutcome outcome = runner.poll(200);
-    assertEquals(HarnessInterventionOutcome.Status.COMPLETED, outcome.status,
-        "at least one observed removal is sufficient; completion is not all-or-nothing");
-    assertEquals(2, outcome.blocksMined, "the recorded count is the observed removals, not 64");
+    // A2-remediation: 2 removals < 64 requested → FAILED.
+    // "At least one removal" is NOT sufficient; the full requested count is required.
+    assertEquals(HarnessInterventionOutcome.Status.FAILED, outcome.status,
+        "partial completion (2/64) must be FAILED, not COMPLETED — full requested count required");
+    assertEquals(2, outcome.blocksMined,
+        "the partial count must be preserved for evidence, not discarded");
   }
 
   // ---- §6 (8): duplicate / late / mismatched reports cannot overwrite a terminal outcome ----

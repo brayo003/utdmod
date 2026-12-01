@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "com.ssblur.scriptor.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BlockRenderDispatcherAccessor",
+    "EditWritableSpellbookMixin",
+    "GiveCommandCommunityMixin",
+    "LecternBlockEntitySpellbookMixin",
+    "ReloadResourcesMixin",
+    "ServerGamePacketInvoker",
+    "SheepColorableInject"
+  ],
+  "client": [
+    "BlockItemColorableInject",
+    "BookViewScreenSpellbookMixin",
+    "ItemWithCustomRendererMixin",
+    "LecternScreenAccessorPatch"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.1",
+  "refmap": "scriptor-common-refmap.json"
+}

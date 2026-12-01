@@ -14,6 +14,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.math.BlockPos;
 
+import java.lang.reflect.Field;
 import java.util.List;
 
 /**
@@ -48,12 +49,60 @@ final class ClientBaritoneExecutor implements ClientResearchExecutor {
     currentTask = "mine";
     buildingActive = false;
     IMineProcess mine = baritone.getMineProcess();
-    if (count > 0) {
-      mine.mineByName(count, blockId);
-    } else {
-      mine.mineByName(blockId);
+    // G-11 compatibility: Baritone 1.10.4 builds a private loot manager when it
+    // resolves block drops. Fabric's resource-conditions mixin requires a
+    // registry context for that reload; without one the lookup throws inside
+    // BlockOptionalMeta and the mine task never terminates. Supplying the
+    // client world's registry context only for the synchronous lookup keeps
+    // Baritone's normal drop resolution intact and does not touch world state.
+    Object previousRegistryContext = installBaritoneRegistryContext();
+    try {
+      if (count > 0) {
+        mine.mineByName(count, blockId);
+      } else {
+        mine.mineByName(blockId);
+      }
+    } finally {
+      restoreBaritoneRegistryContext(previousRegistryContext);
     }
   }
+
+  /** @return the previous thread-local value, or {@code null} when no context was installed. */
+  private Object installBaritoneRegistryContext() {
+    if (client == null || client.world == null) {
+      return null;
+    }
+    try {
+      Class<?> impl = Class.forName("net.fabricmc.fabric.impl.resource.conditions.ResourceConditionsImpl");
+      Field field = impl.getDeclaredField("CURRENT_REGISTRIES");
+      field.setAccessible(true);
+      Object raw = field.get(null);
+      if (!(raw instanceof ThreadLocal)) {
+        return null;
+      }
+      @SuppressWarnings("unchecked")
+      ThreadLocal<Object> threadLocal = (ThreadLocal<Object>) raw;
+      Object previous = threadLocal.get();
+      threadLocal.set(client.world.getRegistryManager());
+      return new InstalledRegistryContext(threadLocal, previous);
+    } catch (Throwable ignored) {
+      // Fabric internal API absent or changed: leave Baritone's own path unchanged.
+      return null;
+    }
+  }
+
+  private void restoreBaritoneRegistryContext(Object installed) {
+    if (!(installed instanceof InstalledRegistryContext context)) {
+      return;
+    }
+    if (context.previous == null) {
+      context.threadLocal.remove();
+    } else {
+      context.threadLocal.set(context.previous);
+    }
+  }
+
+  private record InstalledRegistryContext(ThreadLocal<Object> threadLocal, Object previous) {}
 
   @Override
   public void applyObjective(
