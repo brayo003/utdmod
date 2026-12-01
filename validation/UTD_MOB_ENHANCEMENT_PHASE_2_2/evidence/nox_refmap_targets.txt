@@ -1,0 +1,178 @@
+# Nox refmap: mixin -> vanilla (intermediary) targets
+# source: nox-2.7.1+1.20.4.jar!/nox-refmap.json
+net/scirave/nox/mixin/AbstractBlockMixin
+    onStateReplaced  =>  Lnet/minecraft/class_4970;method_9536(Lnet/minecraft/class_2680;Lnet/minecraft/class_1937;Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;Z)V
+net/scirave/nox/mixin/AbstractSkeletonEntityMixin
+    initGoals  =>  Lnet/minecraft/class_1547;method_5959()V
+    shootAt  =>  Lnet/minecraft/class_1547;method_7105(Lnet/minecraft/class_1309;F)V
+    tickMovement  =>  Lnet/minecraft/class_1547;method_6007()V
+net/scirave/nox/mixin/ActiveTargetGoalMixin
+    <init>(Lnet/minecraft/entity/mob/MobEntity;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V  =>  Lnet/minecraft/class_1400;<init>(Lnet/minecraft/class_1308;Ljava/lang/Class;IZZLjava/util/function/Predicate;)V
+    canStart  =>  Lnet/minecraft/class_1400;method_6264()Z
+net/scirave/nox/mixin/BlazeShootFireballGoalMixin
+    Lnet/minecraft/entity/mob/BlazeEntity;getX()D  =>  Lnet/minecraft/class_1545;method_23317()D
+    tick  =>  Lnet/minecraft/class_1545$class_1546;method_6268()V
+net/scirave/nox/mixin/BowAttackGoalMixin
+    Lnet/minecraft/entity/mob/HostileEntity;getItemUseTime()I  =>  Lnet/minecraft/class_1588;method_6048()I
+    tick  =>  Lnet/minecraft/class_1380;method_6268()V
+net/scirave/nox/mixin/ChargingPlayerPhaseMixin
+    Lnet/minecraft/entity/boss/dragon/phase/PhaseManager;setPhase(Lnet/minecraft/entity/boss/dragon/phase/PhaseType;)V  =>  Lnet/minecraft/class_1526;method_6863(Lnet/minecraft/class_1527;)V
+    serverTick  =>  Lnet/minecraft/class_1513;method_6855()V
+net/scirave/nox/mixin/CreeperEntityMixin
+    initGoals  =>  Lnet/minecraft/class_1548;method_5959()V
+net/scirave/nox/mixin/CreeperIgniteGoalMixin
+    <init>  =>  Lnet/minecraft/class_1389;<init>(Lnet/minecraft/class_1548;)V
+    canStart  =>  Lnet/minecraft/class_1389;method_6264()Z
+    tick  =>  Lnet/minecraft/class_1389;method_6268()V
+net/scirave/nox/mixin/CrossbowAttackGoalMixin
+    Lnet/minecraft/util/math/intprovider/UniformIntProvider;get(Lnet/minecraft/util/math/random/Random;)I  =>  Lnet/minecraft/class_6019;method_35008(Lnet/minecraft/class_5819;)I
+    tick  =>  Lnet/minecraft/class_1383;method_6268()V
+net/scirave/nox/mixin/DefaultBiomeFeaturesMixin
+    Lnet/minecraft/world/biome/SpawnSettings$SpawnEntry;<init>(Lnet/minecraft/entity/EntityType;III)V  =>  Lnet/minecraft/class_5483$class_1964;<init>(Lnet/minecraft/class_1299;III)V
+    addCaveMobs  =>  Lnet/minecraft/class_3864;method_30579(Lnet/minecraft/class_5483$class_5496;)V
+    addMonsters  =>  Lnet/minecraft/class_3864;method_30578(Lnet/minecraft/class_5483$class_5496;IIIZ)V
+    addOceanMobs  =>  Lnet/minecraft/class_3864;method_30679(Lnet/minecraft/class_5483$class_5496;III)V
+    addWarmOceanMobs  =>  Lnet/minecraft/class_3864;method_30678(Lnet/minecraft/class_5483$class_5496;II)V
+net/scirave/nox/mixin/DragonFireballEntityMixin
+    Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_1937;method_8649(Lnet/minecraft/class_1297;)Z
+    onCollision  =>  Lnet/minecraft/class_1670;method_7488(Lnet/minecraft/class_239;)V
+net/scirave/nox/mixin/DrownedEntityMixin
+    Lnet/minecraft/entity/mob/DrownedEntity;updateVelocity(FLnet/minecraft/util/math/Vec3d;)V  =>  Lnet/minecraft/class_1551;method_5724(FLnet/minecraft/class_243;)V
+    travel  =>  Lnet/minecraft/class_1551;method_6091(Lnet/minecraft/class_243;)V
+net/scirave/nox/mixin/EndermanEntityMixin
+    Lnet/minecraft/entity/damage/DamageSource;getAttacker()Lnet/minecraft/entity/Entity;  =>  Lnet/minecraft/class_1282;method_5529()Lnet/minecraft/class_1297;
+    Lnet/minecraft/entity/mob/EndermanEntity;teleportRandomly()Z  =>  Lnet/minecraft/class_1560;method_7029()Z
+    damage  =>  Lnet/minecraft/class_1560;method_5643(Lnet/minecraft/class_1282;F)Z
+    initGoals  =>  Lnet/minecraft/class_1560;method_5959()V
+    setTarget  =>  Lnet/minecraft/class_1560;method_5980(Lnet/minecraft/class_1309;)V
+net/scirave/nox/mixin/EntityMixin
+    isInvulnerableTo  =>  Lnet/minecraft/class_1297;method_5679(Lnet/minecraft/class_1282;)Z
+    remove  =>  Lnet/minecraft/class_1297;method_5650(Lnet/minecraft/class_1297$class_5529;)V
+net/scirave/nox/mixin/GhastEntityMixin
+    getFireballStrength  =>  Lnet/minecraft/class_1571;method_7049()I
+    isFireballFromPlayer  =>  Lnet/minecraft/class_1571;method_44320(Lnet/minecraft/class_1282;)Z
+net/scirave/nox/mixin/GhastShootFireballGoalMixin
+    Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_1937;method_8649(Lnet/minecraft/class_1297;)Z
+    tick  =>  Lnet/minecraft/class_1571$class_1574;method_6268()V
+net/scirave/nox/mixin/GuardianFireBeamGoalMixin
+    Lnet/minecraft/entity/mob/GuardianEntity;isSilent()Z  =>  Lnet/minecraft/class_1577;method_5701()Z
+    tick  =>  Lnet/minecraft/class_1577$class_1578;method_6268()V
+net/scirave/nox/mixin/HoldingPatternPhaseMixin
+    Lnet/minecraft/util/math/random/Random;nextInt(I)I  =>  Lnet/minecraft/class_5819;method_43048(I)I
+    tickInRange  =>  Lnet/minecraft/class_1517;method_6841()V
+net/scirave/nox/mixin/HostileEntityMixin
+    canSpawnInDark  =>  Lnet/minecraft/class_1588;method_20680(Lnet/minecraft/class_1299;Lnet/minecraft/class_5425;Lnet/minecraft/class_3730;Lnet/minecraft/class_2338;Lnet/minecraft/class_5819;)Z
+net/scirave/nox/mixin/HuskEntityMixin
+    Lnet/minecraft/entity/LivingEntity;addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_1309;method_37222(Lnet/minecraft/class_1293;Lnet/minecraft/class_1297;)Z
+    tryAttack  =>  Lnet/minecraft/class_1576;method_6121(Lnet/minecraft/class_1297;)Z
+net/scirave/nox/mixin/InfestedBlockMixin
+    Lnet/minecraft/server/world/ServerWorld;spawnEntity(Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_3218;method_8649(Lnet/minecraft/class_1297;)Z
+    spawnSilverfish  =>  Lnet/minecraft/class_2384;method_24797(Lnet/minecraft/class_3218;Lnet/minecraft/class_2338;)V
+net/scirave/nox/mixin/IronGolemEntityMixin
+    Lnet/minecraft/entity/passive/IronGolemEntity;applyDamageEffects(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/Entity;)V  =>  Lnet/minecraft/class_1439;method_5723(Lnet/minecraft/class_1309;Lnet/minecraft/class_1297;)V
+    tryAttack  =>  Lnet/minecraft/class_1439;method_6121(Lnet/minecraft/class_1297;)Z
+net/scirave/nox/mixin/ItemEntityMixin
+    isFireImmune  =>  Lnet/minecraft/class_1542;method_5753()Z
+net/scirave/nox/mixin/LivingEntityMixin
+    addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_1309;method_37222(Lnet/minecraft/class_1293;Lnet/minecraft/class_1297;)Z
+    applyDamage  =>  Lnet/minecraft/class_1309;method_6074(Lnet/minecraft/class_1282;F)V
+    blockedByShield  =>  Lnet/minecraft/class_1309;method_6061(Lnet/minecraft/class_1282;)Z
+    damage  =>  Lnet/minecraft/class_1309;method_5643(Lnet/minecraft/class_1282;F)Z
+    onDeath  =>  Lnet/minecraft/class_1309;method_6078(Lnet/minecraft/class_1282;)V
+    pushAway  =>  Lnet/minecraft/class_1309;method_6087(Lnet/minecraft/class_1297;)V
+    tick  =>  Lnet/minecraft/class_1309;method_5773()V
+net/scirave/nox/mixin/MagmaCubeEntityMixin
+    getTicksUntilNextJump  =>  Lnet/minecraft/class_1589;method_7154()I
+net/scirave/nox/mixin/MeleeAttackGoalMixin
+    canStart  =>  Lnet/minecraft/class_1366;method_6264()Z
+    shouldContinue  =>  Lnet/minecraft/class_1366;method_6266()Z
+net/scirave/nox/mixin/MobEntityMixin
+    <init>  =>  Lnet/minecraft/class_1308;<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;)V
+    Lnet/minecraft/entity/LivingEntity;<init>(Lnet/minecraft/entity/EntityType;Lnet/minecraft/world/World;)V  =>  Lnet/minecraft/class_1309;<init>(Lnet/minecraft/class_1299;Lnet/minecraft/class_1937;)V
+    initEquipment  =>  Lnet/minecraft/class_1308;method_5964(Lnet/minecraft/class_5819;Lnet/minecraft/class_1266;)V
+    initGoals  =>  Lnet/minecraft/class_1308;method_5959()V
+    tryAttack  =>  Lnet/minecraft/class_1308;method_6121(Lnet/minecraft/class_1297;)Z
+net/scirave/nox/mixin/MoveControlMixin
+    strafeTo  =>  Lnet/minecraft/class_1335;method_6243(FF)V
+net/scirave/nox/mixin/PiglinBrainMixin
+    wearsGoldArmor  =>  Lnet/minecraft/class_4838;method_24719(Lnet/minecraft/class_1309;)Z
+net/scirave/nox/mixin/PotionEntityMixin
+    Lnet/minecraft/entity/AreaEffectCloudEntity;setRadius(F)V  =>  Lnet/minecraft/class_1295;method_5603(F)V
+    Lnet/minecraft/entity/AreaEffectCloudEntity;setWaitTime(I)V  =>  Lnet/minecraft/class_1295;method_5595(I)V
+    applyLingeringPotion  =>  Lnet/minecraft/class_1686;method_7497(Lnet/minecraft/class_1799;Lnet/minecraft/class_1842;)V
+net/scirave/nox/mixin/PounceAtTargetMixin
+    Lnet/minecraft/entity/mob/MobEntity;setVelocity(DDD)V  =>  Lnet/minecraft/class_1308;method_18800(DDD)V
+    canStart  =>  Lnet/minecraft/class_1359;method_6264()Z
+    start  =>  Lnet/minecraft/class_1359;method_6269()V
+net/scirave/nox/mixin/ProjectileAttackGoalMixin
+    tick  =>  Lnet/minecraft/class_1381;method_6268()V
+net/scirave/nox/mixin/ProjectileEntityMixin
+    canHit  =>  Lnet/minecraft/class_1676;method_26958(Lnet/minecraft/class_1297;)Z
+net/scirave/nox/mixin/ServerPlayerEntityMixin
+    Lnet/minecraft/world/World;getEntitiesByClass(Ljava/lang/Class;Lnet/minecraft/util/math/Box;Ljava/util/function/Predicate;)Ljava/util/List;  =>  Lnet/minecraft/class_1937;method_8390(Ljava/lang/Class;Lnet/minecraft/class_238;Ljava/util/function/Predicate;)Ljava/util/List;
+    trySleep  =>  Lnet/minecraft/class_3222;method_7269(Lnet/minecraft/class_2338;)Lcom/mojang/datafixers/util/Either;
+net/scirave/nox/mixin/ShulkerBulletEntityMixin
+    Lnet/minecraft/entity/LivingEntity;addStatusEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;Lnet/minecraft/entity/Entity;)Z  =>  Lnet/minecraft/class_1309;method_37222(Lnet/minecraft/class_1293;Lnet/minecraft/class_1297;)Z
+    onEntityHit  =>  Lnet/minecraft/class_1678;method_7454(Lnet/minecraft/class_3966;)V
+net/scirave/nox/mixin/SilverfishEntityMixin
+    initGoals  =>  Lnet/minecraft/class_1614;method_5959()V
+net/scirave/nox/mixin/SittingFlamingPhaseMixin
+    Lnet/minecraft/entity/boss/dragon/phase/PhaseManager;setPhase(Lnet/minecraft/entity/boss/dragon/phase/PhaseType;)V  =>  Lnet/minecraft/class_1526;method_6863(Lnet/minecraft/class_1527;)V
+    serverTick  =>  Lnet/minecraft/class_1523;method_6855()V
+net/scirave/nox/mixin/SittingScanningPhaseMixin
+    Lnet/minecraft/entity/boss/dragon/phase/PhaseManager;setPhase(Lnet/minecraft/entity/boss/dragon/phase/PhaseType;)V  =>  Lnet/minecraft/class_1526;method_6863(Lnet/minecraft/class_1527;)V
+    serverTick  =>  Lnet/minecraft/class_1522;method_6855()V
+net/scirave/nox/mixin/SlimeEntityMixin
+    Lnet/minecraft/entity/mob/MobEntity;initialize(Lnet/minecraft/world/ServerWorldAccess;Lnet/minecraft/world/LocalDifficulty;Lnet/minecraft/entity/SpawnReason;Lnet/minecraft/entity/EntityData;Lnet/minecraft/nbt/NbtCompound;)Lnet/minecraft/entity/EntityData;  =>  Lnet/minecraft/class_1308;method_5943(Lnet/minecraft/class_5425;Lnet/minecraft/class_1266;Lnet/minecraft/class_3730;Lnet/minecraft/class_1315;Lnet/minecraft/class_2487;)Lnet/minecraft/class_1315;
+    Lnet/minecraft/entity/mob/SlimeEntity;applyDamageEffects(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/entity/Entity;)V  =>  Lnet/minecraft/class_1621;method_5723(Lnet/minecraft/class_1309;Lnet/minecraft/class_1297;)V
+    Lnet/minecraft/entity/mob/SlimeEntity;setSize(IZ)V  =>  Lnet/minecraft/class_1621;method_7161(IZ)V
+    Lnet/minecraft/util/math/random/ChunkRandom;getSlimeRandom(IIJJ)Lnet/minecraft/util/math/random/Random;  =>  Lnet/minecraft/class_2919;method_12662(IIJJ)Lnet/minecraft/class_5819;
+    canSpawn  =>  Lnet/minecraft/class_1621;method_20685(Lnet/minecraft/class_1299;Lnet/minecraft/class_1936;Lnet/minecraft/class_3730;Lnet/minecraft/class_2338;Lnet/minecraft/class_5819;)Z
+    damage  =>  Lnet/minecraft/class_1621;method_7155(Lnet/minecraft/class_1309;)V
+    getTicksUntilNextJump  =>  Lnet/minecraft/class_1621;method_7154()I
+    initialize  =>  Lnet/minecraft/class_1621;method_5943(Lnet/minecraft/class_5425;Lnet/minecraft/class_1266;Lnet/minecraft/class_3730;Lnet/minecraft/class_1315;Lnet/minecraft/class_2487;)Lnet/minecraft/class_1315;
+    remove  =>  Lnet/minecraft/class_1621;method_5650(Lnet/minecraft/class_1297$class_5529;)V
+net/scirave/nox/mixin/SnowGolemEntityMixin
+    Lnet/minecraft/entity/ai/goal/ProjectileAttackGoal;<init>(Lnet/minecraft/entity/ai/RangedAttackMob;DIF)V  =>  Lnet/minecraft/class_1381;<init>(Lnet/minecraft/class_1603;DIF)V
+    Lnet/minecraft/entity/projectile/thrown/SnowballEntity;setVelocity(DDDFF)V  =>  Lnet/minecraft/class_1680;method_7485(DDDFF)V
+    initGoals  =>  Lnet/minecraft/class_1473;method_5959()V
+    shootAt  =>  Lnet/minecraft/class_1473;method_7105(Lnet/minecraft/class_1309;F)V
+net/scirave/nox/mixin/SnowballEntityMixin
+    Lnet/minecraft/entity/Entity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z  =>  Lnet/minecraft/class_1297;method_5643(Lnet/minecraft/class_1282;F)Z
+    onEntityHit  =>  Lnet/minecraft/class_1680;method_7454(Lnet/minecraft/class_3966;)V
+net/scirave/nox/mixin/SpiderEntityMixin
+    initGoals  =>  Lnet/minecraft/class_1628;method_5959()V
+net/scirave/nox/mixin/StrafePlayerPhaseMixin
+    Lnet/minecraft/entity/LivingEntity;squaredDistanceTo(Lnet/minecraft/entity/Entity;)D  =>  Lnet/minecraft/class_1309;method_5858(Lnet/minecraft/class_1297;)D
+    beginPhase  =>  Lnet/minecraft/class_1525;method_6856()V
+    serverTick  =>  Lnet/minecraft/class_1525;method_6855()V
+net/scirave/nox/mixin/StrayEntityMixin
+    Lnet/minecraft/entity/projectile/ArrowEntity;addEffect(Lnet/minecraft/entity/effect/StatusEffectInstance;)V  =>  Lnet/minecraft/class_1667;method_7463(Lnet/minecraft/class_1293;)V
+    createArrowProjectile  =>  Lnet/minecraft/class_1627;method_6996(Lnet/minecraft/class_1799;F)Lnet/minecraft/class_1665;
+net/scirave/nox/mixin/SwimGoalMixin
+    canStart  =>  Lnet/minecraft/class_1347;method_6264()Z
+net/scirave/nox/mixin/TheNetherBiomeCreatorMixin
+    Lnet/minecraft/world/biome/SpawnSettings$Builder;spawn(Lnet/minecraft/entity/SpawnGroup;Lnet/minecraft/world/biome/SpawnSettings$SpawnEntry;)Lnet/minecraft/world/biome/SpawnSettings$Builder;  =>  Lnet/minecraft/class_5483$class_5496;method_31011(Lnet/minecraft/class_1311;Lnet/minecraft/class_5483$class_1964;)Lnet/minecraft/class_5483$class_5496;
+    createBasaltDeltas  =>  Lnet/minecraft/class_6727;method_39148(Lnet/minecraft/class_7871;Lnet/minecraft/class_7871;)Lnet/minecraft/class_1959;
+    createCrimsonForest  =>  Lnet/minecraft/class_6727;method_39149(Lnet/minecraft/class_7871;Lnet/minecraft/class_7871;)Lnet/minecraft/class_1959;
+    createNetherWastes  =>  Lnet/minecraft/class_6727;method_39146(Lnet/minecraft/class_7871;Lnet/minecraft/class_7871;)Lnet/minecraft/class_1959;
+    createSoulSandValley  =>  Lnet/minecraft/class_6727;method_39147(Lnet/minecraft/class_7871;Lnet/minecraft/class_7871;)Lnet/minecraft/class_1959;
+    createWarpedForest  =>  Lnet/minecraft/class_6727;method_39150(Lnet/minecraft/class_7871;Lnet/minecraft/class_7871;)Lnet/minecraft/class_1959;
+net/scirave/nox/mixin/WitchEntityMixin
+    Lnet/minecraft/entity/ai/goal/ProjectileAttackGoal;<init>(Lnet/minecraft/entity/ai/RangedAttackMob;DIF)V  =>  Lnet/minecraft/class_1381;<init>(Lnet/minecraft/class_1603;DIF)V
+    Lnet/minecraft/entity/attribute/EntityAttributeInstance;addTemporaryModifier(Lnet/minecraft/entity/attribute/EntityAttributeModifier;)V  =>  Lnet/minecraft/class_1324;method_26835(Lnet/minecraft/class_1322;)V
+    Lnet/minecraft/entity/mob/WitchEntity;isDrinking()Z  =>  Lnet/minecraft/class_1640;method_7193()Z
+    Lnet/minecraft/entity/projectile/thrown/PotionEntity;setVelocity(DDDFF)V  =>  Lnet/minecraft/class_1686;method_7485(DDDFF)V
+    Lnet/minecraft/potion/PotionUtil;setPotion(Lnet/minecraft/item/ItemStack;Lnet/minecraft/potion/Potion;)Lnet/minecraft/item/ItemStack;  =>  Lnet/minecraft/class_1844;method_8061(Lnet/minecraft/class_1799;Lnet/minecraft/class_1842;)Lnet/minecraft/class_1799;
+    initGoals  =>  Lnet/minecraft/class_1640;method_5959()V
+    shootAt  =>  Lnet/minecraft/class_1640;method_7105(Lnet/minecraft/class_1309;F)V
+    tickMovement  =>  Lnet/minecraft/class_1640;method_6007()V
+net/scirave/nox/mixin/WitherEntityMixin
+    mobTick  =>  Lnet/minecraft/class_1528;method_5958()V
+    onSummoned  =>  Lnet/minecraft/class_1528;method_6885()V
+net/scirave/nox/mixin/WitherSkeletonEntityMixin
+    createArrowProjectile  =>  Lnet/minecraft/class_1639;method_6996(Lnet/minecraft/class_1799;F)Lnet/minecraft/class_1665;
+    initEquipment  =>  Lnet/minecraft/class_1639;method_5964(Lnet/minecraft/class_5819;Lnet/minecraft/class_1266;)V
+    initGoals  =>  Lnet/minecraft/class_1639;method_5959()V
+net/scirave/nox/mixin/ZombieEntityMixin
+    initGoals  =>  Lnet/minecraft/class_1642;method_5959()V

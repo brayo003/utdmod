@@ -1,0 +1,22 @@
+AWE-1 DETERMINISTIC ENVIRONMENTAL INITIALIZATION
+seed=1592594337
+contexts=[temperate, fertile, barren, polar, desert, mountain]
+rows=231
+table=/home/lenovo/Git/new_world/analysis/AWE1_INITIALIZATION/initialization.csv
+digest=07cbc5c8c68a32b00ff34e002567504529dabae46f54c6e46606b6cf4b9054e9
+result=PASS
+
+PASS P1 same inputs produce identical state - [0.13866240499456747, 0.37942665647298046, 0.228314432573546, 0.2535965059589061, 0.8038864545921849, 0.3736342477911708, 0.3413596965041677]
+PASS P2 result independent of chunk load order - 5 chunks evaluated in both orders
+PASS P3a first call seeds - seeded=true
+PASS P3b second call is a no-op - reseeded=false
+PASS P3c evolved state is not overwritten by the seed - evolved values retained
+PASS P4 unavailable context defers initialization - deferred=true
+PASS P5a all values bounded in [0,1] - 6 contexts x 441 chunks
+PASS P5b fractional cover P+G+Hs+V <= 1 - no double-counted cover
+PASS P6a fertile context has more nutrients than barren - 0.808772 > 0.333772
+PASS P6b fertile context supports at least as much vegetation cover - 1.000000 >= 0.309672
+PASS P7 neighbouring chunks are more similar than distant chunks - near=0.012026 far=0.032465
+PASS P8 NBT round-trip preserves the initialized state - EnvironmentalState{P=0.1210 G=0.0792 Hs=0.0211 V=0.0228 N=0.3008 L=0.0458 C=0.0335 init=true}
+PASS P9 reconstruction of the initialization table is bit-identical - 07cbc5c8c68a32b00ff34e002567504529dabae46f54c6e46606b6cf4b9054e9
+PASS P10 noise sample is finite and bounded - 0.509699612707

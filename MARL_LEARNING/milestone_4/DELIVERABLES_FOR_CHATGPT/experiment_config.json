@@ -1,0 +1,49 @@
+{
+  "experiment_name": "MILSTONE_4_UTD_vs_CONVENTIONAL",
+  "description": "Comparative PPO experiment: UTD V0_PRODUCTION vs Conventional MDP environment",
+
+  "ppo_algorithm": {
+    "advantage_estimator": "one_step_TD",
+    "learning_rate": 3e-4,
+    "gamma": 0.95,
+    "clip_epsilon": 0.2,
+    "entropy_coeff": 0.01,
+    "value_coeff": 0.5,
+    "grad_clip": 0.5,
+    "rollout_length": 500,
+    "update_epochs": 3,
+    "mini_batch_size": 64
+  },
+
+  "environment_configs": {
+    "utd": {
+      "name": "UTD V0_PRODUCTION",
+      "make_func": "make_utd_env_v0prod_4x4_2agents",
+      "grid_size": [4, 4],
+      "n_agents": 2,
+      "max_steps": 500,
+      "variant": "V0_PRODUCTION"
+    },
+    "conventional": {
+      "name": "Conventional MDP",
+      "make_func": "make_conventional_env_4x4_2agents",
+      "grid_size": [4, 4],
+      "n_agents": 2,
+      "max_steps": 500
+    }
+  },
+
+  "shared_seeds": [42, 123, 456, 789, 1011],
+
+  "training_budget": {
+    "epochs_per_seed": 5,
+    "transitions_per_seed": 2500,
+    "evaluation_episodes": 20,
+    "evaluation_frequency": 1
+  },
+
+  "random_policy_calibration": {
+    "episodes_per_seed": 50,
+    "seeds": [42, 123, 456, 789, 1011]
+  }
+}

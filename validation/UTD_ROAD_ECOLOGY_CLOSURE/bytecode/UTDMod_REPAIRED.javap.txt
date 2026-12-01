@@ -1,0 +1,179 @@
+Compiled from "UTDMod.java"
+public class com.utdmod.UTDMod implements net.fabricmc.api.ModInitializer {
+  public static final java.lang.String MOD_ID;
+
+  public static final org.slf4j.Logger LOGGER;
+
+  public com.utdmod.UTDMod();
+    Code:
+       0: aload_0
+       1: invokespecial #42                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  public void onInitialize();
+    Code:
+       0: getstatic     #51                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       3: ldc           #53                 // String [UTDMod] Starting initialization...
+       5: invokevirtual #59                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+       8: invokestatic  #62                 // Method loadConfig:()V
+      11: getstatic     #51                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      14: getstatic     #68                 // Field com/utdmod/config/UTDConfig.modalEnabled:Z
+      17: invokedynamic #80,  0             // InvokeDynamic #0:makeConcatWithConstants:(Z)Ljava/lang/String;
+      22: invokevirtual #59                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      25: invokestatic  #85                 // Method com/utdmod/registry/ModBlocks.registerModBlocks:()V
+      28: invokestatic  #90                 // Method com/utdmod/registry/ModBlockEntities.registerBlockEntities:()V
+      31: invokestatic  #95                 // Method com/utdmod/registry/ModItems.registerModItems:()V
+      34: invokestatic  #100                // Method com/utdmod/registry/ModItemGroups.registerItemGroups:()V
+      37: invokestatic  #105                // Method com/utdmod/registry/ModEntityAttributes.registerAllAttributes:()V
+      40: getstatic     #51                 // Field java/lang/System.out:Ljava/io/PrintStream;
+      43: ldc           #107                // String [UTDMOD_DIAG] terminal: [GLOBAL_FLOW]/20t [REGION]/200t [TENSION_STATE] [EVENT_EFFECT] transitions [STORM] on trigger/end
+      45: invokevirtual #59                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      48: invokestatic  #112                // Method com/utdmod/event/TensionEvents.registerEvents:()V
+      51: invokestatic  #117                // Method com/utdmod/command/ExperimentCommands.register:()V
+      54: invokestatic  #120                // Method com/utdmod/command/ResearchCommands.register:()V
+      57: invokestatic  #123                // Method com/utdmod/command/ResearchBotCommands.register:()V
+      60: invokestatic  #126                // Method com/utdmod/command/HarnessCommands.register:()V
+      63: invokestatic  #129                // Method com/utdmod/command/HeadlessTestCommands.register:()V
+      66: invokestatic  #132                // Method com/utdmod/command/ServerConsoleTestCommands.register:()V
+      69: invokestatic  #137                // Method com/utdmod/network/ExperimentClientReportPacket.registerServer:()V
+      72: invokestatic  #140                // Method com/utdmod/network/ResearchAgentRegisterPacket.registerServer:()V
+      75: invokestatic  #143                // Method com/utdmod/network/ResearchAgentStatusPacket.registerServer:()V
+      78: invokestatic  #146                // Method com/utdmod/network/HarnessInterventionReportPacket.registerServer:()V
+      81: getstatic     #150                // Field net/fabricmc/fabric/api/event/player/PlayerBlockBreakEvents.AFTER:Lnet/fabricmc/fabric/api/event/Event;
+      84: invokedynamic #169,  0            // InvokeDynamic #1:afterBlockBreak:()Lnet/fabricmc/fabric/api/event/player/PlayerBlockBreakEvents$After;
+      89: invokevirtual #174                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+      92: getstatic     #177                // Field net/fabricmc/fabric/api/networking/v1/ServerPlayConnectionEvents.DISCONNECT:Lnet/fabricmc/fabric/api/event/Event;
+      95: invokedynamic #187,  0            // InvokeDynamic #2:onPlayDisconnect:()Lnet/fabricmc/fabric/api/networking/v1/ServerPlayConnectionEvents$Disconnect;
+     100: invokevirtual #174                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     103: invokestatic  #192                // Method com/utdmod/network/UseCrystalPacket.registerReceiver:()V
+     106: invokestatic  #197                // Method com/utdmod/network/DebugSpikeTensionPacket.registerServerReceiver:()V
+     109: invokestatic  #202                // Method com/utdmod/field/FieldActuatorRegistry.initialize:()V
+     112: invokestatic  #205                // Method com/utdmod/core/TensionServerTick.register:()V
+     115: invokestatic  #208                // Method com/utdmod/ecology/TensionSpawnEcology.register:()V
+     118: invokestatic  #211                // Method com/utdmod/ecology/RegionEcologyManager.register:()V
+     121: invokestatic  #214                // Method com/utdmod/experiment/harness/ExperimentHarnessManager.register:()V
+     124: getstatic     #217                // Field net/fabricmc/fabric/api/event/lifecycle/v1/ServerLifecycleEvents.SERVER_STOPPING:Lnet/fabricmc/fabric/api/event/Event;
+     127: invokedynamic #227,  0            // InvokeDynamic #3:onServerStopping:()Lnet/fabricmc/fabric/api/event/lifecycle/v1/ServerLifecycleEvents$ServerStopping;
+     132: invokevirtual #174                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     135: getstatic     #230                // Field net/fabricmc/fabric/api/event/lifecycle/v1/ServerWorldEvents.LOAD:Lnet/fabricmc/fabric/api/event/Event;
+     138: invokedynamic #240,  0            // InvokeDynamic #4:onWorldLoad:()Lnet/fabricmc/fabric/api/event/lifecycle/v1/ServerWorldEvents$Load;
+     143: invokevirtual #174                // Method net/fabricmc/fabric/api/event/Event.register:(Ljava/lang/Object;)V
+     146: getstatic     #51                 // Field java/lang/System.out:Ljava/io/PrintStream;
+     149: ldc           #242                // String [UTDMod] Mod initialized!
+     151: invokevirtual #59                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+     154: return
+
+  private static void loadConfig();
+    Code:
+       0: new           #248                // class java/util/Properties
+       3: dup
+       4: invokespecial #249                // Method java/util/Properties."<init>":()V
+       7: astore_0
+       8: ldc           #2                  // class com/utdmod/UTDMod
+      10: invokevirtual #255                // Method java/lang/Class.getClassLoader:()Ljava/lang/ClassLoader;
+      13: ldc_w         #257                // String utd-mod-config.properties
+      16: invokevirtual #263                // Method java/lang/ClassLoader.getResourceAsStream:(Ljava/lang/String;)Ljava/io/InputStream;
+      19: astore_1
+      20: aload_1
+      21: ifnull        77
+      24: aload_0
+      25: aload_1
+      26: invokevirtual #267                // Method java/util/Properties.load:(Ljava/io/InputStream;)V
+      29: aload_0
+      30: ldc_w         #269                // String modal_enabled
+      33: ldc_w         #271                // String false
+      36: invokevirtual #275                // Method java/util/Properties.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      39: invokestatic  #281                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      42: putstatic     #68                 // Field com/utdmod/config/UTDConfig.modalEnabled:Z
+      45: aload_0
+      46: ldc_w         #283                // String semantic_telemetry_enabled
+      49: ldc_w         #271                // String false
+      52: invokevirtual #275                // Method java/util/Properties.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      55: invokestatic  #281                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      58: putstatic     #286                // Field com/utdmod/config/UTDConfig.semanticTelemetryEnabled:Z
+      61: aload_0
+      62: ldc_w         #288                // String semantic_telemetry_persist
+      65: ldc_w         #271                // String false
+      68: invokevirtual #275                // Method java/util/Properties.getProperty:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      71: invokestatic  #281                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+      74: putstatic     #291                // Field com/utdmod/config/UTDConfig.semanticTelemetryPersist:Z
+      77: aload_1
+      78: ifnull        108
+      81: aload_1
+      82: invokevirtual #296                // Method java/io/InputStream.close:()V
+      85: goto          108
+      88: astore_2
+      89: aload_1
+      90: ifnull        106
+      93: aload_1
+      94: invokevirtual #296                // Method java/io/InputStream.close:()V
+      97: goto          106
+     100: astore_3
+     101: aload_2
+     102: aload_3
+     103: invokevirtual #300                // Method java/lang/Throwable.addSuppressed:(Ljava/lang/Throwable;)V
+     106: aload_2
+     107: athrow
+     108: goto          129
+     111: astore_1
+     112: getstatic     #302                // Field LOGGER:Lorg/slf4j/Logger;
+     115: aload_1
+     116: invokevirtual #306                // Method java/io/IOException.getMessage:()Ljava/lang/String;
+     119: invokedynamic #311,  0            // InvokeDynamic #5:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     124: invokeinterface #316,  2          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     129: return
+    Exception table:
+       from    to  target type
+          20    77    88   Class java/lang/Throwable
+          93    97   100   Class java/lang/Throwable
+           8   108   111   Class java/io/IOException
+
+  private static void lambda$onInitialize$2(net.minecraft.server.MinecraftServer, net.minecraft.class_3218);
+    Code:
+       0: aload_1
+       1: invokevirtual #330                // Method net/minecraft/class_3218.method_27983:()Lnet/minecraft/class_5321;
+       4: getstatic     #336                // Field net/minecraft/class_1937.field_25179:Lnet/minecraft/class_5321;
+       7: invokevirtual #340                // Method java/lang/Object.equals:(Ljava/lang/Object;)Z
+      10: ifeq          20
+      13: aload_0
+      14: invokestatic  #345                // Method com/utdmod/experiment/ExperimentLogger.reinitializeForWorldLoad:(Lnet/minecraft/server/MinecraftServer;)V
+      17: invokestatic  #350                // Method com/utdmod/core/ActionBarQueue.clear:()V
+      20: return
+
+  private static void lambda$onInitialize$1(net.minecraft.server.MinecraftServer);
+    Code:
+       0: aload_0
+       1: invokestatic  #356                // Method com/utdmod/core/TensionServerTick.getTickCounter:()J
+       4: ldc_w         #358                // String server_stop
+       7: invokestatic  #362                // Method com/utdmod/experiment/ExperimentLogger.logRunEnd:(Lnet/minecraft/server/MinecraftServer;JLjava/lang/String;)V
+      10: aload_0
+      11: invokestatic  #367                // Method com/utdmod/core/RegionManager.persistNow:(Lnet/minecraft/server/MinecraftServer;)V
+      14: invokestatic  #372                // Method com/utdmod/replay/SemanticTelemetry.flushAndClosePersist:()V
+      17: return
+
+  private static void lambda$onInitialize$0(net.minecraft.class_3244, net.minecraft.server.MinecraftServer);
+    Code:
+       0: aload_0
+       1: getfield      #379                // Field net/minecraft/class_3244.field_14140:Lnet/minecraft/class_3222;
+       4: invokestatic  #385                // Method com/utdmod/research/agent/ResearchClientAgentManager.onPlayerDisconnect:(Lnet/minecraft/class_3222;)V
+       7: aload_0
+       8: getfield      #379                // Field net/minecraft/class_3244.field_14140:Lnet/minecraft/class_3222;
+      11: invokevirtual #391                // Method net/minecraft/class_3222.method_5667:()Ljava/util/UUID;
+      14: invokestatic  #396                // Method com/utdmod/experiment/harness/HarnessInterventionRegistry.onPlayerDisconnect:(Ljava/util/UUID;)V
+      17: aload_0
+      18: getfield      #379                // Field net/minecraft/class_3244.field_14140:Lnet/minecraft/class_3222;
+      21: invokevirtual #391                // Method net/minecraft/class_3222.method_5667:()Ljava/util/UUID;
+      24: invokestatic  #399                // Method com/utdmod/core/TensionServerTick.clearPlayerPosition:(Ljava/util/UUID;)V
+      27: aload_0
+      28: getfield      #379                // Field net/minecraft/class_3244.field_14140:Lnet/minecraft/class_3222;
+      31: invokevirtual #391                // Method net/minecraft/class_3222.method_5667:()Ljava/util/UUID;
+      34: invokestatic  #400                // Method com/utdmod/core/ActionBarQueue.onPlayerDisconnect:(Ljava/util/UUID;)V
+      37: return
+
+  static {};
+    Code:
+       0: ldc_w         #404                // String UTDMod
+       3: invokestatic  #410                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/String;)Lorg/slf4j/Logger;
+       6: putstatic     #302                // Field LOGGER:Lorg/slf4j/Logger;
+       9: return
+}

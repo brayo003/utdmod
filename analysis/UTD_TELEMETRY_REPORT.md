@@ -11,16 +11,38 @@
 
 ## 1. Executive Summary
 
-**Classification: Self-Organizing / Metastable — Hysteretic**
+**Classification: Self-Organizing / Persistent Non-Equilibrium Dynamics**
 
-The UTD substrate is not dead. It is not merely reactive. After sufficient perturbation it crosses into a genuinely distinct attractor that persists autonomously with zero external input. The four runs trace a complete excitation-relaxation cycle and the telemetry supports the following conclusions:
+> **E-remediation note (2026-11-12):** The original summary stated "Hysteresis is confirmed."
+> That claim is not supported by the available evidence. The relaxation run (Run 4) ended while
+> memory was still slowly increasing (slope +3.25×10⁻⁵ at tick 25,000); the system had not
+> reached a stationary state. No controlled forward/reverse parameter sweep was performed. The
+> corrected summary below uses language that accurately reflects the evidence.
+
+The UTD substrate is not dead. It is not merely reactive. After sufficient perturbation it sustains elevated field state autonomously with zero external input, and the data show that this post-perturbation state is quantitatively distinct from the pre-perturbation state. The four runs trace a complete excitation-relaxation cycle and the telemetry supports the following conclusions:
 
 - At rest (Run 1), the field is inert: activation ≈ 0, memory = 0, depth ≈ 0. The system has a stable trivial fixed point.
 - Small perturbation (Run 2) produces a transient response that decays; no topology emerges.
-- Large perturbation (Run 3) drives the field above a threshold, produces four spatial regions, initiates autonomous memory accumulation, and establishes a non-trivial attractor.
-- Relaxation (Run 4) with zero further perturbation shows the field sustaining itself at activation ≈ 0.129, memory ≈ 0.440, depth ≈ 0.498 over 25,786 ticks. This is a different attractor from the origin. **Hysteresis is confirmed.**
+- Large perturbation (Run 3) drives the field above a threshold, produces four spatial regions, initiates autonomous memory accumulation, and establishes a persistent non-trivial state.
+- Relaxation (Run 4) with zero further perturbation shows the field sustaining itself at activation ≈ 0.129, memory ≈ 0.440, depth ≈ 0.498 over 25,786 ticks. Memory was still slowly increasing at the end of this window (slope +3.25×10⁻⁵). **The system did not return to its original state. Whether this constitutes a second stable attractor (bistability) or a very long transient cannot be determined from the current data.**
 
 The memory equation as written does not track the numerical update. That is the principal technical issue. Everything else — topology, depth accumulation, transport stabilisation, autonomous maintenance of field state — functions.
+
+**What the evidence establishes:**
+- Persistent post-perturbation dynamics: the field remained elevated over 25,786 ticks of zero input.
+- Long-lived non-equilibrium state: activation, memory, and depth did not return to baseline values.
+- Stable spatial topology: four regions persisted throughout relaxation with no births, merges, or deletions.
+- Self-organised internal dynamics: transport CV dropped from 0.73 to 0.045 during relaxation.
+
+**What the evidence does not yet establish:**
+- Bistability: two independently stable attractors have not been demonstrated. The relaxation window ended before stationarity was reached.
+- Hysteresis: no controlled forward/reverse parameter sweep exists. Non-overlapping phase portraits are consistent with long transients as well as genuine hysteresis.
+- True fixed point of the excited state: memory was still increasing at the end of Run 4.
+
+**What would distinguish bistability from slow relaxation:**
+- Extend the relaxation run until memory derivatives are indistinguishable from zero.
+- Run a reverse sweep: start from the excited state, apply a small downward perturbation, and observe whether the system returns to the excited state or collapses to the trivial fixed point.
+- Independently initialise the system at multiple states and observe which attractors are reached.
 
 ---
 
@@ -141,13 +163,13 @@ Comparing the final 20-tick mean of Run 1 against Run 4:
 | Memory | 0.000 | 0.441 | **+0.441** |
 | Field Depth | ~3×10⁻⁷ | 0.498 | **+0.498** |
 
-The system did not return to its original attractor. The perturbation drove it into a qualitatively different regime that self-sustains. The activation–memory and activation–depth phase portraits (figure `hysteresis_phase.png`) show clearly non-overlapping trajectories between Run 1, Run 3, and Run 4 — a classic hysteresis signature.
+The system did not return to its original state. The perturbation drove it into a qualitatively different regime that self-sustains. The activation–memory and activation–depth phase portraits (figure `hysteresis_phase.png`) show non-overlapping trajectories between Run 1, Run 3, and Run 4. Non-overlapping trajectories are consistent with both genuine hysteresis and slow relaxation through a long transient; they do not independently confirm bistability.
 
-**Attractor classification:**
+**State classification:**
 - Run 1: trivial fixed point (origin)
-- Run 4: non-trivial fixed point / slow manifold (activation ≈ 0.128, memory → asymptote, depth slowly growing)
+- Run 4: persistent non-trivial state (activation ≈ 0.128, memory still increasing, depth slowly growing)
 
-The relaxation run did not converge back to the origin over 25,786 ticks. This is either a genuinely bistable system or one with a very long transient. Given memory is still slowly increasing (slope +3.25×10⁻⁵) at tick 25,000, the system has not yet found its true new equilibrium.
+The relaxation run did not converge back to the origin over 25,786 ticks. This is either a genuinely bistable system or one with a very long transient. Given memory is still slowly increasing (slope +3.25×10⁻⁵) at tick 25,000, the system has not yet reached its true new equilibrium. The distinction between bistability and long transient cannot be resolved from the current data alone.
 
 ### 2.7 Autonomous Organization
 
@@ -192,7 +214,7 @@ All four reconstructed observer statements are numerically supported. Note: the 
 
 ## 4. Strengths
 
-1. **Genuine bistability.** The substrate demonstrably has two attractors separated by a perturbation threshold. This is the most important property a dynamical gameplay field can have.
+1. **Persistent non-trivial dynamics.** After large perturbation the substrate sustains elevated activation, memory, and depth over 25,786 ticks of zero external input. The field did not return to baseline. Whether this represents a second stable attractor (bistability) or a very long transient remains unresolved — but the persistent excitation is real and reproducible.
 
 2. **Topology persistence.** Four spatial regions survive the transition from active perturbation to zero-input relaxation and continue to mature autonomously. No births, deaths, or merges observed across 25,000 ticks of relaxation.
 
@@ -246,8 +268,8 @@ Run 2 shows corr(transport, activation) = −0.604, while Runs 3 and 4 show +0.7
 
 The substrate exhibits the core properties required for a viable dynamical gameplay field:
 
-- **Bistability with hysteresis.** The world has two distinct states separated by a threshold. Actions accumulate until the world flips. This maps directly to meaningful gameplay escalation.
-- **Autonomous self-maintenance.** Once the field is excited it sustains itself. The world has agency independent of the player.
+- **Persistent post-perturbation dynamics.** After sufficient perturbation the field remains elevated for at least 25,786 ticks of zero input. The world does not snap back to baseline. Bistability and hysteresis are possible explanations but are not yet confirmed — the distinction from a very long transient requires further experiment (extended relaxation run, reverse sweep).
+- **Autonomous self-maintenance.** Once the field is excited it sustains itself internally through transport and coupling. The world has dynamics independent of the player.
 - **Spatial topology.** Regions form, stabilise, and mature. They provide spatial differentiation — different areas of the world will feel different.
 - **Temporal memory.** Field depth encodes history across thousands of ticks. The world remembers what happened.
 - **Scale hierarchy.** Activation, memory, and depth operate on well-separated timescales. This produces layered dynamics rather than a single undifferentiated response.

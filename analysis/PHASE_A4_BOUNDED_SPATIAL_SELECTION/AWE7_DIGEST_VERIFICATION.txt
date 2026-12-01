@@ -1,0 +1,80 @@
+AWE-7 DIGEST VERIFICATION — PHASE A4
+====================================
+
+Requirement
+-----------
+Phase A4 must not change simulation semantics. The AWE-7 deterministic state digest
+must remain exactly:
+
+    a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f
+
+Isolation
+---------
+The historical evidence directory /home/lenovo/Git/new_world/analysis/AWE7_VALIDATION
+was NOT written by this verification.
+
+Isolated workspace:
+    /tmp/opencode/awe7-verify-a4
+
+Layout:
+    build.gradle, settings.gradle, gradle.properties, gradlew, gradle/  (copied)
+    src                    -> symlink to /home/lenovo/Git/new_world/src
+    simulation_lab         -> symlink to /home/lenovo/Git/new_world/simulation_lab
+
+The reference source set compiles against the production main output, so the run
+exercised the Phase A4 production classes. Output was confined to:
+
+    /tmp/opencode/awe7-verify-a4/analysis/AWE7_VALIDATION
+
+Command
+-------
+    cd /tmp/opencode/awe7-verify-a4
+    ./gradlew runAwe7Validation --offline
+
+The run was performed against the final post-A4 source state (after the
+next(limit, seed, currentMembers) rollover edit and the RegionEcologyManager wiring).
+
+Result
+------
+    BUILD SUCCESSFUL
+
+    AWE-7 integrated numerical validation summary
+    code_revision=6a997755b235f5bd84590bc8d583b8cd8560973e
+    checks=38
+    pass=37
+    fail=0
+    not_exercised=1
+    verdict=PASS
+    integrated_chain=PASS
+    live_minecraft=NOT EXERCISED
+    awe8=NOT IMPLEMENTED
+
+Digest comparison
+-----------------
+Historical / A3 baseline:
+    D_determinism,state_digest,PASS,"a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f"
+
+Isolated A4 run:
+    D_determinism,state_digest,PASS,"a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f"
+
+File comparison
+---------------
+    cmp analysis/AWE7_VALIDATION/numerical.csv \
+        analysis/AWE7_VALIDATION/numerical.csv
+    -> identical (sha256 2d06b18f4bec418dd2a0a9681cb02e111dd61c1ed457809c1e39a07aaae59aba)
+
+    chain.csv: identical except the non-deterministic performance timing row:
+        isolated: ns/chunk-step=4.598882e+05
+        baseline: ns/chunk-step=2.438424e+05
+    Both rows have verdict PASS. No causal, numerical, persistence or configuration
+    verdict changed.
+
+Conclusion
+----------
+The AWE-7 deterministic digest is preserved byte-for-byte after Phase A4. The
+per-call-shuffle → persistent-cycle-cursor rewrite of spatial selection is
+behaviour-neutral for the integrated numerical chain.
+
+Copies retained in this directory:
+    AWE7_ISOLATED_SUMMARY.txt
+    AWE7_ISOLATED_NUMERICAL.csv

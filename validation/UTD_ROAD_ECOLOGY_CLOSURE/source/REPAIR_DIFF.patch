@@ -1,0 +1,3080 @@
+diff --git a/src/main/java/com/utdmod/UTDMod.java b/src/main/java/com/utdmod/UTDMod.java
+index b942af1..9213d02 100644
+--- a/src/main/java/com/utdmod/UTDMod.java
++++ b/src/main/java/com/utdmod/UTDMod.java
+@@ -4,6 +4,7 @@ import com.utdmod.command.ExperimentCommands;
+ import com.utdmod.command.ResearchBotCommands;
+ import com.utdmod.command.ResearchCommands;
+ import com.utdmod.config.UTDConfig;
++import com.utdmod.core.RegionManager;
+ import com.utdmod.core.TensionServerTick;
+ import com.utdmod.ecology.RegionEcologyManager;
+ import com.utdmod.ecology.TensionSpawnEcology;
+@@ -25,6 +26,7 @@ import com.utdmod.registry.ModItems;
+ import net.fabricmc.api.ModInitializer;
+ import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+@@ -76,21 +78,40 @@ public class UTDMod implements ModInitializer {
+             ResearchClientAgentManager.onPlayerDisconnect(handler.player);
+             com.utdmod.experiment.harness.HarnessInterventionRegistry.onPlayerDisconnect(
+                 handler.player.getUuid());
++            // Clear cached position so a reconnecting player does not produce a false
++            // movement impulse on their first tick (stale position → large dx/dy/dz).
++            TensionServerTick.clearPlayerPosition(handler.player.getUuid());
++            // Clear any pending action-bar messages so stale UUIDs don't accumulate.
++            com.utdmod.core.ActionBarQueue.onPlayerDisconnect(handler.player.getUuid());
+         });
+-        // Independent ecology/supplemental spawn systems are disabled in the deterministic substrate validation path.
+-        // TensionSpawnEcology.register();
+-        // RegionEcologyManager.register();
+-
++        // Independent ecology and contextual-spawn systems. Registered after TensionServerTick so
++        // the substrate has been integrated and RegionManager refreshed in the same server tick
++        // before succession steps. RegionEcologyManager.register() is idempotent.
+         UseCrystalPacket.registerReceiver();
+         DebugSpikeTensionPacket.registerServerReceiver();
+ 
+         FieldActuatorRegistry.initialize();
+         TensionServerTick.register();
++        TensionSpawnEcology.register();
++        RegionEcologyManager.register();
+         com.utdmod.experiment.harness.ExperimentHarnessManager.register();
+         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+             ExperimentLogger.logRunEnd(server, TensionServerTick.getTickCounter(), "server_stop");
++            // Capture the exact final regional identity/age/history before vanilla saves worlds.
++            RegionManager.persistNow(server);
+             com.utdmod.replay.SemanticTelemetry.flushAndClosePersist();
+         });
++        // Reinitialize the experiment logger whenever a world is loaded.  This handles the
++        // dual-world-in-one-JVM pattern (e.g. implement → inna) where SERVER_STOPPING never
++        // fires between worlds, leaving the previous session's closed BufferedWriter in place
++        // and causing a cascade of "Stream closed" IOExceptions for the entire next session.
++        ServerWorldEvents.LOAD.register((server, world) -> {
++            // Only reinitialize on the overworld load to avoid duplicate inits for nether/end.
++            if (world.getRegistryKey().equals(net.minecraft.world.World.OVERWORLD)) {
++                ExperimentLogger.reinitializeForWorldLoad(server);
++                com.utdmod.core.ActionBarQueue.clear();
++            }
++        });
+ 
+         System.out.println("[UTDMod] Mod initialized!");
+     }
+diff --git a/src/main/java/com/utdmod/command/ServerConsoleTestCommands.java b/src/main/java/com/utdmod/command/ServerConsoleTestCommands.java
+index 66a0af9..1b74bb2 100644
+--- a/src/main/java/com/utdmod/command/ServerConsoleTestCommands.java
++++ b/src/main/java/com/utdmod/command/ServerConsoleTestCommands.java
+@@ -3,21 +3,36 @@ package com.utdmod.command;
+ import com.mojang.brigadier.arguments.IntegerArgumentType;
+ import com.mojang.brigadier.arguments.StringArgumentType;
+ import com.mojang.brigadier.context.CommandContext;
++import com.utdmod.core.Region;
++import com.utdmod.core.RegionManager;
++import com.utdmod.core.TensionServerTick;
++import com.utdmod.ecology.RegionEcologyManager;
++import com.utdmod.ecology.RegionHistory;
+ import com.utdmod.experiment.harness.ServerSideMiningRunner;
++import com.utdmod.interpretation.ChunkInterpretation;
++import com.utdmod.interpretation.InterpretationService;
++import com.utdmod.tension.ChunkTensionData;
++import com.utdmod.tension.SpatialTrafficLedger;
++import com.utdmod.tension.SubstrateState;
+ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+ import net.minecraft.server.command.CommandManager;
+ import net.minecraft.server.command.ServerCommandSource;
+ import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.text.Text;
++import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.ChunkPos;
+ 
++import java.util.Comparator;
++import java.util.LinkedHashMap;
++import java.util.Map;
++
+ /**
+- * Server console test commands for crystallization validation.
+- * These can be run from the server console without a player.
++ * Server console test commands for validation.
+  *
+- * SYNTHETIC_INTERVENTION: The 'mine' command uses ServerSideMiningRunner which
+- * calls the substrate perturbation bridge but does NOT represent a genuine player
+- * block-breaking event. This is for same-path substrate integration testing only.
++ * <p>SYNTHETIC_INTERVENTION: {@code mine} and {@code walk} drive the production integration /
++ * actuator pathways but do not represent genuine player events. They are used to validate the
++ * downstream half of a pathway (substrate → actuator → world mutation) independently of the
++ * Fabric event capture that a real player supplies.
+  */
+ public final class ServerConsoleTestCommands {
+ 
+@@ -35,7 +50,59 @@ public final class ServerConsoleTestCommands {
+                         .then(CommandManager.argument("count", IntegerArgumentType.integer(1, 1000))
+                             .executes(ctx -> serverMine(ctx,
+                                 StringArgumentType.getString(ctx, "block"),
+-                                IntegerArgumentType.getInteger(ctx, "count"))))))));
++                                IntegerArgumentType.getInteger(ctx, "count"))))))
++                .then(CommandManager.literal("walk")
++                    .executes(ctx -> serverWalk(ctx, 2, 40))
++                    .then(CommandManager.argument("passes", IntegerArgumentType.integer(1, 100))
++                        .executes(ctx -> serverWalk(ctx,
++                            IntegerArgumentType.getInteger(ctx, "passes"), 40))
++                        .then(CommandManager.argument("length", IntegerArgumentType.integer(4, 256))
++                            .executes(ctx -> serverWalk(ctx,
++                                IntegerArgumentType.getInteger(ctx, "passes"),
++                                IntegerArgumentType.getInteger(ctx, "length"))))))
++                .then(CommandManager.literal("mineat")
++                    .then(CommandManager.argument("cx", IntegerArgumentType.integer())
++                        .then(CommandManager.argument("cz", IntegerArgumentType.integer())
++                            .then(CommandManager.argument("block", StringArgumentType.string())
++                                .then(CommandManager.argument("count", IntegerArgumentType.integer(1, 5000))
++                                    .executes(ctx -> serverMineAt(ctx,
++                                        IntegerArgumentType.getInteger(ctx, "cx"),
++                                        IntegerArgumentType.getInteger(ctx, "cz"),
++                                        StringArgumentType.getString(ctx, "block"),
++                                        IntegerArgumentType.getInteger(ctx, "count"))))))))
++                .then(CommandManager.literal("regions")
++                    .executes(ServerConsoleTestCommands::printRegions))
++                .then(CommandManager.literal("ecology")
++                    .executes(ServerConsoleTestCommands::printEcologyRuntime))
++                .then(CommandManager.literal("regioninfo")
++                    .executes(ServerConsoleTestCommands::printRegionInfo))
++                .then(CommandManager.literal("chunkinfo")
++                    .then(CommandManager.argument("x", IntegerArgumentType.integer())
++                        .then(CommandManager.argument("z", IntegerArgumentType.integer())
++                            .executes(ctx -> printChunkInfo(ctx,
++                                IntegerArgumentType.getInteger(ctx, "x"),
++                                IntegerArgumentType.getInteger(ctx, "z"))))))
++                .then(CommandManager.literal("perf")
++                    .executes(ServerConsoleTestCommands::printPerf)
++                    .then(CommandManager.literal("reset")
++                        .executes(ServerConsoleTestCommands::resetPerf)))));
++    }
++
++    private static int serverMineAt(
++        CommandContext<ServerCommandSource> ctx, int chunkX, int chunkZ, String block, int count) {
++        ServerCommandSource source = ctx.getSource();
++        ServerWorld world = source.getWorld();
++        ChunkPos targetChunk = new ChunkPos(chunkX, chunkZ);
++
++        ServerSideMiningRunner runner = new ServerSideMiningRunner(world, targetChunk, block, count);
++        runner.start(null, TensionServerTick.getTickCounter());
++        var outcome = runner.poll(TensionServerTick.getTickCounter());
++
++        source.sendFeedback(() -> Text.literal(
++            "[UTD Server] SYNTHETIC_INTERVENTION mineat chunk=" + chunkX + "," + chunkZ
++                + " block=" + block + " mined=" + outcome.blocksMined
++                + " status=" + outcome.status), true);
++        return outcome.blocksMined;
+     }
+ 
+     private static int serverMine(
+@@ -71,4 +138,259 @@ public final class ServerConsoleTestCommands {
+ 
+         return 1;
+     }
++
++    /**
++     * Deposits a straight walked corridor into the production traversal ledger.
++     *
++     * <p>This exercises the persisted exposure → interpretation → GrassWearActuator →
++     * block-mutation half of the movement pathway. It does not emit Fabric movement events;
++     * a genuine player is still required to prove the capture half.
++     */
++    private static int serverWalk(CommandContext<ServerCommandSource> ctx, int passes, int length) {
++        ServerCommandSource source = ctx.getSource();
++        ServerWorld world = source.getWorld();
++        BlockPos origin = BlockPos.ofFloored(source.getPosition());
++        ChunkTensionData data = ChunkTensionData.getServerState(world);
++
++        final double step = 0.5;
++        Map<ChunkPos, Double> deposited = new LinkedHashMap<>();
++        for (int pass = 0; pass < passes; pass++) {
++            for (int direction = 1; direction >= -1; direction -= 2) {
++                for (double travelled = 0.0; travelled <= length; travelled += step) {
++                    ChunkPos chunk = new ChunkPos(BlockPos.ofFloored(
++                        origin.getX() + direction * travelled, origin.getY(), origin.getZ()));
++                    data.addTraversalExposure(chunk, direction * step, 0.0);
++                    deposited.merge(chunk, step, Double::sum);
++                }
++            }
++        }
++
++        source.sendFeedback(() -> Text.literal(
++            "[UTD Server] SYNTHETIC_INTERVENTION walk: passes=" + passes + " length=" + length
++                + " axis=+X/-X origin=" + origin.toShortString()), true);
++        for (Map.Entry<ChunkPos, Double> entry : deposited.entrySet()) {
++            double exposure = data.getTraversalExposure(entry.getKey());
++            ChunkInterpretation interpretation = InterpretationService.get(world, entry.getKey());
++            double corridor = interpretation == null ? 0.0 : interpretation.semantics.corridorStrength;
++            double road = interpretation == null ? 0.0 : interpretation.semantics.roadFormationTendency;
++            boolean eligible = com.utdmod.field.GrassWearActuator.isPathEligible(
++                corridor, road, null, exposure);
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD Server] chunk=%d,%d deposited=%.2f exposure=%.2f corridor=%.3e road=%.6f eligible=%s",
++                entry.getKey().x, entry.getKey().z, entry.getValue(), exposure, corridor, road, eligible)), true);
++        }
++        source.sendFeedback(() -> Text.literal(
++            "[UTD Server] Ledger injected; GrassWearActuator runs on the next integration step"), true);
++        return deposited.size();
++    }
++
++    private static int printRegions(CommandContext<ServerCommandSource> ctx) {
++        ServerCommandSource source = ctx.getSource();
++        Map<Integer, RegionEcologyManager.EcologySnapshot> ecology =
++            RegionEcologyManager.snapshotForPersistence();
++        int count = 0;
++        for (Region region : RegionManager.getRegions()) {
++            RegionEcologyManager.EcologySnapshot snap = ecology.get(region.getIdentityId());
++            RegionHistory history = snap == null ? new RegionHistory() : snap.history();
++            final int stress = snap == null ? 0 : snap.stress();
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD-REGION] ephemeralId=%d identity=%d world=%s chunks=%d age=%d maturity=%.4f state=%s"
++                    + " trees=%d mined=%d fires=%d structures=%d animals=%d crops=%d stress=%d",
++                region.getId(), region.getIdentityId(), region.getWorldKey().getValue(),
++                region.getChunkCount(), region.getAge(), region.getMaturity(), region.getState().name(),
++                history.getTreesCut(), history.getBlocksMined(), history.getFiresStarted(),
++                history.getStructuresBuilt(), history.getAnimalsKilled(), history.getCropsHarvested(),
++                stress)), true);
++            count++;
++        }
++        final int total = count;
++        source.sendFeedback(() -> Text.literal("[UTD-REGION] total=" + total), true);
++        return count;
++    }
++
++    /**
++     * Read-only persistent-membership dump. {@code regions} reports counts; lifecycle and
++     * persistence validation also need the exact chunk set so two regions cannot be confused.
++     */
++    private static int printRegionInfo(CommandContext<ServerCommandSource> ctx) {
++        ServerCommandSource source = ctx.getSource();
++        int count = 0;
++        for (Region region : RegionManager.getRegions()) {
++            StringBuilder members = new StringBuilder();
++            region.getChunks().stream()
++                .sorted(Comparator.comparingInt((ChunkPos p) -> p.x).thenComparingInt(p -> p.z))
++                .forEach(p -> {
++                    if (members.length() > 0) members.append(' ');
++                    members.append(p.x).append(',').append(p.z);
++                });
++            final String membersText = members.toString();
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD-REGION-INFO] identity=%d world=%s chunks=%d age=%d maturity=%.4f"
++                    + " state=%s centroid=%.2f,%.2f members=%s",
++                region.getIdentityId(), region.getWorldKey().getValue(),
++                region.getChunkCount(), region.getAge(), region.getMaturity(),
++                region.getState().name(), region.getCentroidX(), region.getCentroidZ(),
++                membersText)), true);
++            count++;
++        }
++        final int total = count;
++        source.sendFeedback(() -> Text.literal("[UTD-REGION-INFO] total=" + total), true);
++        return count;
++    }
++
++    private static int printPerf(CommandContext<ServerCommandSource> ctx) {
++        ServerCommandSource source = ctx.getSource();
++        var tick = com.utdmod.diag.TickTimeProfiler.snapshot();
++        source.sendFeedback(() -> Text.literal("[UTD-PERF] " + tick.toLine()), false);
++        source.sendFeedback(() -> Text.literal("[UTD-PERF] "
++            + com.utdmod.field.ResourceRegenerationActuator.ACTUATE_TIMING.snapshot().toLine()), false);
++        source.sendFeedback(() -> Text.literal("[UTD-PERF] "
++            + com.utdmod.field.ResourceRegenerationActuator.ORE_TIMING.snapshot().toLine()), false);
++        source.sendFeedback(() -> Text.literal("[UTD-PERF] "
++            + com.utdmod.field.ResourceRegenerationActuator.CROP_TIMING.snapshot().toLine()), false);
++        source.sendFeedback(() -> Text.literal("[UTD-PERF] "
++            + com.utdmod.field.ResourceRegenerationActuator.SURFACE_TIMING.snapshot().toLine()), false);
++        return 1;
++    }
++
++    private static int resetPerf(CommandContext<ServerCommandSource> ctx) {
++        com.utdmod.diag.TickTimeProfiler.reportAndMaybeReset(true);
++        com.utdmod.field.ResourceRegenerationActuator.ACTUATE_TIMING.reset();
++        com.utdmod.field.ResourceRegenerationActuator.ORE_TIMING.reset();
++        com.utdmod.field.ResourceRegenerationActuator.CROP_TIMING.reset();
++        com.utdmod.field.ResourceRegenerationActuator.SURFACE_TIMING.reset();
++        ctx.getSource().sendFeedback(() -> Text.literal("[UTD-PERF] reset complete"), false);
++        return 1;
++    }
++
++    private static int printEcologyRuntime(CommandContext<ServerCommandSource> ctx) {
++        ServerCommandSource source = ctx.getSource();
++        Map<String, Object> snapshot = RegionEcologyManager.runtimeSnapshot();
++        StringBuilder line = new StringBuilder("[UTD-ECOLOGY]");
++        for (Map.Entry<String, Object> entry : snapshot.entrySet()) {
++            line.append(' ').append(entry.getKey()).append('=').append(entry.getValue());
++        }
++        source.sendFeedback(() -> Text.literal(line.toString()), false);
++
++        for (Region region : RegionManager.getRegions()) {
++            int identity = region.getIdentityId();
++            var succession = RegionEcologyManager.successionState(identity);
++            var history = RegionEcologyManager.historyState(identity);
++            var breakdown = RegionEcologyManager.lastBreakdown(identity);
++            String successionText = succession == null
++                ? "none"
++                : String.format("stage=%s degradation=%.4f ground=%.4f vegetation=%.4f"
++                        + " regeneration=%.4f stability=%.4f lastTick=%d",
++                    succession.stage(), succession.degradationProgress(),
++                    succession.groundDisturbance(), succession.vegetationCondition(),
++                    succession.regenerationPotential(), succession.ecologicalStability(),
++                    succession.lastSuccessionUpdate());
++            String historyText = history == null
++                ? "none"
++                : String.format("trees=%d mined=%d fire=%d built=%d killed=%d crops=%d",
++                    history.getTreesCut(), history.getBlocksMined(), history.getFiresStarted(),
++                    history.getStructuresBuilt(), history.getAnimalsKilled(),
++                    history.getCropsHarvested());
++            String breakdownText = breakdown == null
++                ? "none"
++                : String.format("F=%.4f M=%.4f B=%.4f C=%.4f H=%.4f A=%.4f total=%.4f",
++                    breakdown.forestry(), breakdown.mining(), breakdown.fire(),
++                    breakdown.construction(), breakdown.hunting(), breakdown.farming(),
++                    breakdown.total());
++            Double disturbance = RegionEcologyManager.lastDisturbance(identity);
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD-ECOLOGY-REGION] identity=%d id=%d state=%s chunks=%d meanT=%.4f"
++                    + " maturity=%.4f age=%d stress=%d succession=%s history=%s"
++                    + " lastDisturbance=%s dominant=%s breakdown=%s",
++                identity, region.getId(), region.getState(), region.getChunkCount(),
++                region.getMeanTension(), region.getMaturity(), region.getAge(),
++                RegionEcologyManager.stressState(identity), successionText, historyText,
++                disturbance == null ? "none" : String.format("%.4f", disturbance),
++                RegionEcologyManager.lastDominant(identity), breakdownText)), false);
++        }
++        return 1;
++    }
++
++    private static int printChunkInfo(CommandContext<ServerCommandSource> ctx, int x, int z) {
++        ServerCommandSource source = ctx.getSource();
++        ServerWorld world = source.getWorld();
++        ChunkPos pos = new ChunkPos(x, z);
++        ChunkTensionData data = ChunkTensionData.getServerState(world);
++        ChunkInterpretation interpretation = InterpretationService.get(world, pos);
++        double corridor = interpretation == null ? 0.0 : interpretation.semantics.corridorStrength;
++        double road = interpretation == null ? 0.0 : interpretation.semantics.roadFormationTendency;
++        double exposure = data.getTraversalExposure(pos);
++        double axisX = data.getTraversalAxisX(pos);
++        double axisZ = data.getTraversalAxisZ(pos);
++        boolean eligible = com.utdmod.field.GrassWearActuator.isPathEligible(
++            corridor, road, null, exposure);
++        Region region = RegionManager.getRegionForChunk(world, pos);
++        source.sendFeedback(() -> Text.literal(String.format(
++            "[UTD-CHUNK] chunk=%d,%d exposure=%.3f axisX=%.3f axisZ=%.3f corridor=%.3e road=%.6f"
++                + " traversalThreshold=%.1f eligible=%s regionIdentity=%s",
++            x, z, exposure, axisX, axisZ, corridor, road,
++            com.utdmod.field.GrassWearActuator.TRAVERSAL_WEAR_THRESHOLD, eligible,
++            region == null ? "none" : String.valueOf(region.getIdentityId()))), true);
++
++        // Substrate field: missing state is reported as absent, never as zero.
++        SubstrateState substrate = data.getSubstrateState(pos);
++        if (substrate == null) {
++            source.sendFeedback(() -> Text.literal(
++                "[UTD-CHUNK-FIELD] absent (no substrate state for this chunk)"), false);
++        } else {
++            double t = com.utdmod.tension.SubstrateObservationModel.computeLocalTension(substrate);
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD-CHUNK-FIELD] A=%.6f M=%.6f D=%.6f B=%.6f S=%.6f T=%.6f",
++                substrate.getActivation(), substrate.getMemory(), substrate.getFieldDepth(),
++                substrate.getBaseline(), substrate.getStructuralResistance(), t)), false);
++        }
++
++        // Spatial road-wear ledger: per-cell stage, exposure/wear and sampler cursor (D2 proof).
++        SpatialTrafficLedger ledger = data.getSpatialTraffic(pos);
++        if (ledger == null) {
++            source.sendFeedback(() -> Text.literal(
++                "[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)"), false);
++        } else {
++            StringBuilder cells = new StringBuilder("[UTD-CHUNK-SPATIAL]");
++            for (int i = 0; i < SpatialTrafficLedger.CELLS; i++) {
++                double cellExposure = ledger.getExposure(i);
++                double wear = ledger.getDurableWear(i);
++                double effective = com.utdmod.field.RoadWearModel.effectiveValue(ledger, i);
++                var stage = com.utdmod.field.RoadWearModel.stageFor(effective);
++                cells.append(' ').append(i).append('=')
++                    .append(stage).append(':')
++                    .append(String.format("%.3f/%.3f", cellExposure, wear)).append(':')
++                    .append(ledger.getSampleCursor(i));
++            }
++            source.sendFeedback(() -> Text.literal(cells.toString()), false);
++        }
++
++        if (region != null) {
++            int identity = region.getIdentityId();
++            var succession = RegionEcologyManager.successionState(identity);
++            var breakdown = RegionEcologyManager.lastBreakdown(identity);
++            String successionText = succession == null
++                ? "none"
++                : String.format("stage=%s degradation=%.4f ground=%.4f vegetation=%.4f"
++                        + " regeneration=%.4f stability=%.4f",
++                    succession.stage(), succession.degradationProgress(),
++                    succession.groundDisturbance(), succession.vegetationCondition(),
++                    succession.regenerationPotential(), succession.ecologicalStability());
++            String breakdownText = breakdown == null
++                ? "none"
++                : String.format("F=%.4f M=%.4f B=%.4f C=%.4f H=%.4f A=%.4f",
++                    breakdown.forestry(), breakdown.mining(), breakdown.fire(),
++                    breakdown.construction(), breakdown.hunting(), breakdown.farming());
++            source.sendFeedback(() -> Text.literal(String.format(
++                "[UTD-CHUNK-ECO] identity=%d state=%s stress=%d succession=%s"
++                    + " localUpdates=%d regionalUpdates=%d blocksApplied=%d"
++                    + " dominant=%s breakdown=%s",
++                identity, region.getState(), RegionEcologyManager.stressState(identity),
++                successionText, RegionEcologyManager.getLocalSuccessionUpdates(),
++                RegionEcologyManager.getRegionalSuccessionUpdates(),
++                RegionEcologyManager.getBlocksApplied(),
++                RegionEcologyManager.lastDominant(identity), breakdownText)), false);
++        }
++        return 1;
++    }
+ }
+diff --git a/src/main/java/com/utdmod/core/Region.java b/src/main/java/com/utdmod/core/Region.java
+index 5ec29b0..7470f32 100644
+--- a/src/main/java/com/utdmod/core/Region.java
++++ b/src/main/java/com/utdmod/core/Region.java
+@@ -16,6 +16,16 @@ import java.util.Set;
+  */
+ public final class Region {
+     private final int id;
++    /**
++     * Stable identity across refreshes, independent of the ephemeral {@link #id}.
++     *
++     * <p>{@code id} is the telemetry/parity identifier and is reassigned 1..N on every refresh.
++     * {@code identityId} is inherited from the best-overlap predecessor region (or allocated
++     * fresh for a genuinely new component), so lifecycle, ecology history and player-entry
++     * tracking survive a refresh even when the 1..N ids shift. It is additive: the legacy
++     * {@code id} contract is unchanged.
++     */
++    private final int identityId;
+     private final RegistryKey<World> worldKey;
+     private final Set<ChunkPos> chunks;
+     private final int chunkCount;
+@@ -70,8 +80,36 @@ public final class Region {
+         int age,
+         long lastUpdatedTick,
+         double maturity
++    ) {
++        this(id, id, worldKey, chunks, meanTension, maxTension, varianceTension, activeFraction,
++            meanDepth, meanMemory, meanActivation, maxActivation, fracturedChunks, decoupledChunks,
++            stormChunks, centroidX, centroidZ, age, lastUpdatedTick, maturity);
++    }
++
++    public Region(
++        int id,
++        int identityId,
++        RegistryKey<World> worldKey,
++        Set<ChunkPos> chunks,
++        double meanTension,
++        double maxTension,
++        double varianceTension,
++        double activeFraction,
++        double meanDepth,
++        double meanMemory,
++        double meanActivation,
++        double maxActivation,
++        int fracturedChunks,
++        int decoupledChunks,
++        int stormChunks,
++        double centroidX,
++        double centroidZ,
++        int age,
++        long lastUpdatedTick,
++        double maturity
+     ) {
+         this.id = id;
++        this.identityId = identityId;
+         this.worldKey = worldKey;
+         this.chunks = Collections.unmodifiableSet(new HashSet<>(chunks));
+         this.chunkCount = this.chunks.size();
+@@ -95,10 +133,38 @@ public final class Region {
+     }
+ 
+     public int getId() { return id; }
++    /** Stable cross-refresh identity; see {@link #identityId}. */
++    public int getIdentityId() { return identityId; }
+     public RegistryKey<World> getWorldKey() { return worldKey; }
+     public Set<ChunkPos> getChunks() { return chunks; }
+     public int getChunkCount() { return chunkCount; }
+ 
++    /**
++     * Copy of this region with extra chunk membership, used when a live identity absorbs loaded
++     * dormant members during restoration.
++     *
++     * <p>Derived statistics are deliberately preserved from the active component rather than
++     * recomputed: the added members are by definition below the formation threshold, and missing
++     * or inactive substrate must not be folded in as zeros. Membership and identity are what the
++     * restoration pass needs to keep continuous; the next active refresh re-derives statistics
++     * from whichever chunks are actually active.
++     */
++    public Region withAdditionalChunks(Set<ChunkPos> extra) {
++        if (extra == null || extra.isEmpty()) {
++            return this;
++        }
++        Set<ChunkPos> merged = new HashSet<>(chunks);
++        merged.addAll(extra);
++        if (merged.size() == chunks.size()) {
++            return this;
++        }
++        return new Region(id, identityId, worldKey, merged,
++            meanTension, maxTension, varianceTension, activeFraction,
++            meanDepth, meanMemory, meanActivation, maxActivation,
++            fracturedChunks, decoupledChunks, stormChunks,
++            centroidX, centroidZ, age, lastUpdatedTick, maturity);
++    }
++
+     /** Mean derived tension T = F(A,M,D,C,R) over all region chunks. */
+     public double getMeanTension() { return meanTension; }
+     /** Peak derived tension over all region chunks. */
+diff --git a/src/main/java/com/utdmod/core/RegionManager.java b/src/main/java/com/utdmod/core/RegionManager.java
+index 12a9e16..80e00b6 100644
+--- a/src/main/java/com/utdmod/core/RegionManager.java
++++ b/src/main/java/com/utdmod/core/RegionManager.java
+@@ -4,6 +4,7 @@ import com.utdmod.tension.ChunkTensionData;
+ import com.utdmod.tension.SubstrateObservationModel;
+ import com.utdmod.tension.SubstrateState;
+ import com.utdmod.tension.TensionThresholds;
++import com.utdmod.ecology.RegionEcologyManager;
+ import net.minecraft.registry.RegistryKey;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.world.ServerWorld;
+@@ -13,6 +14,7 @@ import net.minecraft.world.World;
+ import java.util.ArrayDeque;
+ import java.util.ArrayList;
+ import java.util.Collections;
++import java.util.Comparator;
+ import java.util.Deque;
+ import java.util.HashMap;
+ import java.util.HashSet;
+@@ -20,6 +22,9 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Set;
++import java.util.function.Function;
++import java.util.function.IntSupplier;
++import java.util.function.Predicate;
+ 
+ /**
+  * Builds and exposes live region aggregates from substrate state.
+@@ -33,6 +38,46 @@ public final class RegionManager {
+     private static volatile List<Region> regions = List.of();
+     private static final Map<ChunkKey, Region> previousRegionByChunk = new HashMap<>();
+     private static final Map<Integer, Region> previousRegionsById = new HashMap<>();
++    /**
++     * Monotonic allocator for {@link Region#getIdentityId()}. Never reused, so a region
++     * identity cannot silently migrate from a destroyed component to an unrelated one.
++     * The ephemeral {@link Region#getId()} 1..N contract is intentionally untouched.
++     */
++    private static int nextIdentityId = 1;
++    /** Cumulative count of distinct region identities created this server session. */
++    private static int totalRegionsCreated = 0;
++
++    /** Server whose persisted regional state has already been hydrated into the static maps. */
++    private static MinecraftServer hydratedServer;
++    /**
++     * Identities that existed in the durable store when this server instance was hydrated.
++     *
++     * <p>Only these are eligible for dormant restoration. Identities created during the current
++     * session follow normal live-region lifecycle (including disappearance and split/merge
++     * retirement); restoring them on every refresh would resurrect identities that were
++     * deliberately retired and would duplicate split components. Across a restart, however, the
++     * hydrated set is exactly the persisted history that must survive substrate relaxation.
++     */
++    private static final Set<Integer> hydratedIdentities = new HashSet<>();
++    /** Last tick a periodic persistence capture ran; {@code -1} means never. */
++    private static long lastPersistTick = -1L;
++    /** ~30 s at 20 TPS between routine captures; graceful shutdown forces one. */
++    private static final long PERSIST_INTERVAL_TICKS = 600L;
++
++    /** Distinct region identities created since process start (cover-sheet "regions formed"). */
++    public static int getTotalRegionsCreated() {
++        return totalRegionsCreated;
++    }
++
++    /** Allocator seam for {@link RegionPersistentState}; never allocates. */
++    static int peekNextIdentityId() {
++        return nextIdentityId;
++    }
++
++    /** True once a server instance's persisted state has been hydrated this process. */
++    static boolean isHydrated() {
++        return hydratedServer != null;
++    }
+ 
+     private RegionManager() {}
+ 
+@@ -74,22 +119,184 @@ public final class RegionManager {
+         return null;
+     }
+ 
++    /**
++     * Result of matching one new region component against the previous refresh.
++     *
++     * @param identityId stable identity to assign
++     * @param age        inherited age (predecessor age + 1) or 1 for a fresh identity
++     * @param maturity   inherited maturity or 0 for a fresh identity
++     * @param inherited  true when the identity came from a predecessor
++     */
++    record IdentityAssignment(int identityId, int age, double maturity, boolean inherited) {}
++
++    /**
++     * Deterministically assign an identity to one new region component.
++     *
++     * <p>Rules:
++     * <ul>
++     *   <li>Choose the predecessor with the strongest chunk overlap.</li>
++     *   <li>Equal overlaps are broken by the lower predecessor {@code identityId}, then the
++     *       lower ephemeral {@code id}. Both are unique among live regions, so the tie-break is
++     *       total and independent of map iteration order.</li>
++     *   <li>A predecessor identity may be claimed at most once per refresh. If the strongest
++     *       predecessor is already claimed, the next strongest unclaimed predecessor is used;
++     *       if none remains, the component receives a fresh identity.</li>
++     *   <li>Fresh identities come from a monotonic allocator and are never reused.</li>
++     * </ul>
++     *
++     * <p>The caller must invoke this once per component in a deterministic component order (see
++     * {@link #refresh}); the production refresh sorts world and seed iteration so a split's
++     * canonical component (lowest x, then z) inherits.
++     *
++     * <p>Package-private and pure so the identity lifecycle can be exhaustively tested without a
++     * live Minecraft server.
++     */
++    static IdentityAssignment assignIdentity(
++            Set<ChunkPos> regionChunks,
++            Function<ChunkPos, Region> predecessorLookup,
++            Set<Integer> claimedIdentities,
++            IntSupplier allocator) {
++        Map<Region, Integer> overlapCounts = new HashMap<>();
++        for (ChunkPos chunk : regionChunks) {
++            Region candidate = predecessorLookup.apply(chunk);
++            if (candidate != null) {
++                overlapCounts.merge(candidate, 1, Integer::sum);
++            }
++        }
++
++        List<Map.Entry<Region, Integer>> candidates = new ArrayList<>(overlapCounts.entrySet());
++        candidates.sort((a, b) -> {
++            int byOverlap = Integer.compare(b.getValue(), a.getValue());
++            if (byOverlap != 0) return byOverlap;
++            int byIdentity = Integer.compare(a.getKey().getIdentityId(), b.getKey().getIdentityId());
++            if (byIdentity != 0) return byIdentity;
++            return Integer.compare(a.getKey().getId(), b.getKey().getId());
++        });
++
++        for (Map.Entry<Region, Integer> entry : candidates) {
++            Region candidate = entry.getKey();
++            if (claimedIdentities.add(candidate.getIdentityId())) {
++                return new IdentityAssignment(
++                    candidate.getIdentityId(),
++                    candidate.getAge() + 1,
++                    candidate.getMaturity(),
++                    true);
++            }
++        }
++
++        int fresh = allocator.getAsInt();
++        claimedIdentities.add(fresh);
++        return new IdentityAssignment(fresh, 1, 0.0, false);
++    }
++
++    /**
++     * Whether an identity present in `nextRegions` with no live predecessor is nevertheless a
++     * continuation of persisted state rather than a newly created region (D5).
++     *
++     * <p>Both materialisation paths count: identities rehydrated by the dormant-restoration pass
++     * ({@code restored}) and identities inherited from the durable store by ordinary threshold
++     * discovery ({@code hydrated}). Identity ids are never reused, so a hydrated id can only ever
++     * denote its own continuation. Package-private and pure so the lifecycle rule is testable
++     * without a live server.
++     */
++    static boolean isRestoredContinuation(int identityId, Set<Integer> restored,
++                                          Set<Integer> hydrated) {
++        if (restored != null && restored.contains(identityId)) {
++            return true;
++        }
++        return hydrated != null && hydrated.contains(identityId);
++    }
++
++    /**
++     * Hydrate persisted identity/ecology state once per server instance.
++     *
++     * <p>The hydration source is {@link RegionPersistentState}, which stores stable identity,
++     * age, maturity, membership and ecology history. Reconstructed predecessors are placed in
++     * {@link #previousRegionByChunk} so the first refresh after a restart inherits identity and
++     * age exactly as a same-session refresh would. Without this, every reload restarted every
++     * region at age 1 (Phase 8 restart defect).
++     */
++    static void ensureHydrated(MinecraftServer server) {
++        if (hydratedServer == server) return;
++        hydratedServer = server;
++        regions = List.of();
++        previousRegionByChunk.clear();
++        previousRegionsById.clear();
++        nextIdentityId = 1;
++        totalRegionsCreated = 0;
++        lastPersistTick = -1L;
++        hydratedIdentities.clear();
++        RegionEcologyManager.resetTransientCaches();
++
++        RegionPersistentState state = RegionPersistentState.getServerState(server);
++        if (state == null) {
++            // Reference/headless server adapter without durable regional storage: behave exactly
++            // as the pre-persistence implementation (fresh in-memory identity per process).
++            return;
++        }
++        nextIdentityId = state.getNextIdentityId();
++        totalRegionsCreated = state.getTotalRegionsCreated();
++        int syntheticId = 1;
++        for (RegionPersistentState.RegionRecord record : state.getRecords()) {
++            hydratedIdentities.add(record.getIdentityId());
++            // Only identity, chunks, age and maturity matter for inheritance. Derived field
++            // statistics are intentionally zero: the live substrate is the source of truth and
++            // is re-derived on the first refresh.
++            Region restored = new Region(
++                syntheticId++, record.getIdentityId(), record.getWorldKey(), record.getChunks(),
++                0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0, 0, 0, 0.0, 0.0,
++                record.getAge(), 0L, record.getMaturity());
++            previousRegionsById.put(restored.getId(), restored);
++            for (ChunkPos chunk : record.getChunks()) {
++                previousRegionByChunk.put(new ChunkKey(record.getWorldKey(), chunk), restored);
++            }
++            RegionEcologyManager.restoreFromPersistence(record);
++        }
++        // Restore chunk-local ecological units. Keyed by world + chunk, so they are place-based
++        // and independent of the region identity restored above.
++        for (RegionPersistentState.LocalUnitRecord unit : state.getLocalUnits()) {
++            RegionEcologyManager.restoreLocalFromPersistence(
++                unit.getWorldKey(), unit.getX(), unit.getZ(), unit.getState());
++        }
++    }
++
++    /** Force a persistence capture now (used by SERVER_STOPPING). */
++    public static void persistNow(MinecraftServer server) {
++        if (server == null) return;
++        RegionPersistentState.persist(server);
++        lastPersistTick = -1L;
++    }
++
+     public static void refresh(MinecraftServer server, long tick) {
++        ensureHydrated(server);
+         List<Region> nextRegions = new ArrayList<>();
+         Map<ChunkKey, Region> nextRegionByChunk = new HashMap<>();
++        // One predecessor identity may be inherited by at most one new region per refresh.
++        Set<Integer> claimedIdentities = new HashSet<>();
+         int nextId = 1;
+ 
++        // Deterministic world order keeps identity allocation reproducible across runs.
++        List<ServerWorld> worlds = new ArrayList<>();
+         for (ServerWorld world : server.getWorlds()) {
++            worlds.add(world);
++        }
++        worlds.sort(Comparator.comparing(w -> w.getRegistryKey().getValue().toString()));
++        for (ServerWorld world : worlds) {
+             ChunkTensionData chunkData = ChunkTensionData.getServerState(world);
+             Map<ChunkPos, SubstrateState> substrateView = chunkData.getSubstrateStatesView();
+ 
+-            // Build active-chunk map: T(x) > threshold, chunk loaded
++            // Build active-chunk map: T(x) > formation threshold, chunk loaded.
++            // Uses CHUNK_REGION_FORMATION_THRESHOLD (0.02) rather than CHUNK_STRAINED_THRESHOLD
++            // (0.35) so regions can form from any meaningful substrate activity (forestry,
++            // movement, moderate mining). Region STATE is still classified by Region.getState()
++            // which applies the full STRAINED/FRACTURED thresholds — lowering this entry
++            // condition only makes regions form; it does not lower the ecology action bar.
+             Map<ChunkPos, Double> activeChunks = new HashMap<>();
+             for (Map.Entry<ChunkPos, SubstrateState> entry : substrateView.entrySet()) {
+                 ChunkPos pos = entry.getKey();
+                 if (!world.isChunkLoaded(pos.x, pos.z)) continue;
+                 double t = SubstrateObservationModel.computeLocalTension(entry.getValue());
+-                if (t > TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
++                if (t > TensionThresholds.CHUNK_REGION_FORMATION_THRESHOLD) {
+                     activeChunks.put(pos, t);
+                 }
+             }
+@@ -99,7 +306,13 @@ public final class RegionManager {
+             Set<ChunkPos> visited = new HashSet<>();
+             Deque<ChunkPos> queue = new ArrayDeque<>();
+ 
+-            for (ChunkPos seed : activeChunks.keySet()) {
++            // Sorted seeds make component discovery (and therefore identity claiming for
++            // equal-overlap splits) deterministic. HashMap iteration order is not part of the
++            // contract.
++            List<ChunkPos> seeds = new ArrayList<>(activeChunks.keySet());
++            seeds.sort(Comparator.comparingInt((ChunkPos p) -> p.x).thenComparingInt(p -> p.z));
++
++            for (ChunkPos seed : seeds) {
+                 if (!visited.add(seed)) continue;
+ 
+                 queue.clear();
+@@ -164,30 +377,22 @@ public final class RegionManager {
+                 double centroidX = n > 0 ? centroidSumX / n : 0.0;
+                 double centroidZ = n > 0 ? centroidSumZ / n : 0.0;
+ 
+-                // Inherit age and maturity from best-overlap predecessor
+-                Region previousRegion = null;
+-                int bestOverlap = 0;
+-                Map<Region, Integer> overlapCounts = new HashMap<>();
+-                for (ChunkPos chunk : regionChunks) {
+-                    Region candidate = previousRegionByChunk.get(new ChunkKey(world.getRegistryKey(), chunk));
+-                    if (candidate == null) continue;
+-                    int overlap = overlapCounts.getOrDefault(candidate, 0) + 1;
+-                    overlapCounts.put(candidate, overlap);
+-                    if (overlap > bestOverlap) {
+-                        bestOverlap = overlap;
+-                        previousRegion = candidate;
+-                    }
+-                }
+-
+-                int age = 1;
+-                double maturity = 0.0;
+-                if (previousRegion != null) {
+-                    age = previousRegion.getAge() + 1;
+-                    maturity = previousRegion.getMaturity();
++                // Deterministic, non-aliasing identity inheritance. See assignIdentity().
++                IdentityAssignment assignment = assignIdentity(
++                    regionChunks,
++                    chunk -> previousRegionByChunk.get(new ChunkKey(world.getRegistryKey(), chunk)),
++                    claimedIdentities,
++                    () -> nextIdentityId++);
++                int age = assignment.age();
++                double maturity = assignment.maturity();
++                int identityId = assignment.identityId();
++                if (!assignment.inherited()) {
++                    totalRegionsCreated++;
+                 }
+ 
+                 Region region = new Region(
+                     nextId++,
++                    identityId,
+                     world.getRegistryKey(),
+                     regionChunks,
+                     mean, tensionMax, variance, activeFraction,
+@@ -205,38 +410,287 @@ public final class RegionManager {
+             }
+         }
+ 
+-        // Lifecycle events
++        // Dormant-region restoration (D5). Region discovery above only builds components from
++        // chunks whose derived tension exceeds the formation threshold, so a persisted region
++        // whose substrate has relaxed below that threshold silently disappears after a restart.
++        // Restore such identities from the durable store so ecological continuity survives.
++        Set<Integer> restoredIdentities = new HashSet<>();
++        nextId = restorePersistedRegions(
++            server, worlds, tick, nextId, nextRegions, nextRegionByChunk, claimedIdentities,
++            restoredIdentities);
++
++        // Lifecycle events — keyed by stable identity, not the ephemeral 1..N id.
++        // Using the ephemeral id would emit a spurious CREATED/DESTROYED pair on every
++        // refresh whenever traversal order shifted the 1..N numbering.
+         List<Region> previousRegions = new ArrayList<>(regions);
+-        Map<Integer, Region> previousRegionsByIdSnapshot = new HashMap<>(previousRegionsById);
++        Map<Integer, Region> previousByIdentity = new HashMap<>();
++        for (Region prev : previousRegions) {
++            previousByIdentity.put(prev.getIdentityId(), prev);
++        }
+         previousRegionsById.clear();
+         for (Region region : nextRegions) {
+             previousRegionsById.put(region.getId(), region);
+         }
+ 
+         for (Region prev : previousRegions) {
+-            boolean stillPresent = nextRegions.stream().anyMatch(r -> r.getId() == prev.getId());
++            boolean stillPresent = nextRegions.stream()
++                .anyMatch(r -> r.getIdentityId() == prev.getIdentityId());
+             if (stillPresent) continue;
+             Region mergedInto = nextRegions.stream()
+                 .filter(r -> r.getChunks().containsAll(prev.getChunks()))
+                 .findFirst().orElse(null);
+             if (mergedInto != null) {
+-                com.utdmod.diag.DiagnosticLogs.regionMerged(prev.getId(), mergedInto.getId());
++                com.utdmod.diag.DiagnosticLogs.regionMerged(prev.getIdentityId(), mergedInto.getIdentityId());
++                com.utdmod.api.UTDEnvironmentApi.notifyRegionChange(
++                    new com.utdmod.api.UTDEnvironmentApi.RegionChange(
++                        com.utdmod.api.UTDEnvironmentApi.RegionChangeType.MERGED,
++                        prev.getIdentityId(), prev.getWorldKey().getValue().toString(),
++                        prev.getState().name(), mergedInto.getState().name(), prev.getAge(),
++                        prev.getChunkCount(), mergedInto.getIdentityId()));
+             } else {
+-                com.utdmod.diag.DiagnosticLogs.regionDestroyed(prev.getId(), prev.getChunkCount());
++                com.utdmod.diag.DiagnosticLogs.regionDestroyed(prev.getIdentityId(), prev.getChunkCount());
++                com.utdmod.api.UTDEnvironmentApi.notifyRegionChange(
++                    new com.utdmod.api.UTDEnvironmentApi.RegionChange(
++                        com.utdmod.api.UTDEnvironmentApi.RegionChangeType.DESTROYED,
++                        prev.getIdentityId(), prev.getWorldKey().getValue().toString(),
++                        prev.getState().name(), "NONE", prev.getAge(),
++                        prev.getChunkCount(), 0));
+             }
+         }
+ 
+         for (Region region : nextRegions) {
+-            Region prev = previousRegionsByIdSnapshot.get(region.getId());
++            Region prev = previousByIdentity.get(region.getIdentityId());
+             if (prev == null) {
+-                com.utdmod.diag.DiagnosticLogs.regionCreated(region.getId(), region.getChunkCount(), region.getState().name());
++                if (isRestoredContinuation(region.getIdentityId(), restoredIdentities,
++                        hydratedIdentities)) {
++                    // An identity that already existed in the durable store is a continuation,
++                    // not a new region — whether it was materialised by dormant restoration or
++                    // by ordinary threshold discovery. Emitting CREATED here would report a
++                    // fresh region for the same persisted identity on every restart.
++                    continue;
++                }
++                com.utdmod.diag.DiagnosticLogs.regionCreated(region.getIdentityId(), region.getChunkCount(), region.getState().name());
++                com.utdmod.api.UTDEnvironmentApi.notifyRegionChange(
++                    new com.utdmod.api.UTDEnvironmentApi.RegionChange(
++                        com.utdmod.api.UTDEnvironmentApi.RegionChangeType.CREATED,
++                        region.getIdentityId(), region.getWorldKey().getValue().toString(),
++                        "NONE", region.getState().name(), region.getAge(),
++                        region.getChunkCount(), 0));
+             } else if (!prev.getState().equals(region.getState())) {
+-                com.utdmod.diag.DiagnosticLogs.regionStateChanged(region.getId(), prev.getState().name(), region.getState().name());
++                com.utdmod.diag.DiagnosticLogs.regionStateChanged(region.getIdentityId(), prev.getState().name(), region.getState().name());
++                com.utdmod.api.UTDEnvironmentApi.notifyRegionChange(
++                    new com.utdmod.api.UTDEnvironmentApi.RegionChange(
++                        com.utdmod.api.UTDEnvironmentApi.RegionChangeType.STATE_CHANGED,
++                        region.getIdentityId(), region.getWorldKey().getValue().toString(),
++                        prev.getState().name(), region.getState().name(), region.getAge(),
++                        region.getChunkCount(), 0));
+             }
+         }
+ 
+         regions = Collections.unmodifiableList(nextRegions);
+         previousRegionByChunk.clear();
+         previousRegionByChunk.putAll(nextRegionByChunk);
++
++        // Routine durability capture. Throttled: rebuilding NBT every refresh (1 Hz) would be
++        // needless churn; 30 s bounds the loss window while a graceful stop captures the exact
++        // final state in SERVER_STOPPING.
++        if (lastPersistTick < 0 || tick - lastPersistTick >= PERSIST_INTERVAL_TICKS) {
++            RegionPersistentState.persist(server);
++            lastPersistTick = tick;
++        }
++    }
++
++    /**
++     * Chunks of a persisted record that are eligible for restoration: loaded in this process and
++     * not already owned by an active or previously restored region.
++     *
++     * <p>Pure membership decision (no world access), so the no-duplicate/no-overlap rule is
++     * unit-testable. Unloaded chunks are excluded rather than materialised, and owned chunks are
++     * excluded rather than fought over.
++     */
++    static Set<ChunkPos> restorableChunks(Set<ChunkPos> recordChunks,
++                                          Predicate<ChunkPos> loaded,
++                                          Predicate<ChunkPos> owned) {
++        Set<ChunkPos> free = new HashSet<>();
++        if (recordChunks == null || loaded == null || owned == null) {
++            return free;
++        }
++        for (ChunkPos chunk : recordChunks) {
++            if (chunk != null && loaded.test(chunk) && !owned.test(chunk)) {
++                free.add(chunk);
++            }
++        }
++        return free;
++    }
++
++    /**
++     * Restore persisted region identities that active-component discovery did not reproduce.
++     *
++     * <p>Runs deterministically in identity order over the records that existed when this server
++     * instance was hydrated, after the per-world active pass. For each record whose world is
++     * loaded:
++     * <ul>
++     *   <li>only loaded, currently unowned member chunks are restored, so an identity never
++     *       duplicates an active region or overlaps another live region;</li>
++     *   <li>if the identity is already live, the free members are merged into that region instead
++     *       of creating a second region with the same identity;</li>
++     *   <li>otherwise a region is rebuilt from the free members, preserving identity, age and
++     *       maturity. Derived statistics use only substrate samples that are actually present —
++     *       absent chunks are excluded from means, never counted as zero;</li>
++     *   <li>only identities that were live at the last durable capture are eligible; a record
++     *       retired by a later merge/split is retained but never resurrected;</li>
++     *   <li>{@code totalRegionsCreated} is not incremented: this is continuity, not creation.</li>
++     * </ul>
++     *
++     * @return the next ephemeral region id
++     */
++    private static int restorePersistedRegions(MinecraftServer server, List<ServerWorld> worlds,
++                                               long tick, int nextId,
++                                               List<Region> nextRegions,
++                                               Map<ChunkKey, Region> nextRegionByChunk,
++                                               Set<Integer> claimedIdentities,
++                                               Set<Integer> restoredIdentities) {
++        RegionPersistentState state = RegionPersistentState.getServerState(server);
++        if (state == null) {
++            return nextId;
++        }
++        // Resolve worlds from the already-enumerated list rather than server.getWorld(key):
++        // reference/headless server adapters can supply getWorlds() without the internal worlds
++        // map that getWorld() dereferences.
++        Map<RegistryKey<World>, ServerWorld> loadedWorlds = new HashMap<>();
++        for (ServerWorld candidate : worlds) {
++            if (candidate != null) {
++                loadedWorlds.put(candidate.getRegistryKey(), candidate);
++            }
++        }
++        for (RegionPersistentState.RegionRecord record : state.getRecords()) {
++            if (!hydratedIdentities.contains(record.getIdentityId())) {
++                // Created during this session: normal lifecycle applies. Restoring it here would
++                // resurrect an identity that disappeared or was retired by a split/merge.
++                continue;
++            }
++            if (!record.isLive()) {
++                // The last capture did not see this identity live. That is a retired identity
++                // (merged/split away), not a dormant region lost by the discovery defect.
++                // Retention rules remain authoritative and it is not resurrected.
++                continue;
++            }
++            RegistryKey<World> worldKey = record.getWorldKey();
++            ServerWorld world = loadedWorlds.get(worldKey);
++            if (world == null) {
++                continue; // world not loaded in this process: nothing to restore into
++            }
++
++            Set<ChunkPos> free = restorableChunks(
++                record.getChunks(),
++                chunk -> world.isChunkLoaded(chunk.x, chunk.z),
++                chunk -> nextRegionByChunk.containsKey(new ChunkKey(worldKey, chunk)));
++            if (free.isEmpty()) {
++                continue;
++            }
++
++            Region live = null;
++            for (Region candidate : nextRegions) {
++                if (candidate.getIdentityId() == record.getIdentityId()) {
++                    live = candidate;
++                    break;
++                }
++            }
++            if (live != null) {
++                // Identity already live: absorb the loaded dormant members, never duplicate it.
++                int index = nextRegions.indexOf(live);
++                Region extended = live.withAdditionalChunks(free);
++                if (extended != live) {
++                    nextRegions.set(index, extended);
++                    for (ChunkPos chunk : free) {
++                        nextRegionByChunk.put(new ChunkKey(worldKey, chunk), extended);
++                    }
++                }
++                claimedIdentities.add(record.getIdentityId());
++                continue;
++            }
++            if (claimedIdentities.contains(record.getIdentityId())) {
++                // Claimed by an active component that this pass cannot locate: do not duplicate.
++                continue;
++            }
++
++            ChunkTensionData data = ChunkTensionData.getServerState(world);
++            Map<ChunkPos, SubstrateState> substrateView =
++                data == null ? Map.of() : data.getSubstrateStatesView();
++
++            double tensionSum = 0.0;
++            double tensionSumSq = 0.0;
++            double tensionMax = 0.0;
++            int tensionSamples = 0;
++            int activeCount = 0;
++            double depthSum = 0.0;
++            double memorySum = 0.0;
++            double activationSum = 0.0;
++            double activationMax = 0.0;
++            int fracturedCount = 0;
++            int decoupledCount = 0;
++            int stormCount = 0;
++            double centroidSumX = 0.0;
++            double centroidSumZ = 0.0;
++
++            List<ChunkPos> ordered = new ArrayList<>(free);
++            ordered.sort(Comparator.comparingInt((ChunkPos p) -> p.x).thenComparingInt(p -> p.z));
++            for (ChunkPos pos : ordered) {
++                centroidSumX += pos.x;
++                centroidSumZ += pos.z;
++
++                SubstrateState ss = substrateView.get(pos);
++                if (ss != null) {
++                    double t = SubstrateObservationModel.computeLocalTension(ss);
++                    tensionSum += t;
++                    tensionSumSq += t * t;
++                    if (t > tensionMax) tensionMax = t;
++                    if (t > SubstrateState.ACTIVE_TENSION_THRESHOLD) activeCount++;
++                    depthSum += ss.getFieldDepth();
++                    memorySum += ss.getMemory();
++                    double a = ss.getActivation();
++                    activationSum += a;
++                    if (a > activationMax) activationMax = a;
++                    tensionSamples++;
++                }
++                if (data != null) {
++                    ChunkTensionData.ChunkState chunkState = data.getChunkState(pos);
++                    if (chunkState == ChunkTensionData.ChunkState.FRACTURED) fracturedCount++;
++                    else if (chunkState == ChunkTensionData.ChunkState.DECOUPLED) decoupledCount++;
++                    if (data.isStormActive(pos)) stormCount++;
++                }
++            }
++
++            int n = free.size();
++            double mean = tensionSamples > 0 ? tensionSum / tensionSamples : 0.0;
++            double variance = tensionSamples > 1 ? (tensionSumSq / tensionSamples) - (mean * mean) : 0.0;
++            double activeFraction = tensionSamples > 0 ? (double) activeCount / tensionSamples : 0.0;
++            double meanDepth = tensionSamples > 0 ? depthSum / tensionSamples : 0.0;
++            double meanMemory = tensionSamples > 0 ? memorySum / tensionSamples : 0.0;
++            double meanActivation = tensionSamples > 0 ? activationSum / tensionSamples : 0.0;
++            double centroidX = n > 0 ? centroidSumX / n : 0.0;
++            double centroidZ = n > 0 ? centroidSumZ / n : 0.0;
++
++            Region restored = new Region(
++                nextId++,
++                record.getIdentityId(),
++                worldKey,
++                free,
++                mean, tensionMax, variance, activeFraction,
++                meanDepth, meanMemory, meanActivation, activationMax,
++                fracturedCount, decoupledCount, stormCount,
++                centroidX, centroidZ,
++                record.getAge(), tick, record.getMaturity()
++            );
++            // Deliberately no updateMaturity(): restoration must preserve persisted age/maturity
++            // instead of re-aging the identity on every server start.
++            nextRegions.add(restored);
++            restoredIdentities.add(record.getIdentityId());
++            claimedIdentities.add(record.getIdentityId());
++            for (ChunkPos chunk : free) {
++                nextRegionByChunk.put(new ChunkKey(worldKey, chunk), restored);
++            }
++        }
++        return nextId;
+     }
+ }
+diff --git a/src/main/java/com/utdmod/ecology/RegionEcologyManager.java b/src/main/java/com/utdmod/ecology/RegionEcologyManager.java
+index 23bb0f7..fbaf4b4 100644
+--- a/src/main/java/com/utdmod/ecology/RegionEcologyManager.java
++++ b/src/main/java/com/utdmod/ecology/RegionEcologyManager.java
+@@ -4,19 +4,28 @@ import com.utdmod.core.Region;
+ import com.utdmod.core.RegionManager;
+ import com.utdmod.core.RegionState;
+ import com.utdmod.core.TensionServerTick;
++import com.utdmod.core.TerrainMutationSafety;
+ import com.utdmod.diag.DiagnosticLogs;
++import com.utdmod.interpretation.SpatialBehaviorHelper;
++import com.utdmod.tension.TensionThresholds;
+ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
++import net.minecraft.block.Block;
+ import net.minecraft.block.Blocks;
+ import net.minecraft.block.BlockState;
++import net.minecraft.registry.RegistryKey;
+ import net.minecraft.server.MinecraftServer;
+ import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.util.math.BlockPos;
+ import net.minecraft.util.math.ChunkPos;
++import net.minecraft.world.World;
+ 
+ import java.util.ArrayList;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
++import java.util.function.Consumer;
+ 
+ /**
+  * Lightweight visual ecological succession driven by region state.
+@@ -28,26 +37,647 @@ public final class RegionEcologyManager {
+     private static final int BLOCKS_PER_CHUNK = 2;
+     private static final int MAX_STRESS = 20;
+ 
++    /**
++     * Minimum consecutive low-tension region steps before recovery support is granted. Matches the
++     * existing substrate-mediated recovery gate in {@link #selectPolicy} (40 region steps).
++     */
++    private static final int RECOVERY_MIN_LOW_TENSION_TICKS = 40;
++
++    /**
++     * Substrate-derived regional state used by ecological policy selection.
++     * These values are computed from the shared substrate (via Region aggregates)
++     * and provide the causal link from substrate state to ecological decisions.
++     *
++     * @param meanTension   Mean derived tension T(x) across region chunks.
++     * @param meanDepth      Mean substrate field depth — historical age of disturbance.
++     * @param meanMemory     Mean substrate memory — persistence of disturbance.
++     * @param meanActivation Mean substrate activation — current activity level.
++     */
++    public record RegionalSubstrateState(
++        double meanTension,
++        double meanDepth,
++        double meanMemory,
++        double meanActivation
++    ) {
++        /** Zero state for regions with no substrate activity (untouched). */
++        static final RegionalSubstrateState ZERO = new RegionalSubstrateState(0.0, 0.0, 0.0, 0.0);
++
++        static RegionalSubstrateState from(Region region) {
++            if (region == null) return ZERO;
++            return new RegionalSubstrateState(
++                region.getMeanTension(),
++                region.getMeanDepth(),
++                region.getMeanMemory(),
++                region.getMeanActivation()
++            );
++        }
++    }
++
++    /**
++     * How a given disturbance type expresses itself on the local surface, independent of the
++     * severity/stage ladder. This is the "different types produce different responses" mapping: the
++     * dominant disturbance type of a region step selects the treatment the degradation effects
++     * apply, so forestry, fire, mining, construction, farming and hunting each leave a
++     * distinguishable mark instead of one anonymous degraded look.
++     *
++     * <p>The mapping is a pure function of the disturbance type (testable without a live world);
++     * the block-level realisation lives in the degradation appliers.
++     */
++    enum SurfaceTreatment {
++        /** Forestry: canopy and vegetation loss over exposed dirt. */
++        EXPOSE_DIRT,
++        /** Fire: scorched ground with dead vegetation, regrowth delayed. */
++        BURN,
++        /** Mining: scattered stone rubble and gravel rather than soil. */
++        EXPOSE_GRAVEL,
++        /** Construction: compacted, persistent bare ground. */
++        OCCUPY,
++        /** Farming: tilled ground that still supports regrowth once abandoned. */
++        CULTIVATE,
++        /** Hunting: light trampling of ground vegetation only. */
++        TRAMPLE
++    }
++
++    /**
++     * The surface treatment implied by a disturbance type. A {@code null} type (no disturbance this
++     * step) falls back to {@link SurfaceTreatment#EXPOSE_DIRT}, the neutral degradation look.
++     */
++    static SurfaceTreatment treatmentFor(DisturbanceInterpreter.EventType type) {
++        if (type == null) {
++            return SurfaceTreatment.EXPOSE_DIRT;
++        }
++        return switch (type) {
++            case FORESTRY -> SurfaceTreatment.EXPOSE_DIRT;
++            case FIRE -> SurfaceTreatment.BURN;
++            case MINING -> SurfaceTreatment.EXPOSE_GRAVEL;
++            case CONSTRUCTION -> SurfaceTreatment.OCCUPY;
++            case FARMING -> SurfaceTreatment.CULTIVATE;
++            case HUNTING -> SurfaceTreatment.TRAMPLE;
++        };
++    }
++
+     private static final Map<Integer, Integer> stressByRegion = new HashMap<>();
+     private static final Map<Integer, RegionHistory> historyByRegion = new HashMap<>();
+     private static final Map<Integer, RegionState> previousStateByRegion = new HashMap<>();
++    /**
++     * Sustained low-tension tick counter per region, used for substrate-mediated recovery.
++     * Recovery requires not just a counter reaching zero, but sustained low substrate pressure.
++     */
++    private static final Map<Integer, Long> lowTensionTicksByRegion = new HashMap<>();
++    /**
++     * Last tick each identity was observed live (or recorded activity). Transient caches are
++     * retained for {@link #IDENTITY_CACHE_RETENTION_TICKS} after an identity stops appearing in
++     * the live region list, so a temporarily unloaded region resumes with its state, while a
++     * permanently retired identity cannot grow the maps forever.
++     */
++    private static final Map<Integer, Long> lastSeenTickByIdentity = new HashMap<>();
++    /**
++     * Progressive succession progression variables per region identity. This is the finer-grained
++     * local succession stage layered on top of the broad {@link EcologyPolicy}. Transient here and
++     * made durable through {@link com.utdmod.core.RegionPersistentState}.
++     */
++    private static final Map<Integer, SuccessionState> successionByRegion = new HashMap<>();
++    /**
++     * Last observed history counters per identity, used to derive the <em>increment</em> of
++     * disturbance since the previous region step. Disturbance is an event rate, not a lifetime
++     * total, so recovery is possible once activity stops.
++     */
++    private static final Map<Integer, int[]> lastCountersByRegion = new HashMap<>();
++    /**
++     * ~5 minutes at 20 TPS. This is a cache-retention grace period, not a gameplay timer and not
++     * a durable-history deletion policy. Durable regional history does not yet exist (reported
++     * as a capability gap); these maps are explicitly transient.
++     */
++    static final long IDENTITY_CACHE_RETENTION_TICKS = 6000L;
++
++    /**
++     * Chunk-local ecological state (spec PART IV C1). Keyed by world + chunk position, so the local
++     * condition belongs to the place rather than to an ephemeral region identity — it survives a
++     * region split or merge, and a neighbouring region can never overwrite it.
++     */
++    private static final Map<LocalKey, LocalEcologyState> localEcologyByChunk = new HashMap<>();
++    /** Last tick each local unit's chunk was owned by a live region; drives bounded retention. */
++    private static final Map<LocalKey, Long> localLastSeenTick = new HashMap<>();
++
++    /** Hard cap on retained local units so the spatial layer cannot grow without bound. */
++    static final int MAX_LOCAL_UNITS = 32768;
++
++    /**
++     * Per-step decay of the local disturbance accumulator. Recent disturbance fades so an
++     * abandoned patch can recover; a sustained disturbance keeps re-adding energy.
++     */
++    static final double LOCAL_DISTURBANCE_DECAY = 0.5;
++
++    /** Weight of neighbour conditions in transition blending and influence terms. */
++    static final double NEIGHBOUR_WEIGHT = SpatialEcology.DEFAULT_NEIGHBOUR_WEIGHT;
++
++    // ---------------------------------------------------------------------------------------------
++    // Observational instrumentation. Never read by a decision path.
++    // ---------------------------------------------------------------------------------------------
++
++    /** True once the server-tick handler has been subscribed in this process. */
++    private static boolean registered;
++    /** Gated handler invocations (one per {@link #REGION_STEP} server ticks). */
++    private static long regionSteps;
++    /** Region steps that actually resolved a live region and world. */
++    private static long regionsProcessed;
++    /** Calls to {@link SuccessionModel#update} for the regional state. */
++    private static long regionalSuccessionUpdates;
++    /** Calls to {@link SuccessionModel#update} for a chunk-local unit. */
++    private static long localSuccessionUpdates;
++    /** Total surface mutations applied by the succession effects. */
++    private static long blocksApplied;
++    private static long lastProcessedTick = -1L;
++    private static int lastProcessedIdentity = -1;
++    /** Last per-vector disturbance breakdown observed for each region identity. */
++    private static final Map<Integer, DisturbanceInterpreter.Breakdown> lastBreakdownByRegion = new HashMap<>();
++    /** Last scalar disturbance energy consumed by the regional succession step. */
++    private static final Map<Integer, Double> lastDisturbanceByRegion = new HashMap<>();
++    /** Last dominant regional vector, or {@code null} for a zero step. */
++    private static final Map<Integer, DisturbanceInterpreter.EventType> lastDominantByRegion = new HashMap<>();
++
++    /**
++     * Identity-independent key for one local ecological unit: the world plus the chunk position.
++     * A record so equality/hashCode are value-based and stable across region identity changes.
++     */
++    record LocalKey(RegistryKey<World> world, int x, int z) {
++        static LocalKey of(RegistryKey<World> world, ChunkPos pos) {
++            return new LocalKey(world, pos.x, pos.z);
++        }
++    }
+ 
+     private RegionEcologyManager() {}
+ 
++    /**
++     * Durable slice of one region's ecology state. The {@link RegionHistory} and
++     * {@link SuccessionState} are defensively copied so a persistence capture can never alias the
++     * live mutable objects.
++     */
++    public record EcologySnapshot(int stress, RegionHistory history,
++                                  RegionState previousState, long lowTensionTicks,
++                                  SuccessionState succession) {}
++
++    /** Snapshot every region ecology entry for durable capture. */
++    public static Map<Integer, EcologySnapshot> snapshotForPersistence() {
++        Map<Integer, EcologySnapshot> snapshot = new HashMap<>();
++        Set<Integer> identities = new HashSet<>();
++        identities.addAll(historyByRegion.keySet());
++        identities.addAll(stressByRegion.keySet());
++        identities.addAll(previousStateByRegion.keySet());
++        identities.addAll(lowTensionTicksByRegion.keySet());
++        identities.addAll(successionByRegion.keySet());
++        for (Integer identity : identities) {
++            if (identity == null) continue;
++            RegionHistory history = historyByRegion.get(identity);
++            SuccessionState succession = successionByRegion.get(identity);
++            snapshot.put(identity, new EcologySnapshot(
++                stressByRegion.getOrDefault(identity, 0),
++                history == null ? new RegionHistory() : history.copy(),
++                previousStateByRegion.get(identity),
++                lowTensionTicksByRegion.getOrDefault(identity, 0L),
++                succession == null ? new SuccessionState() : succession.copy()));
++        }
++        return snapshot;
++    }
++
++    /**
++     * Restore one persisted record into the transient ecology maps. Used by
++     * {@code RegionManager} hydration on world load. The persisted last-seen tick belongs to a
++     * previous process and is deliberately not reused: the transient retention window starts
++     * fresh, while long-term retention is governed by the durable record's wall-clock stamp.
++     */
++    public static void restoreFromPersistence(com.utdmod.core.RegionPersistentState.RegionRecord record) {
++        if (record == null || record.getIdentityId() <= 0) return;
++        int identity = record.getIdentityId();
++        historyByRegion.put(identity, record.getHistory().copy());
++        if (record.getStress() != 0) {
++            stressByRegion.put(identity, Math.max(0, record.getStress()));
++        }
++        if (record.getPreviousState() != null && !record.getPreviousState().isEmpty()) {
++            try {
++                previousStateByRegion.put(identity, RegionState.valueOf(record.getPreviousState()));
++            } catch (IllegalArgumentException ignored) {
++                // Unknown state name (e.g. a newer schema): leave unset rather than guessing.
++            }
++        }
++        if (record.getLowTensionTicks() > 0) {
++            lowTensionTicksByRegion.put(identity, record.getLowTensionTicks());
++        }
++        if (record.getSuccession() != null) {
++            successionByRegion.put(identity, record.getSuccession().copy());
++        }
++        // Seed the disturbance baseline from the restored counters so the first step after a
++        // restart sees zero increment rather than treating the entire lifetime total as new.
++        lastCountersByRegion.put(identity, countSnapshot(record.getHistory()));
++        lastSeenTickByIdentity.put(identity, TensionServerTick.getTickCounter());
++    }
++
++    /** Clear all transient per-identity caches. Called when a new server instance is hydrated. */
++    public static void resetTransientCaches() {
++        stressByRegion.clear();
++        historyByRegion.clear();
++        previousStateByRegion.clear();
++        lowTensionTicksByRegion.clear();
++        lastSeenTickByIdentity.clear();
++        successionByRegion.clear();
++        lastCountersByRegion.clear();
++        localEcologyByChunk.clear();
++        localLastSeenTick.clear();
++        lastBreakdownByRegion.clear();
++        lastDisturbanceByRegion.clear();
++        lastDominantByRegion.clear();
++    }
++
+     public static void register() {
++        if (registered) {
++            // One server-level handler is correct. Duplicate registration would step every region
++            // twice per cadence and is never intended (hot-reload / harness safety).
++            return;
++        }
++        registered = true;
+         ServerTickEvents.END_SERVER_TICK.register(RegionEcologyManager::onEndServerTick);
+     }
+ 
++    /** Observational: whether the succession tick is subscribed in this process. */
++    public static boolean isRegistered() {
++        return registered;
++    }
++
++    /** Observational: gated handler invocations since process start. */
++    public static long getRegionSteps() {
++        return regionSteps;
++    }
++
++    /** Observational: region steps that resolved a live region and world. */
++    public static long getRegionsProcessed() {
++        return regionsProcessed;
++    }
++
++    /** Observational: regional {@link SuccessionModel#update} calls (must be nonzero when active). */
++    public static long getRegionalSuccessionUpdates() {
++        return regionalSuccessionUpdates;
++    }
++
++    /** Observational: chunk-local {@link SuccessionModel#update} calls. */
++    public static long getLocalSuccessionUpdates() {
++        return localSuccessionUpdates;
++    }
++
++    /** Observational: total surface mutations applied by succession effects. */
++    public static long getBlocksApplied() {
++        return blocksApplied;
++    }
++
++    public static long getLastProcessedTick() {
++        return lastProcessedTick;
++    }
++
++    public static int getLastProcessedIdentity() {
++        return lastProcessedIdentity;
++    }
++
++    /** Observational: last per-vector breakdown for a region, or {@code null} if never stepped. */
++    public static DisturbanceInterpreter.Breakdown lastBreakdown(int identityId) {
++        return lastBreakdownByRegion.get(identityId);
++    }
++
++    /** Observational: last scalar disturbance energy consumed for a region. */
++    public static Double lastDisturbance(int identityId) {
++        return lastDisturbanceByRegion.get(identityId);
++    }
++
++    /** Observational: last dominant regional vector for a region. */
++    public static DisturbanceInterpreter.EventType lastDominant(int identityId) {
++        return lastDominantByRegion.get(identityId);
++    }
++
++    /** Observational: current succession state for a region, or {@code null} if never stepped. */
++    public static SuccessionState successionState(int identityId) {
++        SuccessionState state = successionByRegion.get(identityId);
++        return state == null ? null : state.copy();
++    }
++
++    /** Observational: current regional history counters for a region, or {@code null}. */
++    public static RegionHistory historyState(int identityId) {
++        RegionHistory history = historyByRegion.get(identityId);
++        return history == null ? null : history.copy();
++    }
++
++    /** Observational: current stress for a region (0 when absent). */
++    public static int stressState(int identityId) {
++        return stressByRegion.getOrDefault(identityId, 0);
++    }
++
++    /** Observational: stable snapshot of the manager lifecycle counters. */
++    public static Map<String, Object> runtimeSnapshot() {
++        Map<String, Object> m = new java.util.LinkedHashMap<>();
++        m.put("registered", registered);
++        m.put("region_steps", regionSteps);
++        m.put("regions_processed", regionsProcessed);
++        m.put("regional_succession_updates", regionalSuccessionUpdates);
++        m.put("local_succession_updates", localSuccessionUpdates);
++        m.put("blocks_applied", blocksApplied);
++        m.put("last_processed_tick", lastProcessedTick);
++        m.put("last_processed_identity", lastProcessedIdentity);
++        m.put("retained_identities", historyByRegion.size());
++        m.put("retained_local_units", localEcologyByChunk.size());
++        return m;
++    }
++
+     public static void recordMiningHistory(ServerWorld world, BlockPos pos, boolean treeCut) {
+-        Region region = RegionManager.getRegionForChunk(world, new ChunkPos(pos));
++        recordHistory(world, pos,
++            treeCut ? DisturbanceInterpreter.EventType.FORESTRY : DisturbanceInterpreter.EventType.MINING,
++            treeCut ? RegionHistory::recordTreeCut : RegionHistory::recordBlocksMined);
++    }
++
++    /** Counts a player-caused passive-animal death exactly once per {@code AFTER_DEATH} event. */
++    public static void recordAnimalKilled(ServerWorld world, BlockPos pos) {
++        recordHistory(world, pos, DisturbanceInterpreter.EventType.HUNTING,
++            RegionHistory::recordAnimalKilled);
++    }
++
++    /** Counts a mature vanilla crop broken by a player as one harvest. */
++    public static void recordCropHarvested(ServerWorld world, BlockPos pos) {
++        recordHistory(world, pos, DisturbanceInterpreter.EventType.FARMING,
++            RegionHistory::recordCropHarvested);
++    }
++
++    /** Counts a fire block confirmed to have been created by a player interaction. */
++    public static void recordFireStarted(ServerWorld world, BlockPos pos) {
++        recordHistory(world, pos, DisturbanceInterpreter.EventType.FIRE,
++            RegionHistory::recordFireStarted);
++    }
++
++    /** Counts a block placement confirmed to have changed the world on the following tick. */
++    public static void recordStructureBuilt(ServerWorld world, BlockPos pos) {
++        recordHistory(world, pos, DisturbanceInterpreter.EventType.CONSTRUCTION,
++            RegionHistory::recordStructureBuilt);
++    }
++
++    /**
++     * Record one disturbance event against its region's history <em>and</em> against the local
++     * chunk it actually occurred in. The regional counter drives the region-wide summary; the local
++     * stamp drives the local succession step, so a disturbance affects the place it happened in
++     * rather than the whole region indiscriminately (spec PART IV C5).
++     */
++    private static void recordHistory(ServerWorld world, BlockPos pos,
++                                      DisturbanceInterpreter.EventType type,
++                                      Consumer<RegionHistory> recorder) {
++        ChunkPos chunk = new ChunkPos(pos);
++        Region region = RegionManager.getRegionForChunk(world, chunk);
+         if (region == null) {
+             return;
+         }
+-        RegionHistory history = historyByRegion.computeIfAbsent(region.getId(), ignored -> new RegionHistory());
+-        if (treeCut) {
+-            history.recordTreeCut();
+-        } else {
+-            history.recordBlocksMined();
++        long tick = TensionServerTick.getTickCounter();
++        recorder.accept(getOrCreateHistory(region.getIdentityId(), tick));
++        LocalEcologyState local = getOrCreateLocal(world.getRegistryKey(), chunk, tick);
++        local.addDisturbance(type.weight() / DisturbanceInterpreter.REFERENCE, type);
++    }
++
++    /** Package-private seam so counter semantics can be tested without a live server. */
++    static RegionHistory getOrCreateHistory(int identityId, long tick) {
++        lastSeenTickByIdentity.put(identityId, tick);
++        return historyByRegion.computeIfAbsent(identityId, ignored -> new RegionHistory());
++    }
++
++    // ---------------------------------------------------------------------------------------------
++    // Local ecological units (spec PART IV C1).
++    // ---------------------------------------------------------------------------------------------
++
++    /** Get (creating a healthy default if absent) the local state for a chunk. */
++    static LocalEcologyState getOrCreateLocal(RegistryKey<World> world, ChunkPos pos, long tick) {
++        LocalKey key = LocalKey.of(world, pos);
++        localLastSeenTick.put(key, tick);
++        return localEcologyByChunk.computeIfAbsent(key, ignored -> new LocalEcologyState());
++    }
++
++    /** Package-private test/diagnostic view; does not create or refresh an entry. */
++    static LocalEcologyState peekLocal(RegistryKey<World> world, ChunkPos pos) {
++        return localEcologyByChunk.get(LocalKey.of(world, pos));
++    }
++
++    /** Number of retained local units (diagnostic / bound check). */
++    static int localUnitCount() {
++        return localEcologyByChunk.size();
++    }
++
++    /**
++     * One local unit captured for persistence, addressed by world + chunk so it can be restored
++     * independently of the region identity that happened to own the chunk at capture time.
++     */
++    public record LocalSnapshot(RegistryKey<World> world, int x, int z, LocalEcologyState state) {}
++
++    /**
++     * Snapshot every local unit for durable capture, in a deterministic order and bounded by
++     * {@link #MAX_LOCAL_UNITS} so the persisted local layer cannot grow without bound.
++     */
++    public static List<LocalSnapshot> snapshotLocalForPersistence() {
++        List<LocalKey> keys = new ArrayList<>(localEcologyByChunk.keySet());
++        keys.sort((a, b) -> {
++            int byWorld = a.world().getValue().toString().compareTo(b.world().getValue().toString());
++            if (byWorld != 0) return byWorld;
++            int byX = Integer.compare(a.x(), b.x());
++            if (byX != 0) return byX;
++            return Integer.compare(a.z(), b.z());
++        });
++        List<LocalSnapshot> snapshot = new ArrayList<>(Math.min(keys.size(), MAX_LOCAL_UNITS));
++        for (LocalKey key : keys) {
++            if (snapshot.size() >= MAX_LOCAL_UNITS) {
++                break;
++            }
++            LocalEcologyState state = localEcologyByChunk.get(key);
++            if (state == null) continue;
++            snapshot.add(new LocalSnapshot(key.world(), key.x(), key.z(), state.copy()));
++        }
++        return snapshot;
++    }
++
++    /** Restore one persisted local unit. Used by {@code RegionManager} hydration on world load. */
++    public static void restoreLocalFromPersistence(RegistryKey<World> world, int x, int z,
++                                                   LocalEcologyState state) {
++        if (world == null || state == null) {
++            return;
++        }
++        LocalKey key = new LocalKey(world, x, z);
++        localEcologyByChunk.put(key, state.copy());
++        localLastSeenTick.put(key, TensionServerTick.getTickCounter());
++    }
++
++    /**
++     * Evict local units whose chunk has not been owned by a live region for the retention window,
++     * and enforce the hard cap. Mirrors the identity-cache lifecycle: a temporarily unloaded chunk
++     * keeps its local condition; a genuinely abandoned area is eventually dropped. Live units are
++     * never evicted.
++     */
++    static void pruneLocalCaches(Set<LocalKey> liveKeys, long tick) {
++        for (LocalKey key : liveKeys) {
++            localLastSeenTick.put(key, tick);
++        }
++        List<LocalKey> retired = new ArrayList<>();
++        for (Map.Entry<LocalKey, Long> entry : localLastSeenTick.entrySet()) {
++            LocalKey key = entry.getKey();
++            if (liveKeys.contains(key)) continue;
++            if (tick - entry.getValue() <= IDENTITY_CACHE_RETENTION_TICKS) continue;
++            retired.add(key);
++        }
++        for (LocalKey key : retired) {
++            localLastSeenTick.remove(key);
++            localEcologyByChunk.remove(key);
++        }
++        if (localEcologyByChunk.size() > MAX_LOCAL_UNITS) {
++            // Deterministic eviction of the oldest non-live units; never drop a live unit.
++            List<LocalKey> removable = new ArrayList<>();
++            for (LocalKey key : localEcologyByChunk.keySet()) {
++                if (!liveKeys.contains(key)) removable.add(key);
++            }
++            removable.sort((a, b) -> {
++                long ta = localLastSeenTick.getOrDefault(a, 0L);
++                long tb = localLastSeenTick.getOrDefault(b, 0L);
++                int byTick = Long.compare(ta, tb);
++                if (byTick != 0) return byTick;
++                int byWorld = a.world().getValue().toString().compareTo(b.world().getValue().toString());
++                if (byWorld != 0) return byWorld;
++                int byX = Integer.compare(a.x(), b.x());
++                if (byX != 0) return byX;
++                return Integer.compare(a.z(), b.z());
++            });
++            for (LocalKey key : removable) {
++                if (localEcologyByChunk.size() <= MAX_LOCAL_UNITS) break;
++                localEcologyByChunk.remove(key);
++                localLastSeenTick.remove(key);
++            }
++        }
++    }
++
++    /**
++     * Bounded severity/vegetation samples from the four cardinal neighbours of a chunk, used for
++     * transition zones and neighbour influence. Only chunks owned by a live region in the same
++     * world contribute: this respects world boundaries and region ownership, and a unit with no
++     * owned neighbour simply gets no neighbour information.
++     *
++     * @return a two-element array: {@code [0]} = neighbour severities, {@code [1]} = neighbour
++     *         vegetation conditions; both sized to the number of contributing neighbours
++     */
++    static double[][] neighbourSamples(ServerWorld world, ChunkPos chunkPos) {
++        double[] severities = new double[SpatialEcology.MAX_NEIGHBOURS];
++        double[] vegetation = new double[SpatialEcology.MAX_NEIGHBOURS];
++        int count = 0;
++        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
++        for (int[] dir : dirs) {
++            if (count >= SpatialEcology.MAX_NEIGHBOURS) break;
++            ChunkPos neighbourPos = new ChunkPos(chunkPos.x + dir[0], chunkPos.z + dir[1]);
++            if (RegionManager.getRegionForChunk(world, neighbourPos) == null) {
++                continue; // unowned wilderness: no ecological influence, no invented data
++            }
++            LocalEcologyState neighbour = peekLocal(world.getRegistryKey(), neighbourPos);
++            if (neighbour == null) {
++                // Owned but never disturbed: it is undisturbed vegetation, not unknown. This is what
++                // produces the outer edge of a transition zone.
++                severities[count] = 0.0;
++                vegetation[count] = 1.0;
++            } else {
++                severities[count] = SpatialEcology.severity(neighbour.succession());
++                vegetation[count] = neighbour.succession().vegetationCondition();
++            }
++            count++;
++        }
++        return new double[][] {
++            java.util.Arrays.copyOf(severities, count),
++            java.util.Arrays.copyOf(vegetation, count)
++        };
++    }
++
++
++    /** Package-private test/diagnostic view; does not create or refresh an entry. */
++    static RegionHistory peekHistory(int identityId) {
++        return historyByRegion.get(identityId);
++    }
++
++    /** Get (creating a healthy default if absent) the succession state for an identity. */
++    static SuccessionState getOrCreateSuccession(int identityId) {
++        return successionByRegion.computeIfAbsent(identityId, ignored -> new SuccessionState());
++    }
++
++    /** Package-private test/diagnostic view; does not create an entry. */
++    static SuccessionState peekSuccession(int identityId) {
++        return successionByRegion.get(identityId);
++    }
++
++    /**
++     * Flatten a {@link RegionHistory} into its six counters in the fixed order used by
++     * {@link DisturbanceInterpreter}: {treesCut, blocksMined, firesStarted, structuresBuilt,
++     * animalsKilled, cropsHarvested}. Age is deliberately excluded — it is not a disturbance.
++     */
++    static int[] countSnapshot(RegionHistory history) {
++        if (history == null) {
++            return new int[6];
++        }
++        return new int[] {
++            history.getTreesCut(),
++            history.getBlocksMined(),
++            history.getFiresStarted(),
++            history.getStructuresBuilt(),
++            history.getAnimalsKilled(),
++            history.getCropsHarvested()
++        };
++    }
++
++    /**
++     * Interpret the counter <em>increment</em> since the previous region step into a per-type
++     * disturbance breakdown. This is the manager's seam onto the canonical
++     * {@link DisturbanceInterpreter}; the interpretation itself is owned there so the succession
++     * step and the type-specific responses share one definition of "how much disturbance is one
++     * felled tree / one fire / one mined block".
++     *
++     * @param previous counters observed at the previous step, or {@code null} for the first
++     *                 observation (which yields no disturbance, not the lifetime total)
++     * @param current  counters observed now
++     */
++    static DisturbanceInterpreter.Breakdown disturbanceBreakdown(int[] previous, int[] current) {
++        return DisturbanceInterpreter.interpret(previous, current);
++    }
++
++    /**
++     * Normalized recovery support in {@code [0, 1]}. Zero until the region has sustained
++     * {@link #RECOVERY_MIN_LOW_TENSION_TICKS} consecutive low-tension steps, then scales down as
++     * substrate tension rises toward the strained threshold. Ties succession recovery to the same
++     * substrate causality that already gates {@link EcologyPolicy#RECOVERY}.
++     */
++    static double recoverySupport(RegionalSubstrateState substrate, long lowTensionTicks) {
++        if (substrate == null || lowTensionTicks < RECOVERY_MIN_LOW_TENSION_TICKS) {
++            return 0.0;
++        }
++        double normalized = substrate.meanTension() / TensionThresholds.CHUNK_STRAINED_THRESHOLD;
++        return SuccessionModel.clamp(1.0 - normalized, 0.0, 1.0);
++    }
++
++    /**
++     * Evicts transient per-identity caches for identities that have not been live for the
++     * retention window. Live identities are always retained. This never touches durable data
++     * because RegionHistory is currently in-memory only (see PHASE7_REMAINING_CAPABILITY_GAPS).
++     */
++    static void pruneRetiredIdentityCaches(Set<Integer> liveIdentities, long tick) {
++        for (Integer identity : liveIdentities) {
++            lastSeenTickByIdentity.put(identity, tick);
++        }
++        List<Integer> retired = new ArrayList<>();
++        for (Map.Entry<Integer, Long> entry : lastSeenTickByIdentity.entrySet()) {
++            int identity = entry.getKey();
++            if (liveIdentities.contains(identity)) continue;
++            if (tick - entry.getValue() <= IDENTITY_CACHE_RETENTION_TICKS) continue;
++            retired.add(identity);
++        }
++        for (int identity : retired) {
++            lastSeenTickByIdentity.remove(identity);
++            stressByRegion.remove(identity);
++            historyByRegion.remove(identity);
++            previousStateByRegion.remove(identity);
++            lowTensionTicksByRegion.remove(identity);
++            successionByRegion.remove(identity);
++            lastCountersByRegion.remove(identity);
++            lastBreakdownByRegion.remove(identity);
++            lastDisturbanceByRegion.remove(identity);
++            lastDominantByRegion.remove(identity);
+         }
+     }
+ 
+@@ -56,6 +686,7 @@ public final class RegionEcologyManager {
+         if (tick % REGION_STEP != 0) {
+             return;
+         }
++        regionSteps++;
+ 
+         List<Region> regions = RegionManager.getRegions();
+         if (regions.isEmpty()) {
+@@ -72,39 +703,98 @@ public final class RegionEcologyManager {
+         if (world == null) {
+             return;
+         }
++        regionsProcessed++;
++        lastProcessedTick = tick;
++        lastProcessedIdentity = region.getIdentityId();
+ 
+         int decorationsApplied = 0;
+         int recoveriesApplied = 0;
+-        RegionState previousState = previousStateByRegion.get(region.getId());
+-        int currentStress = stressByRegion.getOrDefault(region.getId(), 0);
++        RegionState previousState = previousStateByRegion.get(region.getIdentityId());
++        int currentStress = stressByRegion.getOrDefault(region.getIdentityId(), 0);
+         boolean coolingTransition = false;
+         boolean recoveringTransition = false;
+         boolean healedTransition = false;
+ 
++        // Substrate-derived regional state — the causal link from substrate to ecology.
++        RegionalSubstrateState substrateState = RegionalSubstrateState.from(region);
++
++        // Track sustained low substrate pressure for recovery causality.
++        // Recovery requires declining substrate pressure, not just a stress counter reaching zero.
++        long lowTensionTicks = lowTensionTicksByRegion.getOrDefault(region.getIdentityId(), 0L);
++        if (substrateState.meanTension() < TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
++            lowTensionTicks++;
++        } else {
++            lowTensionTicks = 0;
++        }
++        lowTensionTicksByRegion.put(region.getIdentityId(), lowTensionTicks);
++
++        // --- Progressive succession step: exactly one model step per region per REGION_STEP ---
++        // Disturbance is the increment of the six history counters since the previous step, so a
++        // region that has been left alone delivers zero energy and can begin recovering.
++        RegionHistory successionHistory = getOrCreateHistory(region.getIdentityId(), tick);
++        if (successionHistory.getAge() < region.getAge()) {
++            successionHistory.setAge(region.getAge());
++        }
++        SuccessionState succession = getOrCreateSuccession(region.getIdentityId());
++        int[] currentCounters = countSnapshot(successionHistory);
++        int[] previousCounters = lastCountersByRegion.put(region.getIdentityId(), currentCounters);
++        DisturbanceInterpreter.Breakdown breakdown = disturbanceBreakdown(previousCounters, currentCounters);
++        double disturbance = DisturbanceInterpreter.clamp(
++            breakdown.total(), 0.0, DisturbanceInterpreter.MAX_PER_STEP);
++        double recoverySupport = recoverySupport(substrateState, lowTensionTicks);
++        SuccessionModel.update(succession, disturbance, recoverySupport, tick);
++        regionalSuccessionUpdates++;
++        lastBreakdownByRegion.put(region.getIdentityId(), breakdown);
++        lastDisturbanceByRegion.put(region.getIdentityId(), disturbance);
++        lastDominantByRegion.put(region.getIdentityId(), breakdown.dominant());
++        SurfaceTreatment treatment = treatmentFor(breakdown.dominant());
++
+         List<ChunkPos> selectedChunks = selectChunks(region, CHUNKS_PER_REGION, world.random.nextLong());
+         for (ChunkPos chunkPos : selectedChunks) {
+             if (!world.isChunkLoaded(chunkPos.x, chunkPos.z)) {
+                 continue;
+             }
++            // Chunk-local ecological unit: the disturbance, stage and treatment driving this chunk's
++            // mutation are local (plus bounded neighbour influence), so a disturbed patch cannot
++            // strip vegetation from unrelated parts of the region (spec PART IV C5, C2).
++            LocalEcologyState local = getOrCreateLocal(region.getWorldKey(), chunkPos, tick);
++            double[][] neighbours = neighbourSamples(world, chunkPos);
++            double localDisturbance = local.localDisturbance()
++                + SpatialEcology.neighbourDisturbance(neighbours[0], NEIGHBOUR_WEIGHT);
++            double localRecovery = DisturbanceInterpreter.clamp(
++                recoverySupport + SpatialEcology.neighbourRecoverySupport(neighbours[1], NEIGHBOUR_WEIGHT),
++                0.0, 1.0);
++            SuccessionModel.update(local.succession(), localDisturbance, localRecovery, tick);
++            localSuccessionUpdates++;
++            local.decayDisturbance(LOCAL_DISTURBANCE_DECAY);
++            local.setLastUpdateTick(tick);
++            SuccessionModel.Stage effectiveStage = SpatialEcology.effectiveStage(
++                local.succession(), neighbours[0], NEIGHBOUR_WEIGHT);
++            SurfaceTreatment localTreatment = local.dominantType() == null
++                ? treatment : treatmentFor(local.dominantType());
++
+             for (int i = 0; i < BLOCKS_PER_CHUNK; i++) {
+                 BlockPos surfacePos = findSurfacePos(world, chunkPos);
+                 if (surfacePos == null) {
+                     continue;
+                 }
+                 RegionState state = region.getState();
+-                RegionHistory history = historyByRegion.computeIfAbsent(region.getId(), ignored -> new RegionHistory());
++                RegionHistory history = getOrCreateHistory(region.getIdentityId(), tick);
+                 if (history.getAge() < region.getAge()) {
+                     history.setAge(region.getAge());
+                 }
+                 history.advanceAge();
+ 
+-                EcologyPolicy policy = selectPolicy(state, history, region.getAverageTension(), currentStress);
++                EcologyPolicy policy = selectPolicy(state, history, substrateState, currentStress, lowTensionTicks);
++                int applied = applySuccessionAction(world, surfacePos, policy, local.succession(),
++                    effectiveStage, history, localTreatment);
++                blocksApplied += Math.max(0, applied);
+                 if (policy == EcologyPolicy.RECOVERY && currentStress > 0) {
+-                    recoveriesApplied += applyRecovery(world, surfacePos);
++                    recoveriesApplied += applied;
+                     currentStress = Math.max(0, currentStress - 1);
+                     recoveringTransition = true;
+                 } else {
+-                    decorationsApplied += applyPolicyAction(world, surfacePos, policy, history);
++                    decorationsApplied += applied;
+                 }
+ 
+                 if (state == RegionState.STRAINED) {
+@@ -128,19 +818,33 @@ public final class RegionEcologyManager {
+             }
+         }
+         if (coolingTransition) {
+-            DiagnosticLogs.regionCooling(region.getId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
++            DiagnosticLogs.regionCooling(region.getIdentityId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
+         } else if (recoveringTransition && recoveriesApplied > 0) {
+-            DiagnosticLogs.regionRecovering(region.getId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
++            DiagnosticLogs.regionRecovering(region.getIdentityId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
+         } else if (healedTransition) {
+-            DiagnosticLogs.regionRehealed(region.getId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
++            DiagnosticLogs.regionRehealed(region.getIdentityId(), state, region.getAverageTension(), region.getMaturity(), currentStress);
+         }
+ 
+-        stressByRegion.put(region.getId(), Math.max(0, currentStress));
+-        previousStateByRegion.put(region.getId(), state);
++        stressByRegion.put(region.getIdentityId(), Math.max(0, currentStress));
++        previousStateByRegion.put(region.getIdentityId(), state);
++
++        if (tick % 1200 == 0) {
++            // Observational runtime heartbeat. Never read by a decision path. It exists so a
++            // headless gameplay run can prove the succession tick is live from its own log.
++            com.utdmod.UTDMod.LOGGER.info(
++                "[ECOLOGY-RUNTIME] registered={} regionSteps={} regionsProcessed={}"
++                    + " regionalUpdates={} localUpdates={} blocksApplied={} regions={}"
++                    + " identity={} state={} stage={} T={} breakdown={}",
++                registered, regionSteps, regionsProcessed, regionalSuccessionUpdates,
++                localSuccessionUpdates, blocksApplied, RegionManager.getRegions().size(),
++                region.getIdentityId(), state, succession.stage(), region.getAverageTension(),
++                lastBreakdownByRegion.getOrDefault(region.getIdentityId(),
++                    DisturbanceInterpreter.Breakdown.NONE));
++        }
+ 
+         if (tick % 200 == 0) {
+             DiagnosticLogs.ecologySummary(
+-                region.getId(),
++                region.getIdentityId(),
+                 state,
+                 region.getAverageTension(),
+                 region.getMaturity(),
+@@ -150,6 +854,20 @@ public final class RegionEcologyManager {
+                 recoveriesApplied,
+                 region.getStormChunks() > 0
+             );
++
++            // Separate cache lifecycle from persistent history. Live identities and local units are
++            // always kept; identities/chunks absent for the retention window are evicted from the
++            // transient maps, so neither layer can grow without bound.
++            Set<Integer> liveIdentities = new HashSet<>();
++            Set<LocalKey> liveChunks = new HashSet<>();
++            for (Region liveRegion : RegionManager.getRegions()) {
++                liveIdentities.add(liveRegion.getIdentityId());
++                for (ChunkPos chunk : liveRegion.getChunks()) {
++                    liveChunks.add(LocalKey.of(liveRegion.getWorldKey(), chunk));
++                }
++            }
++            pruneRetiredIdentityCaches(liveIdentities, tick);
++            pruneLocalCaches(liveChunks, tick);
+         }
+     }
+ 
+@@ -183,15 +901,61 @@ public final class RegionEcologyManager {
+         int y = world.getTopY();
+         while (y >= world.getBottomY()) {
+             BlockPos candidate = new BlockPos(x, y, z);
+-            if (!world.getBlockState(candidate).isAir()) {
++            BlockState state = world.getBlockState(candidate);
++            // Skip air and decorative cover (ground vegetation, flowers, leaves, snow): cover is
++            // not the ground and would otherwise hide every vegetated column from succession.
++            if (state.isAir() || SpatialBehaviorHelper.isDecorativeCover(state)) {
++                y--;
++                continue;
++            }
++            // Terrain safety: only return positions where the surface block is
++            // natural terrain eligible for ecological mutation. This prevents
++            // mutating player-placed blocks, containers, functional blocks, etc.
++            if (isEcologyEligibleSurface(state.getBlock())) {
+                 return candidate;
+             }
+-            y--;
++            // If the topmost real block isn't eligible, skip this column entirely.
++            return null;
+         }
+-        return new BlockPos(x, world.getTopY(), z);
++        return null;
+     }
+ 
+-    static EcologyPolicy selectPolicy(RegionState state, RegionHistory history, double averageTension, int currentStress) {
++    /**
++     * Terrain safety check for ecological mutations. Only natural surface blocks
++     * are eligible — player-placed blocks, containers, functional blocks, valuable
++     * blocks, and structural blocks are excluded. Delegates to the shared
++     * {@link TerrainMutationSafety} contract so road wear and ecological succession agree on
++     * terrain eligibility and on road-surface protection.
++     *
++     * Limitation: Without block-placement provenance, we cannot distinguish
++     * player-placed GRASS_BLOCK from natural GRASS_BLOCK. This is a conservative
++     * check based on block type only.
++     */
++    static boolean isEcologyEligibleSurface(Block block) {
++        return TerrainMutationSafety.isNaturalSoil(block);
++    }
++
++    /**
++     * Substrate-mediated ecological policy selection.
++     *
++     * Policy is driven by BOTH substrate-derived regional state (meanTension, meanDepth,
++     * meanMemory, meanActivation) AND historical counters (treesCut, blocksMined).
++     * The substrate state provides the primary causal signal; counters add historical
++     * context but cannot independently trigger policy changes.
++     *
++     * Recovery is substrate-mediated: it requires sustained low tension (tracked by
++     * lowTensionTicks), not just the stress counter reaching zero. Renewed pressure
++     * resets the low-tension counter and interrupts recovery.
++     *
++     * This method is package-private for test access.
++     */
++    static EcologyPolicy selectPolicy(RegionState state, RegionHistory history,
++                                       RegionalSubstrateState substrate, int currentStress,
++                                       long lowTensionTicks) {
++        double meanTension = substrate.meanTension();
++        double meanDepth = substrate.meanDepth();
++        double meanMemory = substrate.meanMemory();
++
+         if (state == RegionState.ANCIENT) {
+             return EcologyPolicy.ANCIENT;
+         }
+@@ -199,48 +963,204 @@ public final class RegionEcologyManager {
+             return EcologyPolicy.FRACTURED;
+         }
+         if (state == RegionState.STRAINED) {
+-            if (currentStress >= 8 || history.getTreesCut() >= 28 || history.getBlocksMined() >= 90) {
++            // Escalation requires substrate confirmation: high tension or deep disturbance memory.
++            // History counters alone are insufficient — they could reflect old activity.
++            boolean substrateStressed = meanTension >= TensionThresholds.CHUNK_FRACTURED_THRESHOLD * 0.7
++                || meanMemory > 0.05;
++            if (currentStress >= 8 || (substrateStressed && history.getTreesCut() >= 28)) {
+                 return EcologyPolicy.STRAINED;
+             }
+-            return EcologyPolicy.RECOVERY;
++            // Recovery requires sustained low tension, not just low stress counter.
++            // At least 40 region ticks (160 server ticks ≈ 8s) of low tension.
++            if (currentStress < 4 && lowTensionTicks >= 40) {
++                return EcologyPolicy.RECOVERY;
++            }
++            return EcologyPolicy.GROWING;
+         }
+         if (state == RegionState.GROWING) {
+-            if (history.getTreesCut() >= 30 && averageTension >= 0.78) {
++            // Escalation to strained requires both history and substrate confirmation.
++            if (history.getTreesCut() >= 30 && meanTension >= 0.78) {
+                 return EcologyPolicy.STRAINED;
+             }
+-            if (currentStress > 2 || history.getTreesCut() >= 55 || history.getBlocksMined() >= 140) {
++            // Recovery when substrate pressure has declined sustainedly.
++            if ((currentStress > 2 || history.getTreesCut() >= 55 || history.getBlocksMined() >= 140)
++                && lowTensionTicks >= 40 && meanTension < TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
+                 return EcologyPolicy.RECOVERY;
+             }
++            // Growing stays growing unless substrate pressure is high.
++            if (meanTension >= TensionThresholds.ECOLOGY_ESCALATION_THRESHOLD) {
++                return EcologyPolicy.STRAINED;
++            }
+             return EcologyPolicy.GROWING;
+         }
+         if (state == RegionState.DORMANT) {
+-            if (currentStress > 2 || history.getTreesCut() >= 16 || history.getBlocksMined() >= 80) {
++            // Recovery from dormant requires sustained low tension.
++            if ((currentStress > 2 || history.getTreesCut() >= 16 || history.getBlocksMined() >= 80)
++                && lowTensionTicks >= 40 && meanTension < TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
+                 return EcologyPolicy.RECOVERY;
+             }
++            // Escalation from dormant requires substrate pressure, not just history.
++            if (meanTension >= TensionThresholds.CHUNK_STRAINED_THRESHOLD) {
++                return EcologyPolicy.GROWING;
++            }
+             return EcologyPolicy.GROWING;
+         }
+         return EcologyPolicy.GROWING;
+     }
+ 
+-    private static int applyPolicyAction(ServerWorld world, BlockPos surfacePos, EcologyPolicy policy, RegionHistory history) {
+-        switch (policy) {
+-            case GROWING -> {
+-                return applyGrowing(world, surfacePos, history);
+-            }
+-            case STRAINED -> {
+-                return applyStrained(world, surfacePos);
+-            }
+-            case FRACTURED -> {
+-                return applyFractured(world, surfacePos);
+-            }
+-            case ANCIENT -> {
+-                return applyAncient(world, surfacePos);
++    /**
++     * Route a single surface position's ecological mutation from the broad {@link EcologyPolicy}
++     * and the finer local effective {@link SuccessionModel.Stage} (the local stage after bounded
++     * neighbour blending, i.e. the transition-zone resolution).
++     *
++     * <p>Ownership rules:
++     * <ul>
++     *   <li>ANCIENT (broad policy or the mature local stage) is a distinct, mature condition
++     *       and always receives the ANCIENT composition — it is never treated as degradation.</li>
++     *   <li>A local recovery-family effective stage drives progressive recovery effects scaled by
++     *       its index; a degraded patch whose neighbourhood is healthier thus forms a recovering
++     *       perimeter rather than a hard edge (spec PART IV C3).</li>
++     *   <li>Otherwise the degradation severity is the greater of the broad-policy severity and the
++     *       effective stage index, so a local degradation is never masked by a milder broad policy
++     *       and the broad policy still applies where the local stage has not yet advanced.</li>
++     * </ul>
++     *
++     * <p>All effects remain subject to the same natural-surface eligibility that guards
++     * {@link #findSurfacePos}; none of them may overwrite player-placed, container or functional
++     * blocks. The {@code treatment} derived from the dominant local disturbance type selects how
++     * degraded ground is realised, so different disturbance types leave distinguishable marks.
++     */
++    private static int applySuccessionAction(ServerWorld world, BlockPos surfacePos, EcologyPolicy policy,
++                                             SuccessionState succession, SuccessionModel.Stage effectiveStage,
++                                             RegionHistory history, SurfaceTreatment treatment) {
++        if (policy == EcologyPolicy.ANCIENT || succession.isMature()) {
++            return applyAncient(world, surfacePos);
++        }
++        if (effectiveStage.isRecovery()) {
++            return applyRecoveryStage(world, surfacePos, effectiveStage.index());
++        }
++        int severity = Math.max(policySeverity(policy), effectiveStage.index());
++        if (severity <= 0) {
++            // Healthy local stage: a broad RECOVERY policy still restores degraded ground, while
++            // GROWING maintains and lightly colonises existing grass.
++            return policy == EcologyPolicy.RECOVERY
++                ? applyRecovery(world, surfacePos)
++                : applyGrowing(world, surfacePos, history);
++        }
++        return switch (severity) {
++            case 1 -> applyEarlyDisturbance(world, surfacePos, treatment);
++            case 2 -> applyStrained(world, surfacePos, treatment);
++            case 3 -> applySevereDegradation(world, surfacePos, treatment);
++            default -> applyFractured(world, surfacePos, treatment);
++        };
++    }
++
++    /**
++     * The bare-ground block a treatment exposes where it strips vegetation. Mining scatters
++     * gravel rubble, construction and cultivation leave tilled/compacted dirt, and fire,
++     * forestry and hunting expose coarse (scorched/trampled) dirt.
++     */
++    private static Block bareGroundFor(SurfaceTreatment treatment) {
++        return switch (treatment) {
++            case EXPOSE_GRAVEL -> Blocks.GRAVEL;
++            case OCCUPY, CULTIVATE -> Blocks.DIRT;
++            default -> Blocks.COARSE_DIRT;
++        };
++    }
++
++    /** Ground-level vegetation this system may trample or remove. */
++    private static boolean isGroundVegetation(BlockState state) {
++        return state.isOf(Blocks.TALL_GRASS) || state.isOf(Blocks.DANDELION) || state.isOf(Blocks.POPPY);
++    }
++
++    /** Degradation severity implied by the broad ecological policy (0 = none). */
++    private static int policySeverity(EcologyPolicy policy) {
++        return switch (policy) {
++            case STRAINED -> 2;
++            case FRACTURED -> 4;
++            default -> 0;
++        };
++    }
++
++    /**
++     * EARLY_DISTURBANCE: initial environmental stress — limited vegetation loss and minor ground
++     * changes. Deliberately subtle: a single disturbing event must not look like a road.
++     * Hunting pressure ({@link SurfaceTreatment#TRAMPLE}) only tamps down ground vegetation and
++     * never makes a durable ground change.
++     */
++    private static int applyEarlyDisturbance(ServerWorld world, BlockPos surfacePos, SurfaceTreatment treatment) {
++        int applied = 0;
++        BlockState above = world.getBlockState(surfacePos.up());
++        if (isGroundVegetation(above)) {
++            if (world.random.nextInt(3) == 0) {
++                world.setBlockState(surfacePos.up(), Blocks.AIR.getDefaultState());
++                if (treatment == SurfaceTreatment.BURN && world.random.nextInt(2) == 0) {
++                    world.setBlockState(surfacePos.up(), Blocks.DEAD_BUSH.getDefaultState());
++                }
++                applied++;
+             }
+-            case RECOVERY -> {
+-                return applyRecovery(world, surfacePos);
++        } else if (treatment != SurfaceTreatment.TRAMPLE
++            && world.getBlockState(surfacePos).isOf(Blocks.GRASS_BLOCK) && world.random.nextInt(6) == 0) {
++            world.setBlockState(surfacePos, bareGroundFor(treatment).getDefaultState());
++            applied++;
++        }
++        return applied;
++    }
++
++    /**
++     * SEVERELY_DEGRADED: substantial vegetation loss and persistent exposed ground, short of the
++     * FRACTURED condition. Exposes bare ground and leaves dead vegetation behind, except on
++     * cultivated ground which is left clear so it can regrow.
++     */
++    private static int applySevereDegradation(ServerWorld world, BlockPos surfacePos, SurfaceTreatment treatment) {
++        int applied = 0;
++        BlockState surface = world.getBlockState(surfacePos);
++        if (surface.isOf(Blocks.GRASS_BLOCK) || surface.isOf(Blocks.DIRT)) {
++            world.setBlockState(surfacePos, bareGroundFor(treatment).getDefaultState());
++            applied++;
++        }
++        BlockPos above = surfacePos.up();
++        BlockState aboveState = world.getBlockState(above);
++        if (isGroundVegetation(aboveState)) {
++            world.setBlockState(above, Blocks.AIR.getDefaultState());
++            applied++;
++        } else if (aboveState.isAir() && treatment != SurfaceTreatment.CULTIVATE
++            && world.random.nextInt(2) == 0) {
++            world.setBlockState(above, Blocks.DEAD_BUSH.getDefaultState());
++            applied++;
++        }
++        return applied;
++    }
++
++    /**
++     * Progressive recovery effects scaled by the recovery ladder index (1 EARLY .. 4 MATURE).
++     * Ground is restored first; vegetation re-establishes in later stages only, so recovery is
++     * visibly staged rather than an abrupt switch back to healthy terrain.
++     */
++    private static int applyRecoveryStage(ServerWorld world, BlockPos surfacePos, int index) {
++        int applied = 0;
++        if (TerrainMutationSafety.restoreGroundToGrass(world, surfacePos)) {
++            applied++;
++        }
++        BlockPos above = surfacePos.up();
++        BlockState aboveState = world.getBlockState(above);
++        if (aboveState.isOf(Blocks.DEAD_BUSH)) {
++            world.setBlockState(above, Blocks.AIR.getDefaultState());
++            applied++;
++        } else if (aboveState.isAir()) {
++            int roll = world.random.nextInt(20);
++            if (index >= 4 && roll < 4) {
++                world.setBlockState(above, Blocks.OAK_SAPLING.getDefaultState());
++                applied++;
++            } else if (index >= 3 && roll < 6) {
++                world.setBlockState(above, Blocks.POPPY.getDefaultState());
++                applied++;
++            } else if (index >= 2 && roll < 9) {
++                world.setBlockState(above, Blocks.TALL_GRASS.getDefaultState());
++                applied++;
+             }
+         }
+-        return 0;
++        return applied;
+     }
+ 
+     private static int applyGrowing(ServerWorld world, BlockPos surfacePos, RegionHistory history) {
+@@ -257,41 +1177,45 @@ public final class RegionEcologyManager {
+             return 1;
+         }
+         if (surface.isOf(Blocks.DIRT) || surface.isOf(Blocks.COARSE_DIRT)) {
+-            world.setBlockState(surfacePos, Blocks.GRASS_BLOCK.getDefaultState());
+-            return 1;
++            if (TerrainMutationSafety.restoreGroundToGrass(world, surfacePos)) {
++                return 1;
++            }
+         }
+         return 0;
+     }
+ 
+-    private static int applyStrained(ServerWorld world, BlockPos surfacePos) {
++    private static int applyStrained(ServerWorld world, BlockPos surfacePos, SurfaceTreatment treatment) {
+         BlockState surface = world.getBlockState(surfacePos);
+         int applied = 0;
+         if (surface.isOf(Blocks.GRASS_BLOCK)) {
+-            world.setBlockState(surfacePos, Blocks.COARSE_DIRT.getDefaultState());
++            world.setBlockState(surfacePos, bareGroundFor(treatment).getDefaultState());
+             applied++;
+         }
+         BlockState above = world.getBlockState(surfacePos.up());
+-        if (above.isOf(Blocks.TALL_GRASS) || above.isOf(Blocks.DANDELION) || above.isOf(Blocks.POPPY)) {
++        if (isGroundVegetation(above)) {
+             world.setBlockState(surfacePos.up(), Blocks.AIR.getDefaultState());
+             applied++;
+-        } else if (above.isAir() && world.random.nextInt(3) == 0) {
++        } else if (above.isAir() && treatment != SurfaceTreatment.CULTIVATE && world.random.nextInt(3) == 0) {
+             world.setBlockState(surfacePos.up(), Blocks.DEAD_BUSH.getDefaultState());
+             applied++;
+         }
+         return applied;
+     }
+ 
+-    private static int applyFractured(ServerWorld world, BlockPos surfacePos) {
++    private static int applyFractured(ServerWorld world, BlockPos surfacePos, SurfaceTreatment treatment) {
+         int applied = 0;
+-        if (world.getBlockState(surfacePos).isOf(Blocks.GRASS_BLOCK) || world.getBlockState(surfacePos).isOf(Blocks.DIRT)) {
+-            world.setBlockState(surfacePos, Blocks.COARSE_DIRT.getDefaultState());
++        BlockState surface = world.getBlockState(surfacePos);
++        if (surface.isOf(Blocks.GRASS_BLOCK) || surface.isOf(Blocks.DIRT)) {
++            world.setBlockState(surfacePos, bareGroundFor(treatment).getDefaultState());
+             applied++;
+         }
+         if (world.getBlockState(surfacePos.up()).isAir()) {
+             world.setBlockState(surfacePos.up(), Blocks.DEAD_BUSH.getDefaultState());
+             applied++;
+         }
+-        if (world.random.nextInt(6) == 0) {
++        // Mining breaches the surface with rubble far more readily than other disturbances.
++        int rubbleChance = treatment == SurfaceTreatment.EXPOSE_GRAVEL ? 3 : 6;
++        if (world.random.nextInt(rubbleChance) == 0 && world.getBlockState(surfacePos.east()).isAir()) {
+             world.setBlockState(surfacePos.east(), Blocks.COBBLESTONE.getDefaultState());
+             applied++;
+         }
+@@ -317,8 +1241,7 @@ public final class RegionEcologyManager {
+ 
+     private static int applyRecovery(ServerWorld world, BlockPos surfacePos) {
+         int applied = 0;
+-        if (world.getBlockState(surfacePos).isOf(Blocks.COARSE_DIRT) || world.getBlockState(surfacePos).isOf(Blocks.DIRT)) {
+-            world.setBlockState(surfacePos, Blocks.GRASS_BLOCK.getDefaultState());
++        if (TerrainMutationSafety.restoreGroundToGrass(world, surfacePos)) {
+             applied++;
+         }
+         if (world.getBlockState(surfacePos.up()).isOf(Blocks.DEAD_BUSH)) {
+diff --git a/src/main/java/com/utdmod/field/GrassWearActuator.java b/src/main/java/com/utdmod/field/GrassWearActuator.java
+index e2e50b8..831b8ec 100644
+--- a/src/main/java/com/utdmod/field/GrassWearActuator.java
++++ b/src/main/java/com/utdmod/field/GrassWearActuator.java
+@@ -3,17 +3,318 @@ package com.utdmod.field;
+ import com.utdmod.interpretation.ChunkInterpretation;
+ import com.utdmod.interpretation.IntentType;
+ import com.utdmod.interpretation.SpatialBehaviorHelper;
++import com.utdmod.interpretation.SpatialBehaviorHelper.PathWearTrace;
+ import com.utdmod.interpretation.SubstrateSemantics;
++import com.utdmod.tension.ChunkTensionData;
++import com.utdmod.tension.SpatialTrafficLedger;
++import com.utdmod.tension.SubstrateState;
++import net.minecraft.block.Block;
++import net.minecraft.block.Blocks;
+ import net.minecraft.server.world.ServerWorld;
++import net.minecraft.util.math.ChunkPos;
++
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.atomic.AtomicLong;
+ 
+ /**
+  * Transport-aligned persistent travel corridors expressed as worn paths across loaded chunks.
++ *
++ * <p>The path is substrate-mediated: eligibility is derived from {@code corridorStrength} and
++ * {@code roadFormationTendency} (both computed from the shared substrate by
++ * {@code SubstrateInterpretationEngine}) and the resolved corridor direction follows transport
++ * bias plus the strongest loaded neighbor corridor. No route counter, no predetermined line, no
++ * Baritone dependency.
+  */
+ public final class GrassWearActuator implements FieldActuator {
+ 
++  /**
++   * Minimum corridorStrength for a chunk to be eligible for path formation.
++   *
++   * <p><b>Calibration basis (verified numerically 2026-11-12):</b>
++   * corridorStrength = (Σ |T_stored_neighbor − T_stored_center|) / 4, where
++   * T_stored = max(0, incomingTransport).  For the actively-walked chunk, net
++   * flux is outward so T_stored = 0; the inactive neighbor accumulates
++   * T_stored = pairwiseFlux × transportGain × capacitySink.
++   *
++   * <p>At walking equilibrium (A ≈ 0.033–0.043, single inactive neighbor):
++   * T_stored_inactive ≈ 7.8e-6 – 1.3e-5, so corridorStrength ≈ 1.9e-6 – 3.3e-6.
++   *
++   * <p>This threshold is set at 1.0e-6 so that:
++   * <ul>
++   *   <li>An isolated chunk (symmetric or no neighbors) has CS = 0 and cannot trigger.</li>
++   *   <li>Symmetric activation (equal A both sides) has CS = 0 and cannot trigger.</li>
++   *   <li>Brief walking (< ~30 integration steps, A < 0.025) stays below threshold.</li>
++   *   <li>Sustained asymmetric walking (A ≥ ~0.028, reached after ~40–80 steps) crosses
++   *       threshold and remains eligible while walking continues.</li>
++   *   <li>Sprinting crosses threshold within ~17 s (68 steps).</li>
++   *   <li>Stone mining (A ≈ 0.27) exceeds threshold by ~100×, as intended.</li>
++   * </ul>
++   *
++   * <p>Root cause of the previous 0.0005 value: its Javadoc cited T_stored ≈ 0.0003–0.001
++   * which is 50–100× larger than the actual production value.  0.0005 required A ≈ 0.70,
++   * never reachable from walking (walking equilibrium A ≈ 0.033–0.043).
++   *
++   * <p>Change from 0.0005 (unreachable from walking) to 1e-6 (reachable after ~40–80 steps
++   * of sustained asymmetric walking). Negative controls preserved: stationary = 0, symmetric
++   * = 0, random noise below A = 0.025 = below threshold.
++   * Logged in INTEGRATED_MECHANICS_READINESS/PARAMETER_CHANGE_REGISTER.md.
++   */
++  public static final double CORRIDOR_STRENGTH_THRESHOLD = 1e-6;
++  /** Threshold at which road-formation tendency alone qualifies a chunk. */
++  public static final double ROAD_FORMATION_THRESHOLD = 0.45;
++  /**
++   * Minimum persisted traversal exposure (block-distance units) for foot traffic to qualify.
++   *
++   * <p>Calibration: crossing a 16-block chunk once on foot deposits ~16 units. A live
++   * two-pass run measured 31.55 units: the 30-minute half-life removes roughly 1% while
++   * the player turns around, and per-tick position sampling removes a small amount at
++   * chunk edges. A threshold of 32 therefore required a short third pass in practice.
++   * The threshold is set to 31.0 so two complete passes within roughly half a minute
++   * qualify, while a single pass (15.9-16.0) remains far below. This is a movement
++   * calibration backed by the Phase 9 live trace, not a change to the field equations.
++   */
++  public static final double TRAVERSAL_WEAR_THRESHOLD = 31.0;
++
++  /** Telemetry-only carrier for the eligibility decision. Never read by the decision path. */
++  static final class PathWearResult {
++    final double corridorStrength;
++    final double roadFormationTendency;
++    final double traversalExposure;
++    final IntentType intent;
++    final boolean corridorPass;
++    final boolean roadPass;
++    final boolean traversalPass;
++    final boolean intentPass;
++    final boolean eligible;
++
++    PathWearResult(double corridorStrength, double roadFormationTendency, double traversalExposure,
++                   IntentType intent, boolean corridorPass, boolean roadPass,
++                   boolean traversalPass, boolean intentPass, boolean eligible) {
++      this.corridorStrength = corridorStrength;
++      this.roadFormationTendency = roadFormationTendency;
++      this.traversalExposure = traversalExposure;
++      this.intent = intent;
++      this.corridorPass = corridorPass;
++      this.roadPass = roadPass;
++      this.traversalPass = traversalPass;
++      this.intentPass = intentPass;
++      this.eligible = eligible;
++    }
++  }
++
++  private static final AtomicLong EVALUATION_SEQ = new AtomicLong();
++
++  /**
++   * Authoritative eligibility: CREATE_ROAD intent OR corridor OR road-formation threshold
++   * OR sustained traversal exposure from repeated foot traffic.
++   *
++   * <p>Backward-compatible overload: callers without the traversal ledger behave exactly
++   * as before (traversal branch contributes 0).
++   */
++  public static boolean isPathEligible(double corridorStrength, double roadFormationTendency, IntentType intent) {
++    return isPathEligible(corridorStrength, roadFormationTendency, intent, 0.0);
++  }
++
++  public static boolean isPathEligible(double corridorStrength, double roadFormationTendency,
++                                       IntentType intent, double traversalExposure) {
++    return intent == IntentType.CREATE_ROAD
++        || corridorStrength >= CORRIDOR_STRENGTH_THRESHOLD
++        || roadFormationTendency >= ROAD_FORMATION_THRESHOLD
++        || traversalExposure >= TRAVERSAL_WEAR_THRESHOLD;
++  }
++
++  static PathWearResult evaluatePathGate(double corridorStrength, double roadFormationTendency, IntentType intent) {
++    return evaluatePathGate(corridorStrength, roadFormationTendency, intent, 0.0);
++  }
++
++  static PathWearResult evaluatePathGate(double corridorStrength, double roadFormationTendency,
++                                         IntentType intent, double traversalExposure) {
++    boolean corridorPass = corridorStrength >= CORRIDOR_STRENGTH_THRESHOLD;
++    boolean roadPass = roadFormationTendency >= ROAD_FORMATION_THRESHOLD;
++    boolean traversalPass = traversalExposure >= TRAVERSAL_WEAR_THRESHOLD;
++    boolean intentPass = intent == IntentType.CREATE_ROAD;
++    boolean eligible = corridorPass || roadPass || traversalPass || intentPass;
++    return new PathWearResult(corridorStrength, roadFormationTendency, traversalExposure, intent,
++        corridorPass, roadPass, traversalPass, intentPass, eligible);
++  }
++
++  static PathWearResult telemetryGateOrNull(boolean telemetryOn, double corridorStrength,
++                                            double roadFormationTendency, IntentType intent) {
++    return telemetryGateOrNull(telemetryOn, corridorStrength, roadFormationTendency, intent, 0.0);
++  }
++
++  static PathWearResult telemetryGateOrNull(boolean telemetryOn, double corridorStrength,
++                                            double roadFormationTendency, IntentType intent,
++                                            double traversalExposure) {
++    return telemetryOn
++        ? evaluatePathGate(corridorStrength, roadFormationTendency, intent, traversalExposure)
++        : null;
++  }
++
++  static PathWearTrace telemetryTraceOrNull(boolean telemetryOn) {
++    return telemetryOn ? new PathWearTrace() : null;
++  }
++
++  /**
++   * Progressive spatial wear driver: applies {@link RoadWearModel} stages to the 4×4 cells that
++   * actually received traffic, so geometry follows the real route rather than the chunk's
++   * dominant axis. This is a pure read of the ledger; every mutation goes through
++   * {@link SpatialBehaviorHelper#wearColumnTo}, which re-checks the surface block immediately
++   * before writing and skips ineligible or already-worn blocks.
++   *
++   * <p>Bounded: at most {@link RoadWearModel#COLUMNS_PER_CELL} columns are touched per eligible
++   * cell per pass, using the ledger's rotating cursor so coverage is eventually exhaustive but
++   * each pass has a fixed cost.
++   *
++   * @return number of blocks actually worn
++   */
++  static int wearSpatialTraffic(ServerWorld world, ChunkPos chunkPos, SpatialTrafficLedger ledger,
++                                PathWearTrace trace) {
++    if (world == null || chunkPos == null || ledger == null) {
++      return 0;
++    }
++    long startNs = System.nanoTime();
++    int eligibleCells = 0;
++    int placed = 0;
++    int startX = chunkPos.getStartX();
++    int startZ = chunkPos.getStartZ();
++    for (int index = 0; index < SpatialTrafficLedger.CELLS; index++) {
++      double cellValue = Math.max(ledger.getExposure(index), ledger.getDurableWear(index));
++      double effective = RoadWearModel.effectiveValue(ledger, index);
++      RoadWearModel.RoadStage stage = RoadWearModel.stageFor(effective);
++      if (!RoadWearModel.isWearable(stage)) {
++        continue;
++      }
++      eligibleCells++;
++      // Ratchet durable wear to the cell's own traffic level (excluding the smoothing bonus) so
++      // an established road survives the 30-minute movement-exposure decay; recovery is then
++      // governed by the much longer spatial-wear half-life.
++      ledger.raiseDurableWear(index, cellValue);
++      int gx = SpatialTrafficLedger.cellGridX(index);
++      int gz = SpatialTrafficLedger.cellGridZ(index);
++      int cursor = ledger.nextSampleCursor(index, RoadWearModel.COLUMNS_PER_CELL);
++      for (int c = 0; c < RoadWearModel.COLUMNS_PER_CELL; c++) {
++        int slotSize = SpatialTrafficLedger.CELL_SIZE * SpatialTrafficLedger.CELL_SIZE;
++        int slot = Math.floorMod(cursor + c, slotSize);
++        int x = startX + gx * SpatialTrafficLedger.CELL_SIZE + (slot % SpatialTrafficLedger.CELL_SIZE);
++        int z = startZ + gz * SpatialTrafficLedger.CELL_SIZE + (slot / SpatialTrafficLedger.CELL_SIZE);
++        Block target = targetBlockFor(RoadWearModel.compositionFor(x, z, stage));
++        if (target == null) {
++          continue;
++        }
++        RoadWearMetrics.recordMutationAttempt();
++        int wornY = SpatialBehaviorHelper.wearColumnTo(world, x, z, target);
++        if (wornY >= 0) {
++          placed++;
++          RoadWearMetrics.recordMutationCompleted();
++          if (trace != null) {
++            trace.wornCoordinates.add(x + "," + wornY + "," + z);
++          }
++        } else {
++          RoadWearMetrics.recordInvalidSurfaceSkipped();
++        }
++      }
++    }
++    RoadWearMetrics.recordChunkWearProcessed();
++    RoadWearMetrics.recordCellsEligibleForWear(eligibleCells);
++    RoadWearMetrics.recordUpdateDuration(System.nanoTime() - startNs);
++    return placed;
++  }
++
++  /**
++   * Maps a wear composition to a Minecraft block from the existing palette. Exposed ground at
++   * the initial stage becomes plain dirt (not a finished path); later stages may produce dirt
++   * path or coarse dirt for a mixed surface.
++   */
++  static Block targetBlockFor(RoadWearModel.Composition composition) {
++    if (composition == null) {
++      return null;
++    }
++    return switch (composition) {
++      case EXPOSED_DIRT -> Blocks.DIRT;
++      case DIRT_PATH -> Blocks.DIRT_PATH;
++      case COARSE_DIRT -> Blocks.COARSE_DIRT;
++      case NONE -> null;
++    };
++  }
++
++  static Map<String, Object> buildActuatorEvaluationRecord(
++      long tick, String dimension, int chunkX, int chunkZ,
++      SubstrateState substrate, PathWearResult gate, PathWearTrace trace) {
++    long seq = EVALUATION_SEQ.incrementAndGet();
++    String evaluationId = dimension + ":" + chunkX + "," + chunkZ + "@" + tick + "#" + seq;
++
++    Map<String, Object> m = new LinkedHashMap<>();
++    m.put("event", com.utdmod.replay.SemanticTelemetrySchema.EVENT_ACTUATOR_EVALUATION);
++    m.put("schema_version", com.utdmod.replay.SemanticTelemetrySchema.VERSION);
++    m.put("session_id", com.utdmod.replay.SemanticTelemetry.currentSessionId());
++    m.put("actuator_id", "grass_wear");
++    m.put("evaluation_id", evaluationId);
++    m.put("evaluation_seq", seq);
++    m.put("tick", tick);
++    m.put("dimension", dimension);
++    m.put("chunk_x", chunkX);
++    m.put("chunk_z", chunkZ);
++
++    Map<String, Object> sub = new LinkedHashMap<>();
++    sub.put("activation", substrate.getActivation());
++    sub.put("memory", substrate.getMemory());
++    sub.put("field_depth", substrate.getFieldDepth());
++    sub.put("baseline", substrate.getBaseline());
++    sub.put("structural_resistance", substrate.getStructuralResistance());
++    sub.put("transport", substrate.getTransport());
++    sub.put("capacity", substrate.getCapacity());
++    m.put("substrate", sub);
++
++    m.put("corridor_strength", gate.corridorStrength);
++    m.put("road_formation_tendency", gate.roadFormationTendency);
++    m.put("traversal_exposure", gate.traversalExposure);
++    m.put("intent", gate.intent != null ? gate.intent.name() : null);
++    m.put("corridor_pass", gate.corridorPass);
++    m.put("road_pass", gate.roadPass);
++    m.put("traversal_pass", gate.traversalPass);
++    m.put("intent_pass", gate.intentPass);
++    m.put("eligible", gate.eligible);
++
++    boolean wearAttempted = gate.eligible;
++    List<String> wornCoordinates = trace != null ? List.copyOf(trace.wornCoordinates) : List.of();
++    int blocksWorn = wornCoordinates.size();
++    boolean worldAccepted = blocksWorn > 0;
++
++    Map<String, Object> wear = new LinkedHashMap<>();
++    wear.put("attempted", wearAttempted);
++    wear.put("attempt_id", wearAttempted ? evaluationId : null);
++    wear.put("direction_step_x", trace != null ? trace.directionStepX : 0);
++    wear.put("direction_step_z", trace != null ? trace.directionStepZ : 0);
++    wear.put("corridor_strength_resolved", trace != null ? trace.corridorStrength : 0.0);
++    wear.put("worn_coordinates", wornCoordinates);
++    wear.put("blocks_worn", blocksWorn);
++    wear.put("world_accepted", worldAccepted);
++    wear.put("outcome_stage", deriveOutcomeStage(gate, trace));
++    m.put("path_wear", wear);
++    return m;
++  }
++
++  /** Distinguishes the outcome stages without collapsing them into a single boolean. */
++  static String deriveOutcomeStage(PathWearResult gate, PathWearTrace trace) {
++    if (!gate.eligible) {
++      return "ELIGIBILITY_DENIED";
++    }
++    if (trace == null) {
++      return "ELIGIBILITY_GRANTED";
++    }
++    if (trace.wornCoordinates.isEmpty()) {
++      return "NO_VALID_SURFACE";
++    }
++    return "WEAR_SUCCEEDED";
++  }
++
+   @Override
+   public com.utdmod.experiment.ActuatorOutcome actuate(ServerWorld world, ChunkInterpretation interpretation) {
+-    if (world == null || interpretation == null || interpretation.semantics == null) {
++    if (world == null || interpretation == null || interpretation.semantics == null
++        || interpretation.substrate == null) {
+       return com.utdmod.experiment.ActuatorOutcome.THRESHOLD_NOT_MET;
+     }
+     if (!SpatialBehaviorHelper.isChunkLoaded(world, interpretation.chunkPos)) {
+@@ -22,17 +323,70 @@ public final class GrassWearActuator implements FieldActuator {
+ 
+     SubstrateSemantics semantics = interpretation.semantics;
+     IntentType intent = interpretation.primaryIntent != null ? interpretation.primaryIntent.type : null;
+-    if (intent != IntentType.CREATE_ROAD
+-        && semantics.roadFormationTendency < 0.45
+-        && semantics.corridorStrength < 0.02) {
++    double corridorStrength = semantics.corridorStrength;
++    double roadFormationTendency = semantics.roadFormationTendency;
++
++    boolean telemetryOn = com.utdmod.replay.SemanticTelemetry.isEnabled();
++    double traversalExposure = interpretation.traversalExposure;
++    PathWearResult gate = telemetryGateOrNull(telemetryOn, corridorStrength, roadFormationTendency,
++        intent, traversalExposure);
++    boolean eligible;
++    if (gate != null) {
++      eligible = gate.eligible;
++    } else {
++      eligible = isPathEligible(corridorStrength, roadFormationTendency, intent, traversalExposure);
++    }
++    PathWearTrace trace = telemetryTraceOrNull(telemetryOn);
++
++    if (!eligible) {
++      if (telemetryOn) {
++        com.utdmod.replay.SemanticTelemetry.openSessionIfPersisting();
++        com.utdmod.replay.SemanticTelemetry.recordActuatorEvaluation(
++            buildActuatorEvaluationRecord(world.getTime(),
++                world.getRegistryKey().getValue().toString(),
++                interpretation.chunkPos.x, interpretation.chunkPos.z,
++                interpretation.substrate, gate, trace));
++      }
+       return com.utdmod.experiment.ActuatorOutcome.THRESHOLD_NOT_MET;
+     }
+ 
+-    int steps = Math.max(1, (int) Math.ceil(semantics.roadFormationTendency * 8.0));
++    int steps = Math.max(1, (int) Math.ceil(roadFormationTendency * 8.0));
+     if (intent == IntentType.INITIATE_TRADE || intent == IntentType.CREATE_ROAD) {
+       steps = Math.max(steps, 4);
+     }
+-    int worn = SpatialBehaviorHelper.wearCorridorSegment(world, interpretation.chunkPos, interpretation, steps);
++    // A foot-traffic corridor should span the chunk rather than wear only its centre.
++    if (traversalExposure >= TRAVERSAL_WEAR_THRESHOLD) {
++      steps = Math.max(steps, 9);
++    }
++
++    int worn;
++    SpatialTrafficLedger ledger = ChunkTensionData.getServerState(world)
++        .getSpatialTraffic(interpretation.chunkPos);
++    if (ledger != null && ledger.hasWearableCells(RoadWearModel.STAGE1_THRESHOLD)) {
++      // Movement-attributed route: wear follows the actual traffic distribution, not the chunk's
++      // dominant axis, so curved/branched/variable-width routes emerge from real movement.
++      worn = wearSpatialTraffic(world, interpretation.chunkPos, ledger, trace);
++    } else if (ledger != null) {
++      // Movement was recorded here but has not yet accumulated to the initial-wear stage.
++      // Wear nothing yet rather than drawing a premature straight line: below threshold the
++      // route is still Stage 0 (natural terrain).
++      worn = 0;
++    } else {
++      // No recorded movement (substrate-induced corridor from trade/road intent or corridor
++      // strength): preserve the validated Phase 9 corridor-wear path unchanged.
++      worn = SpatialBehaviorHelper.wearCorridorSegment(
++          world, interpretation.chunkPos, interpretation, steps, trace);
++    }
++
++    if (telemetryOn) {
++      com.utdmod.replay.SemanticTelemetry.openSessionIfPersisting();
++      com.utdmod.replay.SemanticTelemetry.recordActuatorEvaluation(
++          buildActuatorEvaluationRecord(world.getTime(),
++              world.getRegistryKey().getValue().toString(),
++              interpretation.chunkPos.x, interpretation.chunkPos.z,
++              interpretation.substrate, gate, trace));
++    }
++
+     if (worn > 0) {
+       return com.utdmod.experiment.ActuatorOutcome.SUCCESS;
+     }
+diff --git a/src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java b/src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java
+index e9096af..a688aad 100644
+--- a/src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java
++++ b/src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java
+@@ -1,6 +1,9 @@
+ package com.utdmod.interpretation;
+ 
++import com.utdmod.core.TerrainMutationSafety;
++import com.utdmod.field.RoadWearModel;
+ import net.minecraft.block.Block;
++import net.minecraft.block.BlockState;
+ import net.minecraft.block.Blocks;
+ import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.util.math.BlockPos;
+@@ -71,6 +74,29 @@ public final class SpatialBehaviorHelper {
+     return new CorridorDirection(stepX, stepZ, strength);
+   }
+ 
++  /**
++   * Path-wear direction. For a chunk with recorded foot traffic, the dominant movement
++   * axis is authoritative; otherwise the substrate transport direction is used.
++   * The returned step is cardinal so a worn segment stays inside the chunk.
++   */
++  public static CorridorDirection resolvePathDirection(ServerWorld world, ChunkInterpretation self) {
++    CorridorDirection base = resolveCorridorDirection(world, self);
++    if (self == null || self.traversalExposure <= 0.0) {
++      return base;
++    }
++    if (self.traversalAxisX <= 0.0 && self.traversalAxisZ <= 0.0) {
++      return base;
++    }
++    int stepX = 0;
++    int stepZ = 0;
++    if (self.traversalAxisX >= self.traversalAxisZ) {
++      stepX = base.stepX() != 0 ? base.stepX() : 1;
++    } else {
++      stepZ = base.stepZ() != 0 ? base.stepZ() : 1;
++    }
++    return new CorridorDirection(stepX, stepZ, Math.max(base.strength(), self.traversalExposure));
++  }
++
+   public static Vec3d corridorTarget(ServerWorld world, Vec3d from, ChunkInterpretation self, double distance) {
+     if (from == null || self == null) {
+       return Vec3d.ZERO;
+@@ -101,50 +127,251 @@ public final class SpatialBehaviorHelper {
+    */
+   public static int wearCorridorSegment(ServerWorld world, ChunkPos chunkPos, ChunkInterpretation interpretation,
+                                         int maxSteps) {
++    return wearCorridorSegment(world, chunkPos, interpretation, maxSteps, null);
++  }
++
++  /**
++   * Corridor wear with optional telemetry trace. When {@code trace} is non-null, every successfully
++   * worn block coordinate is appended to {@code trace.wornCoordinates} in the exact order it was
++   * modified. The trace is never read by the decision path — it is a write-only observational
++   * carrier, allocated only when telemetry is enabled by the caller.
++   */
++  public static int wearCorridorSegment(ServerWorld world, ChunkPos chunkPos, ChunkInterpretation interpretation,
++                                        int maxSteps, PathWearTrace trace) {
+     if (!isChunkLoaded(world, chunkPos) || interpretation == null) {
+       return 0;
+     }
+-    CorridorDirection dir = resolveCorridorDirection(world, interpretation);
++    CorridorDirection dir = resolvePathDirection(world, interpretation);
++    // Keep the worn segment cardinal and inside the chunk. A diagonal step would leave
++    // the chunk partway through the span and produce a dashed segment.
++    int stepX = dir.stepX;
++    int stepZ = dir.stepZ;
++    if (Math.abs(stepX) >= Math.abs(stepZ)) {
++      stepX = stepX != 0 ? stepX : 1;
++      stepZ = 0;
++    } else {
++      stepZ = stepZ != 0 ? stepZ : 1;
++      stepX = 0;
++    }
++    if (trace != null) {
++      trace.directionStepX = stepX;
++      trace.directionStepZ = stepZ;
++      trace.corridorStrength = dir.strength;
++    }
+     int startX = chunkPos.getStartX() + 8;
+     int startZ = chunkPos.getStartZ() + 8;
++    int half = Math.max(1, maxSteps / 2);
+     int placed = 0;
+-    for (int step = 0; step < maxSteps; step++) {
+-      int x = startX + dir.stepX * step * 2;
+-      int z = startZ + dir.stepZ * step * 2;
++    for (int step = -half; step <= half; step++) {
++      int x = startX + stepX * step * 2;
++      int z = startZ + stepZ * step * 2;
++      // Stay strictly inside this chunk so a segment never spills into a neighbour
++      // without that neighbour's own eligibility decision.
++      if ((x >> 4) != chunkPos.x || (z >> 4) != chunkPos.z) {
++        continue;
++      }
+       if (!isChunkLoaded(world, x, z)) {
+-        break;
++        continue;
+       }
+-      if (wearPathAt(world, x, z)) {
++      int wornY = wearPathAtY(world, x, z);
++      if (wornY >= 0) {
+         placed++;
++        if (trace != null) {
++          trace.wornCoordinates.add(x + "," + wornY + "," + z);
++        }
+       }
+     }
+     return placed;
+   }
+ 
++  /**
++   * Telemetry-only write carrier for path-wear operations. Never read by actuator decision logic.
++   */
++  public static final class PathWearTrace {
++    public int directionStepX;
++    public int directionStepZ;
++    public double corridorStrength;
++    public final java.util.List<String> wornCoordinates = new java.util.ArrayList<>();
++  }
++
+   public static boolean wearPathAt(ServerWorld world, int x, int z) {
++    return wearPathAtY(world, x, z) >= 0;
++  }
++
++  /**
++   * Terrain-aware single-column wear to an explicit target block.
++   *
++   * <p>Unlike {@link #wearPathAtY}, which hard-codes the grass→path / dirt→coarse transitions,
++   * this variant lets a progressive wear model choose the material per column while keeping the
++   * same safety contract: the surface block is re-read immediately before mutation, only natural
++   * eligible blocks are transformed, and already-worn or ineligible blocks are left untouched.
++   *
++   * @return the modified y level, or {@code -1} when no safe mutation occurred
++   */
++  public static int wearColumnTo(ServerWorld world, int x, int z, Block target) {
++    if (target == null || !isChunkLoaded(world, x, z)) {
++      return -1;
++    }
++    BlockPos surfacePos = findSurfaceBlock(world, x, z);
++    if (surfacePos == null) {
++      return -1;
++    }
++    Block existing = world.getBlockState(surfacePos).getBlock();
++    if (existing == target) {
++      return -1; // idempotent: nothing to do
++    }
++    // Monotone composition progression: natural grass/dirt may be converted, and a column already
++    // on the wear ladder may advance to an equal/later material (e.g. DIRT_PATH -> COARSE_DIRT).
++    // It may never be downgraded and non-soil blocks are never convertible.
++    RoadWearModel.Composition existingComposition = RoadWearModel.compositionOf(existing);
++    RoadWearModel.Composition targetComposition = RoadWearModel.compositionOf(target);
++    if (!RoadWearModel.canProgress(existingComposition, targetComposition)) {
++      return -1; // already-worn at a later stage, or an ineligible/protected surface
++    }
++    // Re-read immediately before mutation so a block placed between the eligibility check and
++    // the write is never overwritten (mutation ownership / TOCTOU safety).
++    if (world.getBlockState(surfacePos).getBlock() != existing) {
++      return -1;
++    }
++    world.setBlockState(surfacePos, target.getDefaultState());
++    return surfacePos.getY();
++  }
++
++  /**
++   * Wears a single column and returns the y level modified, or -1 if no eligible block was found.
++   * Uses a heightmap-based surface scan: starts from the top of the world and scans downward
++   * to find the first non-air block (the actual surface), then checks block eligibility.
++   *
++   * Only mutates natural GRASS_BLOCK (→DIRT_PATH) and DIRT (→COARSE_DIRT); never player-placed,
++   * container, functional, or valuable blocks. Already-worn blocks (DIRT_PATH, COARSE_DIRT)
++   * are idempotent — they are not re-mutated.
++   */
++  public static int wearPathAtY(ServerWorld world, int x, int z) {
+     if (!isChunkLoaded(world, x, z)) {
++      return -1;
++    }
++    // Heightmap-based surface scan: find the first non-air block from top down.
++    // This is far more defensible than a fixed y=62-120 range because it adapts to
++    // the actual terrain height at this column, whether in mountains, plains, or caves.
++    BlockPos surfacePos = findSurfaceBlock(world, x, z);
++    if (surfacePos == null) {
++      return -1;
++    }
++    BlockState surfaceState = world.getBlockState(surfacePos);
++    Block block = surfaceState.getBlock();
++    // Idempotent: already-worn blocks are not re-mutated.
++    if (block == Blocks.DIRT_PATH || block == Blocks.COARSE_DIRT) {
++      return -1;
++    }
++    // Eligibility check: only mutate natural surface blocks that are safe to wear.
++    if (!isPathEligibleBlock(block)) {
++      return -1;
++    }
++    if (block == Blocks.GRASS_BLOCK) {
++      world.setBlockState(surfacePos, Blocks.DIRT_PATH.getDefaultState());
++      return surfacePos.getY();
++    }
++    if (block == Blocks.DIRT) {
++      world.setBlockState(surfacePos, Blocks.COARSE_DIRT.getDefaultState());
++      return surfacePos.getY();
++    }
++    return -1;
++  }
++
++  /**
++   * Block-level decorative cover that must never be treated as the ground surface and must never
++   * be mutated by road wear: ground vegetation, flowers, dead bush, snow layers, vines and tree
++   * canopy/leaves. Ground beneath cover is still eligible; the cover itself is left untouched.
++   */
++  public static boolean isDecorativeCover(BlockState state) {
++    if (state == null || state.isAir()) {
+       return false;
+     }
+-    for (int y = 62; y < 120; y++) {
+-      BlockPos pos = new BlockPos(x, y, z);
+-      Block block = world.getBlockState(pos).getBlock();
+-      if (block == Blocks.GRASS_BLOCK) {
+-        world.setBlockState(pos, Blocks.DIRT_PATH.getDefaultState());
+-        return true;
+-      }
+-      if (block == Blocks.DIRT) {
+-        world.setBlockState(pos, Blocks.COARSE_DIRT.getDefaultState());
+-        return true;
++    Block block = state.getBlock();
++    if (block == Blocks.SHORT_GRASS || block == Blocks.TALL_GRASS
++        || block == Blocks.FERN || block == Blocks.LARGE_FERN
++        || block == Blocks.DEAD_BUSH || block == Blocks.SNOW
++        || block == Blocks.VINE) {
++      return true;
++    }
++    return state.isIn(net.minecraft.registry.tag.BlockTags.SMALL_FLOWERS)
++        || state.isIn(net.minecraft.registry.tag.BlockTags.TALL_FLOWERS)
++        || state.isIn(net.minecraft.registry.tag.BlockTags.LEAVES);
++  }
++
++  /** Returned by {@link #resolveGroundY} when a column contains no ground/obstruction. */
++  public static final int NO_GROUND = Integer.MIN_VALUE;
++
++  /**
++   * Pure column-resolution rule: starting at {@code topY} and moving down to (but excluding)
++   * {@code bottomY}, skip air and decorative cover and return the first remaining block, or
++   * {@link #NO_GROUND} when the column is only air/cover.
++   *
++   * <p>Extracted from {@link #findSurfaceBlock(ServerWorld, int, int)} so the "cover is not
++   * ground" rule can be regression-tested without a live world or the Minecraft block registry.
++   */
++  public static int resolveGroundY(int topY, int bottomY,
++                                   java.util.function.IntPredicate isAir,
++                                   java.util.function.IntPredicate isCover) {
++    for (int y = topY; y > bottomY; y--) {
++      if (isAir.test(y) || isCover.test(y)) {
++        continue;
+       }
++      return y;
++    }
++    return NO_GROUND;
++  }
++
++  /**
++   * Finds the intended ground surface for a column: the first non-air block that is not
++   * decorative cover.
++   *
++   * <p>A plain "topmost non-air" scan conflates cover with ground. A grass block under short
++   * grass, a flower or a leaf canopy was therefore reported as ineligible and never worn, even
++   * though the soil beneath it is a valid road surface. This scan skips air and the decorative
++   * cover listed by {@link #isDecorativeCover(BlockState)} and stops at the first real ground or
++   * obstruction. It never mutates the cover; callers write only the returned position, and the
++   * existing ownership predicates decide whether that position may be written.
++   *
++   * @return the position of the resolved ground/obstruction, or {@code null} when unavailable
++   */
++  public static BlockPos findSurfaceBlock(ServerWorld world, int x, int z) {
++    if (!isChunkLoaded(world, x, z)) {
++      return null;
++    }
++    int topY = world.getTopY();
++    int bottomY = world.getBottomY();
++    int y = resolveGroundY(
++        topY,
++        bottomY,
++        candidateY -> world.getBlockState(new BlockPos(x, candidateY, z)).isAir(),
++        candidateY -> isDecorativeCover(world.getBlockState(new BlockPos(x, candidateY, z))));
++    if (y == NO_GROUND) {
++      return null;
+     }
+-    return false;
++    return new BlockPos(x, y, z);
++  }
++
++  /**
++   * Block eligibility for path wearing. Only natural surface blocks that are safe to
++   * transform into path elements are eligible. Player-placed blocks, containers,
++   * functional blocks, valuable blocks, and already-worn blocks are excluded. Delegates to the
++   * shared {@link TerrainMutationSafety} contract so road wear and ecological succession agree on
++   * terrain eligibility and on road-surface protection.
++   *
++   * Limitation: Without block-placement provenance, we cannot distinguish player-placed
++   * GRASS_BLOCK from natural GRASS_BLOCK. This is a conservative check based on block
++   * type only. If reliable placement provenance becomes available, this should be extended.
++   */
++  public static boolean isPathEligibleBlock(Block block) {
++    return TerrainMutationSafety.canWearAsRoad(block);
+   }
+ 
+   public static BlockPos findSurface(ServerWorld world, int x, int z) {
+     if (!isChunkLoaded(world, x, z)) {
+       return null;
+     }
+-    for (int y = world.getTopY(); y > 48; y--) {
++    for (int y = world.getTopY(); y > world.getBottomY(); y--) {
+       BlockPos pos = new BlockPos(x, y, z);
+       if (world.getBlockState(pos).isAir() && !world.getBlockState(pos.down()).isAir()) {
+         return pos;

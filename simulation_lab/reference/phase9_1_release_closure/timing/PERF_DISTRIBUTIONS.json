@@ -1,0 +1,43 @@
+{
+  "_note": "Derived extraction of the live performance distributions. Source of truth is raw_logs/. All values are exactly as measured; the residual ~612 ms single-invocation tail is NOT removed.",
+  "provenance": {
+    "date": "2026-11-16/2026-11-17",
+    "source_commit": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+    "candidate_jar_sha256": "9fdde33e26747b4452ee6b7ff7d1fd29939e069de322db26dfc6e04f0089148d",
+    "jvm": "Java 17, -Xms768M -Xmx1536M -XX:+UseG1GC",
+    "world": "/tmp/utd91/server/world"
+  },
+  "G09_mspt": {
+    "idle":   {"count":2980,"mean_ms":9.932,"median_ms":7.450,"p90_ms":16.757,"p95_ms":21.372,"p99_ms":49.121,"max_ms":1421.532,"tps":20.000,"overrun50":28,"warning100":4,"sample_s":149.0},
+    "active": {"count":1214,"mean_ms":8.005,"median_ms":6.596,"p90_ms":15.057,"p95_ms":19.291,"p99_ms":27.512,"max_ms":64.058,"tps":20.000,"overrun50":1,"warning100":0,"sample_s":60.7}
+  },
+  "G08_invocation_idle": {
+    "actuate": {"count":5960,"min_us":31.753,"mean_us":200.030,"median_us":151.912,"p90_us":334.622,"p95_us":410.717,"p99_us":608.811,"max_us":31947.304,"total_ms":1192.181},
+    "ore":     {"count":1926,"min_us":1.767,"mean_us":51.131,"median_us":10.662,"p90_us":34.087,"p95_us":68.165,"p99_us":218.248,"max_us":31481.905,"total_ms":98.480},
+    "crop":    {"count":5960,"min_us":9.088,"mean_us":69.718,"median_us":48.287,"p90_us":141.573,"p95_us":178.133,"p99_us":243.844,"max_us":5269.058,"total_ms":415.520},
+    "surface": {"count":5960,"min_us":1.182,"mean_us":4.836,"median_us":4.000,"p90_us":7.644,"p95_us":9.111,"p99_us":15.423,"max_us":1861.855,"total_ms":28.828}
+  },
+  "G08_invocation_active": {
+    "actuate": {"count":2818,"min_us":25.823,"mean_us":162.031,"median_us":125.369,"p90_us":285.465,"p95_us":350.562,"p99_us":557.191,"max_us":6051.319,"total_ms":456.604},
+    "crop":    {"count":2813,"mean_us":65.335,"max_us":2280.781}
+  },
+  "G10_crop_probe": {
+    "actuate": {"count":2156,"min_us":51.675,"mean_us":797.678,"median_us":151.859,"p90_us":330.732,"p95_us":451.024,"p99_us":1750.583,"max_us":612841.925,"total_ms":1719.796},
+    "crop":    {"count":2156,"min_us":7.864,"mean_us":635.204,"median_us":48.086,"p90_us":107.156,"p95_us":149.732,"p99_us":330.225,"max_us":612391.608,"total_ms":1369.501},
+    "eligibility_reached": false,
+    "residual_tail_note": "Historical 830.7 ms tail NOT eliminated; single-invocation ~612 ms measured."
+  },
+  "G12_G23_soak": {
+    "soak_seconds":420,
+    "rss_samples_kB_count":43,
+    "rss_min_kB":1765228,
+    "rss_max_kB":1916304,
+    "rss_median_approx_kB":1815500,
+    "gc_pause_count":65,
+    "gc_pause_total_ms":4318.846,
+    "gc_pause_max_ms":506.006,
+    "heap_peak_MB":932,
+    "heap_settled_MB":500,
+    "rss_point_checks_kB": {"idle":1579288,"active":1587148}
+  }
+}

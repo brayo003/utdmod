@@ -1,0 +1,21 @@
+// Phase 4 execution helper. This init script adds a JavaExec task at invocation time and does
+// NOT modify build.gradle. Example:
+//   ./gradlew -I simulation_lab/reference/phase4/tools/phase4.init.gradle phase4Exec \
+//     -Pphase4Main=com.utdmod.reference.phase4.Phase4Run \
+//     -Pphase4Args="--config <config> --out <run-dir>"
+allprojects { p ->
+    p.afterEvaluate {
+        if (p.plugins.hasPlugin('java')) {
+            p.tasks.register('phase4Exec', JavaExec) {
+                group = 'reference'
+                description = 'Phase 4 provenance-preserving execution helper (init-script task).'
+                dependsOn p.tasks.named('referenceClasses')
+                classpath = p.sourceSets.reference.runtimeClasspath
+                mainClass = p.findProperty('phase4Main')
+                    ?: 'com.utdmod.reference.phase4.Phase4Run'
+                def raw = p.findProperty('phase4Args')
+                args = raw == null ? [] : raw.toString().trim().split(/\s+/).findAll { it }
+            }
+        }
+    }
+}

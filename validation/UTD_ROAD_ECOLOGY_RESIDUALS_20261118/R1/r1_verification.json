@@ -1,0 +1,212 @@
+{
+  "baseline_stack": [
+    [
+      69,
+      "minecraft:dirt"
+    ],
+    [
+      68,
+      "minecraft:dirt"
+    ],
+    [
+      67,
+      "minecraft:dirt"
+    ],
+    [
+      66,
+      "minecraft:stone"
+    ],
+    [
+      65,
+      "minecraft:stone"
+    ],
+    [
+      64,
+      "minecraft:stone"
+    ],
+    [
+      63,
+      "minecraft:stone"
+    ],
+    [
+      62,
+      "minecraft:stone"
+    ],
+    [
+      61,
+      "minecraft:stone"
+    ],
+    [
+      60,
+      "minecraft:stone"
+    ]
+  ],
+  "baseline_surface": {
+    "block": "minecraft:dirt",
+    "y": 69
+  },
+  "cell": {
+    "cell_coord": [
+      229,
+      -67
+    ],
+    "cell_grid": [
+      1,
+      1
+    ],
+    "cell_index": 5,
+    "chunk": [
+      57,
+      -17
+    ],
+    "chunk_start": [
+      912,
+      -272
+    ],
+    "is_probe": true,
+    "local_slot": 0,
+    "probe": [
+      916,
+      -268
+    ]
+  },
+  "cell_stage_final": "ESTABLISHED_ROAD",
+  "column": [
+    916,
+    -268
+  ],
+  "composition": {
+    "density": 0.2835257474520093,
+    "material": 0.9035331955865658,
+    "target": "coarse_dirt"
+  },
+  "cross_checks": {
+    "ecology_regions_processed": [
+      {
+        "label": "R2_road_pass04",
+        "regions_processed": 0
+      },
+      {
+        "label": "R2_road_pass08",
+        "regions_processed": 0
+      },
+      {
+        "label": "R2_road_pass12",
+        "regions_processed": 0
+      },
+      {
+        "label": "R2_road_final",
+        "regions_processed": 0
+      }
+    ],
+    "randomTickSpeed": "0"
+  },
+  "cursor_series": {
+    "R2_road_final": {
+      "cursor": 8,
+      "durable": 87.859,
+      "exposure": 86.757,
+      "stage": "ESTABLISHED_ROAD"
+    },
+    "R2_road_pass04": {
+      "cursor": 2,
+      "durable": 60.844,
+      "exposure": 60.315,
+      "stage": "ESTABLISHED_TRAIL"
+    },
+    "R2_road_pass08": {
+      "cursor": 4,
+      "durable": 74.566,
+      "exposure": 73.923,
+      "stage": "ESTABLISHED_ROAD"
+    },
+    "R2_road_pass12": {
+      "cursor": 0,
+      "durable": 87.89,
+      "exposure": 87.126,
+      "stage": "ESTABLISHED_ROAD"
+    }
+  },
+  "final_stack": [
+    [
+      69,
+      "minecraft:grass_block"
+    ],
+    [
+      68,
+      "minecraft:dirt"
+    ],
+    [
+      67,
+      "minecraft:dirt"
+    ],
+    [
+      66,
+      "minecraft:stone"
+    ],
+    [
+      65,
+      "minecraft:stone"
+    ],
+    [
+      64,
+      "minecraft:stone"
+    ],
+    [
+      63,
+      "minecraft:stone"
+    ],
+    [
+      62,
+      "minecraft:stone"
+    ],
+    [
+      61,
+      "minecraft:stone"
+    ],
+    [
+      60,
+      "minecraft:stone"
+    ]
+  ],
+  "final_surface": {
+    "block": "minecraft:grass_block",
+    "y": 69
+  },
+  "hex": "m268",
+  "probe_rule": {
+    "offset": 4,
+    "road_ownership_check": false,
+    "rule": "first COARSE_DIRT in [ymin,ymax) -> GRASS_BLOCK, then return",
+    "source": "field/ResourceRegenerationActuator.java",
+    "y_range": [
+      60,
+      100
+    ]
+  },
+  "stage_timeline": {
+    "final": {
+      "block": "minecraft:grass_block",
+      "y": 69
+    },
+    "pass04": {
+      "block": "minecraft:dirt",
+      "y": 69
+    },
+    "pass08": {
+      "block": "minecraft:grass_block",
+      "y": 69
+    },
+    "pass12": {
+      "block": "minecraft:grass_block",
+      "y": 69
+    }
+  },
+  "transition": "minecraft:dirt -> minecraft:grass_block",
+  "verdict": {
+    "causal_chain": "INFERRED",
+    "classification": "INCONCLUSIVE",
+    "direct_intermediate_state": "NOT CAPTURED",
+    "mechanism": "ACTUATOR_PROBE_CONVERSION (identified, high confidence)"
+  }
+}

@@ -1,0 +1,14 @@
+REVERSE-EDIT PROOF — PHASE A2
+=============================
+
+Method: start from the post-A2 ChunkTensionData.java, reverse every A2 edit with exact
+string replacement, then hash. If the reconstructed hash equals the recorded A1 post hash,
+the A2 delta is exactly the new files plus the listed edits and nothing else.
+
+Command: python3 reverse_a2.py
+
+original bytes: 59714
+reconstructed bytes: 54189
+reconstructed sha256: bddac3afaa69b1234e2eea432f7514f7997fe9fda47198bb83f27f21e932ec01
+A1 post-A2 baseline: bddac3afaa69b1234e2eea432f7514f7997fe9fda47198bb83f27f21e932ec01
+MATCH

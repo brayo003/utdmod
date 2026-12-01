@@ -1,0 +1,28 @@
+# Persistence (PS1) summary
+wall: 2026-11-17T16:22:42
+
+## Pre-restart (50_PERSISTENCE/PS1_pre_restart.txt)
+- region identity=4 chunks=2 age=452 maturity=0.0588 mined=161 (members -10,-23 -10,-22)
+- road chunk (-15,-20): exposure=73.209 axisX=73.208
+- road strip: covered 69/145 mean_w=0.897 max_w=4
+- hashes: world/data/{chunk_tension_data,utd_region_state}.dat and region files recorded
+
+## Restart
+- save-all flush; /stop; clean exit; same JVM/args relaunched from server directory
+- "Done (15.281s)" and RCON available
+
+## Post-restart, no player online (50_PERSISTENCE/PS1_post_restart.txt)
+- region identity=4 rehydrated: chunks=1 age=515 maturity=0.0541 mined=161
+- road chunk (-15,-20): exposure=71.440 (slow decay, same order)
+- geometry after restart: covered 69/145 mean_w=0.897 max_w=4 (identical)
+- strip diff: exactly 1 column changed (grass_block -> dirt); every dirt_path column identical
+- level.dat and data/region hashes changed as expected from a normal save
+
+## Live reconnect (50_PERSISTENCE/PS1_live_after_restart.txt)
+- client rejoined; chunk (-15,-20) exposure=67.385; region identity=4 still present
+- screenshot screenshots/road_after_restart_mid.png
+
+Verdict: PASS. Road geometry and surface composition survived a full server restart;
+region identity/history and traversal exposure rehydrated. Region membership shrank
+from 2 to 1 chunk as unloaded chunks were pruned, and maturity decayed slightly,
+which is consistent with the loaded-chunk-only region refresh.

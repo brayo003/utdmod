@@ -1,0 +1,168 @@
+{
+  "constants": {
+    "band_1_threshold": 1.0,
+    "columns_per_cell": 2,
+    "default_stability": 0.5,
+    "degradation_rate": 1.0,
+    "max_per_step": 2.0,
+    "mining_weight": 0.12,
+    "probe_offset": 4,
+    "probe_ymax": 100,
+    "probe_ymin": 60,
+    "recovery_rate": 0.25,
+    "recovery_relief": 0.7,
+    "reference": 6.0,
+    "region_step": 4,
+    "road_coarse_threshold": 0.65,
+    "road_density_threshold": 0.93,
+    "source_sha256": {
+      "ecology/DisturbanceInterpreter.java": "c2254f42a6bb68d85fff119f847173efa7743aaad5d7a76a4210d8a1765d81bb",
+      "ecology/SuccessionModel.java": "a1be01432c3eaa5773fdd297912b96a3fea196627d8cecd5b5e8a8bbf9b2e4d8",
+      "field/ResourceRegenerationActuator.java": "277bd4ad48c0bfaa16186ff0d40dc8c22e0174a40519338972a1228d2afc7056",
+      "field/RoadWearModel.java": "658b20667c5a080088aa26595a9dd2ec3817aeaf9f1cda8f7562f28e8cf972ee"
+    },
+    "stability_loss_rate": 0.1,
+    "stability_resistance": 0.6
+  },
+  "derived": {
+    "blocks_energy_cap": 100.0,
+    "energy_per_block": 0.02,
+    "one_step": [
+      {
+        "max_increment_at_cap": 2.0,
+        "possible_in_one_step": true,
+        "required_blocks": 50.0,
+        "required_blocks_per_second": 250.0,
+        "required_energy": 1.0,
+        "resistance": 1.0,
+        "stability": 0.0
+      },
+      {
+        "max_increment_at_cap": 1.4,
+        "possible_in_one_step": true,
+        "required_blocks": 71.42857142857143,
+        "required_blocks_per_second": 357.1428571428571,
+        "required_energy": 1.4285714285714286,
+        "resistance": 0.7,
+        "stability": 0.5
+      },
+      {
+        "max_increment_at_cap": 1.4,
+        "possible_in_one_step": true,
+        "required_blocks": 71.42857142857143,
+        "required_blocks_per_second": 357.1428571428571,
+        "required_energy": 1.4285714285714286,
+        "resistance": 0.7,
+        "stability": 0.5
+      },
+      {
+        "max_increment_at_cap": 0.8,
+        "possible_in_one_step": false,
+        "required_blocks": null,
+        "required_blocks_per_second": null,
+        "required_energy": null,
+        "resistance": 0.4,
+        "stability": 1.0
+      }
+    ],
+    "recovery_per_idle_step_at_full_support": 0.25,
+    "step_seconds": 0.2,
+    "sustained": [
+      {
+        "energy_per_step": 0.004,
+        "rate": 1.0,
+        "seconds": 67.60000000000001,
+        "start_stability": 0.5,
+        "steps": 338
+      },
+      {
+        "energy_per_step": 0.02,
+        "rate": 5.0,
+        "seconds": 13.600000000000001,
+        "start_stability": 0.5,
+        "steps": 68
+      },
+      {
+        "energy_per_step": 0.08,
+        "rate": 20.0,
+        "seconds": 3.4000000000000004,
+        "start_stability": 0.5,
+        "steps": 17
+      },
+      {
+        "energy_per_step": 0.004,
+        "rate": 1.0,
+        "seconds": 107.80000000000001,
+        "start_stability": 1.0,
+        "steps": 539
+      },
+      {
+        "energy_per_step": 0.02,
+        "rate": 5.0,
+        "seconds": 21.6,
+        "start_stability": 1.0,
+        "steps": 108
+      },
+      {
+        "energy_per_step": 0.08,
+        "rate": 20.0,
+        "seconds": 5.6000000000000005,
+        "start_stability": 1.0,
+        "steps": 28
+      }
+    ]
+  },
+  "observed": {
+    "D5_pre_stop": {
+      "local_units": [
+        {
+          "degrade": 4.0,
+          "stage": "FRACTURED"
+        },
+        {
+          "degrade": 4.0,
+          "stage": "FRACTURED"
+        },
+        {
+          "degrade": 4.0,
+          "stage": "FRACTURED"
+        },
+        {
+          "degrade": 4.0,
+          "stage": "FRACTURED"
+        }
+      ],
+      "region_succession_line": "[UTD-ECOLOGY] registered=true region_steps=1269 regions_processed=1265 regional_succession_updates=1265 local_succession_updates=2530 blocks_applied=3699 last_processed_tick=5076 last_processed_identity=1 retained_identities=1 retained_local_units=4[UTD-ECOLOGY-REGION] identity=1 id=1 state=DORMANT chunks=2 meanT=0.0188 maturity=0.0323 age=312 stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=1.0000 lastTick=5076 history=trees=0 mined=128 fire=0 built=0 killed=0 crops=0 lastDisturbance=0.0000 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000 total=0.0000"
+    },
+    "E1b_stage_probe.json": {
+      "local_records": [],
+      "regional_records": [
+        "('HEALTHY', 0.0, 132)",
+        "('HEALTHY', 0.0, 178)"
+      ]
+    },
+    "E1c2_local_stage.json": {
+      "local_records": [
+        "('FRACTURED', 4.0)"
+      ],
+      "regional_records": [
+        "('HEALTHY', 0.0, None)"
+      ]
+    },
+    "E1c_local_stage.json": {
+      "local_records": [
+        "('FRACTURED', 4.0)"
+      ],
+      "regional_records": [
+        "('HEALTHY', 0.0, None)"
+      ]
+    }
+  },
+  "verdict": {
+    "arithmetic": "VERIFIED",
+    "classification": "NOT EXERCISED",
+    "live_regional_excursion": "NOT EXERCISED",
+    "one_step_regional_excursion_at_genuine_rate": "NOT EXERCISED / impossible",
+    "regional_line_HEALTHY_means": "rate-scope observation, not proof of inactivity"
+  }
+}

@@ -1,0 +1,54 @@
+S3-B RERUN4 — corrected build d952a9c5…aa50f
+World: world_s3b_r4 (preserved uniformly degraded baseline)
+Boot gt 982919; final gt 1021949 (39030 ticks); late census gt 1012727
+Sessions: causal cmt-1795764415136; semantic 2026-11-27T10-27-12; experiment 2026-11-27T10-26-55
+
+Region 1: 79 chunks, state STRAINED (maturity>0.5), meanT 0.1347->0.1186, stress 20->0, maturity 1.1970->1.0623
+REGION_RECOVERING=2274; REGION_COOLING=0; REGION_REHEALED=1 (region 2 at boot)
+
+Final ecology counters:
+  visual_restored=1978
+  visual_regrown=2036
+  visual_exposed=0
+  visual_dead_bush=0
+  visual_scars=0
+  visual_ancient=0
+  blocks_applied=7067
+
+Accepted physical recovery (semantic telemetry):
+  coarse_dirt->grass_block accepted mutations = 2162
+  distinct restored columns = 2138
+  chunks with accepted ground restoration = 54
+  first accepted ground restoration = gt 985087 (session tick 2168), chunk (-22,-13)
+  successful cover placements = 130 (129 columns, 41 chunks)
+  first cover = gt 986174 (session tick 3255), chunk (-21,-12)
+  ground-before-cover lead = 1087 ticks
+
+Target chunk (-20,-13):
+  baseline (preserved world_b): 64 coarse, 183 grass, 0 covers
+  early census gt 989661: 62 coarse, 185 grass, 2 covers
+  late census gt 1012727: 39 coarse, 202 grass, 16 covers (13 short_grass + 3 fern)
+  first ground gt 985807 (session 2888); first cover gt 986269 (session 3350)
+
+Other chunks (baseline/early coarse -> late coarse; late covers):
+  -22,-13: ~176/146 -> 75; 17 covers; gravel 10->9 (pre-existing)
+  -19,-13: 11 -> 7; 13 covers
+  -19,-12: 15 -> 9; 22 covers
+  -20,-12: 0 -> 0; 40 covers
+  -21,-12: 0 -> 0; 15 covers
+  -24,-12 (control, region-1 member): 0 -> 0; 18 covers
+
+Staging per-column (same x,y,z): 17 columns both; 2 ground-first, 15 cover-first
+(actuator accepts coarse_dirt as plantable; pre-existing eligibility).
+
+Engineering:
+  full suite: 180 classes / 1467 tests / 0 fail / 0 err / 0 skip (BUILD SUCCESSFUL)
+  AWE-7 digest unchanged: a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f
+  JAR sha256 d952a9c564593214142bae57dde4a001c46aa624ff51d2558acac714ae2aa50f
+  baseline region state b817a477e6baa17768919c14a794256332eb02a6217d5052555944e23c56c1ef
+  post-run region state 020ded07db3e2e042c7045cc411738ab644347c2ba7ba18f80dac508c6bec4f6
+
+Verdict:
+  uniform-degradation recovery defect = CONFIRMED FIXED (item 8 PASS; item 6 aggregate PASS)
+  full S3-B gate = NOT CLEARED strictly (item 5 marginal 2168>2000; item 7 not independent)
+  ancient treatment = NOT OBSERVED (maturity 1.0623 < 2.25)

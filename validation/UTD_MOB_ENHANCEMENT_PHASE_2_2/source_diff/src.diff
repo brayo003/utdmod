@@ -1,0 +1,29 @@
+Only in /home/lenovo/Git/new_world/validation/UTD_MOB_ENHANCEMENT_PHASE_2_2/isolated_build/src/main/java/com/utdmod/command: MobConditioningDiagnostics.java
+diff -ru /home/lenovo/Git/new_world/src/main/java/com/utdmod/UTDMod.java /home/lenovo/Git/new_world/validation/UTD_MOB_ENHANCEMENT_PHASE_2_2/isolated_build/src/main/java/com/utdmod/UTDMod.java
+--- /home/lenovo/Git/new_world/src/main/java/com/utdmod/UTDMod.java	2026-11-18 00:52:35.384952499 +0300
++++ /home/lenovo/Git/new_world/validation/UTD_MOB_ENHANCEMENT_PHASE_2_2/isolated_build/src/main/java/com/utdmod/UTDMod.java	2026-11-18 02:18:11.515745674 +0300
+@@ -68,6 +68,8 @@
+         com.utdmod.command.HarnessCommands.register();
+         com.utdmod.command.HeadlessTestCommands.register();
+         com.utdmod.command.ServerConsoleTestCommands.register();
++        // [PHASE 2.2 TEST-ONLY] Minimal General Mobs conditioning diagnostic read-out.
++        com.utdmod.command.MobConditioningDiagnostics.register();
+         // AutoMiningValidator disabled - bypasses PlayerBlockBreakEvents.AFTER and substrate path
+         // com.utdmod.validation.AutoMiningValidator.register();
+         ExperimentClientReportPacket.registerServer();
+diff -ru /home/lenovo/Git/new_world/src/main/resources/utd-mod-config.properties /home/lenovo/Git/new_world/validation/UTD_MOB_ENHANCEMENT_PHASE_2_2/isolated_build/src/main/resources/utd-mod-config.properties
+--- /home/lenovo/Git/new_world/src/main/resources/utd-mod-config.properties	2026-11-18 01:12:56.553374548 +0300
++++ /home/lenovo/Git/new_world/validation/UTD_MOB_ENHANCEMENT_PHASE_2_2/isolated_build/src/main/resources/utd-mod-config.properties	2026-11-18 02:17:54.955549925 +0300
+@@ -96,4 +96,11 @@
+ # Conservative default: false = vanilla mob behaviour preserved exactly, zero conditioning work.
+ # When true, the layer applies bounded, hysteresis-gated conditioning derived only from the
+ # interpreted UTD semantics (SubstrateSemantics + intent + modal). It never replaces vanilla AI.
+-mob_conditioning_enabled=false
++# [PHASE 2.2 TEST BUILD ONLY] Enabled for the L0/L1/L2 conditioning campaign. Not a release change.
++mob_conditioning_enabled=true
++
++# [PHASE 2.2 TEST BUILD] modal_enabled pinned to false (documented value).
++# Rationale: the General Mobs conditioning contract derives its modal channel from
++# interpretation; with modal OFF the modal channel is inert and the substrate/intent channels
++# remain the sole conditioning input. This matches the "modal inactive by default" architecture
++# contract and avoids confounding the conditioning campaign with a second experimental system.

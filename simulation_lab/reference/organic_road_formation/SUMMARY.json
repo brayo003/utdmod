@@ -1,0 +1,127 @@
+{
+  "schema": "utd.organic_road_formation.summary/1",
+  "generated_utc": "2026-11-17",
+  "subsystem": "organic_road_formation",
+  "status_legend": ["IMPLEMENTED", "AUTOMATED-TEST VALIDATED", "PRELIMINARY RUNTIME VALIDATED", "NOT TESTED - FINAL GAMEPLAY DEFERRED", "FAIL", "BLOCKED"],
+
+  "repository_head": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+  "branch": "main",
+
+  "candidate_artifact": {
+    "path": "build/libs/utdmod-1.4.0-road-ecology.jar",
+    "sha256": "1b5c695ebe678a3a47f06d97732cd055e9a3b7404d1175145174ac954846cd4e",
+    "sources_sha256": "0b98c60660bf0a5641c2260404391589d8c05a9d366fbbf48666458c56f0b279"
+  },
+  "baseline_artifacts": {
+    "utdmod-1.3.jar": "afb539853c60a34df1ce1b0bdca074d9540f779d07749ee41993ac4edf31d57a",
+    "utdmod-1.3.1-phase9.1.jar": "9fdde33e26747b4452ee6b7ff7d1fd29939e069de322db26dfc6e04f0089148d",
+    "overwritten": false
+  },
+
+  "production_files_new": [
+    "src/main/java/com/utdmod/tension/SpatialTrafficLedger.java",
+    "src/main/java/com/utdmod/field/RoadWearModel.java",
+    "src/main/java/com/utdmod/field/RoadWearMetrics.java",
+    "src/main/java/com/utdmod/core/TerrainMutationSafety.java"
+  ],
+  "production_files_modified": [
+    "src/main/java/com/utdmod/core/TensionServerTick.java",
+    "src/main/java/com/utdmod/tension/ChunkTensionData.java",
+    "src/main/java/com/utdmod/field/GrassWearActuator.java",
+    "src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java"
+  ],
+  "test_files": [
+    "src/test/java/com/utdmod/tension/SpatialRoadWearTest.java",
+    "src/test/java/com/utdmod/tension/TraversalLedgerTest.java",
+    "src/test/java/com/utdmod/core/MovementDiscontinuityTest.java"
+  ],
+
+  "model_parameters": {
+    "GRID": 4,
+    "CELL_SIZE": 4,
+    "SAMPLE_SPACING": 0.25,
+    "MAX_SAMPLES": 128,
+    "EXPOSURE_PRUNE_EPSILON": 0.001,
+    "WEAR_PRUNE_EPSILON": 0.5,
+    "STAGE1_THRESHOLD": 20.0,
+    "STAGE2_THRESHOLD": 40.0,
+    "STAGE3_THRESHOLD": 72.0,
+    "STAGE_HYSTERESIS": 4.0,
+    "SMOOTHING_WEIGHT": 0.35,
+    "SMOOTHING_NEIGHBOUR_FLOOR": 0.5,
+    "COLUMNS_PER_CELL": 2,
+    "calibration": "provisional"
+  },
+
+  "feature_status": {
+    "spatial_movement_attribution": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "progressive_wear": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "organic_geometry": "IMPLEMENTED (visible gameplay NOT TESTED - FINAL GAMEPLAY DEFERRED)",
+    "variable_width": "IMPLEMENTED (visible gameplay NOT TESTED - FINAL GAMEPLAY DEFERRED)",
+    "terrain_aware_composition": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "exposure_decay_vs_physical_recovery": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "persistence": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "bounded_scheduling": "IMPLEMENTED, INSTRUMENTED",
+    "live_gameplay_road_formation": "NOT TESTED - FINAL GAMEPLAY DEFERRED"
+  },
+
+  "acceptance_criteria_spec15": {
+    "1_two_passes_no_completed_road": "AUTOMATED-TEST VALIDATED",
+    "2_repeated_traffic_progressive_wear": "AUTOMATED-TEST VALIDATED",
+    "3_distinct_routes_distinguishable": "AUTOMATED-TEST VALIDATED",
+    "4_curved_routes": "NOT TESTED - FINAL GAMEPLAY DEFERRED",
+    "5_variable_width": "NOT TESTED - FINAL GAMEPLAY DEFERRED",
+    "6_branching": "NOT TESTED - FINAL GAMEPLAY DEFERRED",
+    "7_irregularities_not_uniform": "AUTOMATED-TEST VALIDATED",
+    "8_terrain_aware_composition": "AUTOMATED-TEST VALIDATED",
+    "9_invalid_protected_untouched": "AUTOMATED-TEST VALIDATED",
+    "10_decay_and_recovery_separate": "AUTOMATED-TEST VALIDATED",
+    "11_wear_persists_through_restart": "AUTOMATED-TEST VALIDATED",
+    "12_performance_bounded": "PRELIMINARY",
+    "13_existing_movement_telemetry_functional": "AUTOMATED-TEST VALIDATED",
+    "14_all_regression_tests_pass": "AUTOMATED-TEST VALIDATED"
+  },
+
+  "test_counts_and_results": {
+    "command": "./gradlew test",
+    "suites": 114,
+    "tests": 860,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "road_suites": {
+      "SpatialRoadWearTest": 22,
+      "TraversalLedgerTest": 16,
+      "MovementDiscontinuityTest": 5
+    }
+  },
+
+  "gates": {
+    "verifyReference": "passed=16 failed=0",
+    "verifyPhase2Arithmetic": "passed=14 failed=0",
+    "verifyProductionParity": "fixtures=28 status=PASS; CONTRACT OK entries=30",
+    "verifyPhase3": "failures=0"
+  },
+
+  "preliminary_runtime": {
+    "status": "PRELIMINARY RUNTIME VALIDATED (bounded, non-gameplay)",
+    "loaded_mods_line": "Loading 43 mods: ... - utdmod 1.4.0-road-ecology",
+    "commands_responded": ["utdserver perf reset", "perf", "utdserver regions", "utdheadless report"],
+    "gameplay_exercised": false
+  },
+
+  "controlled_experiments": "NOT TESTED - FINAL GAMEPLAY DEFERRED",
+
+  "known_failures_and_blockers": [
+    { "id": "EVIDENCE-CLOBBER", "description": "bounded smoke run overwrote 2 Phase 9.1 raw-log files; originals unrecoverable", "status": "DISCLOSED" },
+    { "id": "NO-GAMEPLAY-CALIBRATION", "description": "thresholds/smoothing provisional; no live calibration", "status": "DEFERRED" },
+    { "id": "ROAD-METRICS-NO-COMMAND", "description": "RoadWearMetrics not surfaced via a command", "status": "OPEN" }
+  ],
+
+  "remaining_work": [
+    "deferred final gameplay campaign",
+    "threshold/smoothing calibration from gameplay data",
+    "visual geometry verification (curves, branches, width)",
+    "optional diagnostic command for RoadWearMetrics"
+  ]
+}

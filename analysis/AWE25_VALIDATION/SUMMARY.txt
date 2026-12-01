@@ -1,0 +1,30 @@
+AWE-2.5 PRIMARY AND SECONDARY ECOLOGICAL SUCCESSION VALIDATION
+experiments.csv rows=114
+trajectories.csv rows=84
+audits.csv rows=38
+parameters.csv rows=29
+experiments.digest=54c0be3423b6cb945e41d3e246483d87307bf8186f8bab5bbcac85c7dc3255f6
+trajectories.digest=cc869b5748a2d632540f464823942c7b86d1ef4c66bc3f0290821977a9274e77
+audits.digest=c5777902cf63eda79f77798524604fc3025d57e9ac0334c195d280455dd010cb
+scenarios.digest=962e4e7b19d3aac9a634a8912ee21a63c3578b4095a256f2c6da33aa66da6d93
+parameters.digest=9888576f3f69fbc6f89530258d118dd945d3c65232b4df6dbd3721ea48f820b0
+result=PASS
+
+PASS S1 primary establishment from zero cover - pioneer60=0.22961427808015614 cover600=0.8674280573728341
+PASS S2 organic matter, nutrients and structure develop - L=0.23676539414779915 S=0.996031340620484 C=0.4219564668035849
+PASS S3 disturbed legacy recovers distinctly from primary - legacy=123s fresh=181s ratio=0.6795580110497238
+PASS S4 contexts produce differentiated trajectories - fertileV=0.8209454685206735 temperateG=0.670259747740725 desertCover=0.001730586405771667 maxL1=2.1373608386877323
+PASS S5 competition is condition dependent and replacement conserves cover - fertileV=0.8209454685206735 temperateG=0.670259747740725 transfer=0.011025027402762339
+PASS S6 establishment responds to nutrient scarcity and recycling - rich=0.8834034908935795 poor=0.11597291309479012 zero=0.0
+PASS S7 recovery depends on severity, resources and context - removedMonotonic=true soilMonotonic=true litterHigh=0.8264824052363916 litterLow=0.27648240523639167 recoverHigh=79 recoverLow=87 limited=240 hostileCover=0.012604889925102862
+PASS S8 long-term succession remains bounded without artificial oscillation - tailDelta=0.0 soilDelta=0.0 barrenCover=0.017408028928614813
+PASS S9 determinism and processing-order independence - identical=0.0 order=0.0
+PASS S10 persistence, migration and lifecycle integration - roundTrip=0.0 resume=0.0 migrated=true empty=true
+PASS A zero-input and hostile controls stay inactive - maxAbs=0.0 starvedCover=0.0
+PASS B retained ecological history changes the trajectory - treeDelta=0.44834919048652466 returned=96s primary=126s
+PASS C time-step partitions agree within tolerance - maxCover=0.0014661169806759466 maxSoil=0.0022893236109483017
+PASS D cover, nutrient and disturbance accounting balances - coverResidual=7.771561172376096E-16 nutrientResidual=6.106226635438361E-16
+PASS E spatial initialization and processing are deterministic - repeat=0.0 spread=0.5909039971268071 order=0.0
+PASS F AWE-2 process invariants still hold - zero=0.0 growth=1.8344160328023877 mortality=1.0554584339237063 finite=true
+PASS PERF combined AWE-2.5 workload completed - 3 chunk counts + succession-only + region + serialization + retained heap; digest=e9f06193961d28e6a56f81cc8181ef02e8b17f096f505b22df50112019cffc7d
+INFO AWE-2 baseline ns/update=289.17 combined ratio=2.3663778649237472

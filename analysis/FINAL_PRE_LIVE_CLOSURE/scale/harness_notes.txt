@@ -1,0 +1,7 @@
+Harness creates N actual Region records in RegionManager, each owning two loaded chunks with a spatial edge; it reuses Awe7Evidence$Scenario by reflection and does not implement a second ecology engine. Integrated batch is the AWE-7 driver (environment + succession + endogenous coupling + spatial exchange + substrate integration). It excludes Fabric ServerTickEvents dispatch, real ServerWorld sampling, RegionManager.refresh and the production region scheduler, disk I/O, real block mutation, and live tick timing. It executes all N regions per batch, whereas production dispatches one region every four ticks.
+Interpretation timings call the production SubstrateInterpretationEngine for all stored chunks; actuator timings call FieldActuatorRegistry.actuateAll against the AWE-7 constructor-bypassed world adapter.
+Runtime: 17.0.17 / [-Dfile.encoding=UTF-8, -Duser.country=US, -Duser.language=en, -Duser.variant]
+OS: Linux 6.17.4-76061704-generic / amd64
+Available processors: 4; JVM max heap bytes: 2051014656
+Warm-up integrated batch calls per scale: 8
+Steady-state integrated batch samples per scale: 40

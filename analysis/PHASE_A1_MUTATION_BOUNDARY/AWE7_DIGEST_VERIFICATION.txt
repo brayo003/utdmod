@@ -1,0 +1,76 @@
+AWE-7 DIGEST VERIFICATION — PHASE A1
+====================================
+
+Requirement
+-----------
+Phase A1 must not change simulation semantics. The AWE-7 deterministic state digest
+must remain exactly:
+
+    a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f
+
+Isolation
+---------
+The historical evidence directory /home/lenovo/Git/new_world/analysis/AWE7_VALIDATION
+was NOT written by this verification.
+
+Isolated workspace:
+    /tmp/opencode/awe7-verify
+
+Layout:
+    build.gradle, settings.gradle, gradle.properties, gradlew, gradle/  (copied)
+    src                    -> symlink to /home/lenovo/Git/new_world/src
+    simulation_lab         -> symlink to /home/lenovo/Git/new_world/simulation_lab
+
+The harness resolves its output root from System.getProperty("user.dir"), so running
+from the isolated workspace writes only to:
+
+    /tmp/opencode/awe7-verify/analysis/AWE7_VALIDATION
+
+Command
+-------
+    cd /tmp/opencode/awe7-verify
+    ./gradlew runAwe7Validation --offline
+
+Result
+------
+    BUILD SUCCESSFUL
+
+    AWE-7 integrated numerical validation summary
+    code_revision=6a997755b235f5bd84590bc8d583b8cd8560973e
+    checks=38
+    pass=37
+    fail=0
+    not_exercised=1
+    verdict=PASS
+    integrated_chain=PASS
+    live_minecraft=NOT EXERCISED
+    awe8=NOT IMPLEMENTED
+
+Digest comparison
+-----------------
+Historical:
+    D_determinism,state_digest,PASS,"a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f"
+
+Isolated A1 run:
+    D_determinism,state_digest,PASS,"a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f"
+
+File comparison
+---------------
+    cmp analysis/AWE7_VALIDATION/numerical.csv \
+        analysis/PHASE_A1_MUTATION_BOUNDARY/AWE7_ISOLATED_NUMERICAL.csv
+    -> identical
+
+    chain.csv: identical except the non-deterministic performance timing row:
+        isolated: ns/chunk-step=2.181434e+05
+        baseline: ns/chunk-step=2.438424e+05
+    Both rows have verdict PASS. No causal, numerical, persistence or configuration
+    verdict changed.
+
+Conclusion
+----------
+The AWE-7 deterministic digest is preserved byte-for-byte. Phase A1 is behavior-neutral
+for the integrated numerical chain.
+
+Copies retained in this directory:
+    AWE7_ISOLATED_SUMMARY.txt
+    AWE7_ISOLATED_NUMERICAL.csv

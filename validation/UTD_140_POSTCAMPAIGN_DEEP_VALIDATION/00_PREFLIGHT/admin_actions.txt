@@ -1,0 +1,69 @@
+# Administrative actions during the deep-validation campaign
+
+The campaign keeps the candidate JAR, source tree, configuration, thresholds and Git state
+untouched. The actions below are **campaign fixtures / logistics**, not UTD state manipulation:
+none of them writes `chunk_tension_data.dat`, `utd_region_state.dat`, road stages, exposure,
+succession values, region identity, or any mod-owned persistent field. The mod observes them
+through the same vanilla block/entity state any survival player would produce.
+
+All actions were issued over RCON (server op) and are reproducible from
+`/tmp/opencode/utd140pc/server_console.log` (line numbers below refer to that log).
+
+## World / player provisioning
+
+| Time | Action | Reason | Log |
+|---|---|---|---|
+| 17:27:55 | `tp brayo003 -1151.5 100 1232.5` | first survey / site selection | 3087 |
+| 17:30:51 | `tp brayo003 -1274.5 73 1365.5` | road-site arrival | 9715 |
+| 17:33:11 | `tp brayo003 -1273.5 73 1339.5` | position at straight-route start | 11786 |
+| 17:40:49 | `tp brayo003 -1218.5 74 1302.5` | position at curved-route start | 77808 |
+| 17:50:10 | `tp brayo003 -1215.5 74 1300.5` | resume curved route after client restart | 159069 |
+| 17:54:41 | `tp brayo003 -1273.5 73 1339.5` | position at branch start | 185453 |
+| 18:04:44 | `tp brayo003 -1273.5 74 1360.5` | position at protection lane | 273503 |
+| 18:08:09 | `tp brayo003 -1264.5 74 1339.5` | position for first region-bootstrap attempt | 308957 |
+| 18:12:27 | `tp brayo003 -1244.5 68 1401.5` | position at natural stone outcrop for real mining | 313158 |
+
+Teleports are used only for positioning between real Baritone runs. All movement, mining and
+tree felling inside an experiment is performed by Baritone as the survival player.
+
+## Tool provisioning (18:11:44–18:11:45)
+
+```
+give brayo003 minecraft:diamond_pickaxe 1
+give brayo003 minecraft:diamond_axe 1
+give brayo003 minecraft:bread 16
+give brayo003 minecraft:torch 64
+```
+
+The fresh survival inventory contained only 5 dirt and 1 wheat seed. A pickaxe is required for
+`#mine stone` to make progress at a useful rate and for mined stone to drop; an axe is required
+for the forestry batches; bread/torches keep the player alive and the tunnels lit. These are
+**tool grants, not world-state grants**: no region, exposure, wear, succession or ecological
+field is created by giving an item. They are recorded here so the environment is not mistaken
+for an unmodified survival start. No creative mode, flight, effect, or teleport-during-experiment
+was used.
+
+## Protection-lane fixture (18:04:34–18:04:37)
+
+To exercise R6 (terrain-aware composition / protection), 19 surface columns of the pristine
+grass lane at `z=1360, x=-1270..-1248` were replaced with non-soil blocks, and three columns
+`x=-1257..-1255` were converted to a one-deep water pool:
+
+```
+setblock <x> <surfaceY> 1360 minecraft:stone|gravel|cobblestone|sand|oak_planks|andesite replace
+setblock <x> <surfaceY> 1360 minecraft:air replace
+setblock <x> <surfaceY-1> 1360 minecraft:water replace
+```
+
+Exact coordinates, Y levels and block ids are in
+`20_ROAD_GEOMETRY/protect_setup.json`. This is a deliberate, documented initial condition for a
+protection test; the road system itself was not seeded. The remaining grass columns on the lane
+serve as untreated controls.
+
+## Not done
+
+- No `/setblock` or `/fill` was used to create road surfaces, dirt paths, coarse dirt, trees,
+  logs, leaves, or any ecology/succession precursor.
+- No `/gamerule`, `/weather`, `/time`, `/difficulty`, or `/effect` change during an experiment
+  (the campaign gamerules were set once in preflight, before baselines).
+- No direct edit of the candidate JAR, mod source, config, or saved-data files.

@@ -1,0 +1,27 @@
+{
+  "_help": "Add your own quests here. Each key is the quest id (a bare name becomes justquests:<name>, or use a full namespace:path). Keys starting with _ are ignored: the two _example quests below only show how a quest looks - copy one and take the _ away to use it. Slots with no objectives are skipped, so you can leave blank slots. Custom quests override datapack quests with the same id. The file reloads automatically when you save it. Objective types: collect_item, kill_mob, place_block, mine_block, craft_item, smelt_item, consume_item, enchant_item, use_item, have_item (the player holds that many in the inventory, wherever they came from), anvil_item (results taken out of an anvil: item checks the result, with the item in the right slot), grindstone_item (results taken out of a grindstone; disenchant: true counts only when enchantments come off), tame_animal, breed_animal, gain_advancement, visit_dimension, reach_level, reach_location. An objective may also set group (objectives with the same group are alternatives, one of them is enough) and label (the goal text to show instead of the generated one, a string or a per-language map). Reward types: give_item, command, loot_table, xp, effect, message, title, choice (the player picks one of its options when claiming). A quest may also set requires (a list of quest ids that must be completed first), repeatable (true/false), cooldown_hours (wait time before a repeatable quest can be taken again), icon (an item id shown in the quest book; picked from the first goal when left out; it may carry properties the way /give writes them, such as minecraft:potion[minecraft:potion_contents={potion:'minecraft:swiftness'}]), permission (a permission node: only players who have it see the quest), team (true: one quest for the player's whole team, see /quest team), requires_min (only this many of requires must be done first, e.g. any 12 of 16) reset_on_death (true: the progress goes back to zero when the player dies) and auto_accept (false: the quest is never accepted by itself, only with its Accept button). Item fields accept an id, a #tag, or an object like {\"id\": \"minecraft:diamond_sword\", \"enchantments\": {\"minecraft:sharpness\": 2}} (also \"potion\" and \"name\"). Block and mob fields accept an id or a #tag. craft_item also counts the stonecutter, smithing table, loom and cartography table. enchant_item may set via: table (the default), anvil or any. An objective with \"distinct\": true counts every kind of item, block or mob only once (eat 10 different foods). title and description can be a plain string OR a per-language map like {\"en_us\": \"...\", \"de_de\": \"...\"} - each player sees their own language, with English as fallback. Item, mob and block names in the goal line are translated automatically. See https://github.com/ErikEdits/JustQuests",
+  "_example_quest": {
+    "title": "My First Custom Quest",
+    "description": "Gather 10 dirt, get a diamond.",
+    "category": "custom",
+    "objectives": [
+      { "type": "justquests:collect_item", "item": "minecraft:dirt", "count": 10 }
+    ],
+    "rewards": [
+      { "type": "justquests:give_item", "item": "minecraft:diamond", "count": 1 }
+    ]
+  },
+  "_example_multilang": {
+    "title": { "en_us": "Mining Trip", "de_de": "Bergbau-Ausflug" },
+    "description": { "en_us": "Mine 20 iron ore.", "de_de": "Baue 20 Eisenerz ab." },
+    "category": "custom",
+    "objectives": [
+      { "type": "justquests:collect_item", "item": "minecraft:raw_iron", "count": 20 }
+    ],
+    "rewards": [
+      { "type": "justquests:give_item", "item": "minecraft:iron_block", "count": 2 }
+    ]
+  },
+  "blank_slot_1": { "title": "", "description": "", "category": "custom", "objectives": [], "rewards": [] },
+  "blank_slot_2": { "title": "", "description": "", "category": "custom", "objectives": [], "rewards": [] }
+}

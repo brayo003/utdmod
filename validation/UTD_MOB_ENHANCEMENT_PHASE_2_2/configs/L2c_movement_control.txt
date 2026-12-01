@@ -1,0 +1,10 @@
+# L2c — Movement control interaction profile
+# IMPORTANT: MoveControlMixin is unconditionally applied by MAT regardless of this configuration.
+# This profile tests the BASELINE L1 config (all features disabled) while explicitly documenting
+# that MoveControlMixin cannot be isolated. Any movement anomaly observed in L1 is attributable
+# to MoveControlMixin (the only ungated movement modification).
+
+# Config is identical to L1 — no additional features enabled.
+# This profile is a measurement profile, not a new feature enable.
+# Measure: navigation write count vs L0 baseline with all configurable features disabled.
+# Any difference is attributable to the unconditional MoveControlMixin.

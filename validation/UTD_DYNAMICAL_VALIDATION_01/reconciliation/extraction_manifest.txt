@@ -1,0 +1,71 @@
+UTD_DYNAMICAL_VALIDATION_01 — Reconciliation Extraction Manifest
+================================================================
+
+Session: 2026-11-12T18-22-32
+Source files:
+  Semantic telemetry: ~/.minecraft/instances/utd/utd_logs/semantic_telemetry/2026-11-12T18-22-32/semantic.jsonl
+  Experiment log: ~/.minecraft/instances/utd/logs/utd_experiments/2026-11-12T18-21-30/experiment.jsonl
+
+All supplemental files derived from original full telemetry, NOT from the uploaded ZIP.
+
+Files extracted:
+---------------
+
+1. phase6_grass_wear_evaluations.jsonl
+   Source: semantic.jsonl
+   Filter: event=semantic_actuator_evaluation, actuator_id=grass_wear, tick 52356-59533
+   Records: 75,677
+   Fields: tick, chunk_x, chunk_z, substrate_activation, substrate_transport, substrate_memory,
+          substrate_field_depth, corridor_strength, road_formation_tendency, intent,
+          corridor_pass, road_pass, intent_pass, eligible, outcome_stage,
+          direction_step_x, direction_step_z, blocks_worn, worn_coordinates, evaluation_id
+   Size: 43,350 KB
+
+2. resource_regeneration_evaluations.jsonl
+   Source: semantic.jsonl
+   Filter: event=semantic_actuator_evaluation, actuator_id=resource_regeneration,
+           eligible=true OR outcome_stage=PLACEMENT_SUCCEEDED
+   Records: 8,824 (76 PLACEMENT_SUCCEEDED + 8,716 COOLDOWN_BLOCKED + 32 NO_VALID_CANDIDATE)
+   Fields: tick, chunk_x, chunk_z, eligible, outcome_stage, mining_potential,
+          target_block_type, placed_coordinates, substrate_activation, substrate_memory,
+          substrate_transport, substrate_field_depth, cooldown, evaluation_id
+   Size: 4,566 KB
+
+3. phase3_phase4_transport_evaluations.jsonl
+   Source: semantic.jsonl
+   Filter: event=semantic_actuator_evaluation, actuator_id=grass_wear,
+           (tick 11696-16863 OR tick 22417-28504), chunk in mining hotspots and cardinal neighbors
+   Records: 12,130
+   Fields: tick, chunk_x, chunk_z, phase, substrate_activation, substrate_transport,
+          substrate_memory, substrate_field_depth, corridor_strength, eligible, outcome_stage
+   Size: 3,983 KB
+
+4. rest_chunk_21_27_snapshots.jsonl
+   Source: semantic.jsonl
+   Filter: event=semantic_field_snapshot, chunk_x=21, chunk_z=27, tick 32000-53000
+   Records: 4,106
+   Fields: Full snapshot record (activation, memory, field_depth, structural_resistance,
+          baseline, activation_exposure, flow_exposure, aspect_exposures, aspect_intensities,
+          integration_phase, memory_timer_seconds, stability_timer_seconds, tick, chunk_x, chunk_z)
+   Size: 3,131 KB
+
+5. corrected_region_timeline.jsonl
+   Source: experiment.jsonl
+   Filter: event=field_summary, regions array expanded one record per region
+   Records: 21 (from 73 field_summary records, 21 have non-empty regions)
+   Fields: tick, region_id, centroid_x, centroid_z, chunk_count, state, mean_tension,
+          max_tension, variance_tension, active_fraction, mean_depth, mean_memory,
+          mean_activation, max_activation, average_maturity, fractured_chunks, storm_chunks
+   Size: 10 KB
+
+6. corrected_count_tables.csv
+   Source: semantic.jsonl + experiment.jsonl + original report + uploaded ZIP
+   Content: Corrected perturbation counts by type and source_id, resource regeneration
+           evaluation/placement/block counts, grass wear success counts, discrepancy annotations
+   Size: 2 KB
+
+7. extraction_manifest.txt
+   This file.
+   Size: 4 KB
+
+Total supplemental evidence: ~55 MB

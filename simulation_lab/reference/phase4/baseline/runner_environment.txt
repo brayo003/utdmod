@@ -1,0 +1,15 @@
+runner = com.utdmod.reference.ReferenceMain (Phase 1-3) and Phase 4 wrappers
+reference.config.runner = com.utdmod.reference.phase4.Phase4Run
+reference.fixture.runner = com.utdmod.reference.phase4.Phase4Fixtures
+phase3.recheck.runner = com.utdmod.reference.phase4.Phase3Recheck
+invocation = ./gradlew -I simulation_lab/reference/phase4/tools/phase4.init.gradle phase4Exec -Pphase4Main=<class> -Pphase4Args="<args>"
+config.run.example = --config simulation_lab/reference/phase4/configs/F01/<arm>.properties --out simulation_lab/reference/phase4/runs/F01/<arm>/rep1
+fixture.run.example = --family F09 --out simulation_lab/reference/phase4/runs/F09/fixture_suite/rep1
+classpath.source = Gradle sourceSets.reference.runtimeClasspath
+integration.cadence = every 5 server ticks; dt = 0.25 s
+region.refresh.cadence = every 20 ticks (hook counted)
+diagnostics.cadence = every 200 ticks (hook counted)
+trajectory.deterministic = yes; generated.at.utc is isolated in run_info.properties
+working.directory = repository root
+java.required = 17
+gradle.required = 8.6 (wrapper)

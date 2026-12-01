@@ -1,0 +1,264 @@
+{
+  "schema": "utd.terrain_system_integration.summary/1",
+  "generated_utc": "2026-11-17",
+  "scope": "Stage 6 technical verification and implementation closure for the Organic Road Formation + Progressive Ecological Succession workstreams",
+  "validation_boundary": "Comprehensive final gameplay campaign DEFERRED (spec PART VII). No deferred behaviour is claimed as PASS.",
+  "status_legend": ["IMPLEMENTED", "AUTOMATED-TEST VALIDATED", "PRELIMINARY RUNTIME VALIDATED", "NOT TESTED - FINAL GAMEPLAY DEFERRED", "FAIL", "BLOCKED"],
+
+  "repository": {
+    "head": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+    "branch": "main",
+    "remote": "github.com/brayo003/utdmod"
+  },
+
+  "git_status_summary": {
+    "porcelain_entry_count": 339,
+    "note": "The working tree carries many pre-existing unrelated uncommitted changes (client, command, experiment harness, replay, research, diag, api, mixin deletions, and a 'bin/' mirror). They were preserved untouched.",
+    "preserved_staged_change_count": 10,
+    "preserved_staged_changes": [
+      { "type": "R100", "from": "docs/architecture_audit/DISTRIBUTED_COUPLING_ANALYSIS.md", "to": "docs/archive/DISTRIBUTED_COUPLING_ANALYSIS.md" },
+      { "type": "R100", "from": "docs/architecture_audit/DYNAMICS_AND_STABILITY.md", "to": "docs/archive/DYNAMICS_AND_STABILITY.md" },
+      { "type": "R100", "from": "docs/architecture_audit/EXTRACTED_EQUATIONS.md", "to": "docs/archive/EXTRACTED_EQUATIONS.md" },
+      { "type": "R100", "from": "docs/architecture_audit/PHASE_1_EXTRACTED_EQUATIONS.md", "to": "docs/archive/PHASE_1_EXTRACTED_EQUATIONS.md" },
+      { "type": "R100", "from": "docs/architecture_audit/PHASE_1_SYSTEM_DISCOVERY.md", "to": "docs/archive/PHASE_1_SYSTEM_DISCOVERY.md" },
+      { "type": "R100", "from": "docs/architecture_audit/PHASE_1_SYSTEM_STATE_MAP.md", "to": "docs/archive/PHASE_1_SYSTEM_STATE_MAP.md" },
+      { "type": "R100", "from": "docs/architecture_audit/PIPELINE_TRACE.md", "to": "docs/archive/PIPELINE_TRACE.md" },
+      { "type": "R100", "from": "docs/architecture_audit/PROJECT_COMPLETE_REFERENCE.md", "to": "docs/archive/PROJECT_COMPLETE_REFERENCE.md" },
+      { "type": "R100", "from": "docs/architecture_audit/SPATIAL_FIELD_ANALYSIS.md", "to": "docs/archive/SPATIAL_FIELD_ANALYSIS.md" },
+      { "type": "D", "path": "docs/audits/CANONICAL_SUBSTRATE_AUDIT.md" }
+    ],
+    "committed": false,
+    "pushed": false
+  },
+
+  "baseline_artifact_hash": {
+    "utdmod-1.3.jar": "afb539853c60a34df1ce1b0bdca074d9540f779d07749ee41993ac4edf31d57a",
+    "utdmod-1.3.1-phase9.1.jar": "9fdde33e26747b4452ee6b7ff7d1fd29939e069de322db26dfc6e04f0089148d",
+    "note": "Both match Phase 9.1 hashes/EVIDENCE_SHA256.txt. Not overwritten."
+  },
+
+  "candidate_artifact_hash": {
+    "path": "build/libs/utdmod-1.4.0-road-ecology.jar",
+    "sha256": "1b5c695ebe678a3a47f06d97732cd055e9a3b7404d1175145174ac954846cd4e",
+    "sources_path": "build/libs/utdmod-1.4.0-road-ecology-sources.jar",
+    "sources_sha256": "0b98c60660bf0a5641c2260404391589d8c05a9d366fbbf48666458c56f0b279",
+    "build_result": "BUILD SUCCESSFUL"
+  },
+
+  "changed_file_inventory": {
+    "new_production_files": [
+      "src/main/java/com/utdmod/core/RegionPersistentState.java",
+      "src/main/java/com/utdmod/core/TerrainMutationSafety.java",
+      "src/main/java/com/utdmod/ecology/DisturbanceInterpreter.java",
+      "src/main/java/com/utdmod/ecology/LocalEcologyState.java",
+      "src/main/java/com/utdmod/ecology/SpatialEcology.java",
+      "src/main/java/com/utdmod/ecology/SuccessionModel.java",
+      "src/main/java/com/utdmod/ecology/SuccessionState.java",
+      "src/main/java/com/utdmod/field/RoadWearMetrics.java",
+      "src/main/java/com/utdmod/field/RoadWearModel.java",
+      "src/main/java/com/utdmod/tension/SpatialTrafficLedger.java"
+    ],
+    "modified_production_files": [
+      "src/main/java/com/utdmod/core/RegionManager.java",
+      "src/main/java/com/utdmod/core/TensionServerTick.java",
+      "src/main/java/com/utdmod/field/GrassWearActuator.java",
+      "src/main/java/com/utdmod/tension/ChunkTensionData.java",
+      "src/main/java/com/utdmod/ecology/RegionEcologyManager.java",
+      "src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java"
+    ],
+    "new_test_files": [
+      "src/test/java/com/utdmod/core/TerrainSystemIntegrationTest.java",
+      "src/test/java/com/utdmod/core/RegionPersistentStateTest.java",
+      "src/test/java/com/utdmod/core/RegionPersistentStateSuccessionTest.java",
+      "src/test/java/com/utdmod/core/RegionPersistentStateLocalEcologyTest.java",
+      "src/test/java/com/utdmod/core/RegionIdentityTest.java",
+      "src/test/java/com/utdmod/core/MovementDiscontinuityTest.java",
+      "src/test/java/com/utdmod/ecology/SuccessionModelTest.java",
+      "src/test/java/com/utdmod/ecology/SuccessionStateTest.java",
+      "src/test/java/com/utdmod/ecology/EcologySuccessionTest.java",
+      "src/test/java/com/utdmod/ecology/LocalEcologyStateTest.java",
+      "src/test/java/com/utdmod/ecology/SpatialEcologyTest.java",
+      "src/test/java/com/utdmod/ecology/RegionEcologyDisturbanceTest.java",
+      "src/test/java/com/utdmod/ecology/RegionEcologyLocalLifecycleTest.java",
+      "src/test/java/com/utdmod/ecology/RegionEcologyCacheLifecycleTest.java",
+      "src/test/java/com/utdmod/ecology/RegionHistoryCounterTest.java",
+      "src/test/java/com/utdmod/tension/SpatialRoadWearTest.java",
+      "src/test/java/com/utdmod/tension/TraversalLedgerTest.java"
+    ],
+    "build_and_contract": [
+      "build.gradle",
+      "simulation_lab/reference/contract/source_hashes.txt"
+    ],
+    "contract_refresh": {
+      "pinned_entries": 30,
+      "records_in_file": 33,
+      "reason": "4 pinned files drifted due to Stages 1-4: core/RegionManager.java, core/TensionServerTick.java, field/GrassWearActuator.java, tension/ChunkTensionData.java",
+      "manifest_sha256_after_refresh": "390fdd1837803cc90509a4195114ffddbeba5b143ac7d6d70ecaa297643d31a1",
+      "pre_refresh_manifest_preserved_at": "simulation_lab/reference/terrain_system_integration/PROVENANCE/contract_source_hashes_before_refresh.txt",
+      "pre_refresh_manifest_sha256": "d8c696455799383d290c6b1ed93f7869a33267be7dde5d0180b3d3071a491b74"
+    }
+  },
+
+  "road_implementation_status": {
+    "movement_spatial_attribution": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "progressive_wear": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "organic_geometry": "IMPLEMENTED (visible gameplay quality NOT TESTED - FINAL GAMEPLAY DEFERRED)",
+    "variable_width": "IMPLEMENTED (visible gameplay quality NOT TESTED - FINAL GAMEPLAY DEFERRED)",
+    "terrain_aware_composition": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "exposure_decay_vs_physical_recovery": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "persistence": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "bounded_scheduling_and_instrumentation": "IMPLEMENTED, INSTRUMENTED"
+  },
+
+  "ecology_implementation_status": {
+    "progressive_degradation": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "progressive_recovery": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "ancient_semantics": "IMPLEMENTED, AUTOMATED-TEST VALIDATED (distinct mature condition outside both ladders; never degrades)",
+    "disturbance_interpretation": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "local_ecological_state": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "mosaics_and_transition_zones": "IMPLEMENTED, AUTOMATED-TEST VALIDATED (calculations)",
+    "bounded_neighbour_influence": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "persistence_and_migration": "IMPLEMENTED, AUTOMATED-TEST VALIDATED"
+  },
+
+  "integration_status": {
+    "shared_mutation_ownership": "IMPLEMENTED, AUTOMATED-TEST VALIDATED (core/TerrainMutationSafety)",
+    "cross_system_conflict_prevention": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "event_provenance_and_deduplication": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "shared_persistence_correctness": "IMPLEMENTED, AUTOMATED-TEST VALIDATED",
+    "bounded_combined_scheduling": "IMPLEMENTED, INSTRUMENTED",
+    "no_unbounded_state_growth": "IMPLEMENTED, AUTOMATED-TEST VALIDATED"
+  },
+
+  "test_counts_and_results": {
+    "command": "./gradlew test",
+    "source": "build/test-results/test/*.xml",
+    "result_files_newest_mtime": "2026-11-17 03:53:09 +0300",
+    "suites": 114,
+    "tests": 860,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "baseline_phase9_1": { "suites": 104, "tests": 725, "failures": 0, "errors": 0, "skipped": 0 },
+    "delta_suites": 10,
+    "delta_tests": 135,
+    "task_relevant_suites": {
+      "SuccessionModelTest": 23,
+      "SpatialRoadWearTest": 22,
+      "SpatialEcologyTest": 17,
+      "TraversalLedgerTest": 16,
+      "RegionPersistentStateTest": 16,
+      "RegionEcologyDisturbanceTest": 15,
+      "EcologySuccessionTest": 13,
+      "LocalEcologyStateTest": 13,
+      "SuccessionStateTest": 13,
+      "RegionEcologyLocalLifecycleTest": 10,
+      "RegionIdentityTest": 10,
+      "TerrainSystemIntegrationTest": 9,
+      "RegionPersistentStateLocalEcologyTest": 8,
+      "RegionHistoryCounterTest": 7,
+      "MovementDiscontinuityTest": 5,
+      "RegionPersistentStateSuccessionTest": 5,
+      "RegionEcologyCacheLifecycleTest": 5
+    }
+  },
+
+  "static_and_parity_gates": {
+    "command": "./gradlew verifyReference verifyPhase2Arithmetic verifyProductionParity verifyPhase3",
+    "build_result": "BUILD SUCCESSFUL",
+    "verifyReference": "SELF-TEST SUMMARY: passed=16 failed=0",
+    "verifyPhase2Arithmetic": "PHASE 2 ARITHMETIC SUMMARY: passed=14 failed=0",
+    "verifyProductionParity": "CONTRACT OK entries=30 manifestSha256=390fdd1837803cc90509a4195114ffddbeba5b143ac7d6d70ecaa297643d31a1; PARITY SUMMARY: fixtures=28 status=PASS",
+    "verifyPhase3": "PHASE 3 SUMMARY: failures=0"
+  },
+
+  "persistence_and_migration_results": {
+    "region_schema_version": 2,
+    "min_supported_schema_version": 1,
+    "max_records": 4096,
+    "max_local_units": 32768,
+    "retention_grace_days": 7,
+    "road_persistence": "SpatialTrafficLedger serialised sparsely under the per-chunk 'spatialTraffic' key, riding the existing ChunkTensionData save path",
+    "ecology_persistence": "region SuccessionState + chunk-keyed LocalEcologyState units in RegionPersistentState",
+    "migration": "pre-succession/pre-local saves load as healthy defaults; out-of-range/non-finite values clamped; unknown stage names derive from progress; uninterpretable records quarantined and re-emitted verbatim",
+    "atomic_save": "preserved from Phase 9.1 (temp -> force -> atomic move)",
+    "status": "AUTOMATED-TEST VALIDATED (NBT round-trip)"
+  },
+
+  "performance_measurements": {
+    "status": "INSTRUMENTED, PRELIMINARY (no calibrated gameplay measurement performed)",
+    "scheduling": "ecology steps one region and one local unit per REGION_STEP=4 ticks; road wear work is per-cell (COLUMNS_PER_CELL=2) with a rotating persisted sample cursor; neighbour sampling <= MAX_NEIGHBOURS=4",
+    "caps": { "MAX_LOCAL_UNITS": 32768, "MAX_RECORDS": 4096, "NEIGHBOUR_INFLUENCE_MAX": 0.5, "MAX_SAMPLES": 128 },
+    "instrumentation": "field.RoadWearMetrics (movement samples, chunks/cells, mutation attempts/completed, invalid surfaces skipped, last/worst-case update duration, persistence cost) plus existing ecology instrumentation",
+    "note": "Road-wear mutation counters were observed to increment during the bounded smoke run."
+  },
+
+  "preliminary_runtime_checks": {
+    "status": "PRELIMINARY RUNTIME VALIDATED (bounded, non-gameplay)",
+    "environment": "disposable Fabric 1.20.4 server under /tmp (not the repository)",
+    "loaded_mods_line": "Loading 43 mods: ... - utdmod 1.4.0-road-ecology",
+    "server_state": "READY",
+    "commands_responded": ["utdserver perf reset", "perf", "utdserver regions (total=0)", "utdheadless report (Server tick: 28057)"],
+    "gameplay_exercised": false,
+    "evidence_clobber": {
+      "detected": true,
+      "files": [
+        "simulation_lab/reference/phase9_1_release_closure/raw_logs/battery_smoke.log",
+        "simulation_lab/reference/phase9_1_release_closure/raw_logs/battery_smoke_dat_hashes.json"
+      ],
+      "recoverable": false,
+      "correction_note": "simulation_lab/reference/terrain_system_integration/PROVENANCE/PHASE9_1_EVIDENCE_CORRECTION.md",
+      "other_phase9_1_artifacts_intact": true
+    }
+  },
+
+  "deferred_final_gameplay_tests": {
+    "status": "NOT TESTED - FINAL GAMEPLAY DEFERRED",
+    "items": [
+      "extended human-controlled walking and road progression campaign",
+      "full initial-wear -> trail -> mature road progression",
+      "curved routes, branching, obstacle avoidance (visible gameplay)",
+      "variable width under repeated positional variation",
+      "full terrain-diversity composition campaign",
+      "long-duration abandonment and road recovery",
+      "full multi-stage ecological succession gameplay",
+      "comprehensive fire/farming/hunting/construction/forestry campaigns",
+      "mosaic and transition-zone demonstrations",
+      "neighbouring-region influence experiments",
+      "extended combined road+ecology interaction testing",
+      "final before/after visual evidence",
+      "final full-stack acceptance"
+    ],
+    "screenshots": "NOT PROVIDED (fabrication prohibited, spec PART VII line 2557)"
+  },
+
+  "known_failures_and_blockers": [
+    {
+      "id": "EVIDENCE-CLOBBER",
+      "severity": "deviation",
+      "description": "The Stage 6 bounded smoke run overwrote two Phase 9.1 raw-log files (battery_smoke.log, battery_smoke_dat_hashes.json). Original contents are not recoverable.",
+      "mitigation": "Reported in PHASE9_1_EVIDENCE_CORRECTION.md; all other Phase 9/9.1 artifacts verify OK.",
+      "status": "DISCLOSED"
+    },
+    {
+      "id": "NO-GAMEPLAY-CALIBRATION",
+      "severity": "open",
+      "description": "All road thresholds/smoothing weights and succession/disturbance rates are provisional; no live calibration performed.",
+      "status": "DEFERRED"
+    },
+    {
+      "id": "ROAD-METRICS-NO-COMMAND",
+      "severity": "minor",
+      "description": "RoadWearMetrics are cumulative-only and are not yet surfaced through a dedicated diagnostic command.",
+      "status": "OPEN"
+    }
+  ],
+
+  "remaining_work": [
+    "authorized final gameplay campaign (deferred; requires project-owner authorization)",
+    "calibration of provisional road thresholds and ecology rates from controlled gameplay data",
+    "in-game visual verification of geometry, width, branches, mosaics, transition zones",
+    "optional: surface RoadWearMetrics through a diagnostic command",
+    "optional: extend the pinned source_hashes.txt contract to include SpatialBehaviorHelper and RegionEcologyManager"
+  ]
+}

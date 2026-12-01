@@ -1,0 +1,70 @@
+2. What happens next
+
+The logical development sequence is:
+
+    Production mathematics extraction
+
+    Extract the authoritative equations, coefficients, update ordering, spatial interactions and state semantics from the current Java implementation.
+
+    Simulation fidelity correction
+
+    Bring the headless simulator into agreement with the production model for the mechanisms required by the planned experiments.
+
+    Differential validation
+
+    Run identical initial conditions, disturbances and inputs through production-equivalent and simulator transitions. Quantify discrepancies.
+
+    Multi-agent environment implementation
+
+    Build the PettingZoo environment around the validated simulator. Define observations, action spaces, rewards, episode termination and reset conditions.
+
+    Agent implementation
+
+    Implement random and scripted baselines, independent learning agents and eventually MAPPO or another suitable multi-agent algorithm.
+
+    Research experiments
+
+    Run the four proposed research experiments and compare learned policies against the baselines.
+
+3. What does the agent actually interact with?
+
+The architecture should look like this:
+
+MARL agents
+
+Independent policies / MAPPO
+
+PettingZoo environment
+
+Observations · Actions · Rewards · Episode control
+
+Validated UTD headless simulator
+
+Production-equivalent state transitions and spatial dynamics
+
+UTD substrate dynamics
+
+A, M, D, B, S and separately defined transport mechanics
+
+The agents do not need to run inside Minecraft during training. They interact with the headless environment. Minecraft can later serve as an independent replay and validation target.
+4. One important restriction
+
+Do not simply tell a coding agent to rewrite utd_substrate_sim.py until it looks like the Java code.
+
+That would risk silently changing the research model.
+
+The correct process is:
+
+    Extract production equations.
+
+    Map simulator equations to production equations.
+
+    Record discrepancies.
+
+    Correct only discrepancies supported by the production source.
+
+    Run differential tests.
+
+    Freeze a validated simulator version before training.
+
+The simulator should reproduce the production mechanisms relevant to each experiment, not necessarily every Minecraft gameplay subsystem.

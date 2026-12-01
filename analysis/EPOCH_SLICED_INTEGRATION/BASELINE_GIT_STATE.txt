@@ -1,0 +1,18 @@
+]633;E;{   echo "HEAD: $(git rev-parse HEAD)"\x3b   echo "BRANCH: $(git branch --show-current)"\x3b   echo "DATE: $(date -u +%Y-%m-%dT%H:%M:%SZ)"\x3b   echo "STAGED: $(git diff --cached --name-only | wc -l)"\x3b   echo "UNSTAGED: $(git diff --name-only | wc -l)"\x3b   echo "UNTRACKED: $(git ls-files --others --exclude-standard | wc -l)"\x3b   echo "STASHES: $(git stash list | wc -l)"\x3b   echo "--- STAGED FILES ---"\x3b   git diff --cached --name-only\x3b } > analysis/EPOCH_SLICED_INTEGRATION/BASELINE_GIT_STATE.txt;cc0371ee-9a96-4a8a-9da1-fc152cab9108]633;CHEAD: 6a997755b235f5bd84590bc8d583b8cd8560973e
+BRANCH: main
+DATE: 2026-11-21T03:10:38Z
+STAGED: 10
+UNSTAGED: 189
+UNTRACKED: 9255
+STASHES: 2
+--- STAGED FILES ---
+docs/archive/DISTRIBUTED_COUPLING_ANALYSIS.md
+docs/archive/DYNAMICS_AND_STABILITY.md
+docs/archive/EXTRACTED_EQUATIONS.md
+docs/archive/PHASE_1_EXTRACTED_EQUATIONS.md
+docs/archive/PHASE_1_SYSTEM_DISCOVERY.md
+docs/archive/PHASE_1_SYSTEM_STATE_MAP.md
+docs/archive/PIPELINE_TRACE.md
+docs/archive/PROJECT_COMPLETE_REFERENCE.md
+docs/archive/SPATIAL_FIELD_ANALYSIS.md
+docs/audits/CANONICAL_SUBSTRATE_AUDIT.md

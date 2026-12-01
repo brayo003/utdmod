@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "nox",
+  "version": "2.7.1+1.20.4",
+  "name": "Nox: Renoxed",
+  "description": "Mob and difficulty overhaul. Ported to 1.20.",
+  "contact": {
+    "homepage": "https://modrinth.com/mod/nox-renoxed",
+    "sources": "https://github.com/qxeii/nox-renoxed",
+    "issues": "https://github.com/qxeii/nox-renoxed/issues"
+  },
+  "authors": [
+    "SciRave, qxeii"
+  ],
+  "license": "MPL-2.0",
+  "icon": "assets/nox/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.scirave.nox.Nox"
+    ],
+    "client": [
+      "net.scirave.nox.NoxClient"
+    ],
+    "fabric-datagen": [
+      "net.scirave.nox.datagen.DataGenInit"
+    ]
+  },
+  "mixins": [
+    "nox.mixins.json"
+  ],
+  "accessWidener": "nox.accesswidener",
+  "depends": {
+    "fabricloader": "\u003e\u003d0.14.6",
+    "fabric": "*",
+    "minecraft": "1.20.X",
+    "java": "\u003e\u003d17",
+    "midnightlib": "\u003e\u003d1.4.1"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/polymer-core-0.7.6+1.20.4.jar"
+    },
+    {
+      "file": "META-INF/jars/common-protection-api-1.0.0.jar"
+    }
+  ]
+}

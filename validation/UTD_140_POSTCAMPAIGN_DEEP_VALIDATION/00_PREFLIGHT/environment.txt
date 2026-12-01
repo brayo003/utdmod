@@ -1,0 +1,64 @@
+# Preflight environment — UTD 1.4.0 post-campaign deep validation
+
+Campaign date: 2026-11-17 (UTC+03)
+Candidate JAR: `utdmod-1.4.0-road-ecology.jar`
+SHA-256: `1b5c695ebe678a3a47f06d97732cd055e9a3b7404d1175145174ac954846cd4e`
+
+## Host
+
+- OS: Pop!_OS (Linux), kernel recorded in `uname.txt`
+- Memory: 7.6 GiB RAM, 11 GiB swap (constrained; see performance caveats)
+- Display: `:1` (X11), xdotool/xclip available
+
+## Server
+
+- Directory: `/tmp/opencode/utd140pc/server` (isolated, fresh world; no user world touched)
+- Minecraft: 1.20.4, Fabric loader (version in `server_mods.txt`), Java 17
+- Launch: `java -Xms768m -Xmx1536m -XX:+UseG1GC -XX:G1HeapRegionSize=8M -jar fabric-server-launch.jar nogui`
+- Port 25565 bound to 127.0.0.1; RCON 25585 (`rcon.password` not stored in evidence)
+- World seed: `utd140postcampaign` (Minecraft reports numeric seed 499652696)
+- World directory: `/tmp/opencode/utd140pc/server/world`
+- Mods: candidate + fabric-api only (`mods_server.txt`)
+- Persistent runner: `tmux` session `utdpcserver` (see `00_SERVER_RUN1_UNCLEAN_EXIT.log` for the
+  first launch, which was killed externally after 960 ticks before any experiment; the world was
+  regenerated and the server relaunched under tmux)
+
+## Client
+
+- Instance: `/home/lenovo/.minecraft/instances/utd` (Fabric 1.20.4, loader 0.18.1)
+- Launch reconstructed from the SkLauncher command recorded in `sklauncher_logs.txt` line 228:
+  `tools/launch_client.py` -> `/tmp/opencode/utd140pc/client_cmd.txt`
+- Java 25 (`/usr/lib/jvm/java-1.25.0-openjdk-amd64`), `-Xms512m -Xmx1400m`, G1GC
+- renderDistance=4, simulationDistance=5, maxFps=30, graphicsMode=fast
+- Connected to `localhost:25565` with `--quickPlayMultiplayer`
+- Mod inventory in `client_mods.txt`; single loadable `utdmod` candidate (hash verified)
+- Persistent runner: `tmux` session `utdpcclient`
+- Baritone 1.10.7 drives all measured movement and block breaking via chat commands
+
+## World controls (set before baseline)
+
+- difficulty=peaceful, doMobSpawning=false, doPatrolSpawning=false, doTraderSpawning=false
+- doDaylightCycle=false, time=6000, doWeatherCycle=false, weather=clear
+- doFireTick=false, keepInventory=true, announceAdvancements=false, randomTickSpeed=3
+- spawnRadius=0, maxEntityCramming=8, doImmediateRespawn=true
+- All values re-queried in `baseline_live_state.txt`
+
+## Site selection (read-only survey of saved chunks)
+
+Survey script: `tools/survey_sites.py` (Anvil reader, no generation, no writes).
+
+- **Road site (plains, ~1.6 km from spawn):** chunks x −80…−78, z 83…85.
+  Corridor x −1272…−1241, z 1336…1343; 88 % exact grass top, height range 1, no snow/water/stone.
+  Nearby arc/branch lanes also open grass. Teleport used only for positioning.
+- **Ecology site (taiga near spawn):** dense spruce tile around x 96…127, z 0…31
+  (123–177 exposed trunk columns per 32×32 tile). Region bootstrap by underground stone mining.
+- Both sites verified `total=0` regions and zero exposure before play
+  (`baseline_live_state.txt`, screenshots `01_spawn_overview.png`, `02_plains_arrival.png`).
+
+## Evidence policy
+
+- Candidate/source/config/thresholds/Git state untouched; this campaign only adds evidence.
+- Read-only diagnostics: saved region files (Anvil) and saved NBT
+  (`chunk_tension_data.dat`, `utd_region_state.dat`); no synthetic tension calls.
+- Every checkpoint uses `save-all flush` before disk measurement.
+- Prior campaign `validation/UTD_140_LIVE_BARITONE_20261117/` remains untouched.

@@ -1,0 +1,26 @@
+# Performance summary
+wall: 2026-11-17T16:22:42
+server: Java 17, -Xms1G -Xmx2G, G1GC, view-distance=10, simulation-distance=10, 20 TPS target
+
+## PF1 idle baseline (pre-gameplay, 2493 s window; 00_PREFLIGHT/baseline_perf.txt)
+- MSPT count=49869 mean=12.249 median=10.918 p90=15.952 p95=21.875 p99=71.070 max=1062.340
+- TPS=20.000 overrun50=837 (1.68%) warning100=245 (0.49%)
+
+## PF2 loaded mid-run (during R2, before restart; 40_PERFORMANCE/PF2_loaded_midrun.txt)
+- includes startup/teleport spikes; see file for full distribution.
+
+## PF2 loaded after R2 (40_PERFORMANCE/PF2_loaded_after_R2.txt)
+- captured immediately after 17 passes with a live player and road region activity.
+
+## PF2 clean loaded gameplay (post-restart, 59.1 s, Baritone walking -140..-100 and back)
+- MSPT count=1181 mean=21.926 median=11.169 p90=51.246 p95=66.602 p99=121.578 max=267.272
+- TPS=20.000 overrun50=129 (10.92%) warning100=19 (1.61%)
+- resource_regeneration.actuate mean=67.5 us p99=182.2 us max=16.2 ms
+- resource_regeneration.ore count=0 in this window
+- resource_regeneration.crop/surface similar to baseline (see file)
+
+Interpretation: with a live player walking the road, the 20 TPS target held; the
+median tick stayed near 11 ms, but the tail widened (p90 51 ms, ~11% of ticks over
+50 ms) versus idle (p90 16 ms, 1.7% over 50 ms). The window is short (59 s) and
+includes loaded-chunk/entity and client reconnect effects; the tail is reported as
+a finding, not a regression verdict.

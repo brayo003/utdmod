@@ -1,0 +1,41 @@
+# Combined systems (C1/C2) summary
+wall: 2026-11-17T16:22:01
+
+## setup
+before_mining pos=[-150.5, 41.0, -342.5]
+   regions: [UTD-REGION] total=0
+after_mining pos=[-150.69999998807907, 32.0, -342.40582013456566]
+   regions: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=9 age=78 maturity=0.0395 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+line_start pos=[-153.5, 66.0, -350.5]
+   regions: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=4 age=118 maturity=0.0512 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+
+## road-in-region checkpoints (16 Baritone passes on x=-154, z=-350..-339)
+pass 4: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=4 age=137 maturity=0.0544 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+pass 8: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=4 age=155 maturity=0.0571 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+pass 12: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=4 age=173 maturity=0.0593 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+pass 16: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=4 age=191 maturity=0.0612 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+recovery +30s: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=3 age=224 maturity=0.0634 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD
+recovery +63s: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=3 age=257 maturity=0.0644 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD
+recovery +96s: [UTD-REGION] ephemeralId=1 identity=4 world=minecraft:overworld chunks=3 age=290 maturity=0.0647 state=DORMANT trees=0 mined=161 fires=0 structures=0 animals=0 crops=0 stress=0[UTD
+
+## ground census in box (-168,-352)-(-136,-320)
+C1_mine00              dirt_path=18 coarse_dirt=0 dirt=0 grass=989
+C1_mine01              dirt_path=20 coarse_dirt=0 dirt=0 grass=984
+C1_pass00              dirt_path=22 coarse_dirt=0 dirt=0 grass=983
+C1_pass04              dirt_path=22 coarse_dirt=0 dirt=0 grass=984
+C1_pass08              dirt_path=22 coarse_dirt=0 dirt=0 grass=975
+C1_pass12              dirt_path=32 coarse_dirt=0 dirt=0 grass=964
+C1_pass16              dirt_path=32 coarse_dirt=0 dirt=0 grass=964
+C1_recovery_030        dirt_path=37 coarse_dirt=0 dirt=0 grass=956
+C1_recovery_063        dirt_path=37 coarse_dirt=0 dirt=0 grass=957
+C1_recovery_096        dirt_path=37 coarse_dirt=0 dirt=0 grass=958
+
+## R2 side-observation: transient movement-formed region
+At 15:40:14 (checkpoint pass 2) /utdserver regions reported identity=2 chunks=2
+age=416 maturity=0.0418 state=DORMANT trees=0 mined=0; later in the same
+run total=0, i.e. the region dissolved when the walked chunks unloaded.
+
+C1: road traffic and ecology shared region identity=4 (mined=161).
+C2: dirt_path count 32 (pass 16) -> 37 and stayed 37 across 96 s of recovery;
+    no dirt_path was converted back to grass. coarse_dirt never appeared in
+    this box, so the coarse-margin-reclaimed-to-grass path was not exercised.

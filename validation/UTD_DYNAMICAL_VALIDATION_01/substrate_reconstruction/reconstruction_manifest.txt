@@ -1,0 +1,211 @@
+UTD_DYNAMICAL_VALIDATION_01 — Substrate Reconstruction Manifest
+================================================================
+
+Investigation type: Read-only scientific reconstruction
+Session ID:         2026-11-12T18-22-32
+Investigation date: 2026-11-12
+Directory:          validation/UTD_DYNAMICAL_VALIDATION_01/substrate_reconstruction/
+
+Git commit (deployed build, NOT modified by this investigation):
+  6a99775  feat(research): actuator telemetry, intervention harness, docs refresh
+
+Working-tree state: modified (working-tree changes are unrelated to this investigation;
+this investigation created only NEW files in substrate_reconstruction/ and did not alter
+any tracked file).
+
+================================================================================
+PART A — Deliverable Reports (new files created by this investigation)
+================================================================================
+
+1. SUBSTRATE_EVOLUTION_MASTER_REPORT.md
+   Purpose:   Master synthesis report; overall scientific assessment
+   Lines:     294
+   Bytes:     19,880
+   SHA-256:   41ed30d52750d4618fd7d98f2647ee1d682a62a2dc8b6dca517b9c72ca5c51f7
+   Derived from: All sub-reports + all source code + all telemetry listed below
+   Notes:     Contains the final assessment table and links to all sub-reports
+
+2. REGION_LIFECYCLE_ANALYSIS.md
+   Purpose:   Region detection implementation, timeline reconstruction, ID reuse explanation
+   Lines:     102
+   Bytes:     7,339
+   SHA-256:   9f7c46679d67ada114ca827775143f6305f75f480443c1aa0eba63b4ac3e6a80
+   Derived from: RegionManager.java, Region.java, RegionState.java, corrected_region_timeline.jsonl
+   Notes:     3 spatial tracks (S-1, S-2, S-3) reconstructed from 73 field_summaries
+
+3. ASPECT_VECTOR_ANALYSIS.md
+   Purpose:   Aspect vector definition, runtime evidence, functional significance
+   Lines:     122
+   Bytes:     6,024
+   SHA-256:   7e0d321e3d782745ec61945bc1f0d042a74c4f5262b0d74529288bace4eefc37
+   Derived from: AspectType.java, ModalState.java, AspectContributionTable.java,
+                 FieldDerivative.java, 583,542 field snapshots
+   Notes:     All 6 channels directly observed in snapshots; EXTRACTIVE and BIOLOGICAL active
+
+4. FIELD_EVOLUTION_ANALYSIS.md
+   Purpose:   State variable definitions, 4 experimental windows, conservation analysis
+   Lines:     151
+   Bytes:     8,174
+   SHA-256:   766598a5cea90859abc7c6a9ad49b3725dde856b9ddcc8a035298ad92c151fd8
+   Derived from: FieldDerivative.java, SubstrateTransport.java, field_evolution_*.jsonl,
+                 rest_chunk_21_27_snapshots.jsonl, phase6_grass_wear_evaluations.jsonl
+   Notes:     Memory half-life 271s (R²=0.997), depth half-life 1,442s (R²=0.955)
+
+5. GLOBAL_TENSION_ANALYSIS.md
+   Purpose:   Global tension formula, consumers, reconstructability, session behaviour
+   Lines:     200
+   Bytes:     10,314
+   SHA-256:   8ddc093904cb0f75085b638ade58a29cfdd7742ad5f86ad1028ec09cba5b1009
+   Derived from: TensionManager.java, TensionServerTick.java, StormManager.java,
+                 SubstrateObservationModel.java, global_tension_reconstruction.jsonl
+   Notes:     T_global peaked at 0.045; never reached any action threshold (0.20/0.40/0.55/0.60)
+
+6. COUPLING_ANALYSIS.md
+   Purpose:   Full directed dependency graph, edge classification, causal reconstruction per
+              phase, theory vs implementation table
+   Lines:     446
+   Bytes:     29,903
+   SHA-256:   0bcea0ae77a7ad02e4e79f3f9728f01940f487981a3790b708f13d7c0b71f5c5
+   Derived from: All source files + all telemetry files + all sub-reports
+   Notes:     32 direct math edges; 3 disconnected subsystems at runtime; activation-memory-depth
+              core verified as coherent
+
+7. field_dependency_graph.md
+   Purpose:   Complete state variable list, directed dependency edges, integration order,
+              conservation properties
+   Lines:     282
+   Bytes:     19,351
+   SHA-256:   e4693f961e9066b4762caa371dd4aebe9e1fcfa0e23daac3018d5145b52adfa5
+   Derived from: SubstrateState.java, FieldDerivative.java, SubstrateTransport.java,
+                 SubstrateObservationModel.java, TensionManager.java, RegionManager.java
+   Notes:     All edges classified; non-conservation stated with source reference
+
+8. aspect_vector_source_trace.md
+   Purpose:   Per-channel equations with file:line references; all 3 downstream couplings;
+              serialization; telemetry emission; consumers summary
+   Lines:     219
+   Bytes:     10,321
+   SHA-256:   afa895afc3a9c57fb00eff4686bf5130265ef61da68547f0c7cd4a88c38338df
+   Derived from: AspectType.java, ModalState.java, AspectContributionTable.java,
+                 FieldDerivative.java, RegionalBaseline.java
+
+9. global_tension_source_trace.md
+   Purpose:   Exact T_global formula; local tension formula; cadence; consumers; chunk loading
+              effects; reconstructability assessment; downstream consequences
+   Lines:     270
+   Bytes:     12,644
+   SHA-256:   906b0cf3c2a573889701ec069a35de11754df9fbf4d650442b2f5dbcd000f6a4
+   Derived from: TensionManager.java, SubstrateObservationModel.java, TensionServerTick.java,
+                 StormManager.java
+
+================================================================================
+PART B — Derived Datasets (new files created by this investigation)
+================================================================================
+
+10. region_lifecycle_reconstruction.jsonl
+    Purpose:   Complete per-event region timeline with both runtime_region_id and
+               spatial_track_id; transition type and confidence; all 3 spatial tracks
+    Records:   24
+    Lines:     24
+    Bytes:     17,148
+    SHA-256:   92c0f9a74e6ba761c6f998f95bac3908a9580d5daff6e273bd3300ed32ddc3aa
+    Source:    corrected_region_timeline.jsonl (21 region observations from 73 field_summaries)
+    Method:    Manual spatial-continuity assignment by centroid displacement and chunk overlap
+    Label:     DIRECTLY_OBSERVED spatial data; ANALYTICALLY_ASSIGNED spatial_track_ids
+
+11. region_identity_transition_table.csv
+    Purpose:   Human-readable tabular form of the region timeline; one row per region×tick;
+               dissolution events marked explicitly
+    Records:   25 rows (including header)
+    Lines:     25
+    Bytes:     3,987
+    SHA-256:   c7f84c3a3be016d98d41e04ed718812658a1415b32a243e90966ad9a9ff6ac2b
+    Source:    corrected_region_timeline.jsonl
+    Label:     Directly observed with analytically assigned track IDs
+
+12. aspect_vector_runtime_analysis.jsonl
+    Purpose:   Per-snapshot aspect intensities and exposures for all 4 experimental windows,
+               with phase labels; all values directly observed (not reconstructed)
+    Records:   25,795
+    Lines:     25,795
+    Bytes:     16,339,913
+    SHA-256:   0ad20e0153a51e4c56d4fc955a32bcdc7369412dd3c583397b14d38e8781fc0e
+    Source:    field_evolution_phase3.jsonl, field_evolution_phase4.jsonl,
+               field_evolution_rest.jsonl, field_evolution_phase6.jsonl
+    Filter:    event=semantic_field_snapshot
+    Fields:    tick, chunk_x, chunk_z, phase, 6×intensity, 6×exposure, mean_exposure,
+               mean_intensity, activation, memory, field_depth
+    Label:     DIRECTLY_OBSERVED (values taken verbatim from semantic.jsonl snapshots)
+
+13. global_tension_reconstruction.jsonl
+    Purpose:   Global tension time series at field_summary intervals (73 observations)
+    Records:   73
+    Lines:     73
+    Bytes:     11,369
+    SHA-256:   9d6e23718853a5957f14ec61c02e89217b4b66655178dfc6036c0dd019db0934
+    Source:    experiment.jsonl field_summary records
+    Label:     RECONSTRUCTED (computed from mean of snapshot T(x) values at each
+               summary tick; approximation because loaded-chunk set is estimated)
+    Note:      If field_summary records contain TensionManager.getTension() directly (see
+               global_tension_source_trace.md §7.3), those 73 values are DIRECTLY_OBSERVED.
+               This file labels them RECONSTRUCTED as a conservative position.
+
+================================================================================
+PART C — Pre-existing Field Evolution Datasets (not created by this investigation)
+================================================================================
+
+14. field_evolution_phase3.jsonl
+    Purpose:   Field snapshots and actuator evaluations for Phase 3 (T11696–T16863)
+    Records:   3,099
+    Lines:     3,099
+    Bytes:     2,281,482
+    SHA-256:   c3cbdc4e6b9a65bfb88bb722ee8831fb749ebed46309087c6e4f0beb5cf5c3fb
+    Label:     DIRECTLY_OBSERVED
+
+15. field_evolution_phase4.jsonl
+    Purpose:   Field snapshots and actuator evaluations for Phase 4 (T22417–T28504)
+    Records:   4,858
+    Lines:     4,858
+    Bytes:     3,645,398
+    SHA-256:   3786b3347c7a3d31d6067b75f32bff915d2fdce050a0cb0f7f264dbabcad8dac
+    Label:     DIRECTLY_OBSERVED
+
+16. field_evolution_rest.jsonl
+    Purpose:   Field snapshots for Phase 5 rest (T32735–T52356)
+    Records:   11,775
+    Lines:     11,775
+    Bytes:     8,811,816
+    SHA-256:   f56af356f700c21668560ab3c17a2dddf6e1af2b25d0d5f3083f298f27760323
+    Label:     DIRECTLY_OBSERVED
+
+17. field_evolution_phase6.jsonl
+    Purpose:   Path evaluations for Phase 6 movement (T52356–T59533)
+    Records:   6,063
+    Lines:     6,063
+    Bytes:     4,438,882
+    SHA-256:   b2ec4267ecc1a47dd31d02308c66a803a774cf7966da8de22973446698499495
+    Label:     DIRECTLY_OBSERVED
+
+18. reconstruction_manifest.txt
+    Purpose:   This file
+    Derived from: All files above
+
+================================================================================
+INTEGRITY STATEMENT
+================================================================================
+
+The following were NOT modified during this investigation:
+  - Any Java source file in src/
+  - Any configuration file (*.properties, *.json, *.toml)
+  - Any Minecraft world data
+  - Any deployed JAR file
+  - Any original telemetry file (semantic.jsonl, experiment.jsonl)
+  - Any reconciliation output file
+  - Any previous analysis report
+  - Any Git branch, commit, stash, or index
+
+All new files are located exclusively in:
+  validation/UTD_DYNAMICAL_VALIDATION_01/substrate_reconstruction/
+
+No files were renamed, deleted, or overwritten.
+No synthetic values were generated to substitute for missing measurements.

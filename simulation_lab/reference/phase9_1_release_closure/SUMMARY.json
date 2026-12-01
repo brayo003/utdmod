@@ -1,0 +1,97 @@
+{
+  "phase": "9.1",
+  "title": "Phase 9.1 Complete Release-Closure Pass",
+  "verdict": "CONDITIONAL",
+  "generated": "2026-11-17",
+  "provenance": {
+    "date": "2026-11-16/2026-11-17",
+    "timezone": "Africa/Nairobi",
+    "source_commit": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+    "branch": "main",
+    "source_tree_state": "dirty (10 pre-existing staged changes preserved: 9 R100 archive moves + 1 deletion)",
+    "minecraft": "1.20.4",
+    "fabric_loader": "0.15.10 (runtime 0.18.1)",
+    "fabric_api": "0.92.1+1.20.4 (compile) / 0.97.2+1.20.4 (server runtime)",
+    "java": "17"
+  },
+  "artifacts": {
+    "candidate_jar": {"path": "build/libs/utdmod-1.3.1-phase9.1.jar", "sha256": "9fdde33e26747b4452ee6b7ff7d1fd29939e069de322db26dfc6e04f0089148d", "version": "1.3.1-phase9.1"},
+    "candidate_sources_jar": {"path": "build/libs/utdmod-1.3.1-phase9.1-sources.jar", "sha256": "a3b131795e47082048b871648387e9dabb17e2c92d62aa1c6d110e4c704cc170"},
+    "phase9_baseline_jar": {"path": "build/libs/utdmod-1.3.jar", "sha256": "afb539853c60a34df1ce1b0bdca074d9540f779d07749ee41993ac4edf31d57a", "preserved": true}
+  },
+  "gap_counts": {
+    "total": 25,
+    "pass": 14,
+    "not_tested": 6,
+    "blocked": 3,
+    "deferred": 2,
+    "fail": 0,
+    "implementation_present_but_not_accepted": ["G-04", "G-05", "G-06", "G-10", "G-11", "G-18"]
+  },
+  "gaps": {
+    "G-01": {"implementation": "partial", "acceptance": "BLOCKED"},
+    "G-02": {"implementation": "present", "acceptance": "PASS"},
+    "G-03": {"implementation": "present", "acceptance": "PASS"},
+    "G-04": {"implementation": "present", "acceptance": "NOT_TESTED"},
+    "G-05": {"implementation": "present", "acceptance": "NOT_TESTED"},
+    "G-06": {"implementation": "present", "acceptance": "NOT_TESTED"},
+    "G-07": {"implementation": "present", "acceptance": "PASS"},
+    "G-08": {"implementation": "present", "acceptance": "PASS", "note": "residual ~612ms tail disclosed"},
+    "G-09": {"implementation": "present", "acceptance": "PASS", "note": "no matched-vanilla stress"},
+    "G-10": {"implementation": "present", "acceptance": "NOT_TESTED"},
+    "G-11": {"implementation": "present", "acceptance": "NOT_TESTED"},
+    "G-12": {"implementation": "present", "acceptance": "PASS"},
+    "G-13": {"implementation": "present", "acceptance": "PASS", "note": "alternating sub-case not separately run"},
+    "G-14": {"implementation": "present", "acceptance": "PASS"},
+    "G-15": {"implementation": "present", "acceptance": "PASS"},
+    "G-16": {"implementation": "present", "acceptance": "PASS", "note": "hydration caveat"},
+    "G-17": {"implementation": "present", "acceptance": "BLOCKED"},
+    "G-18": {"implementation": "partial", "acceptance": "NOT_TESTED"},
+    "G-19": {"implementation": "n/a", "acceptance": "BLOCKED"},
+    "G-20": {"implementation": "present", "acceptance": "PASS"},
+    "G-21": {"implementation": "n/a", "acceptance": "DEFERRED"},
+    "G-22": {"implementation": "third-party", "acceptance": "DEFERRED"},
+    "G-23": {"implementation": "present", "acceptance": "PASS"},
+    "G-24": {"implementation": "present", "acceptance": "PASS"},
+    "G-25": {"implementation": "present", "acceptance": "PASS"}
+  },
+  "tests": {"classes": 104, "tests": 725, "failures": 0, "errors": 0, "baseline_tests": 723, "added": 2},
+  "gates": {
+    "verifyReference": "passed=16 failed=0",
+    "verifyPhase2Arithmetic": "passed=14 failed=0",
+    "verifyProductionParity": "fixtures=28 status=PASS; CONTRACT OK entries=30 manifestSha256=d8c696455799383d290c6b1ed93f7869a33267be7dde5d0180b3d3071a491b74",
+    "verifyPhase3": "failures=0"
+  },
+  "performance": {
+    "mspt_idle":   {"count":2980,"mean_ms":9.932,"median_ms":7.450,"p99_ms":49.121,"max_ms":1421.532,"tps":20.000},
+    "mspt_active": {"count":1214,"mean_ms":8.005,"median_ms":6.596,"p99_ms":27.512,"max_ms":64.058,"tps":20.000},
+    "invocation_residual_tail_us": 612841.925,
+    "soak_seconds": 420,
+    "rss_min_kB": 1765228,
+    "rss_max_kB": 1916304,
+    "gc_pause_count": 65,
+    "gc_pause_max_ms": 506.006
+  },
+  "live_experiments": [
+    "G-02 two-region overworld persistence (PASS)",
+    "G-03 runtime split/merge lifecycle (PASS)",
+    "G-04 natural-terrain exposure (PARTIAL)",
+    "G-08 per-invocation regeneration timing (PASS, residual tail)",
+    "G-09 MSPT idle/active (PASS)",
+    "G-10 crop stress probe (PARTIAL)",
+    "G-12 memory/GC soak (PASS)",
+    "G-13 walk-only vs sprint-only corridors (PASS)",
+    "G-14 adjacent corridor separation (PASS)",
+    "G-15 schema migration/versioning (PASS)",
+    "G-16 crash-during-save atomicity (PASS)",
+    "G-23 RSS sampling (PASS)",
+    "G-25 Nether/End persistence (PASS)"
+  ],
+  "not_performed": ["graphical client validation (G-11,G-18,G-05 client,G-06 client)", "human hand-input playtest (G-19)", "two-client multiplayer (G-17)", "matched-vanilla stress comparison (G-09)", "real third-party integration (G-01)"],
+  "repository": {
+    "head": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+    "staged_changes_preserved": 10,
+    "baseline_jar_preserved": true,
+    "destructive_git_operations": "none"
+  }
+}

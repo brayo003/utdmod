@@ -1,0 +1,36 @@
+  public static double transitionZoneNeighbourPressure(double, double, double);
+    Code:
+       0: dload_0
+       1: dconst_0
+       2: ldc2_w        #17                 // double 4.0d
+       5: dconst_0
+       6: invokestatic  #154                // Method sanitize:(DDDD)D
+       9: dstore        6
+      11: dload_2
+      12: dconst_0
+      13: ldc2_w        #17                 // double 4.0d
+      16: dconst_0
+      17: invokestatic  #154                // Method sanitize:(DDDD)D
+      20: dstore        8
+      22: dload         6
+      24: ldc2_w        #184                // double 1.0E-6d
+      27: dcmpl
+      28: ifle          33
+      31: dconst_0
+      32: dreturn
+      33: dload         6
+      35: dload         8
+      37: ldc2_w        #184                // double 1.0E-6d
+      40: dsub
+      41: dcmpg
+      42: ifge          56
+      45: dload         4
+      47: dconst_0
+      48: ldc2_w        #56                 // double 0.5d
+      51: dconst_0
+      52: invokestatic  #154                // Method sanitize:(DDDD)D
+      55: dreturn
+      56: dconst_0
+      57: dreturn
+
+  private static void degrade(com.utdmod.ecology.SuccessionState, double);

@@ -1,0 +1,50 @@
+# Ecology experiment summary
+wall: 2026-11-17T16:21:49
+
+## E1 pristine baseline
+- regions: total=0 (00_PREFLIGHT/baseline_regions.txt, 20_ECOLOGY/E1_baseline.txt)
+- all sampled chunk exposure = 0.000, regionIdentity=none
+- site: forest/jungle at chunk (-18,-11), plains spawn area
+
+## E2b forestry-only batch (oak logs)
+- elapsed_s: 245.7
+- logs held before/after: Found 24 matching item(s) on player brayo003 -> Found 214 matching item(s) on player brayo003 (190 logs)
+- start/end: [-264.5, 62.0, -183.5] -> [-338.5, 69.0, -200.1]
+- regions before/after: total=0 / total=0 (never formed)
+- local tension max from [TENSION_TRACE] window: 0.00863 (< formation threshold 0.02)
+- 192 LOG_BREAK traces across 13 chunks (E3_felling_distribution.txt)
+=> forestry alone does not reach the region-formation threshold.
+
+## E4a stone-mining bootstrap (same site)
+- elapsed_s: 156.8
+- start/end: [-280.5, 63.0, -168.5] -> [-273.7, 47.0, -172.5]
+- region first seen at 20 s: chunks=2 maturity=0.0017 mined=16
+- 43 s: chunks=3 maturity=0.0090 mined=51
+- 61 s: chunks=5 maturity=0.0170 mined=78
+- 83 s: chunks=5 maturity=0.0296 mined=114
+- 101 s: chunks=5 maturity=0.0403 mined=142
+- 124 s: chunks=6 maturity=0.0555 mined=175
+- 141 s: chunks=6 maturity=0.0658 mined=201
+- after: chunks=6 age=147 maturity=0.0768 mined=224
+- max local tension 0.2079; GlobalT 0.0002 -> 0.0075
+=> mining bootstraps the first region; forests alone did not.
+
+## E2c forestry inside the formed region
+- elapsed_s: 157.6
+- logs held before/after: 214 -> 332 (+118 logs mined)
+- start/end: [-280.5, 75.0, -172.5] -> (-376.0,-166.0) (dispersed ~96 blocks west)
+- region before: [UTD-REGION] ephemeralId=1 identity=1 world=minecraft:overworld chunks=5 age=275 maturity=0.0978 state=DORMANT trees=0 mined=224 fires=0 structures=0 animals=0 
+- region after:  [UTD-REGION] ephemeralId=1 identity=1 world=minecraft:overworld chunks=4 age=436 maturity=0.1001 state=DORMANT trees=2 mined=259 fires=0 structures=8 animals=0 crops=0 stress=0[UTD-REGION] total=1
+- trees counter 0 -> 2, mined 224 -> 259, maturity 0.0978 -> 0.1029 (then decayed to 0.1010)
+- only 2 of the tree cuts landed in region chunks; Baritone mined most logs outside it,
+  so they were not attributed to region history (128 LOG_BREAK traces across 10 chunks,
+  mostly (-23,-10..-11)).
+=> in-region forestry is recorded once the chunk belongs to a region; the first
+   disturbance cannot bootstrap one (history is only recorded for member chunks).
+
+## E5 return to the site (~40 min later)
+- chunk (-18,-11): exposure=56.394, regionIdentity=none; no active region re-formed
+  (local tension had decayed below 0.02 after the chunks unloaded)
+- census vs pre-E2c: oak_log -18, oak_leaves -151 (felling), grass +1, no new
+  coarse/dirt/path transition -> no measurable ground recovery in the observation
+  window because the region was not active.

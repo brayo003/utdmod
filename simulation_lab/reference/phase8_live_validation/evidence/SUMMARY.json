@@ -1,0 +1,161 @@
+{
+  "phase": 8,
+  "name": "live_runtime_validation",
+  "date": "2026-11-15",
+  "verdict": "headless runtime validation complete; graphical validation not attempted",
+  "baseline": {
+    "head": "6a997755b235f5bd84590bc8d583b8cd8560973e",
+    "porcelain_start": 265,
+    "porcelain_end": 278,
+    "src_modified_after_start": false
+  },
+  "artifact": {
+    "file": "build/libs/utdmod-1.3.jar",
+    "bytes": 2563255,
+    "sha256": "b3c40785a91254de945ad0ac3fab79020a83cc00809cb0467a5b68a764802c18",
+    "tests": 664,
+    "test_classes": 96,
+    "failures": 0,
+    "provenance_build_id": "20261115_135648",
+    "replaced_sha256": "449be72da95c8fe39714cf254bfdc359d19de9aac18f49e1b8bd5991aae831d0",
+    "backups": [
+      "/tmp/opencode/phase8/backups/utdmod-1.3.jar.pre-phase8-20261115-170506",
+      "/home/lenovo/.minecraft/instances/utd/mods/utdmod-1.3.jar.bak-20261115-170506"
+    ]
+  },
+  "server": {
+    "root": "/tmp/opencode/phase8/server",
+    "minecraft": "1.20.4",
+    "fabric_loader": "0.18.1",
+    "fabric_api": "0.97.3+1.20.4",
+    "boots": [74.49, 26.339, 12.816],
+    "final_shutdown": "17:50:20",
+    "server_stopped": true,
+    "fatal_errors": 0,
+    "known_warnings": ["No data fixer registered for tension_wraith", "No data fixer registered for tension_serpent"],
+    "incidents": [
+      {
+        "time": "17:10:51",
+        "type": "external JVM termination",
+        "cause": "undetermined",
+        "hs_err": false,
+        "oom": false
+      }
+    ]
+  },
+  "scenario_a_mining": {
+    "breaks": 320,
+    "block_break_after_events": 320,
+    "mining_tension_calls": 320,
+    "chunk_12_12": {
+      "max_activation": 1.0489718120713225,
+      "max_memory": 1.3593608601957663,
+      "max_field_depth": 0.012696648031216076,
+      "peak_state": "STRAINED"
+    },
+    "chunk_11_12": {
+      "max_activation": 0.5321095698943696,
+      "max_memory": 0.4553877492355909,
+      "max_field_depth": 0.008288551084084982
+    },
+    "transitions": [
+      {"tick": 5695, "from": "CALM", "to": "STRAINED", "tension": 0.35123},
+      {"tick": 6475, "from": "STRAINED", "to": "CALM", "tension": 0.26835}
+    ],
+    "region_formed": {"id_index": 1, "size": 2, "centroid": [11.5, 12.0], "time": "17:08:36"}
+  },
+  "scenario_b_movement": {
+    "walk_perturbations": 343,
+    "sprint_perturbations": 1766,
+    "corridor_strength_max": 6.67e-07,
+    "corridor_threshold": 1e-06,
+    "road_tendency_max": 2.994e-03,
+    "road_threshold": 0.45,
+    "eligible": false,
+    "dirt_path_created": false,
+    "denials": 4259
+  },
+  "scenario_c_forestry": {
+    "logs_broken": 5,
+    "forestry_records": 10,
+    "tree_cuts": 2,
+    "blocks_mined_from_dedup": 3,
+    "label_gap": "adjacent mature logs reported as sapling_tree"
+  },
+  "scenario_d_exploration": {
+    "chunk_31_31_peak_activation": 0.05382834478763547,
+    "chunk_32_32_peak_activation": 0.14707515007373173,
+    "region_2": {"size": 1, "centroid": [32.0, 32.0], "formed": "17:27:49", "dissolved_on_unload": true},
+    "identity_ids_observed": [1, 2, 3],
+    "eligible_ocean_attempts": "NO_VALID_SURFACE with 0 blocks worn"
+  },
+  "actuators": {
+    "ore_placements": 90,
+    "ore_coordinates_verified": 16,
+    "settlement_marker": {"block": "hay_block", "pos": [198, 98, 201], "verified": true},
+    "dirt_path": {"pos": [184, 91, 200], "verified": true},
+    "grass_wear_corridor_margin": "678x threshold",
+    "unsupported_counters": ["firesStarted", "structuresBuilt"]
+  },
+  "chunk_lifecycle": {
+    "gaps_measured": 8,
+    "gap_range_ticks": [60, 1035],
+    "catch_up_integration": false,
+    "activation_drift_pct_max": 6,
+    "peak_preserved": true
+  },
+  "persistence": {
+    "clean_restart_substrate": "sub-percent drift, identical peaks",
+    "block_assertions_before": "14/14",
+    "block_assertions_after": "14/14",
+    "additional_ore_samples_after": "6/6",
+    "regional_identity_durable": false,
+    "region_age_before": 955,
+    "region_age_after": 5,
+    "abrupt_restore_loss_estimate_ticks": 1300
+  },
+  "performance": {
+    "tps_idle": [19.89, 20.08],
+    "tps_loaded": [19.89, 20.09],
+    "chunks_integrated_max": 17,
+    "rss_mb": [2354.8, 2362.1],
+    "cpu_pct_one_core": [34, 66],
+    "actuator_mean_us": {
+      "grass_wear": 50.1,
+      "resource_regeneration": 347.2,
+      "settlement_structure": 1.7,
+      "village": 2.9,
+      "mob_behavior": 4.0,
+      "particle_visual": 1.2
+    },
+    "resource_regeneration_max_us": 830734.3,
+    "resource_regeneration_outliers_gt_10ms": 4,
+    "save_stop_seconds": 3.0
+  },
+  "gates": {
+    "G1_build": "PASS",
+    "G2_tests": "PASS",
+    "G3_artifact_backup": "PASS",
+    "G4_server_boot": "PASS",
+    "G5_real_player_events": "PASS",
+    "G6_verified_mutations": "PASS",
+    "G7_negative_paths": "PASS",
+    "G8_chunk_lifecycle": "PASS",
+    "G9_clean_restart": "PASS",
+    "G10_regional_durability": "FAIL",
+    "G11_class_d_inactive": "PASS",
+    "G12_performance": "PASS",
+    "G13_constants_unchanged": "PASS",
+    "G14_no_new_dependencies": "PASS",
+    "G15_graphical_validation": "NOT_ATTEMPTED"
+  },
+  "constraints": {
+    "git_history_untouched": true,
+    "user_worlds_untouched": true,
+    "class_d_activated": false,
+    "production_constants_changed": false,
+    "gradle_concurrent": false,
+    "graphical_client_launched": false
+  },
+  "evidence_note": "Nine copied evidence .log files match the repo *.log ignore rule; they exist on disk but need force-add or rename to be committed."
+}

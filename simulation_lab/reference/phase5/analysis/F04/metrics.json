@@ -1,0 +1,110 @@
+{
+ "growth": {
+  "cell": [
+   0,
+   0
+  ],
+  "peak": 2.042594262965506,
+  "steady": 2.0381303307808354,
+  "overshoot": 0.002190209388111347,
+  "settle_s": 1735.5,
+  "post_increases": 0,
+  "tail_drift": 0.002189324769325727,
+  "dynamic_max_end": 2.6651759785867553,
+  "literal_bound": false
+ },
+ "saturation": {
+  "strongest_ratio": 1.021297131482753,
+  "custom_ratio": 0.5642620375220841,
+  "strong_max": 1.1285240750441683
+ },
+ "erosion": {
+  "slope_per_s": -0.0004800288023042022,
+  "half_life_s": 1443.9699810360264,
+  "r2": 1.0,
+  "points": 48001
+ },
+ "erosion_end": 0.005985043083142338,
+ "grid": {
+  "peak": 0.016396138500886365,
+  "peak_time_s": 78.75,
+  "end": 0.0075344017138550155,
+  "post_peak_increases": 0,
+  "tail_slope_per_s": -0.0001731695908990453,
+  "tail_half_life_s": 4002.7072707242082
+ },
+ "canonical": {
+  "final_min": 0.18898684032558685,
+  "final_max": 0.1934736218554776,
+  "final_mean": 0.19210278448158183,
+  "initial_values": [
+   0.2
+  ]
+ },
+ "determinism": {
+  "F04_growth_long": [
+   3,
+   true,
+   "d873b49bf4569070107ed54ea6e9d5a26ab17ea0437aa6b91d36d58973aa8345"
+  ],
+  "F04_growth_grid": [
+   2,
+   true,
+   "71ebd6f4b038f4f0b0ac4a0a1c58bd82ce2cc438ff854b32c9aedf4d2d0f310f"
+  ],
+  "F04_saturation_strong": [
+   2,
+   true,
+   "1c70539c2f087154e2b9f204439ccb68bf84ddfd642070f9009ca458cff6a990"
+  ],
+  "F04_zero_input": [
+   2,
+   true,
+   "b0c41d20926e7bbdd4887cdd3ead0a308ff449270be318d88b31780ffba720d6"
+  ]
+ },
+ "checks": [
+  {
+   "id": "G1",
+   "criterion": "D within [0, depthMaximum=2.0] at every record",
+   "observed": "max=2.042594 literal_bound=False dynamic_bound=True dynamicDmax_end=2.665176",
+   "verdict": "FAIL"
+  },
+  {
+   "id": "G2",
+   "criterion": "overshoot and settling of sustained growth",
+   "observed": "peak=2.042594 steady=2.038130 overshoot=2.190e-03 settle=1735.5s tail_drift=2.189e-03",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G3",
+   "criterion": "post-peak monotonicity (no increases > 1e-12 after the peak)",
+   "observed": "1x1: post_increases=0 peak_step=9599 (peak is final step; window empty) pre_peak_increases=9597; 3x3: peak=0.016396 at 78.75s, post_peak_increases=0, end=0.007534",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G4",
+   "criterion": "saturation reachable at >=0.90 of depthMaximum (strongest arm)",
+   "observed": "strongest_ratio=1.0213 custom0.039_ratio=0.5643",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G5",
+   "criterion": "erosion half-life with r^2 >= 0.99",
+   "observed": "half_life=1444.0s r2=1.00000 end_D=0.005985",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G6",
+   "criterion": "Phase 4 canonical final depth range corrected",
+   "observed": "0.188987-0.193474 mean=0.192103 initial=[0.2]",
+   "verdict": "PASS"
+  },
+  {
+   "id": "G7",
+   "criterion": "multi-replicate arms byte-identical",
+   "observed": "F04_growth_long=True; F04_growth_grid=True; F04_saturation_strong=True; F04_zero_input=True",
+   "verdict": "PASS"
+  }
+ ]
+}

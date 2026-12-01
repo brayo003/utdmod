@@ -1,0 +1,23 @@
+{
+  "_help": "JustQuests per-world settings (singleplayer + server). discordWelcome: one-time clickable Discord invite on a player's first join. announceCompletions: broadcast to everyone when a player finishes a quest. completionSound: play a sound for the player on completion. completionToast: show an action-bar toast on completion. claimRewards: finished quests wait until the player claims their rewards (Claim button in the quest book, or /quest claim); false pays rewards out the moment a quest is finished. autoAccept: a quest is accepted by itself once the quests it requires are done, and on a player's first join every quest that is open from the start is accepted (a quest with \"auto_accept\": false never is); false gives the player an Accept button in the chat instead. Each player can change it for themselves with /quest autoaccept on|off. mainQuests: the built-in quests bundled with the mod; set false to hide them from /quest list and the quest book (your own datapack quests, custom and generated quests stay). Toggle in-game with /quest mainquests on|off (OP). generatedQuests: auto-generate a rotating set of quests (category 'generated'); set false to disable. generatedCount: how many generated quests per cycle (1-20). difficulty: easy, normal or hard - scales effort, content tiers, objectives and rewards of generated quests (OP: /quest difficulty). generatorExclusiveClaims: a generated quest accepted by one player is locked for everyone else. generatorOneActivePerPlayer: each player may hold at most one unfinished generated quest. generatorReleaseOnAbandon: an abandoned generated quest becomes available again (false: it disappears). generatorClaimExpiryHours: release accepted generated quests after this many hours (0 = never). generatorCycleHours / generatorCycleAnchorHour: rotation period and the local hour of the first rotation of the day. generatorModdedShare: share (0-1) of generated quests that use content from supported mods. generatorDisabledProfiles: mod profiles to ignore, e.g. [\"create\"]. generatorAdaptiveBalancing: let the generator tune its time estimates from how long quests really take. generatorStats: record anonymous statistics in justquests/generator_v2_stats.json. A key set in config/justquests.json applies to every world and wins over this file.",
+  "discordWelcome": true,
+  "announceCompletions": true,
+  "completionSound": true,
+  "completionToast": true,
+  "claimRewards": true,
+  "autoAccept": true,
+  "mainQuests": true,
+  "generatedQuests": true,
+  "generatedCount": 5,
+  "difficulty": "normal",
+  "generatorExclusiveClaims": true,
+  "generatorOneActivePerPlayer": true,
+  "generatorReleaseOnAbandon": true,
+  "generatorClaimExpiryHours": 0,
+  "generatorCycleHours": 12,
+  "generatorCycleAnchorHour": 0,
+  "generatorModdedShare": 0.35,
+  "generatorDisabledProfiles": [],
+  "generatorAdaptiveBalancing": false,
+  "generatorStats": true
+}

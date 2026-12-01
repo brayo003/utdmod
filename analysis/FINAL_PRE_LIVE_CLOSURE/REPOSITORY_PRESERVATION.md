@@ -1,0 +1,162 @@
+# REPOSITORY_PRESERVATION
+
+Programme: `POST_G_COMPLETION_PROGRAMME — Final Engineering Closure` (check.txt §15 / §2.2)
+Evidence directory: `analysis/FINAL_PRE_LIVE_CLOSURE/`
+Captured: 2026-11-21 (final programme checkpoint).
+
+This document rechecks Git preservation and explains **every** difference between the programme's
+own preservation baseline and the current tree. It does **not** claim the repository is unchanged:
+production source was modified by this programme.
+
+---
+
+## 1. Preservation rules observed
+
+`[SRC]` No `git reset`, `git clean`, `git stash`, destructive `checkout`/`restore`, branch change,
+`commit`, amend or `push` was executed at any point in the programme. No historical manifest was
+refreshed; no hash was rewritten; no historical evidence file was deleted or regenerated to make an
+inventory match. Live Minecraft was never launched (B-27 unauthorized).
+
+---
+
+## 2. Original HEAD / branch / stashes
+
+| Item | Value | Change |
+|---|---|---|
+| HEAD | `6a997755b235f5bd84590bc8d583b8cd8560973e` | unchanged |
+| Branch | `main` | unchanged |
+| Stashes | `stash@{0}`, `stash@{1}` (`WIP on main: b18541e Add demo files and research artifacts`) | unchanged (2 pre-existing) |
+
+---
+
+## 3. Baseline vs. current working-tree inventory
+
+| Category | Baseline (`BASELINE_*`) | Current | Delta |
+|---|---:|---:|---:|
+| Staged changes | 10 | 10 | 0 |
+| Unstaged changes | 188 | 189 | **+1** |
+| Untracked files | 9,202 | 9,250 | **+48** (+50 new − 2 removed) |
+
+---
+
+## 4. Staged changes — 10, unchanged
+
+`[SRC]` The staged set is byte-for-byte the same 10 entries preserved from before the programme:
+nine renames `docs/architecture_audit/<file>.md → docs/archive/<file>.md` (move-only, 0 content
+lines) and one deletion-only entry `docs/audits/CANONICAL_SUBSTRATE_AUDIT.md` (211 deletions).
+No staged entry was added, removed or modified by this programme (`BASELINE_STAGED_STAT.txt`).
+
+---
+
+## 5. Unstaged changes — 188 → 189 (+1)
+
+`[SRC]` One file became newly unstaged-modified relative to the baseline:
+
+- `src/main/java/com/utdmod/core/RegionDiagnosticsManager.java` — the A7.3 resumable-diagnostics
+  remediation (210 changed lines; `git diff --stat`), which is the production change for PRE-08.
+
+Additionally, two tracked files that were **already listed** as unstaged at the baseline have had
+their content changed further by the A6/A7 wiring (set membership unchanged, so they do not appear
+in the +1):
+
+- `src/main/java/com/utdmod/core/RegionManager.java` — baseline churn 910 lines → current 915 lines
+  (A6 `TickBudget.record(REGION_DISCOVERY, …)` wiring).
+- `src/main/java/com/utdmod/core/TensionServerTick.java` — baseline churn 294 lines → current 372
+  lines (A6 `TickBudget.begin/recordDuration/maybeLog` + A7.1 `WraithCandidateRebuild` wiring).
+
+Files that carry the programme's changes but whose unstaged churn is unchanged from the baseline
+(no further edit this programme): `ChunkTensionData.java` (844 lines), `InterpretationService.java`
+(8 lines). `ChunkTensionData.java` and `InterpretationService.java` retain their pre-existing
+unstaged modifications; Workstream B/C deliberately did **not** modify production source.
+
+---
+
+## 6. Untracked files — +50 new, −2 removed, net +48
+
+### 6.1 New untracked produced by this programme (`[SRC]`)
+
+**Programme evidence (31 files)** under `analysis/FINAL_PRE_LIVE_CLOSURE/`:
+`A5_RETENTION_AND_CARDINALITY_REPORT.md`, `A5_RETENTION_TEST_EVIDENCE.md`,
+`A6_GLOBAL_SCHEDULER_REPORT.md`, `A6_OD01_THRESHOLD_PROPOSAL.md`, `A6_SCHEDULER_TEST_EVIDENCE.md`,
+`A7_BOUNDED_EXECUTION_REPORT.md`, `A7_DIFFERENTIAL_TEST_EVIDENCE.md`, `A7_FULL_TRAVERSAL_AUDIT.md`,
+`A8_DIFFERENTIAL_VERIFICATION_REPORT.md`, `A8_EXECUTION_CONTRACTS.md`, `AWE7_ISOLATED_NUMERICAL.csv`,
+`AWE7_ISOLATED_SUMMARY.txt`, `AWE8_FINAL_SCALE_CAMPAIGN.md`, `AWE8_GATE_VERDICT.md`,
+`AWE8_RAW_MEASUREMENTS.csv`, `AWE9_FINAL_CLOSURE_REPORT.md`, `B_DIFFERENTIAL_TEST_EVIDENCE.md`,
+`B_DIRTY_INTEGRATION_IMPLEMENTATION.md`, `B_OD02_APPROVAL_RECORD.md`, `B_OD02_DIVERGENCE_EVIDENCE.md`,
+`C_COMPLETED_EPOCH_IMPLEMENTATION.md`, `C_EPOCH_TEST_EVIDENCE.md`,
+`D_REGION_REBUILD_TEST_EVIDENCE.md`, `D_RESUMABLE_REGION_REBUILD_REPORT.md`,
+`INITIAL_SOURCE_AND_EVIDENCE_AUDIT.md`, `OD09_AWE3_GUARD_DISPOSITION.md`,
+`OD10_AWE8_PRESERVATION_INVESTIGATION.md`, and `scale/{harness_notes.txt,raw_samples.csv,scaling.csv,workload.csv}`.
+
+**Production source created (5) + tests created (3)**:
+`src/main/java/com/utdmod/core/TickBudget.java`, `…/core/TickBudgetDiagnostics.java`,
+`…/tension/RetentionLifecycle.java`, `…/tension/SubstrateArchive.java`,
+`…/tension/SubstrateRetentionManager.java`;
+`src/test/java/com/utdmod/core/TickBudgetTest.java`, `…/core/RegionDiagnosticsBoundedWorkTest.java`,
+`…/tension/SubstrateRetentionManagerTest.java`.
+
+**Harness created (1)**: `simulation_lab/reference/java/com/utdmod/ecology/Awe9PerformanceEvidence.java`.
+
+**Run artefacts (8, regenerated by running the test suite / harness during the programme)**:
+`utd_logs/semantic_telemetry/2026-11-21T05-19-33|05-19-34|05-49-12|05-49-13/semantic.jsonl` and
+`logs/utd_experiments/2026-11-21T05-09-21|05-20-19|05-24-15|05-26-04/experiment.jsonl`.
+
+**Relocated (2)**: `demo/slim/completed/Empty File.txt`, `demo/slim/completed/pre_live` — these are
+the destination of the two entries removed at §6.2 (a move, not a deletion).
+
+### 6.2 Untracked removed (`` −2)
+
+`[SRC]` `demo/slim/Empty File.txt` and `demo/slim/pre_live` no longer exist at their old path because
+they were moved to `demo/slim/completed/` (§6.1). No production or historical evidence file was
+deleted.
+
+---
+
+## 7. Disclosed hash / contract drift (not caused by, but observed during, this programme)
+
+These are disclosed because check.txt §15 requires every difference and §2.2 forbids masking drift.
+
+1. **`analysis/POST_G_COMPLETION_PROGRAMME/data/dirty_divergence_performance.csv`**
+   (untracked) — current SHA-256 `4639a1d0bd573b3b0e4c078d1076d92f699acb46edf289743d908488d5780f82`,
+   whereas the POST_G manifest expects `47048cdb43eabc015f7a39128e092efc10977ae7127a8ff9d65073f8e5c11df4`.
+   The file was **not** rewritten by this programme; the working-tree copy predates/differs from the
+   POST_G manifest pin. Not force-passed.
+
+2. **Production-source contract guard** (`simulation_lab/reference/contract/source_hashes.txt`,
+   untracked, current SHA-256 `08d93ecf21cde70eacde3684d22beb2e10f19357571bad0625e0b0a445413779`).
+   Working-tree hashes differ from the manifest pins for the bounded-work remediation files, e.g.:
+
+   | File | Working tree | Manifest pin |
+   |---|---|---|
+   | `RegionManager.java` | `32f4d75b…` | `78cf6b17…` |
+   | `TensionServerTick.java` | `704c4f61…` | `186e2e6b…` |
+   | `ChunkTensionData.java` | `1c85a629…` | `bbe7648c…` |
+   | `SubstrateState.java` | `c641f55e…` | `b0c11dc6…` |
+
+   This is working-tree drift (bounded-work remediation plus a manifest generated at an earlier tree
+   state), **not** a committed regression. The manifest was not rewritten. See
+   `OD09_AWE3_GUARD_DISPOSITION.md` §7.
+
+3. **OD-10 AWE-8 preservation anomaly** (8,775 → 8,654 historical inventory delta) remains real,
+   unexplained and protected; not dispositioned. See `OD10_AWE8_PRESERVATION_INVESTIGATION.md`
+   and PRE-22 (BLOCKED).
+
+---
+
+## 8. Every difference — summary
+
+| # | Difference | Cause | Action |
+|---|---|---|---|
+| 1 | +1 unstaged file (`RegionDiagnosticsManager.java`) | A7.3 remediation (PRE-08) | disclosed |
+| 2 | Further content change to `RegionManager.java`, `TensionServerTick.java` | A6/A7 wiring | disclosed |
+| 3 | +50 untracked (31 evidence, 5 source, 3 tests, 1 harness, 8 run artefacts, 2 relocated) | programme evidence/implementation + running tests | disclosed |
+| 4 | −2 untracked (`demo/slim/*`) | relocated to `demo/slim/completed/` | disclosed |
+| 5 | 10 staged | unchanged, pre-existing | preserved |
+| 6 | 2 stashes | unchanged, pre-existing | preserved |
+| 7 | `dirty_divergence_performance.csv` hash drift | pre-existing working-tree drift | disclosed, not masked |
+| 8 | `source_hashes.txt` contract pin drift | bounded-work remediation | disclosed, not rewritten |
+| 9 | HEAD / branch | unchanged | preserved |
+
+**Conclusion.** Historical evidence and the pre-existing staged/stashed changes are preserved
+untouched. Production source **was** modified by this programme (A5/A6/A7.1/A7.3 and the D wiring);
+the repository is not unchanged, and this report does not claim otherwise.

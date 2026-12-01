@@ -1,0 +1,50 @@
+{
+  "experiment_name": "MILESTONE_5_ADVANTAGE_ESTIMATOR_COMPARISON",
+  "description": "Comparative experiment: one-step TD vs multi-step GAE advantage estimator in UTD V0_PRODUCTION environment",
+
+  "ppo_algorithm": {
+    "advantage_estimators": ["one_step_td", "gae"],
+    "learning_rate": 3e-4,
+    "gamma": 0.95,
+    "clip_epsilon": 0.2,
+    "entropy_coeff": 0.01,
+    "value_coeff": 0.5,
+    "grad_clip": 0.5,
+    "rollout_length": 500,
+    "update_epochs": 3,
+    "mini_batch_size": 64,
+    "advantage_lambda": 0.95
+  },
+
+  "environment": {
+    "name": "UTD V0_PRODUCTION",
+    "make_func": "make_utd_env_v0prod_4x4_2agents",
+    "grid_size": [4, 4],
+    "n_agents": 2,
+    "max_steps": 500,
+    "variant": "V0_PRODUCTION"
+  },
+
+  "seeds": [42, 123, 456, 789, 1011],
+
+  "training_budget": {
+    "epochs_per_seed": 5,
+    "transitions_per_seed": 2500,
+    "evaluation_episodes": 20,
+    "evaluation_frequency": 1
+  },
+
+  "action_sampling": {
+    "training": "stochastic_categorical",
+    "evaluation": ["stochastic", "deterministic"]
+  },
+
+  "substrate_variables": ["A", "M", "D", "B", "S"],
+
+  "baselines": {
+    "random_policy": true,
+    "scripted_harvest": true,
+    "trained_one_step_td": true,
+    "trained_gae": true
+  }
+}

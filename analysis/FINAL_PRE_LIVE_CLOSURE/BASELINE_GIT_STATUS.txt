@@ -1,0 +1,604 @@
+ M .github/FUNDING.yml
+ M .gitignore
+ D BARITONE_INTEGRATION_DIAGNOSIS.md
+ D BARITONE_INTEGRATION_REPAIR_REPORT.md
+ D CRYSTALLIZATION_VALIDATION_PROTOCOL.md
+ D CRYSTALLIZATION_VALIDATION_REPAIR.md
+ D LATEST_LIVE_MINING_AND_TENSION_DIAGNOSIS.md
+ D LATEST_LIVE_MINING_REPAIR_REPORT.md
+ D LATEST_LIVE_MINING_RUN_DIAGNOSIS.md
+ M README.md
+ D STAGE_5_1_ACTUATOR_INSTRUMENTATION_REPORT.md
+ D STAGE_5_1_TELEMETRY_SCHEMA.json
+ M START_HERE.md
+ M analysis/UTD_TELEMETRY_REPORT.md
+ M analysis/data/run1_ts.parquet
+ M analysis/data/run2_ts.parquet
+ M analysis/data/run3_ts.parquet
+ M analysis/data/run4_ts.parquet
+ M bin/main/assets/utdmod/blockstates/ritual_block.json
+ M bin/main/assets/utdmod/lang/en_us.json
+ M bin/main/assets/utdmod/models/block/ritual_block.json
+ M bin/main/assets/utdmod/models/block/ritual_block_degraded.json
+ M bin/main/assets/utdmod/sounds.json
+ M bin/main/assets/utdmod/sounds/sounds.json
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_2sirvn2sirvn2sir.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_ccbs42ccbs42ccbs.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_e1vf2ge1vf2ge1vf.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_eb37p8eb37p8eb37.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_jqt03hjqt03hjqt0.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_ml1bqsml1bqsml1b.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_nft4xhnft4xhnft4.png
+ D bin/main/assets/utdmod/textures/entity/Gemini_Generated_Image_y81uzby81uzby81u.png
+ M bin/main/com/utdmod/UTDMod.class
+ M bin/main/com/utdmod/block/RitualBlock.class
+ M bin/main/com/utdmod/client/RegionHudConfig.class
+ M bin/main/com/utdmod/client/TensionKeybind.class
+ M bin/main/com/utdmod/client/TensionSyncState.class
+ M bin/main/com/utdmod/client/UTDModClient.class
+ M bin/main/com/utdmod/client/research/ClientBaritoneExecutor$ShelterSchematic.class
+ M bin/main/com/utdmod/client/research/ClientBaritoneExecutor.class
+ M bin/main/com/utdmod/client/research/ResearchClientController.class
+ M bin/main/com/utdmod/client/ui/TensionHud.class
+ M bin/main/com/utdmod/command/ExperimentCommands.class
+ M bin/main/com/utdmod/config/UTDConfig.class
+ M bin/main/com/utdmod/core/Region.class
+ M bin/main/com/utdmod/core/RegionDiagnosticsManager$Agg.class
+ M bin/main/com/utdmod/core/RegionDiagnosticsManager$EcoState.class
+ M bin/main/com/utdmod/core/RegionDiagnosticsManager$RegionSnapshot.class
+ M bin/main/com/utdmod/core/RegionDiagnosticsManager.class
+ M bin/main/com/utdmod/core/RegionManager$ChunkKey.class
+ M bin/main/com/utdmod/core/RegionManager.class
+ M bin/main/com/utdmod/core/TensionManager.class
+ M bin/main/com/utdmod/core/TensionServerTick.class
+ M bin/main/com/utdmod/diag/DiagnosticLogs.class
+ M bin/main/com/utdmod/ecology/RegionEcologyManager.class
+ M bin/main/com/utdmod/entity/TensionSerpentEntity.class
+ M bin/main/com/utdmod/entity/TensionWraithEntity.class
+ M bin/main/com/utdmod/event/TensionEvents.class
+ M bin/main/com/utdmod/experiment/ExperimentLogger$1.class
+ M bin/main/com/utdmod/experiment/ExperimentLogger$RegionStats.class
+ M bin/main/com/utdmod/experiment/ExperimentLogger.class
+ M bin/main/com/utdmod/field/FieldActuatorRegistry.class
+ M bin/main/com/utdmod/field/GrassWearActuator.class
+ M bin/main/com/utdmod/field/MobBehaviorActuator.class
+ M bin/main/com/utdmod/field/ResourceRegenerationActuator.class
+ M bin/main/com/utdmod/field/SettlementStructureActuator.class
+ M bin/main/com/utdmod/field/VillageActuator.class
+ M bin/main/com/utdmod/interpretation/ChunkInterpretation.class
+ M bin/main/com/utdmod/interpretation/InterpretationService.class
+ M bin/main/com/utdmod/interpretation/RegionalWeatherCoordinator.class
+ M bin/main/com/utdmod/interpretation/SpatialBehaviorHelper$CorridorDirection.class
+ M bin/main/com/utdmod/interpretation/SpatialBehaviorHelper.class
+ M bin/main/com/utdmod/interpretation/SubstrateInterpretationEngine.class
+ M bin/main/com/utdmod/interpretation/SubstrateSemantics.class
+ D bin/main/com/utdmod/mixin/CatEntityPhantomMixin.class
+ D bin/main/com/utdmod/mixin/EndermanEntityMixin.class
+ D bin/main/com/utdmod/mixin/LootTableMixin.class
+ D bin/main/com/utdmod/mixin/PiglinBrainMixin.class
+ D bin/main/com/utdmod/mixin/RaidManagerMixin.class
+ D bin/main/com/utdmod/mixin/VillagerEntityTradeMixin.class
+ M bin/main/com/utdmod/network/TensionSyncPacket$TensionData.class
+ M bin/main/com/utdmod/network/TensionSyncPacket.class
+ M bin/main/com/utdmod/registry/ModEntityAttributes.class
+ M bin/main/com/utdmod/research/PerturbationType.class
+ M bin/main/com/utdmod/research/ResearchObserver.class
+ M bin/main/com/utdmod/research/ResearchPerturbationBridge.class
+ M bin/main/com/utdmod/research/SubstratePerturbation.class
+ M bin/main/com/utdmod/research/experiment/ResearchExperimentManager.class
+ M bin/main/com/utdmod/storm/StormManager.class
+ M bin/main/com/utdmod/tension/ChunkTensionData$ChunkState.class
+ M bin/main/com/utdmod/tension/ChunkTensionData.class
+ M bin/main/com/utdmod/tension/ChunkTensionManager.class
+ M bin/main/com/utdmod/tension/FieldDerivative.class
+ M bin/main/com/utdmod/tension/ParameterSet.class
+ M bin/main/com/utdmod/tension/SubstrateState.class
+ M bin/main/com/utdmod/tension/SubstrateTransport.class
+ M bin/main/com/utdmod/util/RandomNoise.class
+ M bin/main/fabric.mod.json
+ M bin/main/utd-mod-config.properties
+ M bin/test/com/utdmod/ecology/RegionEcologyManagerTest.class
+ M bin/test/com/utdmod/tension/RuntimeFidelityTest.class
+ M build.gradle
+ D demo/sinele/BASELINE_RECORD.md
+ D "demo/sinele/MASTER IMPLEMEN.txt"
+ D demo/sinele/TENSION_THRESHOLD_SCALE_FIX.md
+ D demo/sinele/UTD_AUDIT_RESULTS.md
+ D demo/sinele/ha/PHASE2A_RESOURCE_REGEN_VERIFICATION.md
+ D demo/sinele/ha/PHASE2_CONFIGURATION_CONTRACT.md
+ D demo/sinele/ha/PHASE2_FINDINGS_AND_DECISIONS.md
+ D demo/sinele/ha/PHASE2_IMPLEMENTATION_SESSION.md
+ D demo/sinele/ha/PHASE2_MEMORY_INVESTIGATION.md
+ D demo/sinele/ha/PHASE2_RESOURCE_REGEN_INVESTIGATION.md
+ D demo/sinele/ha/phase2_telemetry_output.txt
+ D demo/sinele/ha/phase2a_resource_regen_scenarios_output.txt
+ D demo/sinele/index
+ M demo/sinele/utd_audit_tests.py
+ M docs/AUDIT_REPORT.md
+ M docs/INDEX.md
+ M docs/PROPOSED_STRUCTURE.md
+ M docs/SUBSTRATE_AUDIT.md
+ M docs/architecture_audit/CONTROL_AND_INTERVENTION.md
+ M docs/architecture_audit/EQUATIONS.md
+ M docs/architecture_audit/SYSTEM_OVERVIEW.md
+R  docs/architecture_audit/DISTRIBUTED_COUPLING_ANALYSIS.md -> docs/archive/DISTRIBUTED_COUPLING_ANALYSIS.md
+R  docs/architecture_audit/DYNAMICS_AND_STABILITY.md -> docs/archive/DYNAMICS_AND_STABILITY.md
+R  docs/architecture_audit/EXTRACTED_EQUATIONS.md -> docs/archive/EXTRACTED_EQUATIONS.md
+R  docs/architecture_audit/PHASE_1_EXTRACTED_EQUATIONS.md -> docs/archive/PHASE_1_EXTRACTED_EQUATIONS.md
+R  docs/architecture_audit/PHASE_1_SYSTEM_DISCOVERY.md -> docs/archive/PHASE_1_SYSTEM_DISCOVERY.md
+R  docs/architecture_audit/PHASE_1_SYSTEM_STATE_MAP.md -> docs/archive/PHASE_1_SYSTEM_STATE_MAP.md
+R  docs/architecture_audit/PIPELINE_TRACE.md -> docs/archive/PIPELINE_TRACE.md
+R  docs/architecture_audit/PROJECT_COMPLETE_REFERENCE.md -> docs/archive/PROJECT_COMPLETE_REFERENCE.md
+ M docs/archive/README.md
+R  docs/architecture_audit/SPATIAL_FIELD_ANALYSIS.md -> docs/archive/SPATIAL_FIELD_ANALYSIS.md
+D  docs/audits/CANONICAL_SUBSTRATE_AUDIT.md
+ M docs/audits/SUBSTRATE_PORT_AUDIT.md
+ M docs/runtime_integration_audit/04_SEMANTIC_TELEMETRY_REPLAY_AUDIT.md
+ M gradle.properties
+ D regions.py
+ M src/main/java/com/utdmod/UTDMod.java
+ M src/main/java/com/utdmod/api/SubstrateEvent.java
+ M src/main/java/com/utdmod/api/SubstrateEventSink.java
+ M src/main/java/com/utdmod/api/SubstrateEventValidator.java
+ M src/main/java/com/utdmod/client/RegionHudConfig.java
+ M src/main/java/com/utdmod/client/TensionKeybind.java
+ M src/main/java/com/utdmod/client/ui/TensionHud.java
+ M src/main/java/com/utdmod/command/ServerConsoleTestCommands.java
+ M src/main/java/com/utdmod/core/Region.java
+ M src/main/java/com/utdmod/core/RegionManager.java
+ M src/main/java/com/utdmod/core/TensionManager.java
+ M src/main/java/com/utdmod/core/TensionServerTick.java
+ M src/main/java/com/utdmod/diag/DiagnosticLogs.java
+ M src/main/java/com/utdmod/ecology/RegionEcologyManager.java
+ M src/main/java/com/utdmod/event/TensionEvents.java
+ M src/main/java/com/utdmod/experiment/ExperimentLogger.java
+ M src/main/java/com/utdmod/experiment/harness/ClientLinkedHarnessInterventionRunner.java
+ M src/main/java/com/utdmod/experiment/harness/HarnessAnalysis.java
+ M src/main/java/com/utdmod/experiment/harness/InterventionBlockLedger.java
+ M src/main/java/com/utdmod/experiment/harness/ServerHarnessObservationSource.java
+ M src/main/java/com/utdmod/experiment/harness/ServerSideMiningRunner.java
+ M src/main/java/com/utdmod/field/FieldActuatorRegistry.java
+ M src/main/java/com/utdmod/field/GrassWearActuator.java
+ M src/main/java/com/utdmod/field/MobBehaviorActuator.java
+ M src/main/java/com/utdmod/field/ResourceRegenerationActuator.java
+ M src/main/java/com/utdmod/interpretation/ChunkInterpretation.java
+ M src/main/java/com/utdmod/interpretation/InterpretationService.java
+ M src/main/java/com/utdmod/interpretation/SpatialBehaviorHelper.java
+ D src/main/java/com/utdmod/mixin/CatEntityPhantomMixin.java
+ D src/main/java/com/utdmod/mixin/EndermanEntityMixin.java
+ D src/main/java/com/utdmod/mixin/LootTableMixin.java
+ D src/main/java/com/utdmod/mixin/PiglinBrainMixin.java
+ D src/main/java/com/utdmod/mixin/RaidManagerMixin.java
+ D src/main/java/com/utdmod/mixin/VillagerEntityTradeMixin.java
+ M src/main/java/com/utdmod/replay/SemanticTelemetry.java
+ M src/main/java/com/utdmod/research/AspectContributionTable.java
+ M src/main/java/com/utdmod/research/PerturbationType.java
+ M src/main/java/com/utdmod/research/ResearchObserver.java
+ M src/main/java/com/utdmod/research/ResearchPerturbationBridge.java
+ M src/main/java/com/utdmod/tension/AspectType.java
+ M src/main/java/com/utdmod/tension/ChunkTensionData.java
+ M src/main/java/com/utdmod/tension/ChunkTensionManager.java
+ M src/main/java/com/utdmod/tension/FieldDerivative.java
+ M src/main/java/com/utdmod/tension/ParameterSet.java
+ M src/main/java/com/utdmod/tension/SubstrateState.java
+ M src/main/java/com/utdmod/tension/TensionThresholds.java
+ M src/main/resources/assets/utdmod/lang/en_us.json
+ M src/main/resources/assets/utdmod/sounds.json
+ M src/main/resources/fabric.mod.json
+ M src/main/resources/utd-mod-config.properties
+ M src/test/java/com/utdmod/ecology/RegionEcologyManagerTest.java
+ M src/test/java/com/utdmod/experiment/harness/ClientLinkedHarnessInterventionRunnerTest.java
+ M src/test/java/com/utdmod/experiment/harness/HarnessInterventionTimeoutEvidenceTest.java
+ M src/test/java/com/utdmod/field/ActuatorEvaluationTelemetryTest.java
+ M src/test/java/com/utdmod/field/MobBehaviorActuatorTest.java
+ M src/test/java/com/utdmod/field/ResourceRegenerationActuatorTest.java
+ M src/test/java/com/utdmod/research/EventMagnitudeTest.java
+ M src/test/java/com/utdmod/tension/ChunkTensionPersistenceTest.java
+ M src/test/java/com/utdmod/tension/ModalPersistenceTest.java
+ M src/test/java/com/utdmod/tension/MultiAspectApiTest.java
+?? CHANGELOG.md
+?? INNA_EVIDENCE_STAGE/
+?? analysis/AWE1_INITIALIZATION/
+?? analysis/AWE25_DISTURBANCE_MODEL.md
+?? analysis/AWE25_MANIFEST.sha256
+?? analysis/AWE25_PERFORMANCE_REPORT.md
+?? analysis/AWE25_PRIMARY_SUCCESSION.md
+?? analysis/AWE25_SECONDARY_SUCCESSION.md
+?? analysis/AWE25_SUCCESSION_MODEL.md
+?? analysis/AWE25_VALIDATION/
+?? analysis/AWE25_VALIDATION_REPORT.md
+?? analysis/AWE2_ENVIRONMENTAL_PROCESS_MODEL.md
+?? analysis/AWE2_MANIFEST.sha256
+?? analysis/AWE2_PERFORMANCE_REPORT.md
+?? analysis/AWE2_RESOURCE_ACCOUNTING.md
+?? analysis/AWE2_VALIDATION/
+?? analysis/AWE2_VALIDATION_REPORT.md
+?? analysis/AWE3_COUPLING_MODEL.md
+?? analysis/AWE3_MANIFEST.sha256
+?? analysis/AWE3_NUMERICAL_STABILITY.md
+?? analysis/AWE3_PERFORMANCE_REPORT.md
+?? analysis/AWE3_SOURCE_ATTRIBUTION.md
+?? analysis/AWE3_VALIDATION/
+?? analysis/AWE3_VALIDATION_REPORT.md
+?? analysis/AWE4_INTEGRATION_MODEL.md
+?? analysis/AWE4_MANIFEST.sha256
+?? analysis/AWE4_NEIGHBOURHOOD_AND_BOUNDARIES.md
+?? analysis/AWE4_PERFORMANCE_REPORT.md
+?? analysis/AWE4_SPATIAL_MODEL.md
+?? analysis/AWE4_TRANSPORT_EQUATIONS.md
+?? analysis/AWE4_VALIDATION/
+?? analysis/AWE4_VALIDATION_REPORT.md
+?? analysis/AWE5_ACTUATOR_ARCHITECTURE.md
+?? analysis/AWE5_GAMEPLAY_EFFECTS.md
+?? analysis/AWE5_MANIFEST.sha256
+?? analysis/AWE5_PERFORMANCE_REPORT.md
+?? analysis/AWE5_STATE_TO_WORLD_MAPPING.md
+?? analysis/AWE5_VALIDATION/
+?? analysis/AWE5_VALIDATION_REPORT.md
+?? analysis/AWE5_WORLD_MUTATION_POLICY.md
+?? analysis/AWE6_ARCHITECTURE.md
+?? analysis/AWE6_IMPLEMENTATION_REPORT.md
+?? analysis/AWE6_MANIFEST.sha256
+?? analysis/AWE6_PERFORMANCE_REPORT.md
+?? analysis/AWE6_PERSISTENCE_REPORT.md
+?? analysis/AWE6_VALIDATION/
+?? analysis/AWE6_VALIDATION_REPORT.md
+?? analysis/AWE7_ARCHITECTURE.md
+?? analysis/AWE7_IMPLEMENTATION_REPORT.md
+?? analysis/AWE7_MANIFEST.sha256
+?? analysis/AWE7_PERFORMANCE_REPORT.md
+?? analysis/AWE7_PERSISTENCE_REPORT.md
+?? analysis/AWE7_VALIDATION/
+?? analysis/AWE7_VALIDATION_REPORT.md
+?? analysis/AWE8_VALIDATION/
+?? analysis/AWE9_VALIDATION/
+?? analysis/DEFERRED_API_WORK.md
+?? analysis/FINAL_PRE_LIVE_CLOSURE/
+?? analysis/PHASE_A1_MUTATION_BOUNDARY/
+?? analysis/PHASE_A2_INTEGRATION_EPOCH/
+?? analysis/PHASE_A3_RESUMABLE_REGION_CONNECTIVITY/
+?? analysis/PHASE_A4_BOUNDED_SPATIAL_SELECTION/
+?? analysis/PHASE_B_DIRTY_CANDIDATE_WIRING/
+?? analysis/PHASE_E_API_DEFECT_REMEDIATION/
+?? analysis/PHASE_F_STATE_PROVIDER/
+?? analysis/PHASE_G_COMPANION_INTEGRATIONS/
+?? analysis/POST_G_COMPLETION_PROGRAMME/
+?? analysis/UTD_COMPLETE_ARCHITECTURE_AUDIT/
+?? analysis/UTD_MEGA_AUDIT/
+?? analysis/UTD_MEGA_AUDIT_VERIFICATION/
+?? analysis/UTD_MOD_AUDIT/
+?? analysis/__pycache__/
+?? assets/
+?? bin/main/assets/utdmod/models/item/stability_tonic.json
+?? bin/main/assets/utdmod/models/item/tension_stabilizer.json
+?? bin/main/assets/utdmod/models/item/volatile_stim.json
+?? bin/main/assets/utdmod/resource_manifest.json
+?? bin/main/assets/utdmod/textures/entity/tension_serpent.bbmodel
+?? bin/main/assets/utdmod/textures/entity/tension_wraith.bbmodel
+?? bin/main/assets/utdmod/textures/item/tension_stabilizer.png
+?? bin/main/com/utdmod/api/
+?? bin/main/com/utdmod/client/research/BaritoneClientIntegration$Availability.class
+?? bin/main/com/utdmod/client/research/BaritoneClientIntegration$Reason.class
+?? bin/main/com/utdmod/client/research/BaritoneClientIntegration.class
+?? bin/main/com/utdmod/client/research/ClientResearchExecutor.class
+?? bin/main/com/utdmod/client/research/HarnessInterventionClient$ReportSink.class
+?? bin/main/com/utdmod/client/research/HarnessInterventionClient.class
+?? bin/main/com/utdmod/client/research/NoOpClientResearchExecutor.class
+?? bin/main/com/utdmod/client/visual/SubstrateOverlayRenderer.class
+?? bin/main/com/utdmod/command/HarnessCommands.class
+?? bin/main/com/utdmod/command/HeadlessTestCommands.class
+?? bin/main/com/utdmod/command/ServerConsoleTestCommands.class
+?? bin/main/com/utdmod/core/ActionBarQueue$Entry.class
+?? bin/main/com/utdmod/core/ActionBarQueue.class
+?? bin/main/com/utdmod/core/RegionManager$IdentityAssignment.class
+?? bin/main/com/utdmod/core/RegionManager$PublishedRegions.class
+?? bin/main/com/utdmod/core/RegionPersistentState$LocalUnitRecord.class
+?? bin/main/com/utdmod/core/RegionPersistentState$RegionRecord.class
+?? bin/main/com/utdmod/core/RegionPersistentState$TensionServerTickHelper.class
+?? bin/main/com/utdmod/core/RegionPersistentState.class
+?? bin/main/com/utdmod/core/TensionManager$MetricContribution.class
+?? bin/main/com/utdmod/core/TerrainMutationSafety$GroundMaterial.class
+?? bin/main/com/utdmod/core/TerrainMutationSafety.class
+?? bin/main/com/utdmod/coupling/
+?? bin/main/com/utdmod/diag/InvocationProfiler$Snapshot.class
+?? bin/main/com/utdmod/diag/InvocationProfiler.class
+?? bin/main/com/utdmod/diag/TickTimeProfiler$Snapshot.class
+?? bin/main/com/utdmod/diag/TickTimeProfiler.class
+?? bin/main/com/utdmod/ecology/DisturbanceInterpreter$Breakdown.class
+?? bin/main/com/utdmod/ecology/DisturbanceInterpreter$EventType.class
+?? bin/main/com/utdmod/ecology/DisturbanceInterpreter.class
+?? bin/main/com/utdmod/ecology/DormantEvolution$Plan.class
+?? bin/main/com/utdmod/ecology/DormantEvolution.class
+?? bin/main/com/utdmod/ecology/EcologicalEndogenousCoupling.class
+?? bin/main/com/utdmod/ecology/LocalEcologyState.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$EcologySnapshot.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$LitterExchange.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$LocalEcologySnapshot.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$LocalKey.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$LocalSnapshot.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$RegionalSubstrateState.class
+?? bin/main/com/utdmod/ecology/RegionEcologyManager$SurfaceTreatment.class
+?? bin/main/com/utdmod/ecology/SpatialEcology$Summary.class
+?? bin/main/com/utdmod/ecology/SpatialEcology.class
+?? bin/main/com/utdmod/ecology/SpatialEcologyTransport.class
+?? bin/main/com/utdmod/ecology/SuccessionModel$Family.class
+?? bin/main/com/utdmod/ecology/SuccessionModel$Stage.class
+?? bin/main/com/utdmod/ecology/SuccessionModel.class
+?? bin/main/com/utdmod/ecology/SuccessionProcess$Report.class
+?? bin/main/com/utdmod/ecology/SuccessionProcess$Step.class
+?? bin/main/com/utdmod/ecology/SuccessionProcess.class
+?? bin/main/com/utdmod/ecology/SuccessionState.class
+?? bin/main/com/utdmod/ecology/VisualPattern$Cover.class
+?? bin/main/com/utdmod/ecology/VisualPattern$DegradationPlan.class
+?? bin/main/com/utdmod/ecology/VisualPattern$RecoveryPlan.class
+?? bin/main/com/utdmod/ecology/VisualPattern.class
+?? bin/main/com/utdmod/environment/
+?? bin/main/com/utdmod/event/TensionEvents$PendingFire.class
+?? bin/main/com/utdmod/event/TensionEvents$PendingPlacement.class
+?? bin/main/com/utdmod/experiment/harness/
+?? bin/main/com/utdmod/field/EcologicalVegetationActuator.class
+?? bin/main/com/utdmod/field/GrassWearActuator$PathWearResult.class
+?? bin/main/com/utdmod/field/ResourceRegenerationActuator$OreGateResult.class
+?? bin/main/com/utdmod/field/ResourceRegenerationActuator$OrePlacementTrace.class
+?? bin/main/com/utdmod/field/ResourceRegenerationActuator$RegenResult.class
+?? bin/main/com/utdmod/field/RoadWearMetrics.class
+?? bin/main/com/utdmod/field/RoadWearModel$Composition.class
+?? bin/main/com/utdmod/field/RoadWearModel$RoadStage.class
+?? bin/main/com/utdmod/field/RoadWearModel.class
+?? bin/main/com/utdmod/field/SettlementStructureActuator$PlacementResult.class
+?? bin/main/com/utdmod/field/VegetationEstablishment$Cover.class
+?? bin/main/com/utdmod/field/VegetationEstablishment$Decision.class
+?? bin/main/com/utdmod/field/VegetationEstablishment$SiteRejection.class
+?? bin/main/com/utdmod/field/VegetationEstablishment$State.class
+?? bin/main/com/utdmod/field/VegetationEstablishment.class
+?? bin/main/com/utdmod/interpretation/DepthNormalization.class
+?? bin/main/com/utdmod/interpretation/ModalInterpretationEngine.class
+?? bin/main/com/utdmod/interpretation/ModalSemantics.class
+?? bin/main/com/utdmod/interpretation/RegionalWeatherCoordinator$WeatherDecision.class
+?? bin/main/com/utdmod/interpretation/SpatialBehaviorHelper$PathWearTrace.class
+?? bin/main/com/utdmod/mob/
+?? bin/main/com/utdmod/network/HarnessInterventionReportPacket.class
+?? bin/main/com/utdmod/network/HarnessInterventionRequestPacket$Handler.class
+?? bin/main/com/utdmod/network/HarnessInterventionRequestPacket.class
+?? bin/main/com/utdmod/network/SubstrateOverlayPacket.class
+?? bin/main/com/utdmod/provenance/
+?? bin/main/com/utdmod/replay/
+?? bin/main/com/utdmod/research/AspectContributionTable$AspectInputSink.class
+?? bin/main/com/utdmod/research/AspectContributionTable.class
+?? bin/main/com/utdmod/tension/AspectType.class
+?? bin/main/com/utdmod/tension/ChunkTensionManager$AppliedImpulse.class
+?? bin/main/com/utdmod/tension/FieldAttribution.class
+?? bin/main/com/utdmod/tension/FieldStepContext.class
+?? bin/main/com/utdmod/tension/HarnessFieldMetrics.class
+?? bin/main/com/utdmod/tension/ModalParams.class
+?? bin/main/com/utdmod/tension/ModalState.class
+?? bin/main/com/utdmod/tension/RegionalBaseline$AspectHistoryLookup.class
+?? bin/main/com/utdmod/tension/RegionalBaseline.class
+?? bin/main/com/utdmod/tension/SpatialTrafficLedger.class
+?? bin/main/com/utdmod/tension/TensionThresholds.class
+?? bin/main/com/utdmod/validation/
+?? bin/main/utd_build_provenance.properties
+?? bin/reference/
+?? bin/test/com/utdmod/api/
+?? bin/test/com/utdmod/client/
+?? bin/test/com/utdmod/core/
+?? bin/test/com/utdmod/coupling/
+?? bin/test/com/utdmod/ecology/DormantEvolutionTest.class
+?? bin/test/com/utdmod/ecology/EcologicalEndogenousCouplingTest.class
+?? bin/test/com/utdmod/ecology/EcologySuccessionTest.class
+?? bin/test/com/utdmod/ecology/LocalEcologyStateEnvironmentTest.class
+?? bin/test/com/utdmod/ecology/LocalEcologyStateTest.class
+?? bin/test/com/utdmod/ecology/LocalEcologyStateTimeBaseTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyCacheLifecycleTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyDisturbanceTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyDormantStepTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyEnvironmentStepTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyLocalLifecycleTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyPersistentRetentionTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyRegistrationTest.class
+?? bin/test/com/utdmod/ecology/RegionEcologyVisualWiringTest.class
+?? bin/test/com/utdmod/ecology/RegionHistoryCounterTest.class
+?? bin/test/com/utdmod/ecology/SpatialEcologyTest.class
+?? bin/test/com/utdmod/ecology/SpatialEcologyTransportTest.class
+?? bin/test/com/utdmod/ecology/SuccessionModelTest.class
+?? bin/test/com/utdmod/ecology/SuccessionProcessTest.class
+?? bin/test/com/utdmod/ecology/SuccessionStateTest.class
+?? bin/test/com/utdmod/ecology/VisualPatternTest.class
+?? bin/test/com/utdmod/environment/
+?? bin/test/com/utdmod/experiment/
+?? bin/test/com/utdmod/field/
+?? bin/test/com/utdmod/interpretation/DeepHistoryNormalizationTest.class
+?? bin/test/com/utdmod/interpretation/ModalInterpretationEngineTest.class
+?? bin/test/com/utdmod/interpretation/MovementPathFormationTest.class
+?? bin/test/com/utdmod/interpretation/PathFormationReachabilityTest.class
+?? bin/test/com/utdmod/interpretation/RegionalWeatherCoordinatorTest.class
+?? bin/test/com/utdmod/interpretation/SpatialSurfaceResolutionTest.class
+?? bin/test/com/utdmod/interpretation/TraversalWearDirectionTest.class
+?? bin/test/com/utdmod/mob/
+?? bin/test/com/utdmod/provenance/
+?? bin/test/com/utdmod/replay/
+?? bin/test/com/utdmod/research/AspectEventWiringTest.class
+?? bin/test/com/utdmod/research/EventMagnitudeTest.class
+?? bin/test/com/utdmod/research/NegativeSleepReliefTest.class
+?? bin/test/com/utdmod/research/ResearchClassificationTest.class
+?? bin/test/com/utdmod/research/SleepReliefPerturbationTest.class
+?? bin/test/com/utdmod/tension/AspectChannelStatusTest.class
+?? bin/test/com/utdmod/tension/ChunkStateTransitionTest.class
+?? bin/test/com/utdmod/tension/ChunkTensionFreezeSemanticsTest.class
+?? bin/test/com/utdmod/tension/ChunkTensionPersistenceTest.class
+?? bin/test/com/utdmod/tension/ChunkTensionSerializationRemediationTest.class
+?? bin/test/com/utdmod/tension/ChunkTensionTtlPersistenceTest.class
+?? bin/test/com/utdmod/tension/CoefficientSensitivityTest.class
+?? bin/test/com/utdmod/tension/CrossLanguageParityTest.class
+?? bin/test/com/utdmod/tension/FieldAttributionTest.class
+?? bin/test/com/utdmod/tension/FieldContractDynamicsTest.class
+?? bin/test/com/utdmod/tension/FieldDepthDynamicsTest.class
+?? bin/test/com/utdmod/tension/ImpulseSchedulingContractTest.class
+?? bin/test/com/utdmod/tension/MemoryThresholdScanTest.class
+?? bin/test/com/utdmod/tension/MiningRateDecayTest.class
+?? bin/test/com/utdmod/tension/ModalConfigTest.class
+?? bin/test/com/utdmod/tension/ModalIntegrationLoopTest.class
+?? bin/test/com/utdmod/tension/ModalPersistenceTest.class
+?? bin/test/com/utdmod/tension/ModalStateTest.class
+?? bin/test/com/utdmod/tension/MovementSuppressionTest.class
+?? bin/test/com/utdmod/tension/MultiAspectApiTest.class
+?? bin/test/com/utdmod/tension/ParameterCacheOrderingTest.class
+?? bin/test/com/utdmod/tension/ParameterConnectivityTest.class
+?? bin/test/com/utdmod/tension/PlayerMovementTrackingTest.class
+?? bin/test/com/utdmod/tension/RegionalBaselineTest.class
+?? bin/test/com/utdmod/tension/SpatialRoadWearTest.class
+?? bin/test/com/utdmod/tension/SpatialSamplerCoverageTest.class
+?? bin/test/com/utdmod/tension/StageEAcceptanceGateTest.class
+?? bin/test/com/utdmod/tension/StructuralResistancePositiveFormationTest.class
+?? bin/test/com/utdmod/tension/StructuralResistanceTest.class
+?? bin/test/com/utdmod/tension/SubstrateStateEndogenousTest.class
+?? bin/test/com/utdmod/tension/TensionThresholdsTest.class
+?? bin/test/com/utdmod/tension/TransportConservationTest.class
+?? bin/test/com/utdmod/tension/TransportStabilityTest.class
+?? bin/test/com/utdmod/tension/TraversalLedgerTest.class
+?? bin/test/com/utdmod/tension/ZeroInputBaselineTest.class
+?? bin/test/replay/
+?? check.txt
+?? demo/hia/
+?? demo/sinele/CODEX_CURSOR_UTD_SUBSTRATE_IMPLEMENTATION_HANDOFF.md
+?? demo/sinele/he/
+?? demo/slim/
+?? docs/ECOLOGICAL_SUCCESSION_AUDIT.md
+?? docs/ECOLOGICAL_SUCCESSION_IMPLEMENTATION_REPORT.md
+?? docs/ORGANIC_ROAD_IMPLEMENTATION_REPORT.md
+?? docs/UTD_TERRAIN_SYSTEM_INTEGRATION_REPORT.md
+?? docs/archive/START_HERE_DEBUG_BUILD.md
+?? docs/release/
+?? docs/validation/CRYSTALLIZATION_PROTOCOL.md
+?? docs/validation/UTD_REMEDIATION_REPORT.md
+?? logs/
+?? math/
+?? simulation_lab/reference/
+?? src/main/java/com/utdmod/api/ActuationOutcome.java
+?? src/main/java/com/utdmod/api/ActuationRejectReason.java
+?? src/main/java/com/utdmod/api/ActuationRequest.java
+?? src/main/java/com/utdmod/api/ActuationValidation.java
+?? src/main/java/com/utdmod/api/CapabilityDescriptor.java
+?? src/main/java/com/utdmod/api/DEFERRED_API_WORK.md
+?? src/main/java/com/utdmod/api/DefaultUTDActuationProvider.java
+?? src/main/java/com/utdmod/api/DefaultUTDEventProvider.java
+?? src/main/java/com/utdmod/api/DefaultUTDStateProvider.java
+?? src/main/java/com/utdmod/api/EcologySnapshot.java
+?? src/main/java/com/utdmod/api/EndogenousCouplingSnapshot.java
+?? src/main/java/com/utdmod/api/GlobalSnapshot.java
+?? src/main/java/com/utdmod/api/ModalSnapshot.java
+?? src/main/java/com/utdmod/api/RegionSnapshot.java
+?? src/main/java/com/utdmod/api/SemanticSnapshot.java
+?? src/main/java/com/utdmod/api/SnapshotAvailability.java
+?? src/main/java/com/utdmod/api/SubstrateSnapshot.java
+?? src/main/java/com/utdmod/api/SubstrateSourceRegistry.java
+?? src/main/java/com/utdmod/api/UTDActuationProvider.java
+?? src/main/java/com/utdmod/api/UTDEnvironmentApi.java
+?? src/main/java/com/utdmod/api/UTDEvent.java
+?? src/main/java/com/utdmod/api/UTDEventProvider.java
+?? src/main/java/com/utdmod/api/UTDEventType.java
+?? src/main/java/com/utdmod/api/UTDStateProvider.java
+?? src/main/java/com/utdmod/api/example/
+?? src/main/java/com/utdmod/core/ActionBarQueue.java
+?? src/main/java/com/utdmod/core/RegionDiscoveryJob.java
+?? src/main/java/com/utdmod/core/RegionDiscoverySnapshot.java
+?? src/main/java/com/utdmod/core/RegionPersistentState.java
+?? src/main/java/com/utdmod/core/TerrainMutationSafety.java
+?? src/main/java/com/utdmod/coupling/
+?? src/main/java/com/utdmod/diag/InvocationProfiler.java
+?? src/main/java/com/utdmod/diag/TickTimeProfiler.java
+?? src/main/java/com/utdmod/ecology/DisturbanceInterpreter.java
+?? src/main/java/com/utdmod/ecology/DormantEvolution.java
+?? src/main/java/com/utdmod/ecology/EcologicalEndogenousCoupling.java
+?? src/main/java/com/utdmod/ecology/LocalEcologyState.java
+?? src/main/java/com/utdmod/ecology/RegionSelectionCursor.java
+?? src/main/java/com/utdmod/ecology/SpatialEcology.java
+?? src/main/java/com/utdmod/ecology/SpatialEcologyTransport.java
+?? src/main/java/com/utdmod/ecology/SuccessionModel.java
+?? src/main/java/com/utdmod/ecology/SuccessionProcess.java
+?? src/main/java/com/utdmod/ecology/SuccessionState.java
+?? src/main/java/com/utdmod/ecology/VisualPattern.java
+?? src/main/java/com/utdmod/environment/
+?? src/main/java/com/utdmod/field/EcologicalVegetationActuator.java
+?? src/main/java/com/utdmod/field/RoadWearMetrics.java
+?? src/main/java/com/utdmod/field/RoadWearModel.java
+?? src/main/java/com/utdmod/field/VegetationEstablishment.java
+?? src/main/java/com/utdmod/integration/
+?? src/main/java/com/utdmod/mob/
+?? src/main/java/com/utdmod/tension/DirtyIntegrationQueue.java
+?? src/main/java/com/utdmod/tension/FieldAttribution.java
+?? src/main/java/com/utdmod/tension/IntegrationEpoch.java
+?? src/main/java/com/utdmod/tension/SpatialTrafficLedger.java
+?? src/main/java/com/utdmod/tension/SubstrateMutationBoundary.java
+?? src/main/resources/assets/utdmod/models/item/tension_stabilizer.json
+?? src/main/resources/assets/utdmod/textures/item/tension_stabilizer.png
+?? src/test/java/com/utdmod/api/
+?? src/test/java/com/utdmod/core/IncrementalGlobalMetricsTest.java
+?? src/test/java/com/utdmod/core/MovementDiscontinuityTest.java
+?? src/test/java/com/utdmod/core/RegionDiscoveryBoundedWorkTest.java
+?? src/test/java/com/utdmod/core/RegionDiscoveryJobTest.java
+?? src/test/java/com/utdmod/core/RegionIdentityTest.java
+?? src/test/java/com/utdmod/core/RegionMembershipIndexTest.java
+?? src/test/java/com/utdmod/core/RegionPersistentStateLocalEcologyTest.java
+?? src/test/java/com/utdmod/core/RegionPersistentStateSuccessionTest.java
+?? src/test/java/com/utdmod/core/RegionPersistentStateTest.java
+?? src/test/java/com/utdmod/core/RegionRestorationTest.java
+?? src/test/java/com/utdmod/core/TerrainSystemIntegrationTest.java
+?? src/test/java/com/utdmod/core/WraithSpawnBoundingTest.java
+?? src/test/java/com/utdmod/coupling/
+?? src/test/java/com/utdmod/ecology/DormantEvolutionTest.java
+?? src/test/java/com/utdmod/ecology/EcologicalEndogenousCouplingTest.java
+?? src/test/java/com/utdmod/ecology/EcologySuccessionTest.java
+?? src/test/java/com/utdmod/ecology/LocalEcologyStateEnvironmentTest.java
+?? src/test/java/com/utdmod/ecology/LocalEcologyStateTest.java
+?? src/test/java/com/utdmod/ecology/LocalEcologyStateTimeBaseTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyCacheLifecycleTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyDisturbanceTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyDormantStepTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyEnvironmentStepTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyLocalLifecycleTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyPersistentRetentionTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyRegistrationTest.java
+?? src/test/java/com/utdmod/ecology/RegionEcologyVisualWiringTest.java
+?? src/test/java/com/utdmod/ecology/RegionHistoryCounterTest.java
+?? src/test/java/com/utdmod/ecology/RegionSelectionCursorTest.java
+?? src/test/java/com/utdmod/ecology/SpatialEcologyTest.java
+?? src/test/java/com/utdmod/ecology/SpatialEcologyTransportTest.java
+?? src/test/java/com/utdmod/ecology/SuccessionModelTest.java
+?? src/test/java/com/utdmod/ecology/SuccessionProcessTest.java
+?? src/test/java/com/utdmod/ecology/SuccessionStateTest.java
+?? src/test/java/com/utdmod/ecology/VisualPatternTest.java
+?? src/test/java/com/utdmod/environment/
+?? src/test/java/com/utdmod/experiment/ExperimentLoggerAccountingTest.java
+?? src/test/java/com/utdmod/experiment/harness/HarnessAnalysisClassificationTest.java
+?? src/test/java/com/utdmod/experiment/harness/InterventionBlockLedgerChunkBoundaryTest.java
+?? src/test/java/com/utdmod/experiment/harness/InterventionBlockLedgerConcurrencyTest.java
+?? src/test/java/com/utdmod/experiment/harness/InterventionBlockLedgerExactCountTest.java
+?? src/test/java/com/utdmod/experiment/harness/ServerHarnessObservationReadOnlyTest.java
+?? src/test/java/com/utdmod/field/EcologicalVegetationActuatorTest.java
+?? src/test/java/com/utdmod/field/PathGateTelemetryTest.java
+?? src/test/java/com/utdmod/field/RoadWearCompositionLatticeTest.java
+?? src/test/java/com/utdmod/integration/
+?? src/test/java/com/utdmod/interpretation/MovementPathFormationTest.java
+?? src/test/java/com/utdmod/interpretation/PathFormationReachabilityTest.java
+?? src/test/java/com/utdmod/interpretation/SpatialSurfaceResolutionTest.java
+?? src/test/java/com/utdmod/interpretation/TraversalWearDirectionTest.java
+?? src/test/java/com/utdmod/mob/
+?? src/test/java/com/utdmod/research/ResearchClassificationTest.java
+?? src/test/java/com/utdmod/tension/AspectChannelStatusTest.java
+?? src/test/java/com/utdmod/tension/ChunkTensionFreezeSemanticsTest.java
+?? src/test/java/com/utdmod/tension/ChunkTensionSerializationRemediationTest.java
+?? src/test/java/com/utdmod/tension/ChunkTensionTtlPersistenceTest.java
+?? src/test/java/com/utdmod/tension/DirtyIntegrationQueueTest.java
+?? src/test/java/com/utdmod/tension/FieldAttributionTest.java
+?? src/test/java/com/utdmod/tension/IntegrationEpochTest.java
+?? src/test/java/com/utdmod/tension/ParameterConnectivityTest.java
+?? src/test/java/com/utdmod/tension/SpatialRoadWearTest.java
+?? src/test/java/com/utdmod/tension/SpatialSamplerCoverageTest.java
+?? src/test/java/com/utdmod/tension/SubstrateMutationBoundaryTest.java
+?? src/test/java/com/utdmod/tension/SubstrateStateEndogenousTest.java
+?? src/test/java/com/utdmod/tension/TraversalLedgerTest.java
+?? test_server/
+?? tmp/
+?? utd_logs/
+?? validation/

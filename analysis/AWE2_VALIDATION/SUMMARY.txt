@@ -1,0 +1,23 @@
+AWE-2 BOUNDED ENVIRONMENTAL PROCESS VALIDATION
+experiments.csv rows=60
+trajectories.csv rows=41
+experiments.digest=57080e44068d7e3b23aff5236f73e4b28a2e44e82cd84a27da7e26ab6171d05e
+trajectories.digest=c83a8c44103fe3aebaf1a58419688eec242ddc6a237c3a9592746f8fc8950e05
+result=PASS
+
+PASS E1 exact zero-process fixed point - maxAbs=0.0
+PASS E2 suitable growth is bounded - growth=1.8344160328023877 maxCover=0.7016077693176165
+PASS E3 stress constrains growth and drives mortality - growth=0.06363020578322276 mortality=0.4080285090508466 e2=1.8344160328
+PASS E4 nutrient availability limits growth - rich=0.008926696553750724 poor=0.00259529862995762
+PASS E5 mortality transfers 1:1 into litter with balance - mortality=0.00304096582344078 balance=0.00304096582344078
+PASS E6 decomposition responds to environmental suitability - fertile=0.07978948886719088 barren=0.05063561238642181
+PASS E7 recycling replenishes nutrients but cannot run away - maxN=0.3013912490443469 finalL=2.354132354137435E-10
+PASS E8 suitable environment approaches bounded equilibrium - coverSpan=4.1478098506964045E-6 nSpan=6.01170506719928E-6 lSpan=3.895189168490187E-6
+PASS E9 contexts produce differentiated trajectories - fertile=0.686844136475565 barren=0.008232103837734282 desert=0.003250415751433593
+PASS E10 identical inputs produce identical output - digest=18a7064518838d52dba86d9eb3dcd28b6eca4785557548e25cc684738d491ebc
+PASS E11 processing order does not change results - maxDiff=0.0
+PASS E12 bounds and accounting hold across the state space - states=3750 steps=375000 violation=0.0
+PASS E13 evolved state persists and legacy state migrates - roundTrip=true continued=true legacyUninitialized=true
+PASS E14 cadence logic prevents duplicate and unbounded steps - minInterval=true noDouble=true capped=true; live region invocation NOT EXERCISED without a Minecraft server
+PASS E15 regression suite is executed externally - see AWE2_VALIDATION_REPORT.md for parsed totals
+PASS PERF bounded workload completed - 3 chunk counts + region + serialization + retained heap; digest=80ec58f79f9b26e05daed3efe206dba5a260419b082e0107292c749f51a24298

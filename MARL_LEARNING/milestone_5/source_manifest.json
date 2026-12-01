@@ -1,0 +1,22 @@
+{
+  "git_commit": "6a99775 (defect-correction-baseline)",
+  "python_version": "3.10.x",
+  "torch_version": "2.x (compatible)",
+    "numpy_version": "1.24+",
+  "ppo_architecture_version": "MARL_LEARNING/ppo_architecture.py (revised with GAE support)",
+  "environment": "UTD V0_PRODUCTION via simulation_lab/mathSim/utd_marl_env.py",
+  "experiment_design": "Five paired seeds [42, 123, 456, 789, 1011] x Two advantage estimators [one_step_td, gae]",
+  "advantage_estimators": {
+    "one_step_td": {
+      "description": "One-step Temporal Difference advantage: â_t = r_t + γV(s_{t+1}) - V(s_t)",
+      "terminal_handling": "V(s_{t+1}) = 0 if done[t]=True",
+      "truncation_handling": "V(s_{t+1}) = 0 if truncations[t]=True"
+    },
+    "gae": {
+      "description": "Generalized Advantage Estimation: â_t = δ_t + γλ(1-d_t)â_{t+1}, δ_t = r_t + γV(s_{t+1}) - V(s_t)",
+      "terminal_handling": "V(s_{t+1}) = 0 if done[t]=True",
+      "truncation_handling": "V(s_{t+1}) = 0 if truncations[t]=True; recursion stops at truncation point"
+    }
+  },
+  "config_hash": "TODO: compute after experiment"
+}
