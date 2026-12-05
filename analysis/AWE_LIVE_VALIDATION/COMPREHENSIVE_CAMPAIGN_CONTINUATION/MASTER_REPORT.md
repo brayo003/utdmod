@@ -482,3 +482,17 @@ criteria). Logged to the occurrence census.
   FAIL, A9); `mob_behavior` conditioning is off in the shipped artifact; Stage 6 is unexercised.
 
 Continue from `RESUME_CHECKPOINT.md`.
+
+---
+
+## ADDENDUM — 2026-12-06 — PASS FREEZE AND CAMPAIGN RECONCILIATION (additive)
+
+The interim verdicts above are unchanged. A controlled campaign-evidence freeze has been taken:
+**19** experiments are frozen PASS (S1-A/B/C/D, S2-A/B/C/D/E, S3-A/D/E/I, S4-C, S5-A/B/C/D/H);
+**3** FAILs are preserved (S3-B, S3-C, S3-G); the remainder are PARTIAL (6), INCONCLUSIVE (2),
+BLOCKED (4) and NOT EXERCISED (6). No verdict was upgraded and no historical report was rewritten.
+The reconciled matrix, scope limitations and the Category-A/Category-B split are in
+`analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/`. The next phase executes only the outstanding
+**independent** experiments; the known failures are deferred to consolidated defect resolution.
+The exhaustive repository/evidence provenance and the 16-item reconciliation record are in
+`analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/RECONCILIATION_REPORT.md`.

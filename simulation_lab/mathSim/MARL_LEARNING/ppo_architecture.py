@@ -331,17 +331,17 @@ class PPOAgent:
         """Select an action given an observation."""
         with torch.no_grad():
             logits = self.actor(observation)
-            probs = torch.softmax(logits, dim=-1)
-            
+            # Build the distribution once so log_prob is defined on both paths.
+            dist = Categorical(logits=logits)
+
             if deterministic:
-                action = torch.argmax(probs, dim=-1)
+                action = torch.argmax(dist.probs, dim=-1)
             else:
-                dist = Categorical(logits=logits)
                 action = dist.sample()
-            
+
             # Log probability of the selected action
             log_prob = dist.log_prob(action).item()
-        
+
         return action.item(), log_prob
 
     def update(self, buffer, epochs=3, mini_batch_size=64):
@@ -363,6 +363,9 @@ class PPOAgent:
         
         # Compute advantages and returns
         advantages, returns = buffer.compute_advantages_and_returns(last_value=0.0)
+        # Normalize advantages (standard PPO stabilization; prevents premature collapse)
+        if advantages.size > 1:
+            advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
         
         # Convert to tensors
         observations = torch.tensor(observations, dtype=torch.float32).to(self.device)
@@ -411,7 +414,8 @@ class PPOAgent:
                 logits = self.actor(mb_observations)
                 probs = torch.softmax(logits, dim=-1)
                 dist = Categorical(logits=logits)
-                new_log_probs = dist.log_prob(mb_actions).sum(dim=-1)
+                # Per-sample log-prob (shape [B]); summing here collapsed the batch and broke the ratio.
+                new_log_probs = dist.log_prob(mb_actions)
                 
                 # Ratio: new/old probability
                 ratio = torch.exp(new_log_probs - mb_old_log_probs)
@@ -441,8 +445,8 @@ class PPOAgent:
             'critic_loss': float(critic_loss.item()),
             'entropy': float(entropy.item()),
             'approx_kl': float(torch.mean(
-                old_log_probs - new_log_probs
-            ).item()) if 'new_log_probs' in dir() else 0.0,
+                mb_old_log_probs - new_log_probs
+            ).item()),
         }
 
     def save_checkpoint(self, path):

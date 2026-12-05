@@ -120,3 +120,22 @@ see A15 refinement); A14 `weather` actuator hard-skipped in live dispatch; **A15
 reload across the S5-D restarts (only identities {1,2} restored; 11/12 did not reload — E, owner
 question; see census §6.3)**; G-11; G-13; WP3-B units; WP5 S-channel; OD-01 MSPT.
 
+---
+
+## ADDENDUM — 2026-12-06 — PASS FREEZE / CAMPAIGN RECONCILIATION (additive)
+
+A campaign-evidence freeze and reconciliation has been completed (no Minecraft launched, no
+production source changed). Scope for the next live session is now defined **additively** in the
+appended `demo/slim/live_campaign` amendment `CAMPAIGN STATUS RECONCILIATION AND PASS FREEZE`:
+
+- **Do not rerun** the 19 frozen PASS experiments (S1-A/B/C/D, S2-A/B/C/D/E, S3-A/D/E/I, S4-C,
+  S5-A/B/C/D/H) merely to regenerate evidence.
+- **Eligible for the next phase (independent, no semantics change):** S4-A (complete unload/control),
+  S4-E, S6-A, S6-C, and the S3-J rendered-visual capture.
+- **Suspended (dependency unresolved):** S3-L + S4-B (A9/S3-B), S3-H/S5-E/S5-F (A13), S3-K (A14/A15),
+  S4-D/S4-F/S6-D (OBS-1 instrumentation), S4-G (OBS-2), S6-B (OD-01), S5-G (needs a build).
+- **Do not repeat the known FAILs** (S3-B, S3-C, S3-G).
+- **Next live session start:** per the campaign's own guidance, do not restart from S1; the server
+  and client must be relaunched first (all stopped).
+- Freeze/reconciliation artifacts: `analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/`.
+

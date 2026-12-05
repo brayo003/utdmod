@@ -88,3 +88,22 @@ S5-A/S5-B/S5-C/S5-D/S5-H **PASS** (S5-D reduced subset C1/C5/C6/C7/C8; C2/C3/C4 
 S5-E/S5-F **BLOCKED** (A13), S5-G **BLOCKED** (live subscriber needs a rebuild). Stage 6 (endurance) is
 entirely unexercised; the remaining Stage-3 item is **S3-L ancient ecological treatment** (reachable
 only via the A9 succession path).
+
+---
+
+## ADDENDUM — 2026-12-06 — PASS FREEZE AND RECONCILIATION (additive)
+
+This addendum does not delete or alter any entry above; it is the reconciliation view after the
+campaign-evidence freeze. Authoritative details:
+`analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/` (`PASS_FREEZE_MANIFEST.md`,
+`PASS_FREEZE_INDEX.md`, `RECONCILED_MASTER_MATRIX.md`, `RECONCILIATION_REPORT.md`) and the
+appended `demo/slim/live_campaign` amendment.
+
+- **Frozen PASS (19):** S1-A/B/C/D, S2-A/B/C/D/E, S3-A/D/E/I, S4-C, S5-A/B/C/D/H. These must not
+  be rerun merely to regenerate evidence.
+- **No verdict was upgraded.** After reconciliation the 40 Stage 1–6 experiments stand at:
+  PASS **19** · FAIL **3** (S3-B, S3-C, S3-G) · PARTIAL **6** (S3-H, S3-J, S4-A, S4-B, S4-F, S4-G)
+  · INCONCLUSIVE **2** (S3-F, S4-D) · BLOCKED **4** (S3-K, S5-E, S5-F, S5-G) · NOT EXERCISED **6**
+  (S3-L, S4-E, S6-A/B/C/D).
+- **Run outcomes retained:** S3-B original FAIL vs rerun-4 partial; S4-B single-region PARTIAL.
+- **Global PASS still prohibited** while mandatory criteria are FAIL or NOT EXERCISED.

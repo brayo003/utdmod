@@ -2095,3 +2095,177 @@ Run the S3-B full gate in a fresh disposable world with an independent control r
 the campaign owner explicitly authorizes the next live session. Do not restart from S1. Do not
 repeat completed offline investigations. Do not rerun criteria already supported by sufficient
 evidence. Do not launch Minecraft until that authorization is given.
+
+---
+---
+
+# CAMPAIGN STATUS RECONCILIATION AND PASS FREEZE
+
+**Amendment date:** 2026-12-06 (Africa/Nairobi)
+**Amendment type:** ADDITIVE campaign-status amendment and execution-scope update.
+**Repository:** `/home/lenovo/Git/new_world` · **Branch:** `defect-correction-baseline` · **HEAD:** `93ae4cc046b217141a82cab37641d516ed74ced8`
+**Freeze package:** `analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/`
+(`PASS_FREEZE_MANIFEST.md`, `PASS_FREEZE_SHA256.tsv`, `PASS_FREEZE_INDEX.md`,
+`RECONCILED_MASTER_MATRIX.md`, `RECONCILIATION_REPORT.md`)
+
+This amendment is **additive only**. It does **not** replace, weaken or rewrite any existing
+acceptance criterion, source-defined threshold, equation, coefficient, constraint or owner
+decision of this specification. All sections above remain in force. This amendment establishes
+what is frozen, what has failed, and what remains to be executed before any corrective work
+begins. **This amendment did not modify production source, did not rerun any failed experiment,
+and did not launch Minecraft.**
+
+## A. FROZEN RESULTS
+
+The following **19** experiments have a verified `PASS` and are **frozen**. Their original
+reports and verdicts are preserved unchanged; they are indexed and hashed in the freeze package.
+Frozen PASS means the experiment's **actual acceptance criteria were satisfied at the recorded
+scope**. Where a limitation is attached, the PASS is frozen at that scope, not generalised.
+
+- **Stage 1:** S1-A, S1-B, S1-C, S1-D.
+- **Stage 2:** S2-A, S2-B, S2-C, S2-D, S2-E.
+- **Stage 3:** S3-A, S3-D, S3-E, S3-I.
+- **Stage 4:** S4-C.
+- **Stage 5:** S5-A, S5-B, S5-C, S5-D (reduced subset), S5-H.
+
+**These experiments must not be rerun merely to regenerate evidence.** They may be reopened
+only if (i) a documented source change invalidates the original result, (ii) an
+evidence-integrity issue is found, or (iii) the owner approves a specific verification
+requirement.
+
+Recorded scope limitations carried with the freeze (details in `PASS_FREEZE_MANIFEST.md` §3):
+S2-C ("depth grows faster" NOT demonstrated; Condition C not executed), S2-D (open owner
+decision G-13), S2-E (ecological `localDisturbance` increase NOT demonstrated), S3-I
+(branch families COLLAPSE/TRADE/MIGRATION/SETTLEMENT/PROSPERITY NOT EXERCISED), S4-C (proven
+for a single DORMANT region only), S5-C (L1 on-screen pixels not captured), S5-D (reduced
+subset C1/C5/C6/C7/C8; C2/C3/C4 NOT EXERCISED).
+
+**A frozen PASS does not make any Stage-level or overall verdict PASS.** It is an evidence
+baseline, not a completion declaration.
+
+## B. PRESERVED FAILURES
+
+Every known `FAIL` is preserved. **No failure has been converted into a PASS by this
+amendment.**
+
+| ID | Observed failure | Authoritative report | Root-cause class | Dependencies | Owner decision required? |
+|---|---|---|---|---|---|
+| S3-B | Forestry surface gate not reached within the 2,000-tick bound; rerun-4 confirms the uniform-degradation fix but first-ground tick 2,168, control not independent, ancient not observed | `analysis/AWE_LIVE_VALIDATION/CAMPAIGN_EVIDENCE/S3-B/`, `S3B_RERUN4/`, `S3B_FINAL_VERDICT.md` | F (design/semantic) + partial D | A9 | **YES** — accept FAIL vs sanction a model change (B-1) |
+| S3-C | Mining and forestry arms both failed to produce a distinguishable degraded surface (forestry 8/24 cuts, region stayed HEALTHY; mining 0 blocks; census 238 grass_block / 0 gravel / 0 coarse_dirt) | `…/COMPREHENSIVE_CAMPAIGN_CONTINUATION/EXPERIMENTS/S3-C_mining_vs_forestry.md` | F (semantic) + D (reachability) | A9, A10; depends on S3-B | No new decision — covered by the S3-B decision |
+| S3-G | Combined-actuator "no-toggling" criterion FAILED — 40 positions toggled GROUND_RESTORATION↔ROAD_WEAR (up to 9 flips) | `…/COMPREHENSIVE_CAMPAIGN_CONTINUATION/EXPERIMENTS/S3-G_actuator_interference.md` | F (design/semantic) — anomaly A12 | — | No (recorded; fix deferred) |
+
+Note: **S3-G's safety criterion passed** (18/18 wool structures intact, 0 mutations, no
+exceptions). Only its no-toggling criterion failed. The safety PASS is not a global PASS.
+
+## C. REMAINING INDEPENDENT EXPERIMENTS
+
+Experiments still eligible for execution, grouped by stage. These are `PARTIAL`,
+`INCONCLUSIVE`, `BLOCKED` or `NOT EXERCISED` and are **not** frozen. Per-experiment detail is
+in `RECONCILED_MASTER_MATRIX.md`.
+
+**Stage 3**
+- **S3-F** (INCONCLUSIVE) — weather coupling: the disturbance→stress path never registered at
+  the scale used; weather observability gap. Reusable evidence: `RAW/s3f_weather_coupling.txt`.
+  Additional live evidence needed: an isolable rain/thunder transition. Depends on unresolved
+  weather observability (A11/A15). Eligible for the next phase only if weather can be observed.
+- **S3-H** (PARTIAL) — `mob_behavior` registration/dispatch PASS and disabled-default PASS;
+  enabled conditioning output **BLOCKED** by A13. Additional live evidence: enabled-state
+  output. Depends on unresolved A13 (no live toggle). **Suspended.**
+- **S3-J** (PARTIAL PASS) — dispatch, trigger and server-side spawn PASS; rendered visual
+  **NOT VERIFIED** and negative control degenerate. Additional live evidence: a client-side
+  pixel capture (observability only). Eligible (capture only); the negative-control criterion
+  depends on the semantic degeneracy.
+- **S3-K** (BLOCKED/INCONCLUSIVE) — registered PASS; per-chunk path hard-skipped (A14) and the
+  world is persistently raining so the effect is not isolable (A15). Depends on an unresolved
+  design/environment question. **Suspended.**
+- **S3-L** (NOT EXERCISED) — ancient ecological treatment; reachable only via the A9 succession
+  path. Reusable evidence: none. Depends on S3-B/A9. **Suspended.**
+
+**Stage 4**
+- **S4-A** (PARTIAL) — dormant evolution observed; unload-event, three durations and the
+  independent control are outstanding. Reusable evidence: `RAW/S4G_live_census_20261205.txt`,
+  `RAW/s4a2_new_site.txt`. Additional live evidence: the three durations + control (>400 blocks
+  from spawn). Depends only on OBS-3 (dormancy-writes contract, owner question) for the
+  "no unexpected writes" sub-criterion. **Eligible.**
+- **S4-B** (PARTIAL) — mechanism proven for a single DORMANT region; the four-region matrix
+  (GROWING/STRAINED/ANCIENT) is outstanding. Reusable evidence: the S4-B/S4-C bundle. Depends
+  on a STRAINED region reachable only via A9/S3-B. **Suspended.**
+- **S4-D** (INCONCLUSIVE) / **S4-F** (PARTIAL) — restart-under-load coherent, but no
+  epoch/backlog/abort telemetry exists (OBS-1). Reusable evidence: `RAW/S4F_telemetry_samples.txt`.
+  Additional live evidence: explicit epoch telemetry (**requires instrumentation — separate
+  approval**). **Suspended.**
+- **S4-E** (NOT EXERCISED) — region identity through split/merge. Reusable evidence: none.
+  No unresolved-defect dependency. **Eligible.**
+- **S4-G** (PARTIAL/INCONCLUSIVE) — no force-load; the UTD command surface is not
+  dimension-scoped (OBS-2). Additional evidence: a per-dimension view or a second-dimension
+  region. **Suspended.**
+
+**Stage 5**
+- **S5-E**, **S5-F**, **S5-G** (BLOCKED) — S5-E/S5-F blocked by A13; S5-G needs a
+  diagnostic-listener build (source change, separate approval). **Suspended.**
+
+**Stage 6**
+- **S6-A** (NOT EXERCISED) — long-duration endurance. **Eligible.**
+- **S6-B** (NOT EXERCISED) — combined load under the MSPT threshold; the threshold is unset
+  (OD-01). **Suspended (owner decision OD-01).**
+- **S6-C** (NOT EXERCISED) — demonstration walkthrough. **Eligible.**
+- **S6-D** (NOT EXERCISED) — per-sample scheduler/workload fields (Amendment H); depends on the
+  scheduler-telemetry observability (OBS-1). **Suspended.**
+
+## D. DEFERRED DEFECT RESOLUTION
+
+The following known defects/findings will be addressed **only after** the remaining independent
+campaign experiments in §C have been completed. **No fix is prescribed or applied here.**
+
+- **Ecological succession / surface treatment (S3-B, S3-C).** Forestry-only severity cannot
+  reach `SEVERELY_DEGRADED` within the bound; the surface treatment is gated on `severity >= 1`
+  so HEALTHY regions do not advance (A9). Class F/F+D. Owner decision required.
+- **Forestry treatment reachability (S3-C).** Buried/unreachable mining targets and short
+  forestry arms cannot produce the required surface (A9 + A10).
+- **Actuator interference (S3-G).** Recovery↔road surface-column toggling, anomaly A12
+  (class F).
+- **Weather coupling (S3-F, S3-K).** Per-chunk `weather` hard-skipped in dispatch (A14, class
+  F/E); weather has no live observability surface and the effect is not isolable with a
+  persistent rain baseline (A11/A15, class E/F).
+- **Mob conditioning (S3-H, S5-E, S5-F).** `mob_conditioning_enabled=false` in the shipped
+  artifact, no live toggle (A13, class G).
+- **Persistence lifecycle (S4-B, S4-D).** Four-region matrix outstanding; region persistence
+  reload across the S5-D restarts restored only identities {1,2} (A16, class E, owner question).
+- **Observability (OBS-1, OBS-2, S4-F, S4-G, S6-D).** No epoch/backlog/abort telemetry; UTD
+  commands are not dimension-scoped.
+- **Dormancy contract (OBS-3).** Dormant processing performs block writes (class F, owner
+  question).
+
+## E. UPDATED EXECUTION SEQUENCE
+
+The next campaign phase must:
+1. **Preserve and reuse frozen PASS evidence.** Do not rerun the 19 frozen experiments to
+   regenerate evidence.
+2. **Execute outstanding independent experiments** (§C) — starting with those in the
+   "Eligible" group.
+3. **Complete partial experiments** where their remaining criteria are independently
+   reachable.
+4. **Avoid repeating known failures** (§B).
+5. **Suspend experiments whose dependencies remain unresolved** (A9/S3-B, A13, OBS-1, OBS-2,
+   OD-01, and the S5-G build dependency).
+6. **Record every newly obtained verdict and its evidence** in the continuation evidence tree
+   (never overwriting prior reports; add a dated addendum where clarification is needed).
+7. **Stop when the remaining independent experiment scope is exhausted.**
+
+Only after that phase should the project enter consolidated failure analysis and correction
+(§D).
+
+## F. FINAL ACCEPTANCE RULES
+
+The original three separate final verdicts of §15 are preserved unchanged:
+
+- **Engineering validation**
+- **Live runtime validation**
+- **Demonstration readiness**
+
+A frozen PASS does **not** automatically make any of these overall verdicts PASS. A mandatory
+`FAIL` or `NOT EXERCISED` experiment continues to prevent an overall PASS wherever this
+specification requires it. This amendment declares no overall verdict.
+
+---
+

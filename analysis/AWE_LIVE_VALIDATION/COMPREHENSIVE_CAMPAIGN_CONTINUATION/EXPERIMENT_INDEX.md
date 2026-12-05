@@ -38,3 +38,19 @@ S4-B's full acceptance requires.
 
 See `MASTER_REPORT.md` for the consolidated picture and
 `DEPENDENCY_AND_BLOCKER_REGISTER.md` for what remains.
+
+---
+
+## ADDENDUM — 2026-12-06 — PASS FREEZE / CAMPAIGN RECONCILIATION (additive)
+
+The verdicts in this index are preserved unchanged. For the frozen-PASS subset and the
+campaign-wide reconciled status of all Stage 1–6 experiments, use:
+
+- `analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/PASS_FREEZE_INDEX.md` — 19 frozen PASS mapped to
+  authoritative evidence.
+- `analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/RECONCILED_MASTER_MATRIX.md` — all 40 experiments with
+  status, outstanding criteria, dependencies and the Category-A (eligible) / Category-B (known
+  FAIL) split.
+- `analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/PASS_FREEZE_MANIFEST.md` — scope limitations per PASS.
+
+No entry above was rewritten and no verdict was upgraded.

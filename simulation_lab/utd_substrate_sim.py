@@ -119,6 +119,19 @@ class Params:
     sRecenterRate: float            = 1.0 / (6.0 * 3600.0 / 0.25)  # ~6h game time to close gap
     sNeutral: float                 = 0.5     # neutral structural resistance (field contract)
 
+    # --- Sustained-exposure gates (production SubstrateState timers, INTEGRATION_DT=0.25s) ---
+    # These are the real production mechanisms the earlier Python env omitted (hardcoded to 1.0).
+    # Restoring them makes the Python substrate match the Java/Minecraft behaviour.
+    memoryQualificationSeconds: float    = 10.0   # continuous above-threshold A before M may form
+    memoryFormationRampSeconds: float    = 5.0    # linear ramp 0→1 after qualification
+    sStabilityQualificationSeconds: float = 120.0 # continuous stable A/M/D/burst before elevated S
+    sStabilityRampSeconds: float          = 180.0 # linear ramp 0→1 after qualification
+    sStableActivationMin: float           = 0.08  # stability requires A in [min,max]
+    sStableActivationMax: float           = 1.0
+    sStableMemoryMin: float               = 0.03  # stability requires M ≥ this
+    sStableDepthMin: float                = 0.05  # stability requires D ≥ this
+    sBurstEwmaTauSeconds: float           = 5.0   # burst EWMA time constant (alpha = dt/tau = 0.05)
+
     # --- Variant tag (set by make_params) ---
     variant: str                    = "V5"
 

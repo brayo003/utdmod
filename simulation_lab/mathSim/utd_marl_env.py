@@ -175,6 +175,10 @@ class ChunkState:
     S: float = 0.0
     resource: float = 100.0
     external_input: float = 0.0
+    # --- Persistent production gate state (Java SubstrateState history auxiliaries) ---
+    mem_timer: float = 0.0    # seconds of continuous above-threshold A
+    stab_timer: float = 0.0   # seconds of continuous stable A/M/D + low burst
+    burst_ewma: float = 0.0   # EWMA of discrete impulse magnitude (τ=5s)
 
     def to_array(self) -> np.ndarray:
         return np.array([self.A, self.M, self.D, self.B, self.S, self.resource], dtype=np.float32)
@@ -196,6 +200,7 @@ class AgentState:
     last_action: int = Action.REST
     cumulative_reward: float = 0.0
     resources_harvested: float = 0.0
+    last_yield: float = 0.0                       # actual resource taken by the last HARVEST
 
 
 # ---------------------------------------------------------------------------
@@ -503,12 +508,14 @@ class UTDParallelEnv(ParallelEnv):
             action = agent_actions[agent_id]
             x, y = agent.pos
             chunk = self.chunks[y, x]
+            agent.last_yield = 0.0  # reset; only a genuine HARVEST sets a non-zero yield
 
             if action == Action.HARVEST:
-                # Harvest resources
+                # Harvest resources — yield is bounded by what is actually present
                 yield_amount = min(self.config.harvest_yield, chunk.resource)
                 chunk.resource -= yield_amount
                 agent.resources_harvested += yield_amount
+                agent.last_yield = yield_amount
 
                 # Apply substrate impulse (disturbance)
                 chunk.external_input += self.config.impulse_magnitude
@@ -556,9 +563,11 @@ class UTDParallelEnv(ParallelEnv):
             chunk = self.chunks[y, x]
 
             # --- Resource reward ---
+            # Reward actual resource obtained (per the class contract R = α×resource_obtained),
+            # not a flat per-action bonus: harvesting a depleted chunk yields zero.
             resource_reward = 0.0
             if action == Action.HARVEST:
-                resource_reward = reward_resource * self.config.harvest_yield
+                resource_reward = reward_resource * agent.last_yield
 
             # --- Degradation penalty (post-transition state) ---
             # Degradation = change in depth caused by the action.
@@ -614,38 +623,177 @@ class UTDParallelEnv(ParallelEnv):
                 ext = chunk.external_input
                 chunk.external_input = 0.0  # reset after consumption
 
-                A, M, D, B, S = step(
-                    chunk.A, chunk.M, chunk.D, chunk.B, chunk.S,
-                    ext, self.params
-                )
-
-                # Apply production transport: incoming transport modulates activation
-                # per SubstrateTransport.applyLocalIncomingModifiers ordering:
-                #   1. pairwise net flux × v2TransportGain
-                #   2. A-sink: × (1 - A/(1+A))
-                #   3. depth scaling: × (1 + v3DepthTransportGain × depthModulation)
-                #   depthModulation = min(1, D / (D + v3FieldDepthEffectK))
-                depth_mod = min(1.0, D / (D + self.params.v3FieldDepthEffectK)) if D > 0 else 0.0
-
-                transport_drive = incoming_transport[y, x] * self.params.transportGain
-                transport_drive *= (1.0 - A / (1.0 + A))  # A-sink modifier
-                transport_drive *= (1.0 + self.params.v3DepthTransportGain * depth_mod)
-
-                # Production: no hard-coded activation-only coefficient.
-                # The transport drive is added as part of the step() inputDrive
-                # calculation, but since step() doesn't include transport, we apply
-                # the transport drive as an additional activation update here.
-                # The correct production behavior applies transport via the
-                # FieldDerivative.computeUnified transportDrive term.
-                A = max(0.0, A + transport_drive)
-
-                new_chunks[y, x] = ChunkState(
-                    A=A, M=M, D=D, B=B, S=S,
-                    resource=chunk.resource,
-                    external_input=0.0
+                # Production-faithful integration (ports Java FieldDerivative.computeUnified +
+                # SubstrateState.update): sustained-exposure memory gate, S stability+coherence
+                # gates, burst EWMA, and transport inside the A-derivative.
+                new_chunks[y, x] = self._integrate_chunk(
+                    x, y, ext, float(incoming_transport[y, x]), chunk
                 )
 
         self.chunks = new_chunks
+
+    # -------------------------------------------------------------------------
+    # Production-faithful substrate integration (Java parity)
+    # -------------------------------------------------------------------------
+
+    # Production INTEGRATION_DT_SECONDS: the substrate integrates every 5 ticks.
+    DT_SECONDS = 0.25
+
+    def _vn_neighbors(self, x: int, y: int) -> List[ChunkState]:
+        """Von Neumann (4) in-bounds neighbours of (x, y)."""
+        w, h = self.config.grid_size
+        out = []
+        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < w and 0 <= ny < h:
+                out.append(self.chunks[ny, nx])
+        return out
+
+    @staticmethod
+    def _laplacian(center_val: float, neighbor_vals: List[float]) -> float:
+        """Discrete Laplacian approximation (mean-neighbour minus centre); 0 with no neighbours."""
+        if not neighbor_vals:
+            return 0.0
+        return (sum(neighbor_vals) / len(neighbor_vals)) - center_val
+
+    @staticmethod
+    def _ramp_gate(timer_seconds: float, qualify_seconds: float, ramp_seconds: float) -> float:
+        """Java SubstrateState.rampGate: 0 until qualification, then linear ramp to 1."""
+        if timer_seconds < qualify_seconds:
+            return 0.0
+        return min(1.0, (timer_seconds - qualify_seconds) / max(1e-6, ramp_seconds))
+
+    def _integrate_chunk(self, x: int, y: int, ext: float,
+                         incoming_transport: float, chunk: ChunkState) -> ChunkState:
+        """Faithful port of Java FieldDerivative.computeUnified + SubstrateState.update.
+
+        Corrects the prior Python divergences: (1) memory now forms only through a sustained
+        above-threshold gate and is weighted by activation-peak strength; (2) elevated S builds
+        only under the stability + coherence gates; (3) the deprecated sDecay term is removed;
+        (4) burst rate uses a persistent EWMA; (5) transport enters the A-derivative.
+        """
+        p = self.params
+        dt = self.DT_SECONDS
+
+        A, M, D, B, S = chunk.A, chunk.M, chunk.D, chunk.B, chunk.S
+        nbrs = self._vn_neighbors(x, y)
+        lapA = self._laplacian(A, [n.A for n in nbrs])
+        lapM = self._laplacian(M, [n.M for n in nbrs])
+
+        # Coherence gate: 1 / (1 + disorder) from FieldDerivative.computeFieldErosion.
+        disorder = 0.0
+        if nbrs:
+            mean_nA = sum(n.A for n in nbrs) / len(nbrs)
+            local_disorder = min(1.0, abs(lapA) + abs(lapM))
+            fragmentation = min(1.0, abs(mean_nA - A))
+            rapid = min(1.0, abs(lapA))
+            disorder = 0.45 * local_disorder + 0.35 * fragmentation + 0.20 * rapid
+            disorder = max(0.0, min(1.0, disorder))
+        coherence_gate = 1.0 / (1.0 + disorder)
+
+        # Burst EWMA (persistent; tau = 5s, alpha = dt/tau = 0.05).
+        impulse = max(0.0, ext)
+        alpha = min(1.0, dt / max(1e-6, p.sBurstEwmaTauSeconds))
+        burst = chunk.burst_ewma + (impulse - chunk.burst_ewma) * alpha
+
+        # Sustained above-threshold memory qualification (uses pre-step A).
+        mem_timer = (chunk.mem_timer + dt) if A >= p.memoryFormationThreshold else 0.0
+        memory_gate = self._ramp_gate(mem_timer, p.memoryQualificationSeconds,
+                                      p.memoryFormationRampSeconds)
+
+        # S stability gate: continuous stable A/M/D with low burst.
+        stable = (p.sStableActivationMin <= A <= p.sStableActivationMax
+                  and M >= p.sStableMemoryMin
+                  and D >= p.sStableDepthMin
+                  and burst < p.sBurstRateThreshold)
+        stab_timer = (chunk.stab_timer + dt) if stable else 0.0
+        stability_gate = self._ramp_gate(stab_timer, p.sStabilityQualificationSeconds,
+                                         p.sStabilityRampSeconds)
+
+        # ---- A ----
+        eff_ext = ext * (1.0 - p.sResistanceRho * S)
+        mS = M / (1.0 + M)
+        dS_ = D / (1.0 + D)
+        bS = B / (1.0 + B)
+        susceptibility = 0.15 + 0.35 * mS + 0.20 * dS_ + 0.20 * bS
+        input_drive = eff_ext * susceptibility
+        depth_mod = min(1.0, D / (D + p.v3FieldDepthEffectK)) if D > 0 else 0.0
+        transport_term = incoming_transport * p.transportGain
+        transport_term *= (1.0 - A / (1.0 + A))               # A-sink modifier
+        transport_term *= (1.0 + p.v3DepthTransportGain * depth_mod)  # depth scaling
+        transport_drive = transport_term + 0.35 * p.v3DepthTransportGain * lapA
+        response_gain = 0.70 + 0.20 * mS + 0.15 * dS_
+        dissipation = (0.015 + 0.025 * mS + 0.020 * dS_) * A + 0.04 * A * A
+        dA = response_gain * input_drive + 0.75 * transport_drive - dissipation
+
+        # ---- M ----
+        activation_drive = max(0.0, A - p.memoryFormationThreshold)
+        if activation_drive > 0.0:
+            depth_mod_m = 1.0 + p.memoryDepthRetentionGain * min(1.0, D / (1.0 + D))
+            norm_drive = activation_drive / (1.0 + activation_drive)
+            formation_base = p.memoryFormationGain * norm_drive * depth_mod_m
+        else:
+            formation_base = 0.0
+        peak_strength = max(0.0, -lapA) / (0.1 + abs(lapA))
+        formation = formation_base * (0.30 + 0.70 * peak_strength) * memory_gate
+        saturation = (1.0 - M / max(1e-9, p.memoryMaximum)) * formation
+        activity_ff = 2.0 + 3.0 * (1.0 - min(1.0, max(0.0, A)))
+        decay_shape = 0.3 + 0.7 * (1.0 - (M / max(1e-9, p.memoryMaximum)) ** 2)
+        forgetting = -0.4 * memory_decay_rate(D, p) * M * activity_ff * decay_shape
+        act_gate_m = A / (1.0 + A)
+        anti_diffusion = -0.15 * p.memoryFormationGain * act_gate_m * lapM
+        diffusion_m = 0.25 * p.memoryDiffusionGain * lapM
+        dM = saturation + forgetting + anti_diffusion + diffusion_m
+
+        # ---- D ---- (reference equations; unchanged by this correction)
+        act_gate = A / (1.0 + A)
+        mem_gate = M / (1.0 + M)
+        dyn_dmax = p.depthMaximum + p.depthCapacityFromMemory * mem_gate
+        growth_f = max(0.0, 1.0 - D / max(1e-9, dyn_dmax))
+        organization = 0.75
+        depth_growth = organization * act_gate * (p.v3FieldDepthGain + p.depthGrowthGain) * growth_f
+        base_pers = 0.2 * act_gate + 0.8 * mem_gate
+        coupling_d = (0.04 * act_gate * growth_f
+                      + 0.02 * mem_gate * act_gate * growth_f
+                      - p.depthSelfDamping * D
+                      + 0.01 * bS * base_pers * growth_f)
+        dD = coupling_d + depth_growth - p.depthDecay * D
+
+        # ---- B ----
+        coupling_in = 0.05 * act_gate + 0.02 * mS + 0.01 * dS_
+        if p.variant == "V0_PRODUCTION":
+            resting_org_gate = min(1.0, (mS + dS_) * 0.5)
+            resting_recovery = p.baselineResting * (1.0 - B) * resting_org_gate
+        else:
+            resting_recovery = 0.0
+        dB = coupling_in - 0.03 * B - p.baselineRelaxation * B + resting_recovery
+
+        # ---- S ---- (production: elevated build gated; deprecated sDecay term removed)
+        organisation = min(mS, dS_)
+        impulse_excess = max(0.0, impulse - p.sImpulseThreshold)
+        impulse_loss = p.sImpulseGain * impulse_excess * impulse_excess
+        burst_excess = max(0.0, burst - p.sBurstRateThreshold)
+        rate_loss = p.sBurstGain * burst_excess * burst_excess
+        organization_build = (p.sBuildGain * organisation * stability_gate
+                              * coherence_gate * (1.0 - S))
+        recenter = -(S - p.sNeutral) * p.sRecenterRate
+        dS = organization_build + recenter - impulse_loss - rate_loss
+
+        def _clamp(v, hi):
+            return max(0.0, min(hi, v))
+
+        return ChunkState(
+            A=_clamp(A + dA, p.clampMax),
+            M=_clamp(M + dM, p.clampMax),
+            D=_clamp(D + dD, p.clampMax),
+            B=_clamp(B + dB, p.clampMax),
+            S=_clamp(S + dS, 1.0),
+            resource=chunk.resource,
+            external_input=0.0,
+            mem_timer=mem_timer,
+            stab_timer=stab_timer,
+            burst_ewma=burst,
+        )
 
     def _compute_incoming_transport(self, x: int, y: int, center: ChunkState) -> float:
         """
@@ -709,10 +857,14 @@ class UTDParallelEnv(ParallelEnv):
 
                 # State term: 0.20 + 0.20*localEnergy + 0.20*neighborEnergy + 0.10*stateCompatibility - 0.08*depthFeedback
                 # depthFeedback = min(1, D / (D + v3FieldDepthEffectK))
+                # Energies use the production saturating form x/(1+x) (bounded [0,1)); the
+                # previous exp(...) form diverged from production and was unbounded.
                 depth_feedback = min(1.0, D / (D + params.v3FieldDepthEffectK)) if D > 0 else 0.0
+                local_energy = local_energy_val / (1.0 + max(0.0, local_energy_val))
+                neighbor_energy = neighbor_energy_val / (1.0 + max(0.0, neighbor_energy_val))
                 state_term = (0.20
-                              + 0.20 * math.exp(local_energy_val / (1.0 + max(0.0, local_energy_val)))
-                              + 0.20 * math.exp(neighbor_energy_val / (1.0 + max(0.0, neighbor_energy_val)))
+                              + 0.20 * local_energy
+                              + 0.20 * neighbor_energy
                               + 0.10 * state_compatibility
                               - 0.08 * depth_feedback)
                 state_term = max(0.10, min(1.20, state_term))  # clamp to [0.10, 1.20]

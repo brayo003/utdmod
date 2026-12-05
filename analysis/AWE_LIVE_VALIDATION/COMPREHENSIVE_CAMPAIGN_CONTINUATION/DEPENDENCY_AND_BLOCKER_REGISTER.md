@@ -89,3 +89,22 @@ QUESTION · G ENVIRONMENT/HARNESS FAILURE · H INSUFFICIENT EVIDENCE.
 
 ## Non-authorization
 This register does not authorize Minecraft launch or simulation-semantic changes.
+
+---
+
+## ADDENDUM — 2026-12-06 — PASS FREEZE / RECONCILIATION (additive; no entry above changed)
+
+After the campaign-evidence freeze, the outstanding work is split into two categories (detail in
+`analysis/AWE_LIVE_VALIDATION/PASS_FREEZE/RECONCILED_MASTER_MATRIX.md`):
+
+**Category A — outstanding independent experiments (eligible without changing semantics):**
+- Runnable now: **S4-A** (complete unload-event + 3 durations + independent control, >400 blocks
+  from spawn), **S4-E**, **S6-A**, **S6-C**; **S3-J** rendered-visual capture.
+- Runnable only with a separate approval / owner decision: **S4-D/S4-F/S6-D** (OBS-1 epoch
+  telemetry), **S4-G** (OBS-2 dimension scope), **S6-B** (OD-01), **S3-K** (A14/A15).
+
+**Category B — known FAILs (preserve; do not repeat):** **S3-B** (B-1), **S3-C**, **S3-G** (A12).
+Their evidence is retained; they move to the deferred consolidated defect-resolution programme
+(§ `DEFERRED DEFECT RESOLUTION` of the live_campaign amendment), not to the next execution phase.
+
+Open owner decisions below are unchanged (1–6); the freeze does not implement any of them.
