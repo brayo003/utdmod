@@ -1,0 +1,126 @@
+# S5-C RAW — Jade tooltip cross-reference
+# World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+# Server PID 511565 (RCON 25575)   Client PID 1302066 (AWEAgent, Jade 11.1.1)
+# Player: AWEAgent at [2968.5, 82.0, 2984.5] -> chunk (185,186)
+# ---------------------------------------------------------------------------
+
+## Jade render chain (source-verified)
+UTDJadePlugin.register (server: entity + block-entity data providers)
+  -> UTDServerDataProvider.appendServerData
+       env      = UTDEnvironmentApi.snapshot(serverWorld, pos)
+       ecology  = UTDStateProvider.serverThreadProvider().getEcology(serverWorld, pos)
+       JadeSnapshotCodec.write(data, JadeSnapshotCodec.fromEnvironment(env, ecology))
+  -> (wire: NbtCompound under key "utdmod") -> client
+  -> UTDClientTooltip.appendTooltip -> JadeTooltipModel.lines(view) -> Text lines
+
+## Field -> source map
+Tooltip line              | JadeSnapshotView field        | Codec key | Authority
+--------------------------|-------------------------------|-----------|------------------------------------
+Region: <state>           | regionState                   | rstate    | EnvironmentSnapshot.regionState
+Identity: <n>             | regionIdentity                | rid       | EnvironmentSnapshot.regionIdentity
+Age: <n>                  | regionAge                     | rage      | EnvironmentSnapshot.regionAge
+Maturity: <x.xxx>         | regionMaturity                | rmat      | EnvironmentSnapshot.regionMaturity
+Chunks: <n>               | regionChunks                  | rchunks   | EnvironmentSnapshot.regionChunks
+Substrate / Tension       | localTension                  | t         | SubstrateObservationModel.computeLocalTension
+Substrate / Activation    | activation                    | a         | SubstrateState.getActivation
+Substrate / Memory        | memory                        | m         | SubstrateState.getMemory
+Substrate / Field depth   | fieldDepth                    | d         | SubstrateState.getFieldDepth
+Substrate / Struct. resis.| structuralResistance          | res       | SubstrateState.getStructuralResistance
+Ecology / Succession      | successionStage               | stage     | SuccessionState.stage().name()
+Ecology / Stability       | ecologicalStability           | stab      | SuccessionState.ecologicalStability()
+Ecology / Vegetation      | vegetationCondition           | veg       | SuccessionState.vegetationCondition()
+Ecology / Degradation     | degradationProgress           | deg       | SuccessionState.degradationProgress()
+Ecology / Recovery        | recoveryProgress              | rec       | SuccessionState.recoveryProgress()
+Coup. / GM                | organicMemoryForcing          | gm        | EcologicalEndogenousCoupling.signalFromInputs(...)
+Coup. / GD                | structuralDepthForcing        | gd        | (same)
+Coup. / GS                | structuralResistanceForcing   | gs        | (same)
+
+## Ground truth (authoritative commands)
+$ utdserver regions
+[UTD-REGION] ephemeralId=1 identity=1  world=minecraft:overworld chunks=5  age=50227 maturity=0.3463 state=DORMANT
+[UTD-REGION] ephemeralId=2 identity=2  world=minecraft:overworld chunks=7  age=20922 maturity=0.2973 state=DORMANT
+[UTD-REGION] ephemeralId=3 identity=12 world=minecraft:overworld chunks=1  age=412   maturity=0.0562 state=DORMANT
+[UTD-REGION] ephemeralId=4 identity=11 world=minecraft:overworld chunks=15 age=2952  maturity=0.4495 state=GROWING
+[UTD-REGION] total=4
+
+$ utdserver chunkinfo 185 186      (player's chunk; region identity 12 DORMANT)
+[UTD-CHUNK] chunk=185,186 ... regionalIdentity=12 state=DORMANT ...
+[UTD-CHUNK-FIELD] A=0.000134 M=0.320074 D=0.083638 B=0.242275 S=0.010371 T=0.089537
+[UTD-CHUNK-COUPLING] GM=0.548613 GD=0.946507 GS=0.728720 litter=0.249140 soil=0.997823 tree=0.816507 shrub=0.069397 habitat=0.433749
+[UTD-CHUNK-ECO] identity=12 state=DORMANT stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=0.5000 ...
+
+$ utdserver coupling 185 186
+[UTD-COUPLING] chunk=185,186 GM=0.548613 GD=0.946507 GS=0.728720 litter=0.249140 soilMaturity=0.997823 tree=0.816507 shrub=0.069397 woodyStructure=0.851205 habitatComplexity=0.433749 environmentInitialized=true
+
+$ utdserver chunkinfo 189 186      (S5-B site; region identity 11 GROWING)
+[UTD-CHUNK] chunk=189,186 ... regionalIdentity=11 state=GROWING ...
+[UTD-CHUNK-FIELD] A=0.000000 M=0.486644 D=0.073496 B=0.295501 S=0.012475 T=0.112387
+[UTD-CHUNK-COUPLING] GM=0.591963 GD=0.647965 GS=0.429224 litter=0.332540 soil=0.981099 tree=0.020210 shrub=0.018159 habitat=0.135857
+[UTD-CHUNK-ECO] identity=11 state=GROWING stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=0.5000 ...
+
+$ utdserver coupling 189 186
+[UTD-COUPLING] chunk=189,186 GM=0.591967 GD=0.647968 GS=0.429223 litter=0.332541 soilMaturity=0.981105 tree=0.020210 shrub=0.018151 woodyStructure=0.029285 habitatComplexity=0.135846 environmentInitialized=true
+
+## Expected tooltip (JadeTooltipModel.lines, from the ground-truth snapshot)
+# (Recovery is derived: degradation = 0.0000 -> recoveryProgress resets to 0 per SuccessionModel)
+-- chunk (185,186) region 12 DORMANT --
+UTD
+  Region: DORMANT
+  Identity: 12
+  Age: 412
+  Maturity: 0.056
+  Chunks: 1
+  Substrate
+    Tension: 0.090
+    Activation: 0.000
+    Memory: 0.320
+    Field depth: 0.084
+    Structural resistance: 0.010
+  Ecology
+    Succession: HEALTHY
+    Stability: 0.500
+    Vegetation: 1.000
+    Degradation: 0.000
+    Recovery: 0.000
+  Endogenous coupling
+    Organic memory forcing (GM): 0.549
+    Structural depth forcing (GD): 0.947
+    Structural resistance forcing (GS): 0.729
+
+-- chunk (189,186) region 11 GROWING --
+UTD
+  Region: GROWING
+  Identity: 11
+  Age: 2952
+  Maturity: 0.450
+  Chunks: 15
+  Substrate
+    Tension: 0.112
+    Activation: 0.000
+    Memory: 0.487
+    Field depth: 0.073
+    Structural resistance: 0.012
+  Ecology
+    Succession: HEALTHY
+    Stability: 0.500
+    Vegetation: 1.000
+    Degradation: 0.000
+    Recovery: 0.000
+  Endogenous coupling
+    Organic memory forcing (GM): 0.592
+    Structural depth forcing (GD): 0.648
+    Structural resistance forcing (GS): 0.429
+
+## Availability-state branches (model/source verified)
+- UNAVAILABLE  -> "State: unavailable"                 (null / read failure / client-side target)
+- CHUNK_UNLOADED -> "State: chunk not loaded"          (isChunkLoaded false; never force-loads)
+- UNINITIALIZED  -> "Substrate: uninitialized"         (no substrate state for the chunk)
+- NO_REGION     -> "Region: none" (substrate still shown; no fabricated Identity line)
+- ecology UNINITIALIZED -> "Ecology / State: uninitialized" (no fabricated Succession/Stability)
+- ecology UNAVAILABLE   -> "Ecology / State: unavailable"
+
+## Note on scope
+The values above are the tooltip content determined by the deterministic
+JadeTooltipModel fed by the live server snapshot, cross-checked against independent
+ground-truth commands (utdserver chunkinfo / coupling / regions). Physical on-screen
+pixel read-back was NOT captured (no screen-capture/OCR available in this environment).

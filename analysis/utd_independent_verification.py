@@ -83,7 +83,7 @@ assert minutes_to_steps(1) == 240,"1 minute must equal 240 integration steps"
 # ---------------------------------------------------------------------------
 class Params:
     memoryFormationGain       = 0.02
-    memoryFormationThreshold  = 0.02   # lowered from 0.05: 0.5 bps stone now forms memory
+    memoryFormationThreshold  = 0.012  # 2026-12-03 substrate correction (D-1); was 0.02, before that 0.05
     memoryMaximum             = 2.0
     memoryDepthRetentionGain  = 0.8
     memoryDecayRate           = 0.0002   # was 0.001; 5x slower
@@ -97,6 +97,14 @@ class Params:
     depthSelfDamping          = 0.0001   # was hardcoded 0.008; 80x weaker
     v3FieldDepthDiffusionGain = 0.0002
     v3DepthTransportGain      = 0.20
+    # 2026-12-03 substrate correction (D-4): extent ledger E. NOTE — the
+    # Depth model below this marker predates the explicit Depth-LEDGER Java
+    # implementation; Java D fixtures are locked to Java's ledger (including
+    # the new extent term). The Python verifier remains the independent
+    # A/M check; E is verified headlessly by the Java experiment suite
+    # (com.utdmod.tension.experiments).
+    depthLedgerExtentGain     = 0.00015
+    extentK                   = 10000.0  # nonlinear recalibration 2026-12-04 (was extentSaturationBlocks=500)
     v2BaselineResting         = 0.02
     v2BaselineRelaxation      = 0.0005
     v2ClampMax                = 4.0

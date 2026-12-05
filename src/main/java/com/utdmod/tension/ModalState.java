@@ -25,7 +25,24 @@ public final class ModalState {
 
     /**
      * Euler step for all aspects, then refresh exposure filters.
-     * Equation: {@code dI = σ(x)·(1-I) - λ·I}, {@code σ(x)=x/(1+x)}.
+     *
+     * <p>Equation: {@code dI = σ(x)·(1-I) - λ·I}, {@code σ(x)=x/(1+x)}.
+     *
+     * <p><b>Decay-coefficient units (Formulation A — per integration step):</b>
+     * {@code λ} is a <em>dimensionless per-step coefficient</em>, not a per-second rate.
+     * One call to this method advances the simulation clock by exactly
+     * {@link ParameterSet#INTEGRATION_DT_SECONDS} = 0.25 s (5 server ticks at 20 TPS).
+     * With zero external input the intensity follows the per-step recurrence
+     * {@code I_{n+1} = I_n · (1 − λ)}, giving an effective half-life of
+     * {@code t₁/₂ = 0.25 · ln(2) / λ} seconds.
+     * Example: EXTRACTIVE λ = 0.001 → t₁/₂ ≈ 173.3 s (≈ 2.9 min).
+     * This is intentionally different from the continuous-time half-life {@code ln(2)/λ};
+     * see {@link com.utdmod.tension.AspectType#defaultDecayRate} and
+     * {@code analysis/AWE_LIVE_VALIDATION/OWNER_DECISION_RESOLUTION/MODAL_DECAY_UNITS_DECISION.md}
+     * for the owner-approved dimensional contract (OD — Modal Decay Units, 2026-12-05).
+     *
+     * <p>Note: {@code dt} is used for the exposure low-pass filter ({@code alpha = dt/tau})
+     * but is <em>not</em> applied to the decay term — this is correct under Formulation A.
      */
     public void integrateStep(ModalParams params) {
         double dt = ParameterSet.INTEGRATION_DT_SECONDS;

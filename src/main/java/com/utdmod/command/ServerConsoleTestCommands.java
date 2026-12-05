@@ -364,12 +364,15 @@ public final class ServerConsoleTestCommands {
         boolean eligible = com.utdmod.field.GrassWearActuator.isPathEligible(
             corridor, road, null, exposure);
         Region region = RegionManager.getRegionForChunk(world, pos);
+        String regionalIdentity = region == null ? "none" : String.valueOf(region.getIdentityId());
+        String regionalState = region == null ? "" : (" state=" + region.getState().name());
+        double localDisturbance = (data != null) ? data.getTraversalExposure(pos) : 0.0;
         source.sendFeedback(() -> Text.literal(String.format(
             "[UTD-CHUNK] chunk=%d,%d exposure=%.3f axisX=%.3f axisZ=%.3f corridor=%.3e road=%.6f"
-                + " traversalThreshold=%.1f eligible=%s regionIdentity=%s",
+                + " traversalThreshold=%.1f eligible=%s regionalIdentity=%s%s localDisturbance=%.3f",
             x, z, exposure, axisX, axisZ, corridor, road,
             com.utdmod.field.GrassWearActuator.TRAVERSAL_WEAR_THRESHOLD, eligible,
-            region == null ? "none" : String.valueOf(region.getIdentityId()))), true);
+            regionalIdentity, regionalState, localDisturbance)), true);
 
         // Substrate field: missing state is reported as absent, never as zero.
         SubstrateState substrate = data.getSubstrateState(pos);

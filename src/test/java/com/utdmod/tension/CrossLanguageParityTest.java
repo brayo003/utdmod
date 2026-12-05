@@ -47,7 +47,7 @@ public class CrossLanguageParityTest {
     }
 
     // -----------------------------------------------------------------------
-    // Fixture 2: A=0.025, virgin field — just above threshold 0.02
+    // Fixture 2: A=0.025, virgin field — above threshold (0.012 since 2026-12-03)
     // -----------------------------------------------------------------------
     @Test
     void fixture2_aboveThreshold_memoryFormationBegins() {
@@ -56,10 +56,34 @@ public class CrossLanguageParityTest {
                 zeroStencil(), 0.0, 0.0, params());
 
         assertEquals(-4.00000000000000019169e-04, d.dActivation,          TOL, "F2 dA");
-        assertEquals( 2.98507462686567275577e-05, d.dMemory,               TOL, "F2 dM");
+        assertEquals( 7.699901283316883E-05,        d.dMemory,               TOL, "F2 dM");
         assertEquals( 3.658536585365854e-05,      d.dDepth,                TOL, "F2 dD");
         assertEquals( 1.2195121951219515e-04,     d.dBaseline,             TOL, "F2 dB");
         assertEquals( 5.787037037037037e-06,      d.dStructuralResistance, TOL, "F2 dS");
+    }
+
+    // -----------------------------------------------------------------------
+    // Fixture 2b: A=0.016 — between the old (0.02) and new (0.012) threshold.
+    // Memory formation MUST begin here since the 2026-12-03 correction (D-1).
+    // -----------------------------------------------------------------------
+    @Test
+    void fixture2b_betweenOldAndNewThreshold_memoryForms() {
+        FieldDerivative d = FieldDerivative.computeUnified(
+                0.016, 0.0, 0.0, 0.0, 0.0,
+                zeroStencil(), 0.0, 0.0, params());
+        // formation: 0.02 * (0.004/1.004) * 1.0 * (0.30 + 0) * sat(1.0)
+        assertEquals( 2.3904382470119522e-05, d.dMemory, TOL, "F2b dM");
+    }
+
+    // -----------------------------------------------------------------------
+    // Fixture 2c: A=0.011 — just below the new threshold: no formation.
+    // -----------------------------------------------------------------------
+    @Test
+    void fixture2c_belowNewThreshold_noMemoryFormation() {
+        FieldDerivative d = FieldDerivative.computeUnified(
+                0.011, 0.0, 0.0, 0.0, 0.0,
+                zeroStencil(), 0.0, 0.0, params());
+        assertEquals( 0.0, d.dMemory, TOL, "F2c dM");
     }
 
     // -----------------------------------------------------------------------
@@ -72,7 +96,7 @@ public class CrossLanguageParityTest {
                 zeroStencil(), 0.0, 0.0, params());
 
         assertEquals(-1.15999999999999992006e-02, d.dActivation,          TOL, "F3 dA");
-        assertEquals( 9.80431034482758586440e-04, d.dMemory,               TOL, "F3 dM");
+        assertEquals( 1.005178705290212e-03,        d.dMemory,               TOL, "F3 dM");
         assertEquals( 3.0772161172161174e-04,     d.dDepth,                TOL, "F3 dD");
         assertEquals( 1.403846153846154e-03,      d.dBaseline,             TOL, "F3 dB");
         // No stability gate on direct computeUnified → no elevated build; recenter only.
@@ -89,7 +113,7 @@ public class CrossLanguageParityTest {
                 zeroStencil(), 0.08, 0.0, params());
 
         assertEquals( 9.06771035025580318667e-03, d.dActivation,          TOL, "F4 dA");
-        assertEquals( 3.59948686868686836340e-04, d.dMemory,               TOL, "F4 dM");
+        assertEquals( 3.9938718954248367E-04,       d.dMemory,               TOL, "F4 dM");
         assertEquals( 1.2601864801864803e-04,     d.dDepth,                TOL, "F4 dD");
         assertEquals( 1.8750000000000008e-03,     d.dBaseline,             TOL, "F4 dB");
         assertEquals(-4.797685185185187e-03,      d.dStructuralResistance, TOL, "F4 dS");
@@ -115,7 +139,7 @@ public class CrossLanguageParityTest {
                 st, 0.0, 0.15, params());
 
         assertEquals( 8.72060606060605925105e-02, d.dActivation,          TOL, "F5 dA");
-        assertEquals( 4.00260427128427010574e-03, d.dMemory,               TOL, "F5 dM");
+        assertEquals( 4.064432932536563e-03,        d.dMemory,               TOL, "F5 dM");
         assertEquals(-2.231278043504513e-03,      d.dDepth,                TOL, "F5 dD");
         assertEquals( 3.2240259740259746e-03,     d.dBaseline,             TOL, "F5 dB");
         assertEquals( 5.787037037037037e-06,      d.dStructuralResistance, TOL, "F5 dS");
@@ -131,7 +155,7 @@ public class CrossLanguageParityTest {
                 zeroStencil(), 0.0, 0.0, params());
 
         assertEquals(-3.20874384236453230601e-02, d.dActivation,          TOL, "F6 dA");
-        assertEquals( 2.09989002795899360864e-04, d.dMemory,               TOL, "F6 dM");
+        assertEquals( 2.1331101223581755E-04,       d.dMemory,               TOL, "F6 dM");
         assertEquals(-7.842471042471044e-05,      d.dDepth,                TOL, "F6 dD");
         assertEquals( 6.383415435139573e-03,      d.dBaseline,             TOL, "F6 dB");
         // S already at neutral → recenter 0; no stability gate → no build
@@ -141,7 +165,7 @@ public class CrossLanguageParityTest {
     @Test
     void parameterDefaults_matchPythonVerifier() {
         ParameterSet p = params();
-        assertEquals(0.02,     p.memoryFormationThreshold,  1e-15, "memoryFormationThreshold");
+        assertEquals(0.012,    p.memoryFormationThreshold,  1e-15, "memoryFormationThreshold");
         assertEquals(0.02,     p.memoryFormationGain,        1e-15, "memoryFormationGain");
         assertEquals(2.0,      p.memoryMaximum,              1e-15, "memoryMaximum");
         assertEquals(0.8,      p.memoryDepthRetentionGain,   1e-15, "memoryDepthRetentionGain");
@@ -173,6 +197,8 @@ public class CrossLanguageParityTest {
         assertEquals(0.002,    p.baselineRegionalPullRate,    1e-15, "baselineRegionalPullRate");
         assertEquals(1,        p.baselineRegionRadius,               "baselineRegionRadius");
         assertEquals(0.00008,  p.depthLedgerAspectGain,       1e-15, "depthLedgerAspectGain");
+        assertEquals(0.00015, p.depthLedgerExtentGain,       1e-15, "depthLedgerExtentGain");
+        assertEquals(10000.0, p.extentK,                     1e-15, "extentK");
         assertEquals(0.05,     p.aspectSusceptibilityGain,    1e-15, "aspectSusceptibilityGain");
         assertEquals(0.15,     p.baselineAspectHistoryWeight, 1e-15, "baselineAspectHistoryWeight");
     }

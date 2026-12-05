@@ -1,0 +1,79 @@
+# S5-B RAW — Scriptor integration live evidence
+# World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+# Server PID 511565 (RCON 25575) ; Client PID 1302066 (AWEAgent)
+# ---------------------------------------------------------------------------
+
+## 1. Registration (client startup)
+[20:55:22] [Render thread/INFO]: [UTD] Scriptor integration registered: words infuse_region,
+           tension_response, regional, region_target; source=utdmod:scriptor_spell
+
+## 2. Dictionary tokens (extracted from world/data/scriptor_dictionary.dat via nbtlib)
+  'action:utdmod:infuse_region'   -> 'osexeej'
+  'action:utdmod:tension_response'-> 'jaha'
+  'descriptor:utdmod:regional'    -> 'kux'
+  'subject:utdmod:region_target'  -> 'ourdaoqueequaothepp'
+  'other:and'                     -> 'ie'
+  'subject:self'                  -> 'eexiod'
+  spellStructure = [DESCRIPTOR, ACTION, SUBJECT]
+  -> spells used:  "osexeej eexiod" (infuse+self)
+                   "jaha eexiod" (tension_response+self)
+                   "kux osexeej eexiod" (regional+infuse+self)
+                   "osexeej ourdaoqueequaothepp" (infuse+region_target)
+
+## 3. Live casts — substrate activation (A) at chunk (189,186) [region identity=11, GROWING]
+### 3a. infuse_region  "osexeej eexiod"
+  BEFORE A=0.000002
+  AFTER  A=0.040524  -> 0.027059 -> 0.018588 -> 0.014026   (impulse, decaying)
+### 3b. tension_response  "jaha eexiod"
+  AFTER  A=0.010193  -> 0.006883 -> 0.005119 -> 0.003612
+  ratio infuse:tension_response peak = 0.040524/0.010193 = 3.98  (bounded)
+### 3c. regional descriptor (active region)  "kux osexeej eexiod"
+  BEFORE A=0.000005
+  AFTER  A=0.037244  -> 0.027030 -> 0.018571        (cast RESOLVED)
+### 3d. tension_response on a HIGHER-tension chunk vs fresh chunk (scaling)
+  (189,186) active-region chunk : peak A=0.010193
+  (185,186) fresh  chunk M=0.0736 D=0.0068 : peak A=0.001690 -> 0.001551 -> 0.001449
+  => higher local tension -> ~6x larger tension_response effect (direction confirmed)
+
+## 4. Live casts — chunk (185,186) [regionalIdentity=none, NO-REGION]
+### 4a. infuse_region control  "osexeej eexiod"
+  BEFORE A=0.000026
+  AFTER  A=0.004922   (infuse works on a stored-substrate chunk with no region)
+### 4b. regional descriptor  "kux osexeej eexiod"   -> FIZZLED
+  client chat: [21:35:06] "You try to cast this spell but stop short.
+               It seems a condition has not been met..."
+  no substrate rise (cannotCast=true because hasActiveRegion=false)
+### 4c. region_target subject  "osexeej ourdaoqueequaothepp"   -> graceful no-op
+  BEFORE A=0.000569
+  AFTER  A=0.000491   (empty target set; no effect, no crash, no error)
+
+## 5. region_target on an ACTIVE-region chunk (189,186)
+  BEFORE A=0.000000  region=11
+  AFTER  A=0.037269   (target resolved to caster chunk; spell resolved)
+
+## 6. Vocal cooldown (HOARSE) — limits rapid casting
+  client chat: [21:35:08] "The residue of your last spell still burns in your throat.
+               You must recover before speaking more spells."
+  => the chat/vocal path cannot issue two casts inside a 5-tick window; the rate-limit
+     criterion is therefore exercised via the integration command path instead (see §7).
+
+## 7. Rate-limit enforcement (integration gate) — source utdmod:justquests_reward
+  Path: /execute as AWEAgent run utdquest actuate 0.25  (player-context; submits through
+        UTDIntegrationActuation under IntegrationSourceRegistry.JUSTQUESTS_REWARD)
+  Same chunk (185,186), three back-to-back submissions:
+    submit #1: [UTD] quest reward actuation accepted at 185,186 (magnitude=0.25)
+    submit #2: [UTD] quest reward actuation rejected: RATE_LIMITED
+    submit #3: [UTD] quest reward actuation accepted at 185,186 (magnitude=0.25)
+  Server log:
+    [21:39:13] [Server thread/WARN]: [UTD] quest reward actuation rejected:
+      reason=RATE_LIMITED detail=rate limit: one event per source per chunk per 5 ticks
+
+## 8. Safety — NOT live-exercisable without a raw submit harness (source-verified)
+  - CHUNK_UNLOADED (step 19): every Scriptor word guards on world.isChunkLoaded(...) and
+    refuses to force-load; a self-cast always targets the (loaded) caster chunk.
+  - UNREGISTERED_SOURCE (step 20): UTDIntegrationActuation.preCheck first rejects any source
+    not in IntegrationSourceRegistry; no live command path accepts an arbitrary source id.
+  - Scriptor absent (step 18): exercised by S5-D config 8 (UTD without Scriptor).
+
+## 9. No rejections/faults during the Scriptor casts
+  grep -aE "Scriptor|spell" server/logs/latest.log tail -> no server-side Scriptor errors.

@@ -1,0 +1,85 @@
+# S3-I village raw evidence — generated 2026-12-05T~19:4x+03:00
+# Session run dir: 2026-12-05T15-36-33 (experiment.jsonl, live-growing ~3.3 GB)
+
+## 1. deployed artifact identity (server == client == build, unchanged)
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/server/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/client_utd/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  build/libs/utdmod-1.4.0-road-ecology.jar
+
+## 2. config gate — NONE for the village actuator
+Unlike mob_behavior (gated by mob_conditioning_enabled, default false), the "village" actuator has
+NO config switch. It is always active and is dispatched for every interpreted/loaded chunk.
+grep for "village" in MobConditioningConfig.java -> (none)
+
+## 3. BASELINE (run-long, before any fixture) — village dispatch
+village actuator_invocation total: 1142725
+outcomes: {'NO_TARGET': 1142725}      # every dispatch found no villagers in the processed chunk
+sample: {"event":"actuator_invocation","tick":5,"chunk":{"x":-30,"z":24},"actuator":"village",
+ "activation":8.4E-323,"memory":0.5692206604806623,"capacity":1.0,"readiness":0.5659663468093474,
+ "depth":0.2882628469018335,"intent":"NO_TARGET","reason":"ambient","observed_outcome":"NO_TARGET",
+ "execution_time_ns":613537}
+
+## 4. target chunk context (player chunk)
+data get entity AWEAgent Pos -> [3032.5d, 80.0d, 2984.5d]   => chunk (189,186)
+utdserver chunkinfo 189 186:
+[UTD-CHUNK] chunk=189,186 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=1.375e-16 road=0.000001
+  traversalThreshold=31.0 eligible=false regionalIdentity=10 state=GROWING localDisturbance=0.000
+[UTD-CHUNK-FIELD] A=0.000004 M=0.488141 D=0.082264 B=0.299276 S=0.037465 T=0.114364
+[UTD-CHUNK-ECO] identity=10 state=GROWING stress=0 succession=stage=HEALTHY degradation=0.0000
+  ground=0.0399 vegetation=0.9632 regeneration=1.0000 stability=0.4963
+  localUpdates=128326 regionalUpdates=64587 blocksApplied=4040
+
+## 5. FIXTURE — two villagers placed in the player chunk (189,186), tag utds3i
+summon minecraft:villager 3032.5 80.0 2984.5 {Tags:["utds3i"], ...}  -> "Summoned new Unemployed"
+summon minecraft:villager 3031.5 80.0 2983.5 {Tags:["utds3i"], ...}  -> "Summoned new Unemployed"
+fresh entity NBT (Age = breeding age = 0; Attributes carry NO Modifiers):
+{... Attributes: [{Base: 0.5d, Name: "minecraft:generic.movement_speed"}], Age: 0, Health: 20.0f,
+ Pos: [3031.5d, 80.0d, 2983.5d], Tags: ["utds3i"], VillagerData: {profession: "minecraft:none", level: 1,
+ type: "minecraft:plains"}, ...}
+
+## 6. LIVE OUTCOME — village actuator now reports SUCCESS on chunk (189,186)
+(telemetry scanned from byte offset 3343794848 = captured immediately before the summon)
+window ~2.5 min:
+  global new-line village outcomes: {'NO_TARGET': 30573, 'SUCCESS': 957}
+  chunk (189,186) outcomes:         {'NO_TARGET': 94, 'SUCCESS': 957}
+sample SUCCESS record (chunk 189,186):
+{"event":"actuator_invocation","tick":260300,"chunk":{"x":189,"z":186},"actuator":"village",
+ "activation":5.0683139919044425E-8,"memory":0.4883245239715625,"capacity":0.9999999746584307,
+ "readiness":0.6136536953912115,"depth":0.08162342256297825,"intent":"SUCCESS","reason":"ambient",
+ "observed_outcome":"SUCCESS","execution_time_ns":389002}
+NOTE: the early (189,186) NO_TARGET records precede the villager entities becoming queryable; after that
+every visit reports SUCCESS.
+
+## 7. breeding-age branch — output observed (age driven toward 0)
+data merge entity @e[tag=utds3i,limit=1,sort=nearest] {Age:6000}  -> "Modified entity data of Unemployed"
+immediate read (after ~1 cycle) -> Age = 5797        # RECOVER branch: setBreedingAge(age-200) + vanilla decay
+after 30 s                     -> Age = 0            # prosperity branch: setBreedingAge(0)
+other tagged villager          -> Age = 0
+(earlier multi-entity merge attempt failed: "Only one entity is allowed, but the provided selector
+ allows more than one" -> no change; both villagers stayed Age=0, yet SUCCESS still fired — see §8)
+
+## 8. branch attribution (by code-path elimination, over VillageActuator.actuateVillager)
+At breeding-age 0 the ONLY branch that can set changed=true is:
+  if (semantics.ecologicalStress > 0.65) { villager.getNavigation().stop(); changed = true; }
+All other change-producing branches are excluded by their guards at Age=0:
+  COLLAPSE  (collapseTendency>0.7)      -> ~0.34, false
+  RECOVER   (needs getBreedingAge()>0)  -> Age=0, no change
+  SETTLEMENT(needs getBreedingAge()>0 or settlementTendency>0.55[~0.39]) -> no
+  TRADE     (tradeTendency>0.5)         -> ~0.37, false
+  MIGRATION (migrationPressure>0.6 AND prosperityPotential<0.35[~0.53])  -> false
+  PROSPERITY(needs getBreedingAge()>0)  -> Age=0, no change
+=> the Age=0 SUCCESS is the ecological-stress navigation brake; the breeding-age regulation path is
+   additionally confirmed by the Age:6000 -> 5797 -> 0 transition in §7.
+
+## 9. decision records
+actuator_decision (village): NONE. VillageActuator only calls logActuatorDecision for COLLAPSE,
+SETTLEMENT_GROWTH and TRADE_ROUTE; the branches that fired (ecological-stress brake, RECOVER/prosperity
+breeding) do not emit a decision record. Expected, not a defect.
+
+## 10. region census side-note
+utdserver regions (with 2 villagers present in region identity=10) -> identity=10 ... animals=0
+=> the region-level "animals" counter did NOT include the summoned villagers (villagers are not counted
+   by that census field). Region state stayed GROWING, stress=0 (no region-level disturbance).
+
+## 11. cleanup
+kill @e[tag=utds3i] -> "Killed 2 entities"; follow-up execute-if-entity -> (empty)

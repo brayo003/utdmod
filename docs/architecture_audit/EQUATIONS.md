@@ -103,7 +103,7 @@ $$
 r_M(D) = \frac{r_{M0}}{1 + \gamma_{DM} \cdot D}
 $$
 
-Key defaults: g_M = `memoryFormationGain` = 0.02, θ_M = `memoryFormationThreshold` = 0.05, M_max = 2.0, r_M0 = `memoryDecayRate` = 0.001
+Key defaults: g_M = `memoryFormationGain` = 0.02, θ_M = `memoryFormationThreshold` = 0.012 (2026-12-03 correction, see PARAMETER_CATALOG.md), M_max = 2.0, r_M0 = `memoryDecayRate` = 0.0002
 
 ### 3.3 Field Depth (D)
 
@@ -124,6 +124,36 @@ $$
 $$
 
 Key defaults: D_max = 2.0, depthGrowthGain = 0.04, v3FieldDepthDecay = 0.0005
+
+#### 3.3.1 Depth formation ledger and the extent state E (2026-12-03 correction)
+
+Production D formation is an explicit **ledger** (see `FieldDerivative.computeUnified`),
+and since the 2026-12-03 correction it includes a term driven by the extent
+ledger E:
+
+$$
+L = g_{DA}\,\hat{a}_{\exp} + g_{DM}\,\hat{m} + g_{DF}\,\hat{f} + g_{DX}\,\hat{e} + g_{DO}\,\text{org}\cdot a + g_{DB}\,\hat{b}\cdot p
+$$
+
+$$
+\Delta D_{\text{form}} = L \cdot f_{\text{cap}}, \qquad \hat{e} = E \in [0,1]
+$$
+
+**E (extent)** is a sixth chunk-level state, added because none of A/M/D/B/S
+encodes *cumulative physical disturbance volume* (the rate-saturating fields
+conflate 20 % and 90 % excavation):
+
+$$
+E \leftarrow \min\!\left(1,\ E + \frac{b_{\text{step}}}{E_{\text{sat}}}\right), \qquad E_{\text{sat}} = 500 \text{ block-equivalents}
+$$
+
+E is monotone (no decay — physical removal does not heal), event-driven (1 per
+mined block, 25 per mature felled tree, 10 per young tree), local (no
+transport), and has no derivative coupling into A/M/B/S. At rest
+$D_{\text{eq}} \approx g_{DX} E / (r_D + \delta_{\text{self}}) \approx 1.25\,E$:
+a 50-block dig reaches the deepHistory authorization gate (D ≥ 0.10); a
+400-block excavation consolidates toward D ≈ 1.0. Full design:
+`analysis/SUBSTRATE_ARCHITECTURE_CORRECTION_2026-12/PHASES_3_5_DESIGN_DECISIONS.md`.
 
 ### 3.4 Baseline (B)
 

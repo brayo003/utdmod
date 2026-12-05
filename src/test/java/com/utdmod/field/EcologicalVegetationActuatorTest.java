@@ -62,7 +62,7 @@ class EcologicalVegetationActuatorTest {
     @Test
     void highStressSuppressesEstablishmentEvenOnDeepHistory() {
         VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
-            state(0.2, 0.3, 0.8, 0.9, 1.0, 0.6, 0.05, 4, false, false));
+            state(0.02, 0.3, 0.8, 0.9, 1.0, 0.6, 0.05, 4, false, false));
         assertEquals(VegetationEstablishment.Cover.NONE, decision.cover(),
             "a degrading substrate must not establish new visible cover");
     }
@@ -70,14 +70,14 @@ class EcologicalVegetationActuatorTest {
     @Test
     void barrenLocalVegetationMustRecoverFirst() {
         VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
-            state(0.2, 0.3, 0.8, 0.2, 0.1, 0.6, 0.05, 2, false, false));
+            state(0.02, 0.3, 0.8, 0.2, 0.1, 0.6, 0.05, 2, false, false));
         assertEquals(VegetationEstablishment.Cover.NONE, decision.cover());
     }
 
     @Test
     void establishedSubstrateProducesHerbaceousCover() {
         VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
-            state(0.05, 0.10, 0.30, 0.15, 0.9, 0.15, 0.0, 0, false, false));
+            state(0.02, 0.10, 0.30, 0.15, 0.9, 0.15, 0.0, 0, false, false));
         assertTrue(decision.establishes());
         assertEquals(VegetationEstablishment.Cover.SHORT_GRASS, decision.cover());
     }
@@ -85,32 +85,59 @@ class EcologicalVegetationActuatorTest {
     @Test
     void deepSubstrateWithPropagulesProducesWoodyCover() {
         VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
-            state(0.15, 0.25, 0.70, 0.15, 0.95, 0.20, 0.05, 2, false, false));
+            state(0.02, 0.25, 0.70, 0.15, 0.95, 0.20, 0.05, 2, false, false));
         assertEquals(VegetationEstablishment.Cover.OAK_SAPLING, decision.cover());
     }
 
     @Test
     void deepSubstrateWithoutPropagulesNeedsDevelopedSoilForWoodyCover() {
         VegetationEstablishment.Decision noSource = VegetationEstablishment.decide(
-            state(0.15, 0.25, 0.70, 0.15, 0.95, 0.10, 0.0, 2, false, false));
+            state(0.02, 0.25, 0.70, 0.15, 0.95, 0.10, 0.0, 2, false, false));
         assertNotEquals(VegetationEstablishment.Cover.OAK_SAPLING, noSource.cover(),
             "woody cover requires an actual propagule source or developed local soil");
 
         VegetationEstablishment.Decision developedSoil = VegetationEstablishment.decide(
-            state(0.15, 0.25, 0.70, 0.15, 0.95, 0.40, 0.0, 2, false, false));
+            state(0.02, 0.25, 0.70, 0.15, 0.95, 0.40, 0.0, 2, false, false));
         assertEquals(VegetationEstablishment.Cover.OAK_SAPLING, developedSoil.cover());
     }
 
     @Test
     void matureSubstrateProducesAncientCover() {
         VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
-            state(0.2, 0.3, 0.85, 0.1, 1.0, 0.6, 0.05, 0, true, false));
+            state(0.02, 0.3, 0.85, 0.1, 1.0, 0.6, 0.05, 0, true, false));
         assertEquals(VegetationEstablishment.Cover.MOSS_CARPET, decision.cover());
+    }
+
+    // -----------------------------------------------------------------------
+    // 2026-12-03 gate correction (D-2/D-9): authorization is D + calmness;
+    // memory is no longer an unconditional gate.
+    // -----------------------------------------------------------------------
+
+    @Test
+    void historicallyDisturbedNowCalmEstablishesDespiteLowMemory() {
+        // deepHistory 0.5 authorizes; memory 0.01 (far below the retired
+        // MIN_MEMORY 0.04) no longer blocks recovery; activation 0.01 = calm.
+        VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
+            state(0.01, 0.01, 0.50, 0.20, 0.8, 0.40, 0.0, 0, false, false));
+        assertTrue(decision.establishes(),
+            "a historically disturbed but currently calm site must be able to recover");
+        assertEquals(VegetationEstablishment.Cover.SHORT_GRASS, decision.cover());
+    }
+
+    @Test
+    void currentlyDisturbedSiteIsRejectedEvenWithDeepHistory() {
+        // activation 0.08 = a walking/mining-level current disturbance:
+        // never authorized regardless of structural history (D-9).
+        VegetationEstablishment.Decision decision = VegetationEstablishment.decide(
+            state(0.08, 0.30, 0.80, 0.20, 1.0, 0.50, 0.05, 2, false, false));
+        assertEquals(VegetationEstablishment.Cover.NONE, decision.cover(),
+            "an actively disturbed site must not establish while the disturbance continues");
+        assertFalse(decision.establishes());
     }
 
     @Test
     void decisionAndCandidatesAreDeterministic() {
-        VegetationEstablishment.State state = state(0.2, 0.3, 0.8, 0.1, 1.0, 0.5, 0.05, 2, false, false);
+        VegetationEstablishment.State state = state(0.02, 0.3, 0.8, 0.1, 1.0, 0.5, 0.05, 2, false, false);
         VegetationEstablishment.Decision first = VegetationEstablishment.decide(state);
         VegetationEstablishment.Decision second = VegetationEstablishment.decide(state);
         assertEquals(first, second, "equal inputs must produce equal decisions");

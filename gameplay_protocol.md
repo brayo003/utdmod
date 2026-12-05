@@ -8,8 +8,9 @@ the S3-B runs. The world name is a parameter (`WORLD`).
 > (`--quickPlaySingleplayer <WORLD>`). The S3-B final gate uses a *dedicated
 > server* with a repo-local client. That mode has its own launcher and a
 > resume-after-close procedure; see **§10 Dedicated-server mode** and
-> **§11 Resume / "client closed mid-run" recovery**. Read §10–§11 before any
-> experiment that must survive a client restart.
+> **§11 Resume / "client closed mid-run" recovery**. Read §10–§12 before any
+> experiment: **§12 World-spawn baseline** covers permanent day, player effects
+> and tools, and ensuring a grass/tree spawn with recorded coordinates.
 
 ## 1. Preconditions
 
@@ -315,19 +316,28 @@ python3 -c "import sys;sys.path.insert(0,'analysis/AWE_LIVE_VALIDATION/runtime')
 
 ### 10.3 Mandatory player setup (every join)
 
-Run through RCON, not by hand, so it is recorded in the server log:
+Run through RCON, not by hand, so it is recorded in the server log. Also run the
+world-spawn baseline in **§12** on a fresh world before any experiment.
 
 ```text
 time set day
 gamerule doDaylightCycle false
 effect give Dev minecraft:haste 999999 4 true
 effect give Dev minecraft:resistance 999999 2 true
+effect give Dev minecraft:regeneration 999999 1 true
+effect give Dev minecraft:saturation 999999 1 true
 give Dev minecraft:netherite_axe 1
+give Dev minecraft:netherite_pickaxe 1
+give Dev minecraft:netherite_shovel 1
+give Dev minecraft:netherite_sword 1
 give Dev minecraft:cooked_beef 16
+give Dev minecraft:torch 64
 ```
 
 Haste V is an operator convenience for cut density; it does **not** alter the
-ecology rules and must be recorded as an experimental control.
+ecology rules and must be recorded as an experimental control. Day/night is
+frozen (`doDaylightCycle false`) so lighting is constant across the run — record
+this as an experimental control too.
 
 ### 10.4 Focus the actual game window
 
@@ -401,9 +411,112 @@ process and the player session are lost. Recovery is:
 
 - [ ] server up, RCON responds, `list` shows `Dev`
 - [ ] client window focused (screenshot shows gameplay)
-- [ ] day frozen, Haste V + Resistance applied, axe + food present
+- [ ] day frozen, Haste V + Resistance applied, axe/pickaxe/shovel + food present
+- [ ] spawn biome is grass/trees (not swamp/ice) and spawn coordinates recorded (§12)
 - [ ] player at the recorded checkpoint
 - [ ] treatment and control `chunkinfo` both show a region, **distinct ids**
 - [ ] baseline census written for both chunks
 - [ ] monitor/telemetry reader started
 - [ ] only then issue `/utdharness start ...`
+
+## 12. World-spawn baseline (fresh world, before any experiment)
+
+Experiment targets must be reachable and comparable. A swamp, ice, ocean or
+desert spawn is not usable: we need **grass, trees and stone** within easy reach.
+Do this immediately after a new world loads and before any `/utdharness` command.
+Run the commands through RCON (server mode) or the §5 chat helper (singleplayer).
+
+### 12.1 Check the spawn biome
+
+Record the spawn position first — this is the coordinate everything else is
+anchored to:
+
+```text
+data get entity Dev Pos
+```
+
+If the spawn is **not** a grass/tree biome (unacceptable: any `swamp`,
+`mangrove_swamp`, `snowy_*`, `ice_spikes`, `frozen_*`, `desert`, `badlands`,
+`ocean`, `beach`), relocate to the nearest acceptable biome and re-anchor spawn:
+
+```text
+locate biome minecraft:plains
+locate biome minecraft:forest
+locate biome minecraft:savanna
+tp Dev <x> <spawnSurfaceY+1> <z>
+setworldspawn <x> <y> <z>
+```
+
+Acceptable biomes (prefer in this order): `plains` / `sunflower_plains`,
+`forest` / `birch_forest` / `flower_forest` / `dark_forest`, `meadow`,
+`savanna` / `savanna_plateau`, and non-snowy `taiga`. They must provide grass
+cover, trees and stone (surface or exposed) nearby. If `locate biome` is
+unavailable, pick a new seed that spawns in one of these and record it.
+
+**Prefer a seed whose natural spawn is already acceptable.** Relocating with
+`tp` loads and initialises the destination chunks early, so never use the
+relocation target (or any chunk it loaded) as an S2-A initialisation-test chunk
+or an S4-A dormant-evolution chunk. Record every chunk visited during relocation
+in the run log.
+
+### 12.2 Freeze the clock and equip
+
+```text
+time set day
+gamerule doDaylightCycle false
+effect give Dev minecraft:haste 999999 4 true
+effect give Dev minecraft:resistance 999999 2 true
+effect give Dev minecraft:regeneration 999999 1 true
+effect give Dev minecraft:saturation 999999 1 true
+give Dev minecraft:netherite_axe 1
+give Dev minecraft:netherite_pickaxe 1
+give Dev minecraft:netherite_shovel 1
+give Dev minecraft:netherite_sword 1
+give Dev minecraft:cooked_beef 16
+give Dev minecraft:torch 64
+```
+
+The world stays in permanent day (`doDaylightCycle false`), so light level is
+constant for every measurement and screenshots are comparable. Record this as
+an experimental control, together with the effect levels.
+
+**Do NOT freeze or override weather.** `doWeatherCycle` must stay `true` and no
+weather gamerule may be changed: S3-F drives rain/thunder from substrate stress
+and requires the live weather cycle to observe transitions and hysteresis. The
+only weather command permitted is the baseline `weather clear` inside S3-F.
+Likewise do not change any other gamerule or UTD configuration value — see
+live_campaign §3.2 and §14.
+
+### 12.3 Record and confirm
+
+After setup, write into the run record:
+
+- spawn coordinates from `data get entity Dev Pos` (exact x/y/z)
+- biome name at spawn (screenshot or `/locate` result)
+- whether spawn was relocated, and from/to which biome
+- the `setworldspawn` coordinate, if changed
+- confirmation that `doDaylightCycle` is `false` and the clock reads day
+- the list of effects and items actually granted
+
+Confirm visually with a screenshot (§10.4) showing grass/trees. If the player
+spawned in a swamp, ice, ocean or desert and was not relocated, **stop** — do not
+run experiments from an unusable spawn.
+
+### 12.4 Interference guardrails (mandatory)
+
+This setup exists to make experiments easy, not to change what is being measured.
+Do **not** let it leak into a system under test:
+
+- **Weather is off-limits.** Never set `doWeatherCycle false`, `weather clear`
+  outside S3-F, or any other weather override. S3-F needs the live cycle.
+- **No UTD configuration changes.** `mob_conditioning_enabled`,
+  `scriptor_actuation_enabled`, `scriptor_max_magnitude`, `modalEnabled`, etc.
+  are only changed by the explicit live_campaign instructions (§3.2, §14).
+- **Only the day cycle is frozen** (`doDaylightCycle false`, already canonical in
+  §10.3). Change no other gamerule unless the experiment specifies it.
+- **Do not pre-mine, pre-build or reset blocks** to "prepare" an area. Granting
+  tools is fine; world edits before the baseline census are contamination.
+- **Run S1-D's no-player baseline first** if that experiment is in scope; join
+  the player and apply this setup only afterwards.
+- Any deviation from these guardrails is a recorded experimental-control change,
+  not a convenience.

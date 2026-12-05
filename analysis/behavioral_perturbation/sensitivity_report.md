@@ -6,18 +6,18 @@ No production coefficients were changed.
 
 | Param | Scale | Notable |
 |---|---|---|
-| sBuildGain | 0.5 | s_final=0.5081345898687285, d_final=0.16835224125883957, m_final=0.2754253901872543 |
-| sBuildGain | 1.0 | s_final=0.5161375927060742, d_final=0.16835224125883957, m_final=0.2754253901872543 |
-| sBuildGain | 1.5 | s_final=0.524011124864148, d_final=0.16835224125883957, m_final=0.2754253901872543 |
+| sBuildGain | 0.5 | s_final=0.508134802855997, d_final=0.16836718676924986, m_final=0.2802019772331513 |
+| sBuildGain | 1.0 | s_final=0.5161380117926366, d_final=0.16836718676924986, m_final=0.2802019772331513 |
+| sBuildGain | 1.5 | s_final=0.5240117433281339, d_final=0.16836718676924986, m_final=0.2802019772331513 |
 | sImpulseGain | 0.5 | s_final=0.0, d_final=0.004073652800636067, m_final=0.0 |
 | sImpulseGain | 1.0 | s_final=0.0, d_final=0.0041765584162085445, m_final=0.0 |
 | sImpulseGain | 1.5 | s_final=0.0, d_final=0.0042070241256118275, m_final=0.0 |
-| memoryQualificationSeconds | 0.5 | s_final=0.5, d_final=5.437253422681553E-4, m_final=0.09527265945267635 |
-| memoryQualificationSeconds | 1.0 | s_final=0.5, d_final=5.420121279466688E-4, m_final=0.058255696676147196 |
-| memoryQualificationSeconds | 1.5 | s_final=0.5, d_final=5.401605588205708E-4, m_final=0.02029918308699745 |
-| depthLedgerActivationGain | 0.5 | s_final=0.5, d_final=0.012579254890666724, m_final=0.005576955847927811 |
-| depthLedgerActivationGain | 1.0 | s_final=0.5, d_final=0.013123178829263919, m_final=0.005583150383146809 |
-| depthLedgerActivationGain | 1.5 | s_final=0.5, d_final=0.013667024915800031, m_final=0.005589342254418543 |
+| memoryQualificationSeconds | 0.5 | s_final=0.5, d_final=5.437713321029172E-4, m_final=0.09631402921871061 |
+| memoryQualificationSeconds | 1.0 | s_final=0.5, d_final=5.420416500779613E-4, m_final=0.058898753513521675 |
+| memoryQualificationSeconds | 1.5 | s_final=0.5, d_final=5.401708101101739E-4, m_final=0.020525452458207562 |
+| depthLedgerActivationGain | 0.5 | s_final=0.5, d_final=0.01278419134559629, m_final=0.020328555554993476 |
+| depthLedgerActivationGain | 1.0 | s_final=0.5, d_final=0.013330783659143048, m_final=0.02033788665518299 |
+| depthLedgerActivationGain | 1.5 | s_final=0.5, d_final=0.013877297128844092, m_final=0.020347212798863347 |
 | sBurstGain | 0.5 | s_final=0.0, d_final=0.0041765584162085445, m_final=0.0 |
 | sBurstGain | 1.0 | s_final=0.0, d_final=0.0041765584162085445, m_final=0.0 |
 | sBurstGain | 1.5 | s_final=0.0, d_final=0.0041765584162085445, m_final=0.0 |

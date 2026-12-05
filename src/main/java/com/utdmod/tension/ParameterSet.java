@@ -177,6 +177,32 @@ public class ParameterSet {
     /** Filtered multi-aspect exposure contribution to the Depth ledger (Stage C). */
     public double depthLedgerAspectGain = 0.00008;
     /**
+     * Extent-ledger contribution to Depth (D-4 fix, 2026-12-03; nonlinear recalibration 2026-12-04).
+     * D_eq ≈ extentGain * E / (v3FieldDepthDecay + depthSelfDamping)
+     * = 1.5E-4 * E / 1.2E-4 ≈ 1.25·E  (approach timescale ~1.7 in-game days).
+     * E=0.1 (950 blocks) → D_eq≈0.125 (above deepHistory authorization gate 0.10).
+     * Evidence: analysis/NONLINEAR_EXTENT_LEDGER_2026-12/E_DESIGN_SPECIFICATION.md
+     */
+    public double depthLedgerExtentGain = 1.5e-4;
+    /**
+     * Characteristic scale K for the nonlinear (saturating exponential) extent ledger.
+     * E_new = 1 - (1 - E_old) * exp(-deltaX / K).
+     * Equivalent cumulative form: E = 1 - exp(-X / K).
+     *
+     * K = 10000 block-equivalents means:
+     *   100 blocks  → E ≈ 0.010 (small session)
+     *   500 blocks  → E ≈ 0.049 (sustained shift)
+     *   1000 blocks → E ≈ 0.095 (substantial session)
+     *   5000 blocks → E ≈ 0.394 (extensive excavation)
+     *  10000 blocks → E ≈ 0.632 (characteristic scale)
+     *  20000 blocks → E ≈ 0.865 (very large excavation)
+     *  40000 blocks → E ≈ 0.982 (near-total chunk excavation)
+     *
+     * Replaces the previous linear extentSaturationBlocks=500 model.
+     * Evidence: analysis/NONLINEAR_EXTENT_LEDGER_2026-12/E_DESIGN_SPECIFICATION.md
+     */
+    public double extentK = 10000.0;
+    /**
      * Bounded A susceptibility boost from mean aspect exposure.
      * Kept small so idle/zero-aspect fixtures remain unchanged at exposure=0.
      */
@@ -236,7 +262,11 @@ public class ParameterSet {
         this.memoryMaximum = 2.0;
         this.depthMaximum  = 2.0;
         this.depthCapacityFromMemory = 1.0;
-        this.memoryFormationThreshold = 0.02;  // lowered from 0.05: 0.5 bps stone now forms memory
+        this.memoryFormationThreshold = 0.012;  // 2026-12-03 substrate correction (D-1): campaign peak A 0.0194
+        // left no margin at 0.02 under sparse stationary mining; 0.012 gives 62% headroom and
+        // lets deliberate sparse stationary mining qualify. Negative controls (isolated
+        // blocks, zero input) never form at 0.012. Evidence:
+        // analysis/SUBSTRATE_ARCHITECTURE_CORRECTION_2026-12/PHASE2_MEMORY_FORMATION_AND_DECAY.md
         this.memoryDiffusionGain = 0.002;
         this.memoryDepthRetentionGain = 0.8;
         this.memoryDecayRate = 0.0002;  // tuned: 5x slower than original 0.001; memory half-life ~12 min at rest
@@ -410,6 +440,8 @@ public class ParameterSet {
         copy.depthLedgerOrganizationGain = this.depthLedgerOrganizationGain;
         copy.depthLedgerBaselineGain = this.depthLedgerBaselineGain;
         copy.depthLedgerAspectGain = this.depthLedgerAspectGain;
+        copy.depthLedgerExtentGain = this.depthLedgerExtentGain;
+        copy.extentK = this.extentK;
         copy.aspectSusceptibilityGain = this.aspectSusceptibilityGain;
         copy.baselineAspectHistoryWeight = this.baselineAspectHistoryWeight;
         copy.baselineLocalDriveGain = this.baselineLocalDriveGain;

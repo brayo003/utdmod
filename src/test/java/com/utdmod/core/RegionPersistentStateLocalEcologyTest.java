@@ -23,8 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class RegionPersistentStateLocalEcologyTest {
 
     @Test
-    void schemaRemainsTwoBecauseLocalUnitsAreAdditive() {
-        assertEquals(2, RegionPersistentState.SCHEMA_VERSION);
+    void schemaIsThreeBecauseTheBusIsAdditive() {
+        assertEquals(3, RegionPersistentState.SCHEMA_VERSION);
     }
 
     @Test

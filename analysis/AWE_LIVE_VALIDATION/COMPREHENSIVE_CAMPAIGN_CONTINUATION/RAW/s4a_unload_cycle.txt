@@ -1,0 +1,24 @@
+== PRE ==
+loaded(-19,19)= True
+[UTD-CHUNK] chunk=-19,19 exposure=10.304 axisX=3.785 axisZ=8.241 corridor=0.000e+00 road=0.000030 traversalThreshold=31.0 eligible=false regionalIdentity=2 state=DORMANT localDisturbance=10.304[UTD-CHUNK-FIELD] A=0.000197 M=0.276168 D=0.008122 B=0.176436 S=0.500000 T=0.065637[UTD-CHUNK-COUPLING] GM=0.629680 GD=0.650186 GS=0.442676 litter=0.389182 soil=0.990427 tree=0.012014 shrub=0.012590 habitat=0.160781[UTD-CHUNK-SPATIAL] 0=NATURAL:8.223/0.000:0 1=NATURAL:0.000/0.000:0 2=NATURAL:0.000/0.000:0 3=NATURAL:0.000/0.000:0 4=NATURAL:2.081/0.000:0 5=NATURAL:0.000/0.000:0 6=NATURAL:0.000/0.000:0 7=NATURAL:0.000/0.000:0 8=NATURAL:0.000/0.000:0 9=NATURAL:0.000/0.000:0 10=NATURAL:0.000/0.000:0 11=NATURAL:0.000/0.000:0 12=NATURAL:0.000/0.000:0 13=NATURAL:0.000/0.000:0 14=NATURAL:0.000/0.000:0 15=NATURAL:0.000/0.000:0[UTD-CHUNK-ECO] identity=2 state=DORMANT stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.1815 vegetation=0.8358 regeneration=1.0000 stability=0.4850 localUpdates=13927 regionalUpdates=6976 blocksApplied=553 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000
+== TP AWAY ==
+Teleported AWEAgent to 6000.500000, 100.000000, -5999.500000
+loaded(-19,19) away= True  (expect False)
+[UTD-REGION] ephemeralId=1 identity=1 world=minecraft:overworld chunks=5 age=29717 maturity=0.3461 state=DORMANT trees=5 mined=100 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] ephemeralId=2 identity=2 world=minecraft:overworld chunks=5 age=412 maturity=0.1045 state=DORMANT trees=0 mined=72 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=2
+== TP BACK ==
+Teleported AWEAgent to -302.500000, 72.000000, 305.500000
+loaded(-19,19) back= True  (expect True)
+AWEAgent has the following entity data: [-302.5d, 67.0d, 305.5d]
+[UTD-CHUNK] chunk=-19,19 exposure=10.304 axisX=3.785 axisZ=8.241 corridor=4.854e-10 road=0.000102 traversalThreshold=31.0 eligible=false regionalIdentity=2 state=DORMANT localDisturbance=10.304[UTD-CHUNK-FIELD] A=0.000679 M=0.286071 D=0.008322 B=0.181575 S=0.500000 T=0.067684[UTD-CHUNK-COUPLING] GM=0.628516 GD=0.638888 GS=0.437482 litter=0.398703 soil=0.973236 tree=0.011778 shrub=0.012354 habitat=0.158287[UTD-CHUNK-SPATIAL] 0=NATURAL:8.223/0.000:0 1=NATURAL:0.000/0.000:0 2=NATURAL:0.000/0.000:0 3=NATURAL:0.000/0.000:0 4=NATURAL:2.081/0.000:0 5=NATURAL:0.000/0.000:0 6=NATURAL:0.000/0.000:0 7=NATURAL:0.000/0.000:0 8=NATURAL:0.000/0.000:0 9=NATURAL:0.000/0.000:0 10=NATURAL:0.000/0.000:0 11=NATURAL:0.000/0.000:0 12=NATURAL:0.000/0.000:0 13=NATURAL:0.000/0.000:0 14=NATURAL:0.000/0.000:0 15=NATURAL:0.000/0.000:0[UTD-CHUNK-ECO] identity=2 state=DORMANT stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.1507 vegetation=0.8840 regeneration=1.0000 stability=0.4984 localUpdates=14179 regionalUpdates=7102 blocksApplied=557 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000
+tp to far A (6000,-6000)
+Teleported AWEAgent to 6000.500000, 100.000000, -5999.500000
+  loaded(6000,-6000)= True (expect True)
+  loaded(-19,19)= True
+now tp to far B (6000,6000) to drop far A
+Teleported AWEAgent to 6000.500000, 100.000000, 6000.500000
+  loaded(6000,-6000)= False (expect False if unloading works)
+  loaded(6000,6000)= True (expect True)
+  loaded(-19,19)= True (spawn-retention probe)
+return to base
+Teleported AWEAgent to -302.500000, 72.000000, 305.500000
+  loaded(-19,19)= True

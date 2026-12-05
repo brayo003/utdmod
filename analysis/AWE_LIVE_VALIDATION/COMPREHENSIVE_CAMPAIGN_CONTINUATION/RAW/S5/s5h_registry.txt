@@ -1,0 +1,33 @@
+# S5-H RAW — SubstrateSourceRegistry / integration-gate enforcement
+# World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+# Server PID 511565 (RCON 25575)
+# ---------------------------------------------------------------------------
+
+## Rate-limit window is enforced at the integration gate (5 ticks)
+# Source: utdmod:justquests_reward, same chunk (185,186), three back-to-back submissions.
+Path: /execute as AWEAgent run utdquest actuate 0.25
+  submit #1 -> [UTD] quest reward actuation accepted at 185,186 (magnitude=0.25)
+  submit #2 -> [UTD] quest reward actuation rejected: RATE_LIMITED
+  submit #3 -> [UTD] quest reward actuation accepted at 185,186 (magnitude=0.25)
+
+Server log (authoritative):
+  [21:39:13] [Server thread/WARN]: [UTD] quest reward actuation rejected:
+    reason=RATE_LIMITED detail=rate limit: one event per source per chunk per 5 ticks
+
+## Rejection reason plumbing (source)
+UTDJustQuestsActuationCommand.actuate() logs reason + detail and returns result code 0 on
+rejection (never claims success). UTDIntegrationActuation.preCheck() order:
+  1. IntegrationSourceRegistry.isRegistered(sourceId)  -> UNREGISTERED_SOURCE
+  2. world != null                                     -> NO_WORLD
+  3. server.isOnThread()                               -> OFF_THREAD
+  4. chunk != null                                     -> NO_CHUNK
+  5. world.isChunkLoaded(chunk)                        -> CHUNK_UNLOADED
+  6. LIMITER.allow(source, dim, x, z, gameTime)        -> RATE_LIMITED   (interval=5 ticks)
+
+## Unregistered-source branch (source-verified; no live raw-submit path)
+A source id that is not in IntegrationSourceRegistry is rejected first with UNREGISTERED_SOURCE.
+No live command path accepts an arbitrary source id (both integration callers use the fixed ids
+utdmod:scriptor_spell and utdmod:justquests_reward), so step 1-2 of S5-H is source-verified and
+unit-covered only. Dual-registry note: IntegrationSourceRegistry.register() mirrors each id into
+the public SubstrateSourceRegistry; SubstrateEventSink.apply() additionally enforces
+SubstrateSourceRegistry.tryAccept(source, x, z, tick) before applying.

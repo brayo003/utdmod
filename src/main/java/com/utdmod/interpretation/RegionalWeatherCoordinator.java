@@ -18,6 +18,13 @@ import java.util.Map;
  * ecological condition and must not be read as stressed, so no transition is imposed
  * while evidence is insufficient. Transitions use hysteresis so that a state sitting
  * on a threshold cannot oscillate.
+ *
+ * <h2>Testability boundary</h2>
+ * The production actuation and transition-logging path is split into
+ * {@link #applyDecision(WeatherDecision, WeatherState, WeatherEventSink)} which
+ * accepts narrow interfaces. {@link #applyWorldWeather} wires real {@link ServerWorld}
+ * adapters; tests supply deterministic fakes. The same state machine code runs in both
+ * paths — no duplicate implementation.
  */
 public final class RegionalWeatherCoordinator {
   private RegionalWeatherCoordinator() {}
@@ -41,6 +48,113 @@ public final class RegionalWeatherCoordinator {
 
   /** World weather action chosen for the current aggregate. */
   enum WeatherDecision { NONE, RAIN, THUNDER, CLEAR }
+
+  // ---------------------------------------------------------------------------
+  // Testability interfaces
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Read-only view of the world's current weather state.
+   * Production adapter wraps {@link ServerWorld}; tests supply a mutable fake.
+   */
+  interface WeatherState {
+    boolean isRaining();
+    boolean isThundering();
+    long getTime();
+  }
+
+  /**
+   * Sink for weather actuation and transition logging.
+   * Production adapter drives {@link ServerWorldProperties} and {@link ExperimentLogger};
+   * tests capture events into a list for assertion.
+   */
+  interface WeatherEventSink {
+    void setRaining(boolean raining);
+    void setThundering(boolean thundering);
+    /** Called with "START_RAIN" or "STOP_RAIN" on an actual state transition. */
+    void logTransition(long tick, String event);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Actuation + transition-logging state machine (the testable core)
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Applies a weather decision to the given weather state, emitting actuation and
+   * transition events through the sink. This method contains the entire state machine
+   * body and is exercised identically by production (via real ServerWorld adapters) and
+   * by unit tests (via fakes). There is exactly one implementation.
+   *
+   * <p>Transitions are detected from the <em>observed</em> weather state: the raining
+   * flag is read before actuation and again after. START_RAIN is logged only when the
+   * world actually flipped from not-raining to raining in this tick; STOP_RAIN only when
+   * it flipped from raining to not-raining. This makes repeated assertions (already
+   * raining + RAIN decision, or already clear + CLEAR decision) indistinguishable from
+   * no-ops, and makes startup on an already-raining world emit nothing — as required by
+   * the Milestone 3 specification (AC-7: "0 START_RAIN logs if already raining at start
+   * of sequence").
+   *
+   * <p>Contract:
+   * <ul>
+   *   <li>THUNDER: sets thundering=true and raining=true if not already set.</li>
+   *   <li>RAIN: clears thundering if present, sets raining=true if not already set.</li>
+   *   <li>CLEAR: clears thundering and raining if present.</li>
+   *   <li>NONE: no actuation, no logging.</li>
+   * </ul>
+   *
+   * @param decision the decision produced by {@link #decide}
+   * @param state    the current weather state (read before and after actuation)
+   * @param sink     receives actuation calls and transition log events
+   */
+  static void applyDecision(WeatherDecision decision, WeatherState state, WeatherEventSink sink) {
+    if (decision == WeatherDecision.NONE) {
+      return; // No recorded evidence: never actuate, never log.
+    }
+
+    boolean rainingBefore = state.isRaining();
+
+    // Actuate
+    switch (decision) {
+      case THUNDER -> {
+        if (!state.isThundering()) {
+          sink.setThundering(true);
+        }
+        if (!state.isRaining()) {
+          sink.setRaining(true);
+        }
+      }
+      case RAIN -> {
+        if (state.isThundering()) {
+          sink.setThundering(false);
+        }
+        if (!state.isRaining()) {
+          sink.setRaining(true);
+        }
+      }
+      case CLEAR -> {
+        if (state.isThundering()) {
+          sink.setThundering(false);
+        }
+        if (state.isRaining()) {
+          sink.setRaining(false);
+        }
+      }
+      default -> { }
+    }
+
+    // Transition-aware logging: emit only when the observed world state actually flipped.
+    boolean rainingAfter = state.isRaining();
+
+    if (!rainingBefore && rainingAfter) {
+      sink.logTransition(state.getTime(), "START_RAIN");
+    } else if (rainingBefore && !rainingAfter) {
+      sink.logTransition(state.getTime(), "STOP_RAIN");
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pure decision function
+  // ---------------------------------------------------------------------------
 
   /**
    * Pure weather decision from aggregated observables and the current weather flags.
@@ -69,6 +183,10 @@ public final class RegionalWeatherCoordinator {
 
     return WeatherDecision.CLEAR;
   }
+
+  // ---------------------------------------------------------------------------
+  // Production entry point
+  // ---------------------------------------------------------------------------
 
   public static void applyWorldWeather(ServerWorld world, Map<ChunkPos, ChunkInterpretation> interpretations) {
     if (interpretations.isEmpty()) {
@@ -102,50 +220,39 @@ public final class RegionalWeatherCoordinator {
 
     WeatherDecision decision = decide(meanStress, meanStability, meanActivation, meanTransport,
         meanEvidence, world.isRaining(), world.isThundering());
-    if (decision == WeatherDecision.NONE) {
-      return;
-    }
+
+    // Wire real ServerWorld to the testability interfaces and delegate.
+    WeatherState state = new WeatherState() {
+      @Override public boolean isRaining()    { return world.isRaining(); }
+      @Override public boolean isThundering() { return world.isThundering(); }
+      @Override public long    getTime()      { return world.getTime(); }
+    };
 
     WorldProperties properties = world.getLevelProperties();
     if (!(properties instanceof ServerWorldProperties serverProperties)) {
+      // Cannot actuate; nothing to log (no transition can occur).
       return;
     }
 
-    switch (decision) {
-      case THUNDER -> {
-        if (!world.isThundering()) {
-          serverProperties.setThundering(true);
-        }
-        if (!world.isRaining()) {
-          serverProperties.setRaining(true);
-        }
-        ExperimentLogger.logGlobalDecision(world.getTime(), world, "weather_regional",
-            "START_THUNDER", "aggregated ecological stress + transport",
-            "setThundering(true);setRaining(true)", ActuatorOutcome.SUCCESS);
+    final WeatherDecision decisionForLog = decision;
+    WeatherEventSink sink = new WeatherEventSink() {
+      @Override public void setRaining(boolean r)    { serverProperties.setRaining(r); }
+      @Override public void setThundering(boolean t) { serverProperties.setThundering(t); }
+      @Override public void logTransition(long tick, String event) {
+        boolean viaThunder = decisionForLog == WeatherDecision.THUNDER;
+        String reason = "START_RAIN".equals(event)
+            ? (viaThunder
+                ? "extreme aggregated stress with activation/transport support (thunder)"
+                : "aggregated stress with moderate stability")
+            : "aggregated stability above threshold";
+        String effect = "START_RAIN".equals(event)
+            ? (viaThunder ? "setRaining(true);setThundering(true)" : "setRaining(true)")
+            : "setRaining(false);setThundering(false)";
+        ExperimentLogger.logGlobalDecision(tick, world, "weather_regional",
+            event, reason, effect, ActuatorOutcome.SUCCESS);
       }
-      case RAIN -> {
-        if (world.isThundering()) {
-          serverProperties.setThundering(false);
-        }
-        if (!world.isRaining()) {
-          serverProperties.setRaining(true);
-        }
-        ExperimentLogger.logGlobalDecision(world.getTime(), world, "weather_regional",
-            "START_RAIN", "aggregated stress with moderate stability",
-            "setRaining(true)", ActuatorOutcome.SUCCESS);
-      }
-      case CLEAR -> {
-        if (world.isThundering()) {
-          serverProperties.setThundering(false);
-        }
-        if (world.isRaining()) {
-          serverProperties.setRaining(false);
-          ExperimentLogger.logGlobalDecision(world.getTime(), world, "weather_regional",
-              "STOP_RAIN", "aggregated stability above threshold",
-              "setRaining(false);setThundering(false)", ActuatorOutcome.SUCCESS);
-        }
-      }
-      default -> { }
-    }
+    };
+
+    applyDecision(decision, state, sink);
   }
 }

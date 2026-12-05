@@ -64,6 +64,9 @@ public final class ChunkTensionManager {
         data.setRecentMiningRate(pos, currentRate + 1.0);
         // Inject as substrate impulse — consumed by integrateAllSubstrateStates
         data.addInstantaneousImpulse(pos, applied);
+        // Physical extent: one removed block (D-4 fix). The A impulse carries rate
+        // information; E carries volume. Different channels, no double counting.
+        data.addPhysicalExtent(pos, 1.0);
         if (com.utdmod.UTDMod.LOGGER.isDebugEnabled()) {
             com.utdmod.UTDMod.LOGGER.debug("Mining {} +{} impulse @ {},{}", blockId, applied, pos.x, pos.z);
         }
@@ -101,6 +104,10 @@ public final class ChunkTensionManager {
         double baseAmount = matureTree ? 0.025 : 0.015;
         ChunkTensionData data = ChunkTensionData.getServerState(world);
         data.addInstantaneousImpulse(pos, baseAmount);
+        // Physical extent: a felled tree is 25 (mature) / 10 (young) block-removal
+        // equivalents (D-4 fix), recorded on the tree's chunk only (no neighbour
+        // spread: extent is local physical fact).
+        data.addPhysicalExtent(pos, matureTree ? 25.0 : 10.0);
         // Spread weaker impulse to cardinal neighbors
         int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
         for (int[] d : dirs) {

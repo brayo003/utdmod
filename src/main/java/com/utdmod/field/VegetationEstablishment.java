@@ -64,9 +64,25 @@ public final class VegetationEstablishment {
 
     /** A substrate with less interpreted history than this is not authorised to act. */
     public static final double MIN_DEEP_HISTORY = 0.10;
+    /**
+     * Retired 2026-12-03 (D-2 fix): memory is no longer an authorization gate. The
+     * intermediate trace M decays before D, so keying recovery on M made recovery
+     * structurally impossible. M now contributes via the establishment score
+     * (weight 0.20) and the woody composition gate ({@link #WOODY_MEMORY}).
+     * Constant retained for documentation of the pre-correction value.
+     */
     public static final double MIN_MEMORY = 0.04;
     /** Above this interpreted stress the site is degrading, not establishing. */
     public static final double MAX_STRESS = 0.65;
+    /**
+     * Recent-calmness gate (D-9 fix, 2026-12-03): interpreted activation
+     * (A/(1+A)) must be at or below this for a chunk to be authorized. Measured
+     * (exp2_5): a walking player holds normalized activation ~0.07-0.08; sparse
+     * stationary mining peaks ~0.043; a chunk minutes after the last event sits
+     * below 0.01. 0.03 therefore rejects currently-disturbed sites while
+     * admitting historically-disturbed, now-calm ones.
+     */
+    public static final double CALM_ACTIVATION_MAX = 0.03;
     /** Below this local vegetation condition the unit is barren and must recover first. */
     public static final double MIN_VEGETATION_CONDITION = 0.35;
     /** Minimum continuous establishment score that produces any cover at all. */
@@ -120,11 +136,19 @@ public final class VegetationEstablishment {
     // Decision.
     // ---------------------------------------------------------------------------------------------
 
-    /** Cheap authorisation gate used by the actuator before any local-state or world access. */
-    public static boolean isSubstrateAuthorised(double deepHistory, double memory, double stress) {
-        return finite(deepHistory) && finite(memory) && finite(stress)
+    /**
+     * Cheap authorisation gate used by the actuator before any local-state or world access.
+     *
+     * <p>Corrected semantics (2026-12-03, D-2/D-9 fix): structural history (D via
+     * {@code deepHistory}) authorizes; recent calmness (interpreted
+     * {@code activation} ≤ {@link #CALM_ACTIVATION_MAX}) is a hard gate; stress
+     * stays bounded. Memory no longer gates — it is an intermediate trace that
+     * legitimately expires while the structural record (and physical extent) persists.
+     */
+    public static boolean isSubstrateAuthorised(double deepHistory, double activation, double stress) {
+        return finite(deepHistory) && finite(activation) && finite(stress)
             && deepHistory >= MIN_DEEP_HISTORY
-            && memory >= MIN_MEMORY
+            && activation <= CALM_ACTIVATION_MAX
             && stress <= MAX_STRESS;
     }
 
@@ -160,10 +184,10 @@ public final class VegetationEstablishment {
         if (state == null) {
             return new Decision(Cover.NONE, 0.0, "no interpreted state");
         }
-        if (!isSubstrateAuthorised(state.deepHistory(), state.memory(), state.ecologicalStress())) {
+        if (!isSubstrateAuthorised(state.deepHistory(), state.activation(), state.ecologicalStress())) {
             return new Decision(Cover.NONE, 0.0,
                 "substrate not authorised: deepHistory=" + fmt(state.deepHistory())
-                    + " memory=" + fmt(state.memory()) + " stress=" + fmt(state.ecologicalStress()));
+                    + " activation=" + fmt(state.activation()) + " stress=" + fmt(state.ecologicalStress()));
         }
         if (!finite(state.vegetationCondition())
             || state.vegetationCondition() < MIN_VEGETATION_CONDITION) {

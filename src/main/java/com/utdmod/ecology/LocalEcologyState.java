@@ -201,6 +201,9 @@ public final class LocalEcologyState {
         copy.succession.setEcologicalStability(this.succession.ecologicalStability());
         copy.succession.setSoilMaturity(this.succession.soilMaturity());
         copy.succession.setLastSuccessionUpdate(this.succession.lastSuccessionUpdate());
+        // SuccessionState is the canonical model for this field (it drives recovery qualification
+        // and is serialized as "lastDisturbance"); a copy must never silently drop it.
+        copy.succession.setLastDisturbanceTick(this.succession.lastDisturbanceTick());
         copy.environment.apply(this.environment);
         copy.localDisturbance = this.localDisturbance;
         copy.freshDisturbance = this.freshDisturbance;
@@ -262,6 +265,8 @@ public final class LocalEcologyState {
             state.succession.setEcologicalStability(loaded.ecologicalStability());
             state.succession.setSoilMaturity(loaded.soilMaturity());
             state.succession.setLastSuccessionUpdate(loaded.lastSuccessionUpdate());
+            // Symmetric with copy(): the canonical SuccessionState field survives the round trip.
+            state.succession.setLastDisturbanceTick(loaded.lastDisturbanceTick());
         }
         if (nbt.contains(KEY_DISTURBANCE)) {
             state.localDisturbance = DisturbanceInterpreter.clamp(

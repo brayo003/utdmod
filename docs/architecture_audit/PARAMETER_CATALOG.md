@@ -56,9 +56,9 @@ Activation hard clamp: v2ClampMax = 4.0 (applies to all four state variables)
 | Symbol | Field | Default | Description |
 |---|---|---|---|
 | g_M | `memoryFormationGain` | 0.02 | Memory formation gain |
-| θ_M | `memoryFormationThreshold` | 0.05 | Activation threshold for memory formation |
+| θ_M | `memoryFormationThreshold` | 0.012 | Activation threshold for memory formation. 0.05 → 0.02 (2026-10) → **0.012 (2026-12-03, D-1 fix)**: campaign peak A 0.0194 left no margin at 0.02; negative controls (isolated events, zero input) never form at 0.012. See `analysis/SUBSTRATE_ARCHITECTURE_CORRECTION_2026-12/` |
 | M_max | `memoryMaximum` | 2.0 | Logistic ceiling for memory |
-| r_M0 | `memoryDecayRate` | 0.001 | Base memory decay rate |
+| r_M0 | `memoryDecayRate` | 0.0002 | Base memory decay rate (measured half-life 8–17 min at rest, extended to days by D-retention) |
 | γ_DM | `memoryDepthRetentionGain` | 0.8 | Depth-based retention gain (slows decay, boosts formation) |
 | g_Mdiff | `memoryDiffusionGain` | 0.002 | Spatial diffusion of memory |
 | *(deprecated)* | `v2MemoryGain` | 0.02 | Legacy lab parameter — superseded by memoryFormationGain |
@@ -73,7 +73,10 @@ Activation hard clamp: v2ClampMax = 4.0 (applies to all four state variables)
 | g_D3 | `v3FieldDepthGain` | 0.005 | Depth growth gain (multiplied by organization and growthFactor) |
 | g_DG | `depthGrowthGain` | 0.04 | Additional depth growth gain (added to v3FieldDepthGain) |
 | g_DE | `depthErosionGain` | 0.03 | Depth erosion gain |
-| r_D | `v3FieldDepthDecay` | 0.0005 | Linear depth decay |
+| r_D | `v3FieldDepthDecay` | 0.00002 | Linear depth decay (production 2.0E-5; the 0.0005 entry predates the 5× slowing) |
+| δ_self | `depthSelfDamping` | 0.0001 | Depth self-damping (dominant D decay term) |
+| g_DX | `depthLedgerExtentGain` | 0.00015 | Extent-ledger contribution to Depth formation (D-4 fix, 2026-12-03). D_eq ≈ 1.25·E at rest |
+| E_sat | `extentSaturationBlocks` | 500 | Block-removal equivalents that saturate the extent ledger E at 1.0 |
 | D_max | `depthMaximum` | 2.0 | Base carrying capacity for depth |
 | δ_D | `depthCapacityFromMemory` | 1.0 | Memory-to-depth capacity expansion (dynamicDmax = D_max + δ_D·M/(1+M)) |
 | g_Ddiff | `v3FieldDepthDiffusionGain` | 0.0002 | Spatial diffusion of depth |

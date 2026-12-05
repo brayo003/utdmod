@@ -22,8 +22,8 @@ import com.utdmod.ecology.SuccessionModel.Stage;
 class RegionPersistentStateSuccessionTest {
 
     @Test
-    void schemaVersionIsTwo() {
-        assertEquals(2, RegionPersistentState.SCHEMA_VERSION);
+    void schemaVersionIsThree() {
+        assertEquals(3, RegionPersistentState.SCHEMA_VERSION);
     }
 
     @Test

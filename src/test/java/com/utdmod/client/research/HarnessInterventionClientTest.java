@@ -112,9 +112,14 @@ class HarnessInterventionClientTest {
 
     startMining();
 
-    assertEquals(1, reports.size());
-    assertEquals(HarnessInterventionState.ACKNOWLEDGED, reports.get(0).state());
-    assertEquals(INTERVENTION, reports.get(0).interventionId());
+    // Two reports: ACKNOWLEDGED first, then RUNNING after mineBlocks succeeds
+    assertEquals(2, reports.size(), "ACKNOWLEDGED then RUNNING must both be reported");
+    assertEquals(HarnessInterventionState.ACKNOWLEDGED, reports.get(0).state(),
+        "first report must be ACKNOWLEDGED");
+    assertEquals(HarnessInterventionState.RUNNING, reports.get(1).state(),
+        "second report must be RUNNING");
+    assertEquals(INTERVENTION, reports.get(0).interventionId(),
+        "the ACKNOWLEDGED report must carry the intervention id");
     assertEquals(1, executor.mineRequests);
     assertEquals(INTERVENTION, client.activeInterventionId(),
         "a successful start remains active for the tick loop to report RUNNING");

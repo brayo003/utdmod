@@ -3,6 +3,7 @@ package com.utdmod.ecology;
 import com.utdmod.experiment.WorldMutationAudit;
 import com.utdmod.core.Region;
 import com.utdmod.core.RegionManager;
+import com.utdmod.core.RegionPersistentState;
 import com.utdmod.core.RegionState;
 import com.utdmod.core.TensionServerTick;
 import com.utdmod.core.TerrainMutationSafety;
@@ -23,9 +24,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.BlockState;
 import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
@@ -36,7 +39,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -186,6 +188,13 @@ public final class RegionEcologyManager {
     private static final Map<LocalKey, LocalEcologyState> localEcologyByChunk = new HashMap<>();
     /** Last tick each local unit's chunk was owned by a live region; drives bounded retention. */
     private static final Map<LocalKey, Long> localLastSeenTick = new HashMap<>();
+    /**
+     * Fallback bus used only when the server exposes no durable regional store (reference/headless
+     * harnesses). It keeps the same dimension-aware, bounded semantics as the production bus but is
+     * process-local. The production path always uses the bus embedded in
+     * {@link com.utdmod.core.RegionPersistentState}.
+     */
+    private static final DisturbanceBus fallbackBus = new DisturbanceBus();
     /**
      * AWE-6 duplicate-catch-up guard. A single chunk may be reached by only one region step, but
      * the guard makes the bound explicit: at most one dormant catch-up invocation per local unit
@@ -373,6 +382,7 @@ public final class RegionEcologyManager {
         localEcologyByChunk.clear();
         localLastSeenTick.clear();
         lastCatchUpTickByChunk.clear();
+        fallbackBus.copyFrom(new DisturbanceBus());
         lastBreakdownByRegion.clear();
         lastDisturbanceByRegion.clear();
         lastDominantByRegion.clear();
@@ -568,55 +578,98 @@ public final class RegionEcologyManager {
 
     public static void recordMiningHistory(ServerWorld world, BlockPos pos, boolean treeCut) {
         recordHistory(world, pos,
-            treeCut ? DisturbanceInterpreter.EventType.FORESTRY : DisturbanceInterpreter.EventType.MINING,
-            treeCut ? RegionHistory::recordTreeCut : RegionHistory::recordBlocksMined);
+            treeCut ? DisturbanceInterpreter.EventType.FORESTRY : DisturbanceInterpreter.EventType.MINING);
     }
 
     /** Counts a player-caused passive-animal death exactly once per {@code AFTER_DEATH} event. */
     public static void recordAnimalKilled(ServerWorld world, BlockPos pos) {
-        recordHistory(world, pos, DisturbanceInterpreter.EventType.HUNTING,
-            RegionHistory::recordAnimalKilled);
+        recordHistory(world, pos, DisturbanceInterpreter.EventType.HUNTING);
     }
 
     /** Counts a mature vanilla crop broken by a player as one harvest. */
     public static void recordCropHarvested(ServerWorld world, BlockPos pos) {
-        recordHistory(world, pos, DisturbanceInterpreter.EventType.FARMING,
-            RegionHistory::recordCropHarvested);
+        recordHistory(world, pos, DisturbanceInterpreter.EventType.FARMING);
     }
 
     /** Counts a fire block confirmed to have been created by a player interaction. */
     public static void recordFireStarted(ServerWorld world, BlockPos pos) {
-        recordHistory(world, pos, DisturbanceInterpreter.EventType.FIRE,
-            RegionHistory::recordFireStarted);
+        recordHistory(world, pos, DisturbanceInterpreter.EventType.FIRE);
     }
 
     /** Counts a block placement confirmed to have changed the world on the following tick. */
     public static void recordStructureBuilt(ServerWorld world, BlockPos pos) {
-        recordHistory(world, pos, DisturbanceInterpreter.EventType.CONSTRUCTION,
-            RegionHistory::recordStructureBuilt);
+        recordHistory(world, pos, DisturbanceInterpreter.EventType.CONSTRUCTION);
+    }
+
+    /** Resolve the durable bus for {@code world}, or the process-local fallback. */
+    static DisturbanceBus busFor(ServerWorld world) {
+        RegionPersistentState state = stateFor(world == null ? null : world.getServer());
+        return state == null ? fallbackBus : state.bus();
+    }
+
+    /** Mark the durable compound dirty after a bus mutation. */
+    private static void markBusMutated(ServerWorld world) {
+        RegionPersistentState state = stateFor(world == null ? null : world.getServer());
+        if (state != null) {
+            state.markMutated();
+        }
+    }
+
+    private static RegionPersistentState stateFor(MinecraftServer server) {
+        if (server == null) {
+            return null;
+        }
+        try {
+            return RegionPersistentState.getServerState(server);
+        } catch (Throwable ignored) {
+            // Reference/headless adapters may not expose a durable persistent-state manager.
+            return null;
+        }
+    }
+
+    private static ServerWorld worldForKey(MinecraftServer server, DisturbanceBus.Key key) {
+        if (server == null || key == null) {
+            return null;
+        }
+        Identifier id = Identifier.tryParse(key.world());
+        if (id == null) {
+            return null;
+        }
+        return server.getWorld(RegistryKey.of(RegistryKeys.WORLD, id));
     }
 
     /**
-     * Record one disturbance event against its region's history <em>and</em> against the local
-     * chunk it actually occurred in. The regional counter drives the region-wide summary; the local
-     * stamp drives the local succession step, so a disturbance affects the place it happened in
-     * rather than the whole region indiscriminately (spec PART IV C5).
+     * Record one physical disturbance event. The event is accepted exactly once into the durable
+     * bus, keyed by {@code (world, chunk, sequence)}; the regional counter and the local accumulator
+     * then consume it through their independent acknowledgements.
+     *
+     * <p>If the chunk has no region yet, the packet stays pending for the regional consumer while
+     * the local consumer still receives it. Region membership never decides whether a physical event
+     * is recorded. When a region later claims the chunk, {@link #replayPending(MinecraftServer)}
+     * applies the packet to the regional counter and retires it.
      */
     private static void recordHistory(ServerWorld world, BlockPos pos,
-                                      DisturbanceInterpreter.EventType type,
-                                      Consumer<RegionHistory> recorder) {
+                                      DisturbanceInterpreter.EventType type) {
+        if (world == null || pos == null || type == null) {
+            return;
+        }
         ChunkPos chunk = new ChunkPos(pos);
+        long tick = TensionServerTick.getTickCounter();
+        DisturbanceBus bus = busFor(world);
+        DisturbanceBus.Key key = DisturbanceBus.Key.of(world.getRegistryKey(), chunk);
+        DisturbanceBus.Packet accepted = bus.accept(key, tick, type,
+            type.weight() / DisturbanceInterpreter.REFERENCE, true);
+        if (accepted == null) {
+            // Invalid input or sequence exhaustion: already counted and never fabricated.
+            return;
+        }
         Region region = RegionManager.getRegionForChunk(world, chunk);
+        pump(world, bus, key, region, tick);
+        // Causal stage: record the mining/forestry perturbation as it lands in region + local history.
         if (region == null) {
             return;
         }
-        long tick = TensionServerTick.getTickCounter();
         RegionHistory regHistory = getOrCreateHistory(region.getIdentityId(), tick);
-        recorder.accept(regHistory);
-        LocalEcologyState local = getOrCreateLocal(world.getRegistryKey(), chunk, tick);
-        initializeLocalEnvironment(world, chunk, local);
-        local.addDisturbance(type.weight() / DisturbanceInterpreter.REFERENCE, type);
-        // Causal stage: record the mining/forestry perturbation as it lands in region + local history.
         try {
             Map<String, Object> f = new HashMap<>();
             f.put("disturbanceType", type.name());
@@ -635,35 +688,39 @@ public final class RegionEcologyManager {
      *
      * <p>The integration API carries a bounded {@code disturbanceMagnitude}, not an activity type.
      * This method therefore deposits the magnitude as untyped local disturbance energy
-     * ({@code type == null}) into the chunk's {@link LocalEcologyState}, where it feeds the active
-     * disturbance accumulator consumed by the local succession step. It deliberately does
+     * ({@code type == null}) into the chunk's {@link LocalEcologyState}. It deliberately does
      * <em>not</em> increment any of the six typed regional counters: inventing a type (for example
      * {@code CONSTRUCTION}) would misreport what the companion actually did and would change the
-     * region-level breakdown semantics. The local accumulator is the existing ecological history
-     * mechanism for disturbance, so no new state and no new equation is introduced.
+     * region-level breakdown semantics.
      *
-     * <p>Energy conversion is the same {@code weight / REFERENCE} normalisation the typed path
-     * uses, clamped to {@link DisturbanceInterpreter#MAX_PER_STEP}. A chunk with no region is
-     * ignored exactly as the typed path ignores it.
+     * <p>The packet has no regional counter, so the regional consumer acknowledges it without
+     * applying anything while the local consumer receives the energy. Region membership is not a
+     * precondition: the local consumer applies the event even when the chunk has no region yet.
      *
      * @param world     target world; must be non-null
      * @param chunk     the chunk the accepted event targeted
-     * @param magnitude bounded actuation magnitude in {@code [0, }{@link
-     *                  com.utdmod.api.SubstrateEvent#MAX_DISTURBANCE}{@code ]}
+     * @param magnitude bounded actuation magnitude
      */
     public static void recordIntegrationDisturbance(ServerWorld world, ChunkPos chunk,
                                                     double magnitude) {
-        if (world == null || chunk == null || !(magnitude > 0.0)) {
+        if (world == null || chunk == null || !(magnitude > 0.0) || Double.isNaN(magnitude)) {
             return;
         }
-        Region region = RegionManager.getRegionForChunk(world, chunk);
-        if (region == null) {
+        double energy = DisturbanceInterpreter.clamp(
+            magnitude / DisturbanceInterpreter.REFERENCE, 0.0, DisturbanceInterpreter.MAX_PER_STEP);
+        if (energy <= 0.0) {
             return;
         }
         long tick = TensionServerTick.getTickCounter();
-        LocalEcologyState local = getOrCreateLocal(world.getRegistryKey(), chunk, tick);
-        initializeLocalEnvironment(world, chunk, local);
-        applyIntegrationDisturbance(local, magnitude);
+        DisturbanceBus bus = busFor(world);
+        DisturbanceBus.Key key = DisturbanceBus.Key.of(world.getRegistryKey(), chunk);
+        DisturbanceBus.Packet accepted = bus.accept(key, tick, null, energy, false);
+        if (accepted == null) {
+            return;
+        }
+        integrationDisturbanceUpdates++;
+        Region region = RegionManager.getRegionForChunk(world, chunk);
+        pump(world, bus, key, region, tick);
     }
 
     /**
@@ -682,6 +739,117 @@ public final class RegionEcologyManager {
         }
         local.addDisturbance(energy, null);
         integrationDisturbanceUpdates++;
+    }
+
+    /**
+     * Drive both consumers for one key, then retire every packet both have acknowledged.
+     * Regional application is skipped when no region exists; the packet stays pending for replay.
+     */
+    private static void pump(ServerWorld world, DisturbanceBus bus, DisturbanceBus.Key key,
+                             Region region, long tick) {
+        if (bus == null) {
+            return;
+        }
+        if (region != null) {
+            ensureRegionalBaseline(region.getIdentityId(), tick);
+            bus.applyRegional(key,
+                packet -> applyRegionalPacket(region.getIdentityId(), packet, tick));
+        } else {
+            // Advance the regional mark only past packets this consumer is not responsible for.
+            // The first responsible packet stops the drain and remains pending until a region exists.
+            bus.applyRegional(key, null);
+        }
+        bus.applyLocal(key, packet -> applyLocalPacket(world, key, packet, tick));
+        bus.retire(key);
+        markBusMutated(world);
+    }
+
+    /**
+     * Seed the regional counter baseline before the first replayed packet so the next region step
+     * observes the increment. Without this, an event accepted before the region's first step would
+     * sit in the lifetime counter and never become disturbance energy.
+     */
+    private static void ensureRegionalBaseline(int identityId, long tick) {
+        if (lastCountersByRegion.containsKey(identityId)) {
+            return;
+        }
+        RegionHistory history = getOrCreateHistory(identityId, tick);
+        lastCountersByRegion.put(identityId, countSnapshot(history));
+    }
+
+    /** Apply one regional packet to the six-counter history, preserving aggregate multiplicity. */
+    private static void applyRegionalPacket(int identityId, DisturbanceBus.Packet packet, long tick) {
+        DisturbanceInterpreter.EventType type = packet.type();
+        if (type == null) {
+            return;
+        }
+        RegionHistory history = getOrCreateHistory(identityId, tick);
+        long events = Math.min(packet.count(), (long) Integer.MAX_VALUE);
+        for (long i = 0; i < events; i++) {
+            switch (type) {
+                case FORESTRY -> history.recordTreeCut();
+                case MINING -> history.recordBlocksMined();
+                case HUNTING -> history.recordAnimalKilled();
+                case FARMING -> history.recordCropHarvested();
+                case FIRE -> history.recordFireStarted();
+                case CONSTRUCTION -> history.recordStructureBuilt();
+            }
+        }
+    }
+
+    /** Apply one local packet to the chunk-local accumulator, preserving aggregate multiplicity. */
+    private static void applyLocalPacket(ServerWorld world, DisturbanceBus.Key key,
+                                         DisturbanceBus.Packet packet, long tick) {
+        if (world == null) {
+            return;
+        }
+        ChunkPos chunk = new ChunkPos(key.x(), key.z());
+        LocalEcologyState local = getOrCreateLocal(world.getRegistryKey(), chunk, tick);
+        initializeLocalEnvironment(world, chunk, local);
+        // Applying the aggregate's total energy once is equivalent to applying each original event
+        // in order because addDisturbance clamps monotonically and every event is non-negative.
+        local.addDisturbance(packet.totalEnergy(), packet.type());
+    }
+
+    /**
+     * Replay every durable packet that a consumer has not acknowledged. Called after a region
+     * snapshot is published and on hydration. Packets for chunks without a region stay pending;
+     * they are not discarded merely because the chunk is unloaded or the region is absent.
+     *
+     * @return number of consumer packet operations handled
+     */
+    public static int replayPending(MinecraftServer server) {
+        if (server == null) {
+            return 0;
+        }
+        RegionPersistentState state = stateFor(server);
+        DisturbanceBus bus = state == null ? fallbackBus : state.bus();
+        int handled = 0;
+        for (DisturbanceBus.Key key : bus.pendingKeys()) {
+            ServerWorld world = worldForKey(server, key);
+            if (world == null) {
+                // Dimension unloaded: leave the packet durable and pending.
+                continue;
+            }
+            long tick = TensionServerTick.getTickCounter();
+            ChunkPos chunk = new ChunkPos(key.x(), key.z());
+            Region region = RegionManager.getRegionForChunk(world, chunk);
+            if (region != null) {
+                ensureRegionalBaseline(region.getIdentityId(), tick);
+                handled += bus.applyRegional(key,
+                    packet -> applyRegionalPacket(region.getIdentityId(), packet, tick));
+            } else {
+                handled += bus.applyRegional(key, null);
+            }
+            // The local consumer is independent of region membership and remains available.
+            handled += bus.applyLocal(key,
+                packet -> applyLocalPacket(world, key, packet, tick));
+            bus.retire(key);
+        }
+        if (state != null && handled > 0) {
+            state.markMutated();
+        }
+        return handled;
     }
 
     /** Count of accepted integration disturbances deposited into local ecological history. */

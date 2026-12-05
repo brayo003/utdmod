@@ -154,7 +154,7 @@ public final class EcologicalVegetationActuator implements FieldActuator {
             trace.minVegetationCondition = VegetationEstablishment.MIN_VEGETATION_CONDITION;
         }
         if (!VegetationEstablishment.isSubstrateAuthorised(
-            semantics.deepHistory, semantics.memory, semantics.ecologicalStress)) {
+            semantics.deepHistory, semantics.activation, semantics.ecologicalStress)) {
             if (trace != null) {
                 trace.gateSubstrateAuthorised = Boolean.FALSE;
                 trace.rejectionReason = "substrate_not_authorised";

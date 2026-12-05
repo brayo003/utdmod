@@ -595,6 +595,11 @@ public final class RegionManager {
         previousRegionByChunk.putAll(nextRegionByChunk);
         publishRegions(nextRegions, nextRegionByChunk);
 
+        // Claim-time replay: deliver every durable packet whose chunk now belongs to a published
+        // region, through the regional consumer. Packets for chunks still without a region stay
+        // pending; they are never dropped merely because the chunk was unloaded or unclaimed.
+        RegionEcologyManager.replayPending(server);
+
         for (Region prev : previousRegions) {
             if (nextByIdentity.containsKey(prev.getIdentityId())) continue;
             Region mergedInto = findMergeTarget(prev, nextRegionByChunk);

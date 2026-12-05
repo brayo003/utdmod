@@ -1,5 +1,6 @@
 package com.utdmod.core;
 
+import com.utdmod.ecology.DisturbanceBus;
 import com.utdmod.ecology.LocalEcologyState;
 import com.utdmod.ecology.RegionEcologyManager;
 import com.utdmod.ecology.RegionHistory;
@@ -54,8 +55,11 @@ import java.util.Set;
  */
 public final class RegionPersistentState extends PersistentState {
 
-    /** Current on-disk schema. Bump only when the record contract changes. */
-    public static final int SCHEMA_VERSION = 2;
+    /**
+     * Current on-disk schema. Schema 3 adds the durable disturbance bus as an additive top-level
+     * sibling; schema 1 and 2 files load unchanged with an empty bus.
+     */
+    public static final int SCHEMA_VERSION = 3;
     private static final int MIN_SUPPORTED_SCHEMA_VERSION = 1;
     private static final String FILE_ID = "utd_region_state";
 
@@ -194,6 +198,22 @@ public final class RegionPersistentState extends PersistentState {
 
     private final Map<Integer, RegionRecord> records = new HashMap<>();
     private final List<NbtCompound> quarantinedRecords = new ArrayList<>();
+    /**
+     * Durable disturbance packet bus. Embedded here, in the same compound as the regional and
+     * local ecological state, so packet creation, both consumer acknowledgements and both consumer
+     * ecosystems share one atomic persistence boundary. Schema 1 and 2 files have no bus and load
+     * with an empty one.
+     */
+    private final DisturbanceBus bus = new DisturbanceBus();
+    /** True when the last successful save used an atomic replacement. */
+    private boolean lastSaveAtomic;
+    /** Non-null diagnostic of the last failed save, kept observable for tests and reporting. */
+    private String lastSaveFailure;
+    /**
+     * Test seam: force the atomic-move-unsupported branch. {@code null} uses the real filesystem.
+     * The production policy is to fail the save explicitly rather than claim atomic durability.
+     */
+    static Boolean forceAtomicMoveUnsupportedForTest;
     /**
      * Chunk-local ecological units (spec PART IV C1 / B11). Stored as an additive, bounded, sibling
      * list so the schema-2 region-record contract is unchanged: a reader that predates local
@@ -356,6 +376,26 @@ public final class RegionPersistentState extends PersistentState {
         return quarantinedRecords.size();
     }
 
+    /** The durable disturbance bus embedded in this state. */
+    public DisturbanceBus bus() {
+        return bus;
+    }
+
+    /** Mark the compound dirty after a caller mutated the embedded bus. */
+    public void markMutated() {
+        markDirty();
+    }
+
+    /** True when the last successful save used an atomic replacement. */
+    public boolean wasLastSaveAtomic() {
+        return lastSaveAtomic;
+    }
+
+    /** Diagnostic of the last failed save, or {@code null} if the last save succeeded. */
+    public String lastSaveFailure() {
+        return lastSaveFailure;
+    }
+
     /** Durable chunk-local ecological units, in deterministic (world, x, z) order. */
     public List<LocalUnitRecord> getLocalUnits() {
         List<LocalUnitRecord> result = new ArrayList<>(localUnits);
@@ -379,6 +419,15 @@ public final class RegionPersistentState extends PersistentState {
      * complete compound to a sibling {@code .dat.tmp}, forces it to disk, then moves it over the
      * target. A crash at any point leaves either the previous complete file or the new complete
      * file, never a half-written record set.
+     *
+     * <p><strong>Atomic-move policy.</strong> Atomic replacement is required. If the filesystem
+     * reports {@link java.nio.file.AtomicMoveNotSupportedException}, the save fails explicitly:
+     * the dirty flag stays set, the previous complete file is left untouched, and the failure is
+     * logged and exposed through {@link #lastSaveFailure()}. The implementation never claims an
+     * atomic commit when the filesystem did not provide one.
+     *
+     * <p>The dirty flag is cleared <em>only</em> after the complete replacement succeeds. A failed
+     * save remains dirty and is retried by the next persistence cycle.
      */
     @Override
     public void save(java.io.File file) {
@@ -396,21 +445,41 @@ public final class RegionPersistentState extends PersistentState {
                 channel.force(true);
             }
             try {
+                if (Boolean.TRUE.equals(forceAtomicMoveUnsupportedForTest)) {
+                    throw new java.nio.file.AtomicMoveNotSupportedException(
+                        tmp.toString(), target.toString(), "forced by test");
+                }
                 java.nio.file.Files.move(tmp, target,
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING,
                     java.nio.file.StandardCopyOption.ATOMIC_MOVE);
             } catch (java.nio.file.AtomicMoveNotSupportedException unsupported) {
-                java.nio.file.Files.move(tmp, target,
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                // Documented production policy: fail explicitly, keep the previous complete file
+                // and the dirty flag, and never report an atomic commit that did not happen.
+                lastSaveAtomic = false;
+                lastSaveFailure = "atomic_move_unsupported:" + target;
+                System.out.println("[UTD-PERSIST] atomic_move_unsupported file=" + file.getName()
+                    + " - save failed explicitly, dirty retained");
+                com.utdmod.UTDMod.LOGGER.error(
+                    "Atomic replacement is unavailable for {}; refusing a non-atomic save", file);
+                try {
+                    java.nio.file.Files.deleteIfExists(tmp);
+                } catch (java.io.IOException ignored) {
+                    // A stale .tmp is harmless: the next save overwrites it.
+                }
+                return;
             }
+            lastSaveAtomic = true;
+            lastSaveFailure = null;
+            setDirty(false);
             System.out.println("[UTD-PERSIST] atomic_save_ok file=" + file.getName()
                 + " bytes=" + java.nio.file.Files.size(target));
         } catch (java.io.IOException e) {
+            // The dirty flag is deliberately not cleared: the next save cycle retries.
+            lastSaveAtomic = false;
+            lastSaveFailure = e.getClass().getSimpleName() + ":" + e.getMessage();
             System.out.println("[UTD-PERSIST] atomic_save_failed file=" + file.getName()
-                + " reason=" + e.getClass().getSimpleName() + ":" + e.getMessage());
+                + " reason=" + lastSaveFailure + " - dirty retained");
             com.utdmod.UTDMod.LOGGER.error("Could not save UTD region data {}", file, e);
-        } finally {
-            setDirty(false);
         }
     }
 
@@ -440,6 +509,9 @@ public final class RegionPersistentState extends PersistentState {
             written++;
         }
         nbt.put("localUnits", localList);
+        // Additive schema 3 sibling. A reader that predates the bus ignores it; a file that
+        // predates schema 3 simply has no bus and loads with a valid empty one.
+        nbt.put("disturbanceBus", bus.toNbt());
         return nbt;
     }
 
@@ -480,6 +552,14 @@ public final class RegionPersistentState extends PersistentState {
 
         state.nextIdentityId = Math.max(1, nbt.getInt("nextIdentityId"));
         state.totalRegionsCreated = Math.max(0, nbt.getInt("totalRegionsCreated"));
+
+        // Schema 3 bus. Absence is the correct migration for every earlier schema: an empty bus
+        // acknowledges nothing (acks default to zero), fabricates no packets, and leaves all
+        // existing region, local-unit, history and succession state untouched.
+        state.bus.copyFrom(DisturbanceBus.fromNbt(
+            nbt.contains("disturbanceBus", NbtElement.COMPOUND_TYPE)
+                ? nbt.getCompound("disturbanceBus") : new NbtCompound()));
+
         // Guarantee the allocator cannot collide with a restored identity.
         for (RegionRecord record : state.records.values()) {
             if (record.identityId >= state.nextIdentityId) {

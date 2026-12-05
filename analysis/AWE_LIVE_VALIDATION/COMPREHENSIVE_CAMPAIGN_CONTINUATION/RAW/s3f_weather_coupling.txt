@@ -1,0 +1,35 @@
+=== S3-F weather coupling — live observation 2026-12-05T18:37 (Africa/Nairobi) ===
+Build: utdmod-1.4.0-road-ecology | world world_run1_s3b | server pid 511565
+
+Source thresholds (RegionalWeatherCoordinator.java):
+  MIN_WEATHER_EVIDENCE = 0.05
+  RAIN_STRESS_START = 0.38   RAIN_STRESS_STOP = 0.30
+  RAIN_STABILITY_START = 0.72 RAIN_STABILITY_STOP = 0.80
+  THUNDER_STRESS_START = 0.62 THUNDER_STRESS_STOP = 0.55
+  THUNDER_ACTIVATION = 0.35  THUNDER_TRANSPORT = 0.12
+
+Live region state (utdserver ecology, gametime ~805233):
+  identity=1 state=DORMANT  stress=0 stability=0.4776 stage=HEALTHY
+  identity=2 state=DORMANT  stress=0 stability=0.4984 stage=HEALTHY
+  identity=3 ...            stress=0 stage=HEALTHY
+  -> all regions stress=0  (<< RAIN_STRESS_START 0.38)
+
+Live chunk state (utdserver chunkinfo 188 186 / 189 186):
+  [UTD-CHUNK-ECO] 188,186 ... stress=0 stability=0.4963 stage=HEALTHY
+  [UTD-CHUNK-ECO] 189,186 ... stress=0 stability=0.4963 stage=HEALTHY
+  [UTD-CHUNK-FIELD] T=0.0837 (transport), A≈0 (activation)
+
+Weather state:
+  [FIELD] tick=216080 ... StormChunks=0 FracturedChunks=0  (steady across run)
+  grep weather_regional|START_RAIN|STOP_RAIN|WEATHER in latest.log / fullrun_server.log = 0
+  -> no UTD weather transition was ever emitted.
+
+Interpretation:
+  Weather decision requires meanEvidence>=0.05 AND meanStress>0.38 (rain) / >0.62 (thunder).
+  Observed meanStress=0 -> decide() returns CLEAR (or NONE if evidence<0.05).
+  Substantial disturbance was applied earlier in the session (mining 8 cuts, movement
+  traversal) yet regional/chunk `stress` remained 0, so the stress threshold is never
+  approached and no rain/thunder transition can be observed.
+  OBSERVABILITY NOTE: `execute if predicate minecraft:clear_weather|raining|thundering`
+  returns "Unknown predicate" on this server -> the whole_run_capture weather probe is
+  inert (no weather state was ever captured by it).

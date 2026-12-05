@@ -49,7 +49,7 @@ public final class ClientLinkedHarnessInterventionRunner implements HarnessInter
   }
 
   static final long ACK_TIMEOUT_TICKS = 20L * 5L;
-  static final long START_TIMEOUT_TICKS = 20L * 20L;
+  static final long START_TIMEOUT_TICKS = 20L * 90L;
   static final long HARD_TIMEOUT_TICKS = 20L * 300L;
 
   private static final AtomicLong SEQUENCE = new AtomicLong();

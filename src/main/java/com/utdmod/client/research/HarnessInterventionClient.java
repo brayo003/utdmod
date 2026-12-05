@@ -36,7 +36,7 @@ public final class HarnessInterventionClient {
   private static final HarnessInterventionClient INSTANCE = new HarnessInterventionClient();
 
   /** Ticks (client world time) allowed for the Baritone task to visibly start after acknowledgement. */
-  static final long START_GRACE_TICKS = 20L * 20L;
+  static final long START_GRACE_TICKS = 20L * 90L;
 
   /** Upper bound on the exception message echoed into routine telemetry. */
   private static final int MAX_FAILURE_DETAIL_CHARS = 160;
@@ -115,7 +115,7 @@ public final class HarnessInterventionClient {
       clearActive();
       return;
     }
-    if (startWorldTick >= 0 && now - startWorldTick > START_GRACE_TICKS) {
+    if (!runningReported && startWorldTick >= 0 && now - startWorldTick > START_GRACE_TICKS) {
       report(HarnessInterventionState.FAILED, true,
           "baritone task never started within " + START_GRACE_TICKS + " ticks", pos);
       stopExecutor();
@@ -176,14 +176,16 @@ public final class HarnessInterventionClient {
       long nowTick,
       BlockPos pos) {
     if (activeInterventionId != null && !activeInterventionId.equals(interventionId)) {
-      report(HarnessInterventionState.REJECTED, false,
+      reportFor(interventionId, experimentId, HarnessInterventionState.REJECTED, false,
           "another intervention is already running (" + activeInterventionId + ")", pos);
       return;
     }
 
     BaritoneClientIntegration.Availability availability = availabilityProbe.get();
     if (availability == null || !availability.available || executor == null || !executor.isAvailable()) {
-      report(HarnessInterventionState.UNAVAILABLE, false,
+      // Report against the *requested* intervention id: the active id is still null here, and an
+      // unreported UNAVAILABLE leaves the server waiting for an acknowledgement it will never get.
+      reportFor(interventionId, experimentId, HarnessInterventionState.UNAVAILABLE, false,
           availability == null || !availability.available
               ? availabilityReason(availability)
               : "no executable Baritone backend", pos);
@@ -210,6 +212,11 @@ public final class HarnessInterventionClient {
       }
       LOGGER.debug("harness executor startup succeeded intervention={} exp={} tick={}",
           interventionId, experimentId, nowTick);
+      // The operator accepted the task. Report RUNNING at acceptance: Baritone can take tens of
+      // seconds to acquire targets, and a delayed acquisition must not be mistaken for a task
+      // that never started. Completion is still detected only after real activity is observed.
+      runningReported = true;
+      report(HarnessInterventionState.RUNNING, true, "baritone task accepted", pos);
     } catch (Throwable t) {
       // The operator failed to start. Report a correlated terminal failure for *this*
       // intervention and clear the active state so the tick loop can never later emit RUNNING.
@@ -244,15 +251,25 @@ public final class HarnessInterventionClient {
 
   private void report(
       HarnessInterventionState state, boolean baritoneAvailable, String detail, BlockPos pos) {
-    String id = activeInterventionId;
-    if (id == null) {
+    reportFor(activeInterventionId, activeExperimentId, state, baritoneAvailable, detail, pos);
+  }
+
+  /** Sends a correlated report for an explicit intervention, including pre-adoption failures. */
+  private void reportFor(
+      String interventionId,
+      String experimentId,
+      HarnessInterventionState state,
+      boolean baritoneAvailable,
+      String detail,
+      BlockPos pos) {
+    if (interventionId == null) {
       return;
     }
     if (LOGGER.isDebugEnabled()) {
       LOGGER.debug("harness intervention report sent intervention={} exp={} state={} tick={}",
-          id, activeExperimentId, state, lastWorldTick);
+          interventionId, experimentId, state, lastWorldTick);
     }
-    reportSink.send(id, activeExperimentId, state, baritoneAvailable, detail,
+    reportSink.send(interventionId, experimentId, state, baritoneAvailable, detail,
         pos == null ? BlockPos.ORIGIN : pos);
   }
 

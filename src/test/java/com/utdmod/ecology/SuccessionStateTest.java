@@ -193,7 +193,8 @@ class SuccessionStateTest {
         SuccessionState state = new SuccessionState();
         SuccessionModel.update(state, 2.0, 0.0, 1);
         NbtCompound nbt = state.toNbt();
-        assertEquals(9, nbt.getKeys().size(),
-            "succession must serialise exactly nine scalar fields, no lists");
+        // 10 original keys (stage + 9 scalar/long fields) + history + historyUpdateTick = 12 total
+        assertEquals(12, nbt.getKeys().size(),
+            "succession must serialise exactly twelve scalar fields (10 original + history + historyUpdateTick), no lists");
     }
 }

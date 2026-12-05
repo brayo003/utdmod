@@ -45,19 +45,36 @@ public final class SuccessionState {
      * not a timer: it only changes when organic matter is actually present or disturbance occurs.
      */
     private double soilMaturity;
+    private long lastDisturbanceTick;
     private long lastSuccessionUpdate;
+    /**
+     * Disturbance history H in [0,1] following the B recurrence:
+     * H_{t+1} = a * (H_t + (1 - H_t) * b), where a = exp(-dt/tau_H), b = 1 - exp(-eta_H * U_event).
+     * Tracks cumulative leaky disturbance history, gating recovery eligibility (q = clamp(1 - H/H_q, 0, 1),
+     * H_q = 0.30). Resets when H is updated with new event energy. Persisted with the ecology state.
+     */
+    private double history;
+    /**
+     * Tick at which H was last updated, used to compute the actual elapsed timestep dt.
+     * When dt is available (scheduler supports it), a = exp(-dt/tau_H); otherwise the nominal
+     * Δt = 0.8 s is used as the design default.
+     */
+    private long historyUpdateTick;
 
     /** A freshly created unit is healthy: no degradation, full vegetation and regeneration. */
     public SuccessionState() {
         this.stage = SuccessionModel.Stage.HEALTHY;
         this.degradationProgress = 0.0;
         this.recoveryProgress = 0.0;
+        this.history = 0.0;
+        this.historyUpdateTick = 0L;
         this.groundDisturbance = 0.0;
         this.vegetationCondition = 1.0;
         this.regenerationPotential = 1.0;
         this.ecologicalStability = SuccessionModel.DEFAULT_STABILITY;
         this.soilMaturity = 0.0;
         this.lastSuccessionUpdate = 0L;
+        this.lastDisturbanceTick = 0L;
     }
 
     public SuccessionState copy() {
@@ -65,12 +82,15 @@ public final class SuccessionState {
         copy.stage = this.stage;
         copy.degradationProgress = this.degradationProgress;
         copy.recoveryProgress = this.recoveryProgress;
+        copy.history = this.history;
+        copy.historyUpdateTick = this.historyUpdateTick;
         copy.groundDisturbance = this.groundDisturbance;
         copy.vegetationCondition = this.vegetationCondition;
         copy.regenerationPotential = this.regenerationPotential;
         copy.ecologicalStability = this.ecologicalStability;
         copy.soilMaturity = this.soilMaturity;
         copy.lastSuccessionUpdate = this.lastSuccessionUpdate;
+        copy.lastDisturbanceTick = this.lastDisturbanceTick;
         return copy;
     }
 
@@ -79,12 +99,15 @@ public final class SuccessionState {
         this.stage = SuccessionModel.Stage.HEALTHY;
         this.degradationProgress = 0.0;
         this.recoveryProgress = 0.0;
+        this.history = 0.0;
+        this.historyUpdateTick = 0L;
         this.groundDisturbance = 0.0;
         this.vegetationCondition = 1.0;
         this.regenerationPotential = 1.0;
         this.ecologicalStability = SuccessionModel.DEFAULT_STABILITY;
         this.soilMaturity = 0.0;
         this.lastSuccessionUpdate = 0L;
+        this.lastDisturbanceTick = 0L;
     }
 
     public SuccessionModel.Stage stage() {
@@ -177,6 +200,36 @@ public final class SuccessionState {
         this.lastSuccessionUpdate = Math.max(0L, tick);
     }
 
+    /** Tick of the most recent active disturbance, or {@code 0} when none was recorded. */
+    public long lastDisturbanceTick() {
+        return lastDisturbanceTick;
+    }
+
+    /** Record the tick at which active disturbance was applied. Never moves backwards. */
+    public void setLastDisturbanceTick(long tick) {
+        this.lastDisturbanceTick = Math.max(this.lastDisturbanceTick, Math.max(0L, tick));
+    }
+
+    /** Disturbance history H in [0,1] following the B recurrence. */
+    public double history() {
+        return history;
+    }
+
+    /** Set disturbance history H, clamped to [0,1]. */
+    public void setHistory(double value) {
+        this.history = SuccessionModel.clamp(value, 0.0, 1.0);
+    }
+
+    /** Tick at which H was last updated, used to compute the elapsed timestep dt. */
+    public long historyUpdateTick() {
+        return historyUpdateTick;
+    }
+
+    /** Set the tick at which H was last updated. */
+    public void setHistoryUpdateTick(long tick) {
+        this.historyUpdateTick = Math.max(0L, tick);
+    }
+
     // ---------------------------------------------------------------------------------------------
     // Persistence.
     // ---------------------------------------------------------------------------------------------
@@ -190,6 +243,9 @@ public final class SuccessionState {
     private static final String KEY_STABILITY = "stability";
     private static final String KEY_SOIL = "soil";
     private static final String KEY_UPDATED = "updated";
+    private static final String KEY_HISTORY = "history";
+    private static final String KEY_HISTORY_TICK = "historyTick";
+    private static final String KEY_LAST_DISTURBANCE = "lastDisturbance";
 
     /**
      * Serialise the progression variables. Bounded and small: eight scalar fields, no lists. A
@@ -207,6 +263,9 @@ public final class SuccessionState {
         nbt.putDouble(KEY_STABILITY, ecologicalStability);
         nbt.putDouble(KEY_SOIL, soilMaturity);
         nbt.putLong(KEY_UPDATED, lastSuccessionUpdate);
+        nbt.putLong(KEY_LAST_DISTURBANCE, lastDisturbanceTick);
+        nbt.putDouble(KEY_HISTORY, history);
+        nbt.putLong(KEY_HISTORY_TICK, historyUpdateTick);
         return nbt;
     }
 
@@ -243,6 +302,15 @@ public final class SuccessionState {
         }
         if (nbt.contains(KEY_UPDATED)) {
             state.setLastSuccessionUpdate(nbt.getLong(KEY_UPDATED));
+        }
+        if (nbt.contains(KEY_LAST_DISTURBANCE)) {
+            state.setLastDisturbanceTick(nbt.getLong(KEY_LAST_DISTURBANCE));
+        }
+        if (nbt.contains(KEY_HISTORY)) {
+            state.history = nbt.getDouble(KEY_HISTORY);
+        }
+        if (nbt.contains(KEY_HISTORY_TICK)) {
+            state.historyUpdateTick = nbt.getLong(KEY_HISTORY_TICK);
         }
         if (nbt.contains(KEY_STAGE)) {
             String name = nbt.getString(KEY_STAGE);
@@ -281,6 +349,7 @@ public final class SuccessionState {
             + ", regen=" + regenerationPotential
             + ", stability=" + ecologicalStability
             + ", soil=" + soilMaturity
+            + ", lastDisturbance=" + lastDisturbanceTick
             + '}';
     }
 }

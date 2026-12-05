@@ -1,0 +1,124 @@
+{
+  "schema": "utd.s3b.census.v2",
+  "recorded": "2026-12-03",
+  "world": "world_s3b_gate_r3",
+  "seed": "awe_live_stage3_20261122",
+  "purpose": "Fresh baseline for the corrected region assignment before any future measured S3-B batch.",
+  "method": "Amulet full-chunk saved-world census after save-all flush; 256 columns per chunk; ground is the topmost non-air block excluding covers, canopy and trunks; cover is the block directly above the ground.",
+  "method_notes": [
+    "The preserved census_T0.json is a pre-correction 64-column RCON sample for chunks (-18,-10) and (-20,-10). It is kept unchanged as historical evidence and must not be used as the baseline for treatment 8 or control 13.",
+    "Two torch columns in the treatment chunk are counted as ground because the census script does not skip torches. Treat those two columns as artifacts; the soil counts below are otherwise direct ground counts.",
+    "Raw Amulet output uses the legacy universal name grass_path; in Minecraft 1.20.4 this block is minecraft:dirt_path. The key is preserved in the raw file and labelled dirt_path here.",
+    "Control (-28,-14) is partly a sand shoreline: 151 of 256 ground columns are sand. It is recorded as-is; no threshold or coefficient was changed to compensate."
+  ],
+  "treatment": {
+    "identity": 8,
+    "chunk_x": -20,
+    "chunk_z": -10,
+    "biome": "minecraft:forest",
+    "columns": 256,
+    "surface_y_min": 62,
+    "surface_y_max": 70,
+    "surface_y_mean": 62.93,
+    "ground": {
+      "minecraft:grass_block": 169,
+      "minecraft:dirt_path": 61,
+      "minecraft:coarse_dirt": 16,
+      "minecraft:dirt": 8,
+      "minecraft:torch": 2
+    },
+    "cover": {
+      "minecraft:short_grass": 27,
+      "minecraft:fern": 6,
+      "minecraft:moss_carpet": 3,
+      "minecraft:cornflower": 2,
+      "minecraft:oxeye_daisy": 2,
+      "minecraft:dandelion": 2,
+      "minecraft:poppy": 1
+    },
+    "logs_full": {
+      "oak_log": 12,
+      "birch_log": 13
+    },
+    "logs_total": 25,
+    "region_at_record": {
+      "state": "GROWING",
+      "chunks": 15,
+      "mean_tension": 0.1139,
+      "maturity": 0.4411,
+      "age": 8628,
+      "history": {
+        "trees": 6,
+        "mined": 23,
+        "fire": 0,
+        "built": 0,
+        "killed": 0,
+        "crops": 0
+      },
+      "succession_stage": "HEALTHY"
+    }
+  },
+  "control": {
+    "identity": 13,
+    "chunk_x": -28,
+    "chunk_z": -14,
+    "biome": "minecraft:forest",
+    "columns": 256,
+    "surface_y_min": 66,
+    "surface_y_max": 70,
+    "surface_y_mean": 68.69,
+    "ground": {
+      "minecraft:sand": 151,
+      "minecraft:grass_block": 68,
+      "minecraft:dirt_path": 17,
+      "minecraft:coarse_dirt": 12,
+      "minecraft:dirt": 8
+    },
+    "cover": {
+      "minecraft:short_grass": 7,
+      "minecraft:moss_carpet": 4,
+      "minecraft:oxeye_daisy": 2,
+      "minecraft:cornflower": 1,
+      "minecraft:dandelion": 1
+    },
+    "logs_full": {
+      "oak_log": 11
+    },
+    "logs_total": 11,
+    "region_at_record": {
+      "state": "DORMANT",
+      "chunks": 1,
+      "mean_tension": 0.1683,
+      "maturity": 0.1680,
+      "age": 6128,
+      "history": {
+        "trees": 0,
+        "mined": 0,
+        "fire": 0,
+        "built": 0,
+        "killed": 0,
+        "crops": 0
+      },
+      "succession_stage": "HEALTHY"
+    }
+  },
+  "stray": {
+    "identity": 10,
+    "chunk_x": -24,
+    "chunk_z": -14,
+    "region_at_record": {
+      "state": "DORMANT",
+      "chunks": 1,
+      "mean_tension": 0.1692,
+      "maturity": 0.1689,
+      "age": 6423
+    },
+    "census": "not taken; not a gate unit"
+  },
+  "provenance": {
+    "raw_file": "census_T0_identity8_13_raw.json",
+    "raw_method": "analysis/AWE_LIVE_VALIDATION/S3B_FINAL_GATE_CLEARANCE/chunk_census.py world_s3b_gate_r3 -20,-10 -28,-14",
+    "save_command": "save-all flush",
+    "preserved_pre_correction_census": "census_T0.json"
+  }
+}

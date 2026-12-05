@@ -50,6 +50,17 @@ public enum AspectType {
     HYDROLOGICAL(5, 0.0012, "hydrological", "hydrological");
 
     public final int index;
+    /**
+     * Default per-step decay coefficient for this aspect channel.
+     *
+     * <p><b>Units: dimensionless per integration step (0.25 s).</b>
+     * This is Formulation A as defined in the owner-approved dimensional contract
+     * (OD — Modal Decay Units, 2026-12-05). The effective half-life in game-seconds is:
+     * <pre>  t₁/₂ = 0.25 · ln(2) / defaultDecayRate</pre>
+     * This is NOT a per-second rate; do not compute {@code ln(2) / defaultDecayRate} and
+     * interpret the result as seconds — that would give a value 4× too large.
+     * See {@link com.utdmod.tension.ModalState#integrateStep} for the full equation.
+     */
     public final double defaultDecayRate;
     /** Stable contract id (industrial, entropic, …). */
     public final String contractId;

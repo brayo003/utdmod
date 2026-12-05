@@ -1,0 +1,137 @@
+S3-J INDIVIDUAL ACTUATOR COVERAGE — `particle_visual`
+================================================================
+Batch: COMPREHENSIVE_CAMPAIGN_CONTINUATION (batch 3i)
+Date:  2026-12-05  (live session `2026-12-05T15-36-33`)
+World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+Raw evidence only. The human-readable report is EXPERIMENTS/S3-J_particle_visual.md.
+
+Live session telemetry:
+analysis/AWE_LIVE_VALIDATION/runtime/server/logs/utd_experiments/2026-12-05T15-36-33/experiment.jsonl
+(size 3.4G at capture; every count below is from THIS file)
+
+----------------------------------------------------------------
+1. ARTIFACT INTEGRITY (sha256)
+----------------------------------------------------------------
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/server/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/client_utd/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  build/libs/utdmod-1.4.0-road-ecology.jar
+=> server == client == build ; unchanged this batch.
+
+----------------------------------------------------------------
+2. GATE — none for `particle_visual`
+----------------------------------------------------------------
+FieldActuatorRegistry.initialize() registers all 8 actuators, incl. `new ParticleVisualActuator()`
+(FieldActuatorRegistry.java L69-L79).
+FieldActuatorRegistry.actuateAll() dispatches EVERY registered actuator per interpreted+loaded chunk,
+EXCEPT it explicitly `continue`s the "weather" actuator (L33-L36):
+    for (FieldActuator actuator : ACTUATORS.values()) {
+      if ("weather".equals(actuator.getId())) { continue; }   // weather hard-skipped in live dispatch
+      ...
+    }
+=> `particle_visual` has NO config gate and IS dispatched (unlike `weather`).
+   Corroboration: 1,261,105 `particle_visual` invocation records exist in this session (section 3).
+
+ParticleVisualActuator thresholds (ParticleVisualActuator.java L29-L59), all evaluated on
+interpretation.semantics for the chunk, spawning at center = (chunkStartX+8, seaLevel, chunkStartZ+8):
+  SMOKE          if ecologicalStress   > 0.55   count = (int)(stress*3)
+  HAPPY_VILLAGER if prosperityPotential> 0.50   count = (int)(prosperity*2)
+  CLOUD          if corridorStrength   > 0.03   count 1   (drift cell via corridor direction)
+  COMPOSTER      if recoveryState      > 0.55   count 1
+  ASH            if collapseTendency   > 0.60   count 2
+  -> returns SUCCESS iff >=1 branch spawned (and the chunk is loaded), else THRESHOLD_NOT_MET.
+  spawn() re-checks chunk-loaded; world.spawnParticles(...) is the side effect.
+
+----------------------------------------------------------------
+3. RUN-LONG DISPATCH / OUTCOME (whole file, single awk pass)
+----------------------------------------------------------------
+  particle_visual invocations ............... 1,261,105
+  observed_outcome == SUCCESS ............... 1,261,105   (100 %)
+  observed_outcome == THRESHOLD_NOT_MET ..... 0
+=> every dispatched invocation returned SUCCESS. No negative control exists in this world
+   (explained in section 7: recoveryState > 0.55 on 100 % of interpreted chunks).
+
+Sample invocations (first two for the player chunk 189,186):
+{"event":"actuator_invocation","tick":185980,"chain_id":null,"run_id":"2026-12-05T15-36-33","chunk":{"x":189,"z":186},"actuator":"particle_visual","activation":8.648742819962999E-4,"memory":1.3413977113893133E-4,"capacity":0.9995677497800513,"readiness":0.9998658692251979,"depth":1.0384038910249754E-5,"intent":"SUCCESS","reason":"ambient","observed_outcome":"SUCCESS","execution_time_ns":10976}
+{"event":"actuator_invocation","tick":185985,"chain_id":null,"run_id":"2026-12-05T15-36-33","chunk":{"x":189,"z":186},"actuator":"particle_visual","activation":9.605022189615183E-4,"memory":2.674791218972589E-4,"capacity":0.9995199794209348,"readiness":0.9997325566474539,"depth":2.139130345803481E-5,"intent":"SUCCESS","reason":"ambient","observed_outcome":"SUCCESS","execution_time_ns":6855}
+   (NB: the JSON field NAMED "intent" actually carries the OUTCOME name; and "reason" carries the
+    primary intent type or "ambient" — see ExperimentLogger.logActuatorInvocation L178-L216 together
+    with FieldActuatorRegistry L47-L56. Observability naming nit.)
+Chunk (189,186) particle_visual record count = 18,356 (all SUCCESS at capture).
+
+----------------------------------------------------------------
+4. TARGET CHUNK (player AWEAgent at 3032.5,80,2984.5 -> chunk 189,186)
+----------------------------------------------------------------
+[UTD-CHUNK] chunk=189,186 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000000 traversalThreshold=31.0 eligible=false regionalIdentity=10 state=GROWING localDisturbance=0.000
+[UTD-CHUNK-FIELD] A=0.000000 M=0.488271 D=0.077246 B=0.296838 S=0.053100 T=0.113366
+[UTD-CHUNK-ECO] identity=10 state=GROWING stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0399 vegetation=0.9632 regeneration=1.0000 stability=0.4963 localUpdates=135754 regionalUpdates=68301 blocksApplied=4287 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000
+[UTD-REGION] ephemeralId=3 identity=10 world=minecraft:overworld chunks=15 age=5189 maturity=0.4490 state=GROWING trees=1 mined=7 fires=0 structures=0 animals=0 crops=0 stress=0
+   (NOTE: chunkinfo "corridor" = semantics.corridorStrength = 0.000e+00 ; region stress=0 is the
+    region-level stressState, a DIFFERENT quantity from semantics.ecologicalStress = 0.656 — see §5.)
+
+----------------------------------------------------------------
+5. interpretation_snapshot FOR CHUNK 189,186 (latest, tick 277740)
+----------------------------------------------------------------
+{"event":"interpretation_snapshot","tick":277740,"run_id":"2026-12-05T15-36-33","chunk":{"x":189,"z":186},"ecological_stress":0.655677153110183,"environmental_stability":0.6516551930320237,"migration_pressure":0.28179859445134386,"corridor_strength":0.0,"prosperity_potential":0.5303527456079886,"recovery_state":0.778692757692485,"collapse_tendency":0.3549515791038643,"local_gradient":0.039756098534567436,"local_density":0.0,"transport_bias_x":0.0,"transport_bias_z":0.0,"schema_version":1,"extractive_intensity":null,"combative_intensity":null,"modal_dominant_aspect":null,"modal_dominance_magnitude":null}
+
+Branch qualification for chunk 189,186 (threshold map from §2):
+  SMOKE          ecologicalStress   0.655677 > 0.55  -> FIRES
+  HAPPY_VILLAGER prosperityPotential 0.530353 > 0.50 -> FIRES
+  CLOUD          corridorStrength   0.000000 > 0.03  -> no
+  COMPOSTER      recoveryState      0.778693 > 0.55  -> FIRES
+  ASH            collapseTendency   0.354952 > 0.60  -> no
+=> 3 of 5 branches fire => actuator returns SUCCESS. Matches the observed 100% SUCCESS for this chunk.
+   (interpretation_snapshot count for chunk 189,186 = 4,589.)
+
+Source of `interpretation_snapshot`: InterpretationService.compute() calls
+ExperimentLogger.logInterpretationSnapshot every SUBSTRATE_SNAPSHOT_PERIOD (=20) ticks per chunk
+(InterpretationService.java L81; ExperimentLogger.java L44, L488-L509).
+
+----------------------------------------------------------------
+6. WORLD-WIDE BRANCH QUALIFICATION (328,848 interpretation_snapshot lines)
+----------------------------------------------------------------
+  interpretation_snapshots ................. 328,848
+  SMOKE          (ecologicalStress  > 0.55) . 205,230   (62.4 %)
+  HAPPY_VILLAGER (prosperityPotential> 0.50) 263,152   (80.0 %)
+  CLOUD          (corridorStrength  > 0.03) .       1   (0.0003 %)
+  COMPOSTER      (recoveryState     > 0.55) . 328,848   (100.0 %)
+  ASH            (collapseTendency  > 0.60) .       0   (0 %)
+=> COMPOSTER qualifies on EVERY sampled chunk -> the actuator is SUCCESS on every invocation.
+   SMOKE and HAPPY are frequently reachable; CLOUD effectively never (corridorStrength ~ 0 world-wide);
+   ASH never (collapseTendency never exceeds 0.6 in this world).
+
+----------------------------------------------------------------
+7. WHY 100% SUCCESS (semantic attribution)
+----------------------------------------------------------------
+recoveryState = clamp01( (1 - M/(M+1)) * 0.40 + capacity*0.35 + convergence*0.25 )   [SubstrateInterpretationEngine.java L49-L50]
+  * the term (1 - M/(M+1)) floors at 0.40 as M -> 0;
+  * capacity saturates to ~1.0 in nearly all chunks (sample invocation capacity = 0.99957);
+  => recoveryState >= ~0.40 + 0.35 = ~0.75 in essentially every chunk, comfortably above the
+     COMPOSTER threshold 0.55 -> COMPOSTER branch fires universally -> particle_visual always SUCCESS.
+  (This is the direct, code-derived explanation of the 100% SUCCESS result in §3.)
+
+----------------------------------------------------------------
+8. OUTPUT OBSERVABILITY
+----------------------------------------------------------------
+The actuator's action is world.spawnParticles(...) (ParticleVisualActuator.java L62-L73). SUCCESS is
+returned only when >=1 branch set spawned=true AND the chunk was loaded, i.e. when spawnParticles was
+actually invoked; a thrown exception would have produced FAILED (none observed). So the SERVER-SIDE
+spawn action is confirmed by the SUCCESS outcome.
+The RENDERED particles (server->client S2C packets) are NOT independently readable from any log /
+telemetry / RCON command, and no command exposes particle counts. Visual confirmation therefore rests
+on the client renderer, not on an instrumented readback (class E observability limitation).
+
+----------------------------------------------------------------
+9. CROSS-REFERENCE OCCURRENCE: `weather` hard-skipped in live dispatch
+----------------------------------------------------------------
+FieldActuatorRegistry.actuateAll() `continue`s the "weather" actuator (L33-L36); WeatherActuator is
+otherwise referenced only by FieldActuatorRegistry.initialize() and unit tests
+(grep: src/main -> FieldActuatorRegistry.java L73 only). Consequence: the `weather` actuator emits
+ZERO live invocations. (Feeds the pending `weather` coverage item.)
+
+----------------------------------------------------------------
+10. INTEGRITY / NO-MUTATION
+----------------------------------------------------------------
+- This batch performed NO world mutation and NO administrative fixture. It is a read-only census of
+  live telemetry produced by the unmodified running build. (Contrast S3-I which placed villagers.)
+- No exceptions attributable to `particle_visual` in the run (no FAILED outcome).
+- Working tree untouched; JAR hashes unchanged (§1).

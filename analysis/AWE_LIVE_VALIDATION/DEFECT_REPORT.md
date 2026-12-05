@@ -687,3 +687,36 @@ and 54 chunks, `visual_restored = 1,978`, `visual_regrown = 2,036`,
 strictly (item 5 marginal at 2,168 ticks; item 7 independent control still
 unverified). Ancient treatment **NOT OBSERVED** (maturity 1.06 < 2.25).
 See `S3B_FINAL_VERDICT.md` and `S3B_RERUN4/S3B_RERUN4_REPORT.md`.
+
+---
+
+# ADDENDUM M4 — AWE-7 digest gate failure under corrected working tree (2026-12-05)
+
+**Classification:** OWNER DECISION REQUIRED — digest change (M4 §11 stop condition)
+**Milestone:** M4 world-system integration, headless closure gate
+**Command:** `./gradlew runAwe7Validation`
+
+## Finding
+
+The isolated AWE-7 numerical digest verification FAILS against the current working tree:
+
+1. **Digest changed.** Deterministic digest `84204c360c9f7f109bcf3136c49d14adf79d52c436c380d326732de09067de66`, versus the baseline `a0163ec5cbe98a2f106b25f8ea473041982ab369d88b826e9486f76843e1810f` generated at clean revision `6a997755`. Substrate values shifted (e.g. chunk 100,100 memory 1.335070e-01 → 1.338599e-01). Persistence schema version advanced 2 → 3 (M2 ecology schema).
+2. **Actuator decision path FAIL.** `actuator_decision_path_executed` records 0 evaluations / 0 plans (baseline: 9/9). The corrected ecological dynamics now drive `VillageActuator` (`profiler` null), `ParticleVisualActuator` (`players` null) and `ResourceRegenerationActuator` (`net.minecraft.block.Blocks` unbootstrapped) into world-touching code the harness's constructor-bypassed world cannot support. The registry's per-actuator exception containment caught every failure (no crash), but the check fails.
+3. SUMMARY: 36 pass / 1 fail (baseline 37/0). `numerical.csv` sha256 `d3e4a2e8c2c60dd9ff508e108c23a3923495f2b9765b0697e4cb1a32786f56fb`.
+
+## Attribution
+
+The AWE-7 baseline predates the owner-approved S3-B recovery corrections (addenda A, C, D / Rule N), the M2 ecological redesign and the M3 substrate/weather work. Those changes intentionally alter substrate and ecological dynamics; a digest change is therefore expected, not an accident. The reference harness (`simulation_lab/reference/java/com/utdmod/ecology/Awe7Evidence.java`) was not modified.
+
+## Evidence handling
+
+- The failed rerun initially overwrote `analysis/AWE7_VALIDATION/`. Historical evidence was restored byte-identical (`numerical.csv` sha256 `2d06b18f4bec418dd2a0a9681cb02e111dd61c1ed457809c1e39a07aaae59aba`, SUMMARY `f4ee705c…`).
+- The failed rerun is preserved unchanged under `analysis/AWE_LIVE_VALIDATION/MILESTONE_4/AWE7_RERUN_2026-12-05/`.
+
+## Owner options (no agent correction applied)
+
+1. Re-baseline AWE-7 against the corrected dynamics (new expected digest recorded in the manifest).
+2. Extend the reference harness's fake world (populate `players`/`profiler`, bootstrap registries) so the actuator decision path is exercisable, then re-baseline.
+3. Roll back the working-tree corrections (rejected unless the owner explicitly chooses it — they were owner-approved).
+
+Disposition: M4 closure gate remains **open** until one of the above. No threshold, coefficient, rate, equation, or acceptance criterion was modified.

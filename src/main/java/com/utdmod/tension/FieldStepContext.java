@@ -30,6 +30,12 @@ public final class FieldStepContext {
      * Zero when modal/aspects are unused — keeps A/M/D/B fixtures unchanged.
      */
     public final double aspectExposure;
+    /**
+     * Extent ledger E in [0, 1] (D-4 fix): bounded monotone record of cumulative
+     * physical disturbance (block-removal equivalents / 500). Feeds the Depth
+     * formation ledger only; zero on the uncoupled path.
+     */
+    public final double extent;
 
     public FieldStepContext(double memoryFormationGate,
                             double stabilityFormationGate,
@@ -40,6 +46,25 @@ public final class FieldStepContext {
                             double flowExposure,
                             double regionalBaselineTarget,
                             double aspectExposure) {
+        this(memoryFormationGate, stabilityFormationGate, burstEwma, coherenceGate, discreteImpulse,
+            activationExposure, flowExposure, regionalBaselineTarget, aspectExposure, 0.0);
+    }
+
+    /**
+     * Full constructor with the extent ledger E (2026-12-03 substrate correction, D-4).
+     * E is the bounded [0,1] monotone physical-disturbance ledger; zero on the uncoupled
+     * path so all pre-existing callers are behaviour-identical.
+     */
+    public FieldStepContext(double memoryFormationGate,
+                            double stabilityFormationGate,
+                            double burstEwma,
+                            double coherenceGate,
+                            double discreteImpulse,
+                            double activationExposure,
+                            double flowExposure,
+                            double regionalBaselineTarget,
+                            double aspectExposure,
+                            double extent) {
         this.memoryFormationGate = clamp01(memoryFormationGate);
         this.stabilityFormationGate = clamp01(stabilityFormationGate);
         this.burstEwma = Math.max(0.0, burstEwma);
@@ -49,6 +74,7 @@ public final class FieldStepContext {
         this.flowExposure = Math.max(0.0, flowExposure);
         this.regionalBaselineTarget = Math.max(0.0, regionalBaselineTarget);
         this.aspectExposure = clamp01(aspectExposure);
+        this.extent = clamp01(extent);
     }
 
     public FieldStepContext(double memoryFormationGate,
@@ -96,25 +122,31 @@ public final class FieldStepContext {
 
     public FieldStepContext withImpulse(double impulse) {
         return new FieldStepContext(memoryFormationGate, stabilityFormationGate, burstEwma,
-            coherenceGate, impulse, activationExposure, flowExposure, regionalBaselineTarget, aspectExposure);
+            coherenceGate, impulse, activationExposure, flowExposure, regionalBaselineTarget, aspectExposure, extent);
     }
 
     public FieldStepContext withExposures(double activationExposure, double flowExposure) {
         return new FieldStepContext(memoryFormationGate, stabilityFormationGate, burstEwma,
             coherenceGate, discreteImpulse, activationExposure, flowExposure, regionalBaselineTarget,
-            aspectExposure);
+            aspectExposure, extent);
     }
 
     public FieldStepContext withRegionalBaseline(double regionalBaselineTarget) {
         return new FieldStepContext(memoryFormationGate, stabilityFormationGate, burstEwma,
             coherenceGate, discreteImpulse, activationExposure, flowExposure, regionalBaselineTarget,
-            aspectExposure);
+            aspectExposure, extent);
     }
 
     public FieldStepContext withAspectExposure(double aspectExposure) {
         return new FieldStepContext(memoryFormationGate, stabilityFormationGate, burstEwma,
             coherenceGate, discreteImpulse, activationExposure, flowExposure, regionalBaselineTarget,
-            aspectExposure);
+            aspectExposure, extent);
+    }
+
+    public FieldStepContext withExtent(double extent) {
+        return new FieldStepContext(memoryFormationGate, stabilityFormationGate, burstEwma,
+            coherenceGate, discreteImpulse, activationExposure, flowExposure, regionalBaselineTarget,
+            aspectExposure, extent);
     }
 
     private static double clamp01(double v) {

@@ -151,7 +151,7 @@ public class ZeroInputBaselineTest {
             FieldDerivative d = FieldDerivative.computeUnified(0.3, 0.5, 0.2, 0.3,
                     stencil, 0.0, 0.0, params);
             assertEquals(-1.16e-02,             d.dActivation, TOL, "State3 dA");
-            assertEquals(9.804310344827585864e-04, d.dMemory,  TOL, "State3 dM (threshold=0.02)");
+            assertEquals(1.005178705290212e-03,   d.dMemory,  TOL, "State3 dM (threshold=0.012, D-1 fix 2026-12-03)");
             assertEquals(3.0772161172161174e-04, d.dDepth,   TOL, "State3 dD (B3)");
             assertEquals(1.403846153846154e-03, d.dBaseline, TOL, "State3 dB (B3 local/regional)");
         }
@@ -160,7 +160,7 @@ public class ZeroInputBaselineTest {
             FieldDerivative d = FieldDerivative.computeUnified(0.5, 1.0, 0.8, 0.5,
                     stencil, 0.0, 0.0, params);
             assertEquals(-2.819444444444445e-02, d.dActivation, TOL, "State4 dA");
-            assertEquals( 1.178065260382333808e-03, d.dMemory,  TOL, "State4 dM (threshold=0.02)");
+            assertEquals( 1.192838097735816e-03, d.dMemory,  TOL, "State4 dM (threshold=0.012, D-1 fix 2026-12-03)");
             assertEquals( 2.6099999999999995e-04, d.dDepth,   TOL, "State4 dD (B3)");
             assertEquals( 2.583333333333334e-03, d.dBaseline, TOL, "State4 dB (B3 local/regional)");
         }
@@ -169,7 +169,7 @@ public class ZeroInputBaselineTest {
             FieldDerivative d = FieldDerivative.computeUnified(0.1, 0.05, 0.01, 0.1,
                     stencil, 0.0, 0.0, params);
             assertEquals(-2.038849599245639e-03, d.dActivation, TOL, "State5 dA");
-            assertEquals( 4.181230426390852503e-04, d.dMemory,  TOL, "State5 dM (threshold=0.02)");
+            assertEquals( 4.582669467353773e-04, d.dMemory,  TOL, "State5 dM (threshold=0.012, D-1 fix 2026-12-03)");
             assertEquals( 1.3686699889258028e-04, d.dDepth,   TOL, "State5 dD (B3)");
             assertEquals(-3.0747717628905726e-04, d.dBaseline, TOL, "State5 dB (B3 local/regional)");
         }

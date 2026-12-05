@@ -1,0 +1,161 @@
+=== S5-D OPTIONAL-DEPENDENCY MATRIX (server-side) — RAW ===
+Date: 2026-12-05 (Africa/Nairobi)
+Spec: demo/slim/live_campaign §9 S5-D (lines 1344–1357)
+World: world_run1_s3b · MC 1.20.4 · Fabric Loader 0.18.1 · Java 17 · -Xmx2G
+Method: dedicated server restarted per config with JARs toggled in runtime/server/mods/.
+        NO physical client was attached during the configs (server-only), per spec
+        "verify on a dedicated server without a physical client".
+Subset executed (owner-authorized reduced subset): C1, C5, C6, C7, C8.
+Not executed (excluded from reduced subset): C2, C3, C4 (UTD + single companion present).
+
+UTD declares companions as OPTIONAL in fabric.mod.json:
+        "depends": { minecraft, fabricloader, fabric-api }
+        "suggests": { justquests, scriptor, jade }
+Therefore C1/C6/C7/C8 must boot with the companion(s) entirely absent.
+
+--------------------------------------------------------------------
+C5 — UTD + ALL COMPANIONS  (BASELINE, captured from the pre-existing live server)
+     log: runtime/server/logs/latest.log   (started 15:36:06)
+--------------------------------------------------------------------
+[15:36:06] Loading 48 mods:
+      - architectury 11.1.17
+      - jade 13.3.1
+      - justquests 0.5.3
+      - scriptor 1.2.1-1.20.4
+      - utdmod 1.4.0-road-ecology
+[STDOUT]: [UTDMod] Starting initialization...
+[UTD] JustQuests integration registered: 4 objectives, reward source=utdmod:justquests_reward
+[UTD] Scriptor integration registered: words infuse_region, tension_response, regional, region_target; source=utdmod:scriptor_spell
+[STDOUT]: [UTDMod] Mod initialized!
+[Server thread/INFO]: Done (15.618s)!
+Ecology tick: LIVE (utdserver regions ages advancing; serverside).
+No crash. (Benign: "No data fixer registered for tension_wraith/tension_serpent".)
+Verdict: PASS.
+
+--------------------------------------------------------------------
+C1 — UTD ALONE  (utdmod + fabric-api ONLY)
+     log: runtime/server/logs/s5d_c1_utd_alone.log   PID 1462161
+--------------------------------------------------------------------
+[22:09:09] Loading 43 mods:            (48 - 5 companion/jij entries)
+      - fabric-api 0.97.3+1.20.4
+      ...
+      - utdmod 1.4.0-road-ecology
+  (NO architectury, jade, justquests, or scriptor anywhere in the list)
+[22:09:29] [main/ERROR]: No data fixer registered for tension_wraith      (pre-existing)
+[22:09:29] [main/ERROR]: No data fixer registered for tension_serpent     (pre-existing)
+[22:09:29] [STDOUT]: [UTDMod] Mod initialized!
+  (NO "JustQuests integration registered" line — companion absent)
+  (NO "Scriptor integration registered" line — companion absent)
+[22:09:58] [Server thread/INFO]: Done (21.918s)! For help, type "help"
+Ecology tick (RCON utdserver regions, t0 → t+4s):
+  identity=1 age=51651 -> 51656   (advancing)
+  identity=2 age=22346 -> 22351   (advancing)
+  ACTIVE.
+Benign errors only: console-input IOException (Bad file descriptor, nohup stdin closed),
+  yggdrasil public-key Connect timed out (offline-mode server). No crash, no UTD error.
+Observation (recorded per high-fidelity protocol): only region identities {1,2} were restored
+  from NBT; identities 11 and 12 present in the pre-stop live list did not reload. This is a
+  region-persistence reload observation, NOT an optional-dependency fault (see S5-D report).
+Verdict: PASS.
+
+--------------------------------------------------------------------
+C6 — UTD + ALL EXCEPT JADE  (Jade held out; architectury/justquests/scriptor present)
+     log: runtime/server/logs/s5d_c6_no_jade.log   PID 1469637
+--------------------------------------------------------------------
+[22:12:13] Loading 47 mods:
+      - architectury 11.1.17
+      - fabric-api 0.97.3+1.20.4
+      - justquests 0.5.3
+      - scriptor 1.2.1-1.20.4
+      - utdmod 1.4.0-road-ecology
+  (NO jade)
+[22:12:34] [UTD] JustQuests integration registered: 4 objectives, reward source=utdmod:justquests_reward
+[22:12:34] [UTD] Scriptor integration registered: words infuse_region, tension_response, regional, region_target; source=utdmod:scriptor_spell
+[22:12:34] [STDOUT]: [UTDMod] Mod initialized!
+  (NO "[UTD] Jade integration registered" line — Jade absent)
+[22:12:58] [Server thread/INFO]: Done (17.535s)! For help, type "help"
+Ecology tick (t0 → t+4s):
+  identity=1 age=51697 -> 51702
+  identity=2 age=22392 -> 22397
+  ACTIVE. No crash.
+=> Directly satisfies S5-C acceptance "Server starts cleanly without Jade" LIVE.
+Verdict: PASS.
+
+--------------------------------------------------------------------
+C7 — UTD + ALL EXCEPT JUSTQUESTS  (JustQuests held out)
+     log: runtime/server/logs/s5d_c7_no_justquests.log   PID 1483376
+--------------------------------------------------------------------
+[22:17:22] Loading 46 mods:
+      - architectury 11.1.17
+      - fabric-api 0.97.3+1.20.4
+      - jade 13.3.1
+      - scriptor 1.2.1-1.20.4
+      - utdmod 1.4.0-road-ecology
+  (NO justquests)
+[22:17:42] [UTD] Scriptor integration registered: words infuse_region, tension_response, regional, region_target; source=utdmod:scriptor_spell
+[22:17:42] [STDOUT]: [UTDMod] Mod initialized!
+  (NO "JustQuests integration registered" line — JustQuests absent)
+[22:18:09] [Server thread/INFO]: Done (20.346s)! For help, type "help"
+[22:18:09] [UTD] Jade integration registered: server data providers for entity and block-entity targets
+Ecology tick (t0 → t+4s):
+  identity=1 age=51938 -> 51942
+  identity=2 age=22633 -> 22637
+  ACTIVE. No crash.
+Verdict: PASS.
+
+--------------------------------------------------------------------
+C8 — UTD + ALL EXCEPT SCRIPTOR  (Scriptor held out)
+     log: runtime/server/logs/s5d_c8_no_scriptor.log   PID 1496025
+--------------------------------------------------------------------
+[22:21:57] Loading 47 mods:
+      - architectury 11.1.17
+      - fabric-api 0.97.3+1.20.4
+      - jade 13.3.1
+      - justquests 0.5.3
+      - utdmod 1.4.0-road-ecology
+  (NO scriptor)
+[22:22:16] [UTD] JustQuests integration registered: 4 objectives, reward source=utdmod:justquests_reward
+[22:22:16] [STDOUT]: [UTDMod] Mod initialized!
+  (NO "Scriptor integration registered" line — scriptor absent)
+[22:22:39] [Server thread/INFO]: Done (17.243s)! For help, type "help"
+[22:22:39] [UTD] Jade integration registered: server data providers for entity and block-entity targets
+Ecology tick (t0 → t+4s):
+  identity=1 age=52143 -> 52148
+  identity=2 age=22838 -> 22843
+  ACTIVE. No crash.
+Verdict: PASS.
+
+--------------------------------------------------------------------
+BASELINE RESTORE  (UTD + all companions → then client rejoin)
+     log: runtime/server/logs/s5d_baseline_restore.log   server PID 1499974
+--------------------------------------------------------------------
+[22:23:28] Loading 48 mods: (all companions)
+[22:23:50] [UTD] JustQuests integration registered ...
+[22:23:50] [UTD] Scriptor integration registered ...
+[22:23:50] [STDOUT]: [UTDMod] Mod initialized!
+[22:24:14] [Server thread/INFO]: Done (17.668s)!
+[22:24:14] [UTD] Jade integration registered: server data providers for entity and block-entity targets
+[22:25:35] AWEAgent[/127.0.0.1:46910] logged in with entity id 151 at (2968.5, 82.0, 2984.5)
+[22:25:35] AWEAgent joined the game
+Client relaunched: PID 1502959 (KnotClient, AWEAgent, Baritone 1.10.4, utdmod 1.4.0-road-ecology).
+Environment restored to baseline.
+
+--------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------
+Config | Description                 | Loading N mods | Crash | Done(s) | Ecology tick | Verdict
+  C5   | UTD + all companions        |      48        |  no   | 15.618  | ACTIVE       | PASS
+  C1   | UTD alone                   |      43        |  no   | 21.918  | ACTIVE       | PASS
+  C6   | UTD + all except Jade       |      47        |  no   | 17.535  | ACTIVE       | PASS
+  C7   | UTD + all except JustQuests |      46        |  no   | 20.346  | ACTIVE       | PASS
+  C8   | UTD + all except Scriptor   |      47        |  no   | 17.243  | ACTIVE       | PASS
+
+Every executed config: no crash, UTD initialized, ecology tick active, and the integration
+registration line for the held-out companion is absent (proving the integration is gated on the
+companion's presence, not eager-referenced).
+
+Mod-count arithmetic notes:
+  C5=48, C1=43 → companions+jij contribute 5 entries.
+  C6=47 (Jade absent ⇒ 48-1)
+  C8=47 (Scriptor absent ⇒ 48-1)
+  C7=46 (JustQuests absent ⇒ 48-2; JustQuests pulls one additional jar-in-jar entry).

@@ -54,7 +54,7 @@ public class ChunkTensionData extends PersistentState {
      * spatially distributed traffic ledger (see {@link SpatialTrafficLedger}). The number
      * only changes when the on-disk field contract changes.
      */
-    public static final int FIELD_CONTRACT_VERSION = 4;
+    public static final int FIELD_CONTRACT_VERSION = 5;
     /** Oldest version that has an explicit, lossless-enough migration path. */
     private static final int MIN_SUPPORTED_CONTRACT_VERSION = 1;
     private static final String CONTRACT_VERSION_KEY = "fieldContractVersion";
@@ -136,10 +136,19 @@ public class ChunkTensionData extends PersistentState {
     private final Map<ChunkPos, SpatialTrafficLedger> spatialTraffic = new HashMap<>();
     // Transient per-tick impulses consumed during substrate integration.
     private final Map<ChunkPos, Double> instantaneousImpulses = new HashMap<>();
+    // Transient per-cadence physical block-removal equivalents consumed during
+    // substrate integration into the extent ledger E (D-4 fix, 2026-12-03).
+    private final Map<ChunkPos, Double> pendingExtentBlocks = new HashMap<>();
     // Modal state per chunk (aspect intensities)
     private final Map<ChunkPos, ModalState> modalStates = new HashMap<>();
     // Map of ChunkPos to last access timestamp (ms) for TTL-based pruning
     private final Map<ChunkPos, Long> lastAccessMs = new HashMap<>();
+    // World-time TTL: last world-tick at which this chunk was touched.
+    // Preferred over wall-clock (D-7 fix, 2026-12-03): server downtime does not
+    // consume the retention budget. Set to load-time on migration from v1-v4 records.
+    private final Map<ChunkPos, Long> lastAccessWorldTicks = new HashMap<>();
+    // Current world tick, pushed by TensionServerTick each game tick (D-7 fix).
+    private volatile long currentWorldTick = 0L;
     /**
      * Records whose contract version/coordinates could not be interpreted safely.
      * They are kept verbatim and re-emitted on the next save so a version downgrade or a
@@ -765,6 +774,66 @@ public class ChunkTensionData extends PersistentState {
         return impulse;
     }
 
+    /**
+     * Accrue physical disturbance extent for a chunk (D-4 fix; nonlinear recalibration 2026-12-04).
+     *
+     * <p>{@code blocks} are block-removal equivalents for the event: 1 per mined
+     * block, 25 per mature felled tree, 10 per young tree. The accrual is consumed at
+     * the next integration step into the nonlinear monotone ledger E via the saturating
+     * exponential E_new = 1 - (1 - E_old) * exp(-deltaX / K), K=10000. E is permanent
+     * (no decay): physical removal does not heal; ecological recovery responds to the
+     * scar rather than reducing it.
+     */
+    public void addPhysicalExtent(ChunkPos pos, double blocks) {
+        if (blocks <= 0.0) {
+            return;
+        }
+        getOrCreateSubstrateState(pos);
+        pendingExtentBlocks.merge(pos, blocks, Double::sum);
+    }
+
+    /** Consume the pending extent accrual for this chunk (integration step). */
+    public double consumePendingExtent(ChunkPos pos) {
+        Double blocks = pendingExtentBlocks.remove(pos);
+        return blocks == null ? 0.0 : blocks;
+    }
+
+    // ---- World-time retention clock (D-7 fix) ----
+
+    /** Current world tick, maintained by TensionServerTick (monotonic per world). */
+    public long getWorldTick() {
+        return currentWorldTick;
+    }
+
+    /**
+     * Push the current world tick. Called once per game tick by the server tick
+     * handler. The first push with a positive value also performs the one-time
+     * load migration: any chunk whose world-time access stamp is still the
+     * zero sentinel (v1-v4 records, or no stamp) is stamped with the current
+     * world tick, so every migrated chunk starts with a full retention budget.
+     */
+    public void setWorldTick(long worldTick) {
+        if (worldTick <= 0) {
+            return;
+        }
+        if (currentWorldTick == 0L) {
+            for (java.util.Map.Entry<ChunkPos, Long> e : lastAccessWorldTicks.entrySet()) {
+                if (e.getValue() == null || e.getValue() == 0L) {
+                    e.setValue(worldTick);
+                }
+            }
+        }
+        if (worldTick > currentWorldTick) {
+            currentWorldTick = worldTick;
+        }
+    }
+
+    /** World-time last-access stamp for a chunk (migration: load-time when absent). */
+    public long getLastAccessWorldTicks(ChunkPos pos) {
+        Long v = lastAccessWorldTicks.get(pos);
+        return v == null ? 0L : v;
+    }
+
     public void clearInstantaneousImpulses() {
         instantaneousImpulses.clear();
     }
@@ -900,13 +969,16 @@ public class ChunkTensionData extends PersistentState {
         if (UTDConfig.substrateGameplayTuningEnabled) {
             externalInput += UTDConfig.substrateLocalTensionBias * getLocalTension(pos);
         }
+        // Extent accrual for this integration step (D-4 fix): consume pending block-removal
+        // equivalents and pass them into the substrate state for the bounded E ledger.
+        double extentBlocks = consumePendingExtent(pos);
         // AWE-3: sample the endogenous ecological contribution exactly once for this chunk
         // on this integration step. A null/absent provider yields NONE, which is bit-exact
         // with the uncoupled baseline.
         EndogenousSource endogenous = EndogenousCoupling.sample(world, pos);
         return current.integrateCopy(
             externalInput, incomingTransport, absoluteThroughput, regionalBaseline,
-            aspectExposure, stencil, parameters, endogenous);
+            aspectExposure, stencil, parameters, endogenous, null, extentBlocks);
     }
 
     /**
@@ -968,11 +1040,80 @@ public class ChunkTensionData extends PersistentState {
     private void touch(ChunkPos pos) {
         if (pos == null) return;
         lastAccessMs.put(pos, System.currentTimeMillis());
+        lastAccessWorldTicks.put(pos, currentWorldTick);
     }
 
     /**
-     * Prune entries not touched within the given timeout (ms).
-     * Returns number of removed chunk entries.
+     * Prune entries not touched within the given world-time budget (D-7 fix, 2026-12-03).
+     *
+     * <p>Retention is measured in <em>world time</em> (monotonic per world, persisted by
+     * vanilla): server shutdown/downtime does not consume the budget, and an unloaded
+     * chunk's frozen state survives restarts. Chunks never touched in world time
+     * (migrated records) are treated as touched at load.
+     *
+     * <p>Guards (world ticks): base timeout as passed by the caller; high derived
+     * tension (≥ {@link TensionThresholds#PRUNE_HIGH_TENSION_GUARD}) extends to
+     * 12 in-game days; contamination level 1/2 extends to 15/18 in-game days.
+     * One in-game day = 24,000 world ticks.
+     */
+    public int pruneInactiveWorld(long timeoutTicks) {
+        if (timeoutTicks <= 0) return 0;
+        long now = currentWorldTick;
+        int removed = 0;
+        java.util.List<ChunkPos> toRemove = new java.util.ArrayList<>();
+        for (java.util.Map.Entry<ChunkPos, Long> e : lastAccessWorldTicks.entrySet()) {
+            ChunkPos pos = e.getKey();
+            long last = e.getValue() != null ? e.getValue() : 0L;
+            long age = now - last;
+            if (age < 0) age = 0;
+            SubstrateState ss = substrateBoundary.get(pos);
+            double t = ss != null ? SubstrateObservationModel.computeLocalTension(ss) : 0.0;
+            int cLv = getContaminationLevel(pos);
+            long effectiveTimeout = timeoutTicks;
+            if (t >= TensionThresholds.PRUNE_HIGH_TENSION_GUARD) {
+                effectiveTimeout = Math.max(effectiveTimeout, 12L * 24000L);
+            }
+            if (cLv >= 2) {
+                effectiveTimeout = Math.max(effectiveTimeout, 18L * 24000L);
+            } else if (cLv >= 1) {
+                effectiveTimeout = Math.max(effectiveTimeout, 15L * 24000L);
+            }
+            if (age > effectiveTimeout) toRemove.add(pos);
+        }
+        for (ChunkPos pos : toRemove) {
+            SubstrateState removedState = substrateBoundary.remove(pos, "ttl_prune");
+            if (removedState != null) removedState.setMutationListener(null);
+            TensionManager.removeMetricContribution(metricContributions.remove(pos));
+            chunkStates.remove(pos);
+            recentMiningRate.remove(pos);
+            stormActive.remove(pos);
+            lastAccessMs.remove(pos);
+            lastAccessWorldTicks.remove(pos);
+            contaminationPeak.remove(pos);
+            contaminationLevel.remove(pos);
+            instantaneousImpulses.remove(pos);
+            pendingExtentBlocks.remove(pos);
+            modalStates.remove(pos);
+            traversalExposure.remove(pos);
+            traversalAxisX.remove(pos);
+            traversalAxisZ.remove(pos);
+            spatialTraffic.remove(pos);
+            removed++;
+        }
+        if (removed > 0) {
+            markDirty();
+            TensionTraceLogger.traceSystem(
+                TensionTraceClock.getServerTick(), "CHUNK_PRUNE",
+                "removed=" + removed + " timeoutTicks=" + timeoutTicks + " worldTick=" + now,
+                TensionManager.getTension(), "ttl_prune");
+        }
+        return removed;
+    }
+
+    /**
+     * Wall-clock prune (legacy). Retained for compatibility with older call sites and
+     * tests; the production scheduler now calls {@link #pruneInactiveWorld}. Chunks
+     * without a wall-clock stamp are compared against load time.
      */
     public int pruneInactive(long timeoutMs) {
         if (timeoutMs <= 0) return 0;
@@ -1000,9 +1141,11 @@ public class ChunkTensionData extends PersistentState {
             recentMiningRate.remove(pos);
             stormActive.remove(pos);
             lastAccessMs.remove(pos);
+            lastAccessWorldTicks.remove(pos);
             contaminationPeak.remove(pos);
             contaminationLevel.remove(pos);
             instantaneousImpulses.remove(pos);
+            pendingExtentBlocks.remove(pos);
             modalStates.remove(pos);
             traversalExposure.remove(pos);
             traversalAxisX.remove(pos);
@@ -1127,6 +1270,13 @@ public class ChunkTensionData extends PersistentState {
                 chunkNbt.putDouble("sBurstEwma", ss.getBurstEwma());
                 chunkNbt.putDouble("sActivationExposure", ss.getActivationExposure());
                 chunkNbt.putDouble("sFlowExposure", ss.getFlowExposure());
+                // Extent ledger E (contract v5, D-4 fix). Absent on v1-v4 records = 0.
+                chunkNbt.putDouble("sExtent", ss.getExtent());
+                // World-time last access (D-7 fix). Absent on v1-v4 records: load-time migration.
+                Long accessWorld = lastAccessWorldTicks.get(pos);
+                if (accessWorld != null) {
+                    chunkNbt.putLong("lastAccessWorldTicks", accessWorld);
+                }
             }
 
             // Modal state is part of the existing record. UTDConfig.modalEnabled gates modal
@@ -1212,6 +1362,18 @@ public class ChunkTensionData extends PersistentState {
                 }
             }
             data.lastAccessMs.put(pos, accessMs);
+            // World-time access stamp (contract v5, D-7 fix). Absent on older records:
+            // stamp 0 and let the first world-clock push backfill to load-time world
+            // ticks (one-time migration; wall-clock values cannot be mapped to world
+            // time, so the chunk receives a full new-TTL budget).
+            long accessWorld = 0L;
+            if (chunkNbt.contains("lastAccessWorldTicks", NbtElement.LONG_TYPE)) {
+                long persisted = chunkNbt.getLong("lastAccessWorldTicks");
+                if (persisted > 0) {
+                    accessWorld = persisted;
+                }
+            }
+            data.lastAccessWorldTicks.put(pos, accessWorld);
 
             // Traversal ledger (contract v3+). Missing keys on v1/v2 records mean
             // "no recorded traffic", which is the correct lossless-enough migration.
@@ -1290,12 +1452,18 @@ public class ChunkTensionData extends PersistentState {
                 if (!Double.isFinite(sBurstEwma)) sBurstEwma = 0.0;
                 if (!Double.isFinite(sActivationExposure)) sActivationExposure = 0.0;
                 if (!Double.isFinite(sFlowExposure)) sFlowExposure = 0.0;
+                // Extent ledger E (contract v5, D-4 fix). v1-v4 records migrate to 0:
+                // no physical extent was recorded under the old schema.
+                double sExtent = chunkNbt.contains("sExtent")
+                    ? chunkNbt.getDouble("sExtent") : 0.0;
+                if (!Double.isFinite(sExtent) || sExtent < 0.0) sExtent = 0.0;
+                if (sExtent > 1.0) sExtent = 1.0;
 
                 loaded.restoreFromPersistence(sActivation, sMemory, sTransport, sFieldDepth, sBaseline,
                                                sExternalInput, sReadiness, sRadius, sCapacity,
                                                sPeakActivation, sConvergence, sResistance,
                                                sMemoryTimer, sStabilityTimer, sBurstEwma,
-                                               sActivationExposure, sFlowExposure);
+                                               sActivationExposure, sFlowExposure, sExtent);
                 data.substrateBoundary.restore(pos, loaded, "nbt_restore");
             } else {
                 // Legacy chunk-only record: keep the chunk metadata but never fabricate

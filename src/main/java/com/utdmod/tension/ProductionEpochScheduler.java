@@ -52,12 +52,14 @@ public final class ProductionEpochScheduler {
         final Map<ChunkPos, Double> aspect;
         final Map<ChunkPos, EndogenousSource> endogenous;
         final Map<ChunkPos, Double> localTension;
+        final Map<ChunkPos, Double> extentBlocks;
         IntegrationEpoch epoch;
 
         PreparedStep(long boundaryTick, List<ChunkPos> candidates, int budget,
                      Map<ChunkPos, Double> impulses, Map<ChunkPos, Double> aspect,
                      Map<ChunkPos, EndogenousSource> endogenous,
-                     Map<ChunkPos, Double> localTension) {
+                     Map<ChunkPos, Double> localTension,
+                     Map<ChunkPos, Double> extentBlocks) {
             this.boundaryTick = boundaryTick;
             this.candidates = candidates;
             this.budget = budget;
@@ -65,6 +67,7 @@ public final class ProductionEpochScheduler {
             this.aspect = aspect;
             this.endogenous = endogenous;
             this.localTension = localTension;
+            this.extentBlocks = extentBlocks;
         }
     }
 
@@ -119,7 +122,8 @@ public final class ProductionEpochScheduler {
             : (int) Math.max(1L, (candidates.size() + (long) divisor - 1L) / divisor);
         PreparedStep step = new PreparedStep(tick, candidates, budget,
             captureImpulses(candidates), captureAspect(candidates),
-            captureEndogenous(candidates), captureLocalTension(candidates));
+            captureEndogenous(candidates), captureLocalTension(candidates),
+            captureExtent(candidates));
         backlog.addLast(step);
         maxBacklogDepth = Math.max(maxBacklogDepth, backlogDepth());
         if (active == null) {
@@ -235,6 +239,15 @@ public final class ProductionEpochScheduler {
         return map;
     }
 
+    /** Extent accrual capture (D-4 fix): pending block-removal equivalents per candidate. */
+    private Map<ChunkPos, Double> captureExtent(List<ChunkPos> candidates) {
+        Map<ChunkPos, Double> map = new HashMap<>();
+        for (ChunkPos pos : candidates) {
+            map.put(pos, data.consumePendingExtent(pos));
+        }
+        return map;
+    }
+
     private Map<ChunkPos, Double> captureAspect(List<ChunkPos> candidates) {
         Map<ChunkPos, Double> map = new HashMap<>();
         for (ChunkPos pos : candidates) {
@@ -293,9 +306,10 @@ public final class ProductionEpochScheduler {
                 * active.localTension.getOrDefault(pos, 0.0);
         }
         EndogenousSource endogenous = active.endogenous.getOrDefault(pos, EndogenousSource.NONE);
+        double extentBlocks = active.extentBlocks.getOrDefault(pos, 0.0);
         return current.integrateCopy(
             externalInput, incomingTransport, absoluteThroughput, regionalBaseline,
-            aspectExposure, stencil, parameters, endogenous);
+            aspectExposure, stencil, parameters, endogenous, null, extentBlocks);
     }
 
     private void install(ChunkPos pos, SubstrateState next) {
@@ -306,6 +320,6 @@ public final class ProductionEpochScheduler {
             next.getCapacity(), next.getPeakActivation(), next.getConvergence(),
             next.getStructuralResistance(), next.getMemoryTimerSeconds(),
             next.getStabilityTimerSeconds(), next.getBurstEwma(),
-            next.getActivationExposure(), next.getFlowExposure());
+            next.getActivationExposure(), next.getFlowExposure(), next.getExtent());
     }
 }

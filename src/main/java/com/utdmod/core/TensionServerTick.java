@@ -65,6 +65,28 @@ public final class TensionServerTick {
      */
     static final double TELEPORT_DISCONTINUITY_HORIZONTAL = 4.0;
     static final double TELEPORT_DISCONTINUITY_VERTICAL = 4.0;
+
+    /**
+     * Run-1 amendment A-1 (owner-authorized 2026-12-02). Multiplier applied to the
+     * MOVEMENT perturbation amounts so locomotion alone can reach
+     * {@link com.utdmod.tension.TensionThresholds#CHUNK_REGION_FORMATION_THRESHOLD}.
+     *
+     * <p>Scope is the MOVEMENT source only. Decay, mining, forestry, thresholds, aspect
+     * channels and the S-channel are unchanged. Rationale and equilibrium arithmetic are
+     * recorded in {@code analysis/AWE_LIVE_VALIDATION/AMENDMENT_A1_MOVEMENT_GAIN.md}.
+     */
+    static final double MOVEMENT_IMPULSE_SCALE = 2.0;
+
+    /**
+     * Minimum squared per-tick displacement for a tick to count as locomotion.
+     *
+     * <p>Run-1 amendment A-1 (owner-authorized 2026-12-02). The shipped value was
+     * {@code 0.01} (0.1 blocks/tick = 2.0 m/s), which silently discarded slow but real
+     * walking such as Baritone pathing through forest undergrowth (~0.6–0.7 m/s). The
+     * new floor is {@code 0.0004} (0.02 blocks/tick = 0.4 m/s): real slow locomotion is
+     * counted, while stationary jitter is still ignored.
+     */
+    static final double MOVEMENT_MIN_DISPLACEMENT_SQ = 0.0004;
     private static final Map<String, Double> cumulativeSources = new HashMap<>();
     private static final Map<UUID, Integer> lastKnownRegionByPlayer = new LinkedHashMap<>();
     private static int lastGlobalLevel = 0;
@@ -332,6 +354,9 @@ public final class TensionServerTick {
     private static void tickSubstrate(MinecraftServer server) {
         for (ServerWorld sw : server.getWorlds()) {
             ChunkTensionData chunkData = ChunkTensionData.getServerState(sw);
+            // World-time retention clock (D-7 fix): monotonic world time, pushed every tick.
+            // Downtime does not advance it, so shutdown/restart never consumes the TTL budget.
+            chunkData.setWorldTick(sw.getTime());
             com.utdmod.tension.ProductionEpochScheduler scheduler = chunkData.getProductionScheduler();
 
             // Fallback to synchronous path if scheduler not yet initialised
@@ -386,9 +411,12 @@ public final class TensionServerTick {
                 }
             }
 
-            // Prune inactive substrate entries (every ~5 min)
+            // Prune inactive substrate entries (every ~5 min, world-time budget; D-7 fix).
+            // Base TTL: 3 in-game days (72,000 world ticks). Guards inside
+            // pruneInactiveWorld extend to 12/15/18 in-game days for
+            // high-tension / contaminated chunks.
             if (tickCounter % (20 * 60 * 5) == 0) {
-                chunkData.pruneInactive(45L * 60L * 1000L);
+                chunkData.pruneInactiveWorld(3L * 24000L);
             }
         }
     }
@@ -399,6 +427,8 @@ public final class TensionServerTick {
      * Kept as reference — not the normal production execution path.
      */
     private static void tickSubstrateSynchronous(ServerWorld sw, ChunkTensionData chunkData) {
+        // World-time retention clock (D-7 fix) — same as the scheduler path.
+        chunkData.setWorldTick(sw.getTime());
         List<ChunkPos> loadedSubstrateChunks = chunkData.collectLoadedIntegrationCandidates(
             (x, z) -> sw.isChunkLoaded(x, z));
         ExperimentLogger.logIntegrationStep(
@@ -407,9 +437,9 @@ public final class TensionServerTick {
         long tick = com.utdmod.core.TensionTraceClock.getServerTick();
         runInterpretationAndActuators(sw, chunkData, loadedSubstrateChunks, tick);
 
-        // Prune inactive substrate entries (every ~5 min)
+        // Prune inactive substrate entries (every ~5 min, world-time budget; D-7 fix)
         if (tickCounter % (20 * 60 * 5) == 0) {
-            chunkData.pruneInactive(45L * 60L * 1000L);
+            chunkData.pruneInactiveWorld(3L * 24000L);
         }
     }
 
@@ -528,12 +558,17 @@ public final class TensionServerTick {
             markChunkObserved(player.getUuid(), chunkPos);
             return;
         }
-        if (dx * dx + dy * dy + dz * dz > 0.01) {
+        if (dx * dx + dy * dy + dz * dz > MOVEMENT_MIN_DISPLACEMENT_SQ) {
             String moveAction = "walk";
             double amount = 0.0015;
             if (player.isFallFlying())                              { moveAction = "elytra"; amount = 0.0035; }
             else if (player.isSprinting())                          { moveAction = "sprint"; amount = 0.0022; }
             else if (player.isTouchingWater() || player.isSubmergedInWater()) { moveAction = "swim"; amount = 0.002; }
+            // Run-1 amendment A-1 (owner-authorized 2026-12-02): locomotion gain x2 so
+            // movement alone can establish a region at CHUNK_REGION_FORMATION_THRESHOLD
+            // for the S3-B treatment/control precondition. Scope: MOVEMENT source only.
+            // See analysis/AWE_LIVE_VALIDATION/AMENDMENT_A1_MOVEMENT_GAIN.md.
+            amount *= MOVEMENT_IMPULSE_SCALE;
             if (world.getRegistryKey().equals(World.NETHER))        { moveAction += "_nether"; amount *= 1.25; }
 
             boolean applied = ResearchPerturbationBridge.applyLocalPerturbation(

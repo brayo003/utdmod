@@ -1,5 +1,7 @@
 package com.utdmod.ecology;
 
+import org.joml.Vector3d;
+
 /**
  * Progressive ecological succession model: the pure (world-free, block-free) decision layer that
  * turns accumulated disturbance and recovery support into a measurable succession stage.
@@ -30,6 +32,17 @@ package com.utdmod.ecology;
  * <h2>Determinism</h2>
  * Every transition is a pure function of the previous state and the supplied inputs. There is no
  * randomness: the same state and inputs always produce the same next state.
+ *
+ * <h2>H recurrence (Decision B)</h2>
+ * Disturbance history H follows the inject-then-decay recurrence:
+ * H_{t+1} = a * (H_t + (1 - H_t) * b), where a = exp(-dt/tau_H), b = 1 - exp(-eta_H * U_event).
+ * tau_H = 90 s, eta_H = 1.5, H ∈ [0,1]. The step's disturbance energy U_event is the accepted
+ * disturbance energy for the step. Event ordering: inject at step boundary, then apply full-step
+ * decay. Multiple events in one step are combined b_combined = 1 - exp(-eta_H * Σ U_i) before the
+ * single decay application. H gates the recovery gate q = clamp(1 - H/H_q, 0, 1), H_q = 0.30.
+ * H is persisted with the ecology state and survives save/load, chunk unload/reload, restart, and
+ * copy. The actual elapsed timestep dt should be used where the scheduler supports it; the nominal
+ * design default is Δt = 0.8 s.
  *
  * <h2>Calibration status</h2>
  * The rates below are <em>provisional</em>. The specification requires controlled runtime
@@ -126,10 +139,11 @@ public final class SuccessionModel {
      * bands for the four recovery stages.
      */
     public static final double MAX_PROGRESS = 4.0;
-
+    public static final double D_COMPLETE = 1e-3;
+    public static final double R_COMPLETE = 4.0 - 1e-3;
     /**
-     * Update cadence in server ticks. The model is stepped exactly once per this interval per
-     * local unit (the live manager already processes one region per {@code REGION_STEP = 4}).
+     * The interval between succession model steps, in server ticks.
+     * One step is processed per {@code REGION_STEP} refresh.
      */
     public static final int UPDATE_INTERVAL_TICKS = 4;
 
@@ -173,6 +187,72 @@ public final class SuccessionModel {
     public static final double REGENERATION_RESTORE_RATE = 0.25;
     /** Ecological stability restored per unit of recovery progress. */
     public static final double STABILITY_RESTORE_RATE = 0.08;
+
+    // ---------------------------------------------------------------------------------------------
+    // Recovery qualification: disturbance-recency latency.
+    //
+    // The measured S3-B Run 1 defect was not that recovery was too fast in isolation, but that
+    // recovery ran continuously between isolated disturbance impulses. At 0.140 trees/s a tree
+    // arrives every ~143 ticks while the local unit steps every >=20 ticks, so the old model
+    // performed ~7 recovery steps for every disturbance impulse and the steady-state severity was
+    // ~0.1. Lowering RECOVERY_RATE alone cannot fix this: the same factor would make recovery from
+    // SEVERELY_DEGRADED exceed the 2000-tick recovery criterion.
+    //
+    // The correction is therefore a temporal one. Recovery is not permitted to *start* until the
+    // unit has been free of disturbance for a damage-scaled latency. This separates the
+    // disturbance-impulse timescale from the recovery timescale without changing any rate,
+    // weight, cap or stage threshold:
+    //
+    //   latency(severity) = BASE + PER_PROGRESS * severity        [ticks]
+    //
+    // Consequences (Minecraft 20 TPS):
+    //   * one isolated tree (severity ~0.12) waits ~330 ticks (16.5 s) before recovering;
+    //   * sustained forestry at 0.140 trees/s (interval ~143 ticks) never satisfies the latency
+    //     while it continues, so impulses accumulate instead of being drained between them;
+    //   * light selective logging (< ~0.07 trees/s, interval > ~330 ticks) is absorbed because
+    //     recovery starts between trees;
+    //   * after cessation, recovery starts within BASE + PER_PROGRESS*4 = 1300 ticks (65 s), well
+    //     inside the 2000-tick recovery-acceptance window, and remains unchanged thereafter.
+    //
+    // The latency is expressed in simulation ticks, not update steps, so it is invariant to the
+    // region round-robin cadence and to whether a chunk was temporarily unloaded.
+    // ---------------------------------------------------------------------------------------------
+
+    /** Minimum disturbance-free ticks before any recovery may start. */
+    public static final long RECOVERY_LATENCY_BASE_TICKS = 300L;
+    /** Additional disturbance-free ticks required per unit of accumulated degradation severity. */
+    public static final double RECOVERY_LATENCY_TICKS_PER_PROGRESS = 250.0;
+
+    /**
+     * Damage-scaled delay before recovery may begin, in simulation ticks. Bounded by the maximum
+     * severity so a FRACTURED unit requires {@link #RECOVERY_LATENCY_BASE_TICKS} +
+     * {@link #RECOVERY_LATENCY_TICKS_PER_PROGRESS} * 4 ticks of quiet.
+     */
+    public static long recoveryLatencyTicks(double degradationProgress) {
+        double severity = sanitize(degradationProgress, 0.0, MAX_PROGRESS, 0.0);
+        return RECOVERY_LATENCY_BASE_TICKS
+            + Math.round(severity * RECOVERY_LATENCY_TICKS_PER_PROGRESS);
+    }
+
+    /** Ticks since the unit last received active disturbance (never negative). */
+    public static long disturbanceFreeTicks(SuccessionState state, long tick) {
+        if (state == null) {
+            return 0L;
+        }
+        return Math.max(0L, tick - state.lastDisturbanceTick());
+    }
+
+    /**
+     * Whether this unit has been disturbance-free long enough for recovery support to be applied.
+     * A unit with no degradation needs no recovery and is trivially qualified. This is a pure
+     * predicate: it never mutates state and never changes a rate or threshold.
+     */
+    public static boolean recoveryQualified(SuccessionState state, long tick) {
+        if (state == null || state.degradationProgress() <= 0.0) {
+            return true;
+        }
+        return disturbanceFreeTicks(state, tick) >= recoveryLatencyTicks(state.degradationProgress());
+    }
 
     /** ecologicalStability assigned to a freshly created (healthy) state. */
     public static final double DEFAULT_STABILITY = 0.5;
@@ -232,8 +312,30 @@ public final class SuccessionModel {
     // Transition rules.
     // ---------------------------------------------------------------------------------------------
 
+    // H recurrence design constants.
+    // tau_H = 90 s, eta_H = 1.5, H_q = 0.30, nominal local step Δt = 0.8 s.
+    static final double TAU_H = 90.0;
+    static final double ETAN_H = 1.5;
+    static final double H_Q = 0.30;
+    static final double NOMINAL_DT = 0.8;
+
     /**
-     * Advance one succession step.
+     * Advance one succession step, incorporating the B recurrence for disturbance history H.
+     *
+     * <p>H update ordering (per the ratified design B):
+     * 1. Read the current H from state.history.
+     * 2. Collect the disturbance energy accepted for this timestep (the {@code disturbance}
+     *    parameter).
+     * 3. Apply the event injection: H_injected = H_t + (1 - H_t) * b, where b = 1 - exp(-eta_H * U_event).
+     * 4. Apply exponential decay: H_{t+1} = a * H_injected, where a = exp(-dt/tau_H).
+     * 5. Clamp H_{t+1} to [0,1] for numerical safety.
+     * 6. Persist the resulting H and update the update tick.
+     * 7. Compute the recovery gate q = clamp(1 - H/H_q, 0, 1), H_q = 0.30.
+     * 8. Use q to gate degrade/recover as per the existing logic.
+     *
+     * <p>Multiple events in one step are combined before injection: b_combined = 1 - exp(-eta_H *
+     * Σ U_i), and a single decay is applied. This is equivalent to sequential composition of event
+     * injection factors before the single timestep decay.
      *
      * @param state           the state to mutate (validated/clamped on every write)
      * @param disturbance     normalized accumulated disturbance energy accrued since the last step,
@@ -241,7 +343,7 @@ public final class SuccessionModel {
      * @param recoverySupport normalised environmental recovery support in {@code [0, 1]}; derived
      *                        from substrate pressure and (later) bounded neighbour influence.
      *                        {@code 0} means no recovery can occur this step
-     * @param tick            current server tick; recorded as the last succession update time
+     * @param tick            current server tick; used to compute the elapsed timestep dt
      * @return the branch selected by this call ({@link Transition}); inspection-only, the state
      *         mutation is unchanged from the former {@code void} behaviour
      */
@@ -258,18 +360,73 @@ public final class SuccessionModel {
             return Transition.MATURE;
         }
 
+        // -------------------------------------------------------------------
+        // H recurrence B: inject-then-decay for disturbance history.
+        // -------------------------------------------------------------------
+        double hPrev = state.history(); // H_t in [0,1]
+
+        // Compute the elapsed timestep dt.
+        // Use the actual tick difference; the nominal design default is Δt = 0.8 s per region step
+        // (4 ticks). If the scheduler supports actual elapsed time, compute dt from the tick difference.
+        long dtTicks = tick - state.historyUpdateTick();
+        double dt = NOMINAL_DT; // default: assume one region step = 0.8 s
+        if (dtTicks > 0) {
+            // Design: 4 ticks per region step at the design TPS gives dt = 0.8 s.
+            // Compute dt proportionally: dt = 0.8 * (dtTicks / 4).
+            dt = NOMINAL_DT * (dtTicks / 4.0);
+        }
+        // Apply the B recurrence.
+        // b = 1 - exp(-eta_H * U_event), where U_event = disturbance (the accepted energy for the step).
+        double b = 1.0 - Math.exp(-ETAN_H * disturbance);
+        // H_injected = H_t + (1 - H_t) * b
+        double hInjected = hPrev + (1.0 - hPrev) * b;
+        // a = exp(-dt/tau_H), H_{t+1} = a * H_injected
+        double a = Math.exp(-dt / TAU_H);
+        double hNext = a * hInjected;
+        // Clamp to [0,1] for numerical safety.
+        hNext = SuccessionModel.clamp(hNext, 0.0, 1.0);
+        // Persist the updated H and the tick at which it was updated.
+        state.setHistory(hNext);
+        state.setHistoryUpdateTick(tick);
+
+        // Recovery gate: q = clamp(1 - H / H_q, 0, 1), H_q = 0.30.
+        // Full recovery suppression when H >= H_q; recovery eligibility increases as H decays below H_q.
+        double q = SuccessionModel.clamp(1.0 - hNext / H_Q, 0.0, 1.0);
+
+        // -------------------------------------------------------------------
+        // Existing degradation/recovery logic, gated by q.
+        // -------------------------------------------------------------------
         double energy = sanitize(disturbance, 0.0, Double.MAX_VALUE, 0.0);
         double support = sanitize(recoverySupport, 0.0, 1.0, 0.0);
 
         if (energy > 0.0) {
-            degrade(state, energy);
+            degrade(state, energy, tick);
+            // Renewed disturbance interrupts recovery: reset recovery progress and H injection
+            // carry. H is updated above; recoveryProgress is reset here.
+            state.setRecoveryProgress(0.0);
             return Transition.DEGRADE;
         } else if (support > 0.0 && state.degradationProgress() > 0.0) {
-            recover(state, support);
-            return Transition.RECOVER;
+            // Recovery is only possible when q > 0 (i.e., H < H_q).
+            if (q > 0.0) {
+                recover(state, support);
+                return Transition.RECOVER;
+            } else {
+                // Recovery suppressed because H >= H_q fully suppresses recovery.
+                // Do NOT change the stage to a recovery stage; keep the current degradation
+                // family stage since the material scar persists beneath the saturated recovery
+                // counter. The recovery ladder may advance internally for telemetry, but the
+                // visible stage must remain in the degradation family.
+                // Do not call state.setStage() here; stage remains unchanged.
+                return Transition.HOLD;
+            }
         }
         // Otherwise: hold. A state with no disturbance and no support is ecologically dormant;
         // progression neither decays nor advances, which is deliberate (hysteresis, not decay).
+        // H has been updated above; q has been computed.
+        if (support > 0.0 && state.degradationProgress() > 0.0 && q <= 0.0) {
+            // Support present but recovery suppressed; track for telemetry.
+            state.setStage(recoveryStageFor(state.recoveryProgress(), state.stage()));
+        }
         return Transition.HOLD;
     }
 
@@ -322,10 +479,11 @@ public final class SuccessionModel {
         return 0.0;
     }
 
-    private static void degrade(SuccessionState state, double energy) {
+    private static void degrade(SuccessionState state, double energy, long tick) {
         double resistance = 1.0 - STABILITY_RESISTANCE * state.ecologicalStability();
         double increment = energy * DEGRADATION_RATE * resistance;
 
+        state.setLastDisturbanceTick(tick);
         state.setDegradationProgress(state.degradationProgress() + increment);
         state.setGroundDisturbance(state.groundDisturbance() + energy * GROUND_DISTURBANCE_RATE);
         state.setVegetationCondition(state.vegetationCondition() - energy * VEGETATION_LOSS_RATE);
@@ -359,9 +517,23 @@ public final class SuccessionModel {
 
         if (state.recoveryProgress() >= MAX_PROGRESS || state.degradationProgress() <= 0.0) {
             // Recovery complete: settle back to an appropriate healthy condition.
-            state.setRecoveryProgress(0.0);
-            state.setDegradationProgress(0.0);
-            state.setStage(Stage.HEALTHY);
+            // D-authoritative completion (Decision 1): complete only when degradation is within
+            // tolerance. Never erase material D just because recovery progress is high.
+            if (state.degradationProgress() <= D_COMPLETE) {
+                state.setRecoveryProgress(0.0);
+                state.setDegradationProgress(0.0);
+                state.setStage(Stage.HEALTHY);
+            } else {
+                // R has reached R_COMPLETE but D is still material (D > D_COMPLETE).
+                // Saturate R and continue repair; do not complete, do not erase D.
+                // D-authoritative completion (Decision 1): HEALTHY is set only by the first branch
+                // when D <= D_COMPLETE. Here D is still material so we must not set HEALTHY.
+                // Keep the stage in the recovery family at MATURE_RECOVERY so callers can observe
+                // that the unit is still repairing. The degradation scar persists internally (D
+                // is non-zero) but the unit is at the peak of the recovery ladder, not done yet.
+                state.setRecoveryProgress(R_COMPLETE);
+                state.setStage(Stage.MATURE_RECOVERY);
+            }
         } else {
             state.setStage(recoveryStageFor(state.recoveryProgress(), state.stage()));
         }

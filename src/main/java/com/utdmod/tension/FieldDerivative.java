@@ -207,6 +207,7 @@ public class FieldDerivative {
                 + parameters.depthLedgerMemoryGain * memoryGate
                 + parameters.depthLedgerFlowGain * flowSat
                 + parameters.depthLedgerAspectGain * aspectSat
+                + parameters.depthLedgerExtentGain * ctx.extent
                 + parameters.depthLedgerOrganizationGain * organization * activityGate
                 + parameters.depthLedgerBaselineGain
                     * (ctx.regionalBaselineTarget / (1.0 + ctx.regionalBaselineTarget))

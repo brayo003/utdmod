@@ -1,0 +1,166 @@
+S3-K INDIVIDUAL ACTUATOR COVERAGE — `weather`
+================================================================
+Batch: COMPREHENSIVE_CAMPAIGN_CONTINUATION (batch 3j)
+Date:  2026-12-05  (live session `2026-12-05T15-36-33`, still running)
+World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+Raw evidence only. The human-readable report is EXPERIMENTS/S3-K_weather.md.
+
+Live session telemetry (the file below is LIVE-GROWING; all counts are "at capture"):
+analysis/AWE_LIVE_VALIDATION/runtime/server/logs/utd_experiments/2026-12-05T15-36-33/experiment.jsonl
+(size ~4.8 GB at capture)
+
+----------------------------------------------------------------
+1. ARTIFACT INTEGRITY (sha256)
+----------------------------------------------------------------
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/server/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  runtime/client_utd/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  build/libs/utdmod-1.4.0-road-ecology.jar
+=> server == client == build ; unchanged this batch.
+
+----------------------------------------------------------------
+2. SOURCE MAP — where `weather` lives (read-only)
+----------------------------------------------------------------
+(a) The per-chunk actuator `WeatherActuator` is a DELIBERATE NO-OP
+    (src/main/java/com/utdmod/field/WeatherActuator.java, whole class L10-L22):
+        public final class WeatherActuator implements FieldActuator {
+          @Override
+          public ActuatorOutcome actuate(ServerWorld world, ChunkInterpretation interpretation) {
+            // Regional weather applied once per world tick in TensionServerTick.
+            return ActuatorOutcome.NO_CHANGE;          // L15
+          }
+          @Override public String getId() { return "weather"; }   // L19-L21
+        }
+    Class doc (L6-L9): "Per-chunk weather actuation is handled by RegionalWeatherCoordinator.
+    This actuator remains registered for telemetry compatibility."
+
+(b) The registry registers it (8/8) but HARD-SKIPS it during dispatch
+    (src/main/java/com/utdmod/field/FieldActuatorRegistry.java):
+      initialize() L69-L79:
+        register(new MobBehaviorActuator());
+        register(new VillageActuator());
+        register(new WeatherActuator());      // L73
+        ... (8 total)
+      actuateAll() L25-L67 — the dispatch loop L33-L36:
+        for (FieldActuator actuator : ACTUATORS.values()) {
+          if ("weather".equals(actuator.getId())) { continue; }   // L34-L35: weather skipped
+          ...
+        }
+    => The `weather` actuator can NEVER be invoked through the live per-chunk path, so it
+       emits ZERO `actuator_invocation` records (section 3). (Record A14.)
+
+(c) The REAL world-level weather machine is `RegionalWeatherCoordinator`
+    (src/main/java/com/utdmod/interpretation/RegionalWeatherCoordinator.java):
+      constants L32-L47:
+        MIN_WEATHER_EVIDENCE   = 0.05
+        THUNDER_STRESS_START   = 0.62   THUNDER_STRESS_STOP   = 0.55
+        THUNDER_ACTIVATION     = 0.35   THUNDER_TRANSPORT     = 0.12
+        RAIN_STRESS_START      = 0.38   RAIN_STRESS_STOP      = 0.30
+        RAIN_STABILITY_START   = 0.72   RAIN_STABILITY_STOP   = 0.80
+      decide(...)  L163-L185 (pure function):
+        if (meanEvidence < MIN_WEATHER_EVIDENCE) return NONE;            // no history -> no actuation
+        if (meanStress > thunderThresh && meanActivation > 0.35 && meanTransport > 0.12) return THUNDER;
+        if (meanStress > rainThresh    && meanStability < rainStabThresh)               return RAIN;
+        return CLEAR;
+      applyWorldWeather(...) L191-L257 — production entry point: aggregates ALL chunk
+        interpretations into meanStress / meanStability / meanActivation / meanTransport /
+        meanEvidence (L195-L219), calls decide(...) (L221), wires real ServerWorld ->
+        WeatherState/WeatherEventSink, then applyDecision(...) (L256).
+      applyDecision(...) L109-L153 — actuates ServerWorldProperties and logs a transition ONLY
+        when the OBSERVED raining flag actually flips (L146-L152):
+            boolean rainingBefore = state.isRaining();     // L114
+            ... actuate ...
+            boolean rainingAfter  = state.isRaining();      // L146
+            if (!rainingBefore &&  rainingAfter) sink.logTransition(t, "START_RAIN");
+            else if (rainingBefore && !rainingAfter) sink.logTransition(t, "STOP_RAIN");
+        Doc L88-L95 explicitly states: "makes startup on an already-raining world emit nothing —
+        as required by the Milestone 3 specification (AC-7: 0 START_RAIN logs if already raining)".
+      logTransition -> ExperimentLogger.logGlobalDecision(t, world, "weather_regional", event,
+        reason, effect, SUCCESS)  L251-L252.
+
+(d) Call sites (live) — src/main/java/com/utdmod/core/TensionServerTick.java:
+      runInterpretationAndActuators(...) L446-L471: applyWorldWeather(sw, interpretations) at L454,
+        then per-chunk FieldActuatorRegistry.actuateAll(sw, interpretation) at L460.
+      runActuatorsFromSnapshot(...)      L477-L497: applyWorldWeather(...) at L481,
+        then actuateAll(...) at L487.
+    => RegionalWeatherCoordinator.applyWorldWeather IS invoked live, twice per interpreted tick set.
+
+----------------------------------------------------------------
+3. LIVE DISPATCH CENSUS — `weather` per-chunk invocations
+----------------------------------------------------------------
+grep over the ENTIRE utd_experiments log tree (all four 2026-12-05 run dirs):
+  pattern `"actuator":"weather"` .......................... 0 matches
+  pattern `weather_regional|START_RAIN|STOP_RAIN`.......... 0 matches
+Same patterns over `runtime/server/logs/` (all logs) ........ 0 matches
+Same substring `weather` over the 4.8 GB live file .......... 0 matches  (control: `actuator_invocation` = 11,714,605 matches in the same file, so the scan IS reaching the data)
+=> The `weather` actuator is dispatched ZERO times (consistent with the L34-L35 skip). Its
+   individual coverage cannot be established from the per-chunk live path as shipped.
+
+----------------------------------------------------------------
+4. WORLD-LEVEL DECISION INPUT (live interpretation telemetry)
+----------------------------------------------------------------
+Source: `interpretation_snapshot` records (every SUBSTRATE_SNAPSHOT_PERIOD = 20 ticks per chunk;
+InterpretationService.compute() L81 -> ExperimentLogger.logInterpretationSnapshot). Each carries
+`ecological_stress` and `environmental_stability`, exactly the two chunk inputs that
+applyWorldWeather averages into meanStress / meanStability.
+
+Whole-file aggregate over THIS session (single grep|python pass, at capture):
+  interpretation_snapshots .......................... 420,888
+  meanStress     (mean ecological_stress) ........... 0.594094
+  meanStability  (mean environmental_stability) ..... 0.590178
+  ecological_stress       min 1e-06   max 1.0
+  environmental_stability min 1e-06   max 0.664886      <-- ALWAYS < RAIN_STABILITY_START (0.72)
+  ecological_stress > 0.38 (RAIN_STRESS_START) ...... 384,602  (91.38 %)
+  environmental_stability < 0.72 ................... 420,888  (100.00 %)
+
+Worked decision on the live aggregate (decide() L163-L185):
+  meanEvidence : target-chunk substrate A=0.000 M=0.488 D=0.077 B=0.297 T=0.113
+                 -> magnitude = 0.488+0.077+0.297+0.113 = 0.975
+                 -> computeEvidence = 1 - exp(-0.975/0.05) ~= 1.0  >> MIN_WEATHER_EVIDENCE 0.05  => passes
+  THUNDER?     : meanStress 0.594 > 0.62 (START, since thundering=false)? NO  => not THUNDER
+  RAIN?        : meanStress 0.594 > 0.38 (START) AND meanStability 0.590 < 0.72 (START)? YES
+                 => decide(...) returns RAIN on essentially EVERY tick.
+  (Regional meanStability is a mean of values all < 0.72 in 100 % of chunks, so it is < 0.72
+   unconditionally; RAIN's stability gate can never fail in this world.)
+
+----------------------------------------------------------------
+5. WHY NO `weather_regional` / `START_RAIN` / `STOP_RAIN` RECORD APPEARS
+----------------------------------------------------------------
+applyDecision (L146-L152) logs ONLY on an actual flip of the observed raining flag. The world is
+ALREADY raining (section 6), so decision RAIN sets nothing (L130-L132: `if (!state.isRaining())`) and
+rainingBefore == rainingAfter == true -> no log. This is EXACTLY the documented AC-7 behaviour
+(L88-L95). Therefore the ABSENCE of transition records is CONSISTENT with the coordinator actively
+deciding RAIN every tick — it is not evidence the coordinator is inactive.
+
+----------------------------------------------------------------
+6. WORLD WEATHER STATE (level.dat, gzip-decoded NBT)
+----------------------------------------------------------------
+  world_run1_s3b/level.dat               : raining (byte)=1  thundering (byte)=0
+                                           rainTime(int)=27924  thunderTime(int)=1761  clearWeatherTime(int)=0
+  world_s3b_fresh.pre-run1/level.dat      : raining (byte)=1  thundering (byte)=0
+                                           rainTime(int)=90071  thunderTime(int)=7494  clearWeatherTime(int)=0
+  UTD_CAUSAL_ATTRIBUTION_002/level.dat    : raining (byte)=0  thundering (byte)=0
+                                           rainTime(int)=109792 thunderTime(int)=77522 clearWeatherTime(int)=0
+=> The run world is RAINING (and not thundering). The fresh pre-run1 baseline was ALSO raining, so
+   the rain state predates this run's operation. UTD's coordinator, deciding RAIN on ~every tick and
+   never CLEAR, never removes it. Whether UTD pins/extends the rain period cannot be distinguished
+   from telemetry (rainTime is a finite vanilla countdown; a false->true re-arm would log START_RAIN,
+   of which there are ZERO — so within the observed window the flag never flipped).
+
+----------------------------------------------------------------
+7. COMMAND-SURFACE PROBE (observability)
+----------------------------------------------------------------
+- `utdserver` requires an explicit subcommand (e.g. `utdserver regions`); no weather query exists.
+- `execute if predicate minecraft:clear_weather|raining|thundering run ...` is INERT on this server:
+  the probe returns EMPTY, exactly like a deliberately bogus predicate
+  (`execute if predicate minecraft:__nope__`), while valid `seed` / `data get` return real output.
+  So the whole-run capture's `[weather_clear]` probe (RAW/live_snapshots.txt) yields no information.
+=> Weather state is only recoverable from `level.dat` (section 6), not from any live command surface.
+
+----------------------------------------------------------------
+8. INTEGRITY / NO-MUTATION
+----------------------------------------------------------------
+- This batch performed NO world mutation, NO fixture, NO administrative command against the live
+  world. It is a read-only census of live telemetry + read-only source inspection + offline
+  decompression of level.dat copies.
+- No exception attributable to `weather` in the run (it is never even invoked).
+- Working tree untouched; JAR hashes unchanged (section 1).

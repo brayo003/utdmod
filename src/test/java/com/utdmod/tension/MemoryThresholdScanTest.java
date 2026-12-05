@@ -35,7 +35,7 @@ public class MemoryThresholdScanTest {
     private static SpatialStencil zeroStencil() { return new SpatialStencil(); }
 
     /** Expected threshold value. Fails loudly if changed without updating this test. */
-    private static final double EXPECTED_THRESHOLD = 0.02;
+    private static final double EXPECTED_THRESHOLD = 0.012;
 
     // -----------------------------------------------------------------------
     // T-0  Threshold value assertion

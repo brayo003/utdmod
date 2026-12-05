@@ -1,0 +1,78 @@
+# S5-A RAW — JustQuests integration live evidence
+# World: world_run1_s3b   Build: utdmod-1.4.0-road-ecology
+# Server PID 511565 (RCON 25575) ; Client PID 1302066 (AWEAgent)
+# Site: chunk (189,186) = player chunk, region identity=11 (state GROWING at time of test)
+# ---------------------------------------------------------------------------
+
+## 1. Quest definitions loaded (custom-quests.json -> server log)
+[21:14:47] Custom quest s5a_* invalid: No key rewards in MapLike[...]   (7 quests, schema requires rewards)
+[21:14:47] Loaded 1 custom quest(s)          (only s5a_actuation decoded)
+[21:15:10] Loaded 8 custom quest(s)          (after adding "rewards": [])
+[21:15:25] Loaded 8 custom quest(s)
+[21:18:01] Loaded 11 custom quest(s)         (after adding s5a2_* trio)
+[21:18:07] Loaded 11 custom quest(s)
+[21:18:31] Loaded 12 custom quest(s)         (after adding s5a2_actuation)
+[21:18:37] Loaded 12 custom quest(s)
+
+Objective types exercised (all four utdmod:* MAP_CODECs decoded + evaluated):
+  utdmod:region_state     s5a_region_state_positive / _negative ; s5a2_region_state_positive / _age_negative
+  utdmod:substrate_condition  s5a_substrate_positive / _negative
+  utdmod:succession_stage     s5a_succession_positive / _negative
+  utdmod:discover_region      s5a_discover_positive ; s5a2_discover_positive
+
+## 2. Server-log completions
+[21:15:45] AWEAgent completed S5A succession positive!
+[21:15:45] AWEAgent completed S5A substrate positive!
+[21:18:11] AWEAgent completed S5A2 region_state positive (GROWING)!
+[21:18:11] AWEAgent completed S5A2 discover positive (GROWING)!
+[21:18:50] AWEAgent completed S5A2 actuation!
+
+## 3. Client-log accept/claim/completion (authoritative)
+[21:15:45] ✓ Quests accepted: 8
+[21:15:45] ✓ Quest completed: S5A succession positive
+[21:15:45] ✓ Quest completed: S5A substrate positive
+[21:16:35] ✗ Unknown quest: minecraft:s5a_region_state_positive   (bare name resolves to minecraft: ns for explicit accept)
+[21:16:39] ✗ Unknown quest: minecraft:s5a_discover_positive
+[21:16:43] ✗ Unknown quest: minecraft:s5a_region_state_negative
+[21:16:47] ✗ Unknown quest: minecraft:s5a_substrate_negative
+[21:18:11] ✓ Quests accepted: 3
+[21:18:11] ✓ Quest completed: S5A2 region_state positive (GROWING)
+[21:18:11] ✓ Quest completed: S5A2 discover positive (GROWING)
+[21:18:50] ✓ Quests accepted: 1
+[21:18:50] ✓ Quest completed: S5A2 actuation [Claim rewards]
+[21:18:58] ✓ Rewards claimed from 4 quests.
+
+## 4. Negative objectives — NOT completed (correct non-match)
+  s5a_region_state_negative    (ANCIENT)           — active, never completed
+  s5a_substrate_negative       (minMemory 0.90)    — active, never completed
+  s5a_succession_negative      (DEGRADED)          — active, never completed
+  s5a2_region_state_age_negative (minAge 999999)   — active, never completed
+  (progress.json lists all four under "active", none under "completed")
+
+## 5. Completion -> actuation -> substrate delta (magnitude 0.30)
+BEFORE  [21:18:xx] chunk (189,186) [UTD-CHUNK-FIELD] A=0.000000 M=0.486204 D=0.072016 B=0.293225 S=0.166506 T=0.112026
+   accept all -> "✓ Quests accepted: 1"; claim -> "✓ Rewards claimed from 4 quests."
+AFTER   [21:18:5x] chunk (189,186) [UTD-CHUNK-FIELD] A=0.003033 M=0.486289 D=0.068497 B=0.296234 S=0.000301 T=0.112737
+  -> activation A rose 0.000000 -> 0.003033 (bounded instantaneous impulse); no rejection logged.
+
+## 6. No rejection of the quest-reward actuation
+grep 'RATE_LIMITED|UNREGISTERED|rejected' on server latest.log:
+  -> no quest-reward rejections (only 2 unrelated "Rejected agent registration" WARN lines, unrelated to utdmod:justquests_reward).
+
+## 7. Duplicate-completion does NOT re-trigger reward (acceptance criterion)
+  progress.json: justquests:s5a2_actuation recorded under "completed" (ts 1796494730238).
+  Re-ran: /quest claim  -> "No rewards are waiting to be claimed."
+          /quest accept all -> "No quests can be accepted right now."
+  Substrate re-measured after: A=0.000001 (decayed; NO second impulse).
+  => completed quests cannot re-complete; the command reward does not re-fire.
+
+## 8. Region-state race discovery (test-design, NOT a defect)
+  Initial s5a_region_state_positive (state=DORMANT) did NOT complete on first run because
+  region identity=11 transitioned DORMANT -> GROWING between accept and evaluation
+  (region age 159 -> 1297). The objective was correctly non-matching at evaluation time.
+  Re-authored s5a2_* keyed to the current GROWING state -> completed immediately.
+  Current /utdserver chunkinfo 189 186: regionalIdentity=11 state=GROWING.
+
+## 9. Integration registration (startup)
+[main/INFO] [UTD] JustQuests integration registered: 4 objectives, reward source=utdmod:justquests_reward
+[Render thread/INFO] [UTD] JustQuests integration registered: 4 objectives, reward source=utdmod:justquests_reward

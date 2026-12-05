@@ -1,0 +1,32 @@
+# S3-H mob_behavior raw evidence — generated 2026-12-05T19:06:30+03:00
+
+## 1. deployed artifact identity (server == client == build)
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  server/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  client_utd/mods/utdmod-1.4.0-road-ecology.jar
+c62004a8b6cef88f667e19b8907ed036ae1e019b821e53578d45965276cd7605  /home/lenovo/Git/new_world/build/libs/utdmod-1.4.0-road-ecology.jar
+
+## 2. embedded utd-mod-config.properties (classpath-only; no external override in code)
+87:modal_enabled=false
+99:causal_telemetry_enabled=true
+109:mob_conditioning_enabled=false
+
+## 3. production call site of MobConditioningConfig.load
+UTDMod.java:183  MobConditioningConfig.load(props)  (reads classpath utd-mod-config.properties at mod init)
+
+## 4. live dispatch count this session (actuator_invocation records)
+1098505
+observed_outcome counts: {'NO_CHANGE': 1101415}
+
+## 5. sample mob_behavior actuator_invocation record
+{"event":"actuator_invocation","tick":5,"chain_id":null,"run_id":"2026-12-05T15-36-33","chunk":{"x":-30,"z":24},"actuator":"mob_behavior","activation":8.4E-323,"memory":0.5692206604806623,"capacity":1.0,"readiness":0.5659663468093474,"depth":0.2882628469018335,"intent":"NO_CHANGE","reason":"ambient","observed_outcome":"NO_CHANGE","execution_time_ns":22519}
+
+## 6. disabled-path control (S5-E step 1-3): summoned approved species, attribute dump
+summon cow/zombie/skeleton near AWEAgent; /data get entity <target> Attributes after >1 conditioning cycle
+S3H_COW      Attributes: [{Base: 0.20000000298023224d, Name: "minecraft:generic.movement_speed"}]
+S3H_ZOMBIE   Attributes: [{Base: 0.23000000417232513d, Name: "minecraft:generic.movement_speed"}]
+S3H_SKELETON Attributes: [{Base: 0.25d, Name: "minecraft:generic.movement_speed"}]
+grep -c -i utd in attribute dump (excluding our tag) = 0 Modifiers fields
+full zombie NBT has_Modifiers=False (Attributes carries NO Modifiers array)
+
+## 7. cleanup
+kill @e[tag=utds3h] -> Killed 3 entities

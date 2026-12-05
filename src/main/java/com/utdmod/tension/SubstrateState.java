@@ -36,6 +36,15 @@ public class SubstrateState {
     private double activationExposure;
     /** Low-pass filtered absolute transport throughput for the Depth ledger (E_abs_flow). */
     private double flowExposure;
+    /**
+     * Extent ledger E in [0,1] (D-4 fix, 2026-12-03; nonlinear recalibration 2026-12-04):
+     * bounded monotone record of cumulative physical disturbance. Accumulates via the
+     * saturating exponential E_new = 1 - (1 - E_old) * exp(-deltaX / K), K=10000.
+     * Not a dynamical field: no derivative, no transport, no coupling into A/M/B/S.
+     * Its only field coupling is into the Depth formation ledger via FieldStepContext.extent.
+     * Permanent by design (physical removal does not heal).
+     */
+    private double extentE;
 
     /**
      * Threshold above which a chunk is considered "active" for region formation
@@ -99,7 +108,7 @@ public class SubstrateState {
             activation, memory, transport, fieldDepth, baseline, externalInput,
             readiness, radius, capacity, peakActivation, convergence, structuralResistance,
             memoryTimerSeconds, stabilityTimerSeconds, burstEwma,
-            activationExposure, flowExposure);
+            activationExposure, flowExposure, extentE);
         return copy;
     }
 
@@ -163,9 +172,29 @@ public class SubstrateState {
                                         SpatialStencil stencil, ParameterSet parameters,
                                         EndogenousSource endogenous,
                                         FieldAttribution attribution) {
+        return integrateCopy(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution,
+            0.0);
+    }
+
+    /**
+     * Integrate-copy with the extent accrual for this step (D-4 fix).
+     * {@code extentAccruedBlocks} are physical block-removal equivalents consumed for
+     * this chunk during the last 5-tick cadence; they are added to the extent ledger E
+     * (bounded, saturation {@code extentK}) before the derivative runs,
+     * so the Depth ledger sees the post-accrual E.
+     */
+    public SubstrateState integrateCopy(double externalInput, double incomingTransport,
+                                        double absoluteThroughput, double regionalBaselineTarget,
+                                        double aspectExposure,
+                                        SpatialStencil stencil, ParameterSet parameters,
+                                        EndogenousSource endogenous,
+                                        FieldAttribution attribution,
+                                        double extentAccruedBlocks) {
         SubstrateState next = snapshotCopy();
         next.applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
-            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution);
+            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution,
+            extentAccruedBlocks);
         return next;
     }
 
@@ -221,6 +250,34 @@ public class SubstrateState {
                                       SpatialStencil stencil, ParameterSet parameters,
                                       EndogenousSource endogenous,
                                       FieldAttribution attribution) {
+        applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,
+            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution, 0.0);
+    }
+
+    /**
+     * Euler step with extent accrual (D-4 fix). E is updated first (bounded monotone
+     * accumulator), then the canonical derivative runs with the post-accrual E in the
+     * step context. extentAccruedBlocks = 0 reproduces the uncoupled path exactly.
+     */
+    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,
+                                      double absoluteThroughput, double regionalBaselineTarget,
+                                      double aspectExposure,
+                                      SpatialStencil stencil, ParameterSet parameters,
+                                      EndogenousSource endogenous,
+                                      FieldAttribution attribution,
+                                      double extentAccruedBlocks) {
+        // Extent ledger: bounded, monotone, event-driven. No decay, no derivative.
+        // Nonlinear (saturating exponential): E_new = 1 - (1 - E_old) * exp(-deltaX / K).
+        // Equivalent cumulative form: E = 1 - exp(-X/K), where K=extentK=10000.
+        // With K=0 input or K infinite the term is exactly 0 (no spurious accrual).
+        double extentDelta = Math.max(0.0, extentAccruedBlocks);
+        if (extentDelta > 0.0) {
+            double K = Math.max(1.0, parameters.extentK);
+            extentE = 1.0 - (1.0 - extentE) * Math.exp(-extentDelta / K);
+            // Guard against floating-point overshoot near 1.0.
+            if (extentE > 1.0) extentE = 1.0;
+        }
+
         double prevA = activation;
         double prevM = memory;
         double prevD = fieldDepth;
@@ -271,7 +328,7 @@ public class SubstrateState {
         FieldStepContext ctx = new FieldStepContext(
             memoryGate, stabilityGate, burstEwma, coherenceGate, impulse,
             activationExposure, flowExposure, Math.max(0.0, regionalBaselineTarget),
-            Math.max(0.0, aspectExposure));
+            Math.max(0.0, aspectExposure), extentE);
 
         FieldDerivative deriv = FieldDerivative.computeUnified(
             prevA, prevM, prevD, prevB, prevS,
@@ -339,6 +396,28 @@ public class SubstrateState {
                                        double burstEwma,
                                        double activationExposure,
                                        double flowExposure) {
+        restoreFromPersistence(activation, memory, transport, fieldDepth, baseline, externalInput,
+            readiness, radius, capacity, peakActivation, convergence, structuralResistance,
+            memoryTimerSeconds, stabilityTimerSeconds, burstEwma, activationExposure, flowExposure,
+            this.extentE);
+    }
+
+    /**
+     * Full restore including the extent ledger E (D-4 fix). The 17-arg overload
+     * preserves the current E, so state-reset style callers never clear physical
+     * history by accident; only NBT load and the scheduler install pass E explicitly.
+     */
+    public void restoreFromPersistence(double activation, double memory, double transport,
+                                       double fieldDepth, double baseline, double externalInput,
+                                       double readiness, double radius, double capacity,
+                                       double peakActivation, double convergence,
+                                       double structuralResistance,
+                                       double memoryTimerSeconds,
+                                       double stabilityTimerSeconds,
+                                       double burstEwma,
+                                       double activationExposure,
+                                       double flowExposure,
+                                       double extent) {
         this.activation     = activation;
         this.memory         = memory;
         this.transport      = transport;
@@ -356,6 +435,7 @@ public class SubstrateState {
         this.burstEwma = Math.max(0.0, burstEwma);
         this.activationExposure = Math.max(0.0, activationExposure);
         this.flowExposure = Math.max(0.0, flowExposure);
+        this.extentE = Math.max(0.0, Math.min(1.0, extent));
         notifyMutationListener();
     }
 
@@ -473,4 +553,6 @@ public class SubstrateState {
     public double getBurstEwma() { return burstEwma; }
     public double getActivationExposure() { return activationExposure; }
     public double getFlowExposure() { return flowExposure; }
+    /** Extent ledger E in [0,1] (D-4 fix): cumulative physical disturbance. */
+    public double getExtent() { return extentE; }
 }

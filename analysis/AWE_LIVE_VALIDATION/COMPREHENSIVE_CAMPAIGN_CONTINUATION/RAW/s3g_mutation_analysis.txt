@@ -1,0 +1,62 @@
+===== S3-G actuator-interference mutation analysis =====
+window: tick 815170 -> 820184 (5000 ticks) chunk 189,186 (+neighbours)
+source: runtime/server/utd_logs/causal_mutations/cmt-1796474193216/mutations.jsonl
+generated: 2026-12-05T18:55:58+03:00
+
+total causal_mutation records: 367
+distinct mutated positions: 162
+
+category counts:
+  ROAD_WEAR            230
+  GROUND_RESTORATION   52
+  ORE_PLACEMENT        50
+  COVER_PLACEMENT      25
+  FRONTIER_MARKER      10
+
+category -> subsystem/impl:
+  COVER_PLACEMENT    ecology   RegionEcologyManager.placeCover               25
+  FRONTIER_MARKER    settlement SettlementStructureActuator.placeFrontierMarker 10
+  GROUND_RESTORATION recovery  TerrainMutationSafety.restoreGroundToGrass    52
+  ORE_PLACEMENT      research  ResourceRegenerationActuator.placeOre         50
+  ROAD_WEAR          road      SpatialBehaviorHelper.wearColumnTo            230
+
+positions mutated by >1 category (interference): 40
+  pos (3070, 66, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=9
+  pos (3012, 78, 2993)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=8
+  pos (3073, 66, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=8
+  pos (-476, 63, 385)    cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=8
+  pos (3050, 70, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=6
+  pos (-475, 63, 393)    cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=6
+  pos (3034, 73, 2993)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=6
+  pos (3043, 71, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=6
+  pos (3037, 72, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=5
+  pos (3038, 72, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=5
+  pos (3058, 68, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=5
+  pos (3032, 74, 2995)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=5
+  pos (3043, 71, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=5
+  pos (3047, 71, 2993)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (-473, 63, 392)    cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (3059, 67, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (3053, 70, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (3046, 71, 2993)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (3046, 71, 2992)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+  pos (3008, 78, 2994)   cats=['GROUND_RESTORATION', 'ROAD_WEAR'] flips=4
+
+TEST-STRUCTURE SAFETY: mutations at the 18 wool positions (x3032-3034,z2984-2986,y90/-14): 0
+
+toggle trace at (3070,66,2994):
+  tick 815503  GROUND_RESTORATION
+  tick 815535  ROAD_WEAR
+  tick 815735  ROAD_WEAR
+  tick 816135  ROAD_WEAR
+  tick 818047  GROUND_RESTORATION
+  tick 818055  ROAD_WEAR
+  tick 818935  ROAD_WEAR
+  tick 819095  ROAD_WEAR
+  tick 819855  ROAD_WEAR
+
+ORE_PLACEMENT detail:
+  count=50  x 2993..3037  y set=[-16, -15, -14]  z 2963..3007
+  host prev set=['block.minecraft.deepslate'] -> result=['block.minecraft.gold_ore']
+  deposits landing in x 3030..3034 (nearest to wool x3032-3034): [(3033, -15, 3003), (3033, -15, 2995), (3033, -15, 3005)]
+  deposit ticks: [816000, 816100, 817200, 817230, 817675, 817830, 817990, 818430, 818590, 818595, 818885, 819195, 819230, 819600, 819795]

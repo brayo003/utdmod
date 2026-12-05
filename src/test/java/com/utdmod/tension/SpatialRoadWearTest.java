@@ -365,8 +365,11 @@ class SpatialRoadWearTest {
     }
 
     @Test
-    void contractVersionFourIsCurrent() {
-        assertEquals(4, ChunkTensionData.FIELD_CONTRACT_VERSION);
+    void contractVersionFiveIsCurrent() {
+        // v5 (2026-12-03): adds the extent ledger E (sExtent) and the
+        // world-time last-access stamp (lastAccessWorldTicks). v1-v4 records
+        // migrate (E=0, load-time world stamp).
+        assertEquals(5, ChunkTensionData.FIELD_CONTRACT_VERSION);
     }
 
     @Test
