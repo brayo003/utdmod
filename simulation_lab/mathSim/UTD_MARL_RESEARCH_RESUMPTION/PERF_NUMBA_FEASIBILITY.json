@@ -1,0 +1,57 @@
+{
+  "kind": "STAGE C READ-ONLY Numba FEASIBILITY PROBE (single kernel)",
+  "CONFIRMATORY": false,
+  "frozen_source_modified": false,
+  "frozen_identity": {
+    "java_faithful_substrate.py": {
+      "observed": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "expected": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "ok": true
+    }
+  },
+  "numba_version": "0.67.0",
+  "tbb_or_np_version": "1.26.4",
+  "config": {
+    "grid": 32,
+    "steps": 60,
+    "reps": 20,
+    "arm": "B_full",
+    "fastmath": false,
+    "v3FieldDepthRadius": 0.0
+  },
+  "kernel_results": {
+    "signed": {
+      "cells": 1024,
+      "bit_identical": true,
+      "exact_equal_cells": 1024,
+      "differing_cells": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "max_ulp_diff": 0.0,
+      "kernel": "compute_incoming",
+      "reference_ms_per_grid": 32.5276,
+      "jit_ms_per_grid": 0.2689,
+      "speedup_x": 120.95
+    },
+    "absolute": {
+      "cells": 1024,
+      "bit_identical": true,
+      "exact_equal_cells": 1024,
+      "differing_cells": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "max_ulp_diff": 0.0,
+      "kernel": "compute_absolute_throughput",
+      "reference_ms_per_grid": 31.1815,
+      "jit_ms_per_grid": 0.2347,
+      "speedup_x": 132.87
+    }
+  },
+  "interpretation": {
+    "bit_identical_both": true,
+    "note": [
+      "A single kernel cannot make the full step bit-identical; this probes whether scalar float64 math in Numba reproduces the frozen libm/",
+      "CPython math results exactly on real substrate state."
+    ]
+  }
+}

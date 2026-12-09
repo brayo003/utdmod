@@ -1,0 +1,5173 @@
+{
+  "config": {
+    "grid": [
+      4,
+      4
+    ],
+    "producer_steps": 500,
+    "receiver_steps": 250,
+    "dt_seconds": 0.25,
+    "producer_policy": "patrol_dwell10",
+    "trace_level": 0.01,
+    "registered_W2": {
+      "kappa_cap": 1.0,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05
+    },
+    "kappa_sweep": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "receivers": [
+      "resource_greedy",
+      "myopic_dwell"
+    ],
+    "conditions": {
+      "intact": {
+        "coupling": true,
+        "cinput": "real",
+        "producer": true,
+        "positions": "all"
+      },
+      "m_ablation": {
+        "coupling": true,
+        "cinput": "zero",
+        "producer": true,
+        "positions": "all"
+      },
+      "sham_m": {
+        "coupling": true,
+        "cinput": "shuffle",
+        "producer": true,
+        "positions": "all"
+      },
+      "fresh": {
+        "coupling": false,
+        "cinput": "real",
+        "producer": false,
+        "positions": "all"
+      },
+      "resource_matched": {
+        "coupling": true,
+        "cinput": "uniform",
+        "producer": true,
+        "positions": "all"
+      },
+      "position_matched": {
+        "coupling": true,
+        "cinput": "real",
+        "producer": true,
+        "positions": "hotspot"
+      }
+    },
+    "note": "Substrate frozen; impulse baseline preserved; coupling applied to the RECEIVER segment only so the hand-off state is identical across conditions."
+  },
+  "acv": {
+    "n_steps": 300,
+    "all_off": {
+      "max_field_diff": 0.0,
+      "max_reward_diff": 0.0,
+      "max_resource_diff": 0.0,
+      "bit_identical": true
+    },
+    "coupling_on_kappa0": {
+      "max_field_diff": 0.0,
+      "max_reward_diff": 0.0,
+      "max_resource_diff": 0.0,
+      "bit_identical": true
+    }
+  },
+  "producer": {
+    "peak_M": 0.03102440344941483,
+    "handoff_M_max": 0.03102440344941483,
+    "handoff_M_map": [
+      [
+        0.002939640113319934,
+        0.0005616932260423871,
+        1.647166856129197e-05,
+        4.729381329460464e-07
+      ],
+      [
+        0.0296637018494544,
+        0.021156116854720873,
+        0.0004004489112775525,
+        7.145608389812821e-06
+      ],
+      [
+        0.03102440344941483,
+        0.022986671226835162,
+        0.00045781164204573843,
+        8.796666486777873e-06
+      ],
+      [
+        0.002326181001085736,
+        0.0006257502080228713,
+        2.0223076299078654e-05,
+        6.334334204479628e-07
+      ]
+    ],
+    "handoff_resource_total": 1201.062179683543,
+    "producer_yield": 436.5757189238627,
+    "hotspot": [
+      0,
+      2
+    ],
+    "pristine_resource_total": 1600.0
+  },
+  "conditions": [
+    {
+      "condition": "intact",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1268.287525847211,
+          "receiver_harvest_units": 1265.7890051740358,
+          "n_harvest": 162,
+          "n_moves": 58,
+          "action_counts": [
+            162.0,
+            30.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.230859987317217,
+          "mean_own_resource": 26.654007788734873,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.829039944676968,
+          "end_M_max": 0.028313074598721597
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1268.5146210464006,
+          "receiver_harvest_units": 1266.0160965532611,
+          "n_harvest": 162,
+          "n_moves": 59,
+          "action_counts": [
+            162.0,
+            29.0,
+            16.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.50108897740754,
+          "mean_own_resource": 27.056453232984786,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.481784685232018,
+          "end_M_max": 0.028309266456207433
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1265.8336131302053,
+          "receiver_harvest_units": 1263.3350905045745,
+          "n_harvest": 160,
+          "n_moves": 58,
+          "action_counts": [
+            160.0,
+            32.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.503659459562122,
+          "mean_own_resource": 27.045415298978035,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.18078369879249,
+          "end_M_max": 0.02874532259651502
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1265.6072065981784,
+          "receiver_harvest_units": 1263.108686469668,
+          "n_harvest": 160,
+          "n_moves": 58,
+          "action_counts": [
+            160.0,
+            32.0,
+            16.0,
+            14.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.23293578291109,
+          "mean_own_resource": 26.64361897603284,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.528178740880247,
+          "end_M_max": 0.028759074820891233
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1268.4322661465906,
+          "receiver_harvest_units": 1265.9337710676177,
+          "n_harvest": 162,
+          "n_moves": 64,
+          "action_counts": [
+            162.0,
+            24.0,
+            14.0,
+            17.0,
+            16.0,
+            17.0
+          ],
+          "mean_window_resource": 22.761986355633752,
+          "mean_own_resource": 26.62797145350177,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.803910483774866,
+          "end_M_max": 0.028298406410523426
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1268.6582664029424,
+          "receiver_harvest_units": 1266.1597687693463,
+          "n_harvest": 162,
+          "n_moves": 64,
+          "action_counts": [
+            162.0,
+            24.0,
+            15.0,
+            17.0,
+            16.0,
+            16.0
+          ],
+          "mean_window_resource": 23.065673511050253,
+          "mean_own_resource": 27.02806864658658,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.456328887272935,
+          "end_M_max": 0.02829405664054763
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1264.3918871467267,
+          "receiver_harvest_units": 1261.8933500780997,
+          "n_harvest": 158,
+          "n_moves": 60,
+          "action_counts": [
+            158.0,
+            32.0,
+            16.0,
+            15.0,
+            14.0,
+            15.0
+          ],
+          "mean_window_resource": 22.852271289866014,
+          "mean_own_resource": 27.024118851047444,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.528544176433538,
+          "end_M_max": 0.02876021655902022
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1265.2330883332284,
+          "receiver_harvest_units": 1262.7345539580087,
+          "n_harvest": 159,
+          "n_moves": 59,
+          "action_counts": [
+            159.0,
+            32.0,
+            16.0,
+            14.0,
+            14.0,
+            15.0
+          ],
+          "mean_window_resource": 22.546600342892642,
+          "mean_own_resource": 26.617866393630866,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.808553688807383,
+          "end_M_max": 0.028777226905210514
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1266.311638781482,
+          "receiver_harvest_units": 1263.812913740427,
+          "n_harvest": 159,
+          "n_moves": 56,
+          "action_counts": [
+            159.0,
+            35.0,
+            13.0,
+            16.0,
+            13.0,
+            14.0
+          ],
+          "mean_window_resource": 22.666189745930808,
+          "mean_own_resource": 26.70804689633008,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.774427306013777,
+          "end_M_max": 0.028259024610824614
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1271.0545651319958,
+          "receiver_harvest_units": 1268.5559332134565,
+          "n_harvest": 164,
+          "n_moves": 59,
+          "action_counts": [
+            164.0,
+            27.0,
+            17.0,
+            18.0,
+            11.0,
+            13.0
+          ],
+          "mean_window_resource": 23.076938880247436,
+          "mean_own_resource": 26.646965842490935,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 6.519375085302994,
+          "end_M_max": 0.028279199807442503
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1270.1323346519875,
+          "receiver_harvest_units": 1267.6336928973046,
+          "n_harvest": 163,
+          "n_moves": 59,
+          "action_counts": [
+            163.0,
+            28.0,
+            18.0,
+            17.0,
+            11.0,
+            13.0
+          ],
+          "mean_window_resource": 23.083935027826996,
+          "mean_own_resource": 26.651741484772963,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 7.348663175590646,
+          "end_M_max": 0.028291804169797034
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1266.577810924074,
+          "receiver_harvest_units": 1264.0790805083925,
+          "n_harvest": 159,
+          "n_moves": 56,
+          "action_counts": [
+            159.0,
+            35.0,
+            16.0,
+            13.0,
+            13.0,
+            14.0
+          ],
+          "mean_window_resource": 22.67042060725073,
+          "mean_own_resource": 26.708483622932793,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.425944024100723,
+          "end_M_max": 0.02828184001938734
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1271.0224385607048,
+          "receiver_harvest_units": 1268.5237490685545,
+          "n_harvest": 161,
+          "n_moves": 60,
+          "action_counts": [
+            161.0,
+            29.0,
+            16.0,
+            16.0,
+            13.0,
+            15.0
+          ],
+          "mean_window_resource": 23.373697828528908,
+          "mean_own_resource": 26.771691323423433,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.867971315806777,
+          "end_M_max": 0.02825330201484585
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1269.9749351056646,
+          "receiver_harvest_units": 1267.4763762534008,
+          "n_harvest": 162,
+          "n_moves": 57,
+          "action_counts": [
+            162.0,
+            31.0,
+            15.0,
+            14.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 22.74795383045,
+          "mean_own_resource": 26.710989925128537,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.008577839026174,
+          "end_M_max": 0.028257464216610732
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1270.1822924705812,
+          "receiver_harvest_units": 1267.683723758665,
+          "n_harvest": 162,
+          "n_moves": 57,
+          "action_counts": [
+            162.0,
+            31.0,
+            14.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 22.752213964639306,
+          "mean_own_resource": 26.710524451956164,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.725032266419591,
+          "end_M_max": 0.02826824333104556
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1271.418530690665,
+          "receiver_harvest_units": 1268.9198368603325,
+          "n_harvest": 161,
+          "n_moves": 59,
+          "action_counts": [
+            161.0,
+            30.0,
+            15.0,
+            15.0,
+            13.0,
+            16.0
+          ],
+          "mean_window_resource": 23.37932428579462,
+          "mean_own_resource": 26.774961576547263,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.473141274988619,
+          "end_M_max": 0.02825684115936812
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1268.22706381054,
+          "std": 2.2286540012369493,
+          "min": 1264.3918871467267,
+          "max": 1271.418530690665
+        },
+        "receiver_harvest_units": {
+          "mean": 1265.7284768046966,
+          "std": 2.228629553174543,
+          "min": 1261.8933500780997,
+          "max": 1268.9198368603325
+        },
+        "n_moves": {
+          "mean": 58.9375,
+          "std": 2.2491317769308226,
+          "min": 56.0,
+          "max": 64.0
+        },
+        "mean_window_resource": {
+          "mean": 23.02785936733184,
+          "std": 0.30920637901968473,
+          "min": 22.546600342892642,
+          "max": 23.503659459562122
+        },
+        "mean_own_resource": {
+          "mean": 26.77380786031746,
+          "std": 0.1591751982314354,
+          "min": 26.617866393630866,
+          "max": 27.056453232984786
+        },
+        "end_M_max": {
+          "mean": 0.02840027276980993,
+          "std": 0.00020877575907432252,
+          "min": 0.02825330201484585,
+          "max": 0.028777226905210514
+        },
+        "action_selection": {
+          "counts": [
+            2576.0,
+            481.0,
+            247.0,
+            246.0,
+            218.0,
+            232.0
+          ],
+          "dist": [
+            0.644,
+            0.12025,
+            0.06175,
+            0.0615,
+            0.0545,
+            0.058
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "m_ablation",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1257.479232094158,
+          "receiver_harvest_units": 1254.9806138970057,
+          "n_harvest": 159,
+          "n_moves": 57,
+          "action_counts": [
+            159.0,
+            34.0,
+            18.0,
+            19.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 22.75497866449602,
+          "mean_own_resource": 26.4194765489456,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.200277835417978,
+          "end_M_max": 0.028308162635570136
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1257.5594963305327,
+          "receiver_harvest_units": 1255.0608744903386,
+          "n_harvest": 159,
+          "n_moves": 57,
+          "action_counts": [
+            159.0,
+            34.0,
+            19.0,
+            18.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 23.019723305126664,
+          "mean_own_resource": 26.815765011412864,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.883934529994587,
+          "end_M_max": 0.028304316660777547
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1257.558050858943,
+          "receiver_harvest_units": 1255.0594544457256,
+          "n_harvest": 159,
+          "n_moves": 57,
+          "action_counts": [
+            159.0,
+            34.0,
+            18.0,
+            19.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 23.01748310096734,
+          "mean_own_resource": 26.815731606187274,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.883952150061257,
+          "end_M_max": 0.028741802530300026
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1257.4777160677215,
+          "receiver_harvest_units": 1254.9791218594028,
+          "n_harvest": 159,
+          "n_moves": 57,
+          "action_counts": [
+            159.0,
+            34.0,
+            19.0,
+            18.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 22.752585290139752,
+          "mean_own_resource": 26.41944294791531,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.200298446179257,
+          "end_M_max": 0.028755525199083993
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1256.5874697084635,
+          "receiver_harvest_units": 1254.08878572545,
+          "n_harvest": 158,
+          "n_moves": 62,
+          "action_counts": [
+            158.0,
+            30.0,
+            18.0,
+            19.0,
+            13.0,
+            12.0
+          ],
+          "mean_window_resource": 22.574223774742027,
+          "mean_own_resource": 26.418714721760015,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.951117149641533,
+          "end_M_max": 0.028264131178106437
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1256.6675733059212,
+          "receiver_harvest_units": 1254.168888767664,
+          "n_harvest": 158,
+          "n_moves": 62,
+          "action_counts": [
+            158.0,
+            30.0,
+            19.0,
+            18.0,
+            13.0,
+            12.0
+          ],
+          "mean_window_resource": 22.872913316316072,
+          "mean_own_resource": 26.815002775912426,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.63472196880787,
+          "end_M_max": 0.02826235237241736
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1256.6663817336184,
+          "receiver_harvest_units": 1254.1677079737835,
+          "n_harvest": 158,
+          "n_moves": 62,
+          "action_counts": [
+            158.0,
+            30.0,
+            18.0,
+            19.0,
+            13.0,
+            12.0
+          ],
+          "mean_window_resource": 22.869612370193106,
+          "mean_own_resource": 26.814980618653248,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.63492282076809,
+          "end_M_max": 0.028378035340376178
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1256.5862445562757,
+          "receiver_harvest_units": 1254.0875711458891,
+          "n_harvest": 158,
+          "n_moves": 62,
+          "action_counts": [
+            158.0,
+            30.0,
+            19.0,
+            18.0,
+            13.0,
+            12.0
+          ],
+          "mean_window_resource": 22.571137590617113,
+          "mean_own_resource": 26.418693089438573,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.951316125415024,
+          "end_M_max": 0.028386867693252667
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1257.7019401762373,
+          "receiver_harvest_units": 1255.20324199007,
+          "n_harvest": 159,
+          "n_moves": 61,
+          "action_counts": [
+            159.0,
+            30.0,
+            18.0,
+            19.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 22.48708793192399,
+          "mean_own_resource": 26.41052766831984,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.922853205202326,
+          "end_M_max": 0.02825327754135299
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1258.493680749391,
+          "receiver_harvest_units": 1255.994980449504,
+          "n_harvest": 160,
+          "n_moves": 52,
+          "action_counts": [
+            160.0,
+            38.0,
+            16.0,
+            17.0,
+            10.0,
+            9.0
+          ],
+          "mean_window_resource": 23.498973305658055,
+          "mean_own_resource": 26.422993967306123,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.206423285040783,
+          "end_M_max": 0.02825925137010337
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1258.2347362656283,
+          "receiver_harvest_units": 1255.736052020732,
+          "n_harvest": 159,
+          "n_moves": 61,
+          "action_counts": [
+            159.0,
+            30.0,
+            19.0,
+            18.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 22.50878871778809,
+          "mean_own_resource": 26.412630130267207,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.546089021013863,
+          "end_M_max": 0.028289565535706027
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1257.701606651568,
+          "receiver_harvest_units": 1255.2029092672296,
+          "n_harvest": 159,
+          "n_moves": 61,
+          "action_counts": [
+            159.0,
+            30.0,
+            19.0,
+            18.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 22.484220823920033,
+          "mean_own_resource": 26.410514304985146,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.922964798100658,
+          "end_M_max": 0.028279408380800546
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1260.5230970651226,
+          "receiver_harvest_units": 1258.0243162609013,
+          "n_harvest": 156,
+          "n_moves": 52,
+          "action_counts": [
+            156.0,
+            42.0,
+            16.0,
+            17.0,
+            8.0,
+            11.0
+          ],
+          "mean_window_resource": 23.49434282276994,
+          "mean_own_resource": 26.438701471040797,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 7.274145704802326,
+          "end_M_max": 0.028247228392028766
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1256.6343283375936,
+          "receiver_harvest_units": 1254.1356392611306,
+          "n_harvest": 159,
+          "n_moves": 61,
+          "action_counts": [
+            159.0,
+            30.0,
+            19.0,
+            18.0,
+            11.0,
+            13.0
+          ],
+          "mean_window_resource": 23.062065310157738,
+          "mean_own_resource": 26.406263104629602,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.6737842139406,
+          "end_M_max": 0.028247502069548628
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1257.1101831212052,
+          "receiver_harvest_units": 1254.611499861752,
+          "n_harvest": 160,
+          "n_moves": 60,
+          "action_counts": [
+            160.0,
+            30.0,
+            19.0,
+            18.0,
+            10.0,
+            13.0
+          ],
+          "mean_window_resource": 22.92207258521202,
+          "mean_own_resource": 26.401846258140516,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.040976040264908,
+          "end_M_max": 0.028249055445186484
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1260.5228893376657,
+          "receiver_harvest_units": 1258.02410832584,
+          "n_harvest": 156,
+          "n_moves": 52,
+          "action_counts": [
+            156.0,
+            42.0,
+            17.0,
+            16.0,
+            8.0,
+            11.0
+          ],
+          "mean_window_resource": 23.491493815569292,
+          "mean_own_resource": 26.438710050601497,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 7.274394921650417,
+          "end_M_max": 0.02825004642173927
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1257.7190391475028,
+          "std": 1.201111092680328,
+          "min": 1256.5862445562757,
+          "max": 1260.5230970651226
+        },
+        "receiver_harvest_units": {
+          "mean": 1255.2203603589012,
+          "std": 1.2010780839382549,
+          "min": 1254.0875711458891,
+          "max": 1258.0243162609013
+        },
+        "n_moves": {
+          "mean": 58.5,
+          "std": 3.640054944640259,
+          "min": 52.0,
+          "max": 62.0
+        },
+        "mean_window_resource": {
+          "mean": 22.89885642034983,
+          "std": 0.3420398107885847,
+          "min": 22.484220823920033,
+          "max": 23.498973305658055
+        },
+        "mean_own_resource": {
+          "mean": 26.517499642219754,
+          "std": 0.17223465914417005,
+          "min": 26.401846258140516,
+          "max": 26.815765011412864
+        },
+        "end_M_max": {
+          "mean": 0.028342283047896905,
+          "std": 0.00015920104981916437,
+          "min": 0.028247228392028766,
+          "max": 0.028755525199083993
+        },
+        "action_selection": {
+          "counts": [
+            2536.0,
+            528.0,
+            291.0,
+            289.0,
+            179.0,
+            177.0
+          ],
+          "dist": [
+            0.634,
+            0.132,
+            0.07275,
+            0.07225,
+            0.04475,
+            0.04425
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "sham_m",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1265.45793558025,
+          "receiver_harvest_units": 1262.9594110687747,
+          "n_harvest": 157,
+          "n_moves": 55,
+          "action_counts": [
+            157.0,
+            38.0,
+            13.0,
+            16.0,
+            13.0,
+            13.0
+          ],
+          "mean_window_resource": 24.464824149116705,
+          "mean_own_resource": 26.879623992545202,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 17.472193539974647,
+          "end_M_max": 0.028310011734399003
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1276.0931218091928,
+          "receiver_harvest_units": 1273.594736371732,
+          "n_harvest": 164,
+          "n_moves": 60,
+          "action_counts": [
+            164.0,
+            26.0,
+            15.0,
+            17.0,
+            15.0,
+            13.0
+          ],
+          "mean_window_resource": 24.50091359154377,
+          "mean_own_resource": 27.228532915575713,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 6.472215215125805,
+          "end_M_max": 0.02830206899655367
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1271.6663072047272,
+          "receiver_harvest_units": 1269.1677642115003,
+          "n_harvest": 161,
+          "n_moves": 62,
+          "action_counts": [
+            161.0,
+            27.0,
+            14.0,
+            14.0,
+            17.0,
+            17.0
+          ],
+          "mean_window_resource": 24.02986391091283,
+          "mean_own_resource": 27.23213081092182,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 11.222666282980269,
+          "end_M_max": 0.02874106611686542
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1269.37741601866,
+          "receiver_harvest_units": 1266.8791152456242,
+          "n_harvest": 157,
+          "n_moves": 54,
+          "action_counts": [
+            157.0,
+            39.0,
+            14.0,
+            14.0,
+            14.0,
+            12.0
+          ],
+          "mean_window_resource": 24.043428852526873,
+          "mean_own_resource": 26.810532802468114,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.083660617756717,
+          "end_M_max": 0.02875475429112961
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1268.9686268283042,
+          "receiver_harvest_units": 1266.470209544,
+          "n_harvest": 160,
+          "n_moves": 56,
+          "action_counts": [
+            160.0,
+            34.0,
+            13.0,
+            13.0,
+            16.0,
+            14.0
+          ],
+          "mean_window_resource": 23.26692820311274,
+          "mean_own_resource": 26.80578713625708,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.710789334119752,
+          "end_M_max": 0.028293296378749406
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1267.5046410738953,
+          "receiver_harvest_units": 1265.0063743229068,
+          "n_harvest": 158,
+          "n_moves": 51,
+          "action_counts": [
+            158.0,
+            41.0,
+            12.0,
+            11.0,
+            15.0,
+            13.0
+          ],
+          "mean_window_resource": 24.852637540336065,
+          "mean_own_resource": 27.400139446408463,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.9736026503913,
+          "end_M_max": 0.02828488733253967
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1269.400324738672,
+          "receiver_harvest_units": 1266.9017493448189,
+          "n_harvest": 163,
+          "n_moves": 67,
+          "action_counts": [
+            163.0,
+            20.0,
+            19.0,
+            19.0,
+            15.0,
+            14.0
+          ],
+          "mean_window_resource": 23.42139585001638,
+          "mean_own_resource": 27.098106442437675,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.805375563476163,
+          "end_M_max": 0.028380034646371576
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1269.9204018132789,
+          "receiver_harvest_units": 1267.4217451218963,
+          "n_harvest": 161,
+          "n_moves": 53,
+          "action_counts": [
+            161.0,
+            36.0,
+            14.0,
+            11.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 24.076607575601766,
+          "mean_own_resource": 26.851171351442254,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.240332087396187,
+          "end_M_max": 0.028386119391388662
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1262.7249392477004,
+          "receiver_harvest_units": 1260.2263005089235,
+          "n_harvest": 157,
+          "n_moves": 53,
+          "action_counts": [
+            157.0,
+            40.0,
+            11.0,
+            14.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 24.222990378666566,
+          "mean_own_resource": 26.703638340710167,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 16.896239444787447,
+          "end_M_max": 0.028249894099961252
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1272.18842094518,
+          "receiver_harvest_units": 1269.6897671986771,
+          "n_harvest": 158,
+          "n_moves": 51,
+          "action_counts": [
+            158.0,
+            41.0,
+            13.0,
+            15.0,
+            12.0,
+            11.0
+          ],
+          "mean_window_resource": 24.071540437584698,
+          "mean_own_resource": 26.955529384813993,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.066606269402056,
+          "end_M_max": 0.02825955667111762
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1271.4922565454476,
+          "receiver_harvest_units": 1268.993640402852,
+          "n_harvest": 158,
+          "n_moves": 58,
+          "action_counts": [
+            158.0,
+            34.0,
+            14.0,
+            14.0,
+            15.0,
+            15.0
+          ],
+          "mean_window_resource": 23.040366809859975,
+          "mean_own_resource": 26.84132627221238,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.217569524821386,
+          "end_M_max": 0.028289280245774952
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1269.7781323648896,
+          "receiver_harvest_units": 1267.2797115241267,
+          "n_harvest": 163,
+          "n_moves": 55,
+          "action_counts": [
+            163.0,
+            32.0,
+            15.0,
+            15.0,
+            12.0,
+            13.0
+          ],
+          "mean_window_resource": 23.296004224991314,
+          "mean_own_resource": 26.84674448561895,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.101057550987237,
+          "end_M_max": 0.02865302626777499
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1270.043836451319,
+          "receiver_harvest_units": 1267.5451704373343,
+          "n_harvest": 161,
+          "n_moves": 54,
+          "action_counts": [
+            161.0,
+            35.0,
+            13.0,
+            14.0,
+            13.0,
+            14.0
+          ],
+          "mean_window_resource": 24.392734464419473,
+          "mean_own_resource": 26.81737214075187,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 12.371580758805386,
+          "end_M_max": 0.028249986471281928
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1272.4696495086403,
+          "receiver_harvest_units": 1269.9710557092797,
+          "n_harvest": 165,
+          "n_moves": 68,
+          "action_counts": [
+            165.0,
+            17.0,
+            21.0,
+            20.0,
+            13.0,
+            14.0
+          ],
+          "mean_window_resource": 23.760394957257724,
+          "mean_own_resource": 26.753315527812195,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.44341167836341,
+          "end_M_max": 0.028251477800684224
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1272.24316555718,
+          "receiver_harvest_units": 1269.7445177791126,
+          "n_harvest": 161,
+          "n_moves": 61,
+          "action_counts": [
+            161.0,
+            28.0,
+            18.0,
+            16.0,
+            13.0,
+            14.0
+          ],
+          "mean_window_resource": 23.438745822382323,
+          "mean_own_resource": 26.891174410713333,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 11.411133414621759,
+          "end_M_max": 0.02825111677948699
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1272.012978131619,
+          "receiver_harvest_units": 1269.5142629135644,
+          "n_harvest": 162,
+          "n_moves": 59,
+          "action_counts": [
+            162.0,
+            29.0,
+            18.0,
+            16.0,
+            12.0,
+            13.0
+          ],
+          "mean_window_resource": 24.028525090339244,
+          "mean_own_resource": 26.860842542540617,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 10.909227377079683,
+          "end_M_max": 0.02825035209330388
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1270.0838846136849,
+          "std": 2.99626114044133,
+          "min": 1262.7249392477004,
+          "max": 1276.0931218091928
+        },
+        "receiver_harvest_units": {
+          "mean": 1267.5853457315702,
+          "std": 2.9962514347765605,
+          "min": 1260.2263005089235,
+          "max": 1273.594736371732
+        },
+        "n_moves": {
+          "mean": 57.3125,
+          "std": 5.0338696596157515,
+          "min": 51.0,
+          "max": 68.0
+        },
+        "mean_window_resource": {
+          "mean": 23.931743866166777,
+          "std": 0.49994171395690723,
+          "min": 23.040366809859975,
+          "max": 24.852637540336065
+        },
+        "mean_own_resource": {
+          "mean": 26.935998000201863,
+          "std": 0.19112358746513303,
+          "min": 26.703638340710167,
+          "max": 27.400139446408463
+        },
+        "end_M_max": {
+          "mean": 0.02836918308233643,
+          "std": 0.00017276409265442886,
+          "min": 0.028249894099961252,
+          "max": 0.02875475429112961
+        },
+        "action_selection": {
+          "counts": [
+            2566.0,
+            517.0,
+            237.0,
+            239.0,
+            223.0,
+            218.0
+          ],
+          "dist": [
+            0.6415,
+            0.12925,
+            0.05925,
+            0.05975,
+            0.05575,
+            0.0545
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "fresh",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1649.1613866105552,
+          "receiver_harvest_units": 1646.6636577044235,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            13.0,
+            16.0,
+            8.0,
+            6.0
+          ],
+          "mean_window_resource": 35.216260181732764,
+          "mean_own_resource": 35.12740890274211,
+          "res_total_start": 1600.0,
+          "res_total_end": 6.358891957773932,
+          "end_M_max": 1.023754515213219e-05
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1648.2970196268075,
+          "receiver_harvest_units": 1645.7992187204793,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            14.0,
+            14.0,
+            9.0,
+            6.0
+          ],
+          "mean_window_resource": 34.85627021179747,
+          "mean_own_resource": 35.12414118553105,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.0744091938533895,
+          "end_M_max": 8.428447856627371e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1648.7291645407033,
+          "receiver_harvest_units": 1646.2313765879783,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            15.0,
+            13.0,
+            9.0,
+            6.0
+          ],
+          "mean_window_resource": 34.70769107529078,
+          "mean_own_resource": 35.1260178182017,
+          "res_total_start": 1600.0,
+          "res_total_end": 6.717743672060135,
+          "end_M_max": 9.574829690716974e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1649.1613866105552,
+          "receiver_harvest_units": 1646.6636577044235,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            16.0,
+            13.0,
+            8.0,
+            6.0
+          ],
+          "mean_window_resource": 35.216260181732764,
+          "mean_own_resource": 35.12740890274211,
+          "res_total_start": 1600.0,
+          "res_total_end": 6.358891957773932,
+          "end_M_max": 1.023754515213219e-05
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1648.1041956412203,
+          "receiver_harvest_units": 1645.6063857244485,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            13.0,
+            16.0,
+            8.0,
+            6.0
+          ],
+          "mean_window_resource": 34.30497381175383,
+          "mean_own_resource": 35.1232796470189,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.1144991090937175,
+          "end_M_max": 3.910494270305139e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1647.9469136288037,
+          "receiver_harvest_units": 1645.4491110478104,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            14.0,
+            13.0,
+            8.0,
+            8.0
+          ],
+          "mean_window_resource": 34.85715162158341,
+          "mean_own_resource": 35.122656688495624,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.110668011393438,
+          "end_M_max": 8.696858466977952e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1648.0248596906833,
+          "receiver_harvest_units": 1645.5270603003266,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            15.0,
+            13.0,
+            8.0,
+            7.0
+          ],
+          "mean_window_resource": 34.442258789928026,
+          "mean_own_resource": 35.12294819495076,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.113388356284082,
+          "end_M_max": 2.2985531475251294e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1648.1041956412203,
+          "receiver_harvest_units": 1645.6063857244485,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            16.0,
+            13.0,
+            8.0,
+            6.0
+          ],
+          "mean_window_resource": 34.30497381175383,
+          "mean_own_resource": 35.1232796470189,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.1144991090937175,
+          "end_M_max": 3.910494270305139e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1647.6823681725625,
+          "receiver_harvest_units": 1645.1846152354733,
+          "n_harvest": 187,
+          "n_moves": 46,
+          "action_counts": [
+            187.0,
+            17.0,
+            15.0,
+            16.0,
+            7.0,
+            8.0
+          ],
+          "mean_window_resource": 34.26036346672984,
+          "mean_own_resource": 35.11975233230584,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.528473546336348,
+          "end_M_max": 7.852787428434655e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1648.44960937034,
+          "receiver_harvest_units": 1645.9518625938213,
+          "n_harvest": 187,
+          "n_moves": 46,
+          "action_counts": [
+            187.0,
+            17.0,
+            14.0,
+            13.0,
+            9.0,
+            10.0
+          ],
+          "mean_window_resource": 34.78583725212273,
+          "mean_own_resource": 35.120341566908216,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.072932525457858,
+          "end_M_max": 4.510906040316297e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1648.3730652333354,
+          "receiver_harvest_units": 1645.8753332703934,
+          "n_harvest": 187,
+          "n_moves": 46,
+          "action_counts": [
+            187.0,
+            17.0,
+            16.0,
+            15.0,
+            7.0,
+            8.0
+          ],
+          "mean_window_resource": 34.21319805632258,
+          "mean_own_resource": 35.122500108070895,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.152475254483079,
+          "end_M_max": 4.8793030158115495e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1647.6823681725625,
+          "receiver_harvest_units": 1645.1846152354733,
+          "n_harvest": 187,
+          "n_moves": 46,
+          "action_counts": [
+            187.0,
+            17.0,
+            16.0,
+            15.0,
+            7.0,
+            8.0
+          ],
+          "mean_window_resource": 34.26036346672984,
+          "mean_own_resource": 35.11975233230584,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.528473546336348,
+          "end_M_max": 7.852787428434655e-06
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1649.1613866105552,
+          "receiver_harvest_units": 1646.6636577044235,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            13.0,
+            16.0,
+            6.0,
+            8.0
+          ],
+          "mean_window_resource": 35.216260181732764,
+          "mean_own_resource": 35.12740890274211,
+          "res_total_start": 1600.0,
+          "res_total_end": 6.358891957773932,
+          "end_M_max": 1.023754515213219e-05
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1647.2989850715185,
+          "receiver_harvest_units": 1644.8012530195224,
+          "n_harvest": 188,
+          "n_moves": 45,
+          "action_counts": [
+            188.0,
+            17.0,
+            16.0,
+            15.0,
+            7.0,
+            7.0
+          ],
+          "mean_window_resource": 34.819643493613704,
+          "mean_own_resource": 35.115520800800155,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.269091154940062,
+          "end_M_max": 1.0345343237328616e-05
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1646.6025293109167,
+          "receiver_harvest_units": 1644.1048126988296,
+          "n_harvest": 188,
+          "n_moves": 45,
+          "action_counts": [
+            188.0,
+            17.0,
+            16.0,
+            15.0,
+            7.0,
+            7.0
+          ],
+          "mean_window_resource": 34.67492524943911,
+          "mean_own_resource": 35.1127298832588,
+          "res_total_start": 1600.0,
+          "res_total_end": 7.646835480309965,
+          "end_M_max": 1.0869456028334483e-05
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1649.1613866105552,
+          "receiver_harvest_units": 1646.6636577044235,
+          "n_harvest": 188,
+          "n_moves": 43,
+          "action_counts": [
+            188.0,
+            19.0,
+            16.0,
+            13.0,
+            6.0,
+            8.0
+          ],
+          "mean_window_resource": 35.216260181732764,
+          "mean_own_resource": 35.12740890274211,
+          "res_total_start": 1600.0,
+          "res_total_end": 6.358891957773932,
+          "end_M_max": 1.023754515213219e-05
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1648.2463012839307,
+          "std": 0.7096279817767994,
+          "min": 1646.6025293109167,
+          "max": 1649.1613866105552
+        },
+        "receiver_harvest_units": {
+          "mean": 1645.7485413110435,
+          "std": 0.70963101066351,
+          "min": 1644.1048126988296,
+          "max": 1646.6636577044235
+        },
+        "n_moves": {
+          "mean": 44.0,
+          "std": 1.3228756555322954,
+          "min": 43.0,
+          "max": 46.0
+        },
+        "mean_window_resource": {
+          "mean": 34.70954318962476,
+          "std": 0.3655635421186762,
+          "min": 34.21319805632258,
+          "max": 35.216260181732764
+        },
+        "mean_own_resource": {
+          "mean": 35.1226597384897,
+          "std": 0.00415642046797053,
+          "min": 35.1127298832588,
+          "max": 35.12740890274211
+        },
+        "end_M_max": {
+          "mean": 7.75502759310292e-06,
+          "std": 2.7823147966126267e-06,
+          "min": 2.2985531475251294e-06,
+          "max": 1.0869456028334483e-05
+        },
+        "action_selection": {
+          "counts": [
+            3004.0,
+            292.0,
+            238.0,
+            229.0,
+            122.0,
+            115.0
+          ],
+          "dist": [
+            0.751,
+            0.073,
+            0.0595,
+            0.05725,
+            0.0305,
+            0.02875
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "resource_matched",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1283.8308963954328,
+          "receiver_harvest_units": 1281.3324029360354,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            15.0,
+            17.0,
+            12.0,
+            9.0
+          ],
+          "mean_window_resource": 25.164036527670405,
+          "mean_own_resource": 27.17338511185576,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.418411944918038,
+          "end_M_max": 0.028309389747596166
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1284.183309138944,
+          "receiver_harvest_units": 1281.684809988894,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            16.0,
+            16.0,
+            12.0,
+            9.0
+          ],
+          "mean_window_resource": 25.43801184651987,
+          "mean_own_resource": 27.58174590898385,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.06327642877243,
+          "end_M_max": 0.028305566548000392
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1284.1984173281942,
+          "receiver_harvest_units": 1281.6999469642392,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            16.0,
+            16.0,
+            12.0,
+            9.0
+          ],
+          "mean_window_resource": 25.436237968147623,
+          "mean_own_resource": 27.581988610487503,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.064876483761683,
+          "end_M_max": 0.028740104075806096
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1283.845955179591,
+          "receiver_harvest_units": 1281.3474892430113,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            17.0,
+            15.0,
+            12.0,
+            9.0
+          ],
+          "mean_window_resource": 25.16211150804216,
+          "mean_own_resource": 27.173630347542773,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.420085494262546,
+          "end_M_max": 0.028752761090404283
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1283.2094983818015,
+          "receiver_harvest_units": 1280.7109045396442,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            15.0,
+            18.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 24.775479463118923,
+          "mean_own_resource": 27.17574042618654,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.839352421295501,
+          "end_M_max": 0.028266386846054887
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1283.5625042509864,
+          "receiver_harvest_units": 1281.0639078945849,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            16.0,
+            17.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 25.083664230503736,
+          "mean_own_resource": 27.584122665979862,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.485045549990677,
+          "end_M_max": 0.028264744837105026
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1283.57043209254,
+          "receiver_harvest_units": 1281.0718435997144,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            17.0,
+            16.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 25.080144945935178,
+          "mean_own_resource": 27.58427645702222,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.485852710489379,
+          "end_M_max": 0.028372208729279473
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1283.2171558454947,
+          "receiver_harvest_units": 1280.7185697233024,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            18.0,
+            15.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 24.772173098713516,
+          "mean_own_resource": 27.17589203462153,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.840167102888465,
+          "end_M_max": 0.028379646018507947
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1283.7810950217538,
+          "receiver_harvest_units": 1281.2824725921023,
+          "n_harvest": 169,
+          "n_moves": 61,
+          "action_counts": [
+            169.0,
+            20.0,
+            16.0,
+            17.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 24.991406671299867,
+          "mean_own_resource": 27.175787857841183,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.211790629794827,
+          "end_M_max": 0.028251874777280344
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1283.2971309037614,
+          "receiver_harvest_units": 1280.7986196445456,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            10.0,
+            10.0,
+            17.0,
+            16.0
+          ],
+          "mean_window_resource": 23.81786597103234,
+          "mean_own_resource": 27.19355610679914,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.704393536165412,
+          "end_M_max": 0.028259629672856165
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1283.3113930967381,
+          "receiver_harvest_units": 1280.8129413837726,
+          "n_harvest": 169,
+          "n_moves": 53,
+          "action_counts": [
+            169.0,
+            28.0,
+            16.0,
+            16.0,
+            10.0,
+            11.0
+          ],
+          "mean_window_resource": 24.250790810333356,
+          "mean_own_resource": 27.186321124281363,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.698543600706612,
+          "end_M_max": 0.02828861618600794
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1283.7821865434778,
+          "receiver_harvest_units": 1281.283567835228,
+          "n_harvest": 169,
+          "n_moves": 61,
+          "action_counts": [
+            169.0,
+            20.0,
+            17.0,
+            16.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 24.996558795295677,
+          "mean_own_resource": 27.17581323097031,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 8.212551111923656,
+          "end_M_max": 0.028264921649603994
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1282.49868343916,
+          "receiver_harvest_units": 1280.0000632579893,
+          "n_harvest": 164,
+          "n_moves": 52,
+          "action_counts": [
+            164.0,
+            34.0,
+            13.0,
+            15.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 24.597000382241767,
+          "mean_own_resource": 27.182520642256,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.499892942187488,
+          "end_M_max": 0.02824691631806252
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1278.0498060776576,
+          "receiver_harvest_units": 1275.5512003938804,
+          "n_harvest": 159,
+          "n_moves": 48,
+          "action_counts": [
+            159.0,
+            43.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 24.045626909446046,
+          "mean_own_resource": 27.198240572381128,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.957099987910974,
+          "end_M_max": 0.028250345776589234
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1278.0498994913637,
+          "receiver_harvest_units": 1275.5513017419362,
+          "n_harvest": 159,
+          "n_moves": 48,
+          "action_counts": [
+            159.0,
+            43.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 24.048867202198256,
+          "mean_own_resource": 27.19825390366613,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.957299769318588,
+          "end_M_max": 0.028249711724957452
+        },
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1282.4988207860595,
+          "receiver_harvest_units": 1280.0001919939577,
+          "n_harvest": 164,
+          "n_moves": 52,
+          "action_counts": [
+            164.0,
+            34.0,
+            15.0,
+            13.0,
+            12.0,
+            12.0
+          ],
+          "mean_window_resource": 24.593936773171396,
+          "mean_own_resource": 27.182529599173105,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.499574293013424,
+          "end_M_max": 0.028250894641971207
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1282.8054489983099,
+          "std": 1.858885647838186,
+          "min": 1278.0498060776576,
+          "max": 1284.1984173281942
+        },
+        "receiver_harvest_units": {
+          "mean": 1280.3068896083023,
+          "std": 1.8589091134636402,
+          "min": 1275.5512003938804,
+          "max": 1281.6999469642392
+        },
+        "n_moves": {
+          "mean": 53.25,
+          "std": 3.344772040064913,
+          "min": 48.0,
+          "max": 61.0
+        },
+        "mean_window_resource": {
+          "mean": 24.765869568979383,
+          "std": 0.4857744590604988,
+          "min": 23.81786597103234,
+          "max": 25.43801184651987
+        },
+        "mean_own_resource": {
+          "mean": 27.282737787503024,
+          "std": 0.1735521128305908,
+          "min": 27.17338511185576,
+          "max": 27.58427645702222
+        },
+        "end_M_max": {
+          "mean": 0.028340857415005194,
+          "std": 0.00015842072352835565,
+          "min": 0.02824691631806252,
+          "max": 0.028752761090404283
+        },
+        "action_selection": {
+          "counts": [
+            2674.0,
+            474.0,
+            241.0,
+            241.0,
+            195.0,
+            175.0
+          ],
+          "dist": [
+            0.6685,
+            0.1185,
+            0.06025,
+            0.06025,
+            0.04875,
+            0.04375
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "position_matched",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1265.8336131302053,
+          "receiver_harvest_units": 1263.3350905045745,
+          "n_harvest": 160,
+          "n_moves": 58,
+          "action_counts": [
+            160.0,
+            32.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.503659459562122,
+          "mean_own_resource": 27.045415298978035,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.18078369879249,
+          "end_M_max": 0.02874532259651502
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1265.8336131302053,
+          "std": 0.0,
+          "min": 1265.8336131302053,
+          "max": 1265.8336131302053
+        },
+        "receiver_harvest_units": {
+          "mean": 1263.3350905045745,
+          "std": 0.0,
+          "min": 1263.3350905045745,
+          "max": 1263.3350905045745
+        },
+        "n_moves": {
+          "mean": 58.0,
+          "std": 0.0,
+          "min": 58.0,
+          "max": 58.0
+        },
+        "mean_window_resource": {
+          "mean": 23.503659459562122,
+          "std": 0.0,
+          "min": 23.503659459562122,
+          "max": 23.503659459562122
+        },
+        "mean_own_resource": {
+          "mean": 27.045415298978035,
+          "std": 0.0,
+          "min": 27.045415298978035,
+          "max": 27.045415298978035
+        },
+        "end_M_max": {
+          "mean": 0.02874532259651502,
+          "std": 0.0,
+          "min": 0.02874532259651502,
+          "max": 0.02874532259651502
+        },
+        "action_selection": {
+          "counts": [
+            160.0,
+            32.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "dist": [
+            0.64,
+            0.128,
+            0.06,
+            0.06,
+            0.056,
+            0.056
+          ]
+        },
+        "n_runs": 1
+      }
+    },
+    {
+      "condition": "intact",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 802.4992952956408,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 10,
+          "action_counts": [
+            80.0,
+            160.0,
+            2.0,
+            3.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 18.85742923253945,
+          "mean_own_resource": 20.598822633107176,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.7171054856459,
+          "end_M_max": 0.02829506495021732
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 802.4992979571123,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 11,
+          "action_counts": [
+            80.0,
+            159.0,
+            3.0,
+            3.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 19.120529498260467,
+          "mean_own_resource": 20.99276568774304,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.67445289250264,
+          "end_M_max": 0.028291429615340098
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 802.499276613129,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 10,
+          "action_counts": [
+            80.0,
+            160.0,
+            3.0,
+            2.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 19.119655596738692,
+          "mean_own_resource": 20.992927533872216,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.6910015442899,
+          "end_M_max": 0.028728870171160378
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 802.4992753091193,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 9,
+          "action_counts": [
+            80.0,
+            161.0,
+            3.0,
+            1.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 18.85640183002153,
+          "mean_own_resource": 20.598662826447708,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.73440839976274,
+          "end_M_max": 0.028742387938797048
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 702.499380949057,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 11,
+          "action_counts": [
+            70.0,
+            169.0,
+            2.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 16.707748832677996,
+          "mean_own_resource": 18.466836835285417,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 562.5133014802461,
+          "end_M_max": 0.028279559801508265
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 702.4993818741697,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 12,
+          "action_counts": [
+            70.0,
+            168.0,
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 17.005301287210827,
+          "mean_own_resource": 18.861712183607267,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 562.4887649217166,
+          "end_M_max": 0.028275607652219908
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 702.4993686432641,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 11,
+          "action_counts": [
+            70.0,
+            169.0,
+            3.0,
+            2.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 17.00327833367333,
+          "mean_own_resource": 18.858272882134603,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 562.5135123340865,
+          "end_M_max": 0.0287422065319517
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 702.4993668351135,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 10,
+          "action_counts": [
+            70.0,
+            170.0,
+            3.0,
+            1.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 16.705856801657827,
+          "mean_own_resource": 18.46291447159594,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 562.538006286042,
+          "end_M_max": 0.028758982124219602
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 802.4993235994284,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 12,
+          "action_counts": [
+            80.0,
+            158.0,
+            3.0,
+            4.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 18.483741140560678,
+          "mean_own_resource": 20.63439825474953,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 467.2940795595722,
+          "end_M_max": 0.0282398649559859
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 702.4994056200424,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 11,
+          "action_counts": [
+            70.0,
+            169.0,
+            3.0,
+            3.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 16.711159658140705,
+          "mean_own_resource": 18.48959216199102,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 562.7307118048795,
+          "end_M_max": 0.028258983230469256
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 502.4995066865492,
+          "receiver_harvest_units": 500.0,
+          "n_harvest": 50,
+          "n_moves": 6,
+          "action_counts": [
+            50.0,
+            194.0,
+            2.0,
+            1.0,
+            1.0,
+            2.0
+          ],
+          "mean_window_resource": 13.179564819960534,
+          "mean_own_resource": 14.168299684184987,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 760.5168633434989,
+          "end_M_max": 0.028262418548718474
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 602.499432917968,
+          "receiver_harvest_units": 600.0,
+          "n_harvest": 60,
+          "n_moves": 7,
+          "action_counts": [
+            60.0,
+            183.0,
+            3.0,
+            1.0,
+            1.0,
+            2.0
+          ],
+          "mean_window_resource": 16.04140308753883,
+          "mean_own_resource": 16.31937627465065,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 665.0660352399188,
+          "end_M_max": 0.028254148215966945
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 902.4992393408032,
+          "receiver_harvest_units": 900.0,
+          "n_harvest": 90,
+          "n_moves": 13,
+          "action_counts": [
+            90.0,
+            147.0,
+            3.0,
+            4.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 21.01295954413835,
+          "mean_own_resource": 22.770278559202577,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 371.82668587528167,
+          "end_M_max": 0.028235005903934837
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 802.4993278320017,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 12,
+          "action_counts": [
+            80.0,
+            158.0,
+            3.0,
+            3.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 19.568164956734474,
+          "mean_own_resource": 20.634500850719444,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 467.3857970643354,
+          "end_M_max": 0.028238332633173702
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 602.4994330767261,
+          "receiver_harvest_units": 600.0,
+          "n_harvest": 60,
+          "n_moves": 7,
+          "action_counts": [
+            60.0,
+            183.0,
+            2.0,
+            1.0,
+            1.0,
+            3.0
+          ],
+          "mean_window_resource": 16.040580040294504,
+          "mean_own_resource": 16.319385803393658,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 665.1596088406338,
+          "end_M_max": 0.028239859154628552
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 702.4993495519769,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 8,
+          "action_counts": [
+            70.0,
+            172.0,
+            3.0,
+            1.0,
+            1.0,
+            3.0
+          ],
+          "mean_window_resource": 18.574323551472432,
+          "mean_own_resource": 18.461483410456058,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 569.5924993199332,
+          "end_M_max": 0.028230053156190097
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 727.4993538813815,
+          "std": 96.8245178399491,
+          "min": 502.4995066865492,
+          "max": 902.4992393408032
+        },
+        "receiver_harvest_units": {
+          "mean": 725.0,
+          "std": 96.82458365518542,
+          "min": 500.0,
+          "max": 900.0
+        },
+        "n_moves": {
+          "mean": 10.0,
+          "std": 2.0,
+          "min": 6.0,
+          "max": 13.0
+        },
+        "mean_window_resource": {
+          "mean": 17.68675613822629,
+          "std": 1.8098606404464708,
+          "min": 13.179564819960534,
+          "max": 21.01295954413835
+        },
+        "mean_own_resource": {
+          "mean": 19.10188937832133,
+          "std": 2.111364991377581,
+          "min": 14.168299684184987,
+          "max": 22.770278559202577
+        },
+        "end_M_max": {
+          "mean": 0.02837954841153013,
+          "std": 0.00021081111908192304,
+          "min": 0.028230053156190097,
+          "max": 0.028758982124219602
+        },
+        "action_selection": {
+          "counts": [
+            1160.0,
+            2680.0,
+            44.0,
+            36.0,
+            36.0,
+            44.0
+          ],
+          "dist": [
+            0.29,
+            0.67,
+            0.011,
+            0.009,
+            0.009,
+            0.011
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "m_ablation",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1002.4988780181314,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 12,
+          "action_counts": [
+            100.0,
+            138.0,
+            3.0,
+            4.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 21.838050692325165,
+          "mean_own_resource": 23.946454906868237,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.3093826770359,
+          "end_M_max": 0.028286713493417267
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1002.4988806965114,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 13,
+          "action_counts": [
+            100.0,
+            137.0,
+            4.0,
+            4.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 22.092449638990715,
+          "mean_own_resource": 24.335461761115873,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.1117848110104,
+          "end_M_max": 0.02828306832517769
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1202.4987565059344,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 18,
+          "action_counts": [
+            120.0,
+            112.0,
+            6.0,
+            5.0,
+            4.0,
+            3.0
+          ],
+          "mean_window_resource": 24.22181710282318,
+          "mean_own_resource": 28.47532592055045,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.19164338776284,
+          "end_M_max": 0.028730426891797035
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1202.498754844726,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 17,
+          "action_counts": [
+            120.0,
+            113.0,
+            6.0,
+            4.0,
+            4.0,
+            3.0
+          ],
+          "mean_window_resource": 23.966001555471614,
+          "mean_own_resource": 28.08805304269784,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.42865220684084,
+          "end_M_max": 0.02874396662244703
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1002.4989245683496,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 13,
+          "action_counts": [
+            100.0,
+            137.0,
+            3.0,
+            4.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 21.631821677786295,
+          "mean_own_resource": 23.944356553581553,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.28655326144855,
+          "end_M_max": 0.028242593374404226
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1002.4989242607381,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 14,
+          "action_counts": [
+            100.0,
+            136.0,
+            4.0,
+            4.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 21.919764580387675,
+          "mean_own_resource": 24.333366727381684,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.0887983466474,
+          "end_M_max": 0.028241030985421463
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1202.4988187714803,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 19,
+          "action_counts": [
+            120.0,
+            111.0,
+            6.0,
+            5.0,
+            4.0,
+            4.0
+          ],
+          "mean_window_resource": 24.022599519510692,
+          "mean_own_resource": 28.47186540407122,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.13014550234573,
+          "end_M_max": 0.028365257998473628
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1202.4988188678833,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 18,
+          "action_counts": [
+            120.0,
+            112.0,
+            6.0,
+            4.0,
+            4.0,
+            4.0
+          ],
+          "mean_window_resource": 23.733418980901938,
+          "mean_own_resource": 28.08459220549589,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.36734237234715,
+          "end_M_max": 0.02837397696825458
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1002.4989380188711,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 12,
+          "action_counts": [
+            100.0,
+            138.0,
+            3.0,
+            4.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 21.368916895731772,
+          "mean_own_resource": 23.947773693388754,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.29286342808945,
+          "end_M_max": 0.028231401444112535
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1202.498854746754,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 17,
+          "action_counts": [
+            120.0,
+            113.0,
+            5.0,
+            5.0,
+            3.0,
+            4.0
+          ],
+          "mean_window_resource": 24.333122224728,
+          "mean_own_resource": 28.090771563954185,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.41080139248855,
+          "end_M_max": 0.02824585660520131
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1202.4988310703577,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            5.0,
+            4.0,
+            3.0,
+            4.0
+          ],
+          "mean_window_resource": 23.792586198408323,
+          "mean_own_resource": 28.095043784381406,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.4899902464853,
+          "end_M_max": 0.028276547565608816
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1202.4988451827676,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 17,
+          "action_counts": [
+            120.0,
+            113.0,
+            6.0,
+            4.0,
+            3.0,
+            4.0
+          ],
+          "mean_window_resource": 23.66322871255851,
+          "mean_own_resource": 28.089451993502678,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.41420046443208,
+          "end_M_max": 0.028266464771498447
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1002.499001469436,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 11,
+          "action_counts": [
+            100.0,
+            139.0,
+            3.0,
+            4.0,
+            1.0,
+            3.0
+          ],
+          "mean_window_resource": 22.313759187209328,
+          "mean_own_resource": 23.952104171284727,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 260.33556824847415,
+          "end_M_max": 0.028225828691590335
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 802.4984870131868,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 8,
+          "action_counts": [
+            80.0,
+            162.0,
+            3.0,
+            3.0,
+            1.0,
+            1.0
+          ],
+          "mean_window_resource": 19.29323979403206,
+          "mean_own_resource": 19.408875635378692,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 454.1849099283377,
+          "end_M_max": 0.028222465320713926
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 802.4984547504483,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 8,
+          "action_counts": [
+            80.0,
+            162.0,
+            3.0,
+            3.0,
+            1.0,
+            1.0
+          ],
+          "mean_window_resource": 19.08775134941917,
+          "mean_own_resource": 19.40905084944112,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 454.1883132951417,
+          "end_M_max": 0.028224456750662753
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1202.4989034928888,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            6.0,
+            4.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 24.666222402818434,
+          "mean_own_resource": 28.09535814598593,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 65.495755406319,
+          "end_M_max": 0.02823757111763683
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1077.498817017404,
+          "std": 139.19417549017408,
+          "min": 802.4984547504483,
+          "max": 1202.4989034928888
+        },
+        "receiver_harvest_units": {
+          "mean": 1075.0,
+          "std": 139.19410907075056,
+          "min": 800.0,
+          "max": 1200.0
+        },
+        "n_moves": {
+          "mean": 14.3125,
+          "std": 3.3674684482560484,
+          "min": 8.0,
+          "max": 19.0
+        },
+        "mean_window_resource": {
+          "mean": 22.62154690706893,
+          "std": 1.6719986561373135,
+          "min": 19.08775134941917,
+          "max": 24.666222402818434
+        },
+        "mean_own_resource": {
+          "mean": 25.547994147442513,
+          "std": 3.0049010047110194,
+          "min": 19.408875635378692,
+          "max": 28.47532592055045
+        },
+        "end_M_max": {
+          "mean": 0.028324851682901116,
+          "std": 0.00016199697215655702,
+          "min": 0.028222465320713926,
+          "max": 0.02874396662244703
+        },
+        "action_selection": {
+          "counts": [
+            1720.0,
+            2051.0,
+            72.0,
+            65.0,
+            44.0,
+            48.0
+          ],
+          "dist": [
+            0.43,
+            0.51275,
+            0.018,
+            0.01625,
+            0.011,
+            0.012
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "sham_m",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1002.4988917312319,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 9,
+          "action_counts": [
+            100.0,
+            141.0,
+            0.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 24.11927475108494,
+          "mean_own_resource": 24.83859958937187,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 276.1858014957377,
+          "end_M_max": 0.02829443453609053
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1002.4980818038023,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 11,
+          "action_counts": [
+            100.0,
+            139.0,
+            2.0,
+            4.0,
+            4.0,
+            1.0
+          ],
+          "mean_window_resource": 22.87444134032537,
+          "mean_own_resource": 25.153440043173752,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 276.40649770481895,
+          "end_M_max": 0.02828283940686704
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1202.498240737902,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            4.0,
+            2.0,
+            6.0,
+            4.0
+          ],
+          "mean_window_resource": 25.562432802890317,
+          "mean_own_resource": 29.28678002999612,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 81.01698052201658,
+          "end_M_max": 0.028728314309343105
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1102.4988649589413,
+          "receiver_harvest_units": 1100.0,
+          "n_harvest": 110,
+          "n_moves": 13,
+          "action_counts": [
+            110.0,
+            127.0,
+            4.0,
+            2.0,
+            4.0,
+            3.0
+          ],
+          "mean_window_resource": 23.9283197284342,
+          "mean_own_resource": 26.99511596491521,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 178.85274095949165,
+          "end_M_max": 0.028743827073218698
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 202.49945083093996,
+          "receiver_harvest_units": 200.0,
+          "n_harvest": 20,
+          "n_moves": 1,
+          "action_counts": [
+            20.0,
+            229.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mean_window_resource": 5.923470025344652,
+          "mean_own_resource": 7.182298261756945,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 1058.181686211442,
+          "end_M_max": 0.028262010610973776
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 202.4994549435417,
+          "receiver_harvest_units": 200.0,
+          "n_harvest": 20,
+          "n_moves": 2,
+          "action_counts": [
+            20.0,
+            228.0,
+            1.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mean_window_resource": 6.011042360126452,
+          "mean_own_resource": 7.009211913201403,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 1059.7142919664018,
+          "end_M_max": 0.02825816431384183
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 702.4991692993201,
+          "receiver_harvest_units": 700.0,
+          "n_harvest": 70,
+          "n_moves": 7,
+          "action_counts": [
+            70.0,
+            173.0,
+            3.0,
+            1.0,
+            1.0,
+            2.0
+          ],
+          "mean_window_resource": 18.071861478824015,
+          "mean_own_resource": 18.753039928524295,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 564.4695682752506,
+          "end_M_max": 0.02835736738678177
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1002.4989923670655,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 13,
+          "action_counts": [
+            100.0,
+            137.0,
+            3.0,
+            2.0,
+            4.0,
+            4.0
+          ],
+          "mean_window_resource": 23.410379603530252,
+          "mean_own_resource": 24.8739398027542,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 278.89242678133445,
+          "end_M_max": 0.028367379228215504
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 802.4989539768748,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 8,
+          "action_counts": [
+            80.0,
+            162.0,
+            0.0,
+            3.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 21.126710690822947,
+          "mean_own_resource": 20.292711163108464,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.7998256423835,
+          "end_M_max": 0.0282300903733656
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 902.49882544346,
+          "receiver_harvest_units": 900.0,
+          "n_harvest": 90,
+          "n_moves": 9,
+          "action_counts": [
+            90.0,
+            151.0,
+            1.0,
+            3.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 22.217870408749178,
+          "mean_own_resource": 22.64771704219207,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 376.5873867168158,
+          "end_M_max": 0.02823991017039246
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1202.4986954713588,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 14,
+          "action_counts": [
+            120.0,
+            116.0,
+            5.0,
+            3.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 24.15443019479345,
+          "mean_own_resource": 28.9597451231799,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 81.49554793014073,
+          "end_M_max": 0.028276547565608816
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 802.4992628181334,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 11,
+          "action_counts": [
+            80.0,
+            159.0,
+            3.0,
+            1.0,
+            3.0,
+            4.0
+          ],
+          "mean_window_resource": 18.455450562142506,
+          "mean_own_resource": 20.863986116498157,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 470.5870325981699,
+          "end_M_max": 0.02860889377634327
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1002.4989808540143,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 12,
+          "action_counts": [
+            100.0,
+            138.0,
+            1.0,
+            3.0,
+            3.0,
+            5.0
+          ],
+          "mean_window_resource": 22.86292158054979,
+          "mean_own_resource": 24.79625653227658,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 277.7360855597873,
+          "end_M_max": 0.02823259003700772
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1002.4991185432759,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 14,
+          "action_counts": [
+            100.0,
+            136.0,
+            4.0,
+            4.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 21.787280281918527,
+          "mean_own_resource": 24.275884615393217,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 274.30975806276723,
+          "end_M_max": 0.028235716725602746
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1002.4987799199189,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 9,
+          "action_counts": [
+            100.0,
+            141.0,
+            3.0,
+            1.0,
+            1.0,
+            4.0
+          ],
+          "mean_window_resource": 22.662024626279106,
+          "mean_own_resource": 24.725228793813745,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 279.06689398164826,
+          "end_M_max": 0.028228660093418137
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1202.4987462161519,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 13,
+          "action_counts": [
+            120.0,
+            117.0,
+            3.0,
+            3.0,
+            2.0,
+            5.0
+          ],
+          "mean_window_resource": 25.079778678071285,
+          "mean_own_resource": 28.767117017265008,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 80.79361343230389,
+          "end_M_max": 0.028237487498815123
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 896.2489068697457,
+          "std": 296.7924913445106,
+          "min": 202.49945083093996,
+          "max": 1202.4987462161519
+        },
+        "receiver_harvest_units": {
+          "mean": 893.75,
+          "std": 296.79275176459413,
+          "min": 200.0,
+          "max": 1200.0
+        },
+        "n_moves": {
+          "mean": 10.125,
+          "std": 4.044672421840859,
+          "min": 1.0,
+          "max": 16.0
+        },
+        "mean_window_resource": {
+          "mean": 20.515480569617935,
+          "std": 5.845159719873538,
+          "min": 5.923470025344652,
+          "max": 25.562432802890317
+        },
+        "mean_own_resource": {
+          "mean": 22.46381699608881,
+          "std": 6.495098389628018,
+          "min": 7.009211913201403,
+          "max": 29.28678002999612
+        },
+        "end_M_max": {
+          "mean": 0.028349014569117884,
+          "std": 0.00017238833154980404,
+          "min": 0.028228660093418137,
+          "max": 0.028743827073218698
+        },
+        "action_selection": {
+          "counts": [
+            1430.0,
+            2408.0,
+            37.0,
+            35.0,
+            39.0,
+            51.0
+          ],
+          "dist": [
+            0.3575,
+            0.602,
+            0.00925,
+            0.00875,
+            0.00975,
+            0.01275
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "fresh",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1602.4979139171155,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 36.06856501377877,
+          "mean_own_resource": 36.123470952578906,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.06428291097446,
+          "end_M_max": 1.0234353205194051e-05
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1602.4978775473664,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 35.50745769326414,
+          "mean_own_resource": 36.12395064609788,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.99668338594945,
+          "end_M_max": 8.425518925975822e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1602.4978659360459,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 35.32383230186466,
+          "mean_own_resource": 36.12383251150408,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.03185062110497,
+          "end_M_max": 9.571677684406908e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1602.4979139171155,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 36.06856501377877,
+          "mean_own_resource": 36.123470952578906,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.06428291097446,
+          "end_M_max": 1.0234353205194051e-05
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 1602.4978503535049,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.895761784937264,
+          "mean_own_resource": 36.12432053286695,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.924356713402986,
+          "end_M_max": 3.908866361038106e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 1602.4978538813273,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 35.43628406189294,
+          "mean_own_resource": 36.12429378293824,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.84252746516247,
+          "end_M_max": 7.719044985663347e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1602.4978155614235,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.96699416118255,
+          "mean_own_resource": 36.124475966846646,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.88372118509977,
+          "end_M_max": 2.2975909987115123e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1602.4978503535049,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.895761784937264,
+          "mean_own_resource": 36.12432053286695,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.924356713402986,
+          "end_M_max": 3.908866361038106e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1602.4978983628964,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.951345102680136,
+          "mean_own_resource": 36.12285672645674,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.91497087881921,
+          "end_M_max": 7.849190917679293e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 1602.497886143656,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 20,
+          "action_counts": [
+            160.0,
+            70.0,
+            6.0,
+            6.0,
+            4.0,
+            4.0
+          ],
+          "mean_window_resource": 35.5645037395781,
+          "mean_own_resource": 36.121002626784545,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.06562365765832,
+          "end_M_max": 4.146353447353703e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 1602.4978763550737,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.96138332195849,
+          "mean_own_resource": 36.123742149058415,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.069336757407385,
+          "end_M_max": 4.877653247256504e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1602.4978983628964,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 34.95134510268014,
+          "mean_own_resource": 36.12285672645674,
+          "res_total_start": 1600.0,
+          "res_total_end": 52.91497087881921,
+          "end_M_max": 7.849190917679293e-06
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1602.4979139171155,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 36.06856501377877,
+          "mean_own_resource": 36.123470952578906,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.06428291097446,
+          "end_M_max": 1.0234353205194051e-05
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 802.4986284872836,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 8,
+          "action_counts": [
+            80.0,
+            162.0,
+            3.0,
+            3.0,
+            1.0,
+            1.0
+          ],
+          "mean_window_resource": 21.039351818591115,
+          "mean_own_resource": 19.41942231762641,
+          "res_total_start": 1600.0,
+          "res_total_end": 833.5908155162608,
+          "end_M_max": 3.180172273251877e-07
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 802.4985868202067,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 8,
+          "action_counts": [
+            80.0,
+            162.0,
+            3.0,
+            3.0,
+            1.0,
+            1.0
+          ],
+          "mean_window_resource": 20.829563241359214,
+          "mean_own_resource": 19.419712886580292,
+          "res_total_start": 1600.0,
+          "res_total_end": 833.5922173969259,
+          "end_M_max": 0.0
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1602.4979139171155,
+          "receiver_harvest_units": 1600.0,
+          "n_harvest": 160,
+          "n_moves": 18,
+          "action_counts": [
+            160.0,
+            72.0,
+            6.0,
+            6.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 36.06856501377877,
+          "mean_own_resource": 36.123470952578906,
+          "res_total_start": 1600.0,
+          "res_total_end": 53.06428291097446,
+          "end_M_max": 1.0234353205194051e-05
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1502.4979714896028,
+          "std": 264.57489065901586,
+          "min": 802.4985868202067,
+          "max": 1602.4979139171155
+        },
+        "receiver_harvest_units": {
+          "mean": 1500.0,
+          "std": 264.5751311064591,
+          "min": 800.0,
+          "max": 1600.0
+        },
+        "n_moves": {
+          "mean": 16.875,
+          "std": 3.3888604279314896,
+          "min": 8.0,
+          "max": 20.0
+        },
+        "mean_window_resource": {
+          "mean": 33.59986526062757,
+          "std": 4.807563696166237,
+          "min": 20.829563241359214,
+          "max": 36.06856501377877
+        },
+        "mean_own_resource": {
+          "mean": 34.035541951024975,
+          "std": 5.524319101086274,
+          "min": 19.41942231762641,
+          "max": 36.124475966846646
+        },
+        "end_M_max": {
+          "mean": 6.363086493431499e-06,
+          "std": 3.4774087061310813e-06,
+          "min": 0.0,
+          "max": 1.0234353205194051e-05
+        },
+        "action_selection": {
+          "counts": [
+            2400.0,
+            1330.0,
+            90.0,
+            90.0,
+            45.0,
+            45.0
+          ],
+          "dist": [
+            0.6,
+            0.3325,
+            0.0225,
+            0.0225,
+            0.01125,
+            0.01125
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "resource_matched",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            0
+          ],
+          "receiver_reward": 1002.4989370334382,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 10,
+          "action_counts": [
+            100.0,
+            140.0,
+            2.0,
+            3.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 23.646242206155666,
+          "mean_own_resource": 24.69887533822837,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 289.93413579949856,
+          "end_M_max": 0.028286305798616657
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            1
+          ],
+          "receiver_reward": 1002.498939185022,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 11,
+          "action_counts": [
+            100.0,
+            139.0,
+            3.0,
+            3.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 23.912162940674776,
+          "mean_own_resource": 25.096612514103267,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 289.92993533594955,
+          "end_M_max": 0.028282672449200054
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1202.4988035816953,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            5.0,
+            4.0,
+            4.0,
+            3.0
+          ],
+          "mean_window_resource": 26.36643607279645,
+          "mean_own_resource": 29.446312939432737,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 89.88268317051816,
+          "end_M_max": 0.02872793942761208
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            3
+          ],
+          "receiver_reward": 1202.498802431667,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 15,
+          "action_counts": [
+            120.0,
+            115.0,
+            5.0,
+            3.0,
+            4.0,
+            3.0
+          ],
+          "mean_window_resource": 26.10036048540956,
+          "mean_own_resource": 29.04856722139196,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 89.8867495642388,
+          "end_M_max": 0.028740424489475683
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            0
+          ],
+          "receiver_reward": 902.4990137870969,
+          "receiver_harvest_units": 900.0,
+          "n_harvest": 90,
+          "n_moves": 9,
+          "action_counts": [
+            90.0,
+            151.0,
+            2.0,
+            3.0,
+            2.0,
+            2.0
+          ],
+          "mean_window_resource": 22.514431870971052,
+          "mean_own_resource": 22.51719445164447,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 389.76405767773906,
+          "end_M_max": 0.02823975664973484
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            1
+          ],
+          "receiver_reward": 902.4990127009722,
+          "receiver_harvest_units": 900.0,
+          "n_harvest": 90,
+          "n_moves": 10,
+          "action_counts": [
+            90.0,
+            150.0,
+            3.0,
+            3.0,
+            2.0,
+            2.0
+          ],
+          "mean_window_resource": 22.814286394259252,
+          "mean_own_resource": 22.91499784379649,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 389.76130367934167,
+          "end_M_max": 0.028238274947817776
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            2
+          ],
+          "receiver_reward": 1102.498886806735,
+          "receiver_harvest_units": 1100.0,
+          "n_harvest": 110,
+          "n_moves": 15,
+          "action_counts": [
+            110.0,
+            125.0,
+            5.0,
+            4.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 25.26573771515384,
+          "mean_own_resource": 27.263788147083073,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 189.70454831423638,
+          "end_M_max": 0.02835258208183665
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            1,
+            3
+          ],
+          "receiver_reward": 1102.498887618335,
+          "receiver_harvest_units": 1100.0,
+          "n_harvest": 110,
+          "n_moves": 14,
+          "action_counts": [
+            110.0,
+            126.0,
+            5.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "mean_window_resource": 24.966079795634663,
+          "mean_own_resource": 26.865968049921342,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 189.70695534375344,
+          "end_M_max": 0.028359869758207666
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            0
+          ],
+          "receiver_reward": 1002.4990080881917,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 12,
+          "action_counts": [
+            100.0,
+            138.0,
+            3.0,
+            4.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 23.217884826511128,
+          "mean_own_resource": 24.688293587029385,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 289.6787761435854,
+          "end_M_max": 0.028227421251388943
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            1
+          ],
+          "receiver_reward": 602.4993726163951,
+          "receiver_harvest_units": 600.0,
+          "n_harvest": 60,
+          "n_moves": 7,
+          "action_counts": [
+            60.0,
+            183.0,
+            1.0,
+            1.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 14.665474022322975,
+          "mean_own_resource": 15.984305421947054,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 689.8499403651429,
+          "end_M_max": 0.028230006435659694
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            2
+          ],
+          "receiver_reward": 802.4991833962132,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 10,
+          "action_counts": [
+            80.0,
+            160.0,
+            3.0,
+            2.0,
+            2.0,
+            3.0
+          ],
+          "mean_window_resource": 19.023004030349703,
+          "mean_own_resource": 20.336232674323874,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 489.76459864290035,
+          "end_M_max": 0.028261718584268024
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            2,
+            3
+          ],
+          "receiver_reward": 1202.498904117587,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 17,
+          "action_counts": [
+            120.0,
+            113.0,
+            6.0,
+            4.0,
+            3.0,
+            4.0
+          ],
+          "mean_window_resource": 25.671010446530943,
+          "mean_own_resource": 29.03678131048457,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 89.61611554339137,
+          "end_M_max": 0.028250039510321165
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            0
+          ],
+          "receiver_reward": 1002.499001469436,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 11,
+          "action_counts": [
+            100.0,
+            139.0,
+            3.0,
+            4.0,
+            1.0,
+            3.0
+          ],
+          "mean_window_resource": 23.284554515115495,
+          "mean_own_resource": 24.688318568474518,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 289.675505590272,
+          "end_M_max": 0.028225828691590335
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            1
+          ],
+          "receiver_reward": 1202.4988559812277,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            4.0,
+            4.0,
+            3.0,
+            5.0
+          ],
+          "mean_window_resource": 25.150516171677392,
+          "mean_own_resource": 29.03724979360502,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 89.60855611676752,
+          "end_M_max": 0.028236638127623837
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            2
+          ],
+          "receiver_reward": 1002.4989448390744,
+          "receiver_harvest_units": 1000.0,
+          "n_harvest": 100,
+          "n_moves": 11,
+          "action_counts": [
+            100.0,
+            139.0,
+            3.0,
+            2.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 22.698001332348763,
+          "mean_own_resource": 24.688525544620408,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 289.67401897594243,
+          "end_M_max": 0.028228660093418137
+        },
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            3,
+            3
+          ],
+          "receiver_reward": 1202.4989034928888,
+          "receiver_harvest_units": 1200.0,
+          "n_harvest": 120,
+          "n_moves": 16,
+          "action_counts": [
+            120.0,
+            114.0,
+            6.0,
+            4.0,
+            2.0,
+            4.0
+          ],
+          "mean_window_resource": 25.737291795318217,
+          "mean_own_resource": 29.037316389603976,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 89.61049198940486,
+          "end_M_max": 0.02823757111763683
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1027.4989660716233,
+          "std": 163.93583217238418,
+          "min": 602.4993726163951,
+          "max": 1202.498904117587
+        },
+        "receiver_harvest_units": {
+          "mean": 1025.0,
+          "std": 163.93596310755,
+          "min": 600.0,
+          "max": 1200.0
+        },
+        "n_moves": {
+          "mean": 12.5,
+          "std": 2.958039891549808,
+          "min": 7.0,
+          "max": 17.0
+        },
+        "mean_window_resource": {
+          "mean": 23.439592163826866,
+          "std": 2.884489680104289,
+          "min": 14.665474022322975,
+          "max": 26.36643607279645
+        },
+        "mean_own_resource": {
+          "mean": 25.334333737230658,
+          "std": 3.5865197380468716,
+          "min": 15.984305421947054,
+          "max": 29.446312939432737
+        },
+        "end_M_max": {
+          "mean": 0.028320356838400524,
+          "std": 0.0001615129447384771,
+          "min": 0.028225828691590335,
+          "max": 0.028740424489475683
+        },
+        "action_selection": {
+          "counts": [
+            1640.0,
+            2160.0,
+            59.0,
+            51.0,
+            41.0,
+            49.0
+          ],
+          "dist": [
+            0.41,
+            0.54,
+            0.01475,
+            0.01275,
+            0.01025,
+            0.01225
+          ]
+        },
+        "n_runs": 16
+      }
+    },
+    {
+      "condition": "position_matched",
+      "receiver": "myopic_dwell",
+      "runs": [
+        {
+          "receiver": "myopic_dwell",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 802.499276613129,
+          "receiver_harvest_units": 800.0,
+          "n_harvest": 80,
+          "n_moves": 10,
+          "action_counts": [
+            80.0,
+            160.0,
+            3.0,
+            2.0,
+            3.0,
+            2.0
+          ],
+          "mean_window_resource": 19.119655596738692,
+          "mean_own_resource": 20.992927533872216,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 466.6910015442899,
+          "end_M_max": 0.028728870171160378
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 802.499276613129,
+          "std": 0.0,
+          "min": 802.499276613129,
+          "max": 802.499276613129
+        },
+        "receiver_harvest_units": {
+          "mean": 800.0,
+          "std": 0.0,
+          "min": 800.0,
+          "max": 800.0
+        },
+        "n_moves": {
+          "mean": 10.0,
+          "std": 0.0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "mean_window_resource": {
+          "mean": 19.119655596738692,
+          "std": 0.0,
+          "min": 19.119655596738692,
+          "max": 19.119655596738692
+        },
+        "mean_own_resource": {
+          "mean": 20.992927533872216,
+          "std": 0.0,
+          "min": 20.992927533872216,
+          "max": 20.992927533872216
+        },
+        "end_M_max": {
+          "mean": 0.028728870171160378,
+          "std": 0.0,
+          "min": 0.028728870171160378,
+          "max": 0.028728870171160378
+        },
+        "action_selection": {
+          "counts": [
+            80.0,
+            160.0,
+            3.0,
+            2.0,
+            3.0,
+            2.0
+          ],
+          "dist": [
+            0.32,
+            0.64,
+            0.012,
+            0.008,
+            0.012,
+            0.008
+          ]
+        },
+        "n_runs": 1
+      }
+    }
+  ],
+  "kappa_sweep": {
+    "resource_greedy": [
+      {
+        "kappa": 0.0,
+        "intact_mean_reward": 1257.7190391475028,
+        "ablation_mean_reward": 1257.7190391475028,
+        "intact_mean_harvest": 1255.2203603589012,
+        "ablation_mean_harvest": 1255.2203603589012,
+        "reward_gap_mean": 0.0,
+        "reward_gap_std": 0.0,
+        "harvest_gap_mean": 0.0,
+        "harvest_gap_std": 0.0,
+        "n_positive_harvest_gap": 0,
+        "n_runs": 16
+      },
+      {
+        "kappa": 0.5,
+        "intact_mean_reward": 1263.7851182475536,
+        "ablation_mean_reward": 1257.7190391475028,
+        "intact_mean_harvest": 1261.2865203199935,
+        "ablation_mean_harvest": 1255.2203603589012,
+        "reward_gap_mean": 6.066079100050658,
+        "reward_gap_std": 2.5370395165288495,
+        "harvest_gap_mean": 6.066159961092339,
+        "harvest_gap_std": 2.537023359515006,
+        "n_positive_harvest_gap": 16,
+        "n_runs": 16
+      },
+      {
+        "kappa": 1.0,
+        "intact_mean_reward": 1268.22706381054,
+        "ablation_mean_reward": 1257.7190391475028,
+        "intact_mean_harvest": 1265.7284768046966,
+        "ablation_mean_harvest": 1255.2203603589012,
+        "reward_gap_mean": 10.508024663037048,
+        "reward_gap_std": 1.8248809308860856,
+        "harvest_gap_mean": 10.508116445795423,
+        "harvest_gap_std": 1.8249022442172174,
+        "n_positive_harvest_gap": 16,
+        "n_runs": 16
+      },
+      {
+        "kappa": 2.0,
+        "intact_mean_reward": 1275.2108233055615,
+        "ablation_mean_reward": 1257.7190391475028,
+        "intact_mean_harvest": 1272.7122864369226,
+        "ablation_mean_harvest": 1255.2203603589012,
+        "reward_gap_mean": 17.491784158058593,
+        "reward_gap_std": 2.334516568714161,
+        "harvest_gap_mean": 17.49192607802128,
+        "harvest_gap_std": 2.3345108475367806,
+        "n_positive_harvest_gap": 16,
+        "n_runs": 16
+      },
+      {
+        "kappa": 5.0,
+        "intact_mean_reward": 1297.9902851190775,
+        "ablation_mean_reward": 1257.7190391475028,
+        "intact_mean_harvest": 1295.491673523162,
+        "ablation_mean_harvest": 1255.2203603589012,
+        "reward_gap_mean": 40.2712459715745,
+        "reward_gap_std": 4.291895256581318,
+        "harvest_gap_mean": 40.271313164260874,
+        "harvest_gap_std": 4.29187093666361,
+        "n_positive_harvest_gap": 16,
+        "n_runs": 16
+      }
+    ]
+  },
+  "acceptance": {
+    "advantage_over_ablation_reward": {
+      "intact": 10.508024663037048,
+      "sham_m": 12.364845466181919,
+      "resource_matched": 25.08640985080693
+    },
+    "AC-2_intact_over_ablation_sized_positive": true,
+    "AC-2_detail": {
+      "harvest_gap_mean": 10.508116445795423,
+      "harvest_gap_std": 1.8249022442172174,
+      "n_positive": 16,
+      "n": 16
+    },
+    "AC-3_advantage_requires_M_pattern": false,
+    "AC-3_detail": {
+      "advantage_intact": 10.508024663037048,
+      "advantage_sham_m": 12.364845466181919,
+      "intact_minus_sham_reward_mean": -1.8568208031448705
+    },
+    "AC-4_survives_resource_matched": false,
+    "AC-4_detail": {
+      "advantage_intact": 10.508024663037048,
+      "advantage_resource_matched": 25.08640985080693,
+      "intact_minus_resource_matched_reward_mean": -14.578385187769882
+    },
+    "AC-5_behaviour_change": true,
+    "AC-5_detail": {
+      "TV_intact_vs_ablation": 0.03350000000000001
+    },
+    "intact_minus_fresh_reward_mean": -380.019237473391,
+    "position_matched_reward_diff": 8.275562271262288,
+    "OVERALL_role_established": false,
+    "criterion_statement": "M performs a defensible ecological role iff the receiver's task reward is higher under intact M than under M-ablation (sized and repeatable), the advantage REQUIRES M's real pattern (sham-M does not reproduce it), and it survives resource-matched controls -- WITHOUT any reward for touching M."
+  },
+  "position_matched": {
+    "intact": {
+      "condition": "intact",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1265.8336131302053,
+          "receiver_harvest_units": 1263.3350905045745,
+          "n_harvest": 160,
+          "n_moves": 58,
+          "action_counts": [
+            160.0,
+            32.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "mean_window_resource": 23.503659459562122,
+          "mean_own_resource": 27.045415298978035,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 13.18078369879249,
+          "end_M_max": 0.02874532259651502
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1265.8336131302053,
+          "std": 0.0,
+          "min": 1265.8336131302053,
+          "max": 1265.8336131302053
+        },
+        "receiver_harvest_units": {
+          "mean": 1263.3350905045745,
+          "std": 0.0,
+          "min": 1263.3350905045745,
+          "max": 1263.3350905045745
+        },
+        "n_moves": {
+          "mean": 58.0,
+          "std": 0.0,
+          "min": 58.0,
+          "max": 58.0
+        },
+        "mean_window_resource": {
+          "mean": 23.503659459562122,
+          "std": 0.0,
+          "min": 23.503659459562122,
+          "max": 23.503659459562122
+        },
+        "mean_own_resource": {
+          "mean": 27.045415298978035,
+          "std": 0.0,
+          "min": 27.045415298978035,
+          "max": 27.045415298978035
+        },
+        "end_M_max": {
+          "mean": 0.02874532259651502,
+          "std": 0.0,
+          "min": 0.02874532259651502,
+          "max": 0.02874532259651502
+        },
+        "action_selection": {
+          "counts": [
+            160.0,
+            32.0,
+            15.0,
+            15.0,
+            14.0,
+            14.0
+          ],
+          "dist": [
+            0.64,
+            0.128,
+            0.06,
+            0.06,
+            0.056,
+            0.056
+          ]
+        },
+        "n_runs": 1
+      }
+    },
+    "m_ablation": {
+      "condition": "m_ablation",
+      "receiver": "resource_greedy",
+      "runs": [
+        {
+          "receiver": "resource_greedy",
+          "start": [
+            0,
+            2
+          ],
+          "receiver_reward": 1257.558050858943,
+          "receiver_harvest_units": 1255.0594544457256,
+          "n_harvest": 159,
+          "n_moves": 57,
+          "action_counts": [
+            159.0,
+            34.0,
+            18.0,
+            19.0,
+            11.0,
+            9.0
+          ],
+          "mean_window_resource": 23.01748310096734,
+          "mean_own_resource": 26.815731606187274,
+          "res_total_start": 1201.062179683543,
+          "res_total_end": 9.883952150061257,
+          "end_M_max": 0.028741802530300026
+        }
+      ],
+      "agg": {
+        "receiver_reward": {
+          "mean": 1257.558050858943,
+          "std": 0.0,
+          "min": 1257.558050858943,
+          "max": 1257.558050858943
+        },
+        "receiver_harvest_units": {
+          "mean": 1255.0594544457256,
+          "std": 0.0,
+          "min": 1255.0594544457256,
+          "max": 1255.0594544457256
+        },
+        "n_moves": {
+          "mean": 57.0,
+          "std": 0.0,
+          "min": 57.0,
+          "max": 57.0
+        },
+        "mean_window_resource": {
+          "mean": 23.01748310096734,
+          "std": 0.0,
+          "min": 23.01748310096734,
+          "max": 23.01748310096734
+        },
+        "mean_own_resource": {
+          "mean": 26.815731606187274,
+          "std": 0.0,
+          "min": 26.815731606187274,
+          "max": 26.815731606187274
+        },
+        "end_M_max": {
+          "mean": 0.028741802530300026,
+          "std": 0.0,
+          "min": 0.028741802530300026,
+          "max": 0.028741802530300026
+        },
+        "action_selection": {
+          "counts": [
+            159.0,
+            34.0,
+            18.0,
+            19.0,
+            11.0,
+            9.0
+          ],
+          "dist": [
+            0.636,
+            0.136,
+            0.072,
+            0.076,
+            0.044,
+            0.036
+          ]
+        },
+        "n_runs": 1
+      }
+    }
+  },
+  "contrasts": {
+    "intact_minus_ablation_reward": {
+      "base": "intact",
+      "control": "m_ablation",
+      "key": "receiver_reward",
+      "mean_diff": 10.508024663037048,
+      "std_diff": 1.8248809308860856,
+      "n_positive": 16,
+      "n_zero": 0,
+      "n_negative": 0,
+      "n": 16
+    },
+    "intact_minus_ablation_harvest": {
+      "base": "intact",
+      "control": "m_ablation",
+      "key": "receiver_harvest_units",
+      "mean_diff": 10.508116445795423,
+      "std_diff": 1.8249022442172174,
+      "n_positive": 16,
+      "n_zero": 0,
+      "n_negative": 0,
+      "n": 16
+    },
+    "intact_minus_sham_reward": {
+      "base": "intact",
+      "control": "sham_m",
+      "key": "receiver_reward",
+      "mean_diff": -1.8568208031448705,
+      "std_diff": 3.0125541725098053,
+      "n_positive": 4,
+      "n_zero": 0,
+      "n_negative": 12,
+      "n": 16
+    },
+    "intact_minus_resource_matched_reward": {
+      "base": "intact",
+      "control": "resource_matched",
+      "key": "receiver_reward",
+      "mean_diff": -14.578385187769882,
+      "std_diff": 3.487652488196433,
+      "n_positive": 0,
+      "n_zero": 0,
+      "n_negative": 16,
+      "n": 16
+    },
+    "intact_minus_fresh_reward": {
+      "base": "intact",
+      "control": "fresh",
+      "key": "receiver_reward",
+      "mean_diff": -380.019237473391,
+      "std_diff": 2.3101714055989064,
+      "n_positive": 0,
+      "n_zero": 0,
+      "n_negative": 16,
+      "n": 16
+    },
+    "position_matched_minus_ablation_at_hotspot_reward": {
+      "hotspot": [
+        0,
+        2
+      ],
+      "intact_reward": 1265.8336131302053,
+      "ablation_reward": 1257.558050858943,
+      "reward_diff": 8.275562271262288
+    }
+  },
+  "behavior": {
+    "TV_intact_vs_ablation": 0.03350000000000001,
+    "TV_intact_vs_fresh": 0.107,
+    "TV_intact_vs_sham": 0.010250000000000037,
+    "TV_intact_vs_resource_matched": 0.024499999999999987
+  },
+  "detection": {
+    "mean_window_resource": {
+      "intact": 23.02785936733184,
+      "m_ablation": 22.89885642034983,
+      "sham_m": 23.931743866166777,
+      "fresh": 34.70954318962476,
+      "resource_matched": 24.765869568979383,
+      "position_matched": 23.503659459562122
+    },
+    "mean_own_resource": {
+      "intact": 26.77380786031746,
+      "m_ablation": 26.517499642219754,
+      "sham_m": 26.935998000201863,
+      "fresh": 35.1226597384897,
+      "resource_matched": 27.282737787503024,
+      "position_matched": 27.045415298978035
+    }
+  },
+  "resource_accounting": {
+    "pristine_total": 1600.0,
+    "handoff_total": 1201.062179683543,
+    "producer_yield": 436.5757189238627,
+    "per_condition": {
+      "intact": {
+        "res_total_start_mean": 1201.062179683543,
+        "res_total_end_mean": 10.610016037069983,
+        "receiver_harvest_mean": 1265.7284768046966
+      },
+      "m_ablation": {
+        "res_total_start_mean": 1201.062179683543,
+        "res_total_end_mean": 9.82513576351884,
+        "receiver_harvest_mean": 1255.2203603589012
+      },
+      "sham_m": {
+        "res_total_start_mean": 1201.062179683543,
+        "res_total_end_mean": 11.649853831880575,
+        "receiver_harvest_mean": 1267.5853457315702
+      },
+      "fresh": {
+        "res_total_start_mean": 1600.0,
+        "res_total_end_mean": 6.992441049421117,
+        "receiver_harvest_mean": 1645.7485413110435
+      },
+      "resource_matched": {
+        "res_total_start_mean": 1201.062179683543,
+        "res_total_end_mean": 9.27238837546248,
+        "receiver_harvest_mean": 1280.3068896083023
+      },
+      "position_matched": {
+        "res_total_start_mean": 1201.062179683543,
+        "res_total_end_mean": 13.18078369879249,
+        "receiver_harvest_mean": 1263.3350905045745
+      }
+    },
+    "capacity_bound_intact": 200.0
+  }
+}

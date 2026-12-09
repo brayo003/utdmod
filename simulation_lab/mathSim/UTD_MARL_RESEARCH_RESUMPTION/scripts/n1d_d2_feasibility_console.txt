@@ -1,0 +1,111 @@
+======================================================================================================================
+PHASE N1-D — D2 feasibility refinement (frozen substrate; P-only matcher; independent schedules)
+======================================================================================================================
+  T=400  DW=25  impulse=0.037  grid=16x16
+  canonical source = (8, 8) (SINGLE site; independence from schedule, not location)
+  h_fracs = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8)   amps = (0.75, 1.0, 1.25)   tail grid L = [280, 290, 300, 310, 320, 330, 340, 350]
+  independent conditions = 7 x 3 x 8 = 168 pairs
+  PROVISIONAL rule (UNCHANGED): cell_norm<=0.1, peak<=1.0, rho>=0.95, joint_norm<=0.1
+  X-retention criterion (UNCHANGED): mag>1e-06 AND rel>0.2
+  scales source = 'pilot' (frozen s_f; UNCHANGED): activation=0.000149185, memory=0.0017962, fieldDepth=0.000759911, baseline=0.00220627, structuralResistance=1e-06, transport=1e-06
+  matcher blindness guard: {"matcher_blind_to_X": true, "x_fields_permuted_no_effect": true}
+
+[RUN] generating + matching  (jobs=4) ...
+    [gen] 4/168 pairs  (45.7s, 4 workers, rss~37MB)
+    [gen] 8/168 pairs  (93.7s, 4 workers, rss~37MB)
+    [gen] 12/168 pairs  (142.0s, 4 workers, rss~37MB)
+    [gen] 16/168 pairs  (189.9s, 4 workers, rss~37MB)
+    [gen] 20/168 pairs  (238.7s, 4 workers, rss~37MB)
+    [gen] 24/168 pairs  (288.3s, 4 workers, rss~38MB)
+    [gen] 28/168 pairs  (337.5s, 4 workers, rss~38MB)
+    [gen] 32/168 pairs  (386.9s, 4 workers, rss~38MB)
+    [gen] 36/168 pairs  (437.9s, 4 workers, rss~38MB)
+    [gen] 40/168 pairs  (488.7s, 4 workers, rss~38MB)
+    [gen] 44/168 pairs  (539.5s, 4 workers, rss~39MB)
+    [gen] 48/168 pairs  (590.8s, 4 workers, rss~39MB)
+    [gen] 52/168 pairs  (642.5s, 4 workers, rss~39MB)
+    [gen] 56/168 pairs  (693.5s, 4 workers, rss~39MB)
+    [gen] 60/168 pairs  (745.3s, 4 workers, rss~40MB)
+    [gen] 64/168 pairs  (797.7s, 4 workers, rss~40MB)
+    [gen] 68/168 pairs  (851.1s, 4 workers, rss~40MB)
+    [gen] 72/168 pairs  (904.3s, 4 workers, rss~40MB)
+    [gen] 76/168 pairs  (956.3s, 4 workers, rss~40MB)
+    [gen] 80/168 pairs  (1008.5s, 4 workers, rss~41MB)
+    [gen] 84/168 pairs  (1060.9s, 4 workers, rss~41MB)
+    [gen] 88/168 pairs  (1113.7s, 4 workers, rss~41MB)
+    [gen] 92/168 pairs  (1166.6s, 4 workers, rss~41MB)
+    [gen] 96/168 pairs  (1219.0s, 4 workers, rss~42MB)
+    [gen] 100/168 pairs  (1271.1s, 4 workers, rss~42MB)
+    [gen] 104/168 pairs  (1324.5s, 4 workers, rss~42MB)
+    [gen] 108/168 pairs  (1377.6s, 4 workers, rss~42MB)
+    [gen] 112/168 pairs  (1430.2s, 4 workers, rss~43MB)
+    [gen] 116/168 pairs  (1483.2s, 4 workers, rss~43MB)
+    [gen] 120/168 pairs  (1535.6s, 4 workers, rss~43MB)
+    [gen] 124/168 pairs  (1592.3s, 4 workers, rss~43MB)
+    [gen] 128/168 pairs  (1645.5s, 4 workers, rss~43MB)
+    [gen] 132/168 pairs  (1698.5s, 4 workers, rss~44MB)
+    [gen] 136/168 pairs  (1751.6s, 4 workers, rss~44MB)
+    [gen] 140/168 pairs  (1805.2s, 4 workers, rss~44MB)
+    [gen] 144/168 pairs  (1859.2s, 4 workers, rss~44MB)
+    [gen] 148/168 pairs  (1913.5s, 4 workers, rss~44MB)
+    [gen] 152/168 pairs  (1966.6s, 4 workers, rss~45MB)
+    [gen] 156/168 pairs  (2020.1s, 4 workers, rss~45MB)
+    [gen] 160/168 pairs  (2073.5s, 4 workers, rss~45MB)
+    [gen] 164/168 pairs  (2128.6s, 4 workers, rss~45MB)
+    [gen] 168/168 pairs  (2180.1s, 4 workers, rss~46MB)
+  determinism re-run (L=280, h_frac=0.2, a=0.75): IDENTICAL
+
+----------------------------------------------------------------------------------------------------------------------
+F-1/F-2  INDEPENDENT MATCHING YIELD & ACCUMULATOR RETENTION vs TAIL LENGTH
+----------------------------------------------------------------------------------------------------------------------
+      L |  valid/n | yield | median act cell_norm | median |dAE| | median dAE rel | AE ret | distinct |dAE|
+    280 |   5/21   |  0.24 |               0.1137 |    7.514e-04 |         0.3918 |  18/21 |             21
+    290 |  10/21   |  0.48 |               0.0852 |    6.043e-04 |         0.3662 |  18/21 |             21
+    300 |  18/21   |  0.86 |               0.0629 |    4.782e-04 |         0.3395 |  18/21 |             21
+    310 |  19/21   |  0.90 |               0.0457 |    3.710e-04 |         0.3117 |  18/21 |             21
+    320 |  20/21   |  0.95 |               0.0324 |    2.809e-04 |         0.2826 |  15/21 |             21
+    330 |  20/21   |  0.95 |               0.0224 |    2.062e-04 |         0.2523 |  15/21 |             21
+    340 |  20/21   |  0.95 |               0.0148 |    1.453e-04 |         0.2206 |  12/21 |             21
+    350 |  21/21   |  1.00 |               0.0093 |    9.686e-05 |         0.1876 |   9/21 |             21
+  (activation cell_norm <= 0.10 AND median dAE rel > 0.20 = the sought F-2 window)
+
+----------------------------------------------------------------------------------------------------------------------
+OTHER ACCUMULATORS RETAINED (count of conditions retaining each X field, per L)
+----------------------------------------------------------------------------------------------------------------------
+      L | memoryTim | stability | burstEwma | activatio | flowExpos |   extentE
+    280 |         0 |         0 |         0 |        18 |         6 |         0
+    290 |         0 |         0 |         0 |        18 |         4 |         0
+    300 |         0 |         0 |         0 |        18 |         2 |         0
+    310 |         0 |         0 |         0 |        18 |         1 |         0
+    320 |         0 |         0 |         0 |        15 |         0 |         0
+    330 |         0 |         0 |         0 |        15 |         0 |         0
+    340 |         0 |         0 |         0 |        12 |         0 |         0
+    350 |         0 |         0 |         0 |         9 |         0 |         0
+
+----------------------------------------------------------------------------------------------------------------------
+F-3  PRE-REGISTERED RESIDUAL-ACTIVATION CONTROL
+----------------------------------------------------------------------------------------------------------------------
+  D-A vanish-under-convergence (does AE retention survive as the activation residual -> 0?):
+        L | median act cell_norm | median dAE rel | AE ret frac
+      280 |               0.1137 |         0.3918 |        0.86
+      290 |               0.0852 |         0.3662 |        0.86
+      300 |               0.0629 |         0.3395 |        0.86
+      310 |               0.0457 |         0.3117 |        0.86
+      320 |               0.0324 |         0.2826 |        0.71
+      330 |               0.0224 |         0.2523 |        0.71
+      340 |               0.0148 |         0.2206 |        0.57
+      350 |               0.0093 |         0.1876 |        0.43
+    association (all): n=168  pearson=0.995  spearman=0.997
+  D-B tighter-activation subset (act cell_norm <= 0.05): n=102  valid=98  AE retained fraction=0.6274509803921569
+
+----------------------------------------------------------------------------------------------------------------------
+F-4  INDEPENDENT-CONDITION YIELD
+----------------------------------------------------------------------------------------------------------------------
+  independent conditions = 21  with any valid tail = 21  with AE retained = 18
+  valid pairs = 133/168
+
+  determinism: IDENTICAL
+  substrate sha256 = 52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5
+
+  wrote n1d_d2_feasibility.json + .log + _pairs.npz
+  total elapsed 2207.4s  (peak rss=59MB)

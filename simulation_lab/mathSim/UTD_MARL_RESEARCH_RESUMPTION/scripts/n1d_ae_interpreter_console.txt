@@ -1,0 +1,68 @@
+====================================================================================================
+PHASE N1-D — Existing-Data Joint Qualification and Exploratory AE Interpreter Test (READ-ONLY)
+====================================================================================================
+  frozen substrate / matcher imported: run_n1d_pilot.py
+  P fields = ['activation', 'memory', 'fieldDepth', 'baseline', 'structuralResistance', 'transport']
+  X fields = ['memoryTimerSeconds', 'stabilityTimerSeconds', 'burstEwma', 'activationExposure', 'flowExposure', 'extentE']
+  interior mask = slice(1, 15, None) x slice(1, 15, None)  -> 196 cells/field
+
+====================================================================================================
+PHASE A — EXISTING-DATA INTEGRITY AUDIT
+====================================================================================================
+  reconstruct provisional_pass      : max|Δ|=0.000e+00  -> MATCH
+  reconstruct activation_cell_norm  : max|Δ|=0.000e+00  -> MATCH
+  reconstruct dP_activation         : max|Δ|=0.000e+00  -> MATCH
+  reconstruct X_abs_diff[AE]        : max|Δ|=0.000e+00  -> MATCH
+  reconstruct X_rel_diff[AE]        : max|Δ|=0.000e+00  -> MATCH
+  reconstruct X_retained[AE]        : max|Δ|=0.000e+00  -> MATCH
+  reconstruct X_retained_any        : max|Δ|=0.000e+00  -> MATCH
+  records=168 (expected 168)  unique ids=168  grid complete=True
+  matcher blindness guard: {'matcher_blind_to_X': True, 'x_fields_permuted_no_effect': True}
+  substrate unchanged: True   pilot artifacts unchanged: True
+  D2 artifact sha256:
+    n1d_d2_feasibility.json            f887487c2269faee31bba08db037d3c45ca2accd7e5608f7cd9af29a2d0731a9
+    n1d_d2_feasibility.log             6fa423686494ce7d045493c10ef6f2d2af0620bc4c57b99dc5d9745aa1b61685
+    n1d_d2_feasibility_console.txt     6fa423686494ce7d045493c10ef6f2d2af0620bc4c57b99dc5d9745aa1b61685
+    n1d_d2_feasibility_pairs.npz       92b1923465eabb53a03912b05f418bdfdac4b7f0be68c33f4537576d7f41a283
+
+====================================================================================================
+PHASE B — JOINT QUALIFICATION AUDIT  (jointly_qualified = provisional_P_match AND AE_retention)
+====================================================================================================
+      L | gen | Pmatch | AEret | joint | jfrac | joint<=0.05 |  med|dAE| | distinct | scheds
+    280 |  21 |      5 |    18 |     4 |  0.19 |           0 |  5.99e-04 |        4 |      4
+    290 |  21 |     10 |    18 |     9 |  0.43 |           0 |  5.43e-04 |        9 |      9
+    300 |  21 |     18 |    18 |    16 |  0.76 |           3 |  4.87e-04 |       16 |     16
+    310 |  21 |     19 |    18 |    17 |  0.81 |          10 |  3.85e-04 |       17 |     17
+    320 |  21 |     20 |    15 |    14 |  0.67 |          14 |  2.88e-04 |       14 |     14
+    330 |  21 |     20 |    15 |    14 |  0.67 |          14 |  2.11e-04 |       14 |     14
+    340 |  21 |     20 |    12 |    11 |  0.52 |          11 |  1.45e-04 |       11 |     11
+    350 |  21 |     21 |     9 |     9 |  0.43 |           9 |  9.69e-05 |        9 |      9
+  totals: generated=168  Pmatch=133  AEret=123  joint=94  joint(tight)=61
+  independent schedules total=21  contributing to joint=17  absent=[[0.7, 1.25], [0.8, 0.75], [0.8, 1.0], [0.8, 1.25]]
+  six-tail window [290, 300, 310, 320, 330, 340] joint counts: {'290': 9, '300': 16, '310': 17, '320': 14, '330': 14, '340': 11}  survives=True
+
+====================================================================================================
+PHASE C/D — EXPLORATORY INTERPRETER COMPARISON (grouped by schedule identity)
+====================================================================================================
+  jointly-qualifying pairs used = 94  ->  records = 188  (features per model: P=1176 P+AE=1372 P+res=1372 P+AE+res=1568)
+  independent schedule groups = 17   class counts = {0: 94, 1: 94}
+
+  PRIMARY (repeated grouped 5-fold CV; per-fold interpreter selected on training only):
+    P          accuracy mean=0.9979  [0.9787,1.0000]  n=10
+    P_AE       accuracy mean=0.9979  [0.9787,1.0000]  n=10
+    P_res      accuracy mean=0.9995  [0.9947,1.0000]  n=10
+    P_AE_res   accuracy mean=0.9989  [0.9947,1.0000]  n=10
+    Delta_AE   = acc(P+AE)-acc(P)      = +0.0000
+    Delta_res  = acc(P+res)-acc(P)     = +0.0016
+    Delta_AE+res = acc(P+AE+res)-acc(P) = +0.0011
+    interpreter selection counts: {'logistic': 49, 'knn3': 1}
+
+  ROBUSTNESS (fixed interpreter; pooled held-out accuracy, mean over repeats):
+         interpreter |  acc(P) | acc(P+AE) |    d_AE | acc(P+res) |   d_res | acc(P+AE+res) | d_AE+res
+    nearest_centroid |  0.7782 |    0.7085 | -0.0697 |     0.8926 | +0.1144 |       0.8697 |  +0.0915
+                knn3 |  0.9915 |    0.9904 | -0.0011 |     1.0000 | +0.0085 |       0.9989 |  +0.0074
+            logistic |  1.0000 |    1.0000 | +0.0000 |     0.9995 | -0.0005 |       0.9995 |  -0.0005
+
+====================================================================================================
+  wrote n1d_ae_interpreter_results.json
+====================================================================================================

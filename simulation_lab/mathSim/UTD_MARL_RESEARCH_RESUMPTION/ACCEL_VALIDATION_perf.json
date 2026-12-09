@@ -1,0 +1,68 @@
+{
+  "kind": "STAGEC ACCELERATED BACKEND VALIDATION",
+  "CONFIRMATORY": false,
+  "frozen_source_modified": false,
+  "frozen_identity": {
+    "observed": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "expected": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ok": true
+  },
+  "utc": "2026-12-09T12:34:14Z",
+  "numba_version": "0.67.0",
+  "numpy_version": "1.26.4",
+  "threads_env": null,
+  "tests": {
+    "compile_time": {
+      "compile_s": 6.861133194004651
+    },
+    "performance_1thread": {
+      "grid": 32,
+      "steps": 2000,
+      "threads": 1,
+      "applied_numba_threads": 1,
+      "first_step_s": 0.3558,
+      "steady_state": {
+        "wall_s": 10.2112,
+        "cpu_s": 10.2095,
+        "ms_per_step": 5.1056,
+        "cpu_cores_used": 1.0,
+        "steps_per_s": 195.9
+      },
+      "peak_rss_mb": 157.85,
+      "extrapolation": {
+        "episode_500_s": 2.553,
+        "full_run_100k_h": 0.1418
+      }
+    },
+    "performance_allcores": {
+      "grid": 32,
+      "steps": 2000,
+      "threads": 4,
+      "applied_numba_threads": 4,
+      "first_step_s": 0.0055,
+      "steady_state": {
+        "wall_s": 11.5927,
+        "cpu_s": 43.6195,
+        "ms_per_step": 5.7963,
+        "cpu_cores_used": 3.76,
+        "steps_per_s": 172.5
+      },
+      "peak_rss_mb": 158.98,
+      "extrapolation": {
+        "episode_500_s": 2.898,
+        "full_run_100k_h": 0.161
+      }
+    },
+    "long_horizon": {
+      "test": "long_horizon_stability",
+      "grid": 32,
+      "steps": 100000,
+      "non_finite_seen": false,
+      "max_abs_field": 24999.75,
+      "wall_s": 626.815,
+      "ms_per_step": 6.2682,
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

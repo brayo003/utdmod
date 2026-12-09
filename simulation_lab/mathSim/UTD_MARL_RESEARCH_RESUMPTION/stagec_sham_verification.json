@@ -1,0 +1,561 @@
+{
+  "label": "SHAM-CONSTRUCTION VERIFICATION (preregistered gate)",
+  "grid": [
+    32,
+    32
+  ],
+  "steps": 150,
+  "n_perm": 500,
+  "instance_seeds": [
+    0,
+    1,
+    2
+  ],
+  "n_instances": 3,
+  "all_marginals_exact": true,
+  "all_joint_preserved_exact": true,
+  "gate_eligible_all_instances": true,
+  "per_field_verdicts": {
+    "A": [
+      "PASS"
+    ],
+    "M": [
+      "PASS"
+    ],
+    "D": [
+      "PASS"
+    ],
+    "B": [
+      "PASS"
+    ],
+    "S": [
+      "INCONCLUSIVE_FLAT"
+    ]
+  },
+  "per_field_Df": {
+    "A": [
+      1.0041979977772604,
+      1.021434341394884,
+      0.9886346018799403
+    ],
+    "M": [
+      1.052993120888041,
+      1.0536495157300827,
+      1.0315853000447397
+    ],
+    "D": [
+      1.0047698869502668,
+      1.0208840544222246,
+      0.9901678262905462
+    ],
+    "B": [
+      1.0084428550832707,
+      1.0206690917068524,
+      0.9910764985605045
+    ],
+    "S": [
+      null,
+      null,
+      null
+    ]
+  },
+  "S_field_note": "structuralResistance (S) is spatially flat at the evaluated horizon (zero variance -> Moran's I undefined): it carries no spatial structure to disrupt and is EXEMPT, not failed.",
+  "instances": [
+    {
+      "sham_seed": 0,
+      "steps": 150,
+      "gate": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.470477578358467,
+            "I_after": -0.0029566845493895857,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0041979977772604,
+            "detail": "positive autocorrelation; D_f=1.0042 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.023344924954941393,
+            "I_after": -0.0022664392190063195,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.052993120888041,
+            "detail": "positive autocorrelation; D_f=1.0530 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.4932799700884967,
+            "I_after": -0.0033350694447926996,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0047698869502668,
+            "detail": "positive autocorrelation; D_f=1.0048 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.31626054882298227,
+            "I_after": -0.0036559121240895246,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0084428550832707,
+            "detail": "positive autocorrelation; D_f=1.0084 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "M",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      },
+      "residual_dependence": {
+        "joint_rows_exact": true,
+        "max_abs_corr_diff": 1.27675647831893e-14,
+        "nan_corr_fields": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S"
+        ],
+        "corr_before": [
+          [
+            0.9999999999999999,
+            0.8857046609755757,
+            0.9993181466527025,
+            0.9852717037424048,
+            NaN
+          ],
+          [
+            0.8857046609755758,
+            1.0,
+            0.8723669656557019,
+            0.9516496016059702,
+            NaN
+          ],
+          [
+            0.9993181466527024,
+            0.872366965655702,
+            1.0,
+            0.9803231969288445,
+            NaN
+          ],
+          [
+            0.9852717037424049,
+            0.9516496016059703,
+            0.9803231969288445,
+            1.0,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ],
+        "corr_after": [
+          [
+            1.0,
+            0.8857046609755851,
+            0.9993181466527026,
+            0.9852717037424048,
+            NaN
+          ],
+          [
+            0.8857046609755851,
+            0.9999999999999999,
+            0.8723669656557117,
+            0.951649601605983,
+            NaN
+          ],
+          [
+            0.9993181466527027,
+            0.8723669656557117,
+            1.0,
+            0.9803231969288448,
+            NaN
+          ],
+          [
+            0.9852717037424048,
+            0.951649601605983,
+            0.9803231969288448,
+            1.0,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "I_after": {
+        "A": -0.0029566845493895857,
+        "M": -0.0022664392190063195,
+        "D": -0.0033350694447926996,
+        "B": -0.0036559121240895246,
+        "S": null
+      }
+    },
+    {
+      "sham_seed": 1,
+      "steps": 150,
+      "gate": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.470477578358467,
+            "I_after": -0.011082846575104154,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.021434341394884,
+            "detail": "positive autocorrelation; D_f=1.0214 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.023344924954941393,
+            "I_after": -0.0022824043445213386,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0536495157300827,
+            "detail": "positive autocorrelation; D_f=1.0536 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.4932799700884967,
+            "I_after": -0.011299617367722697,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0208840544222246,
+            "detail": "positive autocorrelation; D_f=1.0209 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.31626054882298227,
+            "I_after": -0.007534539784151286,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0206690917068524,
+            "detail": "positive autocorrelation; D_f=1.0207 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "M",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      },
+      "residual_dependence": {
+        "joint_rows_exact": true,
+        "max_abs_corr_diff": 1.3211653993039363e-14,
+        "nan_corr_fields": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S"
+        ],
+        "corr_before": [
+          [
+            0.9999999999999999,
+            0.8857046609755757,
+            0.9993181466527025,
+            0.9852717037424048,
+            NaN
+          ],
+          [
+            0.8857046609755758,
+            1.0,
+            0.8723669656557019,
+            0.9516496016059702,
+            NaN
+          ],
+          [
+            0.9993181466527024,
+            0.872366965655702,
+            1.0,
+            0.9803231969288445,
+            NaN
+          ],
+          [
+            0.9852717037424049,
+            0.9516496016059703,
+            0.9803231969288445,
+            1.0,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ],
+        "corr_after": [
+          [
+            1.0,
+            0.8857046609755853,
+            0.999318146652703,
+            0.9852717037424046,
+            NaN
+          ],
+          [
+            0.8857046609755853,
+            1.0,
+            0.8723669656557119,
+            0.9516496016059834,
+            NaN
+          ],
+          [
+            0.9993181466527029,
+            0.872366965655712,
+            1.0,
+            0.9803231969288443,
+            NaN
+          ],
+          [
+            0.9852717037424046,
+            0.9516496016059834,
+            0.9803231969288443,
+            0.9999999999999998,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "I_after": {
+        "A": -0.011082846575104154,
+        "M": -0.0022824043445213386,
+        "D": -0.011299617367722697,
+        "B": -0.007534539784151286,
+        "S": null
+      }
+    },
+    {
+      "sham_seed": 2,
+      "steps": 150,
+      "gate": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.470477578358467,
+            "I_after": 0.004380757749141253,
+            "I_null": -0.0009775171065493646,
+            "D_f": 0.9886346018799403,
+            "detail": "positive autocorrelation; D_f=0.9886 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.023344924954941393,
+            "I_after": -0.0017457487368823456,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0315853000447397,
+            "detail": "positive autocorrelation; D_f=1.0316 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.4932799700884967,
+            "I_after": 0.0038821083647504347,
+            "I_null": -0.0009775171065493646,
+            "D_f": 0.9901678262905462,
+            "detail": "positive autocorrelation; D_f=0.9902 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.31626054882298227,
+            "I_after": 0.001853357231435617,
+            "I_null": -0.0009775171065493646,
+            "D_f": 0.9910764985605045,
+            "detail": "positive autocorrelation; D_f=0.9911 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "M",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      },
+      "residual_dependence": {
+        "joint_rows_exact": true,
+        "max_abs_corr_diff": 1.2323475573339238e-14,
+        "nan_corr_fields": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S"
+        ],
+        "corr_before": [
+          [
+            0.9999999999999999,
+            0.8857046609755757,
+            0.9993181466527025,
+            0.9852717037424048,
+            NaN
+          ],
+          [
+            0.8857046609755758,
+            1.0,
+            0.8723669656557019,
+            0.9516496016059702,
+            NaN
+          ],
+          [
+            0.9993181466527024,
+            0.872366965655702,
+            1.0,
+            0.9803231969288445,
+            NaN
+          ],
+          [
+            0.9852717037424049,
+            0.9516496016059703,
+            0.9803231969288445,
+            1.0,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ],
+        "corr_after": [
+          [
+            0.9999999999999999,
+            0.8857046609755849,
+            0.9993181466527027,
+            0.9852717037424045,
+            NaN
+          ],
+          [
+            0.8857046609755849,
+            1.0,
+            0.8723669656557114,
+            0.9516496016059826,
+            NaN
+          ],
+          [
+            0.9993181466527028,
+            0.8723669656557113,
+            1.0,
+            0.980323196928844,
+            NaN
+          ],
+          [
+            0.9852717037424045,
+            0.9516496016059826,
+            0.9803231969288441,
+            1.0,
+            NaN
+          ],
+          [
+            NaN,
+            NaN,
+            NaN,
+            NaN,
+            NaN
+          ]
+        ]
+      },
+      "I_after": {
+        "A": 0.004380757749141253,
+        "M": -0.0017457487368823456,
+        "D": 0.0038821083647504347,
+        "B": 0.001853357231435617,
+        "S": null
+      }
+    }
+  ],
+  "elapsed_s": 157.34
+}

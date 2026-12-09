@@ -1,0 +1,489 @@
+{
+  "config": {
+    "grid": [
+      4,
+      4
+    ],
+    "episodes": 70,
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "mdir_beta": 80.0,
+    "producer_bonus": 40.0,
+    "note": "frozen substrate; only reward channel varies"
+  },
+  "results": {
+    "baseline": {
+      "per_seed": [
+        {
+          "seed": 1,
+          "intact_return": 864.5249646671108,
+          "m_ablate_return": 865.6007364786575,
+          "sham_return": 865.6029995173944,
+          "ret_drop_mablate": -1.0757718115467014,
+          "ret_drop_sham": -1.0780348502836432,
+          "m_sensitivity_TV": 0.12521223083426106,
+          "dP_rest": 0.012579081273249651,
+          "dP_harvest": -0.12521223159134387,
+          "tv_intact_vs_mablate": 0.007249999999999965,
+          "tv_intact_vs_sham": 0.02425000000000005,
+          "action_dist_intact": [
+            0.53175,
+            0.06716666666666667,
+            0.11658333333333333,
+            0.10966666666666666,
+            0.0855,
+            0.08933333333333333
+          ],
+          "mem_bonus_total": 0.0,
+          "producer_credit_total": 0.0
+        },
+        {
+          "seed": 2,
+          "intact_return": 868.8884185584153,
+          "m_ablate_return": 868.4407619195593,
+          "sham_return": 868.1573922008505,
+          "ret_drop_mablate": 0.4476566388559604,
+          "ret_drop_sham": 0.731026357564815,
+          "m_sensitivity_TV": 0.18528424488324285,
+          "dP_rest": 0.018115856167472272,
+          "dP_harvest": -0.18528424412260452,
+          "tv_intact_vs_mablate": 0.01249999999999999,
+          "tv_intact_vs_sham": 0.04016666666666664,
+          "action_dist_intact": [
+            0.40008333333333335,
+            0.0825,
+            0.13516666666666666,
+            0.13008333333333333,
+            0.12508333333333332,
+            0.12708333333333333
+          ],
+          "mem_bonus_total": 0.0,
+          "producer_credit_total": 0.0
+        },
+        {
+          "seed": 3,
+          "intact_return": 866.1746722940799,
+          "m_ablate_return": 867.8418770494582,
+          "sham_return": 863.9294021923079,
+          "ret_drop_mablate": -1.6672047553782932,
+          "ret_drop_sham": 2.2452701017720074,
+          "m_sensitivity_TV": 0.11577980045831647,
+          "dP_rest": 0.011391147687022263,
+          "dP_harvest": -0.11577980017165346,
+          "tv_intact_vs_mablate": 0.008916666666666656,
+          "tv_intact_vs_sham": 0.020583333333333308,
+          "action_dist_intact": [
+            0.5326666666666666,
+            0.042916666666666665,
+            0.10691666666666666,
+            0.1195,
+            0.11066666666666666,
+            0.08733333333333333
+          ],
+          "mem_bonus_total": 0.0,
+          "producer_credit_total": 0.0
+        }
+      ],
+      "mean": {
+        "intact_return": 866.5293518398686,
+        "m_ablate_return": 867.2944584825583,
+        "sham_return": 865.8965979701843,
+        "ret_drop_mablate": -0.7651066426896781,
+        "ret_drop_sham": 0.6327538696843931,
+        "m_sensitivity_TV": 0.14209209205860682,
+        "dP_rest": 0.014028695042581396,
+        "dP_harvest": -0.14209209196186728,
+        "tv_intact_vs_mablate": 0.009555555555555538,
+        "tv_intact_vs_sham": 0.028333333333333332,
+        "mem_bonus_total": 0.0,
+        "producer_credit_total": 0.0
+      },
+      "std": {
+        "intact_return": 1.798940549422694,
+        "m_sensitivity_TV": 0.03078326639501076,
+        "dP_rest": 0.0029304676642629593,
+        "tv_intact_vs_mablate": 0.002190397111524045,
+        "tv_intact_vs_sham": 0.00850027232679221
+      }
+    },
+    "mem_incentive": {
+      "per_seed": [
+        {
+          "seed": 1,
+          "intact_return": 867.4676181209638,
+          "m_ablate_return": 867.4293898939294,
+          "sham_return": 866.6517463662277,
+          "ret_drop_mablate": 0.03822822703443762,
+          "ret_drop_sham": 0.8158717547361221,
+          "m_sensitivity_TV": 0.12738318487276656,
+          "dP_rest": 0.018775900340988305,
+          "dP_harvest": -0.12738318546116356,
+          "tv_intact_vs_mablate": 0.005416666666666695,
+          "tv_intact_vs_sham": 0.04483333333333337,
+          "action_dist_intact": [
+            0.50825,
+            0.07091666666666667,
+            0.10666666666666667,
+            0.09966666666666667,
+            0.09916666666666667,
+            0.11533333333333333
+          ],
+          "mem_bonus_total": 47.444777563862864,
+          "producer_credit_total": 0.0
+        },
+        {
+          "seed": 2,
+          "intact_return": 868.5872446780146,
+          "m_ablate_return": 870.0569526070489,
+          "sham_return": 871.6204622600821,
+          "ret_drop_mablate": -1.4697079290342572,
+          "ret_drop_sham": -3.03321758206755,
+          "m_sensitivity_TV": 0.17851457375730384,
+          "dP_rest": 0.019513871371668448,
+          "dP_harvest": -0.17851457304010787,
+          "tv_intact_vs_mablate": 0.00933333333333334,
+          "tv_intact_vs_sham": 0.025333333333333367,
+          "action_dist_intact": [
+            0.36866666666666664,
+            0.0855,
+            0.11408333333333333,
+            0.13791666666666666,
+            0.14116666666666666,
+            0.15266666666666667
+          ],
+          "mem_bonus_total": 10.188876922398238,
+          "producer_credit_total": 0.0
+        },
+        {
+          "seed": 3,
+          "intact_return": 869.7310847463053,
+          "m_ablate_return": 871.0604553704737,
+          "sham_return": 867.4279379850344,
+          "ret_drop_mablate": -1.329370624168405,
+          "ret_drop_sham": 2.3031467612709093,
+          "m_sensitivity_TV": 0.13107151835316716,
+          "dP_rest": 0.012208374504892469,
+          "dP_harvest": -0.1310715188334386,
+          "tv_intact_vs_mablate": 0.015916666666666666,
+          "tv_intact_vs_sham": 0.01724999999999997,
+          "action_dist_intact": [
+            0.48833333333333334,
+            0.051833333333333335,
+            0.106,
+            0.12916666666666668,
+            0.11725,
+            0.10741666666666666
+          ],
+          "mem_bonus_total": 44.07391865246762,
+          "producer_credit_total": 0.0
+        }
+      ],
+      "mean": {
+        "intact_return": 868.595315848428,
+        "m_ablate_return": 869.5155992904839,
+        "sham_return": 868.5667155371148,
+        "ret_drop_mablate": -0.9202834420560748,
+        "ret_drop_sham": 0.028600311313160393,
+        "m_sensitivity_TV": 0.1456564256610792,
+        "dP_rest": 0.01683271540584974,
+        "dP_harvest": -0.14565642577823668,
+        "tv_intact_vs_mablate": 0.010222222222222233,
+        "tv_intact_vs_sham": 0.029138888888888905,
+        "mem_bonus_total": 33.90252437957624,
+        "producer_credit_total": 0.0
+      },
+      "std": {
+        "intact_return": 0.9240740045590081,
+        "m_sensitivity_TV": 0.023282960481873647,
+        "dP_rest": 0.0032837526182433936,
+        "tv_intact_vs_mablate": 0.0043324429284636815,
+        "tv_intact_vs_sham": 0.011577903070339351
+      }
+    },
+    "coord": {
+      "per_seed": [
+        {
+          "seed": 1,
+          "intact_return": 871.5825941961021,
+          "m_ablate_return": 871.4751070077373,
+          "sham_return": 868.7673624890296,
+          "ret_drop_mablate": 0.10748718836487114,
+          "ret_drop_sham": 2.8152317070725985,
+          "m_sensitivity_TV": 0.13006680610345212,
+          "dP_rest": 0.023382513905875382,
+          "dP_harvest": -0.13006680584947272,
+          "tv_intact_vs_mablate": 0.005083333333333315,
+          "tv_intact_vs_sham": 0.030249999999999992,
+          "action_dist_intact": [
+            0.51425,
+            0.08541666666666667,
+            0.10066666666666667,
+            0.10466666666666667,
+            0.0955,
+            0.0995
+          ],
+          "mem_bonus_total": 56.6912800173417,
+          "producer_credit_total": 28.34564000867085
+        },
+        {
+          "seed": 2,
+          "intact_return": 870.2754254457244,
+          "m_ablate_return": 871.890138512042,
+          "sham_return": 872.2738840698015,
+          "ret_drop_mablate": -1.614713066317563,
+          "ret_drop_sham": -1.9984586240771023,
+          "m_sensitivity_TV": 0.1614168543937655,
+          "dP_rest": 0.021697529992670744,
+          "dP_harvest": -0.16141685340801876,
+          "tv_intact_vs_mablate": 0.01124999999999999,
+          "tv_intact_vs_sham": 0.023250000000000007,
+          "action_dist_intact": [
+            0.46125,
+            0.073,
+            0.107,
+            0.125,
+            0.1135,
+            0.12025
+          ],
+          "mem_bonus_total": 33.06464570853828,
+          "producer_credit_total": 16.53232285426914
+        },
+        {
+          "seed": 3,
+          "intact_return": 874.3738588083938,
+          "m_ablate_return": 875.0296129742861,
+          "sham_return": 869.8334910508707,
+          "ret_drop_mablate": -0.6557541658922901,
+          "ret_drop_sham": 4.540367757523086,
+          "m_sensitivity_TV": 0.1253603282100618,
+          "dP_rest": 0.010716081892974523,
+          "dP_harvest": -0.12536032783488432,
+          "tv_intact_vs_mablate": 0.007749999999999993,
+          "tv_intact_vs_sham": 0.019083333333333292,
+          "action_dist_intact": [
+            0.5315833333333333,
+            0.043,
+            0.09341666666666666,
+            0.12741666666666668,
+            0.10566666666666667,
+            0.09891666666666667
+          ],
+          "mem_bonus_total": 146.2037402850993,
+          "producer_credit_total": 73.10187014254964
+        }
+      ],
+      "mean": {
+        "intact_return": 872.0772928167402,
+        "m_ablate_return": 872.7982861646884,
+        "sham_return": 870.2915792032339,
+        "ret_drop_mablate": -0.7209933479483274,
+        "ret_drop_sham": 1.785713613506194,
+        "m_sensitivity_TV": 0.13894799623575982,
+        "dP_rest": 0.01859870859717355,
+        "dP_harvest": -0.1389479956974586,
+        "tv_intact_vs_mablate": 0.008027777777777766,
+        "tv_intact_vs_sham": 0.02419444444444443,
+        "mem_bonus_total": 78.65322200365976,
+        "producer_credit_total": 39.32661100182988
+      },
+      "std": {
+        "intact_return": 1.7093534939670991,
+        "m_sensitivity_TV": 0.016003643829529932,
+        "dP_rest": 0.0056161460994323216,
+        "tv_intact_vs_mablate": 0.002525181817191894,
+        "tv_intact_vs_sham": 0.004607428248136752
+      }
+    },
+    "coord_scaled": {
+      "per_seed": [
+        {
+          "seed": 1,
+          "intact_return": 869.505477832352,
+          "m_ablate_return": 870.1704973727897,
+          "sham_return": 870.7460286556976,
+          "ret_drop_mablate": -0.6650195404376973,
+          "ret_drop_sham": -1.240550823345643,
+          "m_sensitivity_TV": 0.15747063001393688,
+          "dP_rest": 0.021238814910737952,
+          "dP_harvest": -0.15747062949091195,
+          "tv_intact_vs_mablate": 0.003416666666666658,
+          "tv_intact_vs_sham": 0.042416666666666665,
+          "action_dist_intact": [
+            0.46525,
+            0.08825,
+            0.10866666666666666,
+            0.117,
+            0.109,
+            0.11183333333333334
+          ],
+          "mem_bonus_total": 55.35664845669571,
+          "producer_credit_total": 27.678324228347854
+        },
+        {
+          "seed": 2,
+          "intact_return": 870.5914403526813,
+          "m_ablate_return": 871.6941116195227,
+          "sham_return": 872.3580984196201,
+          "ret_drop_mablate": -1.102671266841412,
+          "ret_drop_sham": -1.7666580669388168,
+          "m_sensitivity_TV": 0.16467953053270074,
+          "dP_rest": 0.025564636852242986,
+          "dP_harvest": -0.1646795310527086,
+          "tv_intact_vs_mablate": 0.009083333333333325,
+          "tv_intact_vs_sham": 0.01550000000000001,
+          "action_dist_intact": [
+            0.46175,
+            0.06716666666666667,
+            0.12333333333333334,
+            0.13633333333333333,
+            0.10116666666666667,
+            0.11025
+          ],
+          "mem_bonus_total": 26.367825252374107,
+          "producer_credit_total": 13.183912626187057
+        },
+        {
+          "seed": 3,
+          "intact_return": 872.2935866040617,
+          "m_ablate_return": 871.2608464677819,
+          "sham_return": 869.4378270717698,
+          "ret_drop_mablate": 1.0327401362798128,
+          "ret_drop_sham": 2.855759532291927,
+          "m_sensitivity_TV": 0.14208777015838617,
+          "dP_rest": 0.02299146434272794,
+          "dP_harvest": -0.14208776936431722,
+          "tv_intact_vs_mablate": 0.004666666666666659,
+          "tv_intact_vs_sham": 0.02408333333333335,
+          "action_dist_intact": [
+            0.5221666666666667,
+            0.058,
+            0.10733333333333334,
+            0.11291666666666667,
+            0.09775,
+            0.10183333333333333
+          ],
+          "mem_bonus_total": 43.21677493336482,
+          "producer_credit_total": 21.608387466682405
+        }
+      ],
+      "mean": {
+        "intact_return": 870.7968349296983,
+        "m_ablate_return": 871.041818486698,
+        "sham_return": 870.8473180490291,
+        "ret_drop_mablate": -0.2449835569997655,
+        "ret_drop_sham": -0.050483119330844296,
+        "m_sensitivity_TV": 0.15474597690167458,
+        "dP_rest": 0.02326497203523629,
+        "dP_harvest": -0.15474597663597925,
+        "tv_intact_vs_mablate": 0.0057222222222222145,
+        "tv_intact_vs_sham": 0.027333333333333338,
+        "mem_bonus_total": 41.647082880811546,
+        "producer_credit_total": 20.823541440405773
+      },
+      "std": {
+        "intact_return": 1.1474690496689408,
+        "m_sensitivity_TV": 0.009422126799515875,
+        "dP_rest": 0.0017765676102712838,
+        "tv_intact_vs_mablate": 0.002430833317462131,
+        "tv_intact_vs_sham": 0.011226415608171973
+      }
+    },
+    "coord_mablate": {
+      "per_seed": [
+        {
+          "seed": 1,
+          "intact_return": 874.7241985652778,
+          "m_ablate_return": 872.5675422790515,
+          "sham_return": 876.5626600739052,
+          "ret_drop_mablate": 2.15665628622628,
+          "ret_drop_sham": -1.8384615086274607,
+          "m_sensitivity_TV": 0.06324431653888316,
+          "dP_rest": 0.0006347940454725226,
+          "dP_harvest": -0.06324431582291923,
+          "tv_intact_vs_mablate": 0.011916666666666628,
+          "tv_intact_vs_sham": 0.04583333333333336,
+          "action_dist_intact": [
+            0.5549166666666666,
+            0.05725,
+            0.09666666666666666,
+            0.0955,
+            0.09883333333333333,
+            0.09683333333333333
+          ],
+          "mem_bonus_total": 110.43596912867082,
+          "producer_credit_total": 55.21798456433541
+        },
+        {
+          "seed": 2,
+          "intact_return": 873.3109549885882,
+          "m_ablate_return": 875.8340795035325,
+          "sham_return": 879.0698326599028,
+          "ret_drop_mablate": -2.5231245149443566,
+          "ret_drop_sham": -5.758877671314622,
+          "m_sensitivity_TV": 0.11301630549615946,
+          "dP_rest": 0.016329198661337918,
+          "dP_harvest": -0.11301630643506844,
+          "tv_intact_vs_mablate": 0.010916666666666658,
+          "tv_intact_vs_sham": 0.05333333333333334,
+          "action_dist_intact": [
+            0.50725,
+            0.07266666666666667,
+            0.09775,
+            0.13291666666666666,
+            0.09566666666666666,
+            0.09375
+          ],
+          "mem_bonus_total": 111.0807151570199,
+          "producer_credit_total": 55.54035757850995
+        },
+        {
+          "seed": 3,
+          "intact_return": 870.9564529692285,
+          "m_ablate_return": 869.3745701905992,
+          "sham_return": 865.8044076473246,
+          "ret_drop_mablate": 1.5818827786292786,
+          "ret_drop_sham": 5.15204532190387,
+          "m_sensitivity_TV": 0.15133607537289692,
+          "dP_rest": 0.019088089163182304,
+          "dP_harvest": -0.15133607602119448,
+          "tv_intact_vs_mablate": 0.0074166666666666825,
+          "tv_intact_vs_sham": 0.03983333333333335,
+          "action_dist_intact": [
+            0.45275,
+            0.06791666666666667,
+            0.10791666666666666,
+            0.14233333333333334,
+            0.111,
+            0.11808333333333333
+          ],
+          "mem_bonus_total": 47.41981054614377,
+          "producer_credit_total": 23.709905273071886
+        }
+      ],
+      "mean": {
+        "intact_return": 872.9972021743648,
+        "m_ablate_return": 872.5920639910611,
+        "sham_return": 873.8123001270442,
+        "ret_drop_mablate": 0.40513818330373397,
+        "ret_drop_sham": -0.8150979526794041,
+        "m_sensitivity_TV": 0.10919889913597984,
+        "dP_rest": 0.012017360623330914,
+        "dP_harvest": -0.10919889942639405,
+        "tv_intact_vs_mablate": 0.010083333333333323,
+        "tv_intact_vs_sham": 0.046333333333333344,
+        "mem_bonus_total": 89.64549827727815,
+        "producer_credit_total": 44.822749138639075
+      },
+      "std": {
+        "intact_return": 1.5540929488422897,
+        "m_sensitivity_TV": 0.03606446946886983,
+        "dP_rest": 0.008127114519714278,
+        "tv_intact_vs_mablate": 0.0019293061504650165,
+        "tv_intact_vs_sham": 0.005522680508593623
+      }
+    }
+  }
+}

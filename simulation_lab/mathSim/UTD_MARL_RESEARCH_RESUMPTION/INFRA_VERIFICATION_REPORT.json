@@ -1,0 +1,108 @@
+{
+  "kind": "STAGE C BUNDLE INFRASTRUCTURE VERIFICATION",
+  "CONFIRMATORY": false,
+  "calibration_executed": false,
+  "created_utc": "2026-12-09T10:27:51Z",
+  "elapsed_s": 122.29,
+  "all_passed": true,
+  "tests": [
+    {
+      "test": "1_source_hash_verification",
+      "ok": true,
+      "detail": "all frozen identities match"
+    },
+    {
+      "test": "2_config_verification",
+      "ok": true,
+      "detail": {
+        "grid": [
+          32,
+          32
+        ],
+        "budget_steps": 100000,
+        "max_steps": 500
+      }
+    },
+    {
+      "test": "3_seed_allocation_validation",
+      "ok": true,
+      "detail": {
+        "seed_union_ok": true,
+        "Z_matches": true,
+        "Z": [
+          -1,
+          -1,
+          1,
+          -1,
+          -1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "test": "4_atomic_write",
+      "ok": true,
+      "detail": {
+        "content_ok": true,
+        "no_tmp_left": true,
+        "stale_tmp_isolated": true
+      }
+    },
+    {
+      "test": "5_checkpoint_save_restore",
+      "ok": true,
+      "detail": {
+        "saved_episodes_done": 1
+      }
+    },
+    {
+      "test": "6_interrupted_run_recovery",
+      "ok": true,
+      "detail": {
+        "bit_identical": true,
+        "n_episodes": 2
+      }
+    },
+    {
+      "test": "7_duplicate_run_rejection",
+      "ok": true,
+      "detail": {
+        "duplicates_found": 1
+      }
+    },
+    {
+      "test": "8_completed_run_skipping",
+      "ok": true,
+      "detail": "skipped_complete"
+    },
+    {
+      "test": "9_merge_validation",
+      "ok": true,
+      "detail": {
+        "complete_seeds": [
+          0,
+          1
+        ],
+        "rejected": 1
+      }
+    },
+    {
+      "test": "10_analysis_pipeline_compatibility",
+      "ok": true,
+      "detail": {
+        "status": "ESTIMATED"
+      }
+    },
+    {
+      "test": "11_zip_integrity",
+      "ok": true,
+      "detail": {
+        "is_zipfile": true,
+        "testzip": true,
+        "digest_listed": true
+      }
+    }
+  ]
+}

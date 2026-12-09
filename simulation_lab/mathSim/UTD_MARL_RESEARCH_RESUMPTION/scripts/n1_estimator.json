@@ -1,0 +1,522 @@
+{
+  "N1_A_memory_field": {
+    "count": {
+      "test_conditions": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15",
+        "X16",
+        "X30",
+        "X31",
+        "X32",
+        "X33",
+        "X34",
+        "X35",
+        "X36",
+        "X37"
+      ],
+      "chance": 0.3333333333333333,
+      "heldout_acc": 0.375,
+      "acc_ci95": [
+        0.20833333333333334,
+        0.5833333333333334
+      ],
+      "model": "knn3",
+      "candidate_val_table": {
+        "linear": 0.5789473684210527,
+        "ncentroid": 0.3157894736842105,
+        "knn3": 0.6842105263157895
+      },
+      "perm_p": 1.0,
+      "position_only_acc": 0.3333333333333333,
+      "aggregate_only_acc": 0.9583333333333334,
+      "value_shuffle_acc_mean": 0.36249999999999993,
+      "value_shuffle_acc_min": 0.25,
+      "value_shuffle_acc_max": 0.5833333333333334,
+      "label_shuffle_p": 1.0,
+      "n_heldout_per_class": {
+        "1": 8,
+        "2": 8,
+        "3": 8
+      },
+      "beats_position": true,
+      "beats_aggregate": false,
+      "ci_lower_gt_chance": false
+    },
+    "argmax_source_hit": {
+      "rate": 1.0,
+      "n": 24,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "position_only_rate": 1.0,
+      "above_position": true
+    },
+    "orientation": {
+      "test_conditions": [
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08"
+      ],
+      "chance": 0.5,
+      "status": "INCONCLUSIVE",
+      "reason": "single-class calibration: all D/A configurations are held-out values; the permitted capacity-limited probes cannot generalise to an unseen class",
+      "n_heldout_per_class": {
+        "H": 0,
+        "DA": 14
+      }
+    }
+  },
+  "N1_B_joint_field": {
+    "M_alone": {
+      "model": "knn3",
+      "heldout_acc": 0.375,
+      "acc_ci95": [
+        0.20833333333333334,
+        0.5833333333333334
+      ],
+      "candidate_val_table": {
+        "linear": 0.5789473684210527,
+        "ncentroid": 0.3157894736842105,
+        "knn3": 0.6842105263157895
+      }
+    },
+    "forward_selection": [
+      {
+        "step": "+activation",
+        "fields": [
+          "memory",
+          "activation"
+        ],
+        "model": "linear",
+        "heldout_acc": 0.3333333333333333,
+        "delta_vs_prev_mean": -0.041666666666666664,
+        "delta_vs_prev_ci95": [
+          -0.25,
+          0.16666666666666666
+        ],
+        "delta_vs_M_mean": -0.041666666666666664,
+        "delta_vs_M_ci95": [
+          -0.25,
+          0.16666666666666666
+        ]
+      },
+      {
+        "step": "+fieldDepth",
+        "fields": [
+          "memory",
+          "activation",
+          "fieldDepth"
+        ],
+        "model": "linear",
+        "heldout_acc": 0.5416666666666666,
+        "delta_vs_prev_mean": 0.20833333333333334,
+        "delta_vs_prev_ci95": [
+          0.041666666666666664,
+          0.375
+        ],
+        "delta_vs_M_mean": 0.16666666666666666,
+        "delta_vs_M_ci95": [
+          -0.08333333333333333,
+          0.4166666666666667
+        ]
+      },
+      {
+        "step": "+baseline",
+        "fields": [
+          "memory",
+          "activation",
+          "fieldDepth",
+          "baseline"
+        ],
+        "model": "linear",
+        "heldout_acc": 0.5416666666666666,
+        "delta_vs_prev_mean": 0.0,
+        "delta_vs_prev_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_M_mean": 0.16666666666666666,
+        "delta_vs_M_ci95": [
+          -0.08333333333333333,
+          0.4166666666666667
+        ]
+      },
+      {
+        "step": "+structuralResistance",
+        "fields": [
+          "memory",
+          "activation",
+          "fieldDepth",
+          "baseline",
+          "structuralResistance"
+        ],
+        "model": "linear",
+        "heldout_acc": 0.5416666666666666,
+        "delta_vs_prev_mean": 0.0,
+        "delta_vs_prev_ci95": [
+          0.0,
+          0.0
+        ],
+        "delta_vs_M_mean": 0.16666666666666666,
+        "delta_vs_M_ci95": [
+          -0.08333333333333333,
+          0.4166666666666667
+        ]
+      },
+      {
+        "step": "+transport",
+        "fields": [
+          "memory",
+          "activation",
+          "fieldDepth",
+          "baseline",
+          "structuralResistance",
+          "transport"
+        ],
+        "model": "linear",
+        "heldout_acc": 0.75,
+        "delta_vs_prev_mean": 0.20833333333333334,
+        "delta_vs_prev_ci95": [
+          0.041666666666666664,
+          0.375
+        ],
+        "delta_vs_M_mean": 0.375,
+        "delta_vs_M_ci95": [
+          0.08333333333333333,
+          0.625
+        ]
+      }
+    ],
+    "leave_one_out": [
+      {
+        "removed": "activation",
+        "heldout_acc": 0.75,
+        "delta_full_minus_sub_mean": 0.0,
+        "delta_full_minus_sub_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "removed": "fieldDepth",
+        "heldout_acc": 0.75,
+        "delta_full_minus_sub_mean": 0.0,
+        "delta_full_minus_sub_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "removed": "baseline",
+        "heldout_acc": 0.75,
+        "delta_full_minus_sub_mean": 0.0,
+        "delta_full_minus_sub_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "removed": "structuralResistance",
+        "heldout_acc": 0.75,
+        "delta_full_minus_sub_mean": 0.0,
+        "delta_full_minus_sub_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "removed": "transport",
+        "heldout_acc": 0.5416666666666666,
+        "delta_full_minus_sub_mean": 0.20833333333333334,
+        "delta_full_minus_sub_ci95": [
+          0.041666666666666664,
+          0.375
+        ]
+      }
+    ],
+    "redundancy_descriptive": {
+      "S_all_equal_0.5": true,
+      "S_max_abs_dev_from_0.5": 0.0,
+      "per_field_std_final": {
+        "memory": 0.006663565484944767,
+        "activation": 0.001700021668398136,
+        "fieldDepth": 0.0008219711761795896,
+        "baseline": 0.005262935825415298,
+        "structuralResistance": 0.0,
+        "transport": 1.5970722915853988e-06
+      }
+    },
+    "test_conditions": [
+      "X01",
+      "X02",
+      "X03",
+      "X04",
+      "X05",
+      "X06",
+      "X07",
+      "X08",
+      "X09",
+      "X10",
+      "X11",
+      "X12",
+      "X13",
+      "X14",
+      "X15",
+      "X16",
+      "X30",
+      "X31",
+      "X32",
+      "X33",
+      "X34",
+      "X35",
+      "X36",
+      "X37"
+    ]
+  },
+  "N1_C_neighbourhood": {
+    "target": "next-window memory increment dM = M_{w+1}-M_w",
+    "test_conditions": [
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "D01",
+      "D02",
+      "D03",
+      "D04",
+      "D05",
+      "D06",
+      "D07",
+      "D08"
+    ],
+    "bands": {
+      "low": {
+        "status": "measured",
+        "n_heldout_conditions": 14,
+        "mean_R2_localM": 0.5175829177359861,
+        "mean_R2_context": 0.7597199564508943,
+        "paired_delta_mean": 0.24213703871490827,
+        "paired_delta_ci95": [
+          0.24150240216768593,
+          0.24282964552998879
+        ],
+        "ablation_delta_mean": -0.0014807213491019242,
+        "ablation_delta_ci95": [
+          -0.001528347379625769,
+          -0.00143990426970275
+        ],
+        "ci_excludes_zero": true
+      },
+      "intermediate": {
+        "status": "INCONCLUSIVE",
+        "reason": "no held-out cells in band"
+      },
+      "high": {
+        "status": "measured",
+        "n_heldout_conditions": 14,
+        "mean_R2_localM": 0.2798346655828164,
+        "mean_R2_context": 0.42364243233205257,
+        "paired_delta_mean": 0.1438077667492362,
+        "paired_delta_ci95": [
+          0.14346770152897342,
+          0.144194694407404
+        ],
+        "ablation_delta_mean": 6.443316659138221e-05,
+        "ablation_delta_ci95": [
+          6.440897035599052e-05,
+          6.44590818813571e-05
+        ],
+        "ci_excludes_zero": true
+      }
+    },
+    "claim1_descriptive": {
+      "low": {
+        "R2_M_to_grad": 0.9450172591670274,
+        "n_cells": 311903,
+        "below_0.90": false
+      },
+      "intermediate": {
+        "R2_M_to_grad": 0.17300866662086278,
+        "n_cells": 356,
+        "below_0.90": true
+      },
+      "high": {
+        "R2_M_to_grad": 0.9998685158471158,
+        "n_cells": 2109,
+        "below_0.90": false
+      }
+    }
+  },
+  "N1_D_temporal": {
+    "timing_recovery": {
+      "test_conditions": [
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12"
+      ],
+      "chance_majority": 0.5,
+      "heldout_acc": 0.0,
+      "acc_ci95": [
+        0.0,
+        0.0
+      ],
+      "model": "knn3",
+      "candidate_val_table": {
+        "linear": -1.0,
+        "ncentroid": 0.6666666666666666,
+        "knn3": 0.8571428571428571
+      },
+      "perm_p": 1.0,
+      "n_heldout_per_class": {
+        "tC": 0,
+        "tQ": 8,
+        "tG": 8
+      },
+      "ci_lower_gt_chance": false
+    },
+    "history_pairs": {
+      "pairs": [
+        {
+          "pair": "H01",
+          "runs": [
+            "H01-a",
+            "H01-b"
+          ],
+          "delta_f": {
+            "activation": 0.9659591662961337,
+            "memory": 0.033596813548201356,
+            "fieldDepth": 0.3754936516883808,
+            "baseline": 0.015078410205426811,
+            "structuralResistance": 0.0
+          },
+          "valid": false
+        },
+        {
+          "pair": "H02",
+          "runs": [
+            "H02-a",
+            "H02-b"
+          ],
+          "delta_f": {
+            "activation": 0.9680613888778374,
+            "memory": 0.22085145792470354,
+            "fieldDepth": 0.4070511134317091,
+            "baseline": 0.190052273007227,
+            "structuralResistance": 0.0
+          },
+          "valid": false
+        },
+        {
+          "pair": "H03",
+          "runs": [
+            "H03-a",
+            "H03-b"
+          ],
+          "delta_f": {
+            "activation": 0.842018043544317,
+            "memory": 0.1354855722066801,
+            "fieldDepth": 0.2858112951732739,
+            "baseline": 0.16016153339905462,
+            "structuralResistance": 0.0
+          },
+          "valid": false
+        },
+        {
+          "pair": "H04",
+          "runs": [
+            "H04-a",
+            "H04-b"
+          ],
+          "delta_f": {
+            "activation": 0.9734833014546207,
+            "memory": 0.1782114175964236,
+            "fieldDepth": 0.18163734761865535,
+            "baseline": 0.23071747950051547,
+            "structuralResistance": 0.0
+          },
+          "valid": false
+        }
+      ],
+      "n_valid": 0,
+      "validity_rule": "all fields delta_f <= 0.1 (normalised)",
+      "comparisons": {
+        "markov_only_acc": [],
+        "fields_plus_acc": [],
+        "ablation_acc": [],
+        "shuffle_acc_mean": [],
+        "paired_improvement_mean": null,
+        "paired_improvement_ci95": null
+      }
+    },
+    "within_field_pairs": {
+      "window_1": {
+        "sameM_pairs": 0,
+        "differing_accumulators": 0,
+        "fraction": null
+      },
+      "window_8": {
+        "sameM_pairs": 15555,
+        "differing_accumulators": 7824,
+        "fraction": 0.5029893924783028
+      },
+      "window_16": {
+        "sameM_pairs": 15537,
+        "differing_accumulators": 10770,
+        "fraction": 0.693184012357598
+      }
+    }
+  },
+  "verdicts": {
+    "N1-A": "FAIL",
+    "N1-B": "PASS",
+    "N1-C": "PASS",
+    "N1-D": "INCONCLUSIVE"
+  },
+  "_meta": {
+    "B_boot": 10000,
+    "B_perm": 1000,
+    "seed": 20261208,
+    "tol_field": 0.1,
+    "spec": "PHASE_N1_INFORMATION_INTERPRETATION_SPEC.md v1.2"
+  }
+}

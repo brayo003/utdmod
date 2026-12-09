@@ -1,0 +1,74 @@
+{
+  "kind": "STAGE C READ-ONLY Grid.integrate AUDIT",
+  "CONFIRMATORY": false,
+  "frozen_source_modified": false,
+  "frozen_identity": {
+    "java_faithful_substrate.py": {
+      "observed": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "expected": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5"
+    }
+  },
+  "config": {
+    "grid": [
+      32,
+      32
+    ],
+    "steps": 60,
+    "arm": "B_full",
+    "v3FieldDepthRadius": 0.0,
+    "baselineRegionRadius": 1
+  },
+  "integrity": {
+    "integrate_ok": true
+  },
+  "totals": {
+    "wall_ms_per_step": 208.758,
+    "integrate_ms_per_step": 207.2749,
+    "integrate_pct_of_wall": 99.29,
+    "cells": 1024,
+    "us_per_cell_integrate": 202.42
+  },
+  "components_ms_per_step": {
+    "snapshot_copy (microbench)": 3.0932,
+    "stencil_from_neighbors": 11.2986,
+    "compute_incoming": 64.3429,
+    "compute_absolute_throughput": 60.1489,
+    "moore_neighborhood_target": 14.6367,
+    "integrate_copy (incl apply+unified)": 46.2609,
+    "  apply_unified_field_step": 41.1266,
+    "    compute_unified": 21.8954,
+    "      _field_organization": 2.2484,
+    "      _field_erosion": 4.5912,
+    "    _accumulate_edge_flux (2 passes)": 118.7571,
+    "      _transport_modifier": 62.3857,
+    "residual (snapshot+loop+impulse/extent)": 10.587
+  },
+  "call_counts_per_step": {
+    "integrate": 1.0,
+    "stencil": 1024.0,
+    "compute_incoming": 1024.0,
+    "compute_absolute_throughput": 1024.0,
+    "moore_neighborhood_target": 1024.0,
+    "_accumulate_edge_flux": 2048.0,
+    "_transport_modifier": 15872.0,
+    "_sigmoid": 31744.0,
+    "compute_unified": 1024.0,
+    "_field_erosion": 2048.0,
+    "_field_organization": 1024.0,
+    "State.copy": 2048.0,
+    "State.integrate_copy": 1024.0
+  },
+  "redundancy": {
+    "_accumulate_edge_flux passes per cell": 2.0,
+    "_transport_modifier calls per cell": 15.5,
+    "_field_erosion calls per cell": 2.0,
+    "State.copy calls per cell": 2.0
+  },
+  "transcendentals_per_step": {
+    "sigmoid(exp) calls": 31744.0,
+    "sin.exp via sigmoid": 31744.0,
+    "tanh (in _transport_modifier)": 15872.0,
+    "exp (extent ledger, <=1/cell)": 1024,
+    "note": "every _transport_modifier = 1 tanh + 2 _sigmoid(=2 exp)"
+  }
+}

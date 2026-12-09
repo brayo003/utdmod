@@ -1,0 +1,137 @@
+======================================================================================================================
+PHASE N1-D — P-only feasibility pilot (frozen substrate; matcher blind to X; readout OFF)
+======================================================================================================================
+  T=400  DW=25  impulse=0.037  grid=16x16  interior=14x14
+  families = ('F1', 'F2', 'F3', 'F4')
+  tail grid L = [50, 100, 150, 200, 250, 300, 350]   q_target=0.3 (PROVISIONAL)
+  PROVISIONAL rule: cell_norm<=0.1, peak<=1.0, rho>=0.95, joint_norm<=0.1; quiescent guard EPS_Q=1e-06, EPS_ABS=1e-09
+  pool=2 instantiations per (family,L)
+  matcher blindness guard: {"matcher_blind_to_X": true, "x_fields_permuted_no_effect": true}
+
+[RUN] generating + matching  (jobs=4) ...
+    [gen] 4/56 pairs  (49.6s, 4 workers)
+    [gen] 8/56 pairs  (98.8s, 4 workers)
+    [gen] 12/56 pairs  (149.2s, 4 workers)
+    [gen] 16/56 pairs  (199.8s, 4 workers)
+    [gen] 20/56 pairs  (251.2s, 4 workers)
+    [gen] 24/56 pairs  (303.7s, 4 workers)
+    [gen] 28/56 pairs  (354.0s, 4 workers)
+    [gen] 32/56 pairs  (404.7s, 4 workers)
+    [gen] 36/56 pairs  (456.1s, 4 workers)
+    [gen] 40/56 pairs  (506.5s, 4 workers)
+    [gen] 44/56 pairs  (558.3s, 4 workers)
+    [gen] 48/56 pairs  (611.1s, 4 workers)
+    [gen] 52/56 pairs  (663.3s, 4 workers)
+    [gen] 56/56 pairs  (714.0s, 4 workers)
+  pilot-derived s_f (median interior max|dP|): activation=0.000149185, memory=0.0017962, fieldDepth=0.000759911, baseline=0.00220627, structuralResistance=1e-06, transport=1e-06
+  determinism re-run (F1,L=50): IDENTICAL
+
+----------------------------------------------------------------------------------------------------------------------
+P-CONVERGENCE YIELD vs TAIL LENGTH  (P only; provisional rule)
+----------------------------------------------------------------------------------------------------------------------
+      L |               F1 |               F2 |               F3 |               F4
+     50 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    100 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    150 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    200 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    250 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    300 |       1/2 y=0.50 |       0/2 y=0.00 |       0/2 y=0.00 |       0/2 y=0.00
+    350 |       2/2 y=1.00 |       2/2 y=1.00 |       0/2 y=0.00 |       2/2 y=1.00
+
+----------------------------------------------------------------------------------------------------------------------
+PER-FIELD CONVERGENCE DECAY  (median normalized cellwise Chebyshev vs L)  ->  tolerance evidence
+----------------------------------------------------------------------------------------------------------------------
+  [F1]  (median joint_norm and binding field = max median norm-cell)
+        L | activati |   memory | fieldDep | baseline | structur | transpor |  joint  | binds
+       50 |   40.632 |    3.296 |    3.540 |    2.489 |    0.000 |    0.061 |  2.367 | activation
+      100 |   10.381 |    2.177 |    2.337 |    1.967 |    0.000 |    0.003 |  0.991 | activation
+      150 |    3.286 |    1.309 |    1.377 |    1.271 |    0.000 |    0.000 |  0.406 | activation
+      200 |    1.086 |    0.675 |    0.683 |    0.696 |    0.000 |    0.000 |  0.158 | activation
+      250 |    0.338 |    0.251 |    0.232 |    0.293 |    0.000 |    0.000 |  0.056 | activation
+      300 |    0.088 |    0.027 |    0.017 |    0.067 |    0.000 |    0.000 |  0.016 | activation
+      350 |    0.014 |    0.000 |    0.001 |    0.010 |    0.000 |    0.000 |  0.003 | activation
+  [F2]  (median joint_norm and binding field = max median norm-cell)
+        L | activati |   memory | fieldDep | baseline | structur | transpor |  joint  | binds
+       50 |   36.386 |    6.868 |    4.249 |    2.363 |    0.000 |    0.052 |  1.869 | activation
+      100 |    8.743 |    6.732 |    3.630 |    2.662 |    0.000 |    0.002 |  0.756 | activation
+      150 |    2.557 |    6.792 |    3.076 |    3.174 |    0.000 |    0.000 |  0.297 | memory
+      200 |    0.797 |    5.903 |    2.483 |    3.019 |    0.000 |    0.000 |  0.117 | memory
+      250 |    0.228 |    3.559 |    1.288 |    1.932 |    0.000 |    0.000 |  0.044 | memory
+      300 |    0.055 |    0.600 |    0.204 |    0.315 |    0.000 |    0.000 |  0.011 | memory
+      350 |    0.007 |    0.000 |    0.081 |    0.009 |    0.000 |    0.000 |  0.002 | fieldDepth
+  [F3]  (median joint_norm and binding field = max median norm-cell)
+        L | activati |   memory | fieldDep | baseline | structur | transpor |  joint  | binds
+       50 |   43.611 |    3.324 |    3.575 |    2.494 |    0.000 |    0.078 |  0.227 | activation
+      100 |   11.679 |    2.199 |    2.373 |    1.997 |    0.000 |    0.004 |  0.083 | activation
+      150 |    3.727 |    1.323 |    1.403 |    1.298 |    0.000 |    0.000 |  0.029 | activation
+      200 |    1.221 |    0.683 |    0.698 |    0.713 |    0.000 |    0.000 |  0.010 | activation
+      250 |    0.379 |    0.255 |    0.238 |    0.301 |    0.000 |    0.000 |  0.003 | activation
+      300 |    0.099 |    0.028 |    0.017 |    0.069 |    0.000 |    0.000 |  0.001 | activation
+      350 |    0.015 |    0.000 |    0.001 |    0.010 |    0.000 |    0.000 |  0.000 | activation
+  [F4]  (median joint_norm and binding field = max median norm-cell)
+        L | activati |   memory | fieldDep | baseline | structur | transpor |  joint  | binds
+       50 |   43.609 |    3.324 |    3.573 |    2.493 |    0.000 |    0.078 |  2.140 | activation
+      100 |   11.679 |    2.199 |    2.372 |    1.997 |    0.000 |    0.004 |  0.908 | activation
+      150 |    3.730 |    1.323 |    1.402 |    1.298 |    0.000 |    0.000 |  0.377 | activation
+      200 |    1.224 |    0.683 |    0.698 |    0.713 |    0.000 |    0.000 |  0.148 | activation
+      250 |    0.380 |    0.255 |    0.238 |    0.301 |    0.000 |    0.000 |  0.053 | activation
+      300 |    0.100 |    0.028 |    0.017 |    0.069 |    0.000 |    0.000 |  0.015 | activation
+      350 |    0.015 |    0.000 |    0.000 |    0.010 |    0.000 |    0.000 |  0.003 | activation
+
+----------------------------------------------------------------------------------------------------------------------
+X-RETENTION DECAY  (median ABSOLUTE interior max|dX| vs L)  ->  does the accumulator keep history?
+----------------------------------------------------------------------------------------------------------------------
+  [F1]
+        L | memoryTim | stability | burstEwma | activatio | flowExpos |   extentE | retained
+       50 |   0.0e+00 |   0.0e+00 |   2.8e-03 |   2.2e-02 |   4.0e-05 |   0.0e+00 | 2/2
+      100 |   0.0e+00 |   0.0e+00 |   2.2e-04 |   1.3e-02 |   1.8e-05 |   0.0e+00 | 2/2
+      150 |   0.0e+00 |   0.0e+00 |   1.7e-05 |   7.3e-03 |   7.2e-06 |   0.0e+00 | 2/2
+      200 |   0.0e+00 |   0.0e+00 |   1.3e-06 |   3.7e-03 |   2.7e-06 |   0.0e+00 | 2/2
+      250 |   0.0e+00 |   0.0e+00 |   9.6e-08 |   1.7e-03 |   9.0e-07 |   0.0e+00 | 2/2
+      300 |   0.0e+00 |   0.0e+00 |   6.5e-09 |   5.9e-04 |   2.3e-07 |   0.0e+00 | 2/2
+      350 |   0.0e+00 |   0.0e+00 |   3.1e-10 |   1.2e-04 |   2.8e-08 |   0.0e+00 | 0/2
+  [F2]
+        L | memoryTim | stability | burstEwma | activatio | flowExpos |   extentE | retained
+       50 |   0.0e+00 |   0.0e+00 |   2.8e-03 |   1.4e-02 |   2.2e-05 |   9.8e-05 | 2/2
+      100 |   0.0e+00 |   0.0e+00 |   2.1e-04 |   8.5e-03 |   9.0e-06 |   0.0e+00 | 2/2
+      150 |   0.0e+00 |   0.0e+00 |   1.6e-05 |   4.5e-03 |   3.2e-06 |   9.9e-05 | 2/2
+      200 |   0.0e+00 |   0.0e+00 |   1.2e-06 |   2.3e-03 |   1.0e-06 |   0.0e+00 | 2/2
+      250 |   0.0e+00 |   0.0e+00 |   8.3e-08 |   9.5e-04 |   2.5e-07 |   9.9e-05 | 2/2
+      300 |   0.0e+00 |   0.0e+00 |   5.1e-09 |   3.4e-04 |   3.4e-08 |   0.0e+00 | 2/2
+      350 |   0.0e+00 |   0.0e+00 |   1.9e-10 |   4.4e-05 |   1.3e-08 |   1.0e-04 | 0/2
+  [F3]
+        L | memoryTim | stability | burstEwma | activatio | flowExpos |   extentE | retained
+       50 |   0.0e+00 |   0.0e+00 |   2.8e-03 |   2.2e-02 |   4.1e-05 |   0.0e+00 | 2/2
+      100 |   0.0e+00 |   0.0e+00 |   2.2e-04 |   1.3e-02 |   1.8e-05 |   0.0e+00 | 2/2
+      150 |   0.0e+00 |   0.0e+00 |   1.7e-05 |   7.5e-03 |   7.3e-06 |   0.0e+00 | 2/2
+      200 |   0.0e+00 |   0.0e+00 |   1.3e-06 |   3.8e-03 |   2.8e-06 |   0.0e+00 | 2/2
+      250 |   0.0e+00 |   0.0e+00 |   9.6e-08 |   1.7e-03 |   9.1e-07 |   0.0e+00 | 2/2
+      300 |   0.0e+00 |   0.0e+00 |   6.5e-09 |   6.1e-04 |   2.3e-07 |   0.0e+00 | 2/2
+      350 |   0.0e+00 |   0.0e+00 |   3.1e-10 |   1.2e-04 |   2.8e-08 |   0.0e+00 | 0/2
+  [F4]
+        L | memoryTim | stability | burstEwma | activatio | flowExpos |   extentE | retained
+       50 |   0.0e+00 |   0.0e+00 |   2.8e-03 |   2.2e-02 |   4.1e-05 |   0.0e+00 | 2/2
+      100 |   0.0e+00 |   0.0e+00 |   2.2e-04 |   1.3e-02 |   1.8e-05 |   0.0e+00 | 2/2
+      150 |   0.0e+00 |   0.0e+00 |   1.7e-05 |   7.5e-03 |   7.3e-06 |   0.0e+00 | 2/2
+      200 |   0.0e+00 |   0.0e+00 |   1.3e-06 |   3.8e-03 |   2.8e-06 |   0.0e+00 | 2/2
+      250 |   0.0e+00 |   0.0e+00 |   9.6e-08 |   1.7e-03 |   9.1e-07 |   0.0e+00 | 2/2
+      300 |   0.0e+00 |   0.0e+00 |   6.5e-09 |   6.1e-04 |   2.3e-07 |   0.0e+00 | 2/2
+      350 |   0.0e+00 |   0.0e+00 |   3.1e-10 |   1.2e-04 |   2.8e-08 |   0.0e+00 | 0/2
+
+----------------------------------------------------------------------------------------------------------------------
+FOUR-WAY TAIL OUTCOME AT L*  (Part 3.2)
+----------------------------------------------------------------------------------------------------------------------
+  F1: L*=300  yield=0.5  X-retained=2/2
+       OUTCOME 3: valid / X-present   -> admissible; proceed to D1/D2/D3
+  F2: L*=350  yield=1.0  X-retained=0/2
+       OUTCOME 1: valid / X-absent  -> VALID NEGATIVE at L*
+  F3: L*=None  yield=None  X-retained=-
+       OUTCOME -: invalid / X-absent  -> INCONCLUSIVE
+  F4: L*=350  yield=1.0  X-retained=0/2
+       OUTCOME 1: valid / X-absent  -> VALID NEGATIVE at L*
+
+  L* (smallest L with yield >= q_target, per family): {"F1": 300, "F2": 350, "F3": null, "F4": 350}
+  determinism: IDENTICAL
+
+  wrote n1d_pilot.json + n1d_pilot.log + n1d_pilot_pairs.npz
+  total elapsed 727.6s  (peak rss=45MB)

@@ -1,0 +1,70 @@
+{
+  "kind": "STAGEC ACCELERATED BACKEND VALIDATION",
+  "CONFIRMATORY": false,
+  "frozen_source_modified": false,
+  "frozen_identity": {
+    "observed": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "expected": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ok": true
+  },
+  "utc": "2026-12-09T11:50:02Z",
+  "numba_version": "0.67.0",
+  "numpy_version": "1.26.4",
+  "threads_env": "1",
+  "tests": {
+    "single_step": {
+      "test": "single_step_randomized",
+      "sizes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        16,
+        32
+      ],
+      "trials": 6,
+      "steps_per_trial": 3,
+      "comparisons": 144,
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "scenario_parity": {
+      "test": "scenario_parity",
+      "steps": 200,
+      "sizes": [
+        3,
+        32
+      ],
+      "results": {
+        "mining_n3": "PASS",
+        "sparse_n3": "PASS",
+        "stress_n3": "PASS",
+        "stable_n3": "PASS",
+        "mining_n32": "PASS",
+        "sparse_n32": "PASS",
+        "stress_n32": "PASS",
+        "stable_n32": "PASS"
+      },
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "driven_multistep": {
+      "test": "driven_multistep",
+      "size": 32,
+      "steps_requested": 400,
+      "identical_steps": 400,
+      "first_divergence": null,
+      "pass": true
+    },
+    "invariants": {
+      "test": "invariants",
+      "deterministic_repeat": true,
+      "pass": true
+    }
+  },
+  "overall_pass": true
+}

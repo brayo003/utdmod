@@ -1,0 +1,296 @@
+{
+  "alpha": 0.05,
+  "tau_seconds": 5.0,
+  "burst_threshold": 0.04,
+  "dt_seconds": 0.25,
+  "A_single_impulse": [
+    {
+      "impulse": 0.001,
+      "peak_burst": 5e-05,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.0015,
+      "peak_burst": 7.500000000000001e-05,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.0036,
+      "peak_burst": 0.00018,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.0044,
+      "peak_burst": 0.00022000000000000003,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.015,
+      "peak_burst": 0.00075,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.025,
+      "peak_burst": 0.0012500000000000002,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.042,
+      "peak_burst": 0.0021000000000000003,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.078,
+      "peak_burst": 0.0039000000000000003,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.25,
+      "peak_burst": 0.0125,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.5,
+      "peak_burst": 0.025,
+      "exceeds_threshold": false,
+      "steps_below_after_peak": 0
+    },
+    {
+      "impulse": 0.8,
+      "peak_burst": 0.04000000000000001,
+      "exceeds_threshold": true,
+      "steps_below_after_peak": 1
+    },
+    {
+      "impulse": 1.045,
+      "peak_burst": 0.05225,
+      "exceeds_threshold": true,
+      "steps_below_after_peak": 6
+    }
+  ],
+  "A_note": "A single impulse sets burst = alpha*impulse = 0.05*impulse.  An impulse must exceed 0.80 to push a SINGLE event's EWMA past 0.04.  The instantaneous impulse (any magnitude) is NOT the same quantity as the EWMA threshold.",
+  "B_repeated_impulses": [
+    {
+      "impulse": 0.0036,
+      "period_steps": 1,
+      "peak_burst": 0.0035999999999999956,
+      "exceeds_threshold": false,
+      "steady_burst": 0.0035999999999999956
+    },
+    {
+      "impulse": 0.0036,
+      "period_steps": 5,
+      "peak_burst": 0.0007956889132630013,
+      "exceeds_threshold": false,
+      "steady_burst": 0.0006480935929084224
+    },
+    {
+      "impulse": 0.0036,
+      "period_steps": 20,
+      "peak_burst": 0.00028058620424325484,
+      "exceeds_threshold": false,
+      "steady_burst": 0.00010588021499289981
+    },
+    {
+      "impulse": 0.015,
+      "period_steps": 1,
+      "peak_burst": 0.014999999999999982,
+      "exceeds_threshold": false,
+      "steady_burst": 0.014999999999999982
+    },
+    {
+      "impulse": 0.015,
+      "period_steps": 5,
+      "peak_burst": 0.00331537047192917,
+      "exceeds_threshold": false,
+      "steady_burst": 0.002700389970451758
+    },
+    {
+      "impulse": 0.015,
+      "period_steps": 20,
+      "peak_burst": 0.0011691091843468952,
+      "exceeds_threshold": false,
+      "steady_burst": 0.00044116756247041585
+    },
+    {
+      "impulse": 0.042,
+      "period_steps": 1,
+      "peak_burst": 0.04199999999999994,
+      "exceeds_threshold": true,
+      "steady_burst": 0.04199999999999994
+    },
+    {
+      "impulse": 0.042,
+      "period_steps": 5,
+      "peak_burst": 0.009283037321401682,
+      "exceeds_threshold": false,
+      "steady_burst": 0.007561091917264928
+    },
+    {
+      "impulse": 0.042,
+      "period_steps": 20,
+      "peak_burst": 0.0032735057161713066,
+      "exceeds_threshold": false,
+      "steady_burst": 0.0012352691749171643
+    },
+    {
+      "impulse": 0.078,
+      "period_steps": 1,
+      "peak_burst": 0.07799999999999987,
+      "exceeds_threshold": true,
+      "steady_burst": 0.07799999999999987
+    },
+    {
+      "impulse": 0.078,
+      "period_steps": 5,
+      "peak_burst": 0.01723992645403169,
+      "exceeds_threshold": false,
+      "steady_burst": 0.014042027846349149
+    },
+    {
+      "impulse": 0.078,
+      "period_steps": 20,
+      "peak_burst": 0.0060793677586038555,
+      "exceeds_threshold": false,
+      "steady_burst": 0.002294071324846164
+    },
+    {
+      "impulse": 0.25,
+      "period_steps": 1,
+      "peak_burst": 0.24999999999999972,
+      "exceeds_threshold": true,
+      "steady_burst": 0.24999999999999972
+    },
+    {
+      "impulse": 0.25,
+      "period_steps": 5,
+      "peak_burst": 0.05525617453215287,
+      "exceeds_threshold": true,
+      "steady_burst": 0.045006499507529336
+    },
+    {
+      "impulse": 0.25,
+      "period_steps": 20,
+      "peak_burst": 0.019485153072448254,
+      "exceeds_threshold": false,
+      "steady_burst": 0.007352792707840268
+    },
+    {
+      "impulse": 1.045,
+      "period_steps": 1,
+      "peak_burst": 1.0449999999999977,
+      "exceeds_threshold": true,
+      "steady_burst": 1.0449999999999977
+    },
+    {
+      "impulse": 1.045,
+      "period_steps": 5,
+      "peak_burst": 0.23097080954439886,
+      "exceeds_threshold": true,
+      "steady_burst": 0.1881271679414725
+    },
+    {
+      "impulse": 1.045,
+      "period_steps": 20,
+      "peak_burst": 0.08144793984283369,
+      "exceeds_threshold": true,
+      "steady_burst": 0.030734673518772307
+    }
+  ],
+  "B_note": "For a CONSTANT impulse every step the EWMA converges to the impulse magnitude itself.  Hence a sustained per-step impulse >= 0.04 eventually pushes burst above threshold; the crossing time is longest for the smallest impulse and shortest for amplified mining impulses.",
+  "C_sustained_step_impulse": [
+    {
+      "impulse": 0.0036,
+      "steady_burst": 0.0036,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.01,
+      "steady_burst": 0.01,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.018,
+      "steady_burst": 0.018,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.03,
+      "steady_burst": 0.03,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.039,
+      "steady_burst": 0.039,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.04,
+      "steady_burst": 0.04,
+      "steps_to_exceed": null,
+      "seconds_to_exceed": null
+    },
+    {
+      "impulse": 0.042,
+      "steady_burst": 0.042,
+      "steps_to_exceed": 60,
+      "seconds_to_exceed": 15.0
+    },
+    {
+      "impulse": 0.078,
+      "steady_burst": 0.078,
+      "steps_to_exceed": 15,
+      "seconds_to_exceed": 3.75
+    },
+    {
+      "impulse": 1.045,
+      "steady_burst": 1.045,
+      "steps_to_exceed": 1,
+      "seconds_to_exceed": 0.25
+    }
+  ],
+  "E_recovery_from_peak": [
+    {
+      "burst_peak": 0.042,
+      "steps_to_lt_0.04": 1,
+      "seconds_to_lt_0.04": 0.25
+    },
+    {
+      "burst_peak": 0.078,
+      "steps_to_lt_0.04": 14,
+      "seconds_to_lt_0.04": 3.5
+    },
+    {
+      "burst_peak": 0.25,
+      "steps_to_lt_0.04": 36,
+      "seconds_to_lt_0.04": 9.0
+    },
+    {
+      "burst_peak": 0.5,
+      "steps_to_lt_0.04": 50,
+      "seconds_to_lt_0.04": 12.5
+    },
+    {
+      "burst_peak": 1.045,
+      "steps_to_lt_0.04": 64,
+      "seconds_to_lt_0.04": 16.0
+    }
+  ],
+  "E_note": "Recovery uses the unhealthy (peak) burst as the starting point.  A single stone break (0.042) peaks burst at 0.0021 (already < 0.04).  Only amplified/aggregated mining can start recovery from above 0.04.",
+  "half_life_steps": 13.513407333964874,
+  "half_life_seconds": 3.3783518334912186
+}

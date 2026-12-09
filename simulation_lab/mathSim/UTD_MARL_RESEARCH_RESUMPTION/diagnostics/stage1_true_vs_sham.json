@@ -1,0 +1,1553 @@
+{
+  "config": {
+    "grid": [
+      32,
+      32
+    ],
+    "n_agents": 2,
+    "max_steps": 500,
+    "impulse": 0.12,
+    "harvest_yield": 0.1,
+    "regen": 0.02,
+    "A_low": 0.01,
+    "M_rec": 0.1,
+    "disengage_M": 0.12,
+    "seek_M": 0.15,
+    "K_layouts": 8,
+    "perms_per_layout": 2,
+    "deadline_s": 540.0,
+    "substrate_equations_frozen": true,
+    "reward_coefficients_frozen": true,
+    "training": false
+  },
+  "control_oblivious": {
+    "true": {
+      "kind": "true",
+      "oblivious": true,
+      "positions": [
+        [
+          12,
+          19
+        ],
+        [
+          5,
+          26
+        ]
+      ],
+      "perm_seed": null,
+      "steps": 500,
+      "total_return": 63.202885324919144,
+      "recovery_reward": 29.211745569786164,
+      "recovery_share_of_return": 0.46219006331137835,
+      "recovery_eligible_agentsteps": 604,
+      "recovery_eligible_frac": 0.604,
+      "mean_M_at_harvest": 0.04509714531446611,
+      "final_maxM": 0.1419483645968785,
+      "obs_M_max": 0.18628251942888896,
+      "harvest_morans_I": -0.002083201818067041,
+      "harvest_site_hhi": 0.5,
+      "harvest_site_entropy": 0.6931471805599453,
+      "harvest_sites_occupied": 2,
+      "frac_harvest": 0.24,
+      "frac_rest": 0.76,
+      "frac_move": 0.0,
+      "per_agent_return": [
+        31.601440112905117,
+        31.60144521201382
+      ],
+      "per_agent_recovery": [
+        14.605870235326183,
+        14.605875334460013
+      ]
+    },
+    "sham": {
+      "kind": "sham",
+      "oblivious": true,
+      "positions": [
+        [
+          12,
+          19
+        ],
+        [
+          5,
+          26
+        ]
+      ],
+      "perm_seed": 7100,
+      "steps": 500,
+      "total_return": 63.202885324919144,
+      "recovery_reward": 29.211745569786164,
+      "recovery_share_of_return": 0.46219006331137835,
+      "recovery_eligible_agentsteps": 604,
+      "recovery_eligible_frac": 0.604,
+      "mean_M_at_harvest": 0.04509714531446611,
+      "final_maxM": 0.1419483645968785,
+      "obs_M_max": 0.18628251942888896,
+      "harvest_morans_I": -0.002083201818067041,
+      "harvest_site_hhi": 0.5,
+      "harvest_site_entropy": 0.6931471805599453,
+      "harvest_sites_occupied": 2,
+      "frac_harvest": 0.24,
+      "frac_rest": 0.76,
+      "frac_move": 0.0,
+      "per_agent_return": [
+        31.601440112905117,
+        31.60144521201382
+      ],
+      "per_agent_recovery": [
+        14.605870235326183,
+        14.605875334460013
+      ]
+    },
+    "delta": {
+      "total_return_delta": 0.0,
+      "recovery_delta": 0.0,
+      "identical": true
+    }
+  },
+  "n_pairs": 16,
+  "skipped_by_deadline": 0,
+  "wall_seconds": 85.7,
+  "paired_stats_true_minus_sham": {
+    "total_return": {
+      "mean_delta": -54.234186018153935,
+      "sd_delta": 1.0749970347748825,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -50.45054475848971,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "recovery_reward": {
+      "mean_delta": 24.496885223433814,
+      "sd_delta": 1.8591692233564403e-06,
+      "n_pos": 16,
+      "n": 16,
+      "cohen_dz": 13176253.627525367,
+      "signflip_p_one_sided_up": 1.52587890625e-05,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "recovery_share_of_return": {
+      "mean_delta": 0.4414806772914409,
+      "sd_delta": 1.8713762757006744e-08,
+      "n_pos": 16,
+      "n": 16,
+      "cohen_dz": 23591229.782270443,
+      "signflip_p_one_sided_up": 1.52587890625e-05,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "recovery_eligible_agentsteps": {
+      "mean_delta": 638.0,
+      "sd_delta": 0.0,
+      "n_pos": 16,
+      "n": 16,
+      "cohen_dz": NaN,
+      "signflip_p_one_sided_up": 1.52587890625e-05,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "recovery_eligible_frac": {
+      "mean_delta": 0.638,
+      "sd_delta": 0.0,
+      "n_pos": 16,
+      "n": 16,
+      "cohen_dz": NaN,
+      "signflip_p_one_sided_up": 1.52587890625e-05,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "mean_M_at_harvest": {
+      "mean_delta": -0.4884775919875167,
+      "sd_delta": 0.006447211009671292,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -75.7657212172464,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "final_maxM": {
+      "mean_delta": -1.0282426801860574,
+      "sd_delta": 2.2871772267068746e-07,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -4495684.322926486,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "obs_M_max": {
+      "mean_delta": -0.9915363901208814,
+      "sd_delta": 2.5211506752363594e-07,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -3932872.3977511744,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "harvest_morans_I": {
+      "mean_delta": -2.628426503178548e-07,
+      "sd_delta": 1.0513706012714192e-06,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -0.25,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 1.0
+    },
+    "harvest_site_hhi": {
+      "mean_delta": -6.309036751691449e-05,
+      "sd_delta": 0.00025236147006765797,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -0.25,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 1.0
+    },
+    "harvest_site_entropy": {
+      "mean_delta": 6.311161344944166e-05,
+      "sd_delta": 0.00025244645379776665,
+      "n_pos": 1,
+      "n": 16,
+      "cohen_dz": 0.25,
+      "signflip_p_one_sided_up": 0.5,
+      "signflip_p_two_sided": 1.0
+    },
+    "frac_harvest": {
+      "mean_delta": -0.7873125000000001,
+      "sd_delta": 0.01075000000000001,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -73.2383720930232,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "frac_rest": {
+      "mean_delta": 0.787375,
+      "sd_delta": 0.01050000000000001,
+      "n_pos": 16,
+      "n": 16,
+      "cohen_dz": 74.98809523809517,
+      "signflip_p_one_sided_up": 1.52587890625e-05,
+      "signflip_p_two_sided": 3.0517578125e-05
+    },
+    "frac_move": {
+      "mean_delta": -6.25e-05,
+      "sd_delta": 0.00025,
+      "n_pos": 0,
+      "n": 16,
+      "cohen_dz": -0.25,
+      "signflip_p_one_sided_up": 1.0,
+      "signflip_p_two_sided": 1.0
+    }
+  },
+  "pairs": [
+    {
+      "layout": 0,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            19
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801498439077,
+        "recovery_reward": 24.49688797199558,
+        "recovery_share_of_return": 0.4414807049573994,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778433623,
+        "final_maxM": 0.1118253738922972,
+        "obs_M_max": 0.14853161757946304,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400574812835,
+          27.744009236262183
+        ],
+        "per_agent_recovery": [
+          12.2484422419069,
+          12.248445730088644
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            19
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "perm_seed": 50000,
+        "steps": 500,
+        "total_return": 109.99094735580347,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213022474535222,
+        "final_maxM": 1.140068507550875,
+        "obs_M_max": 1.140068507550875,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678270024,
+          54.995473677533454
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 0,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            19
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801498439077,
+        "recovery_reward": 24.49688797199558,
+        "recovery_share_of_return": 0.4414807049573994,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778433623,
+        "final_maxM": 0.1118253738922972,
+        "obs_M_max": 0.14853161757946304,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400574812835,
+          27.744009236262183
+        ],
+        "per_agent_recovery": [
+          12.2484422419069,
+          12.248445730088644
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            19
+          ],
+          [
+            5,
+            26
+          ]
+        ],
+        "perm_seed": 50001,
+        "steps": 500,
+        "total_return": 109.99094735580347,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213022474535222,
+        "final_maxM": 1.140068507550875,
+        "obs_M_max": 1.140068507550875,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678270024,
+          54.995473677533454
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 1,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801457615793,
+        "recovery_reward": 24.496887563785464,
+        "recovery_share_of_return": 0.44148070084870683,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771781514225,
+        "final_maxM": 0.11182533382001887,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744007288078798,
+          27.744007288078798
+        ],
+        "per_agent_recovery": [
+          12.248443781892748,
+          12.248443781892748
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "perm_seed": 50017,
+        "steps": 500,
+        "total_return": 105.6909617139114,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.49551332248339314,
+        "final_maxM": 1.1400680782239603,
+        "obs_M_max": 1.1400680782239603,
+        "harvest_morans_I": -0.0020789963356619553,
+        "harvest_site_hhi": 0.5010094458802706,
+        "harvest_site_entropy": 0.6921373947447542,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.957,
+        "frac_rest": 0.042,
+        "frac_move": 0.001,
+        "per_agent_return": [
+          54.995473678082355,
+          50.69548803582886
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 1,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801457615793,
+        "recovery_reward": 24.496887563785464,
+        "recovery_share_of_return": 0.44148070084870683,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771781514225,
+        "final_maxM": 0.11182533382001887,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744007288078798,
+          27.744007288078798
+        ],
+        "per_agent_recovery": [
+          12.248443781892748,
+          12.248443781892748
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            5
+          ],
+          [
+            5,
+            5
+          ]
+        ],
+        "perm_seed": 50018,
+        "steps": 500,
+        "total_return": 109.99094735616461,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213022293560384,
+        "final_maxM": 1.1400680782239603,
+        "obs_M_max": 1.1400680782239603,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678082355,
+          54.995473678082355
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 2,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            19
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801108724958,
+        "recovery_reward": 24.496884074833208,
+        "recovery_share_of_return": 0.44148066573001155,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778377817,
+        "final_maxM": 0.1118253020442383,
+        "obs_M_max": 0.1485316165803309,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744005543624827,
+          27.74400554362449
+        ],
+        "per_agent_recovery": [
+          12.24844203741677,
+          12.248442037416448
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            19
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "perm_seed": 50034,
+        "steps": 500,
+        "total_return": 109.9909473569252,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021400728702,
+        "final_maxM": 1.1400677433126811,
+        "obs_M_max": 1.1400677433126811,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.9954736784624,
+          54.995473678462794
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 2,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            19
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801108724958,
+        "recovery_reward": 24.496884074833208,
+        "recovery_share_of_return": 0.44148066573001155,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778377817,
+        "final_maxM": 0.1118253020442383,
+        "obs_M_max": 0.1485316165803309,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744005543624827,
+          27.74400554362449
+        ],
+        "per_agent_recovery": [
+          12.24844203741677,
+          12.248442037416448
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            26,
+            19
+          ],
+          [
+            12,
+            26
+          ]
+        ],
+        "perm_seed": 50035,
+        "steps": 500,
+        "total_return": 109.9909473569252,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021400728702,
+        "final_maxM": 1.1400677433126811,
+        "obs_M_max": 1.1400677433126811,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.9954736784624,
+          54.995473678462794
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 3,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            19
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801108724958,
+        "recovery_reward": 24.496884074833215,
+        "recovery_share_of_return": 0.44148066573001166,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778377817,
+        "final_maxM": 0.1118253020442383,
+        "obs_M_max": 0.1485316165803309,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400554362449,
+          27.744005543624827
+        ],
+        "per_agent_recovery": [
+          12.248442037416448,
+          12.24844203741677
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            19
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "perm_seed": 50051,
+        "steps": 500,
+        "total_return": 109.9909473569252,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021400728702,
+        "final_maxM": 1.1400677433126811,
+        "obs_M_max": 1.1400677433126811,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678462794,
+          54.9954736784624
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 3,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            19
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801108724958,
+        "recovery_reward": 24.496884074833215,
+        "recovery_share_of_return": 0.44148066573001166,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778377817,
+        "final_maxM": 0.1118253020442383,
+        "obs_M_max": 0.1485316165803309,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400554362449,
+          27.744005543624827
+        ],
+        "per_agent_recovery": [
+          12.248442037416448,
+          12.24844203741677
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            19
+          ],
+          [
+            12,
+            5
+          ]
+        ],
+        "perm_seed": 50052,
+        "steps": 500,
+        "total_return": 109.9909473569252,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021400728702,
+        "final_maxM": 1.1400677433126811,
+        "obs_M_max": 1.1400677433126811,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678462794,
+          54.9954736784624
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 4,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801283100387,
+        "recovery_reward": 24.496885818609453,
+        "recovery_share_of_return": 0.44148068328231505,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.03121277177994602,
+        "final_maxM": 0.11182533381998437,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400728807825,
+          27.744005542925315
+        ],
+        "per_agent_recovery": [
+          12.248443781892208,
+          12.248442036717238
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "perm_seed": 50068,
+        "steps": 500,
+        "total_return": 109.99094735654721,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.521302184698013,
+        "final_maxM": 1.140068078223736,
+        "obs_M_max": 1.140068078223736,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367808236,
+          54.9954736784649
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 4,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801283100387,
+        "recovery_reward": 24.496885818609453,
+        "recovery_share_of_return": 0.44148068328231505,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.03121277177994602,
+        "final_maxM": 0.11182533381998437,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400728807825,
+          27.744005542925315
+        ],
+        "per_agent_recovery": [
+          12.248443781892208,
+          12.248442036717238
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            26,
+            19
+          ]
+        ],
+        "perm_seed": 50069,
+        "steps": 500,
+        "total_return": 109.99094735654721,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.521302184698013,
+        "final_maxM": 1.140068078223736,
+        "obs_M_max": 1.140068078223736,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367808236,
+          54.9954736784649
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 5,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48800937219682,
+        "recovery_reward": 24.49688235976141,
+        "recovery_share_of_return": 0.4414806484666573,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771776813954,
+        "final_maxM": 0.11182530243941197,
+        "obs_M_max": 0.14853161658049843,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400381587678,
+          27.744005556319802
+        ],
+        "per_agent_recovery": [
+          12.24844030964964,
+          12.24844205011175
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "perm_seed": 50085,
+        "steps": 500,
+        "total_return": 109.9909473572665,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213020962792687,
+        "final_maxM": 1.1400677468139768,
+        "obs_M_max": 1.1400677468139768,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678822876,
+          54.99547367844369
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 5,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48800937219682,
+        "recovery_reward": 24.49688235976141,
+        "recovery_share_of_return": 0.4414806484666573,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771776813954,
+        "final_maxM": 0.11182530243941197,
+        "obs_M_max": 0.14853161658049843,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.74400381587678,
+          27.744005556319802
+        ],
+        "per_agent_recovery": [
+          12.24844030964964,
+          12.24844205011175
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            12,
+            12
+          ],
+          [
+            26,
+            12
+          ]
+        ],
+        "perm_seed": 50086,
+        "steps": 500,
+        "total_return": 109.9909473572665,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213020962792687,
+        "final_maxM": 1.1400677468139768,
+        "obs_M_max": 1.1400677468139768,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.995473678822876,
+          54.99547367844369
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 6,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801109058491,
+        "recovery_reward": 24.49688407817137,
+        "recovery_share_of_return": 0.44148066576363465,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778382206,
+        "final_maxM": 0.11182533382003784,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744007288078976,
+          27.74400380250552
+        ],
+        "per_agent_recovery": [
+          12.248443781892956,
+          12.248440296278387
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "perm_seed": 50102,
+        "steps": 500,
+        "total_return": 109.99094735691878,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.521302140236912,
+        "final_maxM": 1.140068078224072,
+        "obs_M_max": 1.140068078224072,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367808234,
+          54.995473678836504
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 6,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.48801109058491,
+        "recovery_reward": 24.49688407817137,
+        "recovery_share_of_return": 0.44148066576363465,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771778382206,
+        "final_maxM": 0.11182533382003784,
+        "obs_M_max": 0.14853161733249728,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.744007288078976,
+          27.74400380250552
+        ],
+        "per_agent_recovery": [
+          12.248443781892956,
+          12.248440296278387
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            5
+          ],
+          [
+            19,
+            19
+          ]
+        ],
+        "perm_seed": 50103,
+        "steps": 500,
+        "total_return": 109.99094735691878,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.521302140236912,
+        "final_maxM": 1.140068078224072,
+        "obs_M_max": 1.140068078224072,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367808234,
+          54.995473678836504
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 7,
+      "perm": 0,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            26
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.488012857875226,
+        "recovery_reward": 24.4968858454808,
+        "recovery_share_of_return": 0.4414806835527908,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771779945973,
+        "final_maxM": 0.11182533424914476,
+        "obs_M_max": 0.1485316173326638,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.7440073015139,
+          27.744005556360975
+        ],
+        "per_agent_recovery": [
+          12.248443795327843,
+          12.248442050152942
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            26
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "perm_seed": 50119,
+        "steps": 500,
+        "total_return": 109.99094735651579,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021853987536,
+        "final_maxM": 1.140068081955848,
+        "obs_M_max": 1.140068081955848,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367806665,
+          54.9954736784492
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "layout": 7,
+      "perm": 1,
+      "true": {
+        "kind": "true",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            26
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "perm_seed": null,
+        "steps": 500,
+        "total_return": 55.488012857875226,
+        "recovery_reward": 24.4968858454808,
+        "recovery_share_of_return": 0.4414806835527908,
+        "recovery_eligible_agentsteps": 638,
+        "recovery_eligible_frac": 0.638,
+        "mean_M_at_harvest": 0.031212771779945973,
+        "final_maxM": 0.11182533424914476,
+        "obs_M_max": 0.1485316173326638,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 0.21,
+        "frac_rest": 0.79,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          27.7440073015139,
+          27.744005556360975
+        ],
+        "per_agent_recovery": [
+          12.248443795327843,
+          12.248442050152942
+        ]
+      },
+      "sham": {
+        "kind": "sham",
+        "oblivious": false,
+        "positions": [
+          [
+            5,
+            26
+          ],
+          [
+            19,
+            26
+          ]
+        ],
+        "perm_seed": 50120,
+        "steps": 500,
+        "total_return": 109.99094735651579,
+        "recovery_reward": 0.0,
+        "recovery_share_of_return": 0.0,
+        "recovery_eligible_agentsteps": 0,
+        "recovery_eligible_frac": 0.0,
+        "mean_M_at_harvest": 0.5213021853987536,
+        "final_maxM": 1.140068081955848,
+        "obs_M_max": 1.140068081955848,
+        "harvest_morans_I": -0.002083201818067041,
+        "harvest_site_hhi": 0.5,
+        "harvest_site_entropy": 0.6931471805599453,
+        "harvest_sites_occupied": 2,
+        "frac_harvest": 1.0,
+        "frac_rest": 0.0,
+        "frac_move": 0.0,
+        "per_agent_return": [
+          54.99547367806665,
+          54.9954736784492
+        ],
+        "per_agent_recovery": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

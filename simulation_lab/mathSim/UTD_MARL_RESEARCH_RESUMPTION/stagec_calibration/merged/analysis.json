@@ -1,0 +1,228 @@
+{
+  "calibration_estimate": {
+    "label": "NON-CONFIRMATORY CALIBRATION",
+    "CONFIRMATORY": false,
+    "outdir": "../stagec_calibration/merged",
+    "flavour": "P_sampled",
+    "arms": [
+      "A_resource_only",
+      "B_full",
+      "M_ablation",
+      "S_sham"
+    ],
+    "n_runs_loaded": 32,
+    "n_complete_seeds": 8,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "status": "ESTIMATED",
+    "n_calib_seeds": 8,
+    "Sigma_Delta": [
+      [
+        0.0010464142857142856,
+        2.0787142857142822e-05,
+        -0.00012916500000000001,
+        -0.00015038071428571432,
+        -0.00045053428571428567,
+        -0.0003371214285714287
+      ],
+      [
+        2.0787142857142822e-05,
+        4.879285714285712e-06,
+        2.962499999999999e-06,
+        1.2823928571428568e-05,
+        -1.541285714285713e-05,
+        -2.6039999999999998e-05
+      ],
+      [
+        -0.00012916500000000001,
+        2.962499999999999e-06,
+        0.0002557069642857142,
+        0.00010281410714285715,
+        -5.786285714285704e-05,
+        -0.0001744557142857142
+      ],
+      [
+        -0.00015038071428571432,
+        1.2823928571428568e-05,
+        0.00010281410714285715,
+        0.0001536669642857143,
+        -2.631142857142855e-05,
+        -9.261285714285714e-05
+      ],
+      [
+        -0.00045053428571428567,
+        -1.541285714285713e-05,
+        -5.786285714285704e-05,
+        -2.631142857142855e-05,
+        0.00028438857142857135,
+        0.00026573285714285715
+      ],
+      [
+        -0.0003371214285714287,
+        -2.6039999999999998e-05,
+        -0.0001744557142857142,
+        -9.261285714285714e-05,
+        0.00026573285714285715,
+        0.0003644971428571429
+      ]
+    ],
+    "sigma_delta_diag": [
+      0.0010464142857142856,
+      4.879285714285712e-06,
+      0.0002557069642857142,
+      0.0001536669642857143,
+      0.00028438857142857135,
+      0.0003644971428571429
+    ],
+    "delta_mean": [
+      0.029249999999999998,
+      0.000825,
+      -0.010287499999999998,
+      -0.016487499999999995,
+      -0.0028999999999999946,
+      -0.0003999999999999993
+    ],
+    "T_shift_calibration": 0.03007499999999999,
+    "Sigma_rank": 5,
+    "Sigma_cond": 7.58414516519346e+16,
+    "d_ablation": [
+      0.033699999999999994,
+      0.04139999999999999,
+      0.012000000000000042,
+      0.04639999999999999,
+      0.0385,
+      0.051200000000000016,
+      0.06720000000000001,
+      0.03199999999999999
+    ],
+    "d_sham": [
+      0.03319999999999998,
+      0.09040000000000001,
+      0.0399,
+      0.01659999999999999,
+      0.04009999999999998,
+      0.012699999999999947,
+      0.03830000000000003,
+      0.021099999999999966
+    ],
+    "sigma_d_ablation": 0.016024178160339006,
+    "sigma_d_sham": 0.024329461123736983,
+    "mean_d_ablation": 0.0403,
+    "mean_d_sham": 0.03653749999999999,
+    "provenance": {
+      "source": "stagec_runner.py --study calibration (frozen 32x32/100k config)",
+      "unit_of_replication": "independent trained RUN (paired across arms by seed)",
+      "estimators": {
+        "Sigma_Delta": "np.cov(Delta_s, ddof=1); Delta_s = P_s^B - P_s^A",
+        "sigma_d": "sample SD (ddof=1) of per-run TV displacement"
+      },
+      "n_calib_seeds": 8,
+      "confirmatory": false
+    },
+    "limitations": [
+      "n=8 independent runs: a 6x6 covariance has 21 free parameters, so the covariance estimate is low-precision for small n (use for planning only).",
+      "Calibration seeds are DISJOINT from the confirmatory seed allocation.",
+      "Thresholds m_TV/delta_a/delta_b are fixed a priori and not tuned to these data."
+    ]
+  },
+  "variability_written": true,
+  "confirmatory_stats": {
+    "n_runs": 32,
+    "n_complete_seeds": 8,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "thresholds": {
+      "m_TV": 0.05,
+      "delta_a": 0.05,
+      "delta_b": 0.05,
+      "alpha": 0.05
+    },
+    "flavour": "P_sampled",
+    "H1": {
+      "T_shift": 0.03007499999999999,
+      "p_value": 0.05058365758754864,
+      "B": 256,
+      "N": 8,
+      "detected_statistical": false,
+      "practical_significant": false,
+      "holm": {
+        "p": 0.05058365758754864,
+        "threshold": 0.05,
+        "reject": false,
+        "rank": 2
+      },
+      "verdict": "Not detected"
+    },
+    "H3a": {
+      "D_mean": 0.0403,
+      "se": 0.005287947801451749,
+      "upper_bound": 0.049,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "p_value": 0.033300285563698795,
+      "equivalent": true,
+      "N": 8,
+      "holm": {
+        "p": 0.033300285563698795,
+        "threshold": 0.016666666666666666,
+        "reject": false,
+        "rank": 0
+      },
+      "verdict": "Not equivalent"
+    },
+    "H3b": {
+      "D_mean": 0.03653749999999999,
+      "se": 0.008040219884665823,
+      "upper_bound": 0.05099999999999999,
+      "alpha": 0.05,
+      "delta": 0.05,
+      "p_value": 0.047026545946515896,
+      "equivalent": false,
+      "N": 8,
+      "holm": {
+        "p": 0.047026545946515896,
+        "threshold": 0.025,
+        "reject": false,
+        "rank": 1
+      },
+      "verdict": "Not equivalent"
+    },
+    "holm": {
+      "H3a": {
+        "p": 0.033300285563698795,
+        "threshold": 0.016666666666666666,
+        "reject": false,
+        "rank": 0
+      },
+      "H3b": {
+        "p": 0.047026545946515896,
+        "threshold": 0.025,
+        "reject": false,
+        "rank": 1
+      },
+      "H1": {
+        "p": 0.05058365758754864,
+        "threshold": 0.05,
+        "reject": false,
+        "rank": 2
+      }
+    },
+    "status": "ANALYZED"
+  }
+}

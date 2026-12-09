@@ -1,0 +1,186 @@
+{
+  "kind": "STAGEC EXECUTION-HOST VERIFICATION",
+  "CONFIRMATORY": false,
+  "objective": "Verify the accelerated substrate backend remains bit-identical to the frozen reference on the intended Stage C execution host.",
+  "host": {
+    "hostname": "pop-os",
+    "platform": "Linux-6.17.4-76061704-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count_logical": 4,
+    "libc": [
+      "glibc",
+      "2.35"
+    ],
+    "python": "3.10.12",
+    "python_impl": "CPython",
+    "numpy": "1.26.4",
+    "numba": "0.67.0"
+  },
+  "hashes_before": {
+    "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "validate_backend.py": "d50b75e08df377e71ba07d1aafaa23a0101d6c5bcad3b07fe556ebe5a3b96bae"
+  },
+  "frozen_identity_ok": true,
+  "utc_start": "2026-12-09T12:53:36Z",
+  "tests": {
+    "single_step": {
+      "test": "single_step_randomized",
+      "sizes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        16,
+        32
+      ],
+      "trials": 6,
+      "steps_per_trial": 3,
+      "comparisons": 144,
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "scenario_parity": {
+      "test": "scenario_parity",
+      "steps": 200,
+      "sizes": [
+        3,
+        32
+      ],
+      "results": {
+        "mining_n3": "PASS",
+        "sparse_n3": "PASS",
+        "stress_n3": "PASS",
+        "stable_n3": "PASS",
+        "mining_n32": "PASS",
+        "sparse_n32": "PASS",
+        "stress_n32": "PASS",
+        "stable_n32": "PASS"
+      },
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "driven_multistep": {
+      "test": "driven_multistep",
+      "size": 32,
+      "steps_requested": 400,
+      "identical_steps": 400,
+      "first_divergence": null,
+      "pass": true
+    },
+    "invariants": {
+      "test": "invariants",
+      "deterministic_repeat": true,
+      "pass": true
+    },
+    "env_lockstep_random": {
+      "test": "env_lockstep",
+      "arms": [
+        "A_resource_only",
+        "B_full",
+        "M_ablation",
+        "S_sham"
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "episode_steps": 500,
+      "harvest_heavy": false,
+      "total_steps": 4000,
+      "results": {
+        "A_resource_only/seed0": "PASS",
+        "A_resource_only/seed1": "PASS",
+        "B_full/seed0": "PASS",
+        "B_full/seed1": "PASS",
+        "M_ablation/seed0": "PASS",
+        "M_ablation/seed1": "PASS",
+        "S_sham/seed0": "PASS",
+        "S_sham/seed1": "PASS"
+      },
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "env_lockstep_harvest": {
+      "test": "env_lockstep",
+      "arms": [
+        "A_resource_only",
+        "B_full",
+        "M_ablation",
+        "S_sham"
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "episode_steps": 500,
+      "harvest_heavy": true,
+      "total_steps": 4000,
+      "results": {
+        "A_resource_only/seed0": "PASS",
+        "A_resource_only/seed1": "PASS",
+        "B_full/seed0": "PASS",
+        "B_full/seed1": "PASS",
+        "M_ablation/seed0": "PASS",
+        "M_ablation/seed1": "PASS",
+        "S_sham/seed0": "PASS",
+        "S_sham/seed1": "PASS"
+      },
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    },
+    "env_multi_episode": {
+      "test": "env_multi_episode",
+      "arm": "B_full",
+      "seed": 0,
+      "episodes": 3,
+      "episode_steps": 500,
+      "total_steps": 1500,
+      "divergences": 0,
+      "first_divergence": null,
+      "pass": true
+    }
+  },
+  "compile_time": {
+    "compile_s": 7.576406622989452
+  },
+  "performance_1thread": {
+    "grid": 32,
+    "steps": 1000,
+    "threads": 1,
+    "applied_numba_threads": 1,
+    "first_step_s": 0.0052,
+    "steady_state": {
+      "wall_s": 5.5718,
+      "cpu_s": 5.5602,
+      "ms_per_step": 5.5718,
+      "cpu_cores_used": 1.0,
+      "steps_per_s": 179.5
+    },
+    "peak_rss_mb": 158.48,
+    "extrapolation": {
+      "episode_500_s": 2.786,
+      "full_run_100k_h": 0.1548
+    }
+  },
+  "hashes_after": {
+    "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "validate_backend.py": "d50b75e08df377e71ba07d1aafaa23a0101d6c5bcad3b07fe556ebe5a3b96bae"
+  },
+  "frozen_unchanged": true,
+  "all_bit_identical": true,
+  "first_divergence": null,
+  "host_matches_validated_local": "YES",
+  "utc_end": "2026-12-09T13:18:14Z",
+  "overall": "PASS"
+}

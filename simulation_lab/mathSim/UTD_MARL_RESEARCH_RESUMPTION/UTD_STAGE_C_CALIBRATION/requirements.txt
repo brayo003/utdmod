@@ -1,0 +1,12 @@
+# Stage C calibration — pinned dependencies.
+# The workload is CPU only (torch CPU). Do NOT install a CUDA wheel.
+#
+# numpy is pinned exactly: np.random.permutation drives the PPO minibatch order, so all
+# restarts and all sessions must use the identical numpy.
+numpy==1.26.4
+
+# torch supplies Categorical sampling (torch global RNG) and the linear layers.
+# A stable 2.x CPU build is required for reproducible runs. All sessions must use the
+# SAME torch. Colab ships torch preinstalled; if the preinstalled version is >=2.1 it is
+# acceptable and the notebook will reuse it. If pip installs, this bound applies.
+torch>=2.1,<3

@@ -1,0 +1,88 @@
+{
+  "kind": "STAGE C READ-ONLY PERFORMANCE BREAKDOWN",
+  "CONFIRMATORY": false,
+  "frozen_source_modified": false,
+  "frozen_identity": {
+    "ok": true,
+    "observed": {
+      "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9"
+    },
+    "expected": {
+      "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9"
+    }
+  },
+  "arm": "B_full",
+  "grid": [
+    32,
+    32
+  ],
+  "threads": 1,
+  "training": {
+    "episodes": 2,
+    "env_steps": 1000,
+    "wall_s": 137.62,
+    "per_step_wall_ms": 137.621,
+    "n_select_calls": 2000,
+    "n_updates": 4,
+    "n_checkpoints": 2,
+    "accounted_s": 136.4562,
+    "accounted_pct": 99.15
+  },
+  "breakdown": {
+    "substrate_evolution": {
+      "total_s": 130.591,
+      "ms_per_step": 130.591,
+      "pct_of_wall": 94.89
+    },
+    "observation_construction": {
+      "total_s": 0.0723,
+      "ms_per_step": 0.072,
+      "pct_of_wall": 0.05
+    },
+    "env_bookkeeping": {
+      "total_s": 1.264,
+      "ms_per_step": 1.264,
+      "pct_of_wall": 0.92
+    },
+    "ppo_select_action": {
+      "total_s": 1.2014,
+      "ms_per_step": 1.201,
+      "pct_of_wall": 0.87
+    },
+    "ppo_critic_rollout": {
+      "total_s": 0.215,
+      "ms_per_step": 0.215,
+      "pct_of_wall": 0.16
+    },
+    "ppo_update": {
+      "total_s": 3.1009,
+      "ms_per_step": 3.101,
+      "pct_of_wall": 2.25
+    },
+    "serialization_checkpoint": {
+      "total_s": 0.0116,
+      "ms_per_step": 0.012,
+      "pct_of_wall": 0.01
+    }
+  },
+  "evaluation": {
+    "eval_episodes": 2,
+    "env_steps": 1000,
+    "wall_s": 132.13,
+    "per_step_wall_ms": 132.135,
+    "substrate_ms_per_step": 130.163,
+    "obs_ms_per_step": 0.074
+  },
+  "extrapolation": {
+    "wall_train_per_step_ms": 137.621,
+    "full_run_100k_core_s": 13762.1,
+    "full_run_100k_core_h": 3.82,
+    "eval_2ep_wall_s": 132.13,
+    "eval_10ep_est_wall_s": 660.7,
+    "full_run_plus_eval_h": 4.01
+  }
+}

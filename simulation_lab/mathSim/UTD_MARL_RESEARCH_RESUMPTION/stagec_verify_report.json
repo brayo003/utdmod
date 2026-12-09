@@ -1,0 +1,348 @@
+{
+  "hashes": {
+    "stagec_env.py": "6b795dbe3dc7add01624be1174f2ea554a064e9abc7ff22a809803768e8a4840",
+    "stagec_harness.py": "30b6960a916d6db8823f682e99ee1c83c84ea7e55273d27cdbb5c9f546bf8889",
+    "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9"
+  },
+  "config": {
+    "GRID": [
+      32,
+      32
+    ],
+    "N_AGENTS": 2,
+    "MAX_STEPS": 500,
+    "BUDGET_STEPS": 100000,
+    "ARMS": [
+      "A_resource_only",
+      "B_full",
+      "M_ablation",
+      "S_sham"
+    ]
+  },
+  "V1_sham_gate_32": {
+    "checkpoints": {
+      "t30": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.2689587208826857,
+            "I_after": -0.004217508794973503,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.012002803745651,
+            "detail": "positive autocorrelation; D_f=1.0120 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.19097270765293453,
+            "I_after": -0.0037310128894012555,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0143448427127504,
+            "detail": "positive autocorrelation; D_f=1.0143 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.19105321521157692,
+            "I_after": -0.0037349358528187596,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0143592575676967,
+            "detail": "positive autocorrelation; D_f=1.0144 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "M",
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      },
+      "t150": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.470477578358467,
+            "I_after": -0.0029566845493895857,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0041979977772604,
+            "detail": "positive autocorrelation; D_f=1.0042 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.023344924954941393,
+            "I_after": -0.0022664392190063195,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.052993120888041,
+            "detail": "positive autocorrelation; D_f=1.0530 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.4932799700884967,
+            "I_after": -0.0033350694447926996,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0047698869502668,
+            "detail": "positive autocorrelation; D_f=1.0048 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.31626054882298227,
+            "I_after": -0.0036559121240895246,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0084428550832707,
+            "detail": "positive autocorrelation; D_f=1.0084 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "M",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      },
+      "t500": {
+        "n_cells": 1024,
+        "I_null_expected": -0.0009775171065493646,
+        "fields": {
+          "A": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.4908757085398086,
+            "I_after": -0.002564405250835675,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0032263448962868,
+            "detail": "positive autocorrelation; D_f=1.0032 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "M": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.12766587179440664,
+            "I_after": -0.003140462940231909,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.016813501666594,
+            "detail": "positive autocorrelation; D_f=1.0168 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.004
+          },
+          "D": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.8169602215181602,
+            "I_after": -0.006820191146036171,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0071431769969568,
+            "detail": "positive autocorrelation; D_f=1.0071 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "B": {
+            "verdict": "PASS",
+            "regime": "positive",
+            "I_before": 0.2615038828204434,
+            "I_after": -0.0033506495359090656,
+            "I_null": -0.0009775171065493646,
+            "D_f": 1.0090411451250252,
+            "detail": "positive autocorrelation; D_f=1.0090 vs D_min=0.9",
+            "marginals_exact": true,
+            "p_before_vs_null": 0.0
+          },
+          "S": {
+            "verdict": "INCONCLUSIVE_FLAT",
+            "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+            "D_f": null,
+            "marginals_exact": true,
+            "p_before_vs_null": NaN
+          }
+        },
+        "marginals_exact_all_fields": true,
+        "exempt_fields": [
+          "S"
+        ],
+        "disrupted_fields": [
+          "A",
+          "M",
+          "D",
+          "B"
+        ],
+        "overall": "PASS",
+        "gate_eligible": true
+      }
+    },
+    "field_names": [
+      "A",
+      "M",
+      "D",
+      "B",
+      "S"
+    ],
+    "gate_summary": {
+      "n_cells": 1024,
+      "I_null_expected": -0.0009775171065493646,
+      "fields": {
+        "A": {
+          "verdict": "PASS",
+          "regime": "positive",
+          "I_before": 0.4908757085398086,
+          "I_after": -0.002564405250835675,
+          "I_null": -0.0009775171065493646,
+          "D_f": 1.0032263448962868,
+          "detail": "positive autocorrelation; D_f=1.0032 vs D_min=0.9",
+          "marginals_exact": true,
+          "p_before_vs_null": 0.0
+        },
+        "M": {
+          "verdict": "PASS",
+          "regime": "positive",
+          "I_before": 0.12766587179440664,
+          "I_after": -0.003140462940231909,
+          "I_null": -0.0009775171065493646,
+          "D_f": 1.016813501666594,
+          "detail": "positive autocorrelation; D_f=1.0168 vs D_min=0.9",
+          "marginals_exact": true,
+          "p_before_vs_null": 0.004
+        },
+        "D": {
+          "verdict": "PASS",
+          "regime": "positive",
+          "I_before": 0.8169602215181602,
+          "I_after": -0.006820191146036171,
+          "I_null": -0.0009775171065493646,
+          "D_f": 1.0071431769969568,
+          "detail": "positive autocorrelation; D_f=1.0071 vs D_min=0.9",
+          "marginals_exact": true,
+          "p_before_vs_null": 0.0
+        },
+        "B": {
+          "verdict": "PASS",
+          "regime": "positive",
+          "I_before": 0.2615038828204434,
+          "I_after": -0.0033506495359090656,
+          "I_null": -0.0009775171065493646,
+          "D_f": 1.0090411451250252,
+          "detail": "positive autocorrelation; D_f=1.0090 vs D_min=0.9",
+          "marginals_exact": true,
+          "p_before_vs_null": 0.0
+        },
+        "S": {
+          "verdict": "INCONCLUSIVE_FLAT",
+          "detail": "zero-variance (flat) field; no spatial structure to disrupt",
+          "D_f": null,
+          "marginals_exact": true,
+          "p_before_vs_null": NaN
+        }
+      },
+      "marginals_exact_all_fields": true,
+      "exempt_fields": [
+        "S"
+      ],
+      "disrupted_fields": [
+        "A",
+        "M",
+        "D",
+        "B"
+      ],
+      "overall": "PASS",
+      "gate_eligible": true
+    },
+    "elapsed_s": 75.1
+  },
+  "V3_randomization": {
+    "deterministic_from_seed": true,
+    "changes_with_seed": true,
+    "n_pairs": 128,
+    "frac_positive": 0.5078125,
+    "balanced_within_0.10": true,
+    "first16": [
+      -1,
+      -1,
+      1,
+      -1,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1
+    ]
+  },
+  "V2_determinism": {
+    "P_sampled_run1": [
+      0.23,
+      0.17,
+      0.11,
+      0.08,
+      0.06,
+      0.35
+    ],
+    "reproducible": true,
+    "grid": [
+      32,
+      32
+    ]
+  }
+}

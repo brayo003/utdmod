@@ -1,0 +1,2620 @@
+{
+  "protocol": "N1-D F1 Targeted Refinement \u2014 Feasibility and Reproducibility Audit",
+  "stage": "F1 feasibility refinement (NOT confirmatory N1-D)",
+  "apparatus": {
+    "T_total": 400,
+    "dw": 25,
+    "impulse": 0.037,
+    "grid": [
+      16,
+      16
+    ],
+    "interior": [
+      14,
+      14
+    ],
+    "P_fields": [
+      "activation",
+      "memory",
+      "fieldDepth",
+      "baseline",
+      "structuralResistance",
+      "transport"
+    ],
+    "X_fields": [
+      "memoryTimerSeconds",
+      "stabilityTimerSeconds",
+      "burstEwma",
+      "activationExposure",
+      "flowExposure",
+      "extentE"
+    ]
+  },
+  "provisional": {
+    "q_target": 0.3,
+    "tau_cell": 0.1,
+    "tau_peak": 1.0,
+    "r_min": 0.95,
+    "tau_joint": 0.1,
+    "eps_q": 1e-06,
+    "eps_abs": 1e-09,
+    "x_mag_floor": 1e-06,
+    "x_rel_floor": 0.2,
+    "unchanged": true
+  },
+  "margin_labels": {
+    "margin_frac": 0.1,
+    "margin_rho": 0.005,
+    "note": "descriptive only; does not change pass/fail"
+  },
+  "pool_rationale": {
+    "choice": 6,
+    "original_pilot_sites": [
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "rule": "original 7-site row preserved; 17 further interior sites added (rows y=6/10/12)",
+    "rationale": "pilot F1 yield at L=300 was 1/2 (0.50); 24 sites -> ~12 expected valid pairs at L=300, the minimum to test consistency across independent valid pairs. This is a feasibility rationale, NOT a statistical power claim.",
+    "no_rng": true,
+    "seed_definition": "the ordered source-site list (recorded verbatim)"
+  },
+  "sites": [
+    [
+      2,
+      8
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      12,
+      8
+    ]
+  ],
+  "grid": [
+    300,
+    350
+  ],
+  "scales_source": "pilot",
+  "scales": {
+    "activation": 0.0001491846750790814,
+    "memory": 0.0017961967292475529,
+    "fieldDepth": 0.000759910504372489,
+    "baseline": 0.0022062692559366498,
+    "structuralResistance": 1e-06,
+    "transport": 1e-06
+  },
+  "pilot_scales_sf": {
+    "activation": 0.0001491846750790814,
+    "memory": 0.0017961967292475529,
+    "fieldDepth": 0.000759910504372489,
+    "baseline": 0.0022062692559366498,
+    "structuralResistance": 1e-06,
+    "transport": 1e-06
+  },
+  "matcher_blindness_guard": {
+    "matcher_blind_to_X": true,
+    "x_fields_permuted_no_effect": true
+  },
+  "substrate_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+  "pilot_artifacts_sha256": {
+    "n1d_pilot.json": "819aa7a508f9b6e3bf30b38a1e347c2be17200a9f6888c40f2bc5211cd805069",
+    "n1d_pilot.log": "d2b3410558732d98089f86dd84e2ca7994ad8d563cbc977292c44ab58a21b62a",
+    "n1d_pilot_pairs.npz": "9d98739e3edf2ea8f0ab4e6cdb451d5cb5346dd607d1ca842352c6400f3af1d1"
+  },
+  "determinism": true,
+  "n_pairs": 12,
+  "summary": {
+    "300": {
+      "n_pairs": 6,
+      "pass": 5,
+      "yield": 0.8333333333333334,
+      "marginal_pass": 0,
+      "comfortable_pass": 5,
+      "reject_hist_pairs": {
+        "cell": 1,
+        "rho": 0,
+        "peak": 0,
+        "quiescent_abs": 0,
+        "joint": 0
+      },
+      "median_joint_norm": 0.01713485912680953,
+      "median_norm_cell": {
+        "activation": 0.0759644675619777,
+        "memory": 0.02694957475062893,
+        "fieldDepth": 0.016895725913474664,
+        "baseline": 0.0665753090846275,
+        "structuralResistance": 0.0,
+        "transport": 1.6992056687325215e-07
+      },
+      "median_x_abs": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910598939659164,
+        "flowExposure": 2.297267144787645e-07,
+        "extentE": 0.0
+      },
+      "median_x_rel": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3394908702522721,
+        "flowExposure": 0.46684241475395893,
+        "extentE": 0.0
+      },
+      "matched_median_x_abs": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910518432477151,
+        "flowExposure": 2.2972670369127077e-07,
+        "extentE": 0.0
+      },
+      "matched_X_retained_count": 5
+    },
+    "350": {
+      "n_pairs": 6,
+      "pass": 6,
+      "yield": 1.0,
+      "marginal_pass": 0,
+      "comfortable_pass": 6,
+      "reject_hist_pairs": {
+        "cell": 0,
+        "rho": 0,
+        "peak": 0,
+        "quiescent_abs": 0,
+        "joint": 0
+      },
+      "median_joint_norm": 0.0028473788587406873,
+      "median_norm_cell": {
+        "activation": 0.011543909088073142,
+        "memory": 0.0,
+        "fieldDepth": 0.0004940152984843493,
+        "baseline": 0.009485318088743444,
+        "structuralResistance": 0.0,
+        "transport": 7.199416167373782e-09
+      },
+      "median_x_abs": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.0001200394193175039,
+        "flowExposure": 2.803554020658254e-08,
+        "extentE": 0.0
+      },
+      "median_x_rel": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.1876236269819284,
+        "flowExposure": 0.26982379801206025,
+        "extentE": 0.0
+      },
+      "matched_median_x_abs": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.0001200394193175039,
+        "flowExposure": 2.803554020658254e-08,
+        "extentE": 0.0
+      },
+      "matched_X_retained_count": 0
+    }
+  },
+  "ae_analysis": {
+    "valid_matched_pairs": 11,
+    "valid_pairs_retaining_AE": 5,
+    "valid_pairs_exceeding_abs_floor": 11,
+    "valid_pairs_exceeding_rel_thresh": 5,
+    "per_valid_pair": [
+      {
+        "L": 300,
+        "inst": 1,
+        "site": [
+          4,
+          8
+        ],
+        "abs": 0.0005910679446841176,
+        "rel": 0.3394707576981215,
+        "mag": 0.0017411453896412838,
+        "retained": true,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": true,
+        "dP_activation": 1.1377542140056126e-05,
+        "marginal_match": false
+      },
+      {
+        "L": 300,
+        "inst": 2,
+        "site": [
+          6,
+          8
+        ],
+        "abs": 0.0005910511016088583,
+        "rel": 0.3395176915809046,
+        "mag": 0.0017408550902214622,
+        "retained": true,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": true,
+        "dP_activation": 1.1280701942336503e-05,
+        "marginal_match": false
+      },
+      {
+        "L": 300,
+        "inst": 3,
+        "site": [
+          8,
+          8
+        ],
+        "abs": 0.0005910518432477151,
+        "rel": 0.3395185129482332,
+        "mag": 0.0017408530631077355,
+        "retained": true,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": true,
+        "dP_activation": 1.1280782966908626e-05,
+        "marginal_match": false
+      },
+      {
+        "L": 300,
+        "inst": 4,
+        "site": [
+          10,
+          8
+        ],
+        "abs": 0.0005910482045510747,
+        "rel": 0.3395109828064226,
+        "mag": 0.0017408809566790064,
+        "retained": true,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": true,
+        "dP_activation": 1.1287926681521996e-05,
+        "marginal_match": false
+      },
+      {
+        "L": 300,
+        "inst": 5,
+        "site": [
+          12,
+          8
+        ],
+        "abs": 0.0005915133065739263,
+        "rel": 0.3393017168863132,
+        "mag": 0.0017433254155095222,
+        "retained": true,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": true,
+        "dP_activation": 1.1978672478790453e-05,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 0,
+        "site": [
+          2,
+          8
+        ],
+        "abs": 0.00012111444198058068,
+        "rel": 0.187293319742795,
+        "mag": 0.0006466564965953082,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 2.3438527875318626e-06,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 1,
+        "site": [
+          4,
+          8
+        ],
+        "abs": 0.00012004340868092766,
+        "rel": 0.1876114365015049,
+        "mag": 0.0006398512314571224,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 1.732286524254141e-06,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 2,
+        "site": [
+          6,
+          8
+        ],
+        "abs": 0.00012003528132963808,
+        "rel": 0.1876403518383788,
+        "mag": 0.0006397093170717814,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 1.709857926963746e-06,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 3,
+        "site": [
+          8,
+          8
+        ],
+        "abs": 0.00012003542995408015,
+        "rel": 0.18764097074191774,
+        "mag": 0.0006397079991617473,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 1.7097793984553206e-06,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 4,
+        "site": [
+          10,
+          8
+        ],
+        "abs": 0.00012003507874111335,
+        "rel": 0.18763581746235186,
+        "mag": 0.0006397236964909311,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 1.7120621286391524e-06,
+        "marginal_match": false
+      },
+      {
+        "L": 350,
+        "inst": 5,
+        "site": [
+          12,
+          8
+        ],
+        "abs": 0.00012015952214108558,
+        "rel": 0.18751905050719664,
+        "mag": 0.0006407856791940938,
+        "retained": false,
+        "exceeds_abs_floor": true,
+        "exceeds_rel_thresh": false,
+        "dP_activation": 1.8678983432959715e-06,
+        "marginal_match": false
+      }
+    ],
+    "by_L": {
+      "300": {
+        "n_valid": 5,
+        "n_retained_AE": 5,
+        "median_abs": 0.0005910518432477151,
+        "median_rel": 0.3395109828064226
+      },
+      "350": {
+        "n_valid": 6,
+        "n_retained_AE": 0,
+        "median_abs": 0.0001200394193175039,
+        "median_rel": 0.1876236269819284
+      }
+    },
+    "association_all_generated": {
+      "n": 12,
+      "pearson_dA_vs_AE": 0.983178755969343,
+      "spearman_dA_vs_AE": 0.9510489510489512,
+      "spearman_dP_activation_vs_AE": 0.9510489510489512,
+      "spearman_dP_memory_vs_AE": 0.7902097902097903,
+      "spearman_dP_fieldDepth_vs_AE": 0.6713286713286714,
+      "spearman_dP_baseline_vs_AE": 1.0,
+      "spearman_dP_structuralResistance_vs_AE": -0.8461538461538463,
+      "spearman_dP_transport_vs_AE": 0.9440559440559443
+    },
+    "association_valid_matched": {
+      "n": 11,
+      "pearson_dA_vs_AE": 0.9987031591192512,
+      "spearman_dA_vs_AE": 0.9363636363636365,
+      "spearman_dP_activation_vs_AE": 0.9363636363636365,
+      "spearman_dP_memory_vs_AE": 0.7272727272727273,
+      "spearman_dP_fieldDepth_vs_AE": 0.7090909090909092,
+      "spearman_dP_baseline_vs_AE": 1.0,
+      "spearman_dP_structuralResistance_vs_AE": -0.8000000000000002,
+      "spearman_dP_transport_vs_AE": 0.9272727272727275
+    }
+  },
+  "sensitivity": {
+    "jackknife": [
+      {
+        "drop_site": [
+          4,
+          8
+        ],
+        "drop_L": 300,
+        "retained_fraction_remaining": 0.4,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          6,
+          8
+        ],
+        "drop_L": 300,
+        "retained_fraction_remaining": 0.4,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          8,
+          8
+        ],
+        "drop_L": 300,
+        "retained_fraction_remaining": 0.4,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          10,
+          8
+        ],
+        "drop_L": 300,
+        "retained_fraction_remaining": 0.4,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          12,
+          8
+        ],
+        "drop_L": 300,
+        "retained_fraction_remaining": 0.4,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          2,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          4,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          6,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          8,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          10,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      },
+      {
+        "drop_site": [
+          12,
+          8
+        ],
+        "drop_L": 350,
+        "retained_fraction_remaining": 0.5,
+        "changed": true
+      }
+    ],
+    "base_retained_fraction": 0.45454545454545453,
+    "dependent_on_single_L": false,
+    "dependent_on_single_site": false,
+    "matched_L_values": [
+      300,
+      350
+    ],
+    "matched_sites": [
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        12,
+        8
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "L": 300,
+      "inst": 0,
+      "site": [
+        2,
+        8
+      ],
+      "provisional_pass": false,
+      "reject_reasons": {
+        "cell": [
+          "activation"
+        ],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": true,
+      "marginal_flags": {
+        "cell": true,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.015215927711162994,
+      "norm": {
+        "activation": {
+          "cell": 0.10072815858089103,
+          "agg": 0.01512004586425967,
+          "ks": 0.15816326530612246,
+          "qmax": 0.0750904579135015,
+          "rho": 0.9980235717433871
+        },
+        "memory": {
+          "cell": 0.026983456054409608,
+          "agg": 7.362177645592296e-05,
+          "ks": 0.056122448979591844,
+          "qmax": 0.00012945274987260618,
+          "rho": 0.999923821472769
+        },
+        "fieldDepth": {
+          "cell": 0.016537007136285625,
+          "agg": 0.00029305628699580926,
+          "ks": 0.05102040816326531,
+          "qmax": 0.002348997929744954,
+          "rho": 0.9999966451940168
+        },
+        "baseline": {
+          "cell": 0.0673377782759412,
+          "agg": 0.0016785014202385558,
+          "ks": 0.040816326530612235,
+          "qmax": 0.008490120173841305,
+          "rho": 0.9999476971630051
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 3.529031641576058e-07,
+          "agg": 5.443188326592247e-08,
+          "ks": 0.3163265306122449,
+          "qmax": 2.2676337322285152e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.5027097609204414e-05,
+          "agg": 2.2556791294403875e-06,
+          "ks": 0.15816326530612246,
+          "qmax": 1.1202345565365159e-05,
+          "peak": 0.0,
+          "rho": 0.9980235717433871
+        },
+        "memory": {
+          "cell": 4.846759550872562e-05,
+          "agg": 1.3223919407152332e-07,
+          "ks": 0.056122448979591844,
+          "qmax": 2.325226059132768e-07,
+          "peak": 0.0,
+          "rho": 0.999923821472769
+        },
+        "fieldDepth": {
+          "cell": 1.2566645433746259e-05,
+          "agg": 2.226965508605143e-07,
+          "ks": 0.05102040816326531,
+          "qmax": 1.7850282015624205e-06,
+          "peak": 0.0,
+          "rho": 0.9999966451940168
+        },
+        "baseline": {
+          "cell": 0.0001485652699732879,
+          "agg": 3.703226079518328e-06,
+          "ks": 0.040816326530612235,
+          "qmax": 1.8731491118753596e-05,
+          "peak": 0.0,
+          "rho": 0.9999476971630051
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 3.529031641576058e-13,
+          "agg": 5.443188326592247e-14,
+          "ks": 0.3163265306122449,
+          "qmax": 2.2676337322285152e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 2.5970319442075894e-05,
+        "memory": 0.0011264695149504165,
+        "fieldDepth": 0.0035602165486766676,
+        "baseline": 0.0028921049390026195,
+        "structuralResistance": 0.5,
+        "transport": 4.140524979526256e-13
+      },
+      "dP_raw": {
+        "activation": 1.5027097609204414e-05,
+        "memory": 4.846759550872562e-05,
+        "fieldDepth": 1.2566645433746259e-05,
+        "baseline": 0.0001485652699732879,
+        "structuralResistance": 0.0,
+        "transport": 3.529031641576058e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005957679661404125,
+        "flowExposure": 2.297446115216643e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3388486652598315,
+        "flowExposure": 0.4668417456216156,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017582125214616784,
+        "flowExposure": 4.921252516005216e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 300,
+      "inst": 1,
+      "site": [
+        4,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.016863072960691526,
+      "norm": {
+        "activation": {
+          "cell": 0.0762648183134427,
+          "agg": 0.01675752687805127,
+          "ks": 0.23979591836734693,
+          "qmax": 0.0593879611488449,
+          "rho": 0.9974830046865089
+        },
+        "memory": {
+          "cell": 0.0269495610448174,
+          "agg": 7.277848528449411e-05,
+          "ks": 0.07142857142857145,
+          "qmax": 0.00012930646114445548,
+          "rho": 0.9999238361229431
+        },
+        "fieldDepth": {
+          "cell": 0.01688465618960878,
+          "agg": 0.00034762378817465784,
+          "ks": 0.04081632653061225,
+          "qmax": 0.0020033935793441738,
+          "rho": 0.9999969755690622
+        },
+        "baseline": {
+          "cell": 0.06657581720181015,
+          "agg": 0.0018499685405556439,
+          "ks": 0.05102040816326525,
+          "qmax": 0.00804792251883766,
+          "rho": 0.9999494019161095
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.875474820924583e-07,
+          "agg": 4.3866215019921285e-08,
+          "ks": 0.4387755102040817,
+          "qmax": 1.5687835242656636e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.1377542140056126e-05,
+          "agg": 2.499966202431052e-06,
+          "ks": 0.23979591836734693,
+          "qmax": 8.859773687599536e-06,
+          "peak": 0.0,
+          "rho": 0.9974830046865089
+        },
+        "memory": {
+          "cell": 4.8406713403358276e-05,
+          "agg": 1.3072447722759948e-07,
+          "ks": 0.07142857142857145,
+          "qmax": 2.3225984257824673e-07,
+          "peak": 0.0,
+          "rho": 0.9999238361229431
+        },
+        "fieldDepth": {
+          "cell": 1.2830827601201678e-05,
+          "agg": 2.641629682036795e-07,
+          "ks": 0.04081632653061225,
+          "qmax": 1.5223998253360372e-06,
+          "peak": 0.0,
+          "rho": 0.9999969755690622
+        },
+        "baseline": {
+          "cell": 0.0001468841786812121,
+          "agg": 4.08152871547791e-06,
+          "ks": 0.05102040816326525,
+          "qmax": 1.7755884027471772e-05,
+          "peak": 0.0,
+          "rho": 0.9999494019161095
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.8754748209245831e-13,
+          "agg": 4.386621501992128e-14,
+          "ks": 0.4387755102040817,
+          "qmax": 1.5687835242656635e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 1.9246431704544652e-05,
+        "memory": 0.0011250412035144419,
+        "fieldDepth": 0.0035483012353305747,
+        "baseline": 0.0028793461545782487,
+        "structuralResistance": 0.5,
+        "transport": 2.2054947963402864e-13
+      },
+      "dP_raw": {
+        "activation": 1.1377542140056126e-05,
+        "memory": 4.8406713403358276e-05,
+        "fieldDepth": 1.2830827601201678e-05,
+        "baseline": 0.0001468841786812121,
+        "structuralResistance": 0.0,
+        "transport": 1.8754748209245831e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910679446841176,
+        "flowExposure": 2.297264140631662e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3394707576981215,
+        "flowExposure": 0.4668424290398144,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017411453896412838,
+        "flowExposure": 4.920855512975967e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 300,
+      "inst": 2,
+      "site": [
+        6,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.01772822005494131,
+      "norm": {
+        "activation": {
+          "cell": 0.07561568865137594,
+          "agg": 0.01762365855553014,
+          "ks": 0.26530612244897955,
+          "qmax": 0.05789865274534651,
+          "rho": 0.997893710154709
+        },
+        "memory": {
+          "cell": 0.026949574570428795,
+          "agg": 7.27782777343778e-05,
+          "ks": 0.09183673469387754,
+          "qmax": 0.0001293066793876026,
+          "rho": 0.999923835886567
+        },
+        "fieldDepth": {
+          "cell": 0.01691038339867441,
+          "agg": 0.0003710253343980862,
+          "ks": 0.05102040816326531,
+          "qmax": 0.001953087605284456,
+          "rho": 0.9999971813400296
+        },
+        "baseline": {
+          "cell": 0.06657460023757865,
+          "agg": 0.001885070013432584,
+          "ks": 0.08163265306122447,
+          "qmax": 0.008029784351064634,
+          "rho": 0.9999505605219084
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.4700100280181173e-07,
+          "agg": 4.9947144092142564e-08,
+          "ks": 0.5765306122448979,
+          "qmax": 1.4426605048207954e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.1280701942336503e-05,
+          "agg": 2.6291797753114373e-06,
+          "ks": 0.26530612244897955,
+          "qmax": 8.637591697331084e-06,
+          "peak": 0.0,
+          "rho": 0.997893710154709
+        },
+        "memory": {
+          "cell": 4.8406737698017226e-05,
+          "agg": 1.307241044267594e-07,
+          "ks": 0.09183673469387754,
+          "qmax": 2.3226023458587378e-07,
+          "peak": 0.0,
+          "rho": 0.999923835886567
+        },
+        "fieldDepth": {
+          "cell": 1.2850377977618836e-05,
+          "agg": 2.8194604899742107e-07,
+          "ks": 0.05102040816326531,
+          "qmax": 1.4841717872153678e-06,
+          "peak": 0.0,
+          "rho": 0.9999971813400296
+        },
+        "baseline": {
+          "cell": 0.00014688149373044256,
+          "agg": 4.158972015924398e-06,
+          "ks": 0.08163265306122447,
+          "qmax": 1.7715866345555125e-05,
+          "peak": 0.0,
+          "rho": 0.9999505605219084
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.4700100280181172e-13,
+          "agg": 4.9947144092142565e-14,
+          "ks": 0.5765306122448979,
+          "qmax": 1.4426605048207953e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 1.8953524071473128e-05,
+        "memory": 0.001125040812003545,
+        "fieldDepth": 0.0035481894805398143,
+        "baseline": 0.0028791741100470426,
+        "structuralResistance": 0.5,
+        "transport": 1.7000076757405338e-13
+      },
+      "dP_raw": {
+        "activation": 1.1280701942336503e-05,
+        "memory": 4.8406737698017226e-05,
+        "fieldDepth": 1.2850377977618836e-05,
+        "baseline": 0.00014688149373044256,
+        "structuralResistance": 0.0,
+        "transport": 1.4700100280181172e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910511016088583,
+        "flowExposure": 2.2972672526625825e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3395176915809046,
+        "flowExposure": 0.4668424150769831,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017408550902214622,
+        "flowExposure": 4.92086232628147e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 300,
+      "inst": 3,
+      "site": [
+        8,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.017870899324871372,
+      "norm": {
+        "activation": {
+          "cell": 0.07561623176729639,
+          "agg": 0.017766763391257098,
+          "ks": 0.26530612244897955,
+          "qmax": 0.05788740285822862,
+          "rho": 0.9983511454427954
+        },
+        "memory": {
+          "cell": 0.02694957493082907,
+          "agg": 7.27782772994377e-05,
+          "ks": 0.10204081632653061,
+          "qmax": 0.00012930668214066683,
+          "rho": 0.9999238358818023
+        },
+        "fieldDepth": {
+          "cell": 0.016910814896496696,
+          "agg": 0.00037490870972542445,
+          "ks": 0.06122448979591838,
+          "qmax": 0.001951864858940766,
+          "rho": 0.9999972052760998
+        },
+        "baseline": {
+          "cell": 0.06657480096744484,
+          "agg": 0.00188820233499893,
+          "ks": 0.08163265306122447,
+          "qmax": 0.00803015139576503,
+          "rho": 0.9999506278854015
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.468021994854042e-07,
+          "agg": 5.1035614392397334e-08,
+          "ks": 0.6122448979591837,
+          "qmax": 1.4500452709414713e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.1280782966908626e-05,
+          "agg": 2.6505288237316085e-06,
+          "ks": 0.26530612244897955,
+          "qmax": 8.635913386576725e-06,
+          "peak": 0.0,
+          "rho": 0.9983511454427954
+        },
+        "memory": {
+          "cell": 4.840673834536702e-05,
+          "agg": 1.3072410364552143e-07,
+          "ks": 0.10204081632653061,
+          "qmax": 2.3226023953091873e-07,
+          "peak": 0.0,
+          "rho": 0.9999238358818023
+        },
+        "fieldDepth": {
+          "cell": 1.2850705877346606e-05,
+          "agg": 2.848970667010864e-07,
+          "ks": 0.06122448979591838,
+          "qmax": 1.4832426094246146e-06,
+          "peak": 0.0,
+          "rho": 0.9999972052760998
+        },
+        "baseline": {
+          "cell": 0.00014688193659457508,
+          "agg": 4.165882760695934e-06,
+          "ks": 0.08163265306122447,
+          "qmax": 1.7716676144993162e-05,
+          "peak": 0.0,
+          "rho": 0.9999506278854015
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.468021994854042e-13,
+          "agg": 5.1035614392397334e-14,
+          "ks": 0.6122448979591837,
+          "qmax": 1.4500452709414712e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 1.8949438810050966e-05,
+        "memory": 0.0011250408106712928,
+        "fieldDepth": 0.003548188888411148,
+        "baseline": 0.002879172932373245,
+        "structuralResistance": 0.5,
+        "transport": 1.6924984749539073e-13
+      },
+      "dP_raw": {
+        "activation": 1.1280782966908626e-05,
+        "memory": 4.840673834536702e-05,
+        "fieldDepth": 1.2850705877346606e-05,
+        "baseline": 0.00014688193659457508,
+        "structuralResistance": 0.0,
+        "transport": 1.468021994854042e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910518432477151,
+        "flowExposure": 2.2972672659821227e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3395185129482332,
+        "flowExposure": 0.46684241443093477,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017408530631077355,
+        "flowExposure": 4.920862361622421e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 300,
+      "inst": 4,
+      "site": [
+        10,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.017406645292927538,
+      "norm": {
+        "activation": {
+          "cell": 0.07566411681051269,
+          "agg": 0.017301394206797164,
+          "ks": 0.27040816326530615,
+          "qmax": 0.05807437210624167,
+          "rho": 0.9974195857194077
+        },
+        "memory": {
+          "cell": 0.026949571808358913,
+          "agg": 7.277828117989736e-05,
+          "ks": 0.08163265306122458,
+          "qmax": 0.0001293066527835827,
+          "rho": 0.9999238359233917
+        },
+        "fieldDepth": {
+          "cell": 0.016906795637340547,
+          "agg": 0.00036240719791692425,
+          "ks": 0.04081632653061229,
+          "qmax": 0.001961360995158926,
+          "rho": 0.9999971167595119
+        },
+        "baseline": {
+          "cell": 0.06657367672097085,
+          "agg": 0.001875212840520731,
+          "ks": 0.07142857142857151,
+          "qmax": 0.008029586637643409,
+          "rho": 0.9999502943872979
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.52293651654046e-07,
+          "agg": 4.727281613788657e-08,
+          "ks": 0.5102040816326532,
+          "qmax": 1.447672842093659e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.1287926681521996e-05,
+          "agg": 2.5811028731561364e-06,
+          "ks": 0.27040816326530615,
+          "qmax": 8.663806333091332e-06,
+          "peak": 0.0,
+          "rho": 0.9974195857194077
+        },
+        "memory": {
+          "cell": 4.840673273679634e-05,
+          "agg": 1.3072411061559038e-07,
+          "ks": 0.08163265306122458,
+          "qmax": 2.3226018679982026e-07,
+          "peak": 0.0,
+          "rho": 0.9999238359233917
+        },
+        "fieldDepth": {
+          "cell": 1.2847651600094052e-05,
+          "agg": 2.7539703655727037e-07,
+          "ks": 0.04081632653061229,
+          "qmax": 1.4904588230877465e-06,
+          "peak": 0.0,
+          "rho": 0.9999971167595119
+        },
+        "baseline": {
+          "cell": 0.0001468794562041434,
+          "agg": 4.1372244383785245e-06,
+          "ks": 0.07142857142857151,
+          "qmax": 1.771543013651239e-05,
+          "peak": 0.0,
+          "rho": 0.9999502943872979
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.52293651654046e-13,
+          "agg": 4.727281613788657e-14,
+          "ks": 0.5102040816326532,
+          "qmax": 1.4476728420936591e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 1.8991348353677005e-05,
+        "memory": 0.0011250408318868135,
+        "fieldDepth": 0.003548197963435755,
+        "baseline": 0.0028791892005484146,
+        "structuralResistance": 0.5,
+        "transport": 1.7898969150907147e-13
+      },
+      "dP_raw": {
+        "activation": 1.1287926681521996e-05,
+        "memory": 4.840673273679634e-05,
+        "fieldDepth": 1.2847651600094052e-05,
+        "baseline": 0.0001468794562041434,
+        "structuralResistance": 0.0,
+        "transport": 1.52293651654046e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005910482045510747,
+        "flowExposure": 2.2972670369127077e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3395109828064226,
+        "flowExposure": 0.46684241852086755,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017408809566790064,
+        "flowExposure": 4.920861827833285e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 300,
+      "inst": 5,
+      "site": [
+        12,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.01610034644071924,
+      "norm": {
+        "activation": {
+          "cell": 0.08029425591094173,
+          "agg": 0.01599671800207056,
+          "ks": 0.19387755102040816,
+          "qmax": 0.06906370854320501,
+          "rho": 0.9979420644181238
+        },
+        "memory": {
+          "cell": 0.026949955229854144,
+          "agg": 7.279456371463015e-05,
+          "ks": 0.06122448979591838,
+          "qmax": 0.0001293069921578228,
+          "rho": 0.9999238362267577
+        },
+        "fieldDepth": {
+          "cell": 0.016787196031149514,
+          "agg": 0.0003250504744526088,
+          "ks": 0.05102040816326531,
+          "qmax": 0.0021618171840527534,
+          "rho": 0.9999967423948406
+        },
+        "baseline": {
+          "cell": 0.06665102432410577,
+          "agg": 0.0017931011716825944,
+          "ks": 0.05102040816326525,
+          "qmax": 0.008246234799894333,
+          "rho": 0.9999474740005849
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 2.45771412605415e-07,
+          "agg": 4.554810494091547e-08,
+          "ks": 0.3520408163265306,
+          "qmax": 1.60775038829475e-07,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.1978672478790453e-05,
+          "agg": 2.3864651774705888e-06,
+          "ks": 0.19387755102040816,
+          "qmax": 1.0303246918774418e-05,
+          "peak": 0.0,
+          "rho": 0.9979420644181238
+        },
+        "memory": {
+          "cell": 4.8407421437231994e-05,
+          "agg": 1.3075335725122127e-07,
+          "ks": 0.06122448979591838,
+          "qmax": 2.3226079638272026e-07,
+          "peak": 0.0,
+          "rho": 0.9999238362267577
+        },
+        "fieldDepth": {
+          "cell": 1.2756766603030673e-05,
+          "agg": 2.470092699877988e-07,
+          "ks": 0.05102040816326531,
+          "qmax": 1.6427875866946418e-06,
+          "peak": 0.0,
+          "rho": 0.9999967423948406
+        },
+        "baseline": {
+          "cell": 0.0001470501058429604,
+          "agg": 3.956063987867292e-06,
+          "ks": 0.05102040816326525,
+          "qmax": 1.8193414316241776e-05,
+          "peak": 0.0,
+          "rho": 0.9999474740005849
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 2.4577141260541497e-13,
+          "agg": 4.5548104940915466e-14,
+          "ks": 0.3520408163265306,
+          "qmax": 1.60775038829475e-13,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 2.076896479441238e-05,
+        "memory": 0.0011250611702277639,
+        "fieldDepth": 0.0035494054691244323,
+        "baseline": 0.0028807149167561635,
+        "structuralResistance": 0.5,
+        "transport": 2.9377216543198894e-13
+      },
+      "dP_raw": {
+        "activation": 1.1978672478790453e-05,
+        "memory": 4.8407421437231994e-05,
+        "fieldDepth": 1.2756766603030673e-05,
+        "baseline": 0.0001470501058429604,
+        "structuralResistance": 0.0,
+        "transport": 2.4577141260541497e-13
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 6.5424210755403795e-09,
+        "activationExposure": 0.0005915133065739263,
+        "flowExposure": 2.2972337405620035e-07,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.9230550247232866,
+        "activationExposure": 0.3393017168863132,
+        "flowExposure": 0.46684231411972854,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 7.087790977034837e-09,
+        "activationExposure": 0.0017433254155095222,
+        "flowExposure": 4.920791605820128e-07,
+        "extentE": 0.004987520807317458
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": true,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": true
+    },
+    {
+      "L": 350,
+      "inst": 0,
+      "site": [
+        2,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.002548707275039968,
+      "norm": {
+        "activation": {
+          "cell": 0.015711082832666347,
+          "agg": 0.002528382877780409,
+          "ks": 0.09183673469387754,
+          "qmax": 0.011787107433231567,
+          "rho": 0.9995664207346197
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.0005273324095957912,
+          "agg": 7.391210682515032e-05,
+          "ks": 0.03571428571428571,
+          "qmax": 0.000392760933514221,
+          "rho": 0.9999998360310105
+        },
+        "baseline": {
+          "cell": 0.009641390817434845,
+          "agg": 0.000312611256430324,
+          "ks": 0.030612244897959218,
+          "qmax": 0.0016298296467657733,
+          "rho": 0.9999867963716306
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.4885801606190949e-08,
+          "agg": 2.497552429922677e-09,
+          "ks": 0.23469387755102045,
+          "qmax": 9.655239396885074e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 2.3438527875318626e-06,
+          "agg": 3.7719597809718315e-07,
+          "ks": 0.09183673469387754,
+          "qmax": 1.7584557925488764e-06,
+          "peak": 0.0,
+          "rho": 0.9995664207346197
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 4.007254373478977e-07,
+          "agg": 5.6166586376733265e-08,
+          "ks": 0.03571428571428571,
+          "qmax": 2.984631590846013e-07,
+          "peak": 0.0,
+          "rho": 0.9999998360310105
+        },
+        "baseline": {
+          "cell": 2.1271504144976423e-05,
+          "agg": 6.897046041219521e-07,
+          "ks": 0.030612244897959218,
+          "qmax": 3.5958430420734153e-06,
+          "peak": 0.0,
+          "rho": 0.9999867963716306
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.4885801606190948e-14,
+          "agg": 2.4975524299226767e-15,
+          "ks": 0.23469387755102045,
+          "qmax": 9.655239396885074e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 6.722979289625155e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019360817284370284,
+        "baseline": 0.001043919031382137,
+        "structuralResistance": 0.5,
+        "transport": 2.4066297281773097e-14
+      },
+      "dP_raw": {
+        "activation": 2.3438527875318626e-06,
+        "memory": 0.0,
+        "fieldDepth": 4.007254373478977e-07,
+        "baseline": 2.1271504144976423e-05,
+        "structuralResistance": 0.0,
+        "transport": 1.4885801606190948e-14
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012111444198058068,
+        "flowExposure": 2.803462421082004e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.187293319742795,
+        "flowExposure": 0.26982361017016787,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006466564965953082,
+        "flowExposure": 1.0389981882289556e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    },
+    {
+      "L": 350,
+      "inst": 1,
+      "site": [
+        4,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.0028024868204099456,
+      "norm": {
+        "activation": {
+          "cell": 0.011611692175056667,
+          "agg": 0.002779867263907579,
+          "ks": 0.15306122448979598,
+          "qmax": 0.009503996797603489,
+          "rho": 0.9994642536470882
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.0004888330031633563,
+          "agg": 8.243684736312331e-05,
+          "ks": 0.030612244897959218,
+          "qmax": 0.00033112151952032853,
+          "rho": 0.9999998617093347
+        },
+        "baseline": {
+          "cell": 0.009485836961760556,
+          "agg": 0.0003456508929823813,
+          "ks": 0.05102040816326525,
+          "qmax": 0.001532135226791221,
+          "rho": 0.9999873394815653
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 7.972833260138346e-09,
+          "agg": 1.935865463831738e-09,
+          "ks": 0.3214285714285714,
+          "qmax": 6.200528732329323e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.732286524254141e-06,
+          "agg": 4.1471359452902724e-07,
+          "ks": 0.15306122448979598,
+          "qmax": 1.4178506742031067e-06,
+          "peak": 0.0,
+          "rho": 0.9994642536470882
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 3.714693339877846e-07,
+          "agg": 6.264462625858892e-08,
+          "ks": 0.030612244897959218,
+          "qmax": 2.5162272090727784e-07,
+          "peak": 0.0,
+          "rho": 0.9999998617093347
+        },
+        "baseline": {
+          "cell": 2.0928310455559833e-05,
+          "agg": 7.62598938474077e-07,
+          "ks": 0.05102040816326525,
+          "qmax": 3.380302846806997e-06,
+          "peak": 0.0,
+          "rho": 0.9999873394815653
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 7.972833260138347e-15,
+          "agg": 1.9358654638317377e-15,
+          "ks": 0.3214285714285714,
+          "qmax": 6.2005287323293225e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 4.860868530431629e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019295931377872734,
+        "baseline": 0.0010385214427927195,
+        "structuralResistance": 0.5,
+        "transport": 1.2929965614472942e-14
+      },
+      "dP_raw": {
+        "activation": 1.732286524254141e-06,
+        "memory": 0.0,
+        "fieldDepth": 3.714693339877846e-07,
+        "baseline": 2.0928310455559833e-05,
+        "structuralResistance": 0.0,
+        "transport": 7.972833260138347e-15
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012004340868092766,
+        "flowExposure": 2.8035527109279934e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.1876114365015049,
+        "flowExposure": 0.26982380199648287,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006398512314571224,
+        "flowExposure": 1.039030912092973e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    },
+    {
+      "L": 350,
+      "inst": 2,
+      "site": [
+        6,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.0029481455555426537,
+      "norm": {
+        "activation": {
+          "cell": 0.011461351013818049,
+          "agg": 0.0029256367644952984,
+          "ks": 0.16326530612244905,
+          "qmax": 0.008994872251450873,
+          "rho": 0.9995508090235163
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.000494435258284311,
+          "agg": 8.650331960384934e-05,
+          "ks": 0.04081632653061229,
+          "qmax": 0.00032128493138434673,
+          "rho": 0.9999998782963303
+        },
+        "baseline": {
+          "cell": 0.009484757252835074,
+          "agg": 0.0003531698098538591,
+          "ks": 0.0714285714285714,
+          "qmax": 0.0015268170598014559,
+          "rho": 0.999987755375493
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 5.979650585442826e-09,
+          "agg": 2.1647437057682138e-09,
+          "ks": 0.41326530612244894,
+          "qmax": 5.789763969244318e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.709857926963746e-06,
+          "agg": 4.3646017011064613e-07,
+          "ks": 0.16326530612244905,
+          "qmax": 1.341897094210544e-06,
+          "peak": 0.0,
+          "rho": 0.9995508090235163
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 3.757265465023727e-07,
+          "agg": 6.573478123005576e-08,
+          "ks": 0.04081632653061229,
+          "qmax": 2.4414779425555944e-07,
+          "peak": 0.0,
+          "rho": 0.9999998782963303
+        },
+        "baseline": {
+          "cell": 2.0925928326952182e-05,
+          "agg": 7.791876936055619e-07,
+          "ks": 0.0714285714285714,
+          "qmax": 3.3685695384795414e-06,
+          "peak": 0.0,
+          "rho": 0.999987755375493
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 5.979650585442826e-15,
+          "agg": 2.1647437057682135e-15,
+          "ks": 0.41326530612244894,
+          "qmax": 5.789763969244318e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 4.750611055092375e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019295277341447184,
+        "baseline": 0.0010384346169308226,
+        "structuralResistance": 0.5,
+        "transport": 9.65448930734148e-15
+      },
+      "dP_raw": {
+        "activation": 1.709857926963746e-06,
+        "memory": 0.0,
+        "fieldDepth": 3.757265465023727e-07,
+        "baseline": 2.0925928326952182e-05,
+        "structuralResistance": 0.0,
+        "transport": 5.979650585442826e-15
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012003528132963808,
+        "flowExposure": 2.8035555330297984e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.1876403518383788,
+        "flowExposure": 0.2698237981322568,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006397093170717814,
+        "flowExposure": 1.0390319728786887e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    },
+    {
+      "L": 350,
+      "inst": 3,
+      "site": [
+        8,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.0029740030086875223,
+      "norm": {
+        "activation": {
+          "cell": 0.011460824629265589,
+          "agg": 0.0029515787914195903,
+          "ks": 0.16326530612244905,
+          "qmax": 0.008990975326646644,
+          "rho": 0.999666036957113
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.0004945466646771726,
+          "agg": 8.72033185527158e-05,
+          "ks": 0.04081632653061229,
+          "qmax": 0.00032100116105246895,
+          "rho": 0.9999998805027964
+        },
+        "baseline": {
+          "cell": 0.009484799215726333,
+          "agg": 0.00035393801004266677,
+          "ks": 0.08163265306122447,
+          "qmax": 0.0015268747350571223,
+          "rho": 0.9999877875571452
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 5.864613309383913e-09,
+          "agg": 2.2219998610845556e-09,
+          "ks": 0.4285714285714286,
+          "qmax": 5.7991754186308445e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.7097793984553206e-06,
+          "agg": 4.4033032296823937e-07,
+          "ks": 0.16326530612244905,
+          "qmax": 1.3413157327498174e-06,
+          "peak": 0.0,
+          "rho": 0.999666036957113
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 3.758112053905624e-07,
+          "agg": 6.62667177843491e-08,
+          "ks": 0.04081632653061229,
+          "qmax": 2.4393215419953626e-07,
+          "peak": 0.0,
+          "rho": 0.9999998805027964
+        },
+        "baseline": {
+          "cell": 2.0926020908389057e-05,
+          "agg": 7.808825500645329e-07,
+          "ks": 0.08163265306122447,
+          "qmax": 3.3686967856229463e-06,
+          "peak": 0.0,
+          "rho": 0.9999877875571452
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 5.864613309383913e-15,
+          "agg": 2.2219998610845554e-15,
+          "ks": 0.4285714285714286,
+          "qmax": 5.799175418630844e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 4.748473917272016e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019295273100135536,
+        "baseline": 0.0010384338483101984,
+        "structuralResistance": 0.5,
+        "transport": 9.429531990278908e-15
+      },
+      "dP_raw": {
+        "activation": 1.7097793984553206e-06,
+        "memory": 0.0,
+        "fieldDepth": 3.758112053905624e-07,
+        "baseline": 2.0926020908389057e-05,
+        "structuralResistance": 0.0,
+        "transport": 5.864613309383913e-15
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012003542995408015,
+        "flowExposure": 2.80355554688897e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.18764097074191774,
+        "flowExposure": 0.26982379789186367,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006397079991617473,
+        "flowExposure": 1.0390319789407683e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    },
+    {
+      "L": 350,
+      "inst": 4,
+      "site": [
+        10,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.0028922708970714295,
+      "norm": {
+        "activation": {
+          "cell": 0.011476126001089618,
+          "agg": 0.0028696427033684745,
+          "ks": 0.15306122448979598,
+          "qmax": 0.00903706609358458,
+          "rho": 0.9994417459370722
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.0004935953386843876,
+          "agg": 8.498042170143415e-05,
+          "ks": 0.04081632653061229,
+          "qmax": 0.00032302498472053763,
+          "rho": 0.9999998726930823
+        },
+        "baseline": {
+          "cell": 0.00948464068463842,
+          "agg": 0.00035094162616272807,
+          "ks": 0.061224489795918435,
+          "qmax": 0.0015270144087316203,
+          "rho": 0.9999876461584697
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 6.4259990746092184e-09,
+          "agg": 2.0373789731645267e-09,
+          "ks": 0.3877551020408163,
+          "qmax": 5.768322098921149e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.7120621286391524e-06,
+          "agg": 4.2810671429508265e-07,
+          "ks": 0.15306122448979598,
+          "qmax": 1.3481917688395988e-06,
+          "peak": 0.0,
+          "rho": 0.9994417459370722
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 3.750882827755625e-07,
+          "agg": 6.457751511692363e-08,
+          "ks": 0.04081632653061229,
+          "qmax": 2.4547007906389933e-07,
+          "peak": 0.0,
+          "rho": 0.9999998726930823
+        },
+        "baseline": {
+          "cell": 2.0925671146123682e-05,
+          "agg": 7.7427172043124e-07,
+          "ks": 0.061224489795918435,
+          "qmax": 3.369004943356855e-06,
+          "peak": 0.0,
+          "rho": 0.9999876461584697
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 6.425999074609218e-15,
+          "agg": 2.0373789731645267e-15,
+          "ks": 0.3877551020408163,
+          "qmax": 5.7683220989211485e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 4.767145218694259e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019295331364865725,
+        "baseline": 0.001038443122489431,
+        "structuralResistance": 0.5,
+        "transport": 1.04489654338867e-14
+      },
+      "dP_raw": {
+        "activation": 1.7120621286391524e-06,
+        "memory": 0.0,
+        "fieldDepth": 3.750882827755625e-07,
+        "baseline": 2.0925671146123682e-05,
+        "structuralResistance": 0.0,
+        "transport": 6.425999074609218e-15
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012003507874111335,
+        "flowExposure": 2.8035553303885147e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.18763581746235186,
+        "flowExposure": 0.2698237992315155,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006397236964909311,
+        "flowExposure": 1.0390318935443477e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    },
+    {
+      "L": 350,
+      "inst": 5,
+      "site": [
+        12,
+        8
+      ],
+      "provisional_pass": true,
+      "reject_reasons": {
+        "cell": [],
+        "rho": [],
+        "peak": [],
+        "quiescent_abs": [],
+        "joint": []
+      },
+      "marginal": false,
+      "marginal_flags": {
+        "cell": false,
+        "rho": false,
+        "peak": false,
+        "joint": false
+      },
+      "binding_P_field": "activation",
+      "joint_norm": 0.0026823835432752655,
+      "norm": {
+        "activation": {
+          "cell": 0.012520711945149969,
+          "agg": 0.002660292457275603,
+          "ks": 0.12244897959183676,
+          "qmax": 0.010676569432958034,
+          "rho": 0.9995606413861717
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 0.00046867673176887375,
+          "agg": 7.870624561828532e-05,
+          "ks": 0.03571428571428571,
+          "qmax": 0.00035954804147074823,
+          "rho": 0.9999998457718001
+        },
+        "baseline": {
+          "cell": 0.009504469489579654,
+          "agg": 0.0003344111868537763,
+          "ks": 0.04081632653061229,
+          "qmax": 0.0015757018652071486,
+          "rho": 0.9999867833990822
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.1070141147602639e-08,
+          "agg": 2.0550825530010186e-09,
+          "ks": 0.26530612244897966,
+          "qmax": 7.742702824068689e-09,
+          "rho": 1.0
+        }
+      },
+      "raw": {
+        "activation": {
+          "cell": 1.8678983432959715e-06,
+          "agg": 3.968748658539919e-07,
+          "ks": 0.12244897959183676,
+          "qmax": 1.5927805418150967e-06,
+          "peak": 0.0,
+          "rho": 0.9995606413861717
+        },
+        "memory": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "fieldDepth": {
+          "cell": 3.561523716261346e-07,
+          "agg": 5.98097028050562e-08,
+          "ks": 0.03571428571428571,
+          "qmax": 2.732243335401769e-07,
+          "peak": 0.0,
+          "rho": 0.9999998457718001
+        },
+        "baseline": {
+          "cell": 2.0969418828847494e-05,
+          "agg": 7.378011203967729e-07,
+          "ks": 0.04081632653061229,
+          "qmax": 3.476422581728567e-06,
+          "peak": 0.0,
+          "rho": 0.9999867833990822
+        },
+        "structuralResistance": {
+          "cell": 0.0,
+          "agg": 0.0,
+          "ks": 0.0,
+          "qmax": 0.0,
+          "peak": 0.0,
+          "rho": 1.0
+        },
+        "transport": {
+          "cell": 1.107014114760264e-14,
+          "agg": 2.0550825530010184e-15,
+          "ks": 0.26530612244897966,
+          "qmax": 7.742702824068689e-15,
+          "peak": 0.0,
+          "rho": 1.0
+        }
+      },
+      "mag": {
+        "activation": 5.389940635909406e-06,
+        "memory": 0.0,
+        "fieldDepth": 0.0019301992387335196,
+        "baseline": 0.0010391490463062122,
+        "structuralResistance": 0.5,
+        "transport": 1.847292730378576e-14
+      },
+      "dP_raw": {
+        "activation": 1.8678983432959715e-06,
+        "memory": 0.0,
+        "fieldDepth": 3.561523716261346e-07,
+        "baseline": 2.0969418828847494e-05,
+        "structuralResistance": 0.0,
+        "transport": 1.107014114760264e-14
+      },
+      "X_abs_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 3.0851197286845685e-10,
+        "activationExposure": 0.00012015952214108558,
+        "flowExposure": 2.803522505064579e-08,
+        "extentE": 0.0
+      },
+      "X_rel_diff": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 0.722610426878166,
+        "activationExposure": 0.18751905050719664,
+        "flowExposure": 0.2698237561234551,
+        "extentE": 0.0
+      },
+      "X_mag": {
+        "memoryTimerSeconds": 0.0,
+        "stabilityTimerSeconds": 0.0,
+        "burstEwma": 4.2694093718145695e-10,
+        "activationExposure": 0.0006407856791940938,
+        "flowExposure": 1.0390198940755445e-07,
+        "extentE": 0.0024968776025394712
+      },
+      "X_retained": {
+        "memoryTimerSeconds": false,
+        "stabilityTimerSeconds": false,
+        "burstEwma": false,
+        "activationExposure": false,
+        "flowExposure": false,
+        "extentE": false
+      },
+      "X_retained_any": false
+    }
+  ]
+}

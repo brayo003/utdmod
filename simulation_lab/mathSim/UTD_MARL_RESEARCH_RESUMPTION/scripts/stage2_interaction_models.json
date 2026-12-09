@@ -1,0 +1,5479 @@
+{
+  "config": {
+    "grid": [
+      4,
+      4
+    ],
+    "max_steps": 500,
+    "dt_seconds": 0.25,
+    "gate_epochs": 40,
+    "gate_seconds": 10.0,
+    "trace_level": 0.01,
+    "random_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "matrix": {
+      "Baseline": {
+        "dwell_mode": "baseline"
+      },
+      "A1": {
+        "dwell_mode": "travel_cost",
+        "move_cost": 0.5
+      },
+      "B1": {
+        "impulse_mode": "yield_proportional"
+      },
+      "A1+B1": {
+        "dwell_mode": "travel_cost",
+        "move_cost": 0.5,
+        "impulse_mode": "yield_proportional"
+      },
+      "A2": {
+        "dwell_mode": "renewable_site",
+        "renewable_fraction": 0.25,
+        "renewable_rate": 0.5
+      }
+    },
+    "registered_params": {
+      "move_cost_A1": 0.5,
+      "A2_fraction": 0.25,
+      "A2_rate": 0.5
+    },
+    "memory_coupling": "off (Stage 2 forbids W2)",
+    "phase6_reference_max_cell_M": {
+      "camp": 0.182609,
+      "intermittent2": 0.051032,
+      "patrol_dwell10": 0.031024,
+      "patrol_dwell3": 0.018701,
+      "move_harvest_alt": 0.002188,
+      "resource_greedy": 8e-06,
+      "random": 0.0
+    }
+  },
+  "runs": [
+    {
+      "config": "Baseline",
+      "policy": "resource_greedy",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 122,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 4.098360655737705,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 12.25,
+      "agent_cell_timer_seconds_max": 2.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 1.0219693227424052e-05,
+      "peak_M_agent_cell": 9.999772339823029e-06,
+      "final_M_max": 7.778827763098333e-06,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.003680578621946458,
+      "M_integral_agent_cell": 0.0001337877275571935,
+      "total_yield_extracted": 1724.1791495348748,
+      "n_moves": 121,
+      "total_move_cost": 0.0,
+      "total_reward": 1729.17633149068,
+      "label": "resource_greedy"
+    },
+    {
+      "config": "Baseline",
+      "policy": "move_harvest_alt",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 2,
+      "max_dwell_seconds": 0.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 74.75,
+      "agent_cell_timer_seconds_max": 74.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.0021883647381208144,
+      "peak_M_agent_cell": 0.002147871911871331,
+      "final_M_max": 0.0021883647381208144,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.5584228025931616,
+      "M_integral_agent_cell": 0.13700789531814767,
+      "total_yield_extracted": 438.7638073281707,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 443.7599716897329,
+      "label": "move_harvest_alt"
+    },
+    {
+      "config": "Baseline",
+      "policy": "patrol_dwell10",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 46,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 10.869565217391305,
+      "median_dwell_epochs": 11.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 113.5,
+      "agent_cell_timer_seconds_max": 112.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.03102440344941483,
+      "peak_M_agent_cell": 0.030070983801313574,
+      "final_M_max": 0.03102440344941483,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        260,
+        186,
+        269,
+        199
+      ],
+      "trace_persistence_steps": [
+        1,
+        29,
+        7,
+        18
+      ],
+      "M_integral_all_cells": 20.793946917764597,
+      "M_integral_agent_cell": 4.864019017168458,
+      "total_yield_extracted": 436.5757189238627,
+      "n_moves": 45,
+      "total_move_cost": 0.0,
+      "total_reward": 441.5700404775089,
+      "label": "patrol_dwell10"
+    },
+    {
+      "config": "Baseline",
+      "policy": "patrol_dwell3",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 126,
+      "max_dwell_epochs": 4,
+      "max_dwell_seconds": 1.0,
+      "mean_dwell_epochs": 3.9682539682539684,
+      "median_dwell_epochs": 4.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 112.75,
+      "agent_cell_timer_seconds_max": 112.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.01870109804057972,
+      "peak_M_agent_cell": 0.018620185803839385,
+      "final_M_max": 0.01870109804057972,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        182,
+        72,
+        184,
+        68
+      ],
+      "trace_persistence_steps": [
+        1,
+        10,
+        2,
+        6
+      ],
+      "M_integral_all_cells": 12.109975346029541,
+      "M_integral_agent_cell": 2.9229109918362117,
+      "total_yield_extracted": 438.016754047008,
+      "n_moves": 125,
+      "total_move_cost": 0.0,
+      "total_reward": 443.01178759264155,
+      "label": "patrol_dwell3"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 1,
+      "max_steps": 500,
+      "n_visits": 260,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.9230769230769231,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 899.2082058098952,
+      "n_moves": 259,
+      "total_move_cost": 0.0,
+      "total_reward": 904.207347171089,
+      "label": "random.s1"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 2,
+      "max_steps": 500,
+      "n_visits": 271,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.845018450184502,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 820.0,
+      "n_moves": 270,
+      "total_move_cost": 0.0,
+      "total_reward": 824.9992053481211,
+      "label": "random.s2"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 3,
+      "max_steps": 500,
+      "n_visits": 245,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 2.0408163265306123,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 835.4411945774492,
+      "n_moves": 244,
+      "total_move_cost": 0.0,
+      "total_reward": 840.4402080412694,
+      "label": "random.s3"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 4,
+      "max_steps": 500,
+      "n_visits": 234,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 2.1367521367521367,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 857.0757528374913,
+      "n_moves": 233,
+      "total_move_cost": 0.0,
+      "total_reward": 862.0748846675062,
+      "label": "random.s4"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 5,
+      "max_steps": 500,
+      "n_visits": 244,
+      "max_dwell_epochs": 9,
+      "max_dwell_seconds": 2.25,
+      "mean_dwell_epochs": 2.0491803278688523,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 780.0,
+      "n_moves": 243,
+      "total_move_cost": 0.0,
+      "total_reward": 784.9991375879085,
+      "label": "random.s5"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 6,
+      "max_steps": 500,
+      "n_visits": 253,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 1.976284584980237,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 680.0,
+      "n_moves": 252,
+      "total_move_cost": 0.0,
+      "total_reward": 684.9992697379824,
+      "label": "random.s6"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 7,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 14,
+      "max_dwell_seconds": 3.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 846.9367141627056,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 851.9357530851283,
+      "label": "random.s7"
+    },
+    {
+      "config": "Baseline",
+      "policy": "random",
+      "seed": 8,
+      "max_steps": 500,
+      "n_visits": 264,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 1.893939393939394,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 678.7330434559752,
+      "n_moves": 263,
+      "total_move_cost": 0.0,
+      "total_reward": 683.7322452760825,
+      "label": "random.s8"
+    },
+    {
+      "config": "Baseline",
+      "policy": "camp",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 123.5,
+      "agent_cell_timer_seconds_max": 123.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.18260889794621155,
+      "peak_M_agent_cell": 0.18260889794621155,
+      "final_M_max": 0.18260889794621155,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        195,
+        415,
+        108,
+        291
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 54.59086360648644,
+      "M_integral_agent_cell": 38.91256389479477,
+      "total_yield_extracted": 109.36526306748144,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.36113020606872,
+      "label": "camp"
+    },
+    {
+      "config": "Baseline",
+      "policy": "intermittent2",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 121.75,
+      "agent_cell_timer_seconds_max": 121.75,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.051031886978919715,
+      "peak_M_agent_cell": 0.051031886978919715,
+      "final_M_max": 0.051031886978919715,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 1,
+      "trace_durations": [
+        347
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 12.328733870755617,
+      "M_integral_agent_cell": 11.058366157339638,
+      "total_yield_extracted": 109.64096361571886,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.63704288004939,
+      "label": "intermittent2"
+    },
+    {
+      "config": "A1",
+      "policy": "resource_greedy",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 122,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 4.098360655737705,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 12.25,
+      "agent_cell_timer_seconds_max": 2.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 1.0219693227424052e-05,
+      "peak_M_agent_cell": 9.999772339823029e-06,
+      "final_M_max": 7.778827763098333e-06,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.003680578621946458,
+      "M_integral_agent_cell": 0.0001337877275571935,
+      "total_yield_extracted": 1724.1791495348748,
+      "n_moves": 121,
+      "total_move_cost": 60.5,
+      "total_reward": 1668.67633149068,
+      "label": "resource_greedy"
+    },
+    {
+      "config": "A1",
+      "policy": "move_harvest_alt",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 2,
+      "max_dwell_seconds": 0.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 74.75,
+      "agent_cell_timer_seconds_max": 74.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.0021883647381208144,
+      "peak_M_agent_cell": 0.002147871911871331,
+      "final_M_max": 0.0021883647381208144,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.5584228025931616,
+      "M_integral_agent_cell": 0.13700789531814767,
+      "total_yield_extracted": 438.7638073281707,
+      "n_moves": 250,
+      "total_move_cost": 125.0,
+      "total_reward": 318.759971689733,
+      "label": "move_harvest_alt"
+    },
+    {
+      "config": "A1",
+      "policy": "patrol_dwell10",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 46,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 10.869565217391305,
+      "median_dwell_epochs": 11.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 113.5,
+      "agent_cell_timer_seconds_max": 112.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.03102440344941483,
+      "peak_M_agent_cell": 0.030070983801313574,
+      "final_M_max": 0.03102440344941483,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        260,
+        186,
+        269,
+        199
+      ],
+      "trace_persistence_steps": [
+        1,
+        29,
+        7,
+        18
+      ],
+      "M_integral_all_cells": 20.793946917764597,
+      "M_integral_agent_cell": 4.864019017168458,
+      "total_yield_extracted": 436.5757189238627,
+      "n_moves": 45,
+      "total_move_cost": 22.5,
+      "total_reward": 419.0700404775089,
+      "label": "patrol_dwell10"
+    },
+    {
+      "config": "A1",
+      "policy": "patrol_dwell3",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 126,
+      "max_dwell_epochs": 4,
+      "max_dwell_seconds": 1.0,
+      "mean_dwell_epochs": 3.9682539682539684,
+      "median_dwell_epochs": 4.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 112.75,
+      "agent_cell_timer_seconds_max": 112.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.01870109804057972,
+      "peak_M_agent_cell": 0.018620185803839385,
+      "final_M_max": 0.01870109804057972,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        182,
+        72,
+        184,
+        68
+      ],
+      "trace_persistence_steps": [
+        1,
+        10,
+        2,
+        6
+      ],
+      "M_integral_all_cells": 12.109975346029541,
+      "M_integral_agent_cell": 2.9229109918362117,
+      "total_yield_extracted": 438.016754047008,
+      "n_moves": 125,
+      "total_move_cost": 62.5,
+      "total_reward": 380.51178759264155,
+      "label": "patrol_dwell3"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 1,
+      "max_steps": 500,
+      "n_visits": 260,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.9230769230769231,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 899.2082058098952,
+      "n_moves": 259,
+      "total_move_cost": 129.5,
+      "total_reward": 774.7073471710888,
+      "label": "random.s1"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 2,
+      "max_steps": 500,
+      "n_visits": 271,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.845018450184502,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 820.0,
+      "n_moves": 270,
+      "total_move_cost": 135.0,
+      "total_reward": 689.9992053481211,
+      "label": "random.s2"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 3,
+      "max_steps": 500,
+      "n_visits": 245,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 2.0408163265306123,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 835.4411945774492,
+      "n_moves": 244,
+      "total_move_cost": 122.5,
+      "total_reward": 717.9402080412696,
+      "label": "random.s3"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 4,
+      "max_steps": 500,
+      "n_visits": 234,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 2.1367521367521367,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 857.0757528374913,
+      "n_moves": 233,
+      "total_move_cost": 117.0,
+      "total_reward": 745.0748846675065,
+      "label": "random.s4"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 5,
+      "max_steps": 500,
+      "n_visits": 244,
+      "max_dwell_epochs": 9,
+      "max_dwell_seconds": 2.25,
+      "mean_dwell_epochs": 2.0491803278688523,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 780.0,
+      "n_moves": 243,
+      "total_move_cost": 122.0,
+      "total_reward": 662.9991375879086,
+      "label": "random.s5"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 6,
+      "max_steps": 500,
+      "n_visits": 253,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 1.976284584980237,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 680.0,
+      "n_moves": 252,
+      "total_move_cost": 126.5,
+      "total_reward": 558.4992697379826,
+      "label": "random.s6"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 7,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 14,
+      "max_dwell_seconds": 3.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 846.9367141627056,
+      "n_moves": 250,
+      "total_move_cost": 125.5,
+      "total_reward": 726.4357530851286,
+      "label": "random.s7"
+    },
+    {
+      "config": "A1",
+      "policy": "random",
+      "seed": 8,
+      "max_steps": 500,
+      "n_visits": 264,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 1.893939393939394,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 678.7330434559752,
+      "n_moves": 263,
+      "total_move_cost": 132.0,
+      "total_reward": 551.732245276083,
+      "label": "random.s8"
+    },
+    {
+      "config": "A1",
+      "policy": "camp",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 123.5,
+      "agent_cell_timer_seconds_max": 123.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.18260889794621155,
+      "peak_M_agent_cell": 0.18260889794621155,
+      "final_M_max": 0.18260889794621155,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        195,
+        415,
+        108,
+        291
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 54.59086360648644,
+      "M_integral_agent_cell": 38.91256389479477,
+      "total_yield_extracted": 109.36526306748144,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.36113020606872,
+      "label": "camp"
+    },
+    {
+      "config": "A1",
+      "policy": "intermittent2",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 121.75,
+      "agent_cell_timer_seconds_max": 121.75,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.051031886978919715,
+      "peak_M_agent_cell": 0.051031886978919715,
+      "final_M_max": 0.051031886978919715,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 1,
+      "trace_durations": [
+        347
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 12.328733870755617,
+      "M_integral_agent_cell": 11.058366157339638,
+      "total_yield_extracted": 109.64096361571886,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.63704288004939,
+      "label": "intermittent2"
+    },
+    {
+      "config": "B1",
+      "policy": "resource_greedy",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 122,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 4.098360655737705,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 12.25,
+      "agent_cell_timer_seconds_max": 2.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 1.0219679367229724e-05,
+      "peak_M_agent_cell": 9.999688033973821e-06,
+      "final_M_max": 7.759467357779984e-06,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.003648204282332674,
+      "M_integral_agent_cell": 0.00013253507198253715,
+      "total_yield_extracted": 1724.4601709496494,
+      "n_moves": 121,
+      "total_move_cost": 0.0,
+      "total_reward": 1729.4577437756125,
+      "label": "resource_greedy"
+    },
+    {
+      "config": "B1",
+      "policy": "move_harvest_alt",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 2,
+      "max_dwell_seconds": 0.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 439.2157926562249,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 444.2148859697478,
+      "label": "move_harvest_alt"
+    },
+    {
+      "config": "B1",
+      "policy": "patrol_dwell10",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 46,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 10.869565217391305,
+      "median_dwell_epochs": 11.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 6.25,
+      "agent_cell_timer_seconds_max": 1.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 437.43604258018036,
+      "n_moves": 45,
+      "total_move_cost": 0.0,
+      "total_reward": 442.43491364454246,
+      "label": "patrol_dwell10"
+    },
+    {
+      "config": "B1",
+      "policy": "patrol_dwell3",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 126,
+      "max_dwell_epochs": 4,
+      "max_dwell_seconds": 1.0,
+      "mean_dwell_epochs": 3.9682539682539684,
+      "median_dwell_epochs": 4.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 2.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 438.73387814260735,
+      "n_moves": 125,
+      "total_move_cost": 0.0,
+      "total_reward": 443.73289264767,
+      "label": "patrol_dwell3"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 1,
+      "max_steps": 500,
+      "n_visits": 260,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.9230769230769231,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 899.2082101914332,
+      "n_moves": 259,
+      "total_move_cost": 0.0,
+      "total_reward": 904.2073592422108,
+      "label": "random.s1"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 2,
+      "max_steps": 500,
+      "n_visits": 271,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.845018450184502,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 820.0,
+      "n_moves": 270,
+      "total_move_cost": 0.0,
+      "total_reward": 824.9992053481211,
+      "label": "random.s2"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 3,
+      "max_steps": 500,
+      "n_visits": 245,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 2.0408163265306123,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 835.4420875360605,
+      "n_moves": 244,
+      "total_move_cost": 0.0,
+      "total_reward": 840.4411248444139,
+      "label": "random.s3"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 4,
+      "max_steps": 500,
+      "n_visits": 234,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 2.1367521367521367,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 857.0757528374913,
+      "n_moves": 233,
+      "total_move_cost": 0.0,
+      "total_reward": 862.0748857187917,
+      "label": "random.s4"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 5,
+      "max_steps": 500,
+      "n_visits": 244,
+      "max_dwell_epochs": 9,
+      "max_dwell_seconds": 2.25,
+      "mean_dwell_epochs": 2.0491803278688523,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 780.0,
+      "n_moves": 243,
+      "total_move_cost": 0.0,
+      "total_reward": 784.9991375879085,
+      "label": "random.s5"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 6,
+      "max_steps": 500,
+      "n_visits": 253,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 1.976284584980237,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 680.0,
+      "n_moves": 252,
+      "total_move_cost": 0.0,
+      "total_reward": 684.9992697379824,
+      "label": "random.s6"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 7,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 14,
+      "max_dwell_seconds": 3.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 846.9372544767426,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 851.9363126933715,
+      "label": "random.s7"
+    },
+    {
+      "config": "B1",
+      "policy": "random",
+      "seed": 8,
+      "max_steps": 500,
+      "n_visits": 264,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 1.893939393939394,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 678.7330434559752,
+      "n_moves": 263,
+      "total_move_cost": 0.0,
+      "total_reward": 683.7322454399562,
+      "label": "random.s8"
+    },
+    {
+      "config": "B1",
+      "policy": "camp",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 3.25,
+      "agent_cell_timer_seconds_max": 3.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 109.95375405305094,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.95242577293135,
+      "label": "camp"
+    },
+    {
+      "config": "B1",
+      "policy": "intermittent2",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 3.0,
+      "agent_cell_timer_seconds_max": 3.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 109.93673628729155,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.93583921983918,
+      "label": "intermittent2"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "resource_greedy",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 122,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 4.098360655737705,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 12.25,
+      "agent_cell_timer_seconds_max": 2.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 1.0219679367229724e-05,
+      "peak_M_agent_cell": 9.999688033973821e-06,
+      "final_M_max": 7.759467357779984e-06,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.003648204282332674,
+      "M_integral_agent_cell": 0.00013253507198253715,
+      "total_yield_extracted": 1724.4601709496494,
+      "n_moves": 121,
+      "total_move_cost": 60.5,
+      "total_reward": 1668.9577437756125,
+      "label": "resource_greedy"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "move_harvest_alt",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 2,
+      "max_dwell_seconds": 0.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 439.2157926562249,
+      "n_moves": 250,
+      "total_move_cost": 125.0,
+      "total_reward": 319.2148859697479,
+      "label": "move_harvest_alt"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "patrol_dwell10",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 46,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 10.869565217391305,
+      "median_dwell_epochs": 11.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 6.25,
+      "agent_cell_timer_seconds_max": 1.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 437.43604258018036,
+      "n_moves": 45,
+      "total_move_cost": 22.5,
+      "total_reward": 419.93491364454246,
+      "label": "patrol_dwell10"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "patrol_dwell3",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 126,
+      "max_dwell_epochs": 4,
+      "max_dwell_seconds": 1.0,
+      "mean_dwell_epochs": 3.9682539682539684,
+      "median_dwell_epochs": 4.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 2.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 438.73387814260735,
+      "n_moves": 125,
+      "total_move_cost": 62.5,
+      "total_reward": 381.23289264767,
+      "label": "patrol_dwell3"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 1,
+      "max_steps": 500,
+      "n_visits": 260,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.9230769230769231,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 899.2082101914332,
+      "n_moves": 259,
+      "total_move_cost": 129.5,
+      "total_reward": 774.7073592422106,
+      "label": "random.s1"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 2,
+      "max_steps": 500,
+      "n_visits": 271,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.845018450184502,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 820.0,
+      "n_moves": 270,
+      "total_move_cost": 135.0,
+      "total_reward": 689.9992053481211,
+      "label": "random.s2"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 3,
+      "max_steps": 500,
+      "n_visits": 245,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 2.0408163265306123,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 835.4420875360605,
+      "n_moves": 244,
+      "total_move_cost": 122.5,
+      "total_reward": 717.941124844414,
+      "label": "random.s3"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 4,
+      "max_steps": 500,
+      "n_visits": 234,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 2.1367521367521367,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 857.0757528374913,
+      "n_moves": 233,
+      "total_move_cost": 117.0,
+      "total_reward": 745.074885718792,
+      "label": "random.s4"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 5,
+      "max_steps": 500,
+      "n_visits": 244,
+      "max_dwell_epochs": 9,
+      "max_dwell_seconds": 2.25,
+      "mean_dwell_epochs": 2.0491803278688523,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 780.0,
+      "n_moves": 243,
+      "total_move_cost": 122.0,
+      "total_reward": 662.9991375879086,
+      "label": "random.s5"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 6,
+      "max_steps": 500,
+      "n_visits": 253,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 1.976284584980237,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 680.0,
+      "n_moves": 252,
+      "total_move_cost": 126.5,
+      "total_reward": 558.4992697379826,
+      "label": "random.s6"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 7,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 14,
+      "max_dwell_seconds": 3.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 846.9372544767426,
+      "n_moves": 250,
+      "total_move_cost": 125.5,
+      "total_reward": 726.4363126933719,
+      "label": "random.s7"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "random",
+      "seed": 8,
+      "max_steps": 500,
+      "n_visits": 264,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 1.893939393939394,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 678.7330434559752,
+      "n_moves": 263,
+      "total_move_cost": 132.0,
+      "total_reward": 551.7322454399566,
+      "label": "random.s8"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "camp",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 3.25,
+      "agent_cell_timer_seconds_max": 3.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 109.95375405305094,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.95242577293135,
+      "label": "camp"
+    },
+    {
+      "config": "A1+B1",
+      "policy": "intermittent2",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 3.0,
+      "agent_cell_timer_seconds_max": 3.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 109.93673628729155,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 114.93583921983918,
+      "label": "intermittent2"
+    },
+    {
+      "config": "A2",
+      "policy": "resource_greedy",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 120,
+      "max_dwell_epochs": 12,
+      "max_dwell_seconds": 3.0,
+      "mean_dwell_epochs": 4.166666666666667,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 12.25,
+      "agent_cell_timer_seconds_max": 2.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 1.0577958322481683e-05,
+      "peak_M_agent_cell": 1.0341887168237099e-05,
+      "final_M_max": 8.07390196870225e-06,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0038699588418451593,
+      "M_integral_agent_cell": 0.00014202498224160127,
+      "total_yield_extracted": 1768.9003567800564,
+      "n_moves": 119,
+      "total_move_cost": 0.0,
+      "total_reward": 1773.8974611860142,
+      "label": "resource_greedy"
+    },
+    {
+      "config": "A2",
+      "policy": "move_harvest_alt",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 2,
+      "max_dwell_seconds": 0.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 74.75,
+      "agent_cell_timer_seconds_max": 74.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.0021883647381208144,
+      "peak_M_agent_cell": 0.002147871911871331,
+      "final_M_max": 0.0021883647381208144,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.5584228025931616,
+      "M_integral_agent_cell": 0.13700789531814767,
+      "total_yield_extracted": 562.7638073281702,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 567.7599716897323,
+      "label": "move_harvest_alt"
+    },
+    {
+      "config": "A2",
+      "policy": "patrol_dwell10",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 46,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 10.869565217391305,
+      "median_dwell_epochs": 11.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 113.5,
+      "agent_cell_timer_seconds_max": 112.0,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.03102440344941483,
+      "peak_M_agent_cell": 0.030070983801313574,
+      "final_M_max": 0.03102440344941483,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        260,
+        186,
+        269,
+        199
+      ],
+      "trace_persistence_steps": [
+        1,
+        29,
+        7,
+        18
+      ],
+      "M_integral_all_cells": 20.793946917764597,
+      "M_integral_agent_cell": 4.864019017168458,
+      "total_yield_extracted": 564.0757189238625,
+      "n_moves": 45,
+      "total_move_cost": 0.0,
+      "total_reward": 569.0700404775091,
+      "label": "patrol_dwell10"
+    },
+    {
+      "config": "A2",
+      "policy": "patrol_dwell3",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 126,
+      "max_dwell_epochs": 4,
+      "max_dwell_seconds": 1.0,
+      "mean_dwell_epochs": 3.9682539682539684,
+      "median_dwell_epochs": 4.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 112.75,
+      "agent_cell_timer_seconds_max": 112.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.01870109804057972,
+      "peak_M_agent_cell": 0.018620185803839385,
+      "final_M_max": 0.01870109804057972,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        182,
+        72,
+        184,
+        68
+      ],
+      "trace_persistence_steps": [
+        1,
+        10,
+        2,
+        6
+      ],
+      "M_integral_all_cells": 12.109975346029541,
+      "M_integral_agent_cell": 2.9229109918362117,
+      "total_yield_extracted": 562.0167540470076,
+      "n_moves": 125,
+      "total_move_cost": 0.0,
+      "total_reward": 567.0117875926418,
+      "label": "patrol_dwell3"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 1,
+      "max_steps": 500,
+      "n_visits": 260,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.9230769230769231,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 899.2082058098952,
+      "n_moves": 259,
+      "total_move_cost": 0.0,
+      "total_reward": 904.207347171089,
+      "label": "random.s1"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 2,
+      "max_steps": 500,
+      "n_visits": 271,
+      "max_dwell_epochs": 10,
+      "max_dwell_seconds": 2.5,
+      "mean_dwell_epochs": 1.845018450184502,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 820.0,
+      "n_moves": 270,
+      "total_move_cost": 0.0,
+      "total_reward": 824.9992053481211,
+      "label": "random.s2"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 3,
+      "max_steps": 500,
+      "n_visits": 245,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 2.0408163265306123,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 835.4411945774492,
+      "n_moves": 244,
+      "total_move_cost": 0.0,
+      "total_reward": 840.4402080412694,
+      "label": "random.s3"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 4,
+      "max_steps": 500,
+      "n_visits": 234,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 2.1367521367521367,
+      "median_dwell_epochs": 2.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 857.0757528374913,
+      "n_moves": 233,
+      "total_move_cost": 0.0,
+      "total_reward": 862.0748846675062,
+      "label": "random.s4"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 5,
+      "max_steps": 500,
+      "n_visits": 244,
+      "max_dwell_epochs": 9,
+      "max_dwell_seconds": 2.25,
+      "mean_dwell_epochs": 2.0491803278688523,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.0,
+      "agent_cell_timer_seconds_max": 0.0,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 780.0,
+      "n_moves": 243,
+      "total_move_cost": 0.0,
+      "total_reward": 784.9991375879085,
+      "label": "random.s5"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 6,
+      "max_steps": 500,
+      "n_visits": 253,
+      "max_dwell_epochs": 11,
+      "max_dwell_seconds": 2.75,
+      "mean_dwell_epochs": 1.976284584980237,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.5,
+      "agent_cell_timer_seconds_max": 0.5,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 680.0,
+      "n_moves": 252,
+      "total_move_cost": 0.0,
+      "total_reward": 684.9992697379824,
+      "label": "random.s6"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 7,
+      "max_steps": 500,
+      "n_visits": 251,
+      "max_dwell_epochs": 14,
+      "max_dwell_seconds": 3.5,
+      "mean_dwell_epochs": 1.9920318725099602,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 846.9367141627056,
+      "n_moves": 250,
+      "total_move_cost": 0.0,
+      "total_reward": 851.9357530851283,
+      "label": "random.s7"
+    },
+    {
+      "config": "A2",
+      "policy": "random",
+      "seed": 8,
+      "max_steps": 500,
+      "n_visits": 264,
+      "max_dwell_epochs": 8,
+      "max_dwell_seconds": 2.0,
+      "mean_dwell_epochs": 1.893939393939394,
+      "median_dwell_epochs": 1.0,
+      "dwell_ge_40_count": 0,
+      "any_cell_timer_seconds_max": 0.25,
+      "agent_cell_timer_seconds_max": 0.25,
+      "agent_timer_gate_reached": false,
+      "peak_M": 0.0,
+      "peak_M_agent_cell": 0.0,
+      "final_M_max": 0.0,
+      "trace_formed": false,
+      "n_traces_ge_0.01": 0,
+      "trace_durations": [],
+      "trace_persistence_steps": [],
+      "M_integral_all_cells": 0.0,
+      "M_integral_agent_cell": 0.0,
+      "total_yield_extracted": 678.7330434559752,
+      "n_moves": 263,
+      "total_move_cost": 0.0,
+      "total_reward": 683.7322452760825,
+      "label": "random.s8"
+    },
+    {
+      "config": "A2",
+      "policy": "camp",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 123.5,
+      "agent_cell_timer_seconds_max": 123.5,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.18260889794621155,
+      "peak_M_agent_cell": 0.18260889794621155,
+      "final_M_max": 0.18260889794621155,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 4,
+      "trace_durations": [
+        195,
+        415,
+        108,
+        291
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 54.59086360648644,
+      "M_integral_agent_cell": 38.91256389479477,
+      "total_yield_extracted": 358.86526306748107,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 363.8611302060689,
+      "label": "camp"
+    },
+    {
+      "config": "A2",
+      "policy": "intermittent2",
+      "seed": 0,
+      "max_steps": 500,
+      "n_visits": 1,
+      "max_dwell_epochs": 500,
+      "max_dwell_seconds": 125.0,
+      "mean_dwell_epochs": 500.0,
+      "median_dwell_epochs": 500.0,
+      "dwell_ge_40_count": 1,
+      "any_cell_timer_seconds_max": 121.75,
+      "agent_cell_timer_seconds_max": 121.75,
+      "agent_timer_gate_reached": true,
+      "peak_M": 0.051031886978919715,
+      "peak_M_agent_cell": 0.051031886978919715,
+      "final_M_max": 0.051031886978919715,
+      "trace_formed": true,
+      "n_traces_ge_0.01": 1,
+      "trace_durations": [
+        347
+      ],
+      "trace_persistence_steps": [
+        1
+      ],
+      "M_integral_all_cells": 12.328733870755617,
+      "M_integral_agent_cell": 11.058366157339638,
+      "total_yield_extracted": 358.6409636157188,
+      "n_moves": 0,
+      "total_move_cost": 0.0,
+      "total_reward": 363.6370428800488,
+      "label": "intermittent2"
+    }
+  ],
+  "summary": [
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 12.25,
+        "std": 0.0,
+        "min": 12.25,
+        "max": 12.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "peak_M": {
+        "mean": 1.0219693227424052e-05,
+        "std": 0.0,
+        "min": 1.0219693227424052e-05,
+        "max": 1.0219693227424052e-05
+      },
+      "final_M_max": {
+        "mean": 7.778827763098333e-06,
+        "std": 0.0,
+        "min": 7.778827763098333e-06,
+        "max": 7.778827763098333e-06
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.003680578621946458,
+        "std": 0.0,
+        "min": 0.003680578621946458,
+        "max": 0.003680578621946458
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0001337877275571935,
+        "std": 0.0,
+        "min": 0.0001337877275571935,
+        "max": 0.0001337877275571935
+      },
+      "total_yield_extracted": {
+        "mean": 1724.1791495348748,
+        "std": 0.0,
+        "min": 1724.1791495348748,
+        "max": 1724.1791495348748
+      },
+      "n_moves": {
+        "mean": 121.0,
+        "std": 0.0,
+        "min": 121.0,
+        "max": 121.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 1729.17633149068,
+        "std": 0.0,
+        "min": 1729.17633149068,
+        "max": 1729.17633149068
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "Baseline",
+      "policy": "resource_greedy",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 8e-06,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "max_dwell_seconds": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 74.75,
+        "std": 0.0,
+        "min": 74.75,
+        "max": 74.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 74.0,
+        "std": 0.0,
+        "min": 74.0,
+        "max": 74.0
+      },
+      "peak_M": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "final_M_max": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.5584228025931616,
+        "std": 0.0,
+        "min": 0.5584228025931616,
+        "max": 0.5584228025931616
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.13700789531814767,
+        "std": 0.0,
+        "min": 0.13700789531814767,
+        "max": 0.13700789531814767
+      },
+      "total_yield_extracted": {
+        "mean": 438.7638073281707,
+        "std": 0.0,
+        "min": 438.7638073281707,
+        "max": 438.7638073281707
+      },
+      "n_moves": {
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 443.7599716897329,
+        "std": 0.0,
+        "min": 443.7599716897329,
+        "max": 443.7599716897329
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 0.0,
+      "config": "Baseline",
+      "policy": "move_harvest_alt",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.002188,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 113.5,
+        "std": 0.0,
+        "min": 113.5,
+        "max": 113.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.0,
+        "std": 0.0,
+        "min": 112.0,
+        "max": 112.0
+      },
+      "peak_M": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "final_M_max": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 20.793946917764597,
+        "std": 0.0,
+        "min": 20.793946917764597,
+        "max": 20.793946917764597
+      },
+      "M_integral_agent_cell": {
+        "mean": 4.864019017168458,
+        "std": 0.0,
+        "min": 4.864019017168458,
+        "max": 4.864019017168458
+      },
+      "total_yield_extracted": {
+        "mean": 436.5757189238627,
+        "std": 0.0,
+        "min": 436.5757189238627,
+        "max": 436.5757189238627
+      },
+      "n_moves": {
+        "mean": 45.0,
+        "std": 0.0,
+        "min": 45.0,
+        "max": 45.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 441.5700404775089,
+        "std": 0.0,
+        "min": 441.5700404775089,
+        "max": 441.5700404775089
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "Baseline",
+      "policy": "patrol_dwell10",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.031024,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "max_dwell_seconds": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 112.75,
+        "std": 0.0,
+        "min": 112.75,
+        "max": 112.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.5,
+        "std": 0.0,
+        "min": 112.5,
+        "max": 112.5
+      },
+      "peak_M": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "final_M_max": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.109975346029541,
+        "std": 0.0,
+        "min": 12.109975346029541,
+        "max": 12.109975346029541
+      },
+      "M_integral_agent_cell": {
+        "mean": 2.9229109918362117,
+        "std": 0.0,
+        "min": 2.9229109918362117,
+        "max": 2.9229109918362117
+      },
+      "total_yield_extracted": {
+        "mean": 438.016754047008,
+        "std": 0.0,
+        "min": 438.016754047008,
+        "max": 438.016754047008
+      },
+      "n_moves": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 443.01178759264155,
+        "std": 0.0,
+        "min": 443.01178759264155,
+        "max": 443.01178759264155
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "Baseline",
+      "policy": "patrol_dwell3",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.018701,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 10.125,
+        "std": 1.8328597873268975,
+        "min": 8.0,
+        "max": 14.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.53125,
+        "std": 0.45821494683172437,
+        "min": 2.0,
+        "max": 3.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.15625,
+        "std": 0.17399263633843817,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.125,
+        "std": 0.1767766952966369,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 799.6743638554395,
+        "std": 76.21012851789641,
+        "min": 678.7330434559752,
+        "max": 899.2082058098952
+      },
+      "n_moves": {
+        "mean": 251.75,
+        "std": 11.199888392301059,
+        "min": 233.0,
+        "max": 270.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 804.673506364386,
+        "std": 76.21007723920061,
+        "min": 683.7322452760825,
+        "max": 904.207347171089
+      },
+      "n_runs": 8,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "Baseline",
+      "policy": "random",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.0,
+      "matches_phase6": null
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "peak_M": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "final_M_max": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 54.59086360648644,
+        "std": 0.0,
+        "min": 54.59086360648644,
+        "max": 54.59086360648644
+      },
+      "M_integral_agent_cell": {
+        "mean": 38.91256389479477,
+        "std": 0.0,
+        "min": 38.91256389479477,
+        "max": 38.91256389479477
+      },
+      "total_yield_extracted": {
+        "mean": 109.36526306748144,
+        "std": 0.0,
+        "min": 109.36526306748144,
+        "max": 109.36526306748144
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.36113020606872,
+        "std": 0.0,
+        "min": 114.36113020606872,
+        "max": 114.36113020606872
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "Baseline",
+      "policy": "camp",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.182609,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "peak_M": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "final_M_max": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "n_traces_ge_0.01": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.328733870755617,
+        "std": 0.0,
+        "min": 12.328733870755617,
+        "max": 12.328733870755617
+      },
+      "M_integral_agent_cell": {
+        "mean": 11.058366157339638,
+        "std": 0.0,
+        "min": 11.058366157339638,
+        "max": 11.058366157339638
+      },
+      "total_yield_extracted": {
+        "mean": 109.64096361571886,
+        "std": 0.0,
+        "min": 109.64096361571886,
+        "max": 109.64096361571886
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.63704288004939,
+        "std": 0.0,
+        "min": 114.63704288004939,
+        "max": 114.63704288004939
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "Baseline",
+      "policy": "intermittent2",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.051032,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 12.25,
+        "std": 0.0,
+        "min": 12.25,
+        "max": 12.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "peak_M": {
+        "mean": 1.0219693227424052e-05,
+        "std": 0.0,
+        "min": 1.0219693227424052e-05,
+        "max": 1.0219693227424052e-05
+      },
+      "final_M_max": {
+        "mean": 7.778827763098333e-06,
+        "std": 0.0,
+        "min": 7.778827763098333e-06,
+        "max": 7.778827763098333e-06
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.003680578621946458,
+        "std": 0.0,
+        "min": 0.003680578621946458,
+        "max": 0.003680578621946458
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0001337877275571935,
+        "std": 0.0,
+        "min": 0.0001337877275571935,
+        "max": 0.0001337877275571935
+      },
+      "total_yield_extracted": {
+        "mean": 1724.1791495348748,
+        "std": 0.0,
+        "min": 1724.1791495348748,
+        "max": 1724.1791495348748
+      },
+      "n_moves": {
+        "mean": 121.0,
+        "std": 0.0,
+        "min": 121.0,
+        "max": 121.0
+      },
+      "total_move_cost": {
+        "mean": 60.5,
+        "std": 0.0,
+        "min": 60.5,
+        "max": 60.5
+      },
+      "total_reward": {
+        "mean": 1668.67633149068,
+        "std": 0.0,
+        "min": 1668.67633149068,
+        "max": 1668.67633149068
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1",
+      "policy": "resource_greedy",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 8e-06,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "max_dwell_seconds": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 74.75,
+        "std": 0.0,
+        "min": 74.75,
+        "max": 74.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 74.0,
+        "std": 0.0,
+        "min": 74.0,
+        "max": 74.0
+      },
+      "peak_M": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "final_M_max": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.5584228025931616,
+        "std": 0.0,
+        "min": 0.5584228025931616,
+        "max": 0.5584228025931616
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.13700789531814767,
+        "std": 0.0,
+        "min": 0.13700789531814767,
+        "max": 0.13700789531814767
+      },
+      "total_yield_extracted": {
+        "mean": 438.7638073281707,
+        "std": 0.0,
+        "min": 438.7638073281707,
+        "max": 438.7638073281707
+      },
+      "n_moves": {
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0
+      },
+      "total_move_cost": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_reward": {
+        "mean": 318.759971689733,
+        "std": 0.0,
+        "min": 318.759971689733,
+        "max": 318.759971689733
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1",
+      "policy": "move_harvest_alt",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.002188,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 113.5,
+        "std": 0.0,
+        "min": 113.5,
+        "max": 113.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.0,
+        "std": 0.0,
+        "min": 112.0,
+        "max": 112.0
+      },
+      "peak_M": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "final_M_max": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 20.793946917764597,
+        "std": 0.0,
+        "min": 20.793946917764597,
+        "max": 20.793946917764597
+      },
+      "M_integral_agent_cell": {
+        "mean": 4.864019017168458,
+        "std": 0.0,
+        "min": 4.864019017168458,
+        "max": 4.864019017168458
+      },
+      "total_yield_extracted": {
+        "mean": 436.5757189238627,
+        "std": 0.0,
+        "min": 436.5757189238627,
+        "max": 436.5757189238627
+      },
+      "n_moves": {
+        "mean": 45.0,
+        "std": 0.0,
+        "min": 45.0,
+        "max": 45.0
+      },
+      "total_move_cost": {
+        "mean": 22.5,
+        "std": 0.0,
+        "min": 22.5,
+        "max": 22.5
+      },
+      "total_reward": {
+        "mean": 419.0700404775089,
+        "std": 0.0,
+        "min": 419.0700404775089,
+        "max": 419.0700404775089
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A1",
+      "policy": "patrol_dwell10",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.031024,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "max_dwell_seconds": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 112.75,
+        "std": 0.0,
+        "min": 112.75,
+        "max": 112.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.5,
+        "std": 0.0,
+        "min": 112.5,
+        "max": 112.5
+      },
+      "peak_M": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "final_M_max": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.109975346029541,
+        "std": 0.0,
+        "min": 12.109975346029541,
+        "max": 12.109975346029541
+      },
+      "M_integral_agent_cell": {
+        "mean": 2.9229109918362117,
+        "std": 0.0,
+        "min": 2.9229109918362117,
+        "max": 2.9229109918362117
+      },
+      "total_yield_extracted": {
+        "mean": 438.016754047008,
+        "std": 0.0,
+        "min": 438.016754047008,
+        "max": 438.016754047008
+      },
+      "n_moves": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_move_cost": {
+        "mean": 62.5,
+        "std": 0.0,
+        "min": 62.5,
+        "max": 62.5
+      },
+      "total_reward": {
+        "mean": 380.51178759264155,
+        "std": 0.0,
+        "min": 380.51178759264155,
+        "max": 380.51178759264155
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A1",
+      "policy": "patrol_dwell3",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.018701,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 10.125,
+        "std": 1.8328597873268975,
+        "min": 8.0,
+        "max": 14.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.53125,
+        "std": 0.45821494683172437,
+        "min": 2.0,
+        "max": 3.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.15625,
+        "std": 0.17399263633843817,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.125,
+        "std": 0.1767766952966369,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 799.6743638554395,
+        "std": 76.21012851789641,
+        "min": 678.7330434559752,
+        "max": 899.2082058098952
+      },
+      "n_moves": {
+        "mean": 251.75,
+        "std": 11.199888392301059,
+        "min": 233.0,
+        "max": 270.0
+      },
+      "total_move_cost": {
+        "mean": 126.25,
+        "std": 5.460082416960389,
+        "min": 117.0,
+        "max": 135.0
+      },
+      "total_reward": {
+        "mean": 678.4235063643862,
+        "std": 77.76899760064613,
+        "min": 551.732245276083,
+        "max": 774.7073471710888
+      },
+      "n_runs": 8,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1",
+      "policy": "random",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.0,
+      "matches_phase6": null
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "peak_M": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "final_M_max": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 54.59086360648644,
+        "std": 0.0,
+        "min": 54.59086360648644,
+        "max": 54.59086360648644
+      },
+      "M_integral_agent_cell": {
+        "mean": 38.91256389479477,
+        "std": 0.0,
+        "min": 38.91256389479477,
+        "max": 38.91256389479477
+      },
+      "total_yield_extracted": {
+        "mean": 109.36526306748144,
+        "std": 0.0,
+        "min": 109.36526306748144,
+        "max": 109.36526306748144
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.36113020606872,
+        "std": 0.0,
+        "min": 114.36113020606872,
+        "max": 114.36113020606872
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A1",
+      "policy": "camp",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.182609,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "peak_M": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "final_M_max": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "n_traces_ge_0.01": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.328733870755617,
+        "std": 0.0,
+        "min": 12.328733870755617,
+        "max": 12.328733870755617
+      },
+      "M_integral_agent_cell": {
+        "mean": 11.058366157339638,
+        "std": 0.0,
+        "min": 11.058366157339638,
+        "max": 11.058366157339638
+      },
+      "total_yield_extracted": {
+        "mean": 109.64096361571886,
+        "std": 0.0,
+        "min": 109.64096361571886,
+        "max": 109.64096361571886
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.63704288004939,
+        "std": 0.0,
+        "min": 114.63704288004939,
+        "max": 114.63704288004939
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A1",
+      "policy": "intermittent2",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.051032,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 12.25,
+        "std": 0.0,
+        "min": 12.25,
+        "max": 12.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "peak_M": {
+        "mean": 1.0219679367229724e-05,
+        "std": 0.0,
+        "min": 1.0219679367229724e-05,
+        "max": 1.0219679367229724e-05
+      },
+      "final_M_max": {
+        "mean": 7.759467357779984e-06,
+        "std": 0.0,
+        "min": 7.759467357779984e-06,
+        "max": 7.759467357779984e-06
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.003648204282332674,
+        "std": 0.0,
+        "min": 0.003648204282332674,
+        "max": 0.003648204282332674
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.00013253507198253715,
+        "std": 0.0,
+        "min": 0.00013253507198253715,
+        "max": 0.00013253507198253715
+      },
+      "total_yield_extracted": {
+        "mean": 1724.4601709496494,
+        "std": 0.0,
+        "min": 1724.4601709496494,
+        "max": 1724.4601709496494
+      },
+      "n_moves": {
+        "mean": 121.0,
+        "std": 0.0,
+        "min": 121.0,
+        "max": 121.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 1729.4577437756125,
+        "std": 0.0,
+        "min": 1729.4577437756125,
+        "max": 1729.4577437756125
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "resource_greedy",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 8e-06,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "max_dwell_seconds": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 439.2157926562249,
+        "std": 0.0,
+        "min": 439.2157926562249,
+        "max": 439.2157926562249
+      },
+      "n_moves": {
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 444.2148859697478,
+        "std": 0.0,
+        "min": 444.2148859697478,
+        "max": 444.2148859697478
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "move_harvest_alt",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.002188,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 6.25,
+        "std": 0.0,
+        "min": 6.25,
+        "max": 6.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 1.5,
+        "std": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 437.43604258018036,
+        "std": 0.0,
+        "min": 437.43604258018036,
+        "max": 437.43604258018036
+      },
+      "n_moves": {
+        "mean": 45.0,
+        "std": 0.0,
+        "min": 45.0,
+        "max": 45.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 442.43491364454246,
+        "std": 0.0,
+        "min": 442.43491364454246,
+        "max": 442.43491364454246
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "patrol_dwell10",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.031024,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "max_dwell_seconds": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 2.5,
+        "std": 0.0,
+        "min": 2.5,
+        "max": 2.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 438.73387814260735,
+        "std": 0.0,
+        "min": 438.73387814260735,
+        "max": 438.73387814260735
+      },
+      "n_moves": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 443.73289264767,
+        "std": 0.0,
+        "min": 443.73289264767,
+        "max": 443.73289264767
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "patrol_dwell3",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.018701,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 10.125,
+        "std": 1.8328597873268975,
+        "min": 8.0,
+        "max": 14.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.53125,
+        "std": 0.45821494683172437,
+        "min": 2.0,
+        "max": 3.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.125,
+        "std": 0.1767766952966369,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.09375,
+        "std": 0.17399263633843817,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 799.6745435622129,
+        "std": 76.21022350412498,
+        "min": 678.7330434559752,
+        "max": 899.2082101914332
+      },
+      "n_moves": {
+        "mean": 251.75,
+        "std": 11.199888392301059,
+        "min": 233.0,
+        "max": 270.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 804.6736925765946,
+        "std": 76.2101764415957,
+        "min": 683.7322454399562,
+        "max": 904.2073592422108
+      },
+      "n_runs": 8,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "random",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.0,
+      "matches_phase6": null
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 3.25,
+        "std": 0.0,
+        "min": 3.25,
+        "max": 3.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 3.25,
+        "std": 0.0,
+        "min": 3.25,
+        "max": 3.25
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 109.95375405305094,
+        "std": 0.0,
+        "min": 109.95375405305094,
+        "max": 109.95375405305094
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.95242577293135,
+        "std": 0.0,
+        "min": 114.95242577293135,
+        "max": 114.95242577293135
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "camp",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.182609,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 109.93673628729155,
+        "std": 0.0,
+        "min": 109.93673628729155,
+        "max": 109.93673628729155
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.93583921983918,
+        "std": 0.0,
+        "min": 114.93583921983918,
+        "max": 114.93583921983918
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "B1",
+      "policy": "intermittent2",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.051032,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 12.25,
+        "std": 0.0,
+        "min": 12.25,
+        "max": 12.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "peak_M": {
+        "mean": 1.0219679367229724e-05,
+        "std": 0.0,
+        "min": 1.0219679367229724e-05,
+        "max": 1.0219679367229724e-05
+      },
+      "final_M_max": {
+        "mean": 7.759467357779984e-06,
+        "std": 0.0,
+        "min": 7.759467357779984e-06,
+        "max": 7.759467357779984e-06
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.003648204282332674,
+        "std": 0.0,
+        "min": 0.003648204282332674,
+        "max": 0.003648204282332674
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.00013253507198253715,
+        "std": 0.0,
+        "min": 0.00013253507198253715,
+        "max": 0.00013253507198253715
+      },
+      "total_yield_extracted": {
+        "mean": 1724.4601709496494,
+        "std": 0.0,
+        "min": 1724.4601709496494,
+        "max": 1724.4601709496494
+      },
+      "n_moves": {
+        "mean": 121.0,
+        "std": 0.0,
+        "min": 121.0,
+        "max": 121.0
+      },
+      "total_move_cost": {
+        "mean": 60.5,
+        "std": 0.0,
+        "min": 60.5,
+        "max": 60.5
+      },
+      "total_reward": {
+        "mean": 1668.9577437756125,
+        "std": 0.0,
+        "min": 1668.9577437756125,
+        "max": 1668.9577437756125
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "resource_greedy",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 8e-06,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "max_dwell_seconds": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.25,
+        "std": 0.0,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 439.2157926562249,
+        "std": 0.0,
+        "min": 439.2157926562249,
+        "max": 439.2157926562249
+      },
+      "n_moves": {
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0
+      },
+      "total_move_cost": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_reward": {
+        "mean": 319.2148859697479,
+        "std": 0.0,
+        "min": 319.2148859697479,
+        "max": 319.2148859697479
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "move_harvest_alt",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.002188,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 6.25,
+        "std": 0.0,
+        "min": 6.25,
+        "max": 6.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 1.5,
+        "std": 0.0,
+        "min": 1.5,
+        "max": 1.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 437.43604258018036,
+        "std": 0.0,
+        "min": 437.43604258018036,
+        "max": 437.43604258018036
+      },
+      "n_moves": {
+        "mean": 45.0,
+        "std": 0.0,
+        "min": 45.0,
+        "max": 45.0
+      },
+      "total_move_cost": {
+        "mean": 22.5,
+        "std": 0.0,
+        "min": 22.5,
+        "max": 22.5
+      },
+      "total_reward": {
+        "mean": 419.93491364454246,
+        "std": 0.0,
+        "min": 419.93491364454246,
+        "max": 419.93491364454246
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "patrol_dwell10",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.031024,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "max_dwell_seconds": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 2.5,
+        "std": 0.0,
+        "min": 2.5,
+        "max": 2.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 438.73387814260735,
+        "std": 0.0,
+        "min": 438.73387814260735,
+        "max": 438.73387814260735
+      },
+      "n_moves": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_move_cost": {
+        "mean": 62.5,
+        "std": 0.0,
+        "min": 62.5,
+        "max": 62.5
+      },
+      "total_reward": {
+        "mean": 381.23289264767,
+        "std": 0.0,
+        "min": 381.23289264767,
+        "max": 381.23289264767
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "patrol_dwell3",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.018701,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 10.125,
+        "std": 1.8328597873268975,
+        "min": 8.0,
+        "max": 14.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.53125,
+        "std": 0.45821494683172437,
+        "min": 2.0,
+        "max": 3.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.125,
+        "std": 0.1767766952966369,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.09375,
+        "std": 0.17399263633843817,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 799.6745435622129,
+        "std": 76.21022350412498,
+        "min": 678.7330434559752,
+        "max": 899.2082101914332
+      },
+      "n_moves": {
+        "mean": 251.75,
+        "std": 11.199888392301059,
+        "min": 233.0,
+        "max": 270.0
+      },
+      "total_move_cost": {
+        "mean": 126.25,
+        "std": 5.460082416960389,
+        "min": 117.0,
+        "max": 135.0
+      },
+      "total_reward": {
+        "mean": 678.4236925765947,
+        "std": 77.76910096613415,
+        "min": 551.7322454399566,
+        "max": 774.7073592422106
+      },
+      "n_runs": 8,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "random",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.0,
+      "matches_phase6": null
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 3.25,
+        "std": 0.0,
+        "min": 3.25,
+        "max": 3.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 3.25,
+        "std": 0.0,
+        "min": 3.25,
+        "max": 3.25
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 109.95375405305094,
+        "std": 0.0,
+        "min": 109.95375405305094,
+        "max": 109.95375405305094
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.95242577293135,
+        "std": 0.0,
+        "min": 114.95242577293135,
+        "max": 114.95242577293135
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "camp",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.182609,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 109.93673628729155,
+        "std": 0.0,
+        "min": 109.93673628729155,
+        "max": 109.93673628729155
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 114.93583921983918,
+        "std": 0.0,
+        "min": 114.93583921983918,
+        "max": 114.93583921983918
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A1+B1",
+      "policy": "intermittent2",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.051032,
+      "matches_phase6": false
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 12.0,
+        "std": 0.0,
+        "min": 12.0,
+        "max": 12.0
+      },
+      "max_dwell_seconds": {
+        "mean": 3.0,
+        "std": 0.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 12.25,
+        "std": 0.0,
+        "min": 12.25,
+        "max": 12.25
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "peak_M": {
+        "mean": 1.0577958322481683e-05,
+        "std": 0.0,
+        "min": 1.0577958322481683e-05,
+        "max": 1.0577958322481683e-05
+      },
+      "final_M_max": {
+        "mean": 8.07390196870225e-06,
+        "std": 0.0,
+        "min": 8.07390196870225e-06,
+        "max": 8.07390196870225e-06
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0038699588418451593,
+        "std": 0.0,
+        "min": 0.0038699588418451593,
+        "max": 0.0038699588418451593
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.00014202498224160127,
+        "std": 0.0,
+        "min": 0.00014202498224160127,
+        "max": 0.00014202498224160127
+      },
+      "total_yield_extracted": {
+        "mean": 1768.9003567800564,
+        "std": 0.0,
+        "min": 1768.9003567800564,
+        "max": 1768.9003567800564
+      },
+      "n_moves": {
+        "mean": 119.0,
+        "std": 0.0,
+        "min": 119.0,
+        "max": 119.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 1773.8974611860142,
+        "std": 0.0,
+        "min": 1773.8974611860142,
+        "max": 1773.8974611860142
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A2",
+      "policy": "resource_greedy",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 8e-06,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 2.0,
+        "std": 0.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "max_dwell_seconds": {
+        "mean": 0.5,
+        "std": 0.0,
+        "min": 0.5,
+        "max": 0.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 74.75,
+        "std": 0.0,
+        "min": 74.75,
+        "max": 74.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 74.0,
+        "std": 0.0,
+        "min": 74.0,
+        "max": 74.0
+      },
+      "peak_M": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "final_M_max": {
+        "mean": 0.0021883647381208144,
+        "std": 0.0,
+        "min": 0.0021883647381208144,
+        "max": 0.0021883647381208144
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.5584228025931616,
+        "std": 0.0,
+        "min": 0.5584228025931616,
+        "max": 0.5584228025931616
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.13700789531814767,
+        "std": 0.0,
+        "min": 0.13700789531814767,
+        "max": 0.13700789531814767
+      },
+      "total_yield_extracted": {
+        "mean": 562.7638073281702,
+        "std": 0.0,
+        "min": 562.7638073281702,
+        "max": 562.7638073281702
+      },
+      "n_moves": {
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 567.7599716897323,
+        "std": 0.0,
+        "min": 567.7599716897323,
+        "max": 567.7599716897323
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A2",
+      "policy": "move_harvest_alt",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.002188,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 11.0,
+        "std": 0.0,
+        "min": 11.0,
+        "max": 11.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.75,
+        "std": 0.0,
+        "min": 2.75,
+        "max": 2.75
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 113.5,
+        "std": 0.0,
+        "min": 113.5,
+        "max": 113.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.0,
+        "std": 0.0,
+        "min": 112.0,
+        "max": 112.0
+      },
+      "peak_M": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "final_M_max": {
+        "mean": 0.03102440344941483,
+        "std": 0.0,
+        "min": 0.03102440344941483,
+        "max": 0.03102440344941483
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 20.793946917764597,
+        "std": 0.0,
+        "min": 20.793946917764597,
+        "max": 20.793946917764597
+      },
+      "M_integral_agent_cell": {
+        "mean": 4.864019017168458,
+        "std": 0.0,
+        "min": 4.864019017168458,
+        "max": 4.864019017168458
+      },
+      "total_yield_extracted": {
+        "mean": 564.0757189238625,
+        "std": 0.0,
+        "min": 564.0757189238625,
+        "max": 564.0757189238625
+      },
+      "n_moves": {
+        "mean": 45.0,
+        "std": 0.0,
+        "min": 45.0,
+        "max": 45.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 569.0700404775091,
+        "std": 0.0,
+        "min": 569.0700404775091,
+        "max": 569.0700404775091
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A2",
+      "policy": "patrol_dwell10",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.031024,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "max_dwell_seconds": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 112.75,
+        "std": 0.0,
+        "min": 112.75,
+        "max": 112.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 112.5,
+        "std": 0.0,
+        "min": 112.5,
+        "max": 112.5
+      },
+      "peak_M": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "final_M_max": {
+        "mean": 0.01870109804057972,
+        "std": 0.0,
+        "min": 0.01870109804057972,
+        "max": 0.01870109804057972
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.109975346029541,
+        "std": 0.0,
+        "min": 12.109975346029541,
+        "max": 12.109975346029541
+      },
+      "M_integral_agent_cell": {
+        "mean": 2.9229109918362117,
+        "std": 0.0,
+        "min": 2.9229109918362117,
+        "max": 2.9229109918362117
+      },
+      "total_yield_extracted": {
+        "mean": 562.0167540470076,
+        "std": 0.0,
+        "min": 562.0167540470076,
+        "max": 562.0167540470076
+      },
+      "n_moves": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 567.0117875926418,
+        "std": 0.0,
+        "min": 567.0117875926418,
+        "max": 567.0117875926418
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A2",
+      "policy": "patrol_dwell3",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.018701,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 10.125,
+        "std": 1.8328597873268975,
+        "min": 8.0,
+        "max": 14.0
+      },
+      "max_dwell_seconds": {
+        "mean": 2.53125,
+        "std": 0.45821494683172437,
+        "min": 2.0,
+        "max": 3.5
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 0.15625,
+        "std": 0.17399263633843817,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 0.125,
+        "std": 0.1767766952966369,
+        "min": 0.0,
+        "max": 0.5
+      },
+      "peak_M": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "final_M_max": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "n_traces_ge_0.01": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_all_cells": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "M_integral_agent_cell": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_yield_extracted": {
+        "mean": 799.6743638554395,
+        "std": 76.21012851789641,
+        "min": 678.7330434559752,
+        "max": 899.2082058098952
+      },
+      "n_moves": {
+        "mean": 251.75,
+        "std": 11.199888392301059,
+        "min": 233.0,
+        "max": 270.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 804.673506364386,
+        "std": 76.21007723920061,
+        "min": 683.7322452760825,
+        "max": 904.207347171089
+      },
+      "n_runs": 8,
+      "agent_timer_gate_reach_fraction": 0.0,
+      "trace_formed_fraction": 0.0,
+      "config": "A2",
+      "policy": "random",
+      "is_mobile": true,
+      "is_control": false,
+      "phase6_ref_max_cell_M": 0.0,
+      "matches_phase6": null
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 123.5,
+        "std": 0.0,
+        "min": 123.5,
+        "max": 123.5
+      },
+      "peak_M": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "final_M_max": {
+        "mean": 0.18260889794621155,
+        "std": 0.0,
+        "min": 0.18260889794621155,
+        "max": 0.18260889794621155
+      },
+      "n_traces_ge_0.01": {
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "M_integral_all_cells": {
+        "mean": 54.59086360648644,
+        "std": 0.0,
+        "min": 54.59086360648644,
+        "max": 54.59086360648644
+      },
+      "M_integral_agent_cell": {
+        "mean": 38.91256389479477,
+        "std": 0.0,
+        "min": 38.91256389479477,
+        "max": 38.91256389479477
+      },
+      "total_yield_extracted": {
+        "mean": 358.86526306748107,
+        "std": 0.0,
+        "min": 358.86526306748107,
+        "max": 358.86526306748107
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 363.8611302060689,
+        "std": 0.0,
+        "min": 363.8611302060689,
+        "max": 363.8611302060689
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A2",
+      "policy": "camp",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.182609,
+      "matches_phase6": true
+    },
+    {
+      "max_dwell_epochs": {
+        "mean": 500.0,
+        "std": 0.0,
+        "min": 500.0,
+        "max": 500.0
+      },
+      "max_dwell_seconds": {
+        "mean": 125.0,
+        "std": 0.0,
+        "min": 125.0,
+        "max": 125.0
+      },
+      "any_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "agent_cell_timer_seconds_max": {
+        "mean": 121.75,
+        "std": 0.0,
+        "min": 121.75,
+        "max": 121.75
+      },
+      "peak_M": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "final_M_max": {
+        "mean": 0.051031886978919715,
+        "std": 0.0,
+        "min": 0.051031886978919715,
+        "max": 0.051031886978919715
+      },
+      "n_traces_ge_0.01": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "M_integral_all_cells": {
+        "mean": 12.328733870755617,
+        "std": 0.0,
+        "min": 12.328733870755617,
+        "max": 12.328733870755617
+      },
+      "M_integral_agent_cell": {
+        "mean": 11.058366157339638,
+        "std": 0.0,
+        "min": 11.058366157339638,
+        "max": 11.058366157339638
+      },
+      "total_yield_extracted": {
+        "mean": 358.6409636157188,
+        "std": 0.0,
+        "min": 358.6409636157188,
+        "max": 358.6409636157188
+      },
+      "n_moves": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_move_cost": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "total_reward": {
+        "mean": 363.6370428800488,
+        "std": 0.0,
+        "min": 363.6370428800488,
+        "max": 363.6370428800488
+      },
+      "n_runs": 1,
+      "agent_timer_gate_reach_fraction": 1.0,
+      "trace_formed_fraction": 1.0,
+      "config": "A2",
+      "policy": "intermittent2",
+      "is_mobile": false,
+      "is_control": true,
+      "phase6_ref_max_cell_M": 0.051032,
+      "matches_phase6": true
+    }
+  ],
+  "acceptance": {
+    "per_config": {
+      "Baseline": {
+        "max_mobile_peak_M": 0.03102440344941483,
+        "mobile_policies_tracing": [
+          "patrol_dwell10",
+          "patrol_dwell3"
+        ],
+        "forager_peak_M": 1.0219693227424052e-05,
+        "forager_trace_formed": false
+      },
+      "A1": {
+        "max_mobile_peak_M": 0.03102440344941483,
+        "mobile_policies_tracing": [
+          "patrol_dwell10",
+          "patrol_dwell3"
+        ],
+        "forager_peak_M": 1.0219693227424052e-05,
+        "forager_trace_formed": false
+      },
+      "B1": {
+        "max_mobile_peak_M": 1.0219679367229724e-05,
+        "mobile_policies_tracing": [],
+        "forager_peak_M": 1.0219679367229724e-05,
+        "forager_trace_formed": false
+      },
+      "A1+B1": {
+        "max_mobile_peak_M": 1.0219679367229724e-05,
+        "mobile_policies_tracing": [],
+        "forager_peak_M": 1.0219679367229724e-05,
+        "forager_trace_formed": false
+      },
+      "A2": {
+        "max_mobile_peak_M": 0.03102440344941483,
+        "mobile_policies_tracing": [
+          "patrol_dwell10",
+          "patrol_dwell3"
+        ],
+        "forager_peak_M": 1.0577958322481683e-05,
+        "forager_trace_formed": false
+      }
+    },
+    "baseline_mobile_peak_M_by_policy": {
+      "resource_greedy": 1.0219693227424052e-05,
+      "move_harvest_alt": 0.0021883647381208144,
+      "patrol_dwell10": 0.03102440344941483,
+      "patrol_dwell3": 0.01870109804057972,
+      "random": 0.0
+    },
+    "comparative_read": {
+      "enabling_alternative_policy_pairs": [],
+      "criterion_met": false
+    },
+    "realistic_forager_read": {
+      "forager_enabling_configs": [],
+      "criterion_met": false,
+      "explanatory_note": "resource_greedy = the realistic mobile forager (mirrors PPO/HARVESTing agents). Criterion is met only if an alternative model makes THIS policy form a trace that Baseline does not."
+    },
+    "criterion_statement": ">=1 alternative interaction model demonstrates repeatable trace formation (peak M >= 0.01) under realistic mobile-agent task behaviour, WITHOUT changing the substrate qualification rules."
+  },
+  "diagnostics": {
+    "ACV_baseline_equivalence": {
+      "n_steps": 300,
+      "max_field_diff": 0.0,
+      "max_reward_diff": 0.0,
+      "max_resource_diff": 0.0,
+      "bit_identical": true
+    },
+    "A1_economics": {
+      "rows": [
+        {
+          "move_cost": 0.0,
+          "policy": "myopic_dwell",
+          "total_reward": 1604.9977017563317,
+          "n_moves": 18,
+          "total_yield": 1600.0,
+          "move_cost_paid": 0.0
+        },
+        {
+          "move_cost": 0.0,
+          "policy": "camp",
+          "total_reward": 114.36113020606872,
+          "n_moves": 0,
+          "total_yield": 109.36526306748144,
+          "move_cost_paid": 0.0
+        },
+        {
+          "move_cost": 0.0,
+          "policy": "resource_greedy",
+          "total_reward": 1729.17633149068,
+          "n_moves": 121,
+          "total_yield": 1724.1791495348748,
+          "move_cost_paid": 0.0
+        },
+        {
+          "move_cost": 0.5,
+          "policy": "myopic_dwell",
+          "total_reward": 1595.9977017563317,
+          "n_moves": 18,
+          "total_yield": 1600.0,
+          "move_cost_paid": 9.0
+        },
+        {
+          "move_cost": 0.5,
+          "policy": "camp",
+          "total_reward": 114.36113020606872,
+          "n_moves": 0,
+          "total_yield": 109.36526306748144,
+          "move_cost_paid": 0.0
+        },
+        {
+          "move_cost": 0.5,
+          "policy": "resource_greedy",
+          "total_reward": 1668.67633149068,
+          "n_moves": 121,
+          "total_yield": 1724.1791495348748,
+          "move_cost_paid": 60.5
+        }
+      ]
+    },
+    "accessibility_frontier": {
+      "A2_renewable_rate_sweep": [
+        {
+          "renewable_rate": 0.0,
+          "peak_M": 1.8164481571532592e-12,
+          "trace_formed": false,
+          "total_yield_extracted": 1600.0
+        },
+        {
+          "renewable_rate": 0.5,
+          "peak_M": 1.1536465792191247e-08,
+          "trace_formed": false,
+          "total_yield_extracted": 1630.0
+        },
+        {
+          "renewable_rate": 2.0,
+          "peak_M": 1.8229811147417786e-06,
+          "trace_formed": false,
+          "total_yield_extracted": 1790.0
+        },
+        {
+          "renewable_rate": 5.0,
+          "peak_M": 0.011637989921576225,
+          "trace_formed": true,
+          "total_yield_extracted": 3410.0
+        },
+        {
+          "renewable_rate": 10.0,
+          "peak_M": 0.18260889794621155,
+          "trace_formed": true,
+          "total_yield_extracted": 5000.0
+        }
+      ],
+      "B1_impulse_multiplier_sweep": [
+        {
+          "impulse_mult": 1.0,
+          "peak_M": 1.8164481571532592e-12,
+          "trace_formed": false
+        },
+        {
+          "impulse_mult": 2.0,
+          "peak_M": 0.0004905940205804895,
+          "trace_formed": false
+        },
+        {
+          "impulse_mult": 5.0,
+          "peak_M": 0.0244039250424281,
+          "trace_formed": true
+        },
+        {
+          "impulse_mult": 10.0,
+          "peak_M": 0.0695143124687049,
+          "trace_formed": true
+        }
+      ]
+    }
+  }
+}

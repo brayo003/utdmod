@@ -1,0 +1,155 @@
+======================================================================================================================
+PHASE N1-D — F1 targeted feasibility refinement (frozen substrate; P-only matcher; X-blind)
+======================================================================================================================
+  T=400  DW=25  impulse=0.037  grid=16x16
+  families = ('F1',)  (single family)
+  tail grid L = [50, 100, 150, 200, 250, 300, 350]
+  PROVISIONAL rule (UNCHANGED): cell_norm<=0.1, peak<=1.0, rho>=0.95, joint_norm<=0.1; quiescent EPS_Q=1e-06, EPS_ABS=1e-09
+  X-retention criterion (UNCHANGED): mag>1e-06 AND rel>0.2
+  source pool = 24 sites (original pilot sites first: [(2, 8), (4, 8)])
+  scales source = 'pilot' (frozen s_f reused; normalization UNCHANGED): activation=0.000149185, memory=0.0017962, fieldDepth=0.000759911, baseline=0.00220627, structuralResistance=1e-06, transport=1e-06
+  matcher blindness guard: {"matcher_blind_to_X": true, "x_fields_permuted_no_effect": true}
+
+[RUN] generating + matching  (jobs=4) ...
+    [gen] 4/168 pairs  (47.5s, 4 workers, rss~37MB)
+    [gen] 8/168 pairs  (96.6s, 4 workers, rss~37MB)
+    [gen] 12/168 pairs  (146.1s, 4 workers, rss~37MB)
+    [gen] 16/168 pairs  (196.9s, 4 workers, rss~37MB)
+    [gen] 20/168 pairs  (247.1s, 4 workers, rss~37MB)
+    [gen] 24/168 pairs  (298.2s, 4 workers, rss~38MB)
+    [gen] 28/168 pairs  (350.4s, 4 workers, rss~38MB)
+    [gen] 32/168 pairs  (400.7s, 4 workers, rss~38MB)
+    [gen] 36/168 pairs  (452.6s, 4 workers, rss~38MB)
+    [gen] 40/168 pairs  (504.7s, 4 workers, rss~39MB)
+    [gen] 44/168 pairs  (557.1s, 4 workers, rss~39MB)
+    [gen] 48/168 pairs  (609.6s, 4 workers, rss~39MB)
+    [gen] 52/168 pairs  (661.2s, 4 workers, rss~39MB)
+    [gen] 56/168 pairs  (713.0s, 4 workers, rss~40MB)
+    [gen] 60/168 pairs  (767.5s, 4 workers, rss~40MB)
+    [gen] 64/168 pairs  (820.2s, 4 workers, rss~40MB)
+    [gen] 68/168 pairs  (873.7s, 4 workers, rss~40MB)
+    [gen] 72/168 pairs  (926.5s, 4 workers, rss~41MB)
+    [gen] 76/168 pairs  (978.8s, 4 workers, rss~41MB)
+    [gen] 80/168 pairs  (1033.0s, 4 workers, rss~41MB)
+    [gen] 84/168 pairs  (1085.6s, 4 workers, rss~41MB)
+    [gen] 88/168 pairs  (1138.4s, 4 workers, rss~41MB)
+    [gen] 92/168 pairs  (1190.5s, 4 workers, rss~41MB)
+    [gen] 96/168 pairs  (1243.2s, 4 workers, rss~42MB)
+    [gen] 100/168 pairs  (1297.6s, 4 workers, rss~42MB)
+    [gen] 104/168 pairs  (1351.9s, 4 workers, rss~42MB)
+    [gen] 108/168 pairs  (1404.2s, 4 workers, rss~42MB)
+    [gen] 112/168 pairs  (1459.1s, 4 workers, rss~43MB)
+    [gen] 116/168 pairs  (1513.8s, 4 workers, rss~43MB)
+    [gen] 120/168 pairs  (1565.9s, 4 workers, rss~43MB)
+    [gen] 124/168 pairs  (1618.4s, 4 workers, rss~43MB)
+    [gen] 128/168 pairs  (1672.8s, 4 workers, rss~44MB)
+    [gen] 132/168 pairs  (1727.4s, 4 workers, rss~44MB)
+    [gen] 136/168 pairs  (1782.1s, 4 workers, rss~44MB)
+    [gen] 140/168 pairs  (1836.6s, 4 workers, rss~44MB)
+    [gen] 144/168 pairs  (1889.8s, 4 workers, rss~44MB)
+    [gen] 148/168 pairs  (1943.6s, 4 workers, rss~45MB)
+    [gen] 152/168 pairs  (1998.0s, 4 workers, rss~45MB)
+    [gen] 156/168 pairs  (2053.5s, 4 workers, rss~45MB)
+    [gen] 160/168 pairs  (2107.1s, 4 workers, rss~45MB)
+    [gen] 164/168 pairs  (2160.9s, 4 workers, rss~46MB)
+    [gen] 168/168 pairs  (2212.6s, 4 workers, rss~46MB)
+  determinism re-run (L=50, site=(2, 8)): IDENTICAL
+
+----------------------------------------------------------------------------------------------------------------------
+A. MATCHING YIELD vs TAIL LENGTH  (F1; P only; unchanged provisional rule)
+----------------------------------------------------------------------------------------------------------------------
+      L |  gen | valid |  yield | marg | comfort | reject-pairs(cell/rho/peak/qabs/joint)
+     50 |   24 |     0 |   0.00 |    0 |       0 | 24/24/0/24/24
+    100 |   24 |     0 |   0.00 |    0 |       0 | 24/23/0/24/24
+    150 |   24 |     0 |   0.00 |    0 |       0 | 24/0/0/0/24
+    200 |   24 |     0 |   0.00 |    0 |       0 | 24/0/0/0/24
+    250 |   24 |     0 |   0.00 |    0 |       0 | 24/0/0/0/0
+    300 |   24 |    18 |   0.75 |    2 |      16 | 6/0/0/0/0
+    350 |   24 |    24 |   1.00 |    2 |      22 | 0/0/0/0/0
+
+----------------------------------------------------------------------------------------------------------------------
+B. X ACCUMULATOR DIFFERENCES ON VALID MATCHED PAIRS  (post-match readout; all six fields)
+----------------------------------------------------------------------------------------------------------------------
+      L inst       site |  memoryTim |  stability |  burstEwma |  activatio |  flowExpos |    extentE | marg
+    300    1     [4, 8] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300    2     [6, 8] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300    3     [8, 8] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300    4    [10, 8] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300    5    [12, 8] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | False
+    300    8     [4, 6] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300    9     [6, 6] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   10     [8, 6] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   11    [10, 6] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   12    [12, 6] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | False
+    300   15    [4, 10] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   16    [6, 10] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   17    [8, 10] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   18   [10, 10] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.91e-04 |   2.30e-07 |   0.00e+00 | False
+    300   19   [12, 10] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | False
+    300   21    [4, 12] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | True
+    300   22    [8, 12] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | False
+    300   23   [12, 12] |   0.00e+00 |   0.00e+00 |   6.54e-09 |   5.92e-04 |   2.30e-07 |   0.00e+00 | True
+    350    0     [2, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.21e-04 |   2.80e-08 |   0.00e+00 | False
+    350    1     [4, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    2     [6, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    3     [8, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    4    [10, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    5    [12, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    6    [14, 8] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.27e-04 |   2.83e-08 |   0.00e+00 | False
+    350    7     [2, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.21e-04 |   2.80e-08 |   0.00e+00 | False
+    350    8     [4, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350    9     [6, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   10     [8, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   11    [10, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   12    [12, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   13    [14, 6] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.27e-04 |   2.83e-08 |   0.00e+00 | False
+    350   14    [2, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.21e-04 |   2.80e-08 |   0.00e+00 | False
+    350   15    [4, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   16    [6, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   17    [8, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   18   [10, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   19   [12, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   20   [14, 10] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.27e-04 |   2.83e-08 |   0.00e+00 | False
+    350   21    [4, 12] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | True
+    350   22    [8, 12] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | False
+    350   23   [12, 12] |   0.00e+00 |   0.00e+00 |   3.09e-10 |   1.20e-04 |   2.80e-08 |   0.00e+00 | True
+  (values are max|dX| over the interior; see JSON for rel and magnitude)
+
+----------------------------------------------------------------------------------------------------------------------
+C. activationExposure PERSISTENCE
+----------------------------------------------------------------------------------------------------------------------
+  valid matched pairs = 42; retaining activationExposure = 18; exceeding abs floor = 42; exceeding rel thresh = 18
+    L= 50: n_valid=0  n_retained_AE=0  median|dAE|=None  median rel=None
+    L=100: n_valid=0  n_retained_AE=0  median|dAE|=None  median rel=None
+    L=150: n_valid=0  n_retained_AE=0  median|dAE|=None  median rel=None
+    L=200: n_valid=0  n_retained_AE=0  median|dAE|=None  median rel=None
+    L=250: n_valid=0  n_retained_AE=0  median|dAE|=None  median rel=None
+    L=300: n_valid=18  n_retained_AE=18  median|dAE|=0.000591057868748225  median rel=0.3394870762710529
+    L=350: n_valid=24  n_retained_AE=0  median|dAE|=0.00012010113304124226  median rel=0.18756252280378533
+
+----------------------------------------------------------------------------------------------------------------------
+D. activationExposure RESIDUAL vs RESIDUAL PRESENT-STATE FIELDS (association)
+----------------------------------------------------------------------------------------------------------------------
+  valid matched pairs n=42: spearman(dP_activation,|dAE|)=0.960  pearson=0.997
+    spearman(dP_activation          , |dAE|) = +0.960
+    spearman(dP_memory              , |dAE|) = +0.798
+    spearman(dP_fieldDepth          , |dAE|) = +0.743
+    spearman(dP_baseline            , |dAE|) = +0.998
+    spearman(dP_structuralResistance, |dAE|) = -0.701
+    spearman(dP_transport           , |dAE|) = +0.953
+
+----------------------------------------------------------------------------------------------------------------------
+E. SENSITIVITY / ROBUSTNESS
+----------------------------------------------------------------------------------------------------------------------
+  matched L values = [300, 350]  |  single-L? False
+  number of valid matched pairs = 42  |  single-site? False
+  base retained fraction (valid pairs) = 0.429; jackknife changes classification in 42/42 drop-one cases
+
+  determinism: IDENTICAL
+  substrate sha256 = 52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5
+  pilot artifact n1d_pilot.json sha256 = 819aa7a508f9b6e3bf30b38a1e347c2be17200a9f6888c40f2bc5211cd805069
+  pilot artifact n1d_pilot.log sha256 = d2b3410558732d98089f86dd84e2ca7994ad8d563cbc977292c44ab58a21b62a
+  pilot artifact n1d_pilot_pairs.npz sha256 = 9d98739e3edf2ea8f0ab4e6cdb451d5cb5346dd607d1ca842352c6400f3af1d1
+
+  wrote n1d_f1_refinement.json + n1d_f1_refinement.log + n1d_f1_refinement_pairs.npz
+  total elapsed 2240.7s  (peak rss=61MB)

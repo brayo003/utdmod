@@ -1,0 +1,60 @@
+{
+  "config": {
+    "grid": [
+      4,
+      4
+    ],
+    "episodes": 150,
+    "max_steps": 500,
+    "gamma": 0.99,
+    "lam": 0.95,
+    "n_actions": 6
+  },
+  "conditions": {
+    "full": {
+      "obs_mode": "full",
+      "n_agents": 2,
+      "eval_return": 869.8643442970648,
+      "m_sensitivity_TV": 0.17209067271533496,
+      "m_median": 1.3999706011914071e-06,
+      "delta_p_rest_hi_minus_lo": 0.009527238455708718,
+      "delta_p_harvest_hi_minus_lo": -0.17209067238867287
+    },
+    "m_ablation": {
+      "obs_mode": "m_ablation",
+      "n_agents": 2,
+      "eval_return": 867.071684741225,
+      "m_sensitivity_TV": 0.15742327387171168,
+      "m_median": 2.6563007097313325e-07,
+      "delta_p_rest_hi_minus_lo": 0.004798060918152623,
+      "delta_p_harvest_hi_minus_lo": -0.1574232744775712
+    },
+    "resource_only": {
+      "obs_mode": "resource_only",
+      "n_agents": 2,
+      "eval_return": 870.5821373584331,
+      "m_sensitivity_TV": 0.17427403904914682,
+      "m_median": 3.6994277477526896e-11,
+      "delta_p_rest_hi_minus_lo": 0.01566218509430182,
+      "delta_p_harvest_hi_minus_lo": -0.17427403943389658
+    },
+    "full_solo": {
+      "obs_mode": "full",
+      "n_agents": 1,
+      "eval_return": 1677.6775591600021,
+      "m_sensitivity_TV": 0.0,
+      "m_median": 0.0,
+      "delta_p_rest_hi_minus_lo": 0.0,
+      "delta_p_harvest_hi_minus_lo": 0.0
+    },
+    "random": {
+      "obs_mode": "full",
+      "n_agents": 2,
+      "eval_return": 700.5087973977356,
+      "m_sensitivity_TV": 0.0,
+      "m_median": 0.0,
+      "delta_p_rest_hi_minus_lo": 0.0,
+      "delta_p_harvest_hi_minus_lo": 0.0
+    }
+  }
+}
