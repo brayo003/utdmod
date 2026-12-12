@@ -1,0 +1,89 @@
+{
+  "missing_checkpoint": {
+    "expect": "CheckpointMissing",
+    "observed": "CheckpointMissing",
+    "pass": true,
+    "note": "no checkpoint at /home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/diagnostics/stage2b_d_checkpoint_validation/runs/E_failures/does"
+  },
+  "missing_returns_none": {
+    "expect": "latest_valid -> None",
+    "observed": null,
+    "pass": true
+  },
+  "corrupt_payload": {
+    "expect": "CheckpointCorrupt",
+    "observed": "CheckpointCorrupt",
+    "pass": true,
+    "note": "failed to deserialize checkpoint: invalid load key, '\\x00'."
+  },
+  "corrupt_file_preserved": {
+    "expect": "file still present after failed load",
+    "observed": true,
+    "pass": true
+  },
+  "incompatible_config_fingerprint": {
+    "expect": "CheckpointIncompatible",
+    "observed": "CheckpointIncompatible",
+    "pass": true,
+    "note": "configuration fingerprint mismatch"
+  },
+  "incompatible_schema_version": {
+    "expect": "CheckpointIncompatible",
+    "observed": "CheckpointIncompatible",
+    "pass": true,
+    "note": "schema mismatch: file 'stage2b_d-ckpt-999' != expected 'stage2b_d-ckpt-1'"
+  },
+  "incomplete_episode_torn_record": {
+    "expect": "CheckpointIncompatible",
+    "observed": "CheckpointIncompatible",
+    "pass": true,
+    "note": "accounting: env_steps 1 != episodes_done 0 * STEPS 800 (incomplete episode / torn record)"
+  },
+  "incomplete_update_accounting": {
+    "expect": "CheckpointIncompatible",
+    "observed": "CheckpointIncompatible",
+    "pass": true,
+    "note": "accounting: per-agent update counts do not equal episodes_done"
+  },
+  "wrong_seed": {
+    "expect": "CheckpointIdentityError",
+    "observed": "CheckpointIdentityError",
+    "pass": true,
+    "note": "seed mismatch: checkpoint seed 0 != requested 999"
+  },
+  "wrong_arm": {
+    "expect": "CheckpointIdentityError",
+    "observed": "CheckpointIdentityError",
+    "pass": true,
+    "note": "arm mismatch: checkpoint arm 'B' != requested 'A'"
+  },
+  "interrupted_write_preserves_last_valid": {
+    "expect": "save raises; destination byte-identical; destination still loadable",
+    "observed": {
+      "exception": "RuntimeError",
+      "unchanged": true,
+      "reloadable": true,
+      "tmp_leftover": true
+    },
+    "pass": true
+  },
+  "driver_corrupt_fails_safely": {
+    "expect": "non-zero exit; no block written; corrupt file preserved",
+    "observed": {
+      "returncode": 1,
+      "blocks_written": 0,
+      "checkpoint_preserved": true,
+      "stderr_tail": "stage2b_d_ckpt.CheckpointCorrupt: failed to deserialize checkpoint: pickle data was truncated"
+    },
+    "pass": true
+  },
+  "driver_wrong_arm_refused": {
+    "expect": "non-zero exit (identity error)",
+    "observed": {
+      "returncode": 1,
+      "stderr_tail": "stage2b_d_ckpt.CheckpointIdentityError: arm mismatch: checkpoint arm 'A' != requested 'B'"
+    },
+    "pass": true
+  },
+  "all_pass": true
+}

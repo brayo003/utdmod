@@ -1,0 +1,693 @@
+{
+  "deliverable": "B5.1 Stage I preflight / readiness (bounded probes only; no campaign)",
+  "backend": "accelerated",
+  "activation_utc": "2026-12-12T15:22:22Z",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "registered_params": {
+    "w2": {
+      "kappa_cap": 0.5,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05
+    },
+    "obs_dim": 32,
+    "n_actions": 6,
+    "steps": 800,
+    "train_seeds": [
+      700,
+      701,
+      702,
+      703,
+      704,
+      705
+    ],
+    "eval_seeds": [
+      1100,
+      1101,
+      1102,
+      1103,
+      1104,
+      1105
+    ],
+    "m_TV": 0.05,
+    "alpha": 0.05,
+    "holm_family": [
+      "R1_behaviour",
+      "R2_productive"
+    ],
+    "center": [
+      16,
+      16
+    ],
+    "receiver_start": [
+      16,
+      20
+    ]
+  },
+  "sections": {
+    "PF1_frozen_source_integrity": {
+      "files": {
+        "faithful_marl_env.py": {
+          "sha256": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+          "expected": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+          "match": true
+        },
+        "java_faithful_substrate.py": {
+          "sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+          "expected": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+          "match": true
+        },
+        "phase8_stage3_env.py": {
+          "sha256": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+          "expected": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+          "match": true
+        },
+        "accelerated_substrate.py": {
+          "sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+          "expected": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+          "match": true
+        },
+        "stagec_backend.py": {
+          "sha256": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+          "expected": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+          "match": true
+        },
+        "ppo_architecture.py": {
+          "sha256": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9",
+          "expected": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9",
+          "match": true
+        },
+        "stage2b_b_ppo.py": {
+          "sha256": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da",
+          "expected": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da",
+          "match": true
+        }
+      },
+      "changed": {},
+      "n_expected": 7,
+      "source_record": "../stage_b5_campaign_preflight.json",
+      "all_match": true,
+      "pass": true
+    },
+    "PF2_receiver_checkpoint_integrity": {
+      "files": {
+        "pb_seed500.pt": {
+          "sha256": "f00179721ca0e8ab134bc5557ee18947f1aaee199907686e64403725eae622c5",
+          "expected": "f00179721ca0e8ab134bc5557ee18947f1aaee199907686e64403725eae622c5",
+          "match": true
+        },
+        "pb_seed501.pt": {
+          "sha256": "16969a8b8a4483ef97e5ba3a712c2f1901a1b20751f8fe2d2338c1bb2c0cd6d9",
+          "expected": "16969a8b8a4483ef97e5ba3a712c2f1901a1b20751f8fe2d2338c1bb2c0cd6d9",
+          "match": true
+        },
+        "pb_seed502.pt": {
+          "sha256": "d050322cae1742bf0b523c72e211c22b9c3604103f608ca5de470fd8de46f55d",
+          "expected": "d050322cae1742bf0b523c72e211c22b9c3604103f608ca5de470fd8de46f55d",
+          "match": true
+        },
+        "pb_seed503.pt": {
+          "sha256": "a09b65022c5b6e1633ba5328a74e25de84ec22ab045f5d763fb67761797482f1",
+          "expected": "a09b65022c5b6e1633ba5328a74e25de84ec22ab045f5d763fb67761797482f1",
+          "match": true
+        },
+        "pb_seed504.pt": {
+          "sha256": "6c3b81714977b31e2c04711888157e22264d0d3a89d1a74db954abf46a353aa5",
+          "expected": "6c3b81714977b31e2c04711888157e22264d0d3a89d1a74db954abf46a353aa5",
+          "match": true
+        },
+        "pb_seed505.pt": {
+          "sha256": "4dde7b0bea389bc32699f958d97c6454cdef40c43651fc7df215b0b5c9989046",
+          "expected": "4dde7b0bea389bc32699f958d97c6454cdef40c43651fc7df215b0b5c9989046",
+          "match": true
+        },
+        "ctr_seed500.pt": {
+          "sha256": "d83f1437e8672b7a68c4ce450019d905086dd7581e368e74556c04c24f9bce06",
+          "expected": "d83f1437e8672b7a68c4ce450019d905086dd7581e368e74556c04c24f9bce06",
+          "match": true
+        },
+        "ctr_seed501.pt": {
+          "sha256": "82e018f36f80f756b5850618b1b2ec3408d3665a3aa5b4c68c5a9713c92ec043",
+          "expected": "82e018f36f80f756b5850618b1b2ec3408d3665a3aa5b4c68c5a9713c92ec043",
+          "match": true
+        },
+        "ctr_seed502.pt": {
+          "sha256": "d322c7002a70336047dc0749c75dcdb890c58bba6ca86d34d1991db0640c3d67",
+          "expected": "d322c7002a70336047dc0749c75dcdb890c58bba6ca86d34d1991db0640c3d67",
+          "match": true
+        },
+        "ctr_seed503.pt": {
+          "sha256": "838f61aedcb30ef947b5653bf7c5b99f26f3913290ca1993f81e82e8810cadd7",
+          "expected": "838f61aedcb30ef947b5653bf7c5b99f26f3913290ca1993f81e82e8810cadd7",
+          "match": true
+        },
+        "ctr_seed504.pt": {
+          "sha256": "d41a56f4b4f3b5225f8e404bd78ebd496dbf1fe2df168185be05269d697478d1",
+          "expected": "d41a56f4b4f3b5225f8e404bd78ebd496dbf1fe2df168185be05269d697478d1",
+          "match": true
+        },
+        "ctr_seed505.pt": {
+          "sha256": "6adf95cf8c30cc998a2b6ba8c1c6f3c5fd00ccaf8f176876562212664e26f181",
+          "expected": "6adf95cf8c30cc998a2b6ba8c1c6f3c5fd00ccaf8f176876562212664e26f181",
+          "match": true
+        }
+      },
+      "n": 12,
+      "source_record": "../stage_b5_campaign_preflight.json",
+      "all_match": true,
+      "pass": true
+    },
+    "PF3_gate2_checkpoint_integrity": {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/../diagnostics/stage2b_d_gate2_runs/armA_seed0/latest.ckpt.pt",
+      "sha256": "8760b4ff041ea0da0a5c80375575ad2a2f209723a9c92e30be7a7c75663261be",
+      "expected": "8760b4ff041ea0da0a5c80375575ad2a2f209723a9c92e30be7a7c75663261be",
+      "match": true,
+      "pass": true
+    },
+    "PF4_protected_b5": {
+      "modules_present": {
+        "ma_env.py": true,
+        "ma_sender.py": true,
+        "ma_runner.py": true,
+        "ma_receiver_train.py": true,
+        "ma_campaign.py": true,
+        "ma_verify.py": true,
+        "ma_b5_preflight.py": true
+      },
+      "artifacts_present": {
+        "stage_b5_campaign.json": true,
+        "multi_agent_decision.json": true,
+        "stage_b5_thresholds.json": true,
+        "stage_b5_greedy_companion.json": true,
+        "stage_b5_receiver_learning.json": true,
+        "pb_seed500.pt": true,
+        "ctr_seed500.pt": true
+      },
+      "modules": {
+        "ma_env.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_env.py",
+          "sha256": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+          "exists": true
+        },
+        "ma_sender.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_sender.py",
+          "sha256": "cc5971c6ce03d16f9bd8238fb9b4283e83f627e51fc26cbbba509b63e33da667",
+          "exists": true
+        },
+        "ma_runner.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_runner.py",
+          "sha256": "8ba8b53ed9bd068a8eb8e37600852639df43d41a3209c5f87894e435f1ea8223",
+          "exists": true
+        },
+        "ma_receiver_train.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_receiver_train.py",
+          "sha256": "78d3181071cf7495bb92b996aa8aec31d8ce38b547e98900de7882799ba6800f",
+          "exists": true
+        },
+        "ma_campaign.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_campaign.py",
+          "sha256": "4f506281dd5e56c82cef3e846125cfccbeae522887cd2c1449241a4d71207501",
+          "exists": true
+        },
+        "ma_verify.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_verify.py",
+          "sha256": "ae3c7d3355a7ba8b6337fe9aa50e1705c4ef425d497a77ea34ed0325c33a5b75",
+          "exists": true
+        },
+        "ma_b5_preflight.py": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_b5_preflight.py",
+          "sha256": "0874b5eb043400fe0dad44aa7c0f9d0664ed84016e3a35cbd43c7e4b4e12a498",
+          "exists": true
+        }
+      },
+      "artifacts": {
+        "stage_b5_campaign.json": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/stage_b5_campaign.json",
+          "sha256": "5591c1a2b15737b754321d065a6f7e524d34ac9e0692dc7af4ca96ce0ea4ef49",
+          "exists": true
+        },
+        "multi_agent_decision.json": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/multi_agent_decision.json",
+          "sha256": "cae9b8933393c8a00914033f00cd8334f545c2798aa514c2a182bc9a4194ab0d",
+          "exists": true
+        },
+        "stage_b5_thresholds.json": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/stage_b5_thresholds.json",
+          "sha256": "27c7e4c05bf737b27c7325e261dd9fd320867e62d9d650a06475b6c6f4d14b07",
+          "exists": true
+        },
+        "stage_b5_greedy_companion.json": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/stage_b5_greedy_companion.json",
+          "sha256": "05961d0944075d0b6128bfa06034b2afe89f02859accaae937950582bbda7211",
+          "exists": true
+        },
+        "stage_b5_receiver_learning.json": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/stage_b5_receiver_learning.json",
+          "sha256": "fedeebcebc3724b4829a404655dc16c4d77ef1aca78078d6d3c517ec129c3560",
+          "exists": true
+        },
+        "pb_seed500.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed500.pt",
+          "sha256": "f00179721ca0e8ab134bc5557ee18947f1aaee199907686e64403725eae622c5",
+          "exists": true
+        },
+        "ctr_seed500.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed500.pt",
+          "sha256": "d83f1437e8672b7a68c4ce450019d905086dd7581e368e74556c04c24f9bce06",
+          "exists": true
+        }
+      },
+      "all_present": true,
+      "pass": true
+    },
+    "PF5_obs_adapter_unit": {
+      "M_select_ok": true,
+      "M_values": [
+        1.0,
+        7.0,
+        13.0,
+        19.0,
+        25.0
+      ],
+      "layout_ok": true,
+      "layout": {
+        "obs_dim": 32,
+        "blocks": [
+          "self",
+          "neighbour_N",
+          "neighbour_S",
+          "neighbour_W",
+          "neighbour_E"
+        ],
+        "block_width": 6,
+        "per_block_fields": [
+          "activation",
+          "memory(M)",
+          "fieldDepth",
+          "baseline",
+          "structuralResistance",
+          "resource_normalised"
+        ],
+        "M_indices_per_block": 1,
+        "M_global_indices": [
+          1,
+          7,
+          13,
+          19,
+          25
+        ],
+        "position_indices": [
+          30,
+          31
+        ],
+        "sender_state_present": false
+      },
+      "pass": true
+    },
+    "PF6_stats_unit": {
+      "pass": true,
+      "sign_matrix_shape_ok": true,
+      "sign_matrix_pm1_ok": true,
+      "all_positive_p_min_ok": true,
+      "symmetric_p_large_ok": true,
+      "tshift_exact_ok": true,
+      "analyze_endpoints_ok": true,
+      "hierarchy_ok": true,
+      "hierarchy_checks": {
+        "sequential_all_pass": true,
+        "stop_rule": true,
+        "conditional_testing": true,
+        "alpha_handling": true,
+        "verdict_logic": true,
+        "verdicts": {
+          "coordinated": "COORDINATION SUPPORTED",
+          "productive_only": "PRODUCTIVE EFFECT \u2014 ATTRIBUTION NOT ESTABLISHED",
+          "behavioural_only": "BEHAVIOURAL RESPONSE ONLY",
+          "none": "NO EVIDENCE",
+          "inconclusive": "INCONCLUSIVE"
+        }
+      },
+      "samples": {
+        "all_positive": {
+          "N": 3,
+          "B": 8,
+          "k_exact_tail_count": 1,
+          "stat_obs": 0.39999999999999997,
+          "p_exact": 0.125,
+          "p_plus_one_transparency_only": 0.2222222222222222,
+          "min_attainable_p": 0.125,
+          "per_seed_d": [
+            0.4,
+            0.3,
+            0.5
+          ]
+        },
+        "symmetric": {
+          "N": 6,
+          "B": 64,
+          "k_exact_tail_count": 36,
+          "stat_obs": 0.0,
+          "p_exact": 0.5625,
+          "p_plus_one_transparency_only": 0.5692307692307692,
+          "min_attainable_p": 0.015625,
+          "per_seed_d": [
+            0.2,
+            -0.2,
+            0.15,
+            -0.15,
+            0.1,
+            -0.1
+          ]
+        },
+        "tshift": {
+          "T_shift": 0.35500000000000004,
+          "p_exact": 0.125,
+          "B": 16,
+          "k": 2
+        }
+      }
+    },
+    "PF7_train_eval_wiring": {
+      "arms_ok": true,
+      "conditions_ok": true,
+      "eval_conditions": [
+        "A_m_ablation",
+        "A_no_sender",
+        "A_with",
+        "A_without",
+        "B_private",
+        "B_with",
+        "B_without",
+        "C_coupling_shuffle",
+        "C_scramble"
+      ],
+      "contrast_roster_ok": true,
+      "confirmatory_contrasts": [
+        "R_Awith_vs_Awithout",
+        "R_Awith_vs_mablation",
+        "R_Awith_vs_Cscramble"
+      ],
+      "holm_family": [
+        "R1_behaviour",
+        "R2_productive"
+      ],
+      "holm_scope": "per_contrast",
+      "hierarchy_ok": true,
+      "hierarchy_alpha": 0.05,
+      "confirmatory_sequence": [
+        [
+          "C1",
+          "M_specific_productive",
+          "R_Awith_vs_mablation",
+          "R2"
+        ],
+        [
+          "C2",
+          "M_specific_behavioural",
+          "R_Awith_vs_mablation",
+          "R1"
+        ],
+        [
+          "C3",
+          "spatial_M_productive",
+          "R_Awith_vs_Cscramble",
+          "R2"
+        ],
+        [
+          "C4",
+          "spatial_M_behavioural",
+          "R_Awith_vs_Cscramble",
+          "R1"
+        ]
+      ],
+      "seeds_disjoint_from_b5": true,
+      "train_seeds": [
+        700,
+        701,
+        702,
+        703,
+        704,
+        705
+      ],
+      "eval_seeds": [
+        1100,
+        1101,
+        1102,
+        1103,
+        1104,
+        1105
+      ],
+      "no_training_artifacts": true,
+      "n_train_checkpoints_found": 0,
+      "sender_config_ok": true,
+      "train_outdir": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/b5_1_direct_m/b51_train_runs",
+      "m_TV": 0.05,
+      "alpha": 0.05,
+      "pass": true
+    },
+    "PF8_positive_control": {
+      "probe": "B5.1 \u00a75 positive control",
+      "snapshot_hash": "5889ebc7e3ee20b5",
+      "seed": 0,
+      "steps": 120,
+      "checks": {
+        "1_deposition": {
+          "dM_target": 0.18823243168565146,
+          "M_control_cell_after": 1.598045985294728e-47,
+          "M_field_sum": 2.5163525235072726,
+          "localised_to_target": true,
+          "pass": true
+        },
+        "2_M_obs_tensor_changes": {
+          "intersecting_M_diff": 0.20087698101997375,
+          "pass": true
+        },
+        "3_distinguish_deposit_vs_nodeposit": {
+          "intersecting_obs_max_abs_diff": 0.3238736654166132,
+          "pass": true
+        },
+        "4_local_obs_changes_when_footprint_intersects": {
+          "intersecting_obs_max_abs_diff": 0.3238736654166132,
+          "neighbouring_obs_max_abs_diff": 0.08014587710931664,
+          "outside_obs_max_abs_diff": 0.004818527850147802,
+          "pass": true
+        },
+        "5_scramble": {
+          "multiset_preserved": true,
+          "morans_I_real": 0.6929273461065182,
+          "morans_I_scrambled": -0.008148939441552157,
+          "morans_I_null": -0.0009775171065493646,
+          "structure_destroyed": true,
+          "substrate_untouched_by_scramble": true,
+          "pass": true
+        },
+        "6_no_sender_coord_leak": {
+          "receiver_obs_invariant_to_sender_position": true,
+          "obs_dim": 32,
+          "sender_state_present": false,
+          "position_field_is_self": true,
+          "pass": true
+        }
+      },
+      "positions": {
+        "intersecting": {
+          "receiver_pos": [
+            16,
+            16
+          ],
+          "obs_max_abs_diff": 0.3238736654166132,
+          "obs_l2_diff": 0.4479884278893756,
+          "M_channel_deposit": [
+            0.4904301166534424,
+            0.2827622890472412,
+            0.30649980902671814,
+            0.3405604362487793,
+            0.3718838095664978
+          ],
+          "M_channel_no_deposit": [
+            0.28955313563346863,
+            0.2616859972476959,
+            0.285261869430542,
+            0.3191361129283905,
+            0.3502144515514374
+          ],
+          "M_channel_max_abs_diff": 0.20087698101997375,
+          "obs_changes": true
+        },
+        "neighbouring": {
+          "receiver_pos": [
+            16,
+            18
+          ],
+          "obs_max_abs_diff": 0.08014587710931664,
+          "obs_l2_diff": 0.08999605512544957,
+          "M_channel_deposit": [
+            0.04359731450676918,
+            0.30649980902671814,
+            0.003557830350473523,
+            0.017428599298000336,
+            0.014635628089308739
+          ],
+          "M_channel_no_deposit": [
+            0.04303509369492531,
+            0.285261869430542,
+            0.003563100937753916,
+            0.017450494691729546,
+            0.014661277644336224
+          ],
+          "M_channel_max_abs_diff": 0.021237939596176147,
+          "obs_changes": true
+        },
+        "outside": {
+          "receiver_pos": [
+            16,
+            20
+          ],
+          "obs_max_abs_diff": 0.004818527850147802,
+          "obs_l2_diff": 0.005146504091450739,
+          "M_channel_deposit": [
+            0.00015828313189558685,
+            0.003557830350473523,
+            4.543768682196969e-06,
+            3.489411392365582e-05,
+            2.8823111279052682e-05
+          ],
+          "M_channel_no_deposit": [
+            0.00015840042033232749,
+            0.003563100937753916,
+            4.544882813206641e-06,
+            3.492090763757005e-05,
+            2.8845915949204937e-05
+          ],
+          "M_channel_max_abs_diff": 5.270587280392647e-06,
+          "obs_changes": true
+        }
+      },
+      "all_pass": true,
+      "verdict": "POSITIVE CONTROL PASS"
+    },
+    "PF9_fidelity_gate0": {
+      "F1_subclass_identity": {
+        "pass": true,
+        "init_obs_identical": true,
+        "steps": 200,
+        "first_mismatch_step": null,
+        "final_state_hash_identical": true,
+        "final_resource_hash_identical": true,
+        "final_state_hash": "1cfbdf0997493759"
+      },
+      "F2_scramble_observation_only": {
+        "pass": true,
+        "substrate_initial_identical": true,
+        "substrate_final_identical": true,
+        "resource_hash_identical": true,
+        "state_hash_identical": true,
+        "observations_differ": true,
+        "steps": 120
+      },
+      "F3_observation_modes": {
+        "pass": true,
+        "modes": {
+          "full": {
+            "obs_len": 32,
+            "M_channel": [
+              0.00015828313189558685,
+              0.003557830350473523,
+              4.543768682196969e-06,
+              3.489411392365582e-05,
+              2.8823111279052682e-05
+            ],
+            "M_channel_absmax": 0.003557830350473523
+          },
+          "resource_only": {
+            "obs_len": 32,
+            "M_channel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "M_channel_absmax": 0.0
+          },
+          "m_ablation": {
+            "obs_len": 32,
+            "M_channel": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "M_channel_absmax": 0.0
+          }
+        },
+        "full_exposes_M": true,
+        "resource_only_zeros_M": true,
+        "m_ablation_zeros_M": true
+      },
+      "F4_layout": {
+        "pass": true,
+        "layout": {
+          "obs_dim": 32,
+          "blocks": [
+            "self",
+            "neighbour_N",
+            "neighbour_S",
+            "neighbour_W",
+            "neighbour_E"
+          ],
+          "block_width": 6,
+          "per_block_fields": [
+            "activation",
+            "memory(M)",
+            "fieldDepth",
+            "baseline",
+            "structuralResistance",
+            "resource_normalised"
+          ],
+          "M_indices_per_block": 1,
+          "M_global_indices": [
+            1,
+            7,
+            13,
+            19,
+            25
+          ],
+          "position_indices": [
+            30,
+            31
+          ],
+          "sender_state_present": false
+        }
+      },
+      "all_pass": true
+    },
+    "PF10_manifest_written": {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/b5_1_direct_m/b51_protected_manifest.json",
+      "exists": true,
+      "pass": true
+    },
+    "PF11_stage_boundary": {
+      "train_checkpoints_before": 0,
+      "train_checkpoints_after": 0,
+      "no_training_performed": true,
+      "pass": true
+    }
+  },
+  "errors": {},
+  "all_pass": true,
+  "wall_seconds": 50.79,
+  "checked_sections": [
+    "PF1_frozen_source_integrity",
+    "PF2_receiver_checkpoint_integrity",
+    "PF3_gate2_checkpoint_integrity",
+    "PF4_protected_b5",
+    "PF5_obs_adapter_unit",
+    "PF6_stats_unit",
+    "PF7_train_eval_wiring",
+    "PF8_positive_control",
+    "PF9_fidelity_gate0",
+    "PF10_manifest_written",
+    "PF11_stage_boundary"
+  ]
+}

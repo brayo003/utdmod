@@ -1,0 +1,97 @@
+{
+  "F1_subclass_identity": {
+    "pass": true,
+    "init_obs_identical": true,
+    "steps": 200,
+    "first_mismatch_step": null,
+    "final_state_hash_identical": true,
+    "final_resource_hash_identical": true,
+    "final_state_hash": "1cfbdf0997493759"
+  },
+  "F2_scramble_observation_only": {
+    "pass": true,
+    "substrate_initial_identical": true,
+    "substrate_final_identical": true,
+    "resource_hash_identical": true,
+    "state_hash_identical": true,
+    "observations_differ": true,
+    "steps": 120
+  },
+  "F3_observation_modes": {
+    "pass": true,
+    "modes": {
+      "full": {
+        "obs_len": 32,
+        "M_channel": [
+          0.00015828313189558685,
+          0.003557830350473523,
+          4.543768682196969e-06,
+          3.489411392365582e-05,
+          2.8823111279052682e-05
+        ],
+        "M_channel_absmax": 0.003557830350473523
+      },
+      "resource_only": {
+        "obs_len": 32,
+        "M_channel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "M_channel_absmax": 0.0
+      },
+      "m_ablation": {
+        "obs_len": 32,
+        "M_channel": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "M_channel_absmax": 0.0
+      }
+    },
+    "full_exposes_M": true,
+    "resource_only_zeros_M": true,
+    "m_ablation_zeros_M": true
+  },
+  "F4_layout": {
+    "pass": true,
+    "layout": {
+      "obs_dim": 32,
+      "blocks": [
+        "self",
+        "neighbour_N",
+        "neighbour_S",
+        "neighbour_W",
+        "neighbour_E"
+      ],
+      "block_width": 6,
+      "per_block_fields": [
+        "activation",
+        "memory(M)",
+        "fieldDepth",
+        "baseline",
+        "structuralResistance",
+        "resource_normalised"
+      ],
+      "M_indices_per_block": 1,
+      "M_global_indices": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "position_indices": [
+        30,
+        31
+      ],
+      "sender_state_present": false
+    }
+  },
+  "all_pass": true
+}

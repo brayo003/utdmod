@@ -1,0 +1,384 @@
+{
+  "deliverable": "Stage B5 campaign preflight (bounded; no registered campaign)",
+  "backend": "accelerated",
+  "activation_utc": "2026-12-12T12:58:37Z",
+  "torch_threads": 1,
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "registered_params": {
+    "w2": {
+      "kappa_cap": 0.5,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05
+    },
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "directions": [
+      "0->1",
+      "1->0"
+    ],
+    "primary_obs_mode": "resource_only",
+    "m_TV": 0.05,
+    "alpha": 0.05,
+    "holm_family": [
+      "G3",
+      "G4",
+      "G5"
+    ]
+  },
+  "preflight_seed": 7,
+  "preflight_steps": 120,
+  "sections": {
+    "PF1_frozen_integrity": {
+      "sha256": {
+        "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+        "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+        "phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+        "accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+        "stagec_backend.py": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+        "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9",
+        "stage2b_b_ppo.py": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da"
+      },
+      "expected": {
+        "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+        "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+        "phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+        "accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+        "stagec_backend.py": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+        "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9",
+        "stage2b_b_ppo.py": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da"
+      },
+      "all_match": true,
+      "changed": {},
+      "pass": true
+    },
+    "PF2_receiver_integrity": {
+      "files": {
+        "pb_seed500.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed500.pt",
+          "sha256": "f00179721ca0e8ab134bc5557ee18947f1aaee199907686e64403725eae622c5",
+          "expected": "f00179721ca0e8ab134bc5557ee18947f1aaee199907686e64403725eae622c5",
+          "match": true
+        },
+        "pb_seed501.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed501.pt",
+          "sha256": "16969a8b8a4483ef97e5ba3a712c2f1901a1b20751f8fe2d2338c1bb2c0cd6d9",
+          "expected": "16969a8b8a4483ef97e5ba3a712c2f1901a1b20751f8fe2d2338c1bb2c0cd6d9",
+          "match": true
+        },
+        "pb_seed502.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed502.pt",
+          "sha256": "d050322cae1742bf0b523c72e211c22b9c3604103f608ca5de470fd8de46f55d",
+          "expected": "d050322cae1742bf0b523c72e211c22b9c3604103f608ca5de470fd8de46f55d",
+          "match": true
+        },
+        "pb_seed503.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed503.pt",
+          "sha256": "a09b65022c5b6e1633ba5328a74e25de84ec22ab045f5d763fb67761797482f1",
+          "expected": "a09b65022c5b6e1633ba5328a74e25de84ec22ab045f5d763fb67761797482f1",
+          "match": true
+        },
+        "pb_seed504.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed504.pt",
+          "sha256": "6c3b81714977b31e2c04711888157e22264d0d3a89d1a74db954abf46a353aa5",
+          "expected": "6c3b81714977b31e2c04711888157e22264d0d3a89d1a74db954abf46a353aa5",
+          "match": true
+        },
+        "pb_seed505.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed505.pt",
+          "sha256": "4dde7b0bea389bc32699f958d97c6454cdef40c43651fc7df215b0b5c9989046",
+          "expected": "4dde7b0bea389bc32699f958d97c6454cdef40c43651fc7df215b0b5c9989046",
+          "match": true
+        },
+        "ctr_seed500.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed500.pt",
+          "sha256": "d83f1437e8672b7a68c4ce450019d905086dd7581e368e74556c04c24f9bce06",
+          "expected": "d83f1437e8672b7a68c4ce450019d905086dd7581e368e74556c04c24f9bce06",
+          "match": true
+        },
+        "ctr_seed501.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed501.pt",
+          "sha256": "82e018f36f80f756b5850618b1b2ec3408d3665a3aa5b4c68c5a9713c92ec043",
+          "expected": "82e018f36f80f756b5850618b1b2ec3408d3665a3aa5b4c68c5a9713c92ec043",
+          "match": true
+        },
+        "ctr_seed502.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed502.pt",
+          "sha256": "d322c7002a70336047dc0749c75dcdb890c58bba6ca86d34d1991db0640c3d67",
+          "expected": "d322c7002a70336047dc0749c75dcdb890c58bba6ca86d34d1991db0640c3d67",
+          "match": true
+        },
+        "ctr_seed503.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed503.pt",
+          "sha256": "838f61aedcb30ef947b5653bf7c5b99f26f3913290ca1993f81e82e8810cadd7",
+          "expected": "838f61aedcb30ef947b5653bf7c5b99f26f3913290ca1993f81e82e8810cadd7",
+          "match": true
+        },
+        "ctr_seed504.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed504.pt",
+          "sha256": "d41a56f4b4f3b5225f8e404bd78ebd496dbf1fe2df168185be05269d697478d1",
+          "expected": "d41a56f4b4f3b5225f8e404bd78ebd496dbf1fe2df168185be05269d697478d1",
+          "match": true
+        },
+        "ctr_seed505.pt": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/ctr_seed505.pt",
+          "sha256": "6adf95cf8c30cc998a2b6ba8c1c6f3c5fd00ccaf8f176876562212664e26f181",
+          "expected": "6adf95cf8c30cc998a2b6ba8c1c6f3c5fd00ccaf8f176876562212664e26f181",
+          "match": true
+        }
+      },
+      "all_match": true,
+      "pass": true
+    },
+    "PF3_pb_receiver_load": {
+      "identity": "ma_six_action_receiver_pb_v1",
+      "n_actions": 6,
+      "action_map": null,
+      "checkpoint": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/receiver_train_runs/pb_seed500.pt",
+      "harvest_reachability": {
+        "steps": 20,
+        "harvest_applied_steps": 20,
+        "receiver_yield_sum": 2.0000000000000004,
+        "reachable": true
+      },
+      "harvest_actions": 116,
+      "harvest_fraction": 0.9666666666666667,
+      "receiver_r_harvest": 11.599999999999975,
+      "sender_harvests": 120,
+      "pass": true
+    },
+    "PF4_frozen_reference": {
+      "n_actions": 5,
+      "action_map": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "receiver_action_counts": [
+        0,
+        31,
+        21,
+        12,
+        26,
+        30
+      ],
+      "receiver_never_harvests": true,
+      "sender_harvests": 120,
+      "pass": true,
+      "note": "Reference only; structurally cannot HARVEST (R1 only)."
+    },
+    "PF5_arm_A_deposit_w2": {
+      "deposit_effect_vs_control": 0.20087699190465214,
+      "localised_to_target": true,
+      "M_target_after": 0.490430129468513,
+      "w2": {
+        "res_total_real": 102468.26144411264,
+        "res_total_zero": 102378.94778047038,
+        "effect_total": 89.31366364225687,
+        "pass": true
+      },
+      "pass": true
+    },
+    "PF6_arm_A_without": {
+      "M_hash_suppressed": "2196034177afd00f",
+      "M_hash_control": "2196034177afd00f",
+      "M_hash_active": "bbccd74273546fae",
+      "suppressed_equals_control": true,
+      "active_differs_from_control": true,
+      "note": "Arm D2 = suppress_agents=(sender,); M-field hash only (resource excluded).",
+      "pass": true
+    },
+    "PF7_arm_B_isolation": {
+      "two_independent_grids": true,
+      "peer_grid_unaffected": true,
+      "owner_grid_written": true,
+      "pass": true
+    },
+    "PF8_arm_C_scramble": {
+      "multiset_preserved": true,
+      "morans_I_real": 0.6929273461065182,
+      "morans_I_eff": -0.0079439752475045,
+      "morans_I_null": -0.0009775171065493646,
+      "structure_destroyed": true,
+      "pass": true
+    },
+    "PF9_arm_D1_shadow": {
+      "residual_at_sender_cell": 0.002762075800920638,
+      "residual_at_far_cell": 5.408367324787591e-49,
+      "localised_to_sender": true,
+      "pass": true,
+      "note": "D1 is PROVISIONAL / diagnostic only; D2 replay is the clean primary."
+    },
+    "PF10_estimators": {
+      "estimators": {
+        "T_recv_Awith_Awithout": {
+          "status": "OK",
+          "T_recv": 0.0,
+          "p_value": 1.0,
+          "N": 2,
+          "B": 4,
+          "seeds": [
+            2000,
+            2001
+          ],
+          "per_unit_TV_mean": 0.0,
+          "per_unit_TV": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "T_recv_Awith_C": {
+          "status": "OK",
+          "T_recv": 0.0,
+          "p_value": 1.0,
+          "N": 2,
+          "B": 4,
+          "seeds": [
+            2000,
+            2001
+          ],
+          "per_unit_TV_mean": 0.0,
+          "per_unit_TV": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "D_recv_harvest": {
+          "status": "OK",
+          "delta": 0.0,
+          "abs_delta": 0.0,
+          "p_value": 1.0,
+          "N": 2,
+          "seeds": [
+            2000,
+            2001
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "D_recv_recovery": {
+          "status": "OK",
+          "delta": 0.0,
+          "abs_delta": 0.0,
+          "p_value": 1.0,
+          "N": 2,
+          "seeds": [
+            2000,
+            2001
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "D_coll": {
+          "status": "OK",
+          "delta": 0.0,
+          "abs_delta": 0.0,
+          "p_value": 1.0,
+          "N": 2,
+          "seeds": [
+            2000,
+            2001
+          ],
+          "per_seed": [
+            0.0,
+            0.0
+          ]
+        },
+        "null_calibration": {
+          "source_blocks": [
+            "A_without",
+            "B",
+            "C"
+          ],
+          "per_block": {
+            "A_without": {
+              "n": 4,
+              "sd_receiver_recovery": 0.0,
+              "sd_collective_recovery": 6.290011890694329e-07
+            },
+            "B": {
+              "n": 4,
+              "sd_receiver_recovery": 0.0,
+              "sd_collective_recovery": 0.0
+            },
+            "C": {
+              "n": 4,
+              "sd_receiver_recovery": 0.0,
+              "sd_collective_recovery": 0.0
+            }
+          },
+          "SD_null_receiver_recovery": 0.0,
+          "SD_null_collective_recovery": 2.0966706302314429e-07,
+          "m_R_receiver": 0.0,
+          "m_R_collective": 6.290011890694329e-07,
+          "rule": "threshold = 3 \u00d7 SD_null (rule fixed in \u00a77.2(c); number produced pre-outcome)"
+        }
+      },
+      "all_finite": true,
+      "harvest_recovery_separated": true,
+      "pass": true
+    },
+    "PF11_paired_matching": {
+      "initial_hashes_by_direction": {
+        "0->1": [
+          "3956ae7bbfd35b6a"
+        ],
+        "1->0": [
+          "3956ae7bbfd35b6a"
+        ]
+      },
+      "matched": true,
+      "pass": true
+    },
+    "PF12_replay_determinism": {
+      "hash_run1": "9e7ae891626f0ab5",
+      "hash_run2": "9e7ae891626f0ab5",
+      "resource_hash_match": true,
+      "pass": true
+    },
+    "PF13_resume": {
+      "first_status": "completed",
+      "second_status": "exists",
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/campaign_preflight_runs/PF_resume__seed2000__dir0->1.json",
+      "skipped_completed": true,
+      "pass": true
+    },
+    "PF14_atomic_persistence": {
+      "roundtrip_ok": true,
+      "no_tmp_leftover": true,
+      "pass": true
+    },
+    "PF15_prior_module_preflights": {
+      "results": {
+        "P1": true,
+        "P2": true,
+        "P3": true,
+        "P4": true,
+        "P5": true,
+        "P6": true,
+        "P7": true,
+        "P8": true
+      },
+      "all_pass": true,
+      "pass": true
+    }
+  },
+  "errors": {},
+  "all_pass": true,
+  "wall_seconds": 115.5
+}

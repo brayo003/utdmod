@@ -1,0 +1,57 @@
+{
+  "purpose": "Gate-1 evaluation machinery self-test (NOT registered evidence)",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "seed": 0,
+  "arm": "A",
+  "tiny_eps": 4,
+  "T1_no_perturbation": {
+    "traj_hash_full": "3eab020cf6cd0a49b521dfa97599693600fb4f46a4336eb59c79b3f9aa82d18c",
+    "traj_hash_with_curve": "3eab020cf6cd0a49b521dfa97599693600fb4f46a4336eb59c79b3f9aa82d18c",
+    "traj_hash_identical": true,
+    "final_agent_hashes_identical": true,
+    "numpy_rng_hash_identical": true,
+    "torch_rng_hash_identical": true,
+    "curve_artifacts": [
+      "curve_ep0001.json",
+      "curve_ep0002.json",
+      "curve_ep0003.json",
+      "curve_ep0004.json"
+    ],
+    "curve_artifact_count_ok": true,
+    "pass": true
+  },
+  "T2_resume_identity": {
+    "block1_eps": 1,
+    "block2_eps": 3,
+    "combined_eps": 4,
+    "target_eps": 4,
+    "traj_hash_full": "3eab020cf6cd0a49b521dfa97599693600fb4f46a4336eb59c79b3f9aa82d18c",
+    "traj_hash_combined": "3eab020cf6cd0a49b521dfa97599693600fb4f46a4336eb59c79b3f9aa82d18c",
+    "traj_hash_identical": true,
+    "final_agent_hashes_identical": true,
+    "final_state_hash_identical": true,
+    "numpy_rng_hash_identical": true,
+    "pass": true
+  },
+  "T3_eval_primitives": {
+    "initial_baseline_has_sampled": true,
+    "initial_baseline_has_greedy": true,
+    "initial_baseline_sampled_recovery": 1.266909915640149,
+    "random_baseline_eval_starts": {
+      "indices": [
+        0,
+        2,
+        4
+      ],
+      "recovery_mean": 0.44779829346801053,
+      "discovery_rate": 0.52
+    },
+    "synthetic_pass_gate1": "PASS",
+    "synthetic_fail_gate1": "FAIL",
+    "synthetic_pass_g1b_registered": true,
+    "pass": true
+  },
+  "all_pass": true,
+  "wall_seconds": 249.25,
+  "peak_rss_mib": 748.0
+}

@@ -1,0 +1,320 @@
+{
+  "gates": {
+    "G1_deposition": {
+      "observable": "\u0394M at the opportunity (A_with \u2212 A_without, single cell)",
+      "value": 1.5041943459646203,
+      "threshold": 1e-09,
+      "pass": true,
+      "aggregation": "single-cell",
+      "horizon_steps": 800,
+      "contrast": "A_with \u2212 A_without"
+    },
+    "G2_reception": {
+      "observable": "receiver-observation effect (A_with \u2212 A_without)",
+      "value": 0.001242538293202718,
+      "threshold": 5.1489e-06,
+      "pass": true,
+      "aggregation": "final-observation (32-D, max-abs)",
+      "horizon_steps": 800,
+      "contrast": "A_with \u2212 A_without"
+    },
+    "G2b_exploitation": {
+      "estimator": "D_recv_harvest (A_with \u2212 A_without)",
+      "status": "OK",
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "p_value": 1.0,
+      "N": 6,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "R2 mechanism check; not in the Holm family (\u00a75)."
+    },
+    "G3_causal_dependence": {
+      "contrast": "A_with vs A_without (D2)",
+      "status": "OK",
+      "T_recv": 0.0,
+      "p_value": 1.0,
+      "N": 6,
+      "B": 64,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "per_unit_TV_mean": 0.0,
+      "per_unit_TV": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holm": {
+        "p": 1.0,
+        "threshold": 0.025,
+        "reject": false,
+        "rank": 1
+      },
+      "meaningful_T_recv": false
+    },
+    "G4_spatial_dependence": {
+      "contrast": "A_with vs C",
+      "status": "OK",
+      "T_recv": 0.0031249999999999954,
+      "p_value": 0.13846153846153847,
+      "N": 6,
+      "B": 64,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "per_unit_TV_mean": 0.0033333333333333283,
+      "per_unit_TV": [
+        0.0012499999999999872,
+        0.0012499999999999872,
+        0.005000000000000001,
+        0.005000000000000001,
+        0.003749999999999959,
+        0.003749999999999959,
+        0.0,
+        0.0,
+        0.0012499999999999994,
+        0.0012499999999999994,
+        0.00875000000000002,
+        0.00875000000000002
+      ],
+      "holm": {
+        "p": 0.13846153846153847,
+        "threshold": 0.016666666666666666,
+        "reject": false,
+        "rank": 0
+      },
+      "meaningful_T_recv": false
+    },
+    "G5_collective_utility": {
+      "contrast": "A_with vs B",
+      "status": "OK",
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "p_value": 1.0,
+      "N": 6,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005
+      ],
+      "per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "holm": {
+        "p": 1.0,
+        "threshold": 0.05,
+        "reject": false,
+        "rank": 2
+      },
+      "meaningful_utility": false,
+      "D_recv_harvest": {
+        "status": "OK",
+        "delta": 0.04999999999999716,
+        "abs_delta": 0.04999999999999716,
+        "p_value": 0.5076923076923077,
+        "N": 6,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "per_seed": [
+          0.0,
+          0.09999999999999432,
+          0.19999999999998863,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "G7_persistence": {
+      "delay_curve": {
+        "0": 75.66666666666664,
+        "40": {
+          "mean_receiver_r_harvest": 72.08333333333351,
+          "retained": false
+        },
+        "80": {
+          "mean_receiver_r_harvest": 68.3000000000004,
+          "retained": false
+        },
+        "160": {
+          "mean_receiver_r_harvest": 60.78333333333393,
+          "retained": false
+        }
+      },
+      "null_mean_receiver_r_harvest": 75.66666666666663,
+      "m_R_receiver": 0.02875844360196262,
+      "any_nonzero_delay_retains": false,
+      "pass": false
+    },
+    "secondary": {
+      "D_recv_recovery_Awith_vs_Awithout": {
+        "status": "OK",
+        "delta": -0.01231362988892113,
+        "abs_delta": 0.01231362988892113,
+        "p_value": 1.0,
+        "N": 6,
+        "seeds": [
+          1000,
+          1001,
+          1002,
+          1003,
+          1004,
+          1005
+        ],
+        "per_seed": [
+          0.0,
+          -0.07388177933352678,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "holm": {
+      "G4": {
+        "p": 0.13846153846153847,
+        "threshold": 0.016666666666666666,
+        "reject": false,
+        "rank": 0
+      },
+      "G3": {
+        "p": 1.0,
+        "threshold": 0.025,
+        "reject": false,
+        "rank": 1
+      },
+      "G5": {
+        "p": 1.0,
+        "threshold": 0.05,
+        "reject": false,
+        "rank": 2
+      }
+    },
+    "holm_family": [
+      "G3",
+      "G4",
+      "G5"
+    ],
+    "alpha": 0.05,
+    "thresholds_used": {
+      "m_TV": 0.05,
+      "m_R_receiver": 0.02875844360196262,
+      "m_R_collective": 3.9635004442612365,
+      "G1": 1e-09,
+      "G2": 5.1489e-06
+    }
+  },
+  "evidence_tier": {
+    "tier": "NO EVIDENCE",
+    "holm_rejections": [],
+    "holm_reject_count": 0
+  },
+  "thresholds": {
+    "deliverable": "B5a pre-outcome null calibration (\u00a77.2(c))",
+    "generated_utc": "2026-12-12T13:23:54Z",
+    "registered_params": {
+      "w2": {
+        "kappa_cap": 0.5,
+        "kappa_regen": 1.0,
+        "M_ref": 0.05
+      },
+      "m_TV": 0.05,
+      "G1_deposit_min": 1e-09,
+      "G2_recv_obs_min": 5.1489e-06,
+      "alpha": 0.05,
+      "holm_family": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    "calibration": {
+      "source_blocks": [
+        "A_without",
+        "B",
+        "C"
+      ],
+      "per_block": {
+        "A_without": {
+          "n": 12,
+          "sd_receiver_recovery": 0.028758443601962617,
+          "sd_collective_recovery": 3.9635004442612365
+        },
+        "B": {
+          "n": 12,
+          "sd_receiver_recovery": 0.0,
+          "sd_collective_recovery": 0.0
+        },
+        "C": {
+          "n": 12,
+          "sd_receiver_recovery": 0.0,
+          "sd_collective_recovery": 0.0
+        }
+      },
+      "SD_null_receiver_recovery": 0.009586147867320873,
+      "SD_null_collective_recovery": 1.3211668147537454,
+      "m_R_receiver": 0.02875844360196262,
+      "m_R_collective": 3.9635004442612365,
+      "rule": "threshold = 3 \u00d7 SD_null (rule fixed in \u00a77.2(c); number produced pre-outcome)"
+    },
+    "thresholds": {
+      "m_R_receiver": 0.02875844360196262,
+      "m_R_collective": 3.9635004442612365,
+      "m_TV": 0.05
+    },
+    "note": "Rule pre-registered; the NUMBERS are produced from deposit-off data only, before any treatment rollout is inspected.  Never adjusted after a result.",
+    "context": {
+      "rule": "B5a deposit-off only; written pre-treatment"
+    }
+  },
+  "missing_units": []
+}

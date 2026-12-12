@@ -1,0 +1,181 @@
+{
+  "deliverable": "Stage B3 \u2014 multi-agent fidelity gate",
+  "backend": "accelerated",
+  "activation": {
+    "backend": "accelerated",
+    "bound_to": "AccelGrid",
+    "env_module": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+    "reference_module": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/UTD_STAGE_C_CALIBRATION/scripts/java_faithful_substrate.py",
+    "accelerated_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "adopted_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "sha_verified": true,
+    "host": {
+      "hostname": "pop-os",
+      "platform": "Linux-6.17.4-76061704-generic-x86_64-with-glibc2.35",
+      "machine": "x86_64",
+      "cpu_logical_cores": 4,
+      "python": "3.10.12",
+      "numpy": "1.26.4",
+      "numba": "0.67.0"
+    },
+    "activated_utc": "2026-12-12T01:19:00Z"
+  },
+  "torch_threads": 1,
+  "checks": {
+    "F0_frozen_integrity": {
+      "sha256": {
+        "faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+        "java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+        "phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+        "accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+        "stagec_backend.py": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+        "ppo_architecture.py": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9",
+        "stage2b_b_ppo.py": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da"
+      },
+      "matches_registered_prefix": {
+        "faithful_marl_env.py": true,
+        "accelerated_substrate.py": true,
+        "java_faithful_substrate.py": true
+      },
+      "all_matched": true
+    },
+    "F1_stage3_baseline": {
+      "n_steps": 300,
+      "all_off": {
+        "max_field_diff": 0.0,
+        "max_reward_diff": 0.0,
+        "max_resource_diff": 0.0,
+        "bit_identical": true
+      },
+      "coupling_on_kappa0": {
+        "max_field_diff": 0.0,
+        "max_reward_diff": 0.0,
+        "max_resource_diff": 0.0,
+        "bit_identical": true
+      },
+      "pass": true
+    },
+    "F2_two_agent_env_bitidentical": {
+      "field": 0.0,
+      "reward": 0.0,
+      "obs": 0.0,
+      "resource": 0.0,
+      "bit_identical": true,
+      "n_steps": 200,
+      "seed": 4242,
+      "n_steps_with_harvest": 62
+    },
+    "F3_coupling_kappa0_bitidentical": {
+      "field": 0.0,
+      "reward": 0.0,
+      "obs": 0.0,
+      "resource": 0.0,
+      "bit_identical": true,
+      "n_steps": 200,
+      "seed": 4243,
+      "coupling_active": true
+    },
+    "F4_single_agent_trajectory": {
+      "snapshot_hash": "5889ebc7e3ee20b5",
+      "start": [
+        16,
+        10
+      ],
+      "modes": {
+        "greedy": {
+          "actor_init_hashes_matched": true,
+          "actor_init_hash": "834ad88f25d59da4",
+          "env_vs_faithful": {
+            "identical": true,
+            "diffs": {}
+          },
+          "driver_vs_faithful": {
+            "identical": true,
+            "diffs": {}
+          },
+          "ref_recovery": 0.0,
+          "env_recovery": 0.0,
+          "driver_recovery": 0.0,
+          "ref_final_state_hash": "ebf1d3a760b21c01",
+          "driver_final_state_hash": "ebf1d3a760b21c01",
+          "pass": true
+        },
+        "train": {
+          "actor_init_hashes_matched": true,
+          "actor_init_hash": "834ad88f25d59da4",
+          "env_vs_faithful": {
+            "identical": true,
+            "diffs": {}
+          },
+          "driver_vs_faithful": {
+            "identical": true,
+            "diffs": {}
+          },
+          "ref_recovery": 0.0,
+          "env_recovery": 0.0,
+          "driver_recovery": 0.0,
+          "ref_final_state_hash": "ebf1d3a760b21c01",
+          "driver_final_state_hash": "ebf1d3a760b21c01",
+          "pass": true
+        }
+      },
+      "pass": true
+    },
+    "S_two_agent_driver_smoke": {
+      "steps": 40,
+      "role_smoke": {
+        "swap=False": {
+          "sender": 0,
+          "receiver": 1,
+          "receiver_recovery": 0.0,
+          "sender_recovery": 0.0,
+          "harvest_used": 16,
+          "joint_update_ok": true,
+          "actions_agent0": [
+            10,
+            12,
+            9,
+            5,
+            3,
+            1
+          ],
+          "actions_agent1": [
+            6,
+            8,
+            7,
+            5,
+            10,
+            4
+          ]
+        },
+        "swap=True": {
+          "sender": 1,
+          "receiver": 0,
+          "receiver_recovery": 0.0,
+          "sender_recovery": 0.0,
+          "harvest_used": 16,
+          "joint_update_ok": true,
+          "actions_agent0": [
+            10,
+            12,
+            9,
+            4,
+            3,
+            2
+          ],
+          "actions_agent1": [
+            6,
+            8,
+            7,
+            5,
+            10,
+            4
+          ]
+        }
+      },
+      "pass": true
+    }
+  },
+  "fidelity_pass": true,
+  "driver_smoke_pass": true
+}

@@ -1,0 +1,58 @@
+{
+  "deliverable": "B5a pre-outcome null calibration (\u00a77.2(c))",
+  "generated_utc": "2026-12-12T13:23:54Z",
+  "registered_params": {
+    "w2": {
+      "kappa_cap": 0.5,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05
+    },
+    "m_TV": 0.05,
+    "G1_deposit_min": 1e-09,
+    "G2_recv_obs_min": 5.1489e-06,
+    "alpha": 0.05,
+    "holm_family": [
+      "G3",
+      "G4",
+      "G5"
+    ]
+  },
+  "calibration": {
+    "source_blocks": [
+      "A_without",
+      "B",
+      "C"
+    ],
+    "per_block": {
+      "A_without": {
+        "n": 12,
+        "sd_receiver_recovery": 0.028758443601962617,
+        "sd_collective_recovery": 3.9635004442612365
+      },
+      "B": {
+        "n": 12,
+        "sd_receiver_recovery": 0.0,
+        "sd_collective_recovery": 0.0
+      },
+      "C": {
+        "n": 12,
+        "sd_receiver_recovery": 0.0,
+        "sd_collective_recovery": 0.0
+      }
+    },
+    "SD_null_receiver_recovery": 0.009586147867320873,
+    "SD_null_collective_recovery": 1.3211668147537454,
+    "m_R_receiver": 0.02875844360196262,
+    "m_R_collective": 3.9635004442612365,
+    "rule": "threshold = 3 \u00d7 SD_null (rule fixed in \u00a77.2(c); number produced pre-outcome)"
+  },
+  "thresholds": {
+    "m_R_receiver": 0.02875844360196262,
+    "m_R_collective": 3.9635004442612365,
+    "m_TV": 0.05
+  },
+  "note": "Rule pre-registered; the NUMBERS are produced from deposit-off data only, before any treatment rollout is inspected.  Never adjusted after a result.",
+  "context": {
+    "rule": "B5a deposit-off only; written pre-treatment"
+  }
+}

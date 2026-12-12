@@ -1,0 +1,209 @@
+{
+  "protocol": "D5-7/Rev3.1",
+  "train_eps": 300,
+  "steps": 800,
+  "train_seeds": [
+    500,
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "heldout_seeds": [
+    600,
+    601,
+    602
+  ],
+  "opportunity_lattice": [
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      8,
+      24
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      16,
+      24
+    ],
+    [
+      24,
+      8
+    ],
+    [
+      24,
+      16
+    ],
+    [
+      24,
+      24
+    ]
+  ],
+  "per_seed": {
+    "500": {
+      "done_episodes": 300,
+      "r_harvest_first20": 67.10333333333351,
+      "r_harvest_last20": 76.8449999999999,
+      "r_harvest_delta": 9.74166666666639,
+      "harvest_fraction_last20": 0.9605625,
+      "harvest_fraction_first20": 0.8387916666666666,
+      "entropy_first": 1.7478387208282948,
+      "entropy_last": 0.12020734983496367,
+      "weight_delta_final": 1.422239609556088,
+      "signal_increase": true
+    },
+    "501": {
+      "done_episodes": 300,
+      "r_harvest_first20": 68.15500000000014,
+      "r_harvest_last20": 71.96666666666687,
+      "r_harvest_delta": 3.8116666666667243,
+      "harvest_fraction_last20": 0.8995833333333333,
+      "harvest_fraction_first20": 0.8519375,
+      "entropy_first": 1.7490579111874103,
+      "entropy_last": 0.2893376414105296,
+      "weight_delta_final": 1.5012676202524537,
+      "signal_increase": true
+    },
+    "502": {
+      "done_episodes": 300,
+      "r_harvest_first20": 66.65833333333345,
+      "r_harvest_last20": 74.46666666666671,
+      "r_harvest_delta": 7.808333333333266,
+      "harvest_fraction_last20": 0.9308333333333334,
+      "harvest_fraction_first20": 0.8332291666666667,
+      "entropy_first": 1.737380508184433,
+      "entropy_last": 0.3698326813057065,
+      "weight_delta_final": 1.6905057453099952,
+      "signal_increase": true
+    },
+    "503": {
+      "done_episodes": 300,
+      "r_harvest_first20": 64.4900000000001,
+      "r_harvest_last20": 75.21166666666666,
+      "r_harvest_delta": 10.721666666666565,
+      "harvest_fraction_last20": 0.9401458333333335,
+      "harvest_fraction_first20": 0.806125,
+      "entropy_first": 1.70459160476923,
+      "entropy_last": 0.2702932672575116,
+      "weight_delta_final": 1.6719713294718743,
+      "signal_increase": true
+    },
+    "504": {
+      "done_episodes": 300,
+      "r_harvest_first20": 65.37333333333349,
+      "r_harvest_last20": 75.17666666666668,
+      "r_harvest_delta": 9.803333333333185,
+      "harvest_fraction_last20": 0.9397083333333333,
+      "harvest_fraction_first20": 0.8171666666666666,
+      "entropy_first": 1.727239830493927,
+      "entropy_last": 0.35552985429763795,
+      "weight_delta_final": 1.3967630261733752,
+      "signal_increase": true
+    },
+    "505": {
+      "done_episodes": 300,
+      "r_harvest_first20": 61.623333333333605,
+      "r_harvest_last20": 75.63999999999997,
+      "r_harvest_delta": 14.016666666666367,
+      "harvest_fraction_last20": 0.9455000000000001,
+      "harvest_fraction_first20": 0.7702916666666667,
+      "entropy_first": 1.726414579898119,
+      "entropy_last": 0.31859284672886135,
+      "weight_delta_final": 1.6581075360522128,
+      "signal_increase": true
+    }
+  },
+  "errors": {},
+  "prior_harvest_fraction_sampled": 0.11819444444444446,
+  "heldout": {
+    "pb": {
+      "per_policy": {
+        "500": {
+          "greedy": 1.0,
+          "sampled": 0.978611111111111
+        },
+        "501": {
+          "greedy": 1.0,
+          "sampled": 0.9315277777777777
+        },
+        "502": {
+          "greedy": 1.0,
+          "sampled": 0.9458333333333334
+        },
+        "503": {
+          "greedy": 1.0,
+          "sampled": 0.96375
+        },
+        "504": {
+          "greedy": 1.0,
+          "sampled": 0.9287500000000001
+        },
+        "505": {
+          "greedy": 1.0,
+          "sampled": 0.9037499999999999
+        }
+      },
+      "harvest_fraction_greedy": 1.0,
+      "harvest_fraction_sampled": 0.942037037037037
+    },
+    "ctr": {
+      "per_policy": {
+        "500": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        },
+        "501": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        },
+        "502": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        },
+        "503": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        },
+        "504": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        },
+        "505": {
+          "greedy": 0.0,
+          "sampled": 0.0
+        }
+      },
+      "harvest_fraction_greedy": 0.0,
+      "harvest_fraction_sampled": 0.0
+    }
+  },
+  "acceptance": {
+    "A_train_curve_increases": true,
+    "aggregate_r_harvest_first20": 65.56722222222238,
+    "aggregate_r_harvest_last20": 74.88444444444447,
+    "B_harvest_fraction_nontrivial": true,
+    "final_harvest_fraction": 0.9360555555555554,
+    "threshold_max(0.05,3*prior)": 0.35458333333333336,
+    "prior_harvest_fraction": 0.11819444444444446,
+    "seeds_with_increase": 6,
+    "n_seeds": 6,
+    "C_heldout_trained_gt_prior": true,
+    "pb_heldout_harvest_sampled": 0.942037037037037
+  },
+  "exploitation_capable": true,
+  "verdict": "LEARNING SIGNAL CONFIRMED \u2014 receiver exploitation-capable"
+}

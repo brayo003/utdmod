@@ -1,0 +1,121 @@
+{
+  "probe": "B5.1 \u00a75 positive control",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "seed": 0,
+  "steps": 120,
+  "checks": {
+    "1_deposition": {
+      "dM_target": 0.18823243168565146,
+      "M_control_cell_after": 1.598045985294728e-47,
+      "M_field_sum": 2.5163525235072726,
+      "localised_to_target": true,
+      "pass": true
+    },
+    "2_M_obs_tensor_changes": {
+      "intersecting_M_diff": 0.20087698101997375,
+      "pass": true
+    },
+    "3_distinguish_deposit_vs_nodeposit": {
+      "intersecting_obs_max_abs_diff": 0.3238736654166132,
+      "pass": true
+    },
+    "4_local_obs_changes_when_footprint_intersects": {
+      "intersecting_obs_max_abs_diff": 0.3238736654166132,
+      "neighbouring_obs_max_abs_diff": 0.08014587710931664,
+      "outside_obs_max_abs_diff": 0.004818527850147802,
+      "pass": true
+    },
+    "5_scramble": {
+      "multiset_preserved": true,
+      "morans_I_real": 0.6929273461065182,
+      "morans_I_scrambled": -0.008148939441552157,
+      "morans_I_null": -0.0009775171065493646,
+      "structure_destroyed": true,
+      "substrate_untouched_by_scramble": true,
+      "pass": true
+    },
+    "6_no_sender_coord_leak": {
+      "receiver_obs_invariant_to_sender_position": true,
+      "obs_dim": 32,
+      "sender_state_present": false,
+      "position_field_is_self": true,
+      "pass": true
+    }
+  },
+  "positions": {
+    "intersecting": {
+      "receiver_pos": [
+        16,
+        16
+      ],
+      "obs_max_abs_diff": 0.3238736654166132,
+      "obs_l2_diff": 0.4479884278893756,
+      "M_channel_deposit": [
+        0.4904301166534424,
+        0.2827622890472412,
+        0.30649980902671814,
+        0.3405604362487793,
+        0.3718838095664978
+      ],
+      "M_channel_no_deposit": [
+        0.28955313563346863,
+        0.2616859972476959,
+        0.285261869430542,
+        0.3191361129283905,
+        0.3502144515514374
+      ],
+      "M_channel_max_abs_diff": 0.20087698101997375,
+      "obs_changes": true
+    },
+    "neighbouring": {
+      "receiver_pos": [
+        16,
+        18
+      ],
+      "obs_max_abs_diff": 0.08014587710931664,
+      "obs_l2_diff": 0.08999605512544957,
+      "M_channel_deposit": [
+        0.04359731450676918,
+        0.30649980902671814,
+        0.003557830350473523,
+        0.017428599298000336,
+        0.014635628089308739
+      ],
+      "M_channel_no_deposit": [
+        0.04303509369492531,
+        0.285261869430542,
+        0.003563100937753916,
+        0.017450494691729546,
+        0.014661277644336224
+      ],
+      "M_channel_max_abs_diff": 0.021237939596176147,
+      "obs_changes": true
+    },
+    "outside": {
+      "receiver_pos": [
+        16,
+        20
+      ],
+      "obs_max_abs_diff": 0.004818527850147802,
+      "obs_l2_diff": 0.005146504091450739,
+      "M_channel_deposit": [
+        0.00015828313189558685,
+        0.003557830350473523,
+        4.543768682196969e-06,
+        3.489411392365582e-05,
+        2.8823111279052682e-05
+      ],
+      "M_channel_no_deposit": [
+        0.00015840042033232749,
+        0.003563100937753916,
+        4.544882813206641e-06,
+        3.492090763757005e-05,
+        2.8845915949204937e-05
+      ],
+      "M_channel_max_abs_diff": 5.270587280392647e-06,
+      "obs_changes": true
+    }
+  },
+  "all_pass": true,
+  "verdict": "POSITIVE CONTROL PASS"
+}

@@ -1,0 +1,774 @@
+{
+  "stage": "2b-D Gate-2 PREFLIGHT (non-registered)",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "base_snapshot": {
+    "centres": [
+      [
+        16,
+        16
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        13,
+        20
+      ],
+      [
+        19,
+        19
+      ]
+    ],
+    "train_centres": [
+      [
+        16,
+        16
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        20,
+        14
+      ],
+      [
+        13,
+        20
+      ]
+    ],
+    "holdout": [
+      19,
+      19
+    ]
+  },
+  "P0_design_preflight": {
+    "checks": {
+      "arms": {
+        "A": {
+          "substrate_zero": true,
+          "memory_zero": true,
+          "position_present": true,
+          "position_values": [
+            0.645161,
+            0.516129
+          ],
+          "max_obs_memory": 0.0
+        },
+        "B": {
+          "substrate_zero": false,
+          "memory_zero": false,
+          "position_present": true,
+          "position_values": [
+            0.645161,
+            0.516129
+          ],
+          "max_obs_memory": 0.0030090368818491697
+        },
+        "C": {
+          "substrate_zero": false,
+          "memory_zero": false,
+          "position_present": true,
+          "position_values": [
+            0.645161,
+            0.516129
+          ],
+          "max_obs_memory": 0.000817981141153723
+        },
+        "D": {
+          "substrate_zero": false,
+          "memory_zero": true,
+          "position_present": true,
+          "position_values": [
+            0.645161,
+            0.516129
+          ],
+          "max_obs_memory": 0.0
+        }
+      },
+      "initial_state_identical_across_arms": true,
+      "physics_action_invariant": true,
+      "harvest_actions_used": 0,
+      "reward_arm_independent": true,
+      "pass": true
+    },
+    "notes": [
+      "Reward is R = survival(0.01) + resource*yield[HARVEST] + degradation*max(0,dD) + 0.3*M*[A<0.01 and M>0.1]. HARVEST is structurally disabled (ACT_MAP excludes it) so no harvest reward is available; the only patch-dependent reward lever is recovery. Reward is a function of the (arm-independent) state, so arms differ ONLY in the observation channel."
+    ]
+  },
+  "P1_observability": {
+    "radial_M_from_centre_plus_x": {
+      "0": 0.30219769778286154,
+      "1": 0.38141482230655116,
+      "2": 0.043782766848282875,
+      "3": 0.0030090369200152737,
+      "4": 5.159258698241104e-05,
+      "5": 5.286732546344972e-07,
+      "6": 4.477653570858312e-09
+    },
+    "M_rec_threshold": 0.1,
+    "observable_M_by_agent_distance": {
+      "0": {
+        "max_obs_M": 0.38141482230655116,
+        "self_M": 0.30219769778286154
+      },
+      "1": {
+        "max_obs_M": 0.38141482230655116,
+        "self_M": 0.38141482230655116
+      },
+      "2": {
+        "max_obs_M": 0.38141482230655116,
+        "self_M": 0.043782766848282875
+      },
+      "3": {
+        "max_obs_M": 0.043782766848282875,
+        "self_M": 0.0030090369200152737
+      },
+      "4": {
+        "max_obs_M": 0.0030090369200152737,
+        "self_M": 5.159258698241104e-05
+      },
+      "5": {
+        "max_obs_M": 5.159258698241104e-05,
+        "self_M": 5.286732546344972e-07
+      },
+      "6": {
+        "max_obs_M": 5.286732546344972e-07,
+        "self_M": 4.477653570858312e-09
+      }
+    },
+    "signal_horizon_manhattan": 3,
+    "registered_band_start_observable_M": {
+      "min": 0.0030090369200152737,
+      "median": 0.00948266519097325,
+      "max": 0.018767069118526967,
+      "mean": 0.009938058832654728,
+      "frac_start_obs_ge_Mrec": 0.0,
+      "frac_start_obs_ge_1e-3": 1.0,
+      "n": 32
+    },
+    "B_vs_C_obs_divergence_at_start": {
+      "mem_channel_L1_mean": 0.030487277378225677,
+      "mem_channel_L1_min": 0.003078826950400047,
+      "full_obs_L1_mean": 0.1022765150923548
+    }
+  },
+  "P2_utility": {
+    "reps": 60,
+    "bands": {
+      "d2": {
+        "per_centre": {
+          "16,16": {
+            "blind": {
+              "discovery": 0.8354166666666667,
+              "recovery": 0.7524800699532262,
+              "time_to_discovery": 174.36666666666665
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.2729599635669,
+              "time_to_discovery": 1.0
+            },
+            "scramble": {
+              "discovery": 0.10625000000000001,
+              "recovery": 6.645468628467674,
+              "time_to_discovery": 715.125
+            }
+          },
+          "12,13": {
+            "blind": {
+              "discovery": 0.8291666666666668,
+              "recovery": 0.709443894926795,
+              "time_to_discovery": 181.95833333333331
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.27295996356791,
+              "time_to_discovery": 1.0
+            },
+            "scramble": {
+              "discovery": 0.64375,
+              "recovery": 41.13357893594582,
+              "time_to_discovery": 296.79583333333335
+            }
+          },
+          "20,14": {
+            "blind": {
+              "discovery": 0.8500000000000001,
+              "recovery": 0.7318030207032264,
+              "time_to_discovery": 160.96666666666667
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.27295996359845,
+              "time_to_discovery": 1.0
+            },
+            "scramble": {
+              "discovery": 0.24375,
+              "recovery": 7.197015444018315,
+              "time_to_discovery": 605.3583333333333
+            }
+          },
+          "13,20": {
+            "blind": {
+              "discovery": 0.8270833333333333,
+              "recovery": 0.7553174738437952,
+              "time_to_discovery": 189.33125
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.27295996357743,
+              "time_to_discovery": 1.0
+            },
+            "scramble": {
+              "discovery": 0.46875,
+              "recovery": 9.210212298720657,
+              "time_to_discovery": 425.76458333333335
+            }
+          }
+        },
+        "summary": {
+          "blind": {
+            "discovery_mean": 0.8354166666666667,
+            "recovery_mean": 0.7372611148567607,
+            "time_to_discovery_mean": 176.65572916666667
+          },
+          "oracle": {
+            "discovery_mean": 1.0,
+            "recovery_mean": 64.27295996357768,
+            "time_to_discovery_mean": 1.0
+          },
+          "scramble": {
+            "discovery_mean": 0.365625,
+            "recovery_mean": 16.046568826788118,
+            "time_to_discovery_mean": 510.7609375
+          },
+          "oracle_minus_blind_discovery": 0.1645833333333333,
+          "oracle_minus_scramble_discovery": 0.634375
+        }
+      },
+      "d4_registered": {
+        "per_centre": {
+          "16,16": {
+            "blind": {
+              "discovery": 0.6375,
+              "recovery": 0.5138647189339715,
+              "time_to_discovery": 372.2645833333333
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.06490616315733,
+              "time_to_discovery": 3.0
+            },
+            "scramble": {
+              "discovery": 0.0020833333333333333,
+              "recovery": 0.1334013094146833,
+              "time_to_discovery": 798.3395833333334
+            }
+          },
+          "12,13": {
+            "blind": {
+              "discovery": 0.6416666666666666,
+              "recovery": 0.5297047725743605,
+              "time_to_discovery": 382.1354166666667
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.06490616315831,
+              "time_to_discovery": 3.0
+            },
+            "scramble": {
+              "discovery": 0.09166666666666667,
+              "recovery": 4.2942519484020005,
+              "time_to_discovery": 735.7895833333333
+            }
+          },
+          "20,14": {
+            "blind": {
+              "discovery": 0.6541666666666667,
+              "recovery": 0.5280181368930706,
+              "time_to_discovery": 377.17291666666665
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.06490616318888,
+              "time_to_discovery": 3.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          },
+          "13,20": {
+            "blind": {
+              "discovery": 0.6645833333333333,
+              "recovery": 0.5325974573828983,
+              "time_to_discovery": 372.1020833333333
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 64.06490616316788,
+              "time_to_discovery": 3.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          }
+        },
+        "summary": {
+          "blind": {
+            "discovery_mean": 0.6494791666666666,
+            "recovery_mean": 0.5260462714460752,
+            "time_to_discovery_mean": 375.91874999999993
+          },
+          "oracle": {
+            "discovery_mean": 1.0,
+            "recovery_mean": 64.0649061631681,
+            "time_to_discovery_mean": 3.0
+          },
+          "scramble": {
+            "discovery_mean": 0.023437500000000003,
+            "recovery_mean": 1.106913314454171,
+            "time_to_discovery_mean": 783.5322916666667
+          },
+          "oracle_minus_blind_discovery": 0.3505208333333334,
+          "oracle_minus_scramble_discovery": 0.9765625
+        }
+      },
+      "d6": {
+        "per_centre": {
+          "16,16": {
+            "blind": {
+              "discovery": 0.5333333333333333,
+              "recovery": 0.37934872630313826,
+              "time_to_discovery": 491.5708333333333
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 63.85714251506792,
+              "time_to_discovery": 5.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          },
+          "12,13": {
+            "blind": {
+              "discovery": 0.5249999999999999,
+              "recovery": 0.4333338953070049,
+              "time_to_discovery": 490.37499999999994
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 63.85714251506893,
+              "time_to_discovery": 5.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          },
+          "20,14": {
+            "blind": {
+              "discovery": 0.53125,
+              "recovery": 0.418363097568364,
+              "time_to_discovery": 492.42291666666665
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 63.85714251509948,
+              "time_to_discovery": 5.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          },
+          "13,20": {
+            "blind": {
+              "discovery": 0.5708333333333333,
+              "recovery": 0.4085260146190215,
+              "time_to_discovery": 476.09166666666664
+            },
+            "oracle": {
+              "discovery": 1.0,
+              "recovery": 63.85714251507845,
+              "time_to_discovery": 5.0
+            },
+            "scramble": {
+              "discovery": 0.0,
+              "recovery": 0.0,
+              "time_to_discovery": 800.0
+            }
+          }
+        },
+        "summary": {
+          "blind": {
+            "discovery_mean": 0.5401041666666666,
+            "recovery_mean": 0.40989293344938216,
+            "time_to_discovery_mean": 487.61510416666664
+          },
+          "oracle": {
+            "discovery_mean": 1.0,
+            "recovery_mean": 63.85714251507869,
+            "time_to_discovery_mean": 5.0
+          },
+          "scramble": {
+            "discovery_mean": 0.0,
+            "recovery_mean": 0.0,
+            "time_to_discovery_mean": 800.0
+          },
+          "oracle_minus_blind_discovery": 0.4598958333333334,
+          "oracle_minus_scramble_discovery": 1.0
+        }
+      }
+    }
+  },
+  "verdict": {
+    "P0_design_preflight_pass": true,
+    "P1_signal_horizon_manhattan": 3,
+    "P1_registered_band_start_observable_M_median": 0.00948266519097325,
+    "P2_registered_band_oracle_discovery": 1.0,
+    "P2_registered_band_blind_discovery": 0.6494791666666666,
+    "P2_registered_band_scramble_discovery": 0.023437500000000003,
+    "memory_channel_accessible_at_registered_band": true,
+    "interpretation": "ACCESSIBLE: a perfect reader of the observed memory locates the patch far more often than blind, and the scrambled-memory control degenerates to blind, so the registered B-vs-control comparison can in principle isolate memory. Residual risk is LEARNABILITY (PPO), not information access."
+  },
+  "wall_seconds": 1294.4,
+  "P3_smoke": {
+    "label": "DIAGNOSTIC-SMOKE (NOT REGISTERED EVIDENCE)",
+    "budget_episodes": 30,
+    "seed": 0,
+    "arms": {
+      "A": {
+        "train_recovery_first": 1.0409741763715774,
+        "train_recovery_last": 0.0,
+        "train_entropy_last": 1.4302647279202938,
+        "eval_sampled": {
+          "n": 8,
+          "recovery_mean": 0.11168384019978359,
+          "recovery_per_geom": [
+            0.18449685427015283,
+            0.2877461408940311,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.42122772643408474
+          ],
+          "discovery_rate": 0.375,
+          "discovery_by_geom": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 1.25,
+          "patch_mean": 1.25,
+          "occupancy_ratio_mean": 0.375,
+          "entropy_mean": 1.4354793610982597,
+          "action_dist": [
+            0.33359375,
+            0.18390625,
+            0.0853125,
+            0.0746875,
+            0.3225
+          ],
+          "harvest_used_total": 0
+        },
+        "eval_greedy": {
+          "n": 8,
+          "recovery_mean": 0.0,
+          "recovery_per_geom": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "discovery_rate": 0.0,
+          "discovery_by_geom": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "eligible_mean": 0.0,
+          "patch_mean": 0.0,
+          "occupancy_ratio_mean": 0.0,
+          "entropy_mean": 1.4614235311746597,
+          "action_dist": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "harvest_used_total": 0
+        }
+      },
+      "B": {
+        "train_recovery_first": 0.02957822952163745,
+        "train_recovery_last": 0.0,
+        "train_entropy_last": 1.4442792136967182,
+        "eval_sampled": {
+          "n": 8,
+          "recovery_mean": 0.056947330141970356,
+          "recovery_per_geom": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.45557864113576285
+          ],
+          "discovery_rate": 0.125,
+          "discovery_by_geom": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 0.5,
+          "patch_mean": 0.5,
+          "occupancy_ratio_mean": 0.125,
+          "entropy_mean": 1.4294903240911663,
+          "action_dist": [
+            0.19046875,
+            0.13375,
+            0.233125,
+            0.05890625,
+            0.38375
+          ],
+          "harvest_used_total": 0
+        },
+        "eval_greedy": {
+          "n": 8,
+          "recovery_mean": 5.157721656072605,
+          "recovery_per_geom": [
+            41.195672989920226,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.06610025866061427
+          ],
+          "discovery_rate": 0.25,
+          "discovery_by_geom": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 66.0,
+          "patch_mean": 66.0,
+          "occupancy_ratio_mean": 0.25,
+          "entropy_mean": 1.4213857757486403,
+          "action_dist": [
+            0.1428125,
+            0.0,
+            0.0,
+            0.0,
+            0.8571875
+          ],
+          "harvest_used_total": 0
+        }
+      },
+      "C": {
+        "train_recovery_first": 0.8237618734488712,
+        "train_recovery_last": 0.0,
+        "train_entropy_last": 1.3929842019081116,
+        "eval_sampled": {
+          "n": 8,
+          "recovery_mean": 0.10573643979248815,
+          "recovery_per_geom": [
+            0.0,
+            0.27621477643046227,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5696767419094428
+          ],
+          "discovery_rate": 0.25,
+          "discovery_by_geom": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 1.0,
+          "patch_mean": 1.0,
+          "occupancy_ratio_mean": 0.25,
+          "entropy_mean": 1.3996277942880988,
+          "action_dist": [
+            0.17234375,
+            0.1215625,
+            0.3071875,
+            0.04734375,
+            0.3515625
+          ],
+          "harvest_used_total": 0
+        },
+        "eval_greedy": {
+          "n": 8,
+          "recovery_mean": 0.0221658257337737,
+          "recovery_per_geom": [
+            0.09259284264698905,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08473376322320057
+          ],
+          "discovery_rate": 0.25,
+          "discovery_by_geom": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 0.25,
+          "patch_mean": 0.25,
+          "occupancy_ratio_mean": 0.25,
+          "entropy_mean": 1.369651948288083,
+          "action_dist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "harvest_used_total": 0
+        }
+      },
+      "D": {
+        "train_recovery_first": 0.14504698236645824,
+        "train_recovery_last": 0.0,
+        "train_entropy_last": 1.4095825330913068,
+        "eval_sampled": {
+          "n": 8,
+          "recovery_mean": 0.05667876391486201,
+          "recovery_per_geom": [
+            0.09259284264698905,
+            0.27621477643046227,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08462249224144477
+          ],
+          "discovery_rate": 0.375,
+          "discovery_by_geom": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 0.625,
+          "patch_mean": 0.625,
+          "occupancy_ratio_mean": 0.375,
+          "entropy_mean": 1.373573402389884,
+          "action_dist": [
+            0.1715625,
+            0.149375,
+            0.1303125,
+            0.065,
+            0.48375
+          ],
+          "harvest_used_total": 0
+        },
+        "eval_greedy": {
+          "n": 8,
+          "recovery_mean": 0.0221658257337737,
+          "recovery_per_geom": [
+            0.09259284264698905,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08473376322320057
+          ],
+          "discovery_rate": 0.25,
+          "discovery_by_geom": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "eligible_mean": 0.25,
+          "patch_mean": 0.25,
+          "occupancy_ratio_mean": 0.25,
+          "entropy_mean": 1.38290459420532,
+          "action_dist": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "harvest_used_total": 0
+        }
+      }
+    },
+    "note": "Short-budget smoke only. Absence of B>controls here is NOT evidence against the hypothesis (budget-below-threshold); presence of separation is informative."
+  }
+}

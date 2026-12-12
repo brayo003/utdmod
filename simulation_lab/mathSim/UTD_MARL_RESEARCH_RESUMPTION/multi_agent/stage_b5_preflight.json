@@ -1,0 +1,176 @@
+{
+  "deliverable": "Stage B5 preflight / readiness (short probes only; no campaign)",
+  "backend": "accelerated",
+  "activation_utc": "2026-12-12T02:09:57Z",
+  "torch_threads": 1,
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "registered_params": {
+    "w2": {
+      "kappa_cap": 0.5,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05
+    },
+    "arm_c_level": "M_only_task_coupling (coupling_input='shuffle')"
+  },
+  "sections": {
+    "P1_sender_deposit": {
+      "active": {
+        "steps": 120,
+        "dM_target": 0.18823243168565146,
+        "dM_control_cell": 1.5772487705098074e-47,
+        "M_target_after": 0.490430129468513,
+        "final_state_hash": "9fae777c0b41045e"
+      },
+      "control": {
+        "steps": 120,
+        "dM_target": -0.012644560219000678,
+        "M_target_after": 0.28955313756386086,
+        "final_state_hash": "04d7147836fb5a9e"
+      },
+      "deposit_effect_vs_control": 0.20087699190465214,
+      "localised_to_target": true,
+      "pass": true
+    },
+    "P2_sender_determinism": {
+      "hash_run1": "9fae777c0b41045e",
+      "hash_run2": "9fae777c0b41045e",
+      "pass": true
+    },
+    "P3_observability": {
+      "self_block_by_mode": {
+        "resource_only": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.898783266544342
+        ],
+        "full": [
+          0.3239745795726776,
+          0.4904301166534424,
+          0.009131619706749916,
+          0.29506298899650574,
+          0.0,
+          0.898783266544342
+        ],
+        "m_ablation": [
+          0.3239745795726776,
+          0.0,
+          0.009131619706749916,
+          0.29506298899650574,
+          0.0,
+          0.898783266544342
+        ]
+      },
+      "resource_only_zeroes_substrate_fields": true,
+      "full_exposes_M": true,
+      "m_ablation_zeroes_only_M": true,
+      "pass": true,
+      "note": "resource_only -> receiver can only be RESOURCE-MEDIATED; full -> DIRECT-M perception possible.  The frozen receiver is resource_only (see P4)."
+    },
+    "P4_frozen_receiver": {
+      "checkpoint": {
+        "checkpoint_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/diagnostics/stage2b_d_gate2_runs/armA_seed0/latest.ckpt.pt",
+        "schema_version": "stage2b_d-ckpt-1",
+        "identity": {
+          "arm": "A",
+          "seed": 0,
+          "obs_mode": "resource_only",
+          "sham_seed": null
+        },
+        "n_actions": 5
+      },
+      "receiver_action_counts": [
+        0,
+        37,
+        1,
+        0,
+        0,
+        2
+      ],
+      "receiver_never_harvests": true,
+      "sender_harvests": 40,
+      "sender_time_to_arrive": 1,
+      "final_state_hash": "783e1709670aad9d",
+      "pass": true,
+      "note": "frozen 5-action receiver wired via ACT_MAP; structurally cannot HARVEST (hence cannot send).  Empirical transfer behaviour is a B5 result, not here."
+    },
+    "P5_registered_w2": {
+      "registered": {
+        "kappa_cap": 0.5,
+        "kappa_regen": 1.0,
+        "M_ref": 0.05
+      },
+      "probe_steps": 120,
+      "res_total_real": 102468.26144411264,
+      "res_total_zero": 102378.94778047038,
+      "coupling_effect_total": 89.31366364225687,
+      "coupling_active": true,
+      "pass": true
+    },
+    "P6_arm_c_m_only": {
+      "level": "M_only_task_coupling (coupling_input='shuffle')",
+      "multiset_preserved": true,
+      "morans_I_real": 0.6929273461065182,
+      "morans_I_eff": -0.0079439752475045,
+      "morans_I_null": -0.0009775171065493646,
+      "structure_destroyed": true,
+      "pass": true
+    },
+    "P7_six_action_receiver": {
+      "identity": "ma_six_action_receiver_v1",
+      "n_actions": 6,
+      "trained": false,
+      "frozen_checkpoint": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/diagnostics/stage2b_d_gate2_runs/armA_seed0/latest.ckpt.pt",
+      "identity_distinct_from_frozen": true,
+      "harvest_reachability": {
+        "steps": 20,
+        "harvest_applied_steps": 20,
+        "receiver_yield_sum": 2.0000000000000004,
+        "reachable": true
+      },
+      "wired_action_counts": [
+        0,
+        40,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wired_action_counts_len": 6,
+      "sender_harvests": 40,
+      "pass": true,
+      "note": "Separately identified 6-action receiver scaffold (audit \u00a74, protocol P-C). UNTRAINED; the production protocol is registered separately and NOT executed here.  HARVEST is reachable -> the resource-acquisition link (R2) is testable with a 6-action receiver, unlike the frozen 5-action receiver (P4)."
+    },
+    "P8_pb_receiver_init": {
+      "identity": "ma_six_action_receiver_pb_v1",
+      "n_actions": 6,
+      "row_map": {
+        "0": 1,
+        "1": 2,
+        "2": 3,
+        "3": 4,
+        "4": 5
+      },
+      "harvest_row_index": 0,
+      "trained": false,
+      "feature_extractor_identical": true,
+      "nav_rows_copied_to_env_indices": true,
+      "harvest_row_distinct": true,
+      "frozen_sha256": "8760b4ff041ea0da0a5c80375575ad2a2f209723a9c92e30be7a7c75663261be",
+      "frozen_checkpoint_unchanged": true,
+      "harvest_reachability": {
+        "steps": 20,
+        "harvest_applied_steps": 20,
+        "receiver_yield_sum": 2.0000000000000004,
+        "reachable": true
+      },
+      "pass": true,
+      "note": "P-B transfer+extend INITIALIZATION validated (nav policy preserved; HARVEST row independently initialised; frozen checkpoint untouched).  This does NOT show learning: the receiver is UNTRAINED and NOT yet exploitation-capable.  The preregistration \u00a7D5-7 documented fine-tuning protocol is a separately authorized step."
+    }
+  },
+  "errors": {},
+  "all_pass": true,
+  "wall_seconds": 17.08
+}

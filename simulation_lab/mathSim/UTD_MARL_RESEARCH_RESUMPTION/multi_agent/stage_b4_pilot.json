@@ -1,0 +1,332 @@
+{
+  "deliverable": "Stage B4 \u2014 runtime pilot, calibration, arm validation",
+  "backend": "accelerated",
+  "activation_utc": "2026-12-12T01:32:08Z",
+  "torch_threads": 1,
+  "sections": {
+    "runtime": {
+      "scripted_steps": 1500,
+      "policy_steps": 400,
+      "scripted": {
+        "wall_s": 9.323,
+        "steps_per_s": 160.9
+      },
+      "policy": {
+        "wall_s": 2.602,
+        "steps_per_s": 153.7
+      },
+      "feasible_scripted": {
+        "episodes_per_s": 0.2011,
+        "episodes_600s": 120,
+        "episodes_1800s": 361,
+        "episodes_3600s": 723
+      },
+      "feasible_policy": {
+        "episodes_per_s": 0.1921,
+        "episodes_600s": 115,
+        "episodes_1800s": 345,
+        "episodes_3600s": 691
+      }
+    },
+    "frozen_policy": {
+      "checkpoint_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/diagnostics/stage2b_d_gate2_runs/armA_seed0/latest.ckpt.pt",
+      "checkpoint_exists": true,
+      "schema_version": "stage2b_d-ckpt-1",
+      "identity": {
+        "arm": "A",
+        "seed": 0,
+        "obs_mode": "resource_only",
+        "sham_seed": null
+      },
+      "frozen_n_actions": 5,
+      "loads_into_5_action_head": true,
+      "loads_into_6_action_head": false,
+      "load_6_error": "RuntimeError: Error(s) in loading state_dict for PPODiscreteActor:\n\tsize mismatch for action_head.weight: copying a param with shape torch.Size([5, 64]) from checkpoint, the shape in current model is torch.Size([6, 64]).\n\tsize mismatch for action_head.bias: copying a param with shape torch.Size([5]) from checkpoint, the shape in current model is torch.Size([6]).",
+      "runs_in_two_agent_env": true,
+      "env_actions_used": [
+        4,
+        5
+      ],
+      "harvest_reachable": false,
+      "usable_as_receiver": true,
+      "usable_as_sender": false,
+      "verdict": "FROZEN WEIGHTS REUSABLE AS RECEIVER ONLY (navigation/exploit); CANNOT DEPOSIT (5-action head, HARVEST structurally excluded) -> sender must be scripted or a 6-action head retrained (brief pilot)"
+    },
+    "coupling_calibration": {
+      "grid": {
+        "kappa_cap": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "kappa_regen": [
+          0.5,
+          1.0
+        ],
+        "M_ref": [
+          0.05,
+          0.1
+        ]
+      },
+      "deposit_steps": 120,
+      "relax_steps": 160,
+      "deposit_magnitude_M": 0.18823243168565146,
+      "M_after_sender": 0.490430129468513,
+      "rows": [
+        {
+          "kappa_cap": 0.5,
+          "kappa_regen": 0.5,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 95.19256749870328,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.2247165903495727,
+          "effect_total": 159.84383496301598,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.2247165903495727
+          ]
+        },
+        {
+          "kappa_cap": 0.5,
+          "kappa_regen": 0.5,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 94.98388629471971,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.016035386365999,
+          "effect_total": 135.6913851593563,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.016035386365999
+          ]
+        },
+        {
+          "kappa_cap": 0.5,
+          "kappa_regen": 1.0,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 97.41728408905314,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.44943318069943,
+          "effect_total": 189.42452176928055,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.44943318069943
+          ]
+        },
+        {
+          "kappa_cap": 0.5,
+          "kappa_regen": 1.0,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 96.99992168108594,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.032070772732226,
+          "effect_total": 157.93131284245464,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.032070772732226
+          ]
+        },
+        {
+          "kappa_cap": 1.0,
+          "kappa_regen": 0.5,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 95.19256749870328,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.2247165903495727,
+          "effect_total": 186.2925528083142,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.2247165903495727
+          ]
+        },
+        {
+          "kappa_cap": 1.0,
+          "kappa_regen": 0.5,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 94.98388629471971,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.016035386365999,
+          "effect_total": 153.39344881413854,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.016035386365999
+          ]
+        },
+        {
+          "kappa_cap": 1.0,
+          "kappa_regen": 1.0,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 97.41728408905314,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.44943318069943,
+          "effect_total": 216.67447032404016,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.44943318069943
+          ]
+        },
+        {
+          "kappa_cap": 1.0,
+          "kappa_regen": 1.0,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 96.99992168108594,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.032070772732226,
+          "effect_total": 175.63337649725145,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.032070772732226
+          ]
+        },
+        {
+          "kappa_cap": 2.0,
+          "kappa_regen": 0.5,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 95.19256749870328,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.2247165903495727,
+          "effect_total": 217.03495459863916,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.2247165903495727
+          ]
+        },
+        {
+          "kappa_cap": 2.0,
+          "kappa_regen": 0.5,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 94.98388629471971,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 2.016035386365999,
+          "effect_total": 179.0771209984232,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            2.016035386365999
+          ]
+        },
+        {
+          "kappa_cap": 2.0,
+          "kappa_regen": 1.0,
+          "M_ref": 0.05,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.905984700780668,
+          "res_patch_real": 97.41728408905314,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.44943318069943,
+          "effect_total": 247.75557305609982,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.44943318069943
+          ]
+        },
+        {
+          "kappa_cap": 2.0,
+          "kappa_regen": 1.0,
+          "M_ref": 0.1,
+          "M_eff_at_patch": 0.4818283344857837,
+          "g": 0.8281279991487878,
+          "res_patch_real": 96.99992168108594,
+          "res_patch_zero": 92.96785090835371,
+          "effect_patch": 4.032070772732226,
+          "effect_total": 201.732789519403,
+          "frac_cells_at_cap_real": 0.0,
+          "_rank": [
+            true,
+            4.032070772732226
+          ]
+        }
+      ],
+      "recommended": {
+        "kappa_cap": 0.5,
+        "kappa_regen": 0.5,
+        "M_ref": 0.1,
+        "effect_patch": 2.016035386365999,
+        "frac_cells_at_cap": 0.0
+      }
+    },
+    "arm_B_private": {
+      "two_independent_grids": true,
+      "owner_impulse_writes_own_grid": true,
+      "peer_grid_unaffected": true,
+      "peer_obs_isolated": true,
+      "note_peer_obs_env_state_visible": false,
+      "pass": true
+    },
+    "arm_C_scramble": {
+      "scramble_level": "task_coupling_M_eff (coupling_input='shuffle')",
+      "multiset_preserved": true,
+      "morans_I_real": 0.6614610139291238,
+      "morans_I_eff": -0.008332925722543176,
+      "morans_I_null": -0.0009775171065493646,
+      "structure_destroyed": true,
+      "pass": true,
+      "design_note": "MULTI_AGENT_DESIGN.md \u00a74 C specifies a ShamMARLEnv OBSERVATION-level permutation (A,M,D,B,S); the implemented Arm C permutes only the M delivered to the W2 task coupling.  This is the design's 'pending matched-magnitude / permuted-M sub-arm'.  DECISION REQUIRED."
+    },
+    "arm_D1_shadow": {
+      "residual_max_abs": 0.001330644578173834,
+      "residual_at_sender_cell": 0.001330644578173834,
+      "residual_at_far_cell": 5.169840313678886e-50,
+      "localised_to_sender": true,
+      "pass": true,
+      "caveat": "D1 shadow is PROVISIONAL: the shadow is snapshotted after the shared integrate and re-integrates the sender impulse, so the residual is an APPROXIMATE counterfactual.  D2 replay is the methodologically clean primary."
+    },
+    "arm_D2_replay": {
+      "substrate_diff_intact_vs_removed": 12.25,
+      "resource_diff_intact_vs_removed": 0.17800804728595665,
+      "receiver_obs_diff": 0.28347403163206764,
+      "sender_contribution_present": true,
+      "receiver_sees_sender_trace": true,
+      "resource_divergence_note": "resource_diff != 0 is EXPECTED, not a failure: the always-on substrate->regen inhibition (inh=1/(1+A+D)) makes the resource respond to the substrate, so the sender's removed impulse also removes its resource-side inhibition footprint. Reported for transparency; not used as a pass gate.",
+      "pass": true
+    },
+    "thresholds": {
+      "steps": 60,
+      "G1_deposit_M_center": 0.021118180852729707,
+      "G1_deposit_M_control_cell": 1.787519370134705e-48,
+      "G2_receiver_obs_effect_D2": 0.2895138620515354,
+      "G3_substrate_effect_D2": 14.75,
+      "noise_floor_seed_sd": {
+        "random_policy_recovery_sd": 0.47689121481201907,
+        "resource_total_sd": 0.1039161674221083,
+        "M_center_sd": 1.7162971499596315e-06
+      },
+      "proposed_thresholds": {
+        "G1_deposit_M_min": 1e-09,
+        "G2_receiver_obs_min": 5.148891449878895e-06,
+        "nota_bene": "Provisional, derived PRE-OUTCOME from pilot variability only. G4..G7 require the campaign; their thresholds stay INCONCLUSIVE until the B5 evaluation."
+      }
+    }
+  },
+  "errors": {},
+  "wall_seconds": 256.66
+}

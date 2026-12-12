@@ -1,0 +1,207 @@
+{
+  "stage": "2b-D-runtime-gate",
+  "timing_only": true,
+  "target_eps": 500,
+  "deadline_s": 570.0,
+  "ceiling_seconds": 600.0,
+  "workers": 4,
+  "contention": 1.7,
+  "config_verification": {
+    "grid": {
+      "observed": [
+        32,
+        32
+      ],
+      "expected": [
+        32,
+        32
+      ],
+      "match": true
+    },
+    "n_agents": {
+      "observed": 2,
+      "expected": 2,
+      "match": true
+    },
+    "impulse": {
+      "observed": 0.12,
+      "expected": 0.12,
+      "match": true
+    },
+    "harvest_yield": {
+      "observed": 0.1,
+      "expected": 0.1,
+      "match": true
+    },
+    "regen": {
+      "observed": 0.02,
+      "expected": 0.02,
+      "match": true
+    },
+    "a_low": {
+      "observed": 0.01,
+      "expected": 0.01,
+      "match": true
+    },
+    "m_rec": {
+      "observed": 0.1,
+      "expected": 0.1,
+      "match": true
+    },
+    "recovery_coef": {
+      "observed": 0.3,
+      "expected": 0.3,
+      "match": true
+    },
+    "steps": {
+      "observed": 800,
+      "expected": 800,
+      "match": true
+    },
+    "ppo_kwargs": {
+      "observed": {
+        "lr": 0.0003,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "clip_epsilon": 0.2,
+        "entropy_coeff": 0.01,
+        "value_coeff": 0.5,
+        "grad_clip": 0.5
+      },
+      "expected": {
+        "lr": 0.0003,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "clip_epsilon": 0.2,
+        "entropy_coeff": 0.01,
+        "value_coeff": 0.5,
+        "grad_clip": 0.5
+      },
+      "match": true
+    },
+    "n_actions": {
+      "observed": 5,
+      "expected": 5,
+      "match": true
+    },
+    "obs_dim": {
+      "observed": 32,
+      "expected": 32,
+      "match": true
+    },
+    "minibatches_per_epoch": {
+      "observed": 6,
+      "expected": 6,
+      "match": true
+    },
+    "grad_updates_per_episode": {
+      "observed": 24,
+      "expected": 24,
+      "match": true
+    },
+    "arms_used_in_benchmark": {
+      "observed": {
+        "gate1": "A",
+        "gate2": "B"
+      },
+      "expected": {
+        "gate1": "A",
+        "gate2": "B"
+      },
+      "match": true
+    },
+    "base_snapshot_hash": {
+      "observed": "5889ebc7e3ee20b5",
+      "expected": "5889ebc7e3ee20b5",
+      "match": true
+    }
+  },
+  "config_match": true,
+  "base_snapshot_hash": "5889ebc7e3ee20b5",
+  "benchmarks": {
+    "A": {
+      "gate": 1,
+      "arm": "A",
+      "obs_mode": "resource_only",
+      "target_eps": 500,
+      "deadline_s": 570.0,
+      "episodes_completed": 93,
+      "wall_seconds": 570.83,
+      "env_steps_total": 74400,
+      "grad_updates_total": 2232,
+      "seconds_per_episode": 6.138,
+      "seconds_per_step": 0.007672,
+      "steps_per_second": 130.336,
+      "episode_time_sd": 0.1282,
+      "episode_time_min": 5.8908,
+      "episode_time_max": 6.5337,
+      "deadline_hit": true,
+      "resource": {
+        "peak_rss_mib_start": 707.8,
+        "peak_rss_mib_end": 724.2,
+        "mem_available_mib": 1238.5,
+        "cpu_count": 4,
+        "threads": 1
+      },
+      "snapshot_hash": "5889ebc7e3ee20b5",
+      "init_actor_hash": "834ad88f25d59da4",
+      "first_episode_integrity": {
+        "arm": "A",
+        "substrate_fields_zero": true
+      }
+    },
+    "B": {
+      "gate": 2,
+      "arm": "B",
+      "obs_mode": "full",
+      "target_eps": 500,
+      "deadline_s": 570.0,
+      "episodes_completed": 93,
+      "wall_seconds": 575.67,
+      "env_steps_total": 74400,
+      "grad_updates_total": 2232,
+      "seconds_per_episode": 6.19,
+      "seconds_per_step": 0.007738,
+      "steps_per_second": 129.241,
+      "episode_time_sd": 0.121,
+      "episode_time_min": 5.9365,
+      "episode_time_max": 6.6722,
+      "deadline_hit": true,
+      "resource": {
+        "peak_rss_mib_start": 724.4,
+        "peak_rss_mib_end": 725.6,
+        "mem_available_mib": 1145.4,
+        "cpu_count": 4,
+        "threads": 1
+      },
+      "snapshot_hash": "5889ebc7e3ee20b5",
+      "init_actor_hash": "834ad88f25d59da4",
+      "first_episode_integrity": null
+    }
+  },
+  "projection": {
+    "representative_seconds_per_episode": 6.19,
+    "full_run_seconds": 3095.0,
+    "full_run_minutes": 51.58,
+    "gate1_runs": 5,
+    "gate2_runs": 20,
+    "total_runs": 25,
+    "worker_seconds_total": 77375.0,
+    "contention_factor_4w": 1.7,
+    "projected_wall_seconds_4workers": 32884.4,
+    "projected_wall_hours_4workers": 9.13,
+    "episodes_per_600s_session": 96,
+    "single_run_fits_one_session": false,
+    "sessions_needed": 55,
+    "ceiling_seconds": 600.0
+  },
+  "verdict": {
+    "criterion": "PASS iff the FULL preregistered budget (500 episodes/run; 5 Gate-1 + 20 Gate-2 runs) is executable under the 600 s per-session ceiling via pre-declared resumable blocks, with NO budget reduction.",
+    "single_session_fit": "FAIL",
+    "block_scheduled_fit": "PASS",
+    "budget_reduced": false,
+    "gate": "PASS",
+    "note": "A complete 500-episode run does NOT fit one 600 s session; it requires episode-boundary checkpoint/resume across pre-declared blocks (permitted by preregistration \u00a75). The FULL episode budget is preserved \u2014 none is reduced."
+  },
+  "wall_seconds": 1153.37
+}

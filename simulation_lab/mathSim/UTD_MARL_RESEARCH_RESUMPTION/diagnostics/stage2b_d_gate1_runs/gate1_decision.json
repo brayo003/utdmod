@@ -1,0 +1,77 @@
+{
+  "gate": "Stage 2b-D Gate 1 (arm A learnability control)",
+  "arm": "A",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "target_eps": 500,
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "config_fingerprint": "937f907e6175fdc2ff875179fe1378d9cc6a34600b991b84b7fd3f03e116b57e",
+  "random_baseline": {
+    "indices": [
+      0,
+      2,
+      4
+    ],
+    "recovery_mean": 0.3781239967944126,
+    "discovery_rate": 0.48833333333333334
+  },
+  "decision": {
+    "n_seeds": 5,
+    "n_required": 4,
+    "random_baseline": {
+      "recovery_mean": 0.3781239967944126,
+      "discovery_rate": 0.48833333333333334
+    },
+    "g1b_threshold": 0.51,
+    "g1b_threshold_registered": true,
+    "G1-a": {
+      "by_seed": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "count": 5,
+      "pass": true,
+      "rule": "final sampled eval recovery > initial-policy baseline AND > random baseline"
+    },
+    "G1-b": {
+      "by_seed": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "count": 5,
+      "pass": true,
+      "rule": "final sampled eval discovery rate >= calibrated blind-opportunity value"
+    },
+    "G1-c": {
+      "by_seed": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true
+      },
+      "count": 5,
+      "pass": true,
+      "rule": "sampled eval recovery at final checkpoint >= at the 16-episode checkpoint"
+    },
+    "Gate1": "PASS"
+  },
+  "per_seed_recovery": {
+    "0": 19.71027892831424,
+    "1": 12.761015330209652,
+    "2": 31.486411774303644,
+    "3": 14.520613431897672,
+    "4": 17.924691513213144
+  }
+}

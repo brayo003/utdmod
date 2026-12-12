@@ -1,0 +1,27 @@
+{
+  "projection": {
+    "representative_seconds_per_episode": 6.19,
+    "full_run_seconds": 3095.0,
+    "full_run_minutes": 51.58,
+    "gate1_runs": 5,
+    "gate2_runs": 20,
+    "total_runs": 25,
+    "worker_seconds_total": 77375.0,
+    "contention_factor_4w": 1.7,
+    "projected_wall_seconds_4workers": 32884.4,
+    "projected_wall_hours_4workers": 9.13,
+    "episodes_per_600s_session": 96,
+    "single_run_fits_one_session": false,
+    "sessions_needed": 55,
+    "ceiling_seconds": 600.0
+  },
+  "verdict": {
+    "criterion": "PASS iff the FULL preregistered budget (500 episodes/run; 5 Gate-1 + 20 Gate-2 runs) is executable under the 600 s per-session ceiling via pre-declared resumable blocks, with NO budget reduction.",
+    "single_session_fit": "FAIL",
+    "block_scheduled_fit": "PASS",
+    "budget_reduced": false,
+    "gate": "PASS",
+    "note": "A complete 500-episode run does NOT fit one 600 s session; it requires episode-boundary checkpoint/resume across pre-declared blocks (permitted by preregistration \u00a75). The FULL episode budget is preserved \u2014 none is reduced."
+  },
+  "config_match": true
+}

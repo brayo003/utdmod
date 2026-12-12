@@ -1,0 +1,365 @@
+{
+  "stage": "2b-D-audit",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "part1_observation_pipeline": {
+    "start": [
+      16,
+      10
+    ],
+    "layout": {
+      "blocks": [
+        "self",
+        "N",
+        "S",
+        "W",
+        "E"
+      ],
+      "fields_per_block": [
+        "A",
+        "M",
+        "D",
+        "B",
+        "S",
+        "res"
+      ],
+      "pos_indices": [
+        30,
+        31
+      ],
+      "obs_dim": 32
+    },
+    "arms": {
+      "A": {
+        "obs_self_block": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "nonzero_fields": [
+          "res"
+        ],
+        "pos_present": true
+      },
+      "B": {
+        "obs_self_block": [
+          9.9e-05,
+          0.0,
+          0.000226,
+          0.000171,
+          0.5,
+          1.0
+        ],
+        "nonzero_fields": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S",
+          "res"
+        ],
+        "pos_present": true
+      },
+      "C": {
+        "obs_self_block": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          1.0
+        ],
+        "nonzero_fields": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S",
+          "res"
+        ],
+        "pos_present": true
+      },
+      "D": {
+        "obs_self_block": [
+          9.9e-05,
+          0.0,
+          0.000226,
+          0.000171,
+          0.5,
+          1.0
+        ],
+        "nonzero_fields": [
+          "A",
+          "D",
+          "B",
+          "S",
+          "res"
+        ],
+        "pos_present": true
+      }
+    },
+    "position_present_in_all_arms": true,
+    "positional_shortcut": true,
+    "comment": "Every arm (A resource_only, B full, C sham, D m_ablation) retains the normalised absolute position vector (idx 30-31). With a fixed patch and fixed starts, position alone can identify the target; position can therefore explain behaviour the experiment intends to attribute to memory."
+  },
+  "part2_memory_detectability": {
+    "patch_center": [
+      16,
+      16
+    ],
+    "m_rec": 0.1,
+    "a_low": 0.01,
+    "max_memory_in_field": 0.38141482230655116,
+    "memory_at_center": 0.30219769778286154,
+    "ray_+x_memory": [
+      0.30219769778286154,
+      0.38141482230655116,
+      0.043782766848282875,
+      0.0030090369200152737,
+      5.159258698241104e-05,
+      5.286732546344972e-07,
+      4.477653570858312e-09,
+      3.969767787295001e-11,
+      3.96816711113956e-13,
+      4.1054214449069516e-15,
+      4.03758556362549e-17,
+      3.6513086598543205e-19
+    ],
+    "diag_memory": [
+      0.30219769778286154,
+      0.08894489879376888,
+      0.0008833867578607101,
+      9.386552692500172e-07,
+      4.6480495181042887e-10,
+      1.2861727099988388e-13,
+      2.3648043876904948e-17,
+      3.3241312329069823e-21,
+      3.908928231899108e-25,
+      3.970913068038808e-29,
+      3.467709398848477e-33,
+      2.573627419372772e-37
+    ],
+    "comment": "The observation is local (self + 4 von-Neumann neighbours = Chebyshev radius 1). An agent can only read the recovery-eligible memory signal once it is within ~1 cell of an eligible cell.",
+    "n_eligible_cells": 5,
+    "observable_signal_footprint": {
+      "n_cells": 13,
+      "max_manhattan_from_center": 2,
+      "max_chebyshev_from_center": 2
+    },
+    "start_ring_observability": [
+      {
+        "manhattan_d": 0,
+        "local_max_memory": 0.38141,
+        "observable_eligible_signal": true
+      },
+      {
+        "manhattan_d": 1,
+        "local_max_memory": 0.38141,
+        "observable_eligible_signal": true
+      },
+      {
+        "manhattan_d": 2,
+        "local_max_memory": 0.38141,
+        "observable_eligible_signal": true
+      },
+      {
+        "manhattan_d": 3,
+        "local_max_memory": 0.04378,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 4,
+        "local_max_memory": 0.00301,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 5,
+        "local_max_memory": 5e-05,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 6,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 7,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 8,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 9,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 10,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 11,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 12,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      },
+      {
+        "manhattan_d": 13,
+        "local_max_memory": 0.0,
+        "observable_eligible_signal": false
+      }
+    ],
+    "signal_horizon_manhattan": 3
+  },
+  "part3_ppo_pipeline": {
+    "static": {
+      "train_eps": 16,
+      "steps_per_episode": 800,
+      "updates_per_episode": 1,
+      "update_call": "policy.update(buf, epochs=4, mini_batch_size=128)",
+      "minibatches_per_epoch": 6,
+      "gradient_updates_per_episode": 24,
+      "gradient_updates_total": 384,
+      "transitions_dropped_per_epoch": 32,
+      "eval_policy": "greedy argmax only (no sampled-policy evaluation)",
+      "obs_dim": 32,
+      "n_actions": 5,
+      "action_map": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ppo_kwargs": {
+        "lr": 0.0003,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "clip_epsilon": 0.2,
+        "entropy_coeff": 0.01,
+        "value_coeff": 0.5,
+        "grad_clip": 0.5
+      }
+    },
+    "replay_determinism": {
+      "n_steps": 200,
+      "state_hashes": [
+        "9243078994d4ac7f",
+        "9243078994d4ac7f"
+      ],
+      "deterministic": true
+    },
+    "bandit_learnability": {
+      "contexts": 5,
+      "best_action": {
+        "0": 2,
+        "1": 0,
+        "2": 4,
+        "3": 1,
+        "4": 3
+      },
+      "rounds": 80,
+      "accuracy_curve": [
+        {
+          "round": 0,
+          "greedy_accuracy": 0.2
+        },
+        {
+          "round": 4,
+          "greedy_accuracy": 0.8
+        },
+        {
+          "round": 9,
+          "greedy_accuracy": 1.0
+        },
+        {
+          "round": 19,
+          "greedy_accuracy": 1.0
+        },
+        {
+          "round": 39,
+          "greedy_accuracy": 1.0
+        },
+        {
+          "round": 79,
+          "greedy_accuracy": 1.0
+        }
+      ],
+      "final_greedy_accuracy": 1.0,
+      "learned": true
+    }
+  },
+  "part4_opportunity_window": {
+    "steps": 800,
+    "reps": 200,
+    "rows": [
+      {
+        "start": [
+          18,
+          16
+        ],
+        "manhattan_d": 2,
+        "blind_discovery_rate": 0.79,
+        "blind_recovery_mean": 0.7274148174223416
+      },
+      {
+        "start": [
+          20,
+          16
+        ],
+        "manhattan_d": 4,
+        "blind_discovery_rate": 0.6,
+        "blind_recovery_mean": 0.5180647882395314
+      },
+      {
+        "start": [
+          22,
+          16
+        ],
+        "manhattan_d": 6,
+        "blind_discovery_rate": 0.51,
+        "blind_recovery_mean": 0.37725501933331146
+      },
+      {
+        "start": [
+          24,
+          16
+        ],
+        "manhattan_d": 8,
+        "blind_discovery_rate": 0.455,
+        "blind_recovery_mean": 0.3083721573584762
+      },
+      {
+        "start": [
+          26,
+          16
+        ],
+        "manhattan_d": 10,
+        "blind_discovery_rate": 0.395,
+        "blind_recovery_mean": 0.23202652274231744
+      },
+      {
+        "start": [
+          28,
+          16
+        ],
+        "manhattan_d": 12,
+        "blind_discovery_rate": 0.36,
+        "blind_recovery_mean": 0.2269801906952764
+      }
+    ],
+    "comment": "Blind random-walk discovery probability as a function of start distance on the fixed-centre snapshot. Combined with the Part-2 signal horizon, this brackets the start distances at which a randomized-patch task is learnable rather than information-starved."
+  },
+  "wall_seconds": 50.8
+}
