@@ -1,0 +1,57 @@
+{
+  "artifact": "B6_TRACE_TRANSFER_DECISION",
+  "date": "2026-12-13",
+  "experiment": "b6_trace_transfer_v1",
+  "decision": "INFEASIBLE",
+  "decision_scope": "sender-created trace -> receiver productive exploitation, under the registered production task/reward and the V2 dwell-then-rest sender schedule (T_dwell=400)",
+  "stop_rule_invoked": "B6_TRACE_TRANSFER_SPEC.md \u00a77 / \u00a78: privileged-oracle feasibility gate failed -> STOP before receiver training",
+  "gate_e_original": {
+    "verdict": "FAIL (E=48.4 vs B=80.0, eligible steps 0)",
+    "status": "superseded_by_corrected_rerun"
+  },
+  "gate_e_corrected": {
+    "comparison": "privileged RestAfter(500) oracle in arm A (sender trace present) minus the same oracle in arm B (RestSender, no footprint)",
+    "mean_delta_sender_caused": 0.002826,
+    "threshold_mean_delta": 5.0,
+    "n_positive_configs": 8,
+    "threshold_n_positive": 5,
+    "verdict": "FAIL"
+  },
+  "hypotheses": {
+    "H1_sender_trace_formation": {
+      "verdict": "SUPPORTED",
+      "evidence": "target cell reaches M_final=0.7041 with A_final=0.0 (eligible ~316 steps); grid-wide eligible cells up to 10; target neighbours reach M~0.136 with A~0.0"
+    },
+    "H2_economic_feasibility": {
+      "verdict": "REJECTED",
+      "evidence": "sender-caused privileged-oracle delta = +0.0028 mean (8/8 configs), threshold >= 5.0; the only collectable sender-trace cells yield 0.0409/step < 0.1/step harvest (strictly dominated); the single high-rate cell (0.2112/step) is the sender's own resting position and uncollectable under the collision rule"
+    },
+    "H3_receiver_exploitation": {
+      "verdict": "NOT_TESTED",
+      "evidence": "stop rule"
+    },
+    "H4_sender_dependence": {
+      "verdict": "NOT_TESTED",
+      "evidence": "stop rule"
+    },
+    "H5_spatial_information": {
+      "verdict": "NOT_TESTED",
+      "evidence": "stop rule"
+    }
+  },
+  "ancillary_finding": {
+    "name": "receiver self-trace dominance",
+    "statement": "the production recovery reward (0.3*M when A<0.01 and M>0.1) is exploitable by a lone receiver that HARVESTs one cell for ~500 steps then RESTs, earning +36.87 over the 80.0 harvest ceiling with NO sender present; this pathway dominates and masks any sender-trace pathway in the registered task",
+    "evidence": "arm-B RestAfter probes (t_switch sweep 200..600, best 116.87) and corrected-gate oracle_B totals (116.868-116.869, all 8 configs)"
+  },
+  "untested_remainder": [
+    "learned sender acquisition of trace-producing behaviour",
+    "learned two-agent coordination under any reward structure",
+    "any task regime in which sender-trace information is not strictly dominated (e.g. genuine resource-scarcity regimes where W2/D pathways become economic)"
+  ],
+  "registered_deviation_note": {
+    "what": "Gate E was additionally evaluated as oracle(arm A) - oracle(arm B) with a matched privileged RestAfter(500) receiver, rather than only R3-vs-R0",
+    "why": "the registered R3-vs-R0 contrast conflates the receiver self-trace (+36.87, sender-independent) with any sender-trace effect; the causally matched contrast is required by the spec's own intent ('matched no-sender baseline')",
+    "frozen_sources_modified": false
+  }
+}

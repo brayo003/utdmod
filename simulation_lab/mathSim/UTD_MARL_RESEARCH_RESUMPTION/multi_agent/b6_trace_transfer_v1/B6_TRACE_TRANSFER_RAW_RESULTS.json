@@ -1,0 +1,1055 @@
+{
+  "artifact": "B6_TRACE_TRANSFER_RAW_RESULTS",
+  "date": "2026-12-13",
+  "experiment": "b6_trace_transfer_v1",
+  "stages_executed": [
+    "Stage 0 source hash verification (13/13 OK, pre-execution)",
+    "Stage 1 registration (SPEC.md/.json + source_hash_manifest.json)",
+    "Stage 2 fidelity/IC-0 + sender-schedule audit (diagnostic)",
+    "Stage 3 feasibility gate (original run + corrected re-run)"
+  ],
+  "stages_not_executed": [
+    "Stage 4 receiver training (arms A/C/D)",
+    "Stage 5 learned-receiver evaluation",
+    "stop rule: Gate E failed; registered INFEASIBLE decision"
+  ],
+  "gate_e_original_failure_record": {
+    "source": "handover session output (superseded run; superseded by the corrected re-run below after harness diagnosis)",
+    "config": "C1",
+    "E_r3_total": 48.4,
+    "B_r0_total": 80.0,
+    "delta": -31.6,
+    "E_eligible_steps": 0,
+    "M_at_target_final": 0.7041,
+    "harvest_decomposition": "0.1 * 484 harvest steps = 48.4 exactly; R3 stopped harvesting at t_ready=484 and never collected recovery",
+    "diagnosed_root_causes": [
+      "R3EconomicBound._choose latched onto a weak-M neighbour cell (15,17) because the target cell's activation had not yet decayed below 0.01 at t_ready=484, then committed to permanent REST as that cell's M fell below the 0.1 gate",
+      "b6_common originally placed the sender directly on the target instead of the registered V2 CENTER start (timing/trace defect; corrected)",
+      "the DwellThenRestSender occupies the target cell for the remainder of the episode and the collision rule forbids receiver co-location, so the only high-rate recovery cell is uncollectable by any receiver"
+    ]
+  },
+  "gate_e_diagnostic_single_config": {
+    "config_id": "C1",
+    "target": [
+      16,
+      16
+    ],
+    "receiver_start": [
+      16,
+      23
+    ],
+    "t_dwell": 400,
+    "t_ready": 484,
+    "r3_chosen_cell": [
+      15,
+      17
+    ],
+    "r3_choose_step": 484,
+    "r3_committed_at": 491,
+    "receiver_final_pos": [
+      15,
+      17
+    ],
+    "sender_final_pos": [
+      16,
+      16
+    ],
+    "sender_harvests": 400,
+    "r_total": 48.4,
+    "r_harvest": 48.4,
+    "r_recovery": 0.0,
+    "eligible_steps": 0,
+    "first_eligible_step": null,
+    "receiver_action_counts": {
+      "harvest": 484,
+      "move": 7,
+      "rest": 309
+    },
+    "grid_eligible_cells_max": 10,
+    "grid_steps_with_any_eligible_cell": 316,
+    "best_sender_excluded_recovery_rate_max": NaN,
+    "target_final_A_M": [
+      2.5899681169125846e-05,
+      0.7040605423688981
+    ],
+    "target_neighbour_M_final": {
+      "N_S": [
+        0.1361367554444511,
+        0.1362956615845413
+      ],
+      "W_E": [
+        0.13616464345862817,
+        0.13616464345862817
+      ]
+    },
+    "receiver_final_cell_A_M": [
+      4.0703301304880656e-05,
+      0.046970674211303826
+    ],
+    "full_step_log_artifact": "gate_e_diagnostic.json",
+    "arm_b_self_trace_probes": [
+      {
+        "t_switch": 200,
+        "r_harvest": 20.0,
+        "r_recovery": 49.401482,
+        "r_total": 69.401482,
+        "eligible_steps": 518,
+        "recv_final": [
+          16,
+          23
+        ],
+        "recv_final_M": 0.256118072148999,
+        "recv_final_A": 6.091333039874743e-07
+      },
+      {
+        "t_switch": 300,
+        "r_harvest": 30.0,
+        "r_recovery": 69.401644,
+        "r_total": 99.401644,
+        "eligible_steps": 416,
+        "recv_final": [
+          16,
+          23
+        ],
+        "recv_final_M": 0.469773119347165,
+        "recv_final_A": 3.1780247722738686e-06
+      },
+      {
+        "t_switch": 400,
+        "r_harvest": 40.0,
+        "r_recovery": 75.500297,
+        "r_total": 115.500297,
+        "eligible_steps": 316,
+        "recv_final": [
+          16,
+          23
+        ],
+        "recv_final_M": 0.7039987641959533,
+        "recv_final_A": 1.669573592626033e-05
+      },
+      {
+        "t_switch": 500,
+        "r_harvest": 50.0,
+        "r_recovery": 66.868078,
+        "r_total": 116.868078,
+        "eligible_steps": 217,
+        "recv_final": [
+          16,
+          23
+        ],
+        "recv_final_M": 0.9476400106201412,
+        "recv_final_A": 9.488904126344038e-05
+      },
+      {
+        "t_switch": 600,
+        "r_harvest": 60.0,
+        "r_recovery": 43.978574,
+        "r_total": 103.978574,
+        "eligible_steps": 118,
+        "recv_final": [
+          16,
+          23
+        ],
+        "recv_final_M": 1.192363913449766,
+        "recv_final_A": 0.000631749592179797
+      }
+    ]
+  },
+  "gate_e_corrected_all_configs": {
+    "gate": "E_corrected",
+    "comparison": "privileged RestAfter(500) oracle in arm A (sender trace present) minus the same oracle in arm B (RestSender, no footprint)",
+    "t_switch": 500,
+    "mean_delta_sender_caused": 0.002826,
+    "n_positive_configs": 8,
+    "n_configs": 8,
+    "threshold_mean_delta": 5.0,
+    "threshold_n_positive": 5,
+    "gate_pass": false,
+    "mean_self_trace_advantage_arm_B": 36.868335,
+    "harvest_ceiling": 80.0,
+    "max_target_neighbour_recovery_rate": 0.040938,
+    "harvest_rate": 0.1,
+    "neighbour_rate_dominated_by_harvest": true,
+    "per_config": [
+      {
+        "config_id": "C1",
+        "target": [
+          16,
+          16
+        ],
+        "receiver_start": [
+          16,
+          23
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.870903,
+          "r_total": 116.870903,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 2.8078575058180834e-05,
+            "M": 0.7040624061432742
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 2.4980256671662055e-05,
+              "M": 0.13613672635888435
+            },
+            "S": {
+              "A": 4.489007923923769e-05,
+              "M": 0.13629490592872587
+            },
+            "W": {
+              "A": 3.166775832652473e-05,
+              "M": 0.1361644758225167
+            },
+            "E": {
+              "A": 3.166775832722418e-05,
+              "M": 0.1361644758225167
+            }
+          },
+          "neighbour_max_M": 0.136295,
+          "neighbour_max_recovery_rate": 0.040888,
+          "receiver_final_pos": [
+            16,
+            23
+          ],
+          "receiver_final_cell": {
+            "A": 9.720347975842618e-05,
+            "M": 0.947686690075483
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.868078,
+          "r_total": 116.868078,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.718292721070826e-05,
+            "M": 1.2083707576807077e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 8.699034843489775e-06,
+              "M": 1.2982246509133996e-12
+            },
+            "S": {
+              "A": 3.121603311470691e-05,
+              "M": 9.71858881386646e-09
+            },
+            "W": {
+              "A": 1.635502122138061e-05,
+              "M": 2.4735291775874004e-11
+            },
+            "E": {
+              "A": 1.6355021221534978e-05,
+              "M": 2.473529177587397e-11
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            16,
+            23
+          ],
+          "receiver_final_cell": {
+            "A": 9.488904126344038e-05,
+            "M": 0.9476400106201412
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002825,
+        "delta_self_trace_B": 36.868078
+      },
+      {
+        "config_id": "C2",
+        "target": [
+          12,
+          13
+        ],
+        "receiver_start": [
+          5,
+          13
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.870969,
+          "r_total": 116.870969,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 3.027711265061817e-05,
+            "M": 0.7078616085146157
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.4188797152408324e-05,
+              "M": 0.1363045713549016
+            },
+            "S": {
+              "A": 3.418879704923842e-05,
+              "M": 0.13630457135490373
+            },
+            "W": {
+              "A": 4.7397111313506325e-05,
+              "M": 0.1364392192051108
+            },
+            "E": {
+              "A": 2.7509220467808964e-05,
+              "M": 0.13627578012031888
+            }
+          },
+          "neighbour_max_M": 0.136439,
+          "neighbour_max_recovery_rate": 0.040932,
+          "receiver_final_pos": [
+            5,
+            13
+          ],
+          "receiver_final_cell": {
+            "A": 9.822434573387218e-05,
+            "M": 0.9476881292238367
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.868143,
+          "r_total": 116.868143,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7183624057627648e-05,
+            "M": 1.2083721695962046e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 1.6355703996089318e-05,
+              "M": 2.473542297880969e-11
+            },
+            "S": {
+              "A": 1.6355703973672604e-05,
+              "M": 2.4735422978813976e-11
+            },
+            "W": {
+              "A": 3.121811726976541e-05,
+              "M": 9.7186021064123e-09
+            },
+            "E": {
+              "A": 8.699263923134762e-06,
+              "M": 1.2982259559702965e-12
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            5,
+            13
+          ],
+          "receiver_final_cell": {
+            "A": 9.564474592199035e-05,
+            "M": 0.9476413003299845
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002826,
+        "delta_self_trace_B": 36.868143
+      },
+      {
+        "config_id": "C3",
+        "target": [
+          20,
+          14
+        ],
+        "receiver_start": [
+          27,
+          14
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.871548,
+          "r_total": 116.871548,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 2.9949410110214798e-05,
+            "M": 0.7073176032701021
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.3812964654523105e-05,
+              "M": 0.13628471239786996
+            },
+            "S": {
+              "A": 3.381296464548147e-05,
+              "M": 0.13628471239787016
+            },
+            "W": {
+              "A": 2.7129210591328857e-05,
+              "M": 0.13625607019356478
+            },
+            "E": {
+              "A": 4.703240581340213e-05,
+              "M": 0.13641875880725882
+            }
+          },
+          "neighbour_max_M": 0.136419,
+          "neighbour_max_recovery_rate": 0.040926,
+          "receiver_final_pos": [
+            27,
+            14
+          ],
+          "receiver_final_cell": {
+            "A": 0.00010105333878269048,
+            "M": 0.9476986436378309
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.86872,
+          "r_total": 116.86872,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7188694324798135e-05,
+            "M": 1.2083930212912816e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 1.6360654108307746e-05,
+              "M": 2.4737072831138332e-11
+            },
+            "S": {
+              "A": 1.636065410626026e-05,
+              "M": 2.4737072831138697e-11
+            },
+            "W": {
+              "A": 8.700998603067182e-06,
+              "M": 1.2982464504419229e-12
+            },
+            "E": {
+              "A": 3.1232581439485556e-05,
+              "M": 9.718786313635011e-09
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            27,
+            14
+          ],
+          "receiver_final_cell": {
+            "A": 9.851145285929242e-05,
+            "M": 0.9476518003853883
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002828,
+        "delta_self_trace_B": 36.86872
+      },
+      {
+        "config_id": "C4",
+        "target": [
+          13,
+          20
+        ],
+        "receiver_start": [
+          13,
+          27
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.871548,
+          "r_total": 116.871548,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 3.0280988497385493e-05,
+            "M": 0.70786161073216
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 2.7510537310050015e-05,
+              "M": 0.13627578023344078
+            },
+            "S": {
+              "A": 4.741024992775917e-05,
+              "M": 0.1364392211557937
+            },
+            "W": {
+              "A": 3.419306367897319e-05,
+              "M": 0.13630457180338382
+            },
+            "E": {
+              "A": 3.419306357554888e-05,
+              "M": 0.13630457180338548
+            }
+          },
+          "neighbour_max_M": 0.136439,
+          "neighbour_max_recovery_rate": 0.040932,
+          "receiver_final_pos": [
+            13,
+            27
+          ],
+          "receiver_final_cell": {
+            "A": 0.00010109278114260122,
+            "M": 0.9476986650939839
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.86872,
+          "r_total": 116.86872,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7188694331676032e-05,
+            "M": 1.2083930212912219e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 8.700998607610062e-06,
+              "M": 1.2982464504418692e-12
+            },
+            "S": {
+              "A": 3.123258144941451e-05,
+              "M": 9.718786313634485e-09
+            },
+            "W": {
+              "A": 1.6360654130989412e-05,
+              "M": 2.473707283113388e-11
+            },
+            "E": {
+              "A": 1.636065410830304e-05,
+              "M": 2.473707283113828e-11
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            13,
+            27
+          ],
+          "receiver_final_cell": {
+            "A": 9.851145288898014e-05,
+            "M": 0.9476518003853963
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002828,
+        "delta_self_trace_B": 36.86872
+      },
+      {
+        "config_id": "C5",
+        "target": [
+          19,
+          19
+        ],
+        "receiver_start": [
+          19,
+          12
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.870903,
+          "r_total": 116.870903,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 2.9944995356752993e-05,
+            "M": 0.7073176008225865
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 4.701736053485007e-05,
+              "M": 0.13641875677224694
+            },
+            "S": {
+              "A": 2.7127719108847308e-05,
+              "M": 0.13625607007592025
+            },
+            "W": {
+              "A": 3.3808104335198195e-05,
+              "M": 0.13628471193327518
+            },
+            "E": {
+              "A": 3.3808105439956807e-05,
+              "M": 0.136284711933254
+            }
+          },
+          "neighbour_max_M": 0.136419,
+          "neighbour_max_recovery_rate": 0.040926,
+          "receiver_final_pos": [
+            19,
+            12
+          ],
+          "receiver_final_cell": {
+            "A": 9.742682874533145e-05,
+            "M": 0.9476868141545116
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.868078,
+          "r_total": 116.868078,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7182926469188702e-05,
+            "M": 1.2083707574230916e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.121603056859174e-05,
+              "M": 9.718588811008828e-09
+            },
+            "S": {
+              "A": 8.69903464677167e-06,
+              "M": 1.2982246507119426e-12
+            },
+            "W": {
+              "A": 1.6355020435489535e-05,
+              "M": 2.473529174440242e-11
+            },
+            "E": {
+              "A": 1.6355020664859687e-05,
+              "M": 2.473529174435741e-11
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            19,
+            12
+          ],
+          "receiver_final_cell": {
+            "A": 9.488691799640921e-05,
+            "M": 0.9476400092491668
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002825,
+        "delta_self_trace_B": 36.868078
+      },
+      {
+        "config_id": "C6",
+        "target": [
+          16,
+          20
+        ],
+        "receiver_start": [
+          23,
+          20
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.870903,
+          "r_total": 116.870903,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 2.929985877465707e-05,
+            "M": 0.7062308512520536
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.306844029721819e-05,
+              "M": 0.13624483848340835
+            },
+            "S": {
+              "A": 3.306845127661608e-05,
+              "M": 0.13624483848323146
+            },
+            "W": {
+              "A": 2.6385637046225215e-05,
+              "M": 0.13621649482371143
+            },
+            "E": {
+              "A": 4.628214274541258e-05,
+              "M": 0.1363776777940152
+            }
+          },
+          "neighbour_max_M": 0.136378,
+          "neighbour_max_recovery_rate": 0.040913,
+          "receiver_final_pos": [
+            23,
+            20
+          ],
+          "receiver_final_cell": {
+            "A": 9.735170560292506e-05,
+            "M": 0.9476867729987987
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.868078,
+          "r_total": 116.868078,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7182928003117194e-05,
+            "M": 1.2083707576713466e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 1.6355021474455333e-05,
+              "M": 2.473529177581216e-11
+            },
+            "S": {
+              "A": 1.6355023655749335e-05,
+              "M": 2.473529177545366e-11
+            },
+            "W": {
+              "A": 8.699035357153174e-06,
+              "M": 1.2982246509045825e-12
+            },
+            "E": {
+              "A": 3.121603427568187e-05,
+              "M": 9.718588813787642e-09
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            23,
+            20
+          ],
+          "receiver_final_cell": {
+            "A": 9.488904387311673e-05,
+            "M": 0.9476400106211311
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002825,
+        "delta_self_trace_B": 36.868078
+      },
+      {
+        "config_id": "C7",
+        "target": [
+          12,
+          20
+        ],
+        "receiver_start": [
+          5,
+          20
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.870969,
+          "r_total": 116.870969,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 3.0614852718743986e-05,
+            "M": 0.7084060381056756
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.4575913974292015e-05,
+              "M": 0.13632437906725
+            },
+            "S": {
+              "A": 3.4575924870989513e-05,
+              "M": 0.13632437906707975
+            },
+            "W": {
+              "A": 4.778195378727749e-05,
+              "M": 0.13645962992171667
+            },
+            "E": {
+              "A": 2.789757956564123e-05,
+              "M": 0.1362954383025666
+            }
+          },
+          "neighbour_max_M": 0.13646,
+          "neighbour_max_recovery_rate": 0.040938,
+          "receiver_final_pos": [
+            5,
+            20
+          ],
+          "receiver_final_cell": {
+            "A": 9.826432930374704e-05,
+            "M": 0.947688150840022
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.868143,
+          "r_total": 116.868143,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7183624844372513e-05,
+            "M": 1.2083721695868875e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 1.6355704225178455e-05,
+              "M": 2.4735422978752552e-11
+            },
+            "S": {
+              "A": 1.6355706410597778e-05,
+              "M": 2.4735422978394053e-11
+            },
+            "W": {
+              "A": 3.121811842413016e-05,
+              "M": 9.718602106333804e-09
+            },
+            "E": {
+              "A": 8.699264432618359e-06,
+              "M": 1.2982259559615247e-12
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            5,
+            20
+          ],
+          "receiver_final_cell": {
+            "A": 9.564474875364521e-05,
+            "M": 0.9476413003310403
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002826,
+        "delta_self_trace_B": 36.868143
+      },
+      {
+        "config_id": "C8",
+        "target": [
+          20,
+          19
+        ],
+        "receiver_start": [
+          27,
+          19
+        ],
+        "oracle_A": {
+          "arm": "A",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.871548,
+          "r_total": 116.871548,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 3.0280988783767762e-05,
+            "M": 0.7078616107322254
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 3.419306366165543e-05,
+              "M": 0.1363045718033847
+            },
+            "S": {
+              "A": 3.4193064765597896e-05,
+              "M": 0.13630457180336375
+            },
+            "W": {
+              "A": 2.7510537599233687e-05,
+              "M": 0.13627578023343628
+            },
+            "E": {
+              "A": 4.741025027148314e-05,
+              "M": 0.13643922115578797
+            }
+          },
+          "neighbour_max_M": 0.136439,
+          "neighbour_max_recovery_rate": 0.040932,
+          "receiver_final_pos": [
+            27,
+            19
+          ],
+          "receiver_final_cell": {
+            "A": 0.00010109278150693631,
+            "M": 0.9476986650940971
+          },
+          "sender_harvests": 400
+        },
+        "oracle_B": {
+          "arm": "B",
+          "t_switch": 500,
+          "r_harvest": 50.0,
+          "r_recovery": 66.86872,
+          "r_total": 116.86872,
+          "eligible_steps": 217,
+          "target_final": {
+            "A": 1.7188694404868126e-05,
+            "M": 1.208393021290471e-10
+          },
+          "target_neighbours_final": {
+            "N": {
+              "A": 1.6360654130925566e-05,
+              "M": 2.473707283113303e-11
+            },
+            "S": {
+              "A": 1.6360654363149735e-05,
+              "M": 2.4737072831087748e-11
+            },
+            "W": {
+              "A": 8.700998655459966e-06,
+              "M": 1.2982464504411753e-12
+            },
+            "E": {
+              "A": 3.1232581556051615e-05,
+              "M": 9.718786313627981e-09
+            }
+          },
+          "neighbour_max_M": 0.0,
+          "neighbour_max_recovery_rate": 0.0,
+          "receiver_final_pos": [
+            27,
+            19
+          ],
+          "receiver_final_cell": {
+            "A": 9.851145320088469e-05,
+            "M": 0.9476518003854942
+          },
+          "sender_harvests": 0
+        },
+        "r0_baseline_A": {
+          "arm": "A",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "r0_baseline_B": {
+          "arm": "B",
+          "r_harvest": 80.0,
+          "r_recovery": 0.0,
+          "r_total": 80.0
+        },
+        "delta_sender_caused": 0.002828,
+        "delta_self_trace_B": 36.86872
+      }
+    ],
+    "source_integrity_pre": {
+      "all_ok": true,
+      "n_sources": 13
+    },
+    "elapsed_sec": 327.9
+  },
+  "interpretation_numbers": {
+    "harvest_ceiling_800_steps": 80.0,
+    "harvest_rate_per_step": 0.1,
+    "sender_target_cell_recovery_rate": 0.21123,
+    "sender_target_cell_collectable": false,
+    "collectable_trace_cell_max_rate": 0.040938,
+    "collectable_trace_rate_dominated_by_harvest": true,
+    "receiver_self_trace_rate_example": 0.28428,
+    "mean_sender_caused_oracle_delta": 0.002826,
+    "mean_self_trace_delta_no_sender": 36.868335
+  },
+  "determinism": {
+    "backend": "accelerated (AccelGrid, sha256 3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13)",
+    "env_seed": 0,
+    "t_dwell": 400,
+    "t_switch": 500,
+    "sender_start": "CENTER (16,16), V2-faithful axis-first walk"
+  }
+}

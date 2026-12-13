@@ -1,0 +1,304 @@
+{
+  "artifact": "B6_TRACE_TRANSFER_SPEC",
+  "version": "v1",
+  "date": "2026-12-13",
+  "status": "REGISTERED",
+  "parent_oracle_v2_outcome": "O0 preserved exactly; this tests single-cell economic opportunity",
+  "scientific_question": "Can a receiver using only its local 32-D observation discover and exploit a sender-created single-cell UTD trace to achieve greater total return than the matched no-sender baseline?",
+  "production_config": {
+    "grid": [
+      32,
+      32
+    ],
+    "n_agents": 2,
+    "max_steps": 800,
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "w2": {
+      "kappa_cap": 0.5,
+      "kappa_regen": 1.0,
+      "M_ref": 0.05,
+      "memory_coupling": "succession_fertility"
+    },
+    "initial_condition": "IC-0: A=M=D=B=0, S=0.5, resource=100",
+    "reward_formula": "r = 0.01 + 1.0*yield*[H] - 0.5*max(0,dD) + 0.3*M*[A<0.01 and M>0.1]",
+    "recovery_gate": "A < 0.01 AND M > 0.1",
+    "obs_dim": 32,
+    "M_obs_indices": [
+      1,
+      7,
+      13,
+      19,
+      25
+    ],
+    "resource_obs_indices": [
+      5,
+      11,
+      17,
+      23,
+      29
+    ]
+  },
+  "sender_schedule": {
+    "type": "DwellThenRestSender",
+    "T_dwell_primary": 400,
+    "T_dwell_secondary": 300
+  },
+  "sender_suppression_note": "suppress_agents=(0,) withholds impulse only; resource depletion still occurs. Arm B uses RestSender (REST always) to remove both impulse and resource depletion.",
+  "configurations": [
+    {
+      "id": "C1",
+      "target": [
+        16,
+        16
+      ],
+      "receiver_start": [
+        16,
+        23
+      ],
+      "offset": [
+        0,
+        7
+      ],
+      "manhattan": 7,
+      "provenance": "2b-D centre (reused)"
+    },
+    {
+      "id": "C2",
+      "target": [
+        12,
+        13
+      ],
+      "receiver_start": [
+        5,
+        13
+      ],
+      "offset": [
+        -7,
+        0
+      ],
+      "manhattan": 7,
+      "provenance": "2b-D centre (reused)"
+    },
+    {
+      "id": "C3",
+      "target": [
+        20,
+        14
+      ],
+      "receiver_start": [
+        27,
+        14
+      ],
+      "offset": [
+        7,
+        0
+      ],
+      "manhattan": 7,
+      "provenance": "2b-D centre (reused)"
+    },
+    {
+      "id": "C4",
+      "target": [
+        13,
+        20
+      ],
+      "receiver_start": [
+        13,
+        27
+      ],
+      "offset": [
+        0,
+        7
+      ],
+      "manhattan": 7,
+      "provenance": "2b-D centre (reused)"
+    },
+    {
+      "id": "C5",
+      "target": [
+        19,
+        19
+      ],
+      "receiver_start": [
+        19,
+        12
+      ],
+      "offset": [
+        0,
+        -7
+      ],
+      "manhattan": 7,
+      "provenance": "2b-D centre (reused)"
+    },
+    {
+      "id": "C6",
+      "target": [
+        16,
+        20
+      ],
+      "receiver_start": [
+        23,
+        20
+      ],
+      "offset": [
+        7,
+        0
+      ],
+      "manhattan": 7,
+      "provenance": "newly registered"
+    },
+    {
+      "id": "C7",
+      "target": [
+        12,
+        20
+      ],
+      "receiver_start": [
+        5,
+        20
+      ],
+      "offset": [
+        -7,
+        0
+      ],
+      "manhattan": 7,
+      "provenance": "newly registered"
+    },
+    {
+      "id": "C8",
+      "target": [
+        20,
+        19
+      ],
+      "receiver_start": [
+        27,
+        19
+      ],
+      "offset": [
+        7,
+        0
+      ],
+      "manhattan": 7,
+      "provenance": "newly registered"
+    }
+  ],
+  "arms": {
+    "A": {
+      "label": "SENDER_TRACE_FULL",
+      "sender": "DwellThenRestSender(400)",
+      "obs_mode": "full",
+      "scramble": false
+    },
+    "B": {
+      "label": "NO_SENDER_FOOTPRINT",
+      "sender": "RestSender",
+      "obs_mode": "full",
+      "scramble": false
+    },
+    "C": {
+      "label": "SENDER_TRACE_RESOURCE_ONLY",
+      "sender": "DwellThenRestSender(400)",
+      "obs_mode": "resource_only",
+      "scramble": false
+    },
+    "D": {
+      "label": "SENDER_TRACE_M_ABLATION",
+      "sender": "DwellThenRestSender(400)",
+      "obs_mode": "m_ablation",
+      "scramble": false
+    },
+    "E": {
+      "label": "SENDER_TRACE_PRIVILEGED_ORACLE",
+      "sender": "DwellThenRestSender(400)",
+      "obs_mode": "privileged_raw_state",
+      "scramble": false
+    },
+    "F": {
+      "label": "SENDER_TRACE_OBS_SCRAMBLE",
+      "sender": "DwellThenRestSender(400)",
+      "obs_mode": "full",
+      "scramble_m_obs": true,
+      "scramble_note": "W2 still uses real M; obs scramble does not remove W2/resource route"
+    }
+  },
+  "feasibility_gate": {
+    "arm": "E",
+    "test": "R3EconomicBound privileged oracle vs Arm B RestSender",
+    "threshold_mean_delta": 5.0,
+    "threshold_n_positive_configs": 5,
+    "n_configs": 8,
+    "stop_if_fails": true,
+    "registered_economic_calculation": {
+      "T400_oracle_total": 112.2,
+      "T400_baseline_total": 88.0,
+      "T400_delta": 24.2,
+      "T300_oracle_total": 93.5,
+      "T300_baseline_total": 88.0,
+      "T300_delta": 5.5
+    }
+  },
+  "training": {
+    "train_seeds": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207
+    ],
+    "budget_eps": 300,
+    "budget_steps": 800,
+    "arms_trained": [
+      "A",
+      "C",
+      "D"
+    ],
+    "sender": "scripted DwellThenRestSender T_dwell=400",
+    "ppo_architecture_sha256": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9"
+  },
+  "evaluation": {
+    "eval_seeds": [
+      1200,
+      1201,
+      1202,
+      1203,
+      1204,
+      1205,
+      1206,
+      1207
+    ],
+    "seed_pairing": "eval_seed 1200+i <-> train_seed 200+i",
+    "primary_endpoint": "R_total = r_harvest + r_recovery (survival excluded)",
+    "practical_threshold_mean_delta": 2.0,
+    "practical_threshold_n_positive": 5,
+    "statistical_test": "paired one-sided sign-flip 2^8=256 exact",
+    "alpha": 0.05,
+    "holm_family": [
+      "H4: A_vs_B",
+      "H3: A_vs_C",
+      "H5: A_vs_F"
+    ]
+  },
+  "hypotheses": {
+    "H1": "Sender creates >=1 eligible cell persisting >=50 steps",
+    "H2": "R3 oracle mean delta >= 5.0 over Arm B, positive in >=5/8 configs",
+    "H3": "Learned Arm A outperforms Arm C (resource-only)",
+    "H4": "Arm A outperforms Arm B (causal sender dependence)",
+    "H5": "Arm A outperforms Arm F (spatial information)"
+  },
+  "reachability_note": "observed_M_at_start_max=0.0 for all configs; M-only navigation impossible from start. Full-obs receiver may use A/D/B/S gradient at close range. Learned receiver must discover target via exploration.",
+  "forbidden": [
+    "increase M",
+    "obs scaling",
+    "change recovery threshold",
+    "change reward_recovery",
+    "mem_incentive",
+    "new shaping",
+    "modify frozen sources",
+    "run receiver before Gate E"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "artifact": "B6_TRACE_TRANSFER_INTEGRITY",
+  "date": "2026-12-13",
+  "frozen_source_verification": {
+    "manifest": "source_hash_manifest.json",
+    "pre_execution": {
+      "all_ok": true,
+      "n_sources": 13
+    },
+    "post_execution": {
+      "all_ok": true,
+      "n_sources": 13
+    },
+    "per_source_post": {
+      "java_faithful_substrate": true,
+      "faithful_marl_env": true,
+      "phase8_stage3_env": true,
+      "ma_env": true,
+      "b51_obs_adapter": true,
+      "b51_common": true,
+      "oracle_v2_common": true,
+      "ppo_architecture": true,
+      "accelerated_substrate": true,
+      "ma_sender": true,
+      "oracle_v2_calibration": true,
+      "oracle_v2_decision": true,
+      "oracle_v2_experiment_spec": true
+    }
+  },
+  "frozen_sources_modified": false,
+  "changes_outside_experiment_dir": "none",
+  "harness_corrections_inside_experiment_dir": [
+    "b6_common.run_b6_episode: sender placement corrected to the registered V2 CENTER start (was: placed directly on the target)",
+    "b6_gate_e_diagnostic.py: instrumented R3 diagnostic (new file)",
+    "b6_gate_e_corrected.py: corrected causally-matched Gate E (new file)"
+  ],
+  "artifact_sha256": {
+    "B6_TRACE_TRANSFER_SPEC.json": "d7739085df50c1ae446fcc3508fd57404ba430b87d83e9fc853bebbe575f95fa",
+    "B6_TRACE_TRANSFER_SPEC.md": "8c0d4640892df5f5a30ff2ed6f1ea3754d0208285ada50c5cdf4af60d17bea51",
+    "b6_common.py": "8791e7788e4c914bf2085a34d70fbf8fbcdc1b961a84101ba65daf2cb9bea512",
+    "b6_finalize.py": "6b8f40fcf52b0c398e5d4320a4453c11a8cece6c2b7498fc310479491e08ff8c",
+    "b6_gate_e_corrected.py": "c56185d4bf9a818d5b6a2e5b0bb038c07e6260f7778d6bc7d133df2ef23f19c3",
+    "b6_gate_e_diagnostic.py": "1575388d9909967b53fe508fc3b4764f994542fc175ca3f97eb01b71b1e8d4b4",
+    "gate_e_corrected.json": "77f3e780fc5359cd0639102288c0136eb1debace2d5a371ad63902ce0969fd29",
+    "gate_e_diagnostic.json": "e78616316fdc70e3c22e48f84d79c5b20bc5e4be7aa590d8eaed6390ad391aac",
+    "source_hash_manifest.json": "0b4cd984dc5c4224c826d346a246c985bf6a66fd08430665137e5bf0bcd41750"
+  },
+  "elapsed_finalize_sec": 0.0
+}
