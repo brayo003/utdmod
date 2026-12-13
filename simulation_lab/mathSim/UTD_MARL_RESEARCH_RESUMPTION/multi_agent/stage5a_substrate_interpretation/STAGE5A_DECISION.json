@@ -1,0 +1,54 @@
+{
+  "artifact": "STAGE5A_DECISION",
+  "stage": "Stage 5A — Substrate Interpretation and Information-Use Feasibility Audit",
+  "date": "2026-12-13",
+  "kind": "read-only",
+  "binding": false,
+  "overall_decision": "INTERPRETATION_EVIDENCE_INSUFFICIENT",
+  "additional_decisions": [
+    "ACTION_SELECTION_DESIGN_READY_FOR_REVIEW"
+  ],
+  "decision_rationale": {
+    "interpretation_evidence": "The existing evidence base contains NO policy-level interpretation probe. All located artifacts (N1 estimator, Stage 2b-D partial ablation, B5.1 receiver evaluation, B6 trace-transfer, Oracle V2 calibration, and the available policy checkpoints) are evaluation-time (reward / action-frequency) measurements only. They cannot distinguish information availability from agent interpretation, nor interpretation from economic productivity. The decisive probes (Phase IV questions #2-#5, #8) are NOT TESTED.",
+    "design_ready": "A causally identifiable information-guided action-selection experiment (Phase V) has been fully specified: decision tasks D1-D4, observation arms (FULL / RESOURCE_ONLY / M_ONLY / SCRAMBLED_M / MASKED_FIELD / COUNTERFACTUAL_SWAP), counterfactual identification, reward-decoupled confound controls, exact sign-flip statistics, and pre-declared decision thresholds. The design is ready for human review but is NOT executed."
+  },
+  "bottleneck_summary": {
+    "A_substrate_information": "FAIL — not a bottleneck (N1-B joint vs M-alone delta +0.375, CI excludes 0)",
+    "B_observation_interface": "PASS — structural bottleneck present (radius-1, instantaneous, non-standardized, no source bit); causal role INCONCLUSIVE",
+    "C_representation": "INCONCLUSIVE — no representation probe run",
+    "D_temporal_learning": "NOT TESTED — interface instantaneous; no experiment",
+    "E_spatial_reasoning": "INCONCLUSIVE — not separable from economics with existing data",
+    "F_action_selection": "NOT TESTED — no information-guided action-selection experiment exists",
+    "G_economic": "PASS — demonstrated (creator-agnostic gated recovery reward; zero-yield-independent deposition; self-trace dominance). Strongest demonstrated bottleneck.",
+    "H_attribution": "PASS as inherent limit — no source information in the interface; experimental resolution NOT TESTED"
+  },
+  "two_axis_assessment": {
+    "interpretation_axis": "INCONCLUSIVE",
+    "economic_axis": "FAIL",
+    "note": "Axes reported independently; not combined."
+  },
+  "evidence_established": [
+    "The substrate contains predictive information (N1-B, N1-C) — information availability is established.",
+    "The 32-D interface observes only a radius-1 von-Neumann cross, instantaneous, non-standardized, with no source identity bit — interface compression is established structurally.",
+    "Productive trace-following incentive is absent (B6 sender-attributable +0.0028 vs 5.0 gate; self-trace +36.87) — the economic bottleneck is established."
+  ],
+  "evidence_not_established": [
+    "That any policy interprets or predicts UTD states (no representation probe).",
+    "That policies change decisions because of substrate information (no action-selection test).",
+    "That A, D, or B fields carry usable policy information.",
+    "Whether the observed negatives are caused primarily by B (interface), C/E (representation), or G (economics)."
+  ],
+  "authorization": {
+    "receiver_training_authorized": false,
+    "benchmark_execution_authorized": false,
+    "action_selection_execution_authorized": false,
+    "reward_function_change_authorized": false,
+    "utd_equation_change_authorized": false,
+    "observation_architecture_change_authorized": false,
+    "minecraft_launch_authorized": false,
+    "production_code_modification_authorized": false
+  },
+  "next_step": "Human review of the Stage 5A deliverables and the Phase V action-selection design. Any execution (frozen-checkpoint sensitivity probe, interpretation benchmark, or action-selection experiment) requires separate review and explicit authorization.",
+  "integrity_contract": "Stage 5A executed no experiment, trained no agent, and modified no production code or existing evidence. All source hashes are recorded in STAGE5A_SOURCE_MANIFEST.json and must be recomputed before any future execution that consumes these sources.",
+  "protected": true
+}

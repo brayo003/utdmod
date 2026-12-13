@@ -1,0 +1,204 @@
+{
+  "artifact": "STAGE3_FEASIBILITY_AUDIT",
+  "audit_identity": {
+    "name": "UTD-MARL Stage 3 — Candidate-Regime Economic and Spatial-Temporal Feasibility Audit",
+    "kind": "strictly read-only feasibility audit",
+    "date": "2026-12-13",
+    "human_report": "STAGE3_FEASIBILITY_AUDIT.md",
+    "isolation_dir": "multi_agent/stage3_feasibility_audit/",
+    "restrictions_honored": {
+      "production_code_modified": false,
+      "python_simulation_modified": false,
+      "utd_equations_or_coefficients_modified": false,
+      "reward_functions_modified": false,
+      "observation_space_modified": false,
+      "policy_architecture_modified": false,
+      "policy_trained": false,
+      "minecraft_launched": false,
+      "existing_config_or_evidence_modified": false,
+      "git_history_modified": false,
+      "files_deleted_renamed_moved": false
+    }
+  },
+  "repository": {
+    "root": "/home/lenovo/Git/new_world",
+    "branch": "defect-correction-baseline",
+    "head": "8dc40b65f242367f932354527c5ffe42bb971521",
+    "head_is_b6_archival_commit": true,
+    "b6_archival_commit": "8dc40b6",
+    "working_tree_clean": true,
+    "discrepancy": "none"
+  },
+  "source_files_inspected": [
+    "multi_agent/ma_env.py",
+    "scripts/faithful_marl_env.py",
+    "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+    "scripts/java_faithful_substrate.py",
+    "multi_agent/b5_1_direct_m/b51_common.py",
+    "multi_agent/ma_sender.py",
+    "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py",
+    "multi_agent/pre_b6_oracle_v2/ORACLE_V2_CALIBRATION.json",
+    "multi_agent/pre_b6_oracle_v2/ORACLE_V2_DECISION.json",
+    "multi_agent/pre_b6_oracle_v2/ORACLE_V2_REPORT.md",
+    "multi_agent/pre_b6_oracle_v2/ORACLE_V2_EXPERIMENT_SPEC.json",
+    "multi_agent/pre_b6_oracle_feasibility/ORACLE_FEASIBILITY_REPORT.md",
+    "multi_agent/b6_trace_transfer_v1/B6_TRACE_TRANSFER_DECISION.json",
+    "multi_agent/b6_trace_transfer_v1/gate_e_corrected.json",
+    "check.txt"
+  ],
+  "economic_model": {
+    "reward_expression": "r = reward_survival + reward_resource*yield*[a==HARVEST] + reward_degradation*max(0,D_after-D_before) + reward_recovery*M*[A<0.01 and M>0.1]",
+    "reward_source": "multi_agent/ma_env.py:275-281",
+    "parameters": {
+      "reward_survival": {"value": 0.01, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:49"},
+      "reward_resource": {"value": 1.0, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:48"},
+      "reward_degradation": {"value": -0.5, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:48"},
+      "reward_recovery": {"value": 0.3, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:49"},
+      "harvest_yield_multi_agent": {"value": 0.1, "type": "OBSERVED", "source": "multi_agent/ma_env.py"},
+      "harvest_yield_single_agent_base": {"value": 10.0, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:50"},
+      "initial_resource": {"value": 100.0, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:50"},
+      "resource_regen_rate": {"value": 0.02, "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:50"},
+      "regen_inhibition": {"value": "1/(1 + A + D)", "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:134"},
+      "resource_cap": {"value": "initial_resource (=150 under W2 kappa_cap=0.5)", "type": "OBSERVED", "source": "scripts/faithful_marl_env.py:135-137; b51_common.py:54"},
+      "grid": {"value": [32, 32], "type": "OBSERVED", "source": "b51_common.py:46"},
+      "n_agents": {"value": 2, "type": "OBSERVED", "source": "multi_agent/ma_env.py"},
+      "horizon_steps": {"value": 800, "type": "OBSERVED", "source": "b51_common.py:48"},
+      "movement_cost": {"value": 0.0, "type": "OBSERVED", "source": "code inspection (no energy penalty)"}
+    },
+    "derived": {
+      "harvest_ceiling": {"value": 80.0, "type": "RECOMPUTED", "note": "800 steps * 0.1 yield; matches Oracle V1 baseline R2 = 80.0"},
+      "survival_ceiling": {"value": 8.0, "type": "RECOMPUTED", "note": "800 * 0.01"},
+      "recovery_beats_harvest_M_threshold": {"value": 0.3333, "type": "RECOMPUTED", "note": "0.3*M > 0.1 => M > 1/3"}
+    },
+    "key_facts": [
+      "A trivial in-place harvest policy attains the hard ceiling 80.0 (OBSERVED: Oracle V1 baseline R2=80.00; Oracle V2 R0=80.0).",
+      "Resource is not limiting under production: initial_resource=100, yield=0.1, net -0.08/step keeps yield at 0.1 for the whole episode.",
+      "There is no movement cost; dwelling/harvesting is free."
+    ]
+  },
+  "substrate_mechanics": {
+    "source": "scripts/java_faithful_substrate.py (JParams, compute_unified, _memory_formation, _memory_decay_rate)",
+    "integration_dt_seconds": 0.25,
+    "variables": {
+      "A": "activation",
+      "M": "memory",
+      "D": "fieldDepth",
+      "B": "baseline",
+      "S": "structuralResistance"
+    },
+    "parameters": {
+      "impulse_magnitude": {"value": 0.12, "note": "added to activation A at agent cell on HARVEST", "source": "multi_agent/ma_env.py; scripts/faithful_marl_env.py:113-117"},
+      "deposition_vs_yield": {"value": "unconditional", "note": "added even when yield = 0", "source": "scripts/faithful_marl_env.py:117"},
+      "memoryFormationGain": {"value": 0.02},
+      "memoryFormationThreshold": {"value": 0.012},
+      "memoryMaximum": {"value": 2.0},
+      "v2ClampMax": {"value": 4.0},
+      "memoryDecayRate": {"value": 0.0002, "note": "scaled by retention 1/(1 + 0.8*D)"},
+      "v2TransportGain": {"value": 0.08, "note": "activation von-Neumann Laplacian"},
+      "memoryDiffusionGain": {"value": 0.002, "note": "approx 40x smaller than activation transport"},
+      "v3FieldDepthDiffusionGain": {"value": 0.0002},
+      "sResistanceRho": {"value": 0.60, "note": "attenuates external drive: (1 - 0.60*S)"}
+    },
+    "structural_reading": "Deposition concentrates A at the deposit cell; M forms there and spreads only via a very small memory-diffusion gain while decaying slowly. The M footprint is narrow and spatially pinned to the deposition cell; persistence is long.",
+    "observation_interface": {
+      "dim": 32,
+      "composition": "self block + 4 von-Neumann neighbour blocks (radius 1, no diagonals) + normalised (x,y)",
+      "block_fields": ["activation", "memory", "fieldDepth", "baseline", "structuralResistance", "res_norm"],
+      "receiver_memory_reach_radius": 1,
+      "sender_state_encoded": false
+    },
+    "occupancy_collision": {
+      "rule": "destination cells proposed by >1 agent are entered by none",
+      "rest_proposes_own_cell": true,
+      "consequence": "receiver cannot move onto the cell a resting sender occupies",
+      "source": "multi_agent/ma_env.py:190-207"
+    }
+  },
+  "oracle_v2_constraint": {
+    "criterion": "t_ready <= 500 with >=4 radius-3 cells (A<0.01 and M>=0.5) in >=7/8 configs",
+    "n_radius3_cells": 25,
+    "results": [
+      {"T_dwell": 100, "max_eligible_cells": 0, "viable_configs": "0/8", "M_at_target_final": 0.079924},
+      {"T_dwell": 200, "max_eligible_cells": 0, "viable_configs": "0/8", "M_at_target_final": 0.256118},
+      {"T_dwell": 300, "max_eligible_cells": 1, "viable_configs": "0/8", "M_at_target_final": 0.469773},
+      {"T_dwell": 400, "max_eligible_cells": 1, "viable_configs": "0/8", "M_at_target_final": 0.703999}
+    ],
+    "t_ready": null,
+    "T_dwell_star": null,
+    "outcome": "O0",
+    "binding_interpretation": "The useful M footprint is capped at ~1 cell (deposition cell); widening is governed by diffusion/decay, not dwell duration. Dwell alone is not a solution; high M at the deposition cell must not be read as a multi-cell accessible footprint."
+  },
+  "b6_reconciliation": {
+    "arm_A_sender_present": {"r_harvest": 50.0, "r_recovery": 66.870903, "r_total": 116.870903, "receiver_final_cell_M": 0.947686690075483},
+    "arm_B_no_sender": {"r_harvest": 50.0, "r_recovery": 66.868078, "r_total": 116.868078, "receiver_final_cell_M": 0.9476400106201412},
+    "delta_sender_caused_mean": 0.002826,
+    "delta_sender_caused_range": [0.002825, 0.002828],
+    "n_positive_configs": 8,
+    "n_configs": 8,
+    "threshold_mean_delta": 5.0,
+    "gate_e_corrected_verdict": "FAIL",
+    "collectable_neighbour_recovery_rate_per_step": 0.040938,
+    "harvest_rate_per_step": 0.1,
+    "target_one_cell_recovery_rate_per_step": 0.2112,
+    "target_cell_occupancy": "sender's own resting cell (collision-blocked)",
+    "interpretation": "The oracle's entire recovery reward comes from the cell it builds itself (M~0.948) in BOTH arms. The sender's trace contributes only +0.002826. Collectable sender-trace neighbour cells (M~0.136 -> 0.0409/step) are economically dominated by harvest (0.1/step); the single high-rate cell is the sender's resting cell and is collision-blocked."
+  },
+  "candidate_regimes": [
+    {"id": "RG-0", "condition": "production: 32x32, 2 agents, IC-0 blank, dwell-then-REST sender (T_dwell=400), reward unchanged", "status": "TESTED (Oracle V2 + B6)"},
+    {"id": "RG-1", "condition": "extended dwell / extended horizon", "status": "TESTED (Oracle V2 O0)"},
+    {"id": "RG-2", "condition": "dwell-then-LEAVE sender (vacates deposition cell to a park cell >=12 away); registered secondary variant, never executed", "status": "UNTESTED"},
+    {"id": "RG-3", "condition": "resource scarcity class (reduced availability / intensified competition); reward unchanged", "status": "NOT DIRECTLY TESTED; structural analysis only"},
+    {"id": "RG-4", "condition": "W2 successor-fertility active UNDER scarcity (M-rich cell boosts resource cap/regen)", "status": "UNTESTED"}
+  ],
+  "gate_A_economic_headroom": {
+    "definition": "receiver return from exploiting the SENDER's trace vs the best non-reading policy (including self-trace exploitation)",
+    "best_non_reading_baseline": {"value": 116.868, "type": "OBSERVED", "source": "gate_e_corrected.json oracle_B"},
+    "sender_trace_oracle": {"value": 116.871, "type": "OBSERVED", "source": "gate_e_corrected.json oracle_A"},
+    "sender_attributable_headroom": {"value": 0.002826, "type": "OBSERVED"},
+    "registered_practical_margin": {"value": 5.0, "source": "B6_TRACE_TRANSFER_DECISION.json"},
+    "collectable_trace_value_per_step": {"value": 0.040938, "type": "OBSERVED", "note": "< harvest 0.1/step => strictly dominated"},
+    "verdict": "FAIL",
+    "structural_argument": [
+      "Recovery reward 0.3*M is independent of resources; lowering resource availability does not change 0.3*M.",
+      "Any agent can self-build M because the deposition impulse is added even at zero yield; resource scarcity does not deny the deposition channel.",
+      "Scarcity lowers the harvest ceiling, lowering both sender-trace and self-trace returns symmetrically; it creates no asymmetry favouring the sender's trace."
+    ]
+  },
+  "gate_B_spatial_temporal_accessibility": {
+    "spatial_footprint": {"value": "~1 high-value cell (deposition) within a 25-cell radius-3 window; neighbours M~0.136", "type": "OBSERVED"},
+    "footprint_vs_background": {"value": "distinguishable (Moran's I 0.50-0.66)", "type": "OBSERVED", "source": "Oracle V1"},
+    "persistence": {"value": "very high; M half-life ~3.5e3 epochs >> 800-step horizon; target recovery-eligible ~217-316 steps", "type": "OBSERVED"},
+    "receiver_travel": {"value": "Manhattan 7 (configs C1-C8); ~7 steps vs 800", "type": "OBSERVED"},
+    "occupancy_blocker": {"value": "high-M cell occupied by resting sender; receiver cannot move onto it (collision rule)", "type": "OBSERVED"},
+    "accessible_but_dominated": {"value": "neighbour cells accessible but 0.0409/step < 0.1/step", "type": "OBSERVED"},
+    "observation_reach": {"value": "receiver sees M only at radius 1", "type": "OBSERVED"},
+    "verdict": "FAIL for the valuable fraction (temporally accessible, spatially inaccessible under occupancy; accessible portion economically worthless)"
+  },
+  "two_gate_comparison": [
+    {"id": "RG-0", "independent_baseline": "80.0 / self 116.87", "potential_trace_reward": "neighbours 0.0409/step; target 0.2112/step", "econ_headroom": "+0.0028", "persistence": "HIGH", "spatial_footprint": "1 cell of 25", "travel": 7, "occupancy": "target blocked", "gate_A": "FAIL", "gate_B": "FAIL", "confidence": "HIGH"},
+    {"id": "RG-1", "independent_baseline": "80.0", "potential_trace_reward": "footprint never >=4", "econ_headroom": "FAIL", "persistence": "HIGH", "spatial_footprint": "capped ~1 cell", "travel": 7, "occupancy": "blocked", "gate_A": "FAIL", "gate_B": "FAIL", "confidence": "HIGH"},
+    {"id": "RG-2", "independent_baseline": "80.0 / self 116.87", "potential_trace_reward": "freed target 0.2112/step", "econ_headroom": "UNKNOWN (self-trace dominance predicts ~0)", "persistence": "HIGH", "spatial_footprint": "~1 cell", "travel": 7, "occupancy": "freed", "gate_A": "LIKELY FAIL", "gate_B": "PARTIAL PASS", "confidence": "LOW"},
+    {"id": "RG-3", "independent_baseline": "< 80.0", "potential_trace_reward": "0.3*M unchanged", "econ_headroom": "FAIL (structural)", "persistence": "HIGH", "spatial_footprint": "~1 cell", "travel": 7, "occupancy": "blocked", "gate_A": "FAIL", "gate_B": "FAIL", "confidence": "HIGH"},
+    {"id": "RG-4", "independent_baseline": "UNKNOWN", "potential_trace_reward": "resource-regeneration channel", "econ_headroom": "UNKNOWN", "persistence": "HIGH", "spatial_footprint": "~1 cell", "travel": 7, "occupancy": "blocked", "gate_A": "UNKNOWN", "gate_B": "UNKNOWN", "confidence": "LOW"}
+  ],
+  "recommended_candidate": {
+    "authorized": "none",
+    "rationale": "No evaluated candidate passes both gates under the current implementation and reward.",
+    "minimal_next_step_if_any": "RG-2 (dwell-then-leave) with a matched self-trace baseline, to falsify the hypothesis that occupancy — rather than self-trace dominance — is the blocker. Predicted Gate A still FAIL."
+  },
+  "rejected_candidates": [
+    {"id": "RG-0 / RG-1", "reason": "Gate A fails (+0.0028 << 5.0); Gate B fails (valuable cell blocked)."},
+    {"id": "RG-3", "reason": "Gate A cannot pass: recovery reward is resource-independent and self-buildable at zero yield; scarcity lowers sender-trace and self-trace returns symmetrically. Gate B unchanged."},
+    {"id": "RG-4", "reason": "Not rejected outright but not supported: no existing artifact isolates the W2 channel under scarcity; V1's privileged full-info oracle was WORSE than the local baseline under abundant resource. Marked UNKNOWN; requires a new registration."},
+    {"id": "RG-2", "reason": "Deferred, not rejected: only untested environmental lever for Gate B; blocked by the Gate A self-trace confound pending a matched baseline."}
+  ],
+  "missing_inputs": [
+    "UNKNOWN: whether dwell-then-leave (RG-2) changes the sender-attributable contrast once a proper self-trace baseline is used.",
+    "UNKNOWN: the W2 regeneration channel under a genuinely resource-limited regime (never isolated).",
+    "UNKNOWN: behaviour with n_agents > 2 (competition/occupancy) — not covered by any artifact.",
+    "LIMITATION: scripted arms are deterministic and IC-0 is seed-independent, so the existing 8-config contrasts are degenerate for seed-level inference; future registered experiments must use independent seeds as experimental units.",
+    "NOT AVAILABLE: any raw per-step trace for the original B6 Gate E run (recorded only as a handover narrative; non-material, as it was superseded and also FAILED)."
+  ],
+  "overall_audit_conclusion": "INFEASIBLE — no candidate environmental scarcity regime, expressible with the existing implementation and unchanged production reward, passes both feasibility gates. The blocker is structural and economic: the recovery reward is creator-agnostic and deposition is zero-yield-independent, so any agent can self-build and self-exploit the trace, eliminating sender-attributable headroom. Gate A fails (+0.002826 << 5.0); Gate B fails for the valuable fraction (high-M cell collision-blocked). Persistence is high and is not the limiting factor. This is a bounded negative against the tested regime family, not a disproof of UTD coordination. A new registration (interface/reward redesign or a non-self-reproducible trace) is required before receiver training is scientifically defensible.",
+  "receiver_training_authorization": "UNAUTHORIZED"
+}

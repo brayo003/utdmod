@@ -1,0 +1,169 @@
+{
+  "artifact": "STAGE4_PREREGISTRATION",
+  "stage": "Stage 4 — Sender Attribution Feasibility Experiment Design (RG-2)",
+  "date": "2026-12-13",
+  "binding": false,
+  "binding_note": "Advisory only. Becomes binding only after a separate, explicitly authorized registration commit BEFORE execution. Do not make binding under this task.",
+  "repository": {
+    "root": "/home/lenovo/Git/new_world",
+    "branch": "defect-correction-baseline",
+    "head": "8dc40b65f242367f932354527c5ffe42bb971521",
+    "head_is_b6_archival_commit": true
+  },
+  "classification": {
+    "task": "experiment-design-and-preregistration",
+    "executed": false,
+    "trained": false,
+    "git_committed": false
+  },
+  "candidate_regime": {
+    "id": "RG-2",
+    "name": "dwell-then-leave",
+    "rationale": "Removes the B6 occupancy blocker by having the sender vacate its deposition cell; introduces no coefficient/equation/reward/observation change.",
+    "sender_protocol": [
+      "approach target (axis-first, production ScriptedSender.act)",
+      "HARVEST for T_dwell steps counted from arrival (deposit A -> M at target)",
+      "leave target axis-first toward park cell (movement deposits nothing)",
+      "REST at park for the remainder (no deposition)"
+    ],
+    "park_rule": "park = target - 12 * unit(receiver_offset); Manhattan(park, target) = 12; inside 32x32"
+  },
+  "environment_constants_registered": {
+    "grid": [32, 32],
+    "n_agents": 2,
+    "horizon_steps": 800,
+    "initial_condition": "IC-0 (blank substrate; resource 100.0 everywhere; sender is the only trace source)",
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "reward_survival": 0.01,
+    "reward_resource": 1.0,
+    "reward_degradation": -0.5,
+    "reward_recovery": 0.3,
+    "recovery_gate": "activation < 0.01 AND memory > 0.1",
+    "w2_coupling": {"kappa_cap": 0.5, "kappa_regen": 1.0, "M_ref": 0.05},
+    "observation_dim": 32,
+    "observation_blocks": ["self", "N", "S", "W", "E"],
+    "observation_radius": 1,
+    "sender_state_in_observation": false,
+    "collision_rule": "destination proposed by >1 agent is entered by none; REST proposes own cell"
+  },
+  "configurations": {
+    "unit_of_analysis": "(target, receiver_start, park) triple",
+    "source": "8 frozen Oracle V2 configs (target/receiver_start) + deterministic park derivation",
+    "list": [
+      {"id": "C1", "target": [16, 16], "receiver_start": [16, 23], "offset": [0, 7],  "manhattan": 7, "park": [16, 4]},
+      {"id": "C2", "target": [12, 13], "receiver_start": [5, 13],  "offset": [-7, 0], "manhattan": 7, "park": [24, 13]},
+      {"id": "C3", "target": [20, 14], "receiver_start": [27, 14], "offset": [7, 0],  "manhattan": 7, "park": [8, 14]},
+      {"id": "C4", "target": [13, 20], "receiver_start": [13, 27], "offset": [0, 7],  "manhattan": 7, "park": [13, 8]},
+      {"id": "C5", "target": [19, 19], "receiver_start": [19, 12], "offset": [0, -7], "manhattan": 7, "park": [19, 31]},
+      {"id": "C6", "target": [16, 20], "receiver_start": [23, 20], "offset": [7, 0],  "manhattan": 7, "park": [4, 20]},
+      {"id": "C7", "target": [12, 20], "receiver_start": [5, 20],  "offset": [-7, 0], "manhattan": 7, "park": [24, 20]},
+      {"id": "C8", "target": [20, 19], "receiver_start": [27, 19], "offset": [7, 0],  "manhattan": 7, "park": [8, 19]}
+    ],
+    "park_distance_from_target_manhattan": 12,
+    "T_dwell_registered": 400
+  },
+  "arms": [
+    {"id": "A", "name": "sender trace, sender departed", "sender_substrate": "deposited then vacated", "receiver_policy": "pi (registered)", "receiver_action_source": "policy"},
+    {"id": "B", "name": "matched self-trace baseline", "sender_substrate": "suppressed via _suppress=(0,); movement + resource depletion identical", "receiver_policy": "pi (registered), REPLAYED identical action sequence", "receiver_action_source": "fixed-sequence replay from Arm A"},
+    {"id": "C", "name": "no-trace productivity floor", "sender_substrate": "none (sender absent)", "receiver_policy": "R0 local-harvest", "receiver_action_source": "policy"},
+    {"id": "D", "name": "scrambled/relocated trace control", "sender_substrate": "deposited at target", "receiver_policy": "pi with M-observation scramble (scramble_m_obs=True)", "receiver_action_source": "policy", "declared_limitation": "interface-level (observation) control, not substrate relocation"},
+    {"id": "E", "name": "privileged sender-trace oracle", "sender_substrate": "deposited then vacated", "receiver_policy": "oracle knowing target + raw A,M; navigates then RESTs; never HARVESTs", "receiver_action_source": "policy"}
+  ],
+  "primary_estimand": {
+    "name": "Delta_sender",
+    "definition": "R_rec(A, config c) - R_replay(B, config c)",
+    "identification": "sender substrate is the ONLY factor differing between the two terms; receiver trajectory/positions/collisions/resource depletion are held identical by fixed action-sequence replay + sender-impulse suppression",
+    "reward_components_included": ["survival", "harvest", "degradation", "recovery"],
+    "reward_components_excluded": ["sender_reward"],
+    "sender_reward_accounted_separately": true,
+    "window": "identical [1, 800] in both terms",
+    "self_deposition_present_in_both_terms": true
+  },
+  "secondary_estimand": {
+    "name": "Delta_adaptive",
+    "definition": "R_rec(A) - R_rec(B') with pi run adaptively (no replay)",
+    "note": "total effect including behavioral response; NOT a fixed-behavior decomposition"
+  },
+  "secondary_outcomes": [
+    "sender_trace_recovery",
+    "receiver_self_trace_recovery",
+    "harvest_reward",
+    "total_receiver_reward",
+    "time_to_discover_trace",
+    "time_to_reach_target",
+    "memory_magnitude_at_arrival",
+    "accessible_eligible_cell_count",
+    "deposition_receiver_distance",
+    "fraction_recovery_attributable_to_sender"
+  ],
+  "self_conditioning_controls": {
+    "primary": "matched suppressed-sender counterfactual (Arm B) with fixed-trajectory replay",
+    "mechanism": "MATwoAgentEnv._suppress withholds agent 0 impulse; resource depletion outside the guard -> identical resource history",
+    "rejected": "simple before/after reward comparison",
+    "minimal_intervention": true,
+    "intervention_preserves_production": true
+  },
+  "accessibility_criteria": {
+    "single_cell_criterion": "target reachable; A<0.01 AND M>0.1 at arrival; receiver can stand and REST; sender-attributable recovery measurable over window",
+    "multi_cell_criterion": "REPORTED ONLY as a separate structural outcome; Oracle V2 four-cell criterion NOT imposed",
+    "required_report": "number of cells satisfying memory/activation thresholds at arrival and exploitation windows"
+  },
+  "oracle_v2_constraint_preserved": {
+    "calibration": {"T_dwell_100": 0, "T_dwell_200": 0, "T_dwell_300": 1, "T_dwell_400": 1},
+    "four_cell_criterion": "FAILED",
+    "widening_limit": "diffusion and decay, not established as dwell-limited",
+    "scope_statement": "RG-2 changes occupancy/accessibility only; a successful single-cell result establishes only single-cell exploitability, not multi-cell propagation or coordination",
+    "layers_kept_separate": ["formation", "footprint", "persistence", "occupancy_accessibility", "economic_exploitability"]
+  },
+  "statistical_design": {
+    "unit": "configuration block (target, receiver_start, park)",
+    "n_units": 8,
+    "unit_ids": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"],
+    "seed_degeneracy_disclosure": "Under IC-0 the env RNG seed is inert (faithful_marl_env.reset is deterministic); independence comes from the 8 distinct configurations, not from re-running one config",
+    "registered_rng_base": 940000,
+    "pairing": "paired (Arm A, Arm B) within each config",
+    "randomization": "fixed/registered treatment assignment; configs enumerated",
+    "primary_test": "one-sided exact paired sign-flip permutation test on {Delta_sender(c)}, alpha = 0.05, N = 8 (min p = 1/256 = 0.0039)",
+    "confidence_interval": "exact sign-flip CI for the paired mean",
+    "multiplicity": "fixed-sequence over {Gate A, Gate B}; stop at first failure (family m = 2)",
+    "exclusions": [
+      "sender fails to vacate target by the registered departure deadline",
+      "receiver cannot reach target in either arm",
+      "target not recovery-eligible at arrival in BOTH arms"
+    ],
+    "missing_data": "none expected; no imputation"
+  },
+  "thresholds": {
+    "gate_A_practical_margin": {"value": 2.0, "status": "NEW REGISTRATION DECISION (proposed); must be frozen before execution", "justification": "exceeds worst-case navigation opportunity cost 0.1*12=1.2; ~2.5% of the 80.0 harvest ceiling; ~700x the historically observed +0.0028 non-effect"},
+    "gate_A_economic_subcriterion": {"expr": "0.3 * M_target >= 0.1", "implies": "M_target >= 1/3"},
+    "gate_A_conservative_alternative": {"value": 5.0, "note": "retain B6 margin; registrable alternative; must be frozen before execution"},
+    "selection_rule": "threshold must be chosen and frozen BEFORE execution; never after observing results"
+  },
+  "gates": {
+    "A": {"name": "sender-attributable economic advantage", "pass_condition": "Delta_sender exceeds registered margin with one-sided sign-flip p <= 0.05 in the registered majority of configs", "excludes": "total recovery caused by self-conditioning"},
+    "B": {"name": "physical accessibility and exploitation", "pass_condition": "receiver reaches vacated target; observes M>0.1; A<0.01 at arrival; no collision; measurable sender-attributable recovery"},
+    "decision_table": [
+      {"A": "PASS", "B": "PASS", "decision": "feasibility passes; receiver training considered in a separate authorization"},
+      {"A": "PASS", "B": "FAIL", "decision": "economic potential exists but physical exploitation fails"},
+      {"A": "FAIL", "B": "PASS", "decision": "trace accessible but sender-attributable value insufficient"},
+      {"A": "FAIL", "B": "FAIL", "decision": "RG-2 rejected under registered conditions"},
+      {"A": "UNKNOWN", "B": "Any", "decision": "INCONCLUSIVE"},
+      {"A": "Any", "B": "UNKNOWN", "decision": "INCONCLUSIVE"}
+    ]
+  },
+  "execution_stop_conditions": [
+    "stop before any receiver training",
+    "abort if source hashes drift from STAGE4_SOURCE_MANIFEST.json",
+    "abort if target not vacated in a config (record exclusion)"
+  ],
+  "receiver_training_authorized": false,
+  "limitations": [
+    "single-cell scope only",
+    "primary estimand holds behavior fixed; adaptive total effect is secondary",
+    "N=8 fixed configurations (not random draws); exact floor 1/256",
+    "W2 coupling adds a harvest-side (regeneration) channel that is legitimately sender-attributable and must be reported separately",
+    "n_agents=2 only"
+  ]
+}

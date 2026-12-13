@@ -1,0 +1,28 @@
+{
+  "artifact": "STAGE4_DECISION",
+  "date": "2026-12-13",
+  "decision": "DESIGN_READY_FOR_HUMAN_REVIEW",
+  "decision_scope": "RG-2 dwell-then-leave sender-attribution feasibility experiment design",
+  "rationale": "A causally identifiable RG-2 experiment can be designed without changing the production environment, using the existing per-agent impulse-suppression switch (_suppress) plus fixed action-sequence replay to hold the receiver's trajectory/self-trace constant. The primary estimand (Delta_sender) is a pure sender-attributable reward decomposition. One residual confound is registered and bounded: the single-cell scope.",
+  "alternatives_considered": {
+    "DESIGN_INCOMPLETE": "not selected - all 14 required design sections and the adversarial review are complete",
+    "CAUSAL_IDENTIFICATION_FAILED": "not selected - fixed-behavior attribution is identifiable conditional on the registered position-equality assertion (see STAGE4_DESIGN_AUDIT.md B2/E)",
+    "INVALID": "not selected - no required input is missing and no production artifact is modified"
+  },
+  "causal_identifiability": {
+    "status": "PARTIAL",
+    "fixed_behavior_attribution": "identifiable (conditional on position-equality assertion)",
+    "adaptive_total_effect": "reported as secondary only; not a pure counterfactual",
+    "population_level_inference": "not supported (N=8 fixed configurations)",
+    "multi_cell_propagation": "not supported (out of scope)"
+  },
+  "primary_estimand": "Delta_sender(c) = R_rec(ArmA, c) - R_replay(ArmB, c)",
+  "arms": ["A: sender trace, departed", "B: matched self-trace baseline (suppressed sender + replay)", "C: no-trace floor (R0)", "D: scrambled/relocated control", "E: privileged sender-trace oracle"],
+  "statistics": {"unit": "configuration block", "n": 8, "primary_test": "one-sided exact paired sign-flip permutation", "alpha": 0.05, "min_p": 0.00390625, "multiplicity": "fixed-sequence {Gate A, Gate B}"},
+  "threshold": {"proposed_gate_A_margin": 2.0, "status": "NEW REGISTRATION DECISION - freeze before execution", "conservative_alternative": 5.0},
+  "binding": false,
+  "binding_note": "Not binding. Requires a separate, explicitly authorized registration commit BEFORE execution.",
+  "execution": {"experiment_executed": false, "policy_trained": false, "minecraft_launched": false, "git_history_changed": false, "production_modified": false},
+  "receiver_training_authorized": false,
+  "next_authorized_step": "Human review of STAGE4_EXPERIMENT_DESIGN.md, STAGE4_DESIGN_AUDIT.md and STAGE4_PREREGISTRATION.json; then (if approved) an explicitly authorized registration commit, followed by execution."
+}
