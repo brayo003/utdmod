@@ -1,0 +1,407 @@
+{
+  "artifact": "ORACLE_V2_RESULTS",
+  "stage": 4,
+  "date": "2026-12-13T00:21:40Z",
+  "kind": "feasibility_test_not_policy_learning",
+  "spec": "ORACLE_V2_EXPERIMENT_SPEC.json (Stage 1, frozen)",
+  "stages_run": {
+    "stage0_source_check": "DONE",
+    "stage1_registration": "DONE",
+    "stage2_fidelity": "PASS",
+    "stage2_5_calibration": "DONE",
+    "stage3_execution": "NOT RUN (gated off by O0)",
+    "stage4_analysis": "DONE"
+  },
+  "outcome": "O0",
+  "outcome_text": "Trace not viable. No T_dwell in the registered grid meets the \u00a75 criterion: no dwell value yields >=4 radius-3 cells with A<0.01 and M>=0.5 at any t_ready<=500 in >=7/8 configurations. Receiver arms are not run. Under production parameters a dwell-then-rest sender cannot make recovery pay more than harvest.",
+  "calibration_summary": {
+    "config_ids": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "t_dwell_grid": [
+      100,
+      200,
+      300,
+      400
+    ],
+    "criteria": {
+      "t_ready_max": 500,
+      "min_eligible_cells": 4,
+      "min_viable_configs": 7,
+      "M_thresh": 0.5,
+      "A_thresh": 0.01,
+      "radius": 3
+    },
+    "viability_by_dwell": {
+      "100": {
+        "n_viable_configs": 0,
+        "viable": false
+      },
+      "200": {
+        "n_viable_configs": 0,
+        "viable": false
+      },
+      "300": {
+        "n_viable_configs": 0,
+        "viable": false
+      },
+      "400": {
+        "n_viable_configs": 0,
+        "viable": false
+      }
+    },
+    "viable_dwells": [],
+    "T_dwell_star": null,
+    "n_configs_viable_any_dwell": 0,
+    "max_eligible_cells_any_condition": 1,
+    "max_eligible_cells_required": 4,
+    "best_case": {
+      "config_id": "C1",
+      "t_dwell": 300,
+      "max_eligible_count": 1,
+      "M_field_max": 0.469773
+    },
+    "M_field_max_by_dwell": {
+      "100": 0.080443,
+      "200": 0.257761,
+      "300": 0.472742,
+      "400": 0.708342
+    },
+    "max_eligible_count_by_dwell": {
+      "100": 0,
+      "200": 0,
+      "300": 1,
+      "400": 1
+    },
+    "per_config_dwell_matrix": {
+      "C1": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.079924,
+          "M_field_sum": 0.154597,
+          "M_at_target_final": 0.079924,
+          "observed_M_at_start_max": 3.534679493544246e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.256118,
+          "M_field_sum": 0.539967,
+          "M_at_target_final": 0.256118,
+          "observed_M_at_start_max": 3.342858656552039e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.469773,
+          "M_field_sum": 1.028566,
+          "M_at_target_final": 0.469773,
+          "observed_M_at_start_max": 6.981253353188777e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.703999,
+          "M_field_sum": 1.576954,
+          "M_at_target_final": 0.703999,
+          "observed_M_at_start_max": 8.98877416943833e-09
+        }
+      },
+      "C2": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080378,
+          "M_field_sum": 0.15503,
+          "M_at_target_final": 0.080378,
+          "observed_M_at_start_max": 3.375380530634686e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257555,
+          "M_field_sum": 0.541471,
+          "M_at_target_final": 0.257555,
+          "observed_M_at_start_max": 3.201793274953957e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.47237,
+          "M_field_sum": 1.031396,
+          "M_at_target_final": 0.47237,
+          "observed_M_at_start_max": 6.6625815975385194e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.707797,
+          "M_field_sum": 1.581196,
+          "M_at_target_final": 0.707797,
+          "observed_M_at_start_max": 8.545795182612892e-09
+        }
+      },
+      "C3": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080313,
+          "M_field_sum": 0.154968,
+          "M_at_target_final": 0.080313,
+          "observed_M_at_start_max": 3.397797043724893e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257349,
+          "M_field_sum": 0.541256,
+          "M_at_target_final": 0.257349,
+          "observed_M_at_start_max": 3.221681366127882e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.471998,
+          "M_field_sum": 1.030991,
+          "M_at_target_final": 0.471998,
+          "observed_M_at_start_max": 6.707458588550708e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.707253,
+          "M_field_sum": 1.580589,
+          "M_at_target_final": 0.707253,
+          "observed_M_at_start_max": 8.608082247008042e-09
+        }
+      },
+      "C4": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080378,
+          "M_field_sum": 0.15503,
+          "M_at_target_final": 0.080378,
+          "observed_M_at_start_max": 3.375380530634686e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257555,
+          "M_field_sum": 0.541471,
+          "M_at_target_final": 0.257555,
+          "observed_M_at_start_max": 3.201793274953957e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.47237,
+          "M_field_sum": 1.031396,
+          "M_at_target_final": 0.47237,
+          "observed_M_at_start_max": 6.6625815975385194e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.707797,
+          "M_field_sum": 1.581196,
+          "M_at_target_final": 0.707797,
+          "observed_M_at_start_max": 8.545795182612892e-09
+        }
+      },
+      "C5": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080313,
+          "M_field_sum": 0.154968,
+          "M_at_target_final": 0.080313,
+          "observed_M_at_start_max": 3.397797043724893e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257349,
+          "M_field_sum": 0.541256,
+          "M_at_target_final": 0.257349,
+          "observed_M_at_start_max": 3.221681366127882e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.471998,
+          "M_field_sum": 1.030991,
+          "M_at_target_final": 0.471998,
+          "observed_M_at_start_max": 6.7074590326399175e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.707253,
+          "M_field_sum": 1.580589,
+          "M_at_target_final": 0.707253,
+          "observed_M_at_start_max": 8.608082247008042e-09
+        }
+      },
+      "C6": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080184,
+          "M_field_sum": 0.154844,
+          "M_at_target_final": 0.080184,
+          "observed_M_at_start_max": 3.442969243039329e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.256938,
+          "M_field_sum": 0.540826,
+          "M_at_target_final": 0.256938,
+          "observed_M_at_start_max": 3.2617204492879637e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.471255,
+          "M_field_sum": 1.030182,
+          "M_at_target_final": 0.471255,
+          "observed_M_at_start_max": 6.797858276286206e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.706167,
+          "M_field_sum": 1.579377,
+          "M_at_target_final": 0.706167,
+          "observed_M_at_start_max": 8.733647582914728e-09
+        }
+      },
+      "C7": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080443,
+          "M_field_sum": 0.155092,
+          "M_at_target_final": 0.080443,
+          "observed_M_at_start_max": 3.353076705181479e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257761,
+          "M_field_sum": 0.541687,
+          "M_at_target_final": 0.257761,
+          "observed_M_at_start_max": 3.181992891398977e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.472742,
+          "M_field_sum": 1.031801,
+          "M_at_target_final": 0.472742,
+          "observed_M_at_start_max": 6.617918657525479e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.708342,
+          "M_field_sum": 1.581803,
+          "M_at_target_final": 0.708342,
+          "observed_M_at_start_max": 8.48383763241145e-09
+        }
+      },
+      "C8": {
+        "100": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.080378,
+          "M_field_sum": 0.15503,
+          "M_at_target_final": 0.080378,
+          "observed_M_at_start_max": 3.375380530634686e-10
+        },
+        "200": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 0,
+          "M_field_max": 0.257555,
+          "M_field_sum": 0.541471,
+          "M_at_target_final": 0.257555,
+          "observed_M_at_start_max": 3.201793274953957e-09
+        },
+        "300": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.47237,
+          "M_field_sum": 1.031396,
+          "M_at_target_final": 0.47237,
+          "observed_M_at_start_max": 6.6625815975385194e-09
+        },
+        "400": {
+          "t_ready": null,
+          "viable": false,
+          "max_eligible_count": 1,
+          "M_field_max": 0.707797,
+          "M_field_sum": 1.581196,
+          "M_at_target_final": 0.707797,
+          "observed_M_at_start_max": 8.545795182612892e-09
+        }
+      }
+    },
+    "outcome": "O0"
+  },
+  "v1_trace_viability": "NOT SATISFIED",
+  "receiver_arms_run": [],
+  "b6_justified": false,
+  "bottleneck": "TRACE VIABILITY (M magnitude vs. the 0.5 recovery-visibility threshold over a radius-3 footprint)",
+  "fidelity": {
+    "ic0_blank": true,
+    "dwell_sender": true,
+    "receiver_r0_matches_v1": true,
+    "scramble_semantics": true,
+    "nosender_semantics": true,
+    "PASS": true
+  },
+  "integrity": {
+    "protected_sources_unchanged": true,
+    "production_files_modified": false
+  }
+}

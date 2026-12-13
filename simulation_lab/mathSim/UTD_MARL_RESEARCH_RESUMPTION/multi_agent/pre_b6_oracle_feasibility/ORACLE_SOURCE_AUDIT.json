@@ -1,0 +1,107 @@
+{
+  "artifact": "ORACLE_SOURCE_AUDIT",
+  "stage": 0,
+  "mode": "read_only",
+  "status": "COMPLETE",
+  "date": "2026-12-13",
+  "base_dir": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION",
+  "note": "No production file was modified. All facts established from source and existing artifacts.",
+
+  "reward_economics_determination": {
+    "user_claim": "reading a neighbour's trace must be worth at least the local harvest the agent forgoes; currently worth ~10,000x less, so no learning algorithm - and no observation ablation - will produce trace-following.",
+    "verdict": "DIRECTIONALLY CONFIRMED with two precisions (scale artifact; gate is closed for MOBILE policies but open for CAMPERS)",
+    "explanation": "The production reward has exactly one M-linked term: reward_recovery * M gated by [A<0.01 AND M>0.1]. For any MOBILE / trace-following receiver in the two-agent production config (harvest_yield=0.1) the gate is closed (mobile M ~1e-5 << 0.1), so that term is EXACTLY 0.0 - the direct incentive for trace-following is identically zero, stronger than '10,000x smaller'. Two precisions: (1) the quoted '~10,000x' is a cross-scale artifact - section 6.5 compares BETA*M=80*1e-5=8e-4 against '+10' from the SINGLE-AGENT default harvest_yield=10.0, while the two-agent production scale is harvest_yield=0.1; (2) the gate is NOT structurally unreachable in general - a near-stationary camper reaches M=0.1235@400 and 0.2808@800, so a camping policy can open it. Camping is the opposite of trace-following, and the gate's reachability in the two-agent production config (impulse 0.12, 800 steps) is NOT VERIFIED; the diagnostic must measure recovery_eligible directly.",
+    "numbers": {
+      "direct_m_reward_term_production": "reward_recovery * M * [A<0.01 AND M>0.1]",
+      "reward_recovery": 0.3,
+      "gate_closed_for_mobile": true,
+      "gate_can_open_for_camper": true,
+      "camper_M_at_400": 0.1235,
+      "camper_M_at_800": 0.2808,
+      "mobile_cell_M": 1e-5,
+      "single_agent_stageA_camped_M_500": 0.083,
+      "direct_m_reward_value_for_mobile_receiver": 0.0,
+      "opportunity_cost_one_harvest": 0.1,
+      "opportunity_cost_basis": "reward_resource(1.0) * harvest_yield(0.1)",
+      "report_plus10_basis": "single-agent FaithfulMARLEnv default harvest_yield=10.0",
+      "two_agent_gate_reachability": "UNRESOLVED - measure directly"
+    },
+    "implication": "No observation ablation can create an incentive (an ablation changes what the policy sees, not what it is paid). The only potentially exploitable channel is INDIRECT: the W2 succession-fertility coupling (M -> resource capacity / regeneration). The Oracle Diagnostic must test that indirect channel and must NOT touch the reward."
+  },
+
+  "reward_components": {
+    "source": "faithful_marl_env.FaithfulMARLEnv.step L139-161 ; ma_env.MATwoAgentEnv.step L269-292",
+    "formula": "R = reward_survival + (reward_resource*yield if HARVEST) + reward_degradation*max(0,dD) + (reward_recovery*M if A<0.01 and M>0.1)",
+    "weights": {"reward_resource": 1.0, "reward_degradation": -0.5, "reward_recovery": 0.3, "reward_survival": 0.01},
+    "production_two_agent_overrides": {"harvest_yield": 0.1, "impulse_magnitude": 0.12, "resource_regen_rate": 0.02, "grid": [32, 32], "max_steps": 800, "initial_resource": 100.0},
+    "per_step_record_keys": ["harvest", "degradation", "recovery", "survival", "total", "yield", "res_here", "M_here", "A_here", "recovery_eligible"],
+    "confidence": "HIGH"
+  },
+
+  "audit_table": [
+    {"#": 1, "claim": "Observation is 32-D = 5 blocks x 6 + pos; block=[A,M,D,B,S,res_norm]", "source": "faithful_marl_env._block/_obs_single L168-191 ; ma_env._block_on/_obs_single L131-154", "implementation": "b=[activation,memory,fieldDepth,baseline,structuralResistance,res_norm]; blocks self,N,S,W,E; pos=(x/(w-1),y/(h-1))", "evidence": "source read; b51_obs_adapter.obs_layout()", "confidence": "HIGH"},
+    {"#": 2, "claim": "M observed at absolute indices (1,7,13,19,25)", "source": "b51_common.M_OBS_INDICES L63 ; b51_obs_adapter.obs_M_channel L62-66", "implementation": "per-block field index 1 => 6*b+1", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 3, "claim": "m_ablation zeroes only b[1]; resource_only zeroes b[0..4]", "source": "faithful_marl_env L175-178 ; ma_env L136-139", "implementation": "m_ablation: b[1]=0; resource_only: b[0..4]=0 (res_norm kept)", "evidence": "source read; field_ablation_lib docstring", "confidence": "HIGH"},
+    {"#": 4, "claim": "Reward structure as in reward_components", "source": "faithful_marl_env.step ; ma_env.step", "implementation": "see reward_components.formula", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 5, "claim": "Direct M-reward gate [A<0.01 and M>0.1] is CLOSED for mobile/trace-following policies (can open for campers)", "source": "faithful_marl_env L148 ; ma_env L279 ; RESUMPTION_FINDINGS_REPORT.md section 6.1, Part 6 section 7.1", "implementation": "eligible=(A<0.01 and M>0.1); mobile M=1e-5 => r_recovery=0.0; camper M=0.1235@400, 0.2808@800 => can be True", "evidence": "section 6.1: recovery share 0.000%, eligible 0 for random/scripted_harvest/scripted_m_rest/ppo_full (SINGLE-AGENT, 500 steps, impulse 0.037); Part 6 7.1 camping frontier", "confidence": "HIGH (mobile-closed); UNRESOLVED (two-agent production config)"},
+    {"#": 6, "claim": "Two-agent production uses harvest_yield=0.1 (not 10.0)", "source": "ma_env.make_ma_env L326 ; b51_obs_adapter.make_b51_env L161 ; stage2b_b_ppo L55 YIELD=0.1", "implementation": "harvest_yield=0.1; reward_resource=1.0 => max +0.1 per HARVEST", "evidence": "source read", "confidence": "HIGH", "note": "scale correction to the 10,000x figure"},
+    {"#": 7, "claim": "M affects resource capacity and regeneration via W2 (indirect)", "source": "phase8_stage3_env (g_saturating, coupling_M_field) ; ma_env._coupling_m_eff L157-178, step L252-267", "implementation": "g=M/(M+M_ref); cap=initial*(1+k_cap*g); add=regen_rate*inh*(1+k_regen*g); inh=1/(1+A+D)", "evidence": "source read; W2={0.5,1.0,0.05} in b51_common L54", "confidence": "HIGH"},
+    {"#": 8, "claim": "coupling is ON by default in the B5.1/2b-D env path", "source": "b51_obs_adapter.make_b51_env L142 default coupling=True ; ma_env.make_ma_env L327 default coupling=True", "implementation": "W2 coupling active with registered kappa", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 9, "claim": "A and D inhibit resource regen; B and S do not enter the resource equation", "source": "faithful_marl_env L134 inh=1/(1+A+D) ; ma_env L264 ; java_faithful_substrate._memory_formation L348-354", "implementation": "regen inhibition depends on A,D only; B acts via memory formation; S via transport modifier", "evidence": "source read", "confidence": "MEDIUM-HIGH"},
+    {"#": 10, "claim": "All five fields are observable", "source": "see #1", "implementation": "b[0..4]=A,M,D,B,S", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 11, "claim": "Sender deposits an M trace (impulse) at its harvest cell", "source": "ma_sender.ScriptedSender ; b51_sender (impulse 0.12, extent 1.0) ; ma_env.step L219-221", "implementation": "on HARVEST ext[(x,y)]+=0.12, imp+=1, routed to grid.integrate", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 12, "claim": "Deposited trace persists for the episode (time survival OK)", "source": "java_faithful_substrate._memory_decay_rate L357-359 memoryDecayRate=0.0002", "implementation": "decay ~0.0002/epoch => half-life ~3.5e3 epochs >> 800 steps", "evidence": "source read; section 6.5 camped trace persists", "confidence": "HIGH"},
+    {"#": 13, "claim": "At a mobile cell the trace is ~1e-5 (magnitude problem)", "source": "RESUMPTION_FINDINGS_REPORT.md section 6.5, Part 4/6", "implementation": "move_harvest_alt peak 0.0013; resource_greedy 8.45e-6; camp 0.1826", "evidence": "report tables", "confidence": "HIGH"},
+    {"#": 14, "claim": "A_with vs A_without removes the sender's complete footprint", "source": "b51_eval._condition_env L188-193 ; ma_env.step L219,L243-244", "implementation": "suppress_agents=(sender,) skips impulse AND routing", "evidence": "source read; b51_eval ATTRIBUTION Rev 2", "confidence": "HIGH"},
+    {"#": 15, "claim": "M-specific attribution is A_m_ablation (observation-only), NOT A_without", "source": "b51_common.CONFIRMATORY_CONTRASTS L109-113", "implementation": "A_with vs A_m_ablation zeroes observed M only", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 16, "claim": "Spatial-M attribution is C_scramble (obs permutation)", "source": "b51_obs_adapter.B51DirectMEnv._scrambled_M_field L113-130 ; b51_eval.EVAL_RUNS", "implementation": "fixed RandomState(scramble_seed) permutation of M field; multiset preserved; applied only in _block_on", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 17, "claim": "sender_residual_m separates sender-created from natural M", "source": "ma_env.MATwoAgentEnv.sender_residual_m L309-317", "implementation": "shadow grid of sender-only impulses; returns shared_M - shadow_M", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 18, "claim": "R2 (harvest) excludes recovery; recovery reported separately", "source": "b51_eval._eval_rollout L164-168,L177", "implementation": "rh += r_harvest; rec += r_recovery; tot += r_total as distinct fields", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 19, "claim": "Episode restore is deterministic and seed-matched", "source": "ma_runner.restore_episode_two L127-138", "implementation": "torch reseed ACTION_BASE + 10000*seed + ep_key", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 20, "claim": "Registered seeds & pairing", "source": "b51_common L73-75, L195-198", "implementation": "EVAL {1100..1105} <-> TRAIN {700..705}; 9-cell OPPORTUNITY lattice", "evidence": "source read", "confidence": "HIGH"},
+    {"#": 21, "claim": "B5.1 outcome already negative on the M channel", "source": "diagnostics/MULTI_AGENT_B5_1_RESULTS.md", "implementation": "C1 p=0.59375 => hierarchy stops at C1; receiver harvest ~72.5-72.9 across conditions", "evidence": "artifact read", "confidence": "HIGH"},
+    {"#": 22, "claim": "W2 channel is live but amount-driven, not spatial", "source": "RESUMPTION_FINDINGS_REPORT.md Part 10 & 11", "implementation": "intact-ablation +10.51 (16/16); intact-permute -3.04 (0/8)", "evidence": "report tables", "confidence": "HIGH"}
+  ],
+
+  "seven_source_determinations": {
+    "1_exact_reward_components": {"answer": "R = survival 0.01 + harvest<=0.1 + degradation<=0 + recovery(gated->0)", "confidence": "HIGH", "source": "faithful_marl_env.step L139-161"},
+    "2_recovery_gate_reachable": {"answer": "CONDITIONAL - CLOSED for mobile/trace-following (M~1e-5, eligible count 0 in section 6.1 single-agent run); CAN OPEN for a near-stationary camper (M=0.1235@400, 0.2808@800). Reachability in the two-agent production config (impulse 0.12, 800 steps) is NOT VERIFIED - measure recovery_eligible directly.", "confidence": "HIGH (mobile-closed) / UNRESOLVED (two-agent config)", "source": "faithful_marl_env L148 ; RESUMPTION_FINDINGS_REPORT section 6.1 & Part 6 section 7.1"},
+    "3_M_affects_resource_indirectly": {"answer": "YES via W2 capacity and regen; not via harvest yield equation directly", "confidence": "HIGH", "source": "ma_env.step L252-267 ; phase8_stage3_env"},
+    "4_fields_affect_resource_or_obs": {"answer": "all 5 observed; A,D inhibit regen; M boosts cap/regen; B,S via transport/formation (not resource equation)", "confidence": "MEDIUM-HIGH", "source": "faithful_marl_env L134 ; ma_env L264"},
+    "5_trace_survives": {"answer": "YES temporally (half-life ~3.5e3 epochs >> 800); magnitude (mobile ~1e-5) is the bottleneck", "confidence": "HIGH", "source": "java_faithful_substrate L357-359 ; RESUMPTION_FINDINGS_REPORT section 6.5"},
+    "6_controls_footprint_scope": {"answer": "A_without removes total footprint; A_m_ablation = M-observation only; C_scramble = spatial-M observation; sender_residual_m = sender-vs-natural M", "confidence": "HIGH", "source": "b51_eval ; b51_obs_adapter ; ma_env.sender_residual_m"},
+    "7_recovery_in_R2": {"answer": "SEPARATE - R2 = r_harvest; r_recovery and r_total reported distinctly", "confidence": "HIGH", "source": "b51_eval._eval_rollout L164-168"}
+  },
+
+  "reusable_production_apis": {
+    "two_agent_env": ["ma_env.make_ma_env", "b51_obs_adapter.make_b51_env"],
+    "obs_layout": ["b51_obs_adapter.obs_M_channel", "b51_obs_adapter.obs_layout"],
+    "episode_restore": ["ma_runner.restore_episode_two"],
+    "snapshot": ["stage2b_b_ppo.build_snapshot", "stage2b_b_ppo._env_state_hash", "stage2b_b_ppo._resource_hash"],
+    "scripted_sender": ["ma_sender.ScriptedSender", "b51_sender.eval_target"],
+    "r2_recovery_accounting": ["b51_eval._eval_rollout"],
+    "w2_coupling_field": ["phase8_stage3_env.Stage3Env.coupling_M_field", "phase8_stage3_env.g_saturating"]
+  },
+
+  "provenance_sha256": {
+    "multi_agent/ma_env.py": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+    "multi_agent/ma_sender.py": "cc5971c6ce03d16f9bd8238fb9b4283e83f627e51fc26cbbba509b63e33da667",
+    "multi_agent/ma_runner.py": "8ba8b53ed9bd068a8eb8e37600852639df43d41a3209c5f87894e435f1ea8223",
+    "multi_agent/b5_1_direct_m/b51_common.py": "129f9bcf79f758389f29f4e783ca6be8eb3ba2b7c76b63a6c125e64233ba1216",
+    "multi_agent/b5_1_direct_m/b51_obs_adapter.py": "14dbdfdf037230e612df4e9d2091f3cda8fc6e2a71e653d355a0c734eed37234",
+    "multi_agent/b5_1_direct_m/b51_sender.py": "ab21c5bb10ff26161b2abec1cea90fa654de2dac0314bc2d84b823d17574ff0c",
+    "multi_agent/b5_1_direct_m/b51_eval.py": "439dd022436d2dad1f3ef981b4e26f0dbb2e75d508b0c75f8c1cb7c76cc501d3",
+    "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "UTD_STAGE_C_CALIBRATION/scripts/java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "scripts/phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+    "scripts/phase5_env.py": "6b30c338ba7e59d746f8029509be53de19e7862253c8eb5a7107a92713f53c72",
+    "diagnostics/stage2b_b_ppo.py": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da"
+  },
+
+  "blockers": [
+    {"id": "B1", "issue": "10,000x scale figure is a cross-scale artifact (single-agent yield=10 vs two-agent yield=0.1)", "resolution": "resolved in reward_economics_determination; no blocker", "status": "resolved"},
+    {"id": "B2", "issue": "Gate reachability in the two-agent production config (impulse 0.12, 800 steps) is UNRESOLVED read-only; single-agent evidence cannot be assumed to transfer", "resolution": "diagnostic Stage 3 must measure recovery_eligible counts directly; not a blocker to design", "status": "open - to be measured in Stage 3"}
+  ],
+
+  "stage0_conclusion": "All required facts established from source. Reward economics: the direct M-reward term is EXACTLY 0 for a MOBILE/trace-following receiver (gate closed, M~1e-5 << 0.1); a camping policy can open the gate but camping is not trace-following, and two-agent-config reachability is UNRESOLVED (measure directly). The '10,000x' figure is a cross-scale artifact. The only potentially exploitable channel is the indirect W2 M->resource-capacity coupling. No production file changed. Stage 1 may proceed."
+}

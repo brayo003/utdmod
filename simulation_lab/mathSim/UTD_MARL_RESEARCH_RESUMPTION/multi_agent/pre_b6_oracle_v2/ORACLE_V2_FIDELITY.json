@@ -1,0 +1,54 @@
+{
+  "ic0_blank": {
+    "pass": true,
+    "max_M": 0.0,
+    "max_A": 0.0,
+    "max_D": 0.0,
+    "max_B": 0.0,
+    "S_range": [
+      0.5,
+      0.5
+    ],
+    "resource_uniform": true,
+    "initial_resource": 100.0
+  },
+  "dwell_sender": {
+    "finite_dwell": {
+      "t_dwell": 150,
+      "divergence_step": 154,
+      "arrival_steps": 4,
+      "expected_divergence": 154,
+      "actions_equal_before_divergence": true,
+      "state_hash_equal_before_divergence": true,
+      "REST_after_divergence": true,
+      "dwell_harvests": 150,
+      "pass": true
+    },
+    "unbounded_dwell": {
+      "steps": 300,
+      "actions_identical": true,
+      "state_hash_identical": true,
+      "pass": true
+    },
+    "pass": true
+  },
+  "receiver_r0_matches_v1": {
+    "pass": true,
+    "v1_R2_harvest": 79.99999999999973,
+    "v2_r_harvest": 79.99999999999973,
+    "state_hash_equal": true,
+    "resource_hash_equal": true,
+    "steps": 800
+  },
+  "scramble_semantics": {
+    "pass": true,
+    "substrate_bit_identical": true,
+    "max_obs_M_channel_diff": 2.1139644074775267e-24
+  },
+  "nosender_semantics": {
+    "pass": true,
+    "M_field_sum_with_sender": 0.5712984430771152,
+    "M_field_sum_no_sender": 0.0
+  },
+  "PASS": true
+}

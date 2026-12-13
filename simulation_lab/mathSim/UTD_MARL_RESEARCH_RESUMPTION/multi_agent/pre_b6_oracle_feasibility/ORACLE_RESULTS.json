@@ -1,0 +1,719 @@
+{
+  "artifact": "ORACLE_RESULTS",
+  "stage": 4,
+  "date": "2026-12-12T23:47:29Z",
+  "raw_source": "ORACLE_RAW.json",
+  "seeds": [
+    1100,
+    1101,
+    1102,
+    1103,
+    1104,
+    1105
+  ],
+  "steps": 800,
+  "n_units": 42,
+  "R2_ceiling": 80.0,
+  "R2_ceiling_basis": "steps (800) * harvest_yield (0.1) = 80.0",
+  "seed_inertness": {
+    "all_cases_seed_identical": true,
+    "per_case_r2_is_constant_over_seeds": {
+      "baseline": true,
+      "m_following": true,
+      "full_info": true,
+      "resource_only": true,
+      "m_following_nosender": true,
+      "full_info_nosender": true,
+      "m_following_scramble": true
+    },
+    "explanation": "The scripted sender/receiver are deterministic and the initial condition is the frozen seed-independent snapshot (stage2b_b_ppo.build_snapshot); the seed only re-seeds torch, which the scripted arms never sample. Hence the six EVAL seeds are not independent replicates for this diagnostic: the effective independent sample is ONE deterministic trajectory per case. The exact sign-flip test is therefore reported as registered but is DEGENERATE (all per-seed deltas identical); the substantive verdict rests on the deterministic point estimates."
+  },
+  "per_case": {
+    "baseline": {
+      "label": "Arm A \u2014 local-harvest baseline (only resource read)",
+      "receiver_arm": "A",
+      "env_cond": "A",
+      "note": "reference",
+      "per_seed_R2": {
+        "1100": 79.99999999999973,
+        "1101": 79.99999999999973,
+        "1102": 79.99999999999973,
+        "1103": 79.99999999999973,
+        "1104": 79.99999999999973,
+        "1105": 79.99999999999973
+      },
+      "R2_mean": 79.99999999999973,
+      "R2_median": 79.99999999999973,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        16,
+        20
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.0,
+        "total_reward": 87.99617878997107,
+        "yield_sum": 79.99999999999973,
+        "harvest_fraction": 1.0,
+        "harvest_actions": 800.0,
+        "successful_harvests": 800.0,
+        "move_fraction": 0.0,
+        "move_actions": 0.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 0.0,
+        "time_following_M": 0.0,
+        "time_harvesting": 800.0,
+        "M_at_receiver_mean": 0.8541886297659506,
+        "M_at_receiver_final": 1.6259682894801013,
+        "M_at_neighbours_mean": 0.13340524239403387,
+        "A_at_receiver_mean": 0.3491992818076087,
+        "D_at_receiver_mean": 0.004988565029036823,
+        "M_field_sum": 9.257282658576527,
+        "M_field_max": 1.7246447123063413,
+        "moran_I_M_final": 0.49667607216832943,
+        "M_at_target_final": 1.7246447123063413,
+        "sender_residual_M_sum": 3.9618086559766357,
+        "sender_created_M_sum": 5.295474002599891
+      }
+    },
+    "m_following": {
+      "label": "Arm B \u2014 M-following oracle (reads M channel only)",
+      "receiver_arm": "B",
+      "env_cond": "A",
+      "note": "primary",
+      "per_seed_R2": {
+        "1100": 79.69999999999975,
+        "1101": 79.69999999999975,
+        "1102": 79.69999999999975,
+        "1103": 79.69999999999975,
+        "1104": 79.69999999999975,
+        "1105": 79.69999999999975
+      },
+      "R2_mean": 79.69999999999975,
+      "R2_median": 79.69999999999975,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        16,
+        17
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.09259290091792598,
+        "total_reward": 87.78943691173326,
+        "yield_sum": 79.69999999999975,
+        "harvest_fraction": 0.99625,
+        "harvest_actions": 797.0,
+        "successful_harvests": 797.0,
+        "move_fraction": 0.00375,
+        "move_actions": 3.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 1.0,
+        "time_following_M": 3.0,
+        "time_harvesting": 797.0,
+        "M_at_receiver_mean": 1.13488423658381,
+        "M_at_receiver_final": 1.7738895724033468,
+        "M_at_neighbours_mean": 0.46307579329267784,
+        "A_at_receiver_mean": 0.43768631390898155,
+        "D_at_receiver_mean": 0.004941440617567537,
+        "M_field_sum": 8.549704695033599,
+        "M_field_max": 1.7738895724033468,
+        "moran_I_M_final": 0.6567743032945049,
+        "M_at_target_final": 1.74967585586951,
+        "sender_residual_M_sum": 3.254299868444217,
+        "sender_created_M_sum": 5.295404826589384
+      }
+    },
+    "full_info": {
+      "label": "Arm C \u2014 full-information oracle (A,M,D,B,S + resource)",
+      "receiver_arm": "C",
+      "env_cond": "A",
+      "note": "ceiling",
+      "per_seed_R2": {
+        "1100": 79.49999999999976,
+        "1101": 79.49999999999976,
+        "1102": 79.49999999999976,
+        "1103": 79.49999999999976,
+        "1104": 79.49999999999976,
+        "1105": 79.49999999999976
+      },
+      "R2_mean": 79.49999999999976,
+      "R2_median": 79.49999999999976,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        17,
+        16
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.11401742618311968,
+        "total_reward": 87.61147818506767,
+        "yield_sum": 79.49999999999976,
+        "harvest_fraction": 0.99375,
+        "harvest_actions": 795.0,
+        "successful_harvests": 795.0,
+        "move_fraction": 0.0062499999999999995,
+        "move_actions": 5.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 1.0,
+        "time_following_M": 0.0,
+        "time_harvesting": 795.0,
+        "M_at_receiver_mean": 1.1778553737068274,
+        "M_at_receiver_final": 1.7940158362989693,
+        "M_at_neighbours_mean": 0.46456205395698374,
+        "A_at_receiver_mean": 0.44144572290536255,
+        "D_at_receiver_mean": 0.004802487541942536,
+        "M_field_sum": 8.557664942170009,
+        "M_field_max": 1.7940158362989693,
+        "moran_I_M_final": 0.6528380884565587,
+        "M_at_target_final": 1.751085643248537,
+        "sender_residual_M_sum": 3.2622601155806277,
+        "sender_created_M_sum": 5.295404826589382
+      }
+    },
+    "resource_only": {
+      "label": "Arm D \u2014 resource-only privileged oracle",
+      "receiver_arm": "D",
+      "env_cond": "A",
+      "note": "control",
+      "per_seed_R2": {
+        "1100": 76.39999999999993,
+        "1101": 76.39999999999993,
+        "1102": 76.39999999999993,
+        "1103": 76.39999999999993,
+        "1104": 76.39999999999993,
+        "1105": 76.39999999999993
+      },
+      "R2_mean": 76.39999999999993,
+      "R2_median": 76.39999999999993,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        0,
+        0
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.0,
+        "total_reward": 84.39521763896717,
+        "yield_sum": 76.39999999999993,
+        "harvest_fraction": 0.955,
+        "harvest_actions": 764.0,
+        "successful_harvests": 764.0,
+        "move_fraction": 0.04499999999999999,
+        "move_actions": 36.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 0.0,
+        "time_following_M": 0.0,
+        "time_harvesting": 764.0,
+        "M_at_receiver_mean": 0.8263715887506552,
+        "M_at_receiver_final": 1.6516492203342301,
+        "M_at_neighbours_mean": 0.15397344167084492,
+        "A_at_receiver_mean": 0.36196473640477794,
+        "D_at_receiver_mean": 0.0048211730747711075,
+        "M_field_sum": 8.179163473714345,
+        "M_field_max": 1.7240157555765891,
+        "moran_I_M_final": 0.42201072447039806,
+        "M_at_target_final": 1.7240157555765891,
+        "sender_residual_M_sum": 2.883758647124964,
+        "sender_created_M_sum": 5.295404826589382
+      }
+    },
+    "m_following_nosender": {
+      "label": "Arm E \u2014 M-following oracle, sender deposit withheld",
+      "receiver_arm": "B",
+      "env_cond": "B_nosender",
+      "note": "no_sender",
+      "per_seed_R2": {
+        "1100": 79.69999999999975,
+        "1101": 79.69999999999975,
+        "1102": 79.69999999999975,
+        "1103": 79.69999999999975,
+        "1104": 79.69999999999975,
+        "1105": 79.69999999999975
+      },
+      "R2_mean": 79.69999999999975,
+      "R2_median": 79.69999999999975,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        16,
+        17
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.09259284264698907,
+        "total_reward": 87.78977205684426,
+        "yield_sum": 79.69999999999975,
+        "harvest_fraction": 0.99625,
+        "harvest_actions": 797.0,
+        "successful_harvests": 797.0,
+        "move_fraction": 0.00375,
+        "move_actions": 3.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 1.0,
+        "time_following_M": 3.0,
+        "time_harvesting": 797.0,
+        "M_at_receiver_mean": 1.1002281685374216,
+        "M_at_receiver_final": 1.7442619137609532,
+        "M_at_neighbours_mean": 0.25648232007685307,
+        "A_at_receiver_mean": 0.3831425972509975,
+        "D_at_receiver_mean": 0.00439027053936216,
+        "M_field_sum": 5.378231124679924,
+        "M_field_max": 1.7442619137609532,
+        "moran_I_M_final": 0.5071049503042023,
+        "M_at_target_final": 0.5004887701887643,
+        "sender_residual_M_sum": 3.688589453692583,
+        "sender_created_M_sum": 1.6896416709873403
+      }
+    },
+    "full_info_nosender": {
+      "label": "Arm E \u2014 full-info oracle, sender deposit withheld",
+      "receiver_arm": "C",
+      "env_cond": "C_nosender",
+      "note": "no_sender",
+      "per_seed_R2": {
+        "1100": 79.49999999999976,
+        "1101": 79.49999999999976,
+        "1102": 79.49999999999976,
+        "1103": 79.49999999999976,
+        "1104": 79.49999999999976,
+        "1105": 79.49999999999976
+      },
+      "R2_mean": 79.49999999999976,
+      "R2_median": 79.49999999999976,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        17,
+        16
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.1140166642645997,
+        "total_reward": 87.61175345160547,
+        "yield_sum": 79.49999999999976,
+        "harvest_fraction": 0.99375,
+        "harvest_actions": 795.0,
+        "successful_harvests": 795.0,
+        "move_fraction": 0.0062499999999999995,
+        "move_actions": 5.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 1.0,
+        "time_following_M": 0.0,
+        "time_harvesting": 795.0,
+        "M_at_receiver_mean": 1.1457171868588796,
+        "M_at_receiver_final": 1.766972918791575,
+        "M_at_neighbours_mean": 0.25861419177303424,
+        "A_at_receiver_mean": 0.387537031728288,
+        "D_at_receiver_mean": 0.0043066101140350815,
+        "M_field_sum": 5.394949412298382,
+        "M_field_max": 1.766972918791575,
+        "moran_I_M_final": 0.5022354665751724,
+        "M_at_target_final": 0.5031473775335266,
+        "sender_residual_M_sum": 3.705307741311042,
+        "sender_created_M_sum": 1.6896416709873403
+      }
+    },
+    "m_following_scramble": {
+      "label": "Arm F \u2014 M-following oracle, M-observation spatially scrambled",
+      "receiver_arm": "B",
+      "env_cond": "B_scramble",
+      "note": "scramble",
+      "per_seed_R2": {
+        "1100": 79.99999999999973,
+        "1101": 79.99999999999973,
+        "1102": 79.99999999999973,
+        "1103": 79.99999999999973,
+        "1104": 79.99999999999973,
+        "1105": 79.99999999999973
+      },
+      "R2_mean": 79.99999999999973,
+      "R2_median": 79.99999999999973,
+      "R2_std": 0.0,
+      "receiver_final_pos": [
+        16,
+        20
+      ],
+      "secondary_mean_over_seeds": {
+        "recovery_reward": 0.0,
+        "total_reward": 87.99617878997107,
+        "yield_sum": 79.99999999999973,
+        "harvest_fraction": 1.0,
+        "harvest_actions": 800.0,
+        "successful_harvests": 800.0,
+        "move_fraction": 0.0,
+        "move_actions": 0.0,
+        "rest_actions": 0.0,
+        "recovery_eligible_steps": 0.0,
+        "time_following_M": 0.0,
+        "time_harvesting": 800.0,
+        "M_at_receiver_mean": 0.8541886297659506,
+        "M_at_receiver_final": 1.6259682894801013,
+        "M_at_neighbours_mean": 0.13340524239403387,
+        "A_at_receiver_mean": 0.3491992818076087,
+        "D_at_receiver_mean": 0.004988565029036823,
+        "M_field_sum": 9.257282658576527,
+        "M_field_max": 1.7246447123063413,
+        "moran_I_M_final": 0.49667607216832943,
+        "M_at_target_final": 1.7246447123063413,
+        "sender_residual_M_sum": 3.9618086559766357,
+        "sender_created_M_sum": 5.295474002599891
+      }
+    }
+  },
+  "comparisons_primary": {
+    "P1_B_vs_A": {
+      "with": "m_following",
+      "control": "baseline",
+      "per_seed_delta": [
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295
+      ],
+      "mean_delta": -0.29999999999998295,
+      "median_delta": -0.29999999999998295,
+      "n_positive": 0,
+      "n_negative": 6,
+      "n_zero": 0,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": -0.29999999999998295,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 0.03125,
+        "k_exact_tail_count": 2,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    },
+    "P2_C_vs_A": {
+      "with": "full_info",
+      "control": "baseline",
+      "per_seed_delta": [
+        -0.4999999999999716,
+        -0.4999999999999716,
+        -0.4999999999999716,
+        -0.4999999999999716,
+        -0.4999999999999716,
+        -0.4999999999999716
+      ],
+      "mean_delta": -0.4999999999999716,
+      "median_delta": -0.4999999999999716,
+      "n_positive": 0,
+      "n_negative": 6,
+      "n_zero": 0,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": -0.4999999999999716,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          -0.4999999999999716,
+          -0.4999999999999716,
+          -0.4999999999999716,
+          -0.4999999999999716,
+          -0.4999999999999716,
+          -0.4999999999999716
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 0.03125,
+        "k_exact_tail_count": 2,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    },
+    "P3_D_vs_A": {
+      "with": "resource_only",
+      "control": "baseline",
+      "per_seed_delta": [
+        -3.5999999999997954,
+        -3.5999999999997954,
+        -3.5999999999997954,
+        -3.5999999999997954,
+        -3.5999999999997954,
+        -3.5999999999997954
+      ],
+      "mean_delta": -3.5999999999997954,
+      "median_delta": -3.5999999999997954,
+      "n_positive": 0,
+      "n_negative": 6,
+      "n_zero": 0,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": -3.5999999999997954,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          -3.5999999999997954,
+          -3.5999999999997954,
+          -3.5999999999997954,
+          -3.5999999999997954,
+          -3.5999999999997954,
+          -3.5999999999997954
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 0.03125,
+        "k_exact_tail_count": 2,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    },
+    "P4_B_vs_B_nosender": {
+      "with": "m_following",
+      "control": "m_following_nosender",
+      "per_seed_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "median_delta": 0.0,
+      "n_positive": 0,
+      "n_negative": 0,
+      "n_zero": 6,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": 0.0,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 1.0,
+        "k_exact_tail_count": 64,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    },
+    "P5_C_vs_C_nosender": {
+      "with": "full_info",
+      "control": "full_info_nosender",
+      "per_seed_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_delta": 0.0,
+      "median_delta": 0.0,
+      "n_positive": 0,
+      "n_negative": 0,
+      "n_zero": 6,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": 0.0,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 1.0,
+        "k_exact_tail_count": 64,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    }
+  },
+  "holm_primary_m5": {
+    "P1_B_vs_A": {
+      "p": 1.0,
+      "threshold": 0.01,
+      "reject": false,
+      "rank": 0
+    },
+    "P2_C_vs_A": {
+      "p": 1.0,
+      "threshold": 0.0125,
+      "reject": false,
+      "rank": 1
+    },
+    "P3_D_vs_A": {
+      "p": 1.0,
+      "threshold": 0.016666666666666666,
+      "reject": false,
+      "rank": 2
+    },
+    "P4_B_vs_B_nosender": {
+      "p": 1.0,
+      "threshold": 0.025,
+      "reject": false,
+      "rank": 3
+    },
+    "P5_C_vs_C_nosender": {
+      "p": 1.0,
+      "threshold": 0.05,
+      "reject": false,
+      "rank": 4
+    }
+  },
+  "comparisons_additional_attribution": {
+    "B_vs_B_scramble": {
+      "with": "m_following",
+      "control": "m_following_scramble",
+      "per_seed_delta": [
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295,
+        -0.29999999999998295
+      ],
+      "mean_delta": -0.29999999999998295,
+      "median_delta": -0.29999999999998295,
+      "n_positive": 0,
+      "n_negative": 6,
+      "n_zero": 0,
+      "signflip_onesided_upper": {
+        "N": 6,
+        "B": 64,
+        "k_exact_tail_count": 64,
+        "stat_obs": -0.29999999999998295,
+        "p_exact": 1.0,
+        "p_plus_one_transparency_only": 1.0,
+        "min_attainable_p": 0.015625,
+        "per_seed_d": [
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295,
+          -0.29999999999998295
+        ]
+      },
+      "signflip_two_sided": {
+        "p_exact": 0.03125,
+        "k_exact_tail_count": 2,
+        "B": 64
+      },
+      "denominator": 64,
+      "degenerate_all_seeds_equal": true
+    }
+  },
+  "propositions": {
+    "P1": {
+      "status": "SUPPORTED",
+      "statement": "The sender creates a persistent, spatially structured M signal present in the receiver's environment at episode end.",
+      "evidence": {
+        "M_field_max": 1.7738895724033468,
+        "M_at_target_final": 1.74967585586951,
+        "moran_I_M_final": 0.6567743032945049,
+        "sender_created_M_sum": 5.295404826589384,
+        "M_at_receiver_final": 1.7738895724033468
+      }
+    },
+    "P2": {
+      "status": "NOT SUPPORTED",
+      "statement": "An M-informed receiver obtains MORE harvest than a local-resource-only receiver.",
+      "B_R2": 79.69999999999975,
+      "baseline_R2": 79.99999999999973,
+      "delta": -0.29999999999998295
+    },
+    "P3": {
+      "status": "NOT SUPPORTED",
+      "statement": "A privileged receiver (substrate + resource state) obtains a productive advantage.",
+      "C_R2": 79.49999999999976,
+      "D_R2": 76.39999999999993,
+      "baseline_R2": 79.99999999999973,
+      "delta_full_info": -0.4999999999999716,
+      "delta_resource_only": -3.5999999999997954
+    }
+  },
+  "outcome": {
+    "id": "O5",
+    "text": "No oracle produces a productive advantage. The local-harvest baseline attains the theoretical R2 ceiling (steps*yield = 80.0) and no substrate/privileged oracle improves on it. Strong reason to pause B6 (not a mathematical proof that no strategy could ever exploit the substrate)."
+  },
+  "decision_gate_questions": {
+    "Q1_persistent_spatial_M": {
+      "answer": "YES",
+      "detail": "M_field_max=1.7739 at episode end; Moran_I=0.657; sender_created_M_sum=5.295>0; trace persists for the full 800 steps (decay half-life >> horizon)."
+    },
+    "Q2_M_informed_exploitable": {
+      "answer": "NO",
+      "detail": "M-following receiver R2=79.70 vs local baseline R2=80.00 (delta=-0.30)."
+    },
+    "Q3_M_following_beats_local": {
+      "answer": "NO",
+      "detail": "delta=-0.30 (M-following is worse; it spends steps ascending the trace)."
+    },
+    "Q4_advantage_weakens_on_sender_removal": {
+      "answer": "N/A (no advantage exists)",
+      "detail": "M-following R2 with sender=79.70, without sender=79.70 (identical delta=0.00). Removing the sender's complete footprint does not change the receiver's harvest: no exploitable sender contribution."
+    },
+    "Q5_scramble_removes_advantage": {
+      "answer": "N/A (no advantage exists)",
+      "detail": "M-following scrambled R2=80.00 vs intact R2=79.70 (delta=-0.30). No advantage to remove."
+    },
+    "Q6_full_info_advantage": {
+      "answer": "NO",
+      "detail": "Full-information oracle R2=79.50 vs baseline R2=80.00 (delta=-0.50)."
+    },
+    "Q7_resource_only_explains": {
+      "answer": "NO",
+      "detail": "Resource-only oracle R2=76.40 vs baseline R2=80.00 (delta=-3.60); superior resource selection does not beat local camping."
+    },
+    "Q8_env_economically_capable": {
+      "answer": "NO",
+      "detail": "R2 is hard-capped at steps*yield=80.0 and a trivial local policy attains it. The only M-linked reward (recovery) is gated by [A<0.01 AND M>0.1]; recovery_eligible_steps are 0-1 across all arms and total recovery reward <=~0.11 (~0.1% of R2)."
+    },
+    "Q9_B6_justified": {
+      "answer": "NO",
+      "detail": "No productive advantage is demonstrable for substrate exploitation under the existing configuration; the reward economics dominate. Pause B6 until the reward structure or horizon is revisited."
+    },
+    "Q10_bottleneck": {
+      "answer": "REWARD ECONOMICS / ENDPOINT SATURATION",
+      "detail": "(a) immediate harvest dominates and is already maximal under ordinary local harvesting; (b) the only M-linked reward (recovery) is practically unreachable (gate closed for mobile policies, eligible 0-1 steps) and negligible; (c) therefore no productive headroom exists for substrate-following."
+    }
+  },
+  "milestones": {
+    "environmental_feasibility": "SUBSTRATE PRESENT (M signal created, persists, spatially structured)",
+    "information_availability": "YES (P1 supported)",
+    "productive_exploitation": "NO (P2, P3 not supported)",
+    "learned_policy_acquisition": "NOT TESTED (scripted oracles only; no learning in this diagnostic)",
+    "multi_agent_coordination": "NOT TESTED"
+  }
+}

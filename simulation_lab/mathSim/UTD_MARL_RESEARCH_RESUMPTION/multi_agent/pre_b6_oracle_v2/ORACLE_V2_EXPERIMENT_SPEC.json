@@ -1,0 +1,148 @@
+{
+  "artifact": "ORACLE_V2_EXPERIMENT_SPEC",
+  "status": "REGISTERED",
+  "registered_utc": "2026-12-13T00:09:08Z",
+  "governing_input": "check.txt prompt 1 (ORACLE V2 EXPERIMENT SPEC) + sequencing meta-rule",
+  "supersedes": "nothing",
+  "v1_standing": "Oracle v1 Outcome 5 stands as registered",
+  "isolation_dir": "multi_agent/pre_b6_oracle_v2/",
+  "stage0_source_check": "ORACLE_V2_SOURCE_CHECK.json",
+  "human_readable_spec": "ORACLE_V2_EXPERIMENT_SPEC.md",
+  "question": "If a sender writes a trace and then stops, is there any receiver strategy that earns more total return than ordinary local harvesting, under production parameters?",
+  "propositions": {
+    "V1_trace_viability": "Under a dwell-then-rest sender, does the trace reach a state where recovery pays more per step than harvest (0.3*M > 0.1, gate open) on cells a receiver can reach?",
+    "V2_reader_feasibility": "Can an M-only scripted receiver convert that trace into more total return than the best non-reading policy?",
+    "V3_economic_ceiling": "Can a privileged receiver with perfect timing do so? (Upper bound on exploitable opportunity.)",
+    "V4_attribution": "Does the advantage vanish when the sender is absent and when the observed M is spatially scrambled?",
+    "ordering": "V1 is a precondition for V2 to be meaningful. V2 does not imply a learner can find it. V3 does not imply the real observation interface suffices."
+  },
+  "shared_controls": {
+    "environment": "production two-agent env via b51_obs_adapter.make_b51_env (production equations)",
+    "grid": [32, 32],
+    "agents": 2,
+    "horizon_steps": 800,
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "reward": "production, unchanged",
+    "w2_coupling": {"kappa_cap": 0.5, "kappa_regen": 1.0, "M_ref": 0.05},
+    "roles": {"sender": 0, "receiver": 1},
+    "forbidden": [
+      "no increase of M",
+      "no obs scaling",
+      "no change to recovery threshold or reward_recovery",
+      "no mem_incentive",
+      "no beta change",
+      "no diffusion/coupling change",
+      "no harvest-reward change",
+      "no new shaping"
+    ]
+  },
+  "initial_conditions": {
+    "IC-0": {
+      "role": "primary",
+      "description": "blank substrate; all fields at production initial state with no pre-existing M; sender is the only possible source of a trace",
+      "registered_state": {"A": 0.0, "M": 0.0, "D": 0.0, "B": 0.0, "S": 0.5, "resource": 100.0},
+      "nuance": "A, M, D, B initialise to 0.0, but structuralResistance S initialises to 0.5 (production default), NOT 0.0; this matches Stage 2b-D-A's homogeneous base field",
+      "stage0_status": "CONFIRMED"
+    },
+    "IC-S": {
+      "role": "secondary, descriptive",
+      "description": "frozen B5 snapshot, for continuity with v1/B5.1"
+    }
+  },
+  "sender_schedule": {
+    "name": "DwellThenRestSender(target, T_dwell)",
+    "rule": "navigate to target (axis-first, as ScriptedSender), HARVEST for T_dwell steps counted from arrival, then REST in place for the remainder of the episode",
+    "reuse": "production ScriptedSender is reused for the approach and dwell; only the post-dwell action differs",
+    "sender_index": 0,
+    "sender_start": [16, 16],
+    "sender_start_source": "multi_agent/b5_1_direct_m/b51_fidelity.py:62 (agent 0 at CENTER=(16,16))",
+    "sender_start_stage0_status": "CONFIRMED",
+    "secondary_variant": {
+      "role": "descriptive",
+      "rule": "dwell-then-leave to a registered park cell >= 12 cells from the target, then REST"
+    }
+  },
+  "configurations": {
+    "unit_of_analysis": "configuration = (target cell, receiver start) pair",
+    "n": 8,
+    "receiver_start_distance_manhattan_band": [6, 8],
+    "signflip_space": 256,
+    "min_one_sided_p": 0.00390625,
+    "frozen": true,
+    "config_list_canonical_sha256": "4d0a0e34b37d34474faaca69ed99ca6a6137e9b53bc284f55306e7bf904c827b",
+    "canonicalization": "json.dumps(configs, sort_keys=True, separators=(\",\",\":\")) ; UTF-8",
+    "resolution_note": "Stage 2b-D registered set = CENTRES=[(16,16),(12,13),(20,14),(13,20),(19,19)] (5 centres), fewer than the 8 v2 requires. Per the section 4.3 fallback: C1-C5 reuse the five Stage 2b-D centres; C6-C8 are newly registered. Frozen before any run.",
+    "list": [
+      {"id": "C1", "target": [16, 16], "receiver_start": [16, 23], "offset": [0, 7], "manhattan": 7, "provenance": "2b-D centre (reused)"},
+      {"id": "C2", "target": [12, 13], "receiver_start": [5, 13], "offset": [-7, 0], "manhattan": 7, "provenance": "2b-D centre (reused)"},
+      {"id": "C3", "target": [20, 14], "receiver_start": [27, 14], "offset": [7, 0], "manhattan": 7, "provenance": "2b-D centre (reused)"},
+      {"id": "C4", "target": [13, 20], "receiver_start": [13, 27], "offset": [0, 7], "manhattan": 7, "provenance": "2b-D centre (reused)"},
+      {"id": "C5", "target": [19, 19], "receiver_start": [19, 12], "offset": [0, -7], "manhattan": 7, "provenance": "2b-D centre (reused)"},
+      {"id": "C6", "target": [16, 20], "receiver_start": [23, 20], "offset": [7, 0], "manhattan": 7, "provenance": "newly registered"},
+      {"id": "C7", "target": [12, 20], "receiver_start": [5, 20], "offset": [-7, 0], "manhattan": 7, "provenance": "newly registered"},
+      {"id": "C8", "target": [20, 19], "receiver_start": [27, 19], "offset": [7, 0], "manhattan": 7, "provenance": "newly registered"}
+    ]
+  },
+  "calibration": {
+    "stage": 2.5,
+    "sender_only": true,
+    "on_ic": "IC-0",
+    "outcome_independent": true,
+    "t_dwell_grid": [100, 200, 300, 400],
+    "record": "per step: A and M at every cell within Manhattan radius 3 of the target",
+    "viability_criterion": "a dwell value is viable if, at some step t_ready <= 500, at least 4 cells within radius 3 of the target satisfy A < 0.01 and M >= 0.5, in at least 7 of 8 configurations (M >= 0.5 => recovery >= 0.15/step, above the 0.1/step harvest it replaces)",
+    "selection": "T_dwell* = smallest viable value; if none viable, stop at O0 and do not run receiver arms",
+    "independence": "no receiver result may influence T_dwell*",
+    "also_record": ["t_ready(T_dwell*) per configuration", "observed-M gradient visible from the receiver start (max M in the 5-cell observation block)"]
+  },
+  "arms": {
+    "observation_layout": {"M_indices": [1, 7, 13, 19, 25], "res_indices": [5, 11, 17, 23, 29]},
+    "R0": {"name": "local baseline", "information": "resource channel only", "policy": "If own res_norm >= 0.1 HARVEST; else move to greatest-resource neighbour.", "note": "best non-reading policy; ceiling 80.0 harvest", "privileged": false},
+    "R1": {"name": "rest-on-trace reader", "information": "M channel only", "policy": "Ascend the observed M gradient; commit latch at local M maximum; then REST permanently. A committed move that fails (collision) also commits to REST. No absolute M threshold.", "privileged": false},
+    "R2": {"name": "hybrid reader", "information": "M channel only", "policy": "HARVEST in place while the observed M block max < eps = 1e-3; once above, behave as R1.", "note": "tests whether the trace is detectable from the receiver start", "privileged": false},
+    "R3": {"name": "economic bound", "information": "privileged (raw env state)", "policy": "Harvest in place until t_ready, then move to the reachable cell maximising predicted 0.3*M subject to A < 0.01, and REST.", "note": "perfect timing and target", "privileged": true},
+    "controls": {
+      "no_sender": {"rule": "sender's complete footprint withheld", "label": "total-footprint, not pure M ablation", "note": "on IC-0 this leaves no M anywhere", "applies_to": ["R1", "R2", "R3"]},
+      "scramble": {"rule": "observation-only spatial permutation of M via the registered scramble_m_obs", "note": "physical substrate unchanged", "applies_to": ["R1", "R2"]}
+    }
+  },
+  "endpoints": {
+    "primary": "R_total = r_harvest + r_recovery summed over 800 steps (survival bonus excluded; equal across arms); both components reported separately",
+    "secondary": ["r_harvest alone (R2 in the production sense)", "r_recovery alone", "recovery_eligible_steps", "steps spent moving/resting/harvesting", "first step at which the gate opened for the receiver", "observed-M gradient at start", "t_ready"],
+    "circularity_disclosure": "recovery is defined on M, so 'the trace pays' is partly true by construction; the primary claim is only the comparison to the best non-reading policy, never recovery in isolation; a plain-pheromone baseline (v3) is required before any novelty claim"
+  },
+  "statistics": {
+    "paired_per_configuration": "difference in R_total; mean, median, individual values, counts of +/-/0",
+    "test": "exact paired sign-flip, one-sided upper tail (H1: treatment > control), 2^8 enumeration; two-sided reported for transparency only",
+    "primary_family": ["R1 - R0", "R3 - R0", "R1 - R1_nosender", "R1 - R1_scramble"],
+    "m_primary": 4,
+    "holm_alpha": 0.05,
+    "practical_margin": {"mean_paired_difference_min": 8.0, "positive_in_min_configs": 7, "note": "8.0 = 10% of the 80.0 harvest ceiling"},
+    "descriptive_outside_family": ["R2", "IC-S"],
+    "degeneracy_rule": "if all per-configuration deltas are identical, report the test as degenerate, as in v1"
+  },
+  "outcomes": {
+    "O0": "Trace not viable. No T_dwell meets the section 5 criterion. Stop; no receiver arms. B6 not justified without environment redesign (new registration).",
+    "O1": "Stigmergic exploitation feasible. R1 beats R0 (primary test and practical margin) and R1 does not exceed R0 under no-sender and scramble. B6 justified with the calibrated design.",
+    "O2": "Bound only. R3 beats R0 but R1 does not. Observation/interface redesign, not learning. Check R2 for detectability limit.",
+    "O3": "Advantage without sender. R1 or R3 beats R0 on IC-0 with the sender absent. Impossible if IC-0 is truly blank; integrity failure; stop.",
+    "O4": "No advantage anywhere. Viable trace (V1 passed) but neither R1, R2 nor R3 beats R0. Economics redesign (e.g. scarce resources), registered separately.",
+    "bound": "every outcome is bounded: 'under this configuration', never 'UTD cannot'"
+  },
+  "out_of_scope": [
+    "v3: plain-pheromone baseline (same sender/receiver/task with a simple decaying scalar field; requires env variant and its own registration)",
+    "learned receivers (B6), learned senders, two-learner coordination",
+    "any change to rewards, yields or substrate parameters"
+  ],
+  "stages": {
+    "Stage 0": "source check (DONE)",
+    "Stage 1": "registration (THIS ARTIFACT)",
+    "Stage 2": "fidelity: dwell-then-rest sender matches production ScriptedSender for the first T_dwell steps (bit-identical); receiver arms reproduce v1 arm A behaviour on the v1 configuration",
+    "Stage 2.5": "calibration; may end the experiment at O0",
+    "Stage 3": "execution: arms R0-R3 and controls on IC-0 over 8 configurations; IC-S and leave-variant descriptive",
+    "Stage 4": "analysis: results, decision JSON, integrity report, outcome O0-O4, circularity disclosure"
+  },
+  "dependency_rule": "If any dependency is missing, stop and report it; do not substitute a proxy."
+}

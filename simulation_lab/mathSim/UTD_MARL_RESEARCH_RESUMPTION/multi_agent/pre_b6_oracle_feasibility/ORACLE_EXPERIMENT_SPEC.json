@@ -1,0 +1,122 @@
+{
+  "artifact": "ORACLE_EXPERIMENT_SPEC",
+  "stage": 1,
+  "status": "REGISTERED",
+  "date": "2026-12-13",
+  "governing_task": "UTD-MARL Pre-B6 Oracle Feasibility Diagnostic",
+  "kind": "feasibility_test_not_policy_learning",
+  "reuses_production": true,
+  "modifies_production": false,
+
+  "propositions": {
+    "P1_information_availability": "Does the sender create a persistent, spatially structured M signal available to the receiver?",
+    "P2_productive_feasibility": "Can an M-informed receiver obtain more harvest than a local-resource-only receiver?",
+    "P3_information_ceiling": "Can a privileged receiver (substrate + resource state) obtain a productive advantage?"
+  },
+
+  "environment_controls": {
+    "env_factory": "b51_obs_adapter.make_b51_env",
+    "substrate_kind_default": "A",
+    "grid": [32, 32],
+    "n_agents": 2,
+    "steps": 800,
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "reward": "production (unchanged)",
+    "w2_coupling": {"kappa_cap": 0.5, "kappa_regen": 1.0, "M_ref": 0.05},
+    "initial_condition": "stage2b_b_ppo.build_snapshot()",
+    "sender": "ma_sender.ScriptedSender(target) impulse=0.12",
+    "target_primary": [16, 16],
+    "receiver_start": [16, 20],
+    "direction": "sender=agent0, receiver=agent1 (no swap)",
+    "seeds": [1100, 1101, 1102, 1103, 1104, 1105],
+    "restore": "ma_runner.restore_episode_two(env, snap, positions, seed, ep_key=0)",
+    "forbidden": ["increase M", "scale M obs", "change recovery thresholds", "change reward_recovery", "add mem_incentive", "modify beta", "alter diffusion/coupling", "change harvest reward", "new reward shaping"]
+  },
+
+  "obs_layout": {
+    "blocks": ["self", "N", "S", "W", "E"],
+    "block_width": 6,
+    "per_block_fields": ["activation", "memory", "fieldDepth", "baseline", "structuralResistance", "res_norm"],
+    "M_indices": [1, 7, 13, 19, 25],
+    "res_indices": [5, 11, 17, 23, 29],
+    "pos_indices": [30, 31]
+  },
+
+  "receiver_constants": {
+    "RES_MIN": 0.1,
+    "FULL_INFO_GAMMA": 5.0,
+    "YIELD_CAP": 0.1,
+    "note": "single source of truth = oracle_common.py; M_FOLLOW_THRESH removed after Stage-2 dry run"
+  },
+
+  "arms": {
+    "A_local_harvest_baseline": {
+      "info": "resource channel only (obs res_indices + pos)",
+      "policy": "if own res_norm >= RES_MIN: HARVEST; else MOVE to adjacent block with greatest res_norm (tie -> self,N,S,W,E)",
+      "params": {"RES_MIN": 0.1},
+      "uses_substrate": false
+    },
+    "B_m_following_oracle": {
+      "info": "M channel only (obs M_indices)",
+      "policy": "M-gradient ascent with commit latch, no absolute M threshold: if committed HARVEST; elif own block has max M -> commit+HARVEST; else MOVE toward max-M block; a blocked move also commits",
+      "params": {},
+      "rationale": "ascend the trace gradient then exploit its peak; commit latch prevents gradient-treadmill/oscillation; threshold removed after Stage-2 dry run",
+      "uses_substrate": "M"
+    },
+    "C_full_information_oracle": {
+      "info": "raw state: A,M,D,B,S,resource (any cell) + pos (privileged)",
+      "policy": "plan-then-camp: at t=0 choose global argmax cell of score=min(resource,YIELD_CAP)+gamma*regen_proxy; regen_proxy=(1+kappa_regen*g(M))/(1+A+D); g=M/(M+M_ref); navigate axis-first then camp(HARVEST)",
+      "params": {"gamma": 5.0, "YIELD_CAP": 0.1},
+      "uses_substrate": "A,M,D,B,S,resource",
+      "must_not_change_env_or_reward": true
+    },
+    "D_resource_only_oracle": {
+      "info": "raw resource field + pos (privileged), no substrate",
+      "policy": "plan-then-camp: at t=0 choose global argmax cell of resource; navigate axis-first then camp(HARVEST)",
+      "params": {},
+      "uses_substrate": false
+    },
+    "E_no_sender_controls": {
+      "applies_to": ["B", "C"],
+      "mechanism": "suppress_agents=(sender,) => sender's COMPLETE footprint removed",
+      "labelled_as": "total-footprint control (NOT pure M ablation)"
+    },
+    "F_spatial_scramble_control": {
+      "applies_to": ["B"],
+      "mechanism": "scramble_m_obs=True (registered B51DirectMEnv observation permutation)",
+      "physical_substrate_unchanged": true
+    }
+  },
+
+  "endpoints": {
+    "primary": {"name": "R2_productive_harvest", "definition": "sum of receiver harvest reward component over the episode", "excludes_recovery": true},
+    "secondary": ["recovery_reward", "total_reward", "harvest_fraction", "successful_harvest_actions", "resource_encounters", "resource_depletion", "receiver_movement", "time_following_M", "time_harvesting", "M_at_receiver", "M_at_neighbours", "spatial_M_autocorrelation", "A_D_B_S_at_relevant_locations", "sender_created_vs_natural_M", "recovery_eligible_steps"]
+  },
+
+  "statistics": {
+    "unit": "matched seed-level comparison",
+    "per_comparison": ["paired_per_seed_delta_R2", "all_individual_seed_differences", "mean_paired_delta", "median_paired_delta", "count_pos_neg_zero", "exact_paired_sign_flip_p", "denominator"],
+    "test": "exact paired sign-flip enumeration (2^6=64)",
+    "n": 6,
+    "exact_two_sided_floor": 0.03125,
+    "multiplicity": "Holm-Bonferroni over the 5 primary comparisons",
+    "primary_comparisons": [
+      {"id": "P1_B_vs_A", "with": "B", "control": "A"},
+      {"id": "P2_C_vs_A", "with": "C", "control": "A"},
+      {"id": "P3_D_vs_A", "with": "D", "control": "A"},
+      {"id": "P4_B_vs_B_nosender", "with": "B", "control": "B_nosender"},
+      {"id": "P5_C_vs_C_nosender", "with": "C", "control": "C_nosender"}
+    ],
+    "additional_attribution": [{"id": "B_vs_B_scramble", "with": "B", "control": "B_scramble"}],
+    "family_frozen_after_registration": true
+  },
+
+  "interpretation_outcomes": ["O1", "O2", "O3", "O4", "O5", "O6"],
+
+  "decision_gate_questions": ["Q1_persistent_spatial_M", "Q2_M_informed_exploitable", "Q3_M_following_beats_local", "Q4_advantage_weakens_on_sender_removal", "Q5_scramble_removes_advantage", "Q6_full_info_advantage", "Q7_resource_only_explains", "Q8_env_economically_capable", "Q9_B6_justified", "Q10_bottleneck"],
+
+  "outputs": ["ORACLE_RESULTS.json", "ORACLE_DECISION.json", "ORACLE_FEASIBILITY_REPORT.md", "ORACLE_INTEGRITY_REPORT.json"],
+  "isolation_dir": "multi_agent/pre_b6_oracle_feasibility/"
+}

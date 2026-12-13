@@ -1,0 +1,55 @@
+{
+  "artifact": "ORACLE_V2_DECISION",
+  "stage": 4,
+  "date": "2026-12-13T00:21:40Z",
+  "kind": "feasibility_test_not_policy_learning",
+  "overall_verdict": "TRACE NOT VIABLE UNDER PRODUCTION PARAMETERS (no dwell-then-rest trace reaches the recovery-visibility criterion) \u2014 B6 NOT JUSTIFIED under the existing configuration",
+  "propositions": {
+    "V1_trace_viability": "NOT SATISFIED",
+    "V2_reader_feasibility": "NOT TESTED (gated off by O0)",
+    "V3_economic_ceiling": "NOT TESTED (gated off by O0)",
+    "V4_attribution": "NOT TESTED (gated off by O0)"
+  },
+  "outcome": "O0",
+  "outcome_text": "No T_dwell in {100,200,300,400} meets the \u00a75 viability criterion. A dwell-then-rest sender cannot make recovery pay more than harvest under production parameters. Stop; no receiver arms. B6 is not justified without an environment redesign (new registration).",
+  "calibration_gate": {
+    "t_dwell_grid": [
+      100,
+      200,
+      300,
+      400
+    ],
+    "T_dwell_star": null,
+    "viable": false,
+    "criterion": "t_ready<=500 with >=4 radius-3 cells (A<0.01 & M>=0.5) in >=7/8 configs"
+  },
+  "milestones": {
+    "trace_creation": "YES (a single-cell M footprint is produced; M_max grows with dwell)",
+    "trace_viability_for_recovery": "NO (footprint never reaches >=4 eligible radius-3 cells)",
+    "reader_feasibility": "NOT TESTED",
+    "economic_ceiling": "NOT TESTED",
+    "learned_policy_acquisition": "NOT TESTED (no learning in this diagnostic)",
+    "multi_agent_coordination": "NOT TESTED"
+  },
+  "b6_justified": false,
+  "bottleneck": "TRACE VIABILITY / RECOVERY-VISIBILITY THRESHOLD STRUCTURAL MISMATCH",
+  "seed_inertness_limitation": "The dwell-then-rest sender and the receiver arms are deterministic; the calibration runs on IC-0 (a blank, seed-independent start). The seed only re-seeds torch, which the scripted arms never sample. The calibration is therefore a single deterministic trajectory per (config, dwell); no inferential statistics are computed or needed for an O0 stop (the criterion is a deterministic threshold, not a distributional test).",
+  "constraints_respected": {
+    "production_env_modified": false,
+    "reward_modified": false,
+    "m_increased": false,
+    "recovery_threshold_changed": false,
+    "reward_recovery_changed": false,
+    "mem_incentive_added": false,
+    "diffusion_or_coupling_altered": false,
+    "harvest_reward_changed": false,
+    "new_reward_shaping": false,
+    "receiver_arms_run_after_o0": false,
+    "dwell_star_tuned_on_receiver": false
+  },
+  "circularity_disclosure": {
+    "calibration_is_outcome_independent": true,
+    "note": "T_dwell* is selected ONLY from the sender-only \u00a75 criterion; no receiver result may influence it. Because the trace is not viable, no receiver arm was run, so no circularity can arise in this outcome."
+  },
+  "interpretation_caveat": "O0 is a bounded statement under this configuration: a dwell-then-rest sender with the production impulse magnitude cannot build a recovery-eligible trace. It is NOT a proof that no possible strategy could exploit the substrate; a redesign of the trace interface, the recovery threshold, or the resource scarcity is a separate registration."
+}

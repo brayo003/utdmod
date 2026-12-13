@@ -1,0 +1,112 @@
+{
+  "artifact": "ORACLE_DECISION",
+  "stage": 4,
+  "date": "2026-12-12T23:47:29Z",
+  "kind": "feasibility_test_not_policy_learning",
+  "overall_verdict": "ENVIRONMENT NOT ECONOMICALLY CAPABLE OF REWARDING SUBSTRATE EXPLOITATION (no productive advantage demonstrated) \u2014 B6 NOT JUSTIFIED under the existing configuration",
+  "propositions": {
+    "P1": "SUPPORTED",
+    "P2": "NOT SUPPORTED",
+    "P3": "NOT SUPPORTED"
+  },
+  "outcome": "O5",
+  "outcome_text": "No oracle produces a productive advantage. The local-harvest baseline attains the theoretical R2 ceiling (steps*yield = 80.0) and no substrate/privileged oracle improves on it. Strong reason to pause B6 (not a mathematical proof that no strategy could ever exploit the substrate).",
+  "primary_results_R2": {
+    "P1_B_vs_A": {
+      "with": "m_following",
+      "control": "baseline",
+      "mean_delta": -0.29999999999998295,
+      "registered_onesided_p": 1.0,
+      "two_sided_p": 0.03125,
+      "holm_reject": false
+    },
+    "P2_C_vs_A": {
+      "with": "full_info",
+      "control": "baseline",
+      "mean_delta": -0.4999999999999716,
+      "registered_onesided_p": 1.0,
+      "two_sided_p": 0.03125,
+      "holm_reject": false
+    },
+    "P3_D_vs_A": {
+      "with": "resource_only",
+      "control": "baseline",
+      "mean_delta": -3.5999999999997954,
+      "registered_onesided_p": 1.0,
+      "two_sided_p": 0.03125,
+      "holm_reject": false
+    },
+    "P4_B_vs_B_nosender": {
+      "with": "m_following",
+      "control": "m_following_nosender",
+      "mean_delta": 0.0,
+      "registered_onesided_p": 1.0,
+      "two_sided_p": 1.0,
+      "holm_reject": false
+    },
+    "P5_C_vs_C_nosender": {
+      "with": "full_info",
+      "control": "full_info_nosender",
+      "mean_delta": 0.0,
+      "registered_onesided_p": 1.0,
+      "two_sided_p": 1.0,
+      "holm_reject": false
+    }
+  },
+  "holm_primary_m5": {
+    "P1_B_vs_A": {
+      "p": 1.0,
+      "threshold": 0.01,
+      "reject": false,
+      "rank": 0
+    },
+    "P2_C_vs_A": {
+      "p": 1.0,
+      "threshold": 0.0125,
+      "reject": false,
+      "rank": 1
+    },
+    "P3_D_vs_A": {
+      "p": 1.0,
+      "threshold": 0.016666666666666666,
+      "reject": false,
+      "rank": 2
+    },
+    "P4_B_vs_B_nosender": {
+      "p": 1.0,
+      "threshold": 0.025,
+      "reject": false,
+      "rank": 3
+    },
+    "P5_C_vs_C_nosender": {
+      "p": 1.0,
+      "threshold": 0.05,
+      "reject": false,
+      "rank": 4
+    }
+  },
+  "milestones": {
+    "environmental_feasibility": "SUBSTRATE PRESENT (M signal created, persists, spatially structured)",
+    "information_availability": "YES (P1 supported)",
+    "productive_exploitation": "NO (P2, P3 not supported)",
+    "learned_policy_acquisition": "NOT TESTED (scripted oracles only; no learning in this diagnostic)",
+    "multi_agent_coordination": "NOT TESTED"
+  },
+  "b6_justified": false,
+  "bottleneck": "REWARD ECONOMICS / ENDPOINT SATURATION",
+  "seed_inertness_limitation": "The scripted sender/receiver are deterministic and the initial condition is the frozen seed-independent snapshot (stage2b_b_ppo.build_snapshot); the seed only re-seeds torch, which the scripted arms never sample. Hence the six EVAL seeds are not independent replicates for this diagnostic: the effective independent sample is ONE deterministic trajectory per case. The exact sign-flip test is therefore reported as registered but is DEGENERATE (all per-seed deltas identical); the substantive verdict rests on the deterministic point estimates.",
+  "constraints_respected": {
+    "production_env_modified": false,
+    "reward_modified": false,
+    "m_increased": false,
+    "recovery_threshold_changed": false,
+    "reward_recovery_changed": false,
+    "mem_incentive_added": false,
+    "beta_modified": false,
+    "diffusion_or_coupling_altered": false,
+    "harvest_reward_changed": false,
+    "new_reward_shaping": false,
+    "oracle_tuned_after_outcomes": false
+  },
+  "interpretation_caveat": "O5 is a strong reason to pause B6, NOT a mathematical proof that no possible strategy could ever exploit the substrate."
+}
