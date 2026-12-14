@@ -1,0 +1,36 @@
+{
+  "coefficients": {
+    "reward_degradation": -0.5,
+    "reward_recovery": 0.3,
+    "reward_resource": 1.0,
+    "reward_survival": 0.01
+  },
+  "command": "python3 run_phase14.py --stage all --updates 40 --episodes-per-update 1 --updates-multi 20 --seed 0",
+  "generated_utc": "2026-12-14T12:20:46Z",
+  "phase": 14,
+  "production_modified": false,
+  "production_modules": {
+    "env_common": "phase12_substrate_economics/p12_common.py",
+    "environment": "self_conditioning_experiment/sce_env.py",
+    "harness": "phase12d_mutual_viability/harness.py",
+    "ppo": "comparative_stigmergy/phase12b_forensic_audit/ppo_repair/ppo_architecture_repaired.py"
+  },
+  "prohibitions": [
+    "no special reward for depositing substrate",
+    "no scripted 500-step dwell in any learned policy",
+    "no instruction to return to a deposited cell",
+    "no direct communication channel between agents",
+    "no change to production substrate equations",
+    "no change to harvest or recovery reward coefficients",
+    "no seed selection presented as representative",
+    "no claim of cooperation from two agents exploiting their own deposits"
+  ],
+  "source_sha256": {
+    "compare_baselines.py": "6ea8ebc135148c591f92f09e19840ff8339ad91e72c0b28b8afe40971b2e8c04",
+    "credit.py": "c7c6c05dc714dfdaae46eb8709cea69619aee44f0f75c8c9ea509f296bdefe47",
+    "evaluation.py": "53121992b0ea22674edfeb7e8473997e45fa919924e102129e5bb8f07f17d542",
+    "phase14_env.py": "bafbdca469e08a1b81d9f1bd8311cfffa459540aaeb20e41bc25127764e814d4",
+    "ppo_trainer.py": "1f8977208170099bb6f42a48e10c283feb3db54279e23b56f219d4bc3fa8a74d",
+    "run_phase14.py": "9c9721f567656622f1928e51f190745f856929d24e757eb6743c66dfaee5471c"
+  }
+}
