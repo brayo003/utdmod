@@ -1,0 +1,800 @@
+{
+  "boundary_raw_file": "raw/boundary.json",
+  "boundary_summary": {
+    "A1": {
+      "derived": {
+        "pheromone": {
+          "center_final_mass": 4.3690596795116966e-07,
+          "center_peak": 1.0,
+          "corner_final_mass": 4.3690596795116966e-07,
+          "corner_peak": 1.0
+        }
+      }
+    },
+    "A2": {
+      "derived": {
+        "pheromone": {
+          "center_final_mass": 4.3690596795116966e-07,
+          "center_peak": 1.0,
+          "corner_final_mass": 4.3690596795116966e-07,
+          "corner_peak": 1.0
+        }
+      }
+    },
+    "B": {
+      "derived": {
+        "T_minus": {
+          "center_final_mass": 4.3690596795116966e-07,
+          "center_peak": 1.0,
+          "corner_final_mass": 4.3690596795116966e-07,
+          "corner_peak": 1.0
+        },
+        "T_plus": {
+          "center_final_mass": 4.3690596795116966e-07,
+          "center_peak": 1.0,
+          "corner_final_mass": 4.3690596795116966e-07,
+          "corner_peak": 1.0
+        }
+      }
+    },
+    "C": {
+      "derived": {
+        "activation": {
+          "center_final_mass": 0.0002040407586152868,
+          "center_peak": 0.008819999999999998,
+          "corner_final_mass": 0.0002040407586152868,
+          "corner_peak": 0.008819999999999998
+        },
+        "baseline": {
+          "center_final_mass": 0.00784530107962093,
+          "center_peak": 0.00074009323206649,
+          "corner_final_mass": 0.00784530107962093,
+          "corner_peak": 0.00074009323206649
+        },
+        "fieldDepth": {
+          "center_final_mass": 0.0020297613340612254,
+          "center_peak": 0.0002762207265938109,
+          "corner_final_mass": 0.0020297613340612254,
+          "corner_peak": 0.0002762207265938109
+        },
+        "memory": {
+          "center_final_mass": 0.0,
+          "center_peak": 0.0,
+          "corner_final_mass": 0.0,
+          "corner_peak": 0.0
+        },
+        "structuralResistance": {
+          "center_final_mass": 511.91389848495373,
+          "center_peak": 0.5,
+          "corner_final_mass": 511.91389848495373,
+          "corner_peak": 0.5
+        }
+      }
+    },
+    "D": {
+      "derived": {}
+    }
+  },
+  "center": [
+    16,
+    16
+  ],
+  "completed": "2026-12-13T19:21:40",
+  "configs": {
+    "A1": {
+      "channels": [
+        "pheromone"
+      ],
+      "class": "VirtualPheromone",
+      "label": "A1 \u2014 continuous virtual pheromone (constant deposition)",
+      "params": {
+        "D": 0.2,
+        "q": 1.0,
+        "rho": 0.05,
+        "variant": "A1_constant",
+        "yield_ref": 0.1
+      },
+      "slot_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "A_pheromone"
+    },
+    "A2": {
+      "channels": [
+        "pheromone"
+      ],
+      "class": "VirtualPheromone",
+      "label": "A2 \u2014 quality-dependent reinforcement (spatialised ACO adaptation)",
+      "params": {
+        "D": 0.2,
+        "q": 1.0,
+        "rho": 0.05,
+        "variant": "A2_quality",
+        "yield_ref": 0.1
+      },
+      "slot_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "A_pheromone"
+    },
+    "B": {
+      "channels": [
+        "T_plus",
+        "T_minus"
+      ],
+      "class": "EnvironmentalStigmergy",
+      "label": "B \u2014 environmental stigmergy (attracted/repulsive, adapted reference)",
+      "params": {
+        "D": 0.2,
+        "q_attract": 1.0,
+        "q_repel": 1.0,
+        "rho": 0.05
+      },
+      "slot_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "B_stigmergy"
+    },
+    "C": {
+      "channels": [
+        "activation",
+        "memory",
+        "fieldDepth",
+        "baseline",
+        "structuralResistance"
+      ],
+      "class": "UTDSubstrate",
+      "label": "C \u2014 UTD (frozen production substrate)",
+      "params": {
+        "backend": "accelerated",
+        "impulse_magnitude": 0.12
+      },
+      "slot_mask": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "substrate_name": "C_utd"
+    },
+    "D": {
+      "channels": [],
+      "class": "NoSubstrate",
+      "label": "D \u2014 no substrate (independent-agent control)",
+      "params": {},
+      "slot_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "D_none"
+    }
+  },
+  "density_raw_file": "raw/density.json",
+  "elapsed_seconds": 56.55,
+  "environment_tier1_raw_file": "raw/environment_tier1.json",
+  "environment_tier1_summary": {
+    "A1": {
+      "final_stats": {
+        "pheromone": {
+          "mass": 1.0176592585477322e-06,
+          "max": 1.144093566484219e-09,
+          "mean": 9.938078696755197e-10,
+          "min": 8.087028407853759e-10,
+          "nonzero": 1024,
+          "peak": 1.144093566484219e-09,
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "resource_final_mean": 100.0,
+      "reward_totals": [
+        10.0,
+        10.0
+      ]
+    },
+    "A2": {
+      "final_stats": {
+        "pheromone": {
+          "mass": 1.0176592585477322e-06,
+          "max": 1.144093566484219e-09,
+          "mean": 9.938078696755197e-10,
+          "min": 8.087028407853759e-10,
+          "nonzero": 1024,
+          "peak": 1.144093566484219e-09,
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "resource_final_mean": 100.0,
+      "reward_totals": [
+        10.0,
+        10.0
+      ]
+    },
+    "B": {
+      "final_stats": {
+        "T_minus": {
+          "mass": 39.999999950852384,
+          "max": 1.8846127773719525,
+          "mean": 0.03906249995200428,
+          "min": 0.00012870696848792543,
+          "nonzero": 1024,
+          "peak": 1.8846127773719525,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "T_plus": {
+          "mass": 1.0176592585477322e-06,
+          "max": 1.144093566484219e-09,
+          "mean": 9.938078696755197e-10,
+          "min": 8.087028407853759e-10,
+          "nonzero": 1024,
+          "peak": 1.144093566484219e-09,
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "resource_final_mean": 100.0,
+      "reward_totals": [
+        10.0,
+        10.0
+      ]
+    },
+    "C": {
+      "final_stats": {
+        "activation": {
+          "mass": 0.004933726021914199,
+          "max": 3.912789748547113e-05,
+          "mean": 4.818091818275585e-06,
+          "min": 4.5111992583749565e-11,
+          "nonzero": 1024,
+          "peak": 3.912789748547113e-05,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "baseline": {
+          "mass": 0.20944240003266174,
+          "max": 0.03250816474324722,
+          "mean": 0.00020453359378189623,
+          "min": 7.41121437239433e-12,
+          "nonzero": 1024,
+          "peak": 0.03250816474324722,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "fieldDepth": {
+          "mass": 0.09319240451271396,
+          "max": 0.004315619090039305,
+          "mean": 9.100820753194723e-05,
+          "min": 3.0983433370065284e-12,
+          "nonzero": 1024,
+          "peak": 0.004315619090039305,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "memory": {
+          "mass": 0.10296003202221929,
+          "max": 0.034309060317008276,
+          "mean": 0.00010054690627169852,
+          "min": 7.907106519377822e-52,
+          "nonzero": 170,
+          "peak": 0.034309060317008276,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "structuralResistance": {
+          "mass": 511.0037051952238,
+          "max": 0.5,
+          "mean": 0.49902705585471074,
+          "min": 0.0018525976119081933,
+          "nonzero": 1024,
+          "peak": 0.5,
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "resource_final_mean": 100.0,
+      "reward_totals": [
+        10.0,
+        10.0
+      ]
+    },
+    "D": {
+      "final_stats": {},
+      "resource_final_mean": 100.0,
+      "reward_totals": [
+        10.0,
+        10.0
+      ]
+    }
+  },
+  "environment_tier2_raw_file": "raw/environment_tier2.json",
+  "environment_tier2_summary": {
+    "C": {
+      "final_stats": {
+        "activation": {
+          "mass": 0.004933726021914199,
+          "max": 3.912789748547113e-05,
+          "mean": 4.818091818275585e-06,
+          "min": 4.5111992583749565e-11,
+          "nonzero": 1024,
+          "peak": 3.912789748547113e-05,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "baseline": {
+          "mass": 0.20944240003266174,
+          "max": 0.03250816474324722,
+          "mean": 0.00020453359378189623,
+          "min": 7.41121437239433e-12,
+          "nonzero": 1024,
+          "peak": 0.03250816474324722,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "fieldDepth": {
+          "mass": 0.09319240451271396,
+          "max": 0.004315619090039305,
+          "mean": 9.100820753194723e-05,
+          "min": 3.0983433370065284e-12,
+          "nonzero": 1024,
+          "peak": 0.004315619090039305,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "memory": {
+          "mass": 0.10296003202221929,
+          "max": 0.034309060317008276,
+          "mean": 0.00010054690627169852,
+          "min": 7.907106519377822e-52,
+          "nonzero": 170,
+          "peak": 0.034309060317008276,
+          "shape": [
+            32,
+            32
+          ]
+        },
+        "structuralResistance": {
+          "mass": 511.0037051952238,
+          "max": 0.5,
+          "mean": 0.49902705585471074,
+          "min": 0.0018525976119081933,
+          "nonzero": 1024,
+          "peak": 0.5,
+          "shape": [
+            32,
+            32
+          ]
+        }
+      },
+      "resource_final_mean": 100.0,
+      "reward_components_utd": {
+        "harvest": 11.999999999999973,
+        "recovery": 0.0
+      },
+      "reward_totals": [
+        9.995551334418803,
+        9.9955513344188
+      ]
+    }
+  },
+  "failure_count": 0,
+  "failures": [],
+  "frozen_sources": {
+    "accelerated_substrate": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "faithful_marl_env": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "java_faithful_substrate": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ma_env": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+    "phase8_stage3_env": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7"
+  },
+  "frozen_sources_ok": true,
+  "grid": [
+    32,
+    32
+  ],
+  "horizon_single": 600,
+  "initial_state_raw_file": "raw/initial_state.json",
+  "interference_raw_file": "raw/interference.json",
+  "no_deposit_raw_file": "raw/no_deposit.json",
+  "numerical": {
+    "A1": {
+      "max": 1.8665909466730453,
+      "min": 0.0,
+      "nan_inf": false,
+      "stable": true
+    },
+    "A2": {
+      "max": 1.8665909466730453,
+      "min": 0.0,
+      "nan_inf": false,
+      "stable": true
+    },
+    "B": {
+      "max": 1.8665909466730453,
+      "min": 0.0,
+      "nan_inf": false,
+      "stable": true
+    },
+    "C": {
+      "max": 0.5,
+      "min": 0.0,
+      "nan_inf": false,
+      "stable": true
+    },
+    "D": {
+      "max": 0.0,
+      "min": 0.0,
+      "nan_inf": false,
+      "stable": true
+    }
+  },
+  "phase": "12A",
+  "plots": [
+    "plots/stage1/s1_peak_decay.png",
+    "plots/stage1/s1_mass.png",
+    "plots/stage1/s1_radial_t50.png",
+    "plots/stage1/s1_density.png",
+    "plots/stage1/s1_boundary.png",
+    "plots/stage1/s1_utd_fields.png",
+    "plots/stage1/s1_superposition.png"
+  ],
+  "raw_files": [
+    "raw/single.json",
+    "raw/no_deposit.json",
+    "raw/repeated.json",
+    "raw/boundary.json",
+    "raw/density.json",
+    "raw/repeated_sweep.json",
+    "raw/environment_tier1.json",
+    "raw/environment_tier2.json",
+    "raw/superposition.json",
+    "raw/interference.json",
+    "raw/initial_state.json",
+    "raw/single_low_yield.json"
+  ],
+  "repeated_raw_file": "raw/repeated.json",
+  "repeated_sweep_raw_file": "raw/repeated_sweep.json",
+  "seeds": [
+    12000
+  ],
+  "single_low_yield_raw_file": "raw/single_low_yield.json",
+  "single_raw_file": "raw/single.json",
+  "single_summary": {
+    "A1": {
+      "derived": {
+        "pheromone": {
+          "bounded_max": 1.0,
+          "bounded_min": 4.5762882386899325e-17,
+          "center_drop_to_1pct_steps": 17,
+          "center_initial": 1.0,
+          "decay_log_slope_per_step": -0.05734653861520796,
+          "final_mass": 4.5335620897445266e-14,
+          "final_peak": 4.625982133770975e-17,
+          "initial_mass": 1.0,
+          "initial_peak": 1.0,
+          "mass_half_life_steps": 14,
+          "peak_drop_to_1pct_steps": 17,
+          "peak_half_life_steps": 1,
+          "r2_at": {
+            "0": 0.0,
+            "10": 2.901905000440047,
+            "100": 8.969643262454538,
+            "200": 11.385350406258292,
+            "400": 12.745032071724303,
+            "50": 6.4832008004432025
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 4.5762882386899325e-17,
+          "residual_mass_fraction": 4.5335620897445266e-14
+        }
+      },
+      "final_diagnostics": {
+        "D": 0.2,
+        "mass_total": 4.5335620897445266e-14,
+        "max": 4.625982133770975e-17,
+        "mean": 4.427306728266139e-17,
+        "name": "A_pheromone",
+        "nonzero_cells": 0,
+        "rho": 0.05,
+        "stability_bound": 0.2375,
+        "stable": true,
+        "variant": "A1_constant"
+      }
+    },
+    "A2": {
+      "derived": {
+        "pheromone": {
+          "bounded_max": 1.0,
+          "bounded_min": 4.5762882386899325e-17,
+          "center_drop_to_1pct_steps": 17,
+          "center_initial": 1.0,
+          "decay_log_slope_per_step": -0.05734653861520796,
+          "final_mass": 4.5335620897445266e-14,
+          "final_peak": 4.625982133770975e-17,
+          "initial_mass": 1.0,
+          "initial_peak": 1.0,
+          "mass_half_life_steps": 14,
+          "peak_drop_to_1pct_steps": 17,
+          "peak_half_life_steps": 1,
+          "r2_at": {
+            "0": 0.0,
+            "10": 2.901905000440047,
+            "100": 8.969643262454538,
+            "200": 11.385350406258292,
+            "400": 12.745032071724303,
+            "50": 6.4832008004432025
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 4.5762882386899325e-17,
+          "residual_mass_fraction": 4.5335620897445266e-14
+        }
+      },
+      "final_diagnostics": {
+        "D": 0.2,
+        "mass_total": 4.5335620897445266e-14,
+        "max": 4.625982133770975e-17,
+        "mean": 4.427306728266139e-17,
+        "name": "A_pheromone",
+        "nonzero_cells": 0,
+        "rho": 0.05,
+        "stability_bound": 0.2375,
+        "stable": true,
+        "variant": "A2_quality"
+      }
+    },
+    "B": {
+      "derived": {
+        "T_minus": {
+          "bounded_max": 1.0,
+          "bounded_min": 4.5762882386899325e-17,
+          "center_drop_to_1pct_steps": 17,
+          "center_initial": 1.0,
+          "decay_log_slope_per_step": -0.05734653861520796,
+          "final_mass": 4.5335620897445266e-14,
+          "final_peak": 4.625982133770975e-17,
+          "initial_mass": 1.0,
+          "initial_peak": 1.0,
+          "mass_half_life_steps": 14,
+          "peak_drop_to_1pct_steps": 17,
+          "peak_half_life_steps": 1,
+          "r2_at": {
+            "0": 0.0,
+            "10": 2.901905000440047,
+            "100": 8.969643262454538,
+            "200": 11.385350406258292,
+            "400": 12.745032071724303,
+            "50": 6.4832008004432025
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 4.5762882386899325e-17,
+          "residual_mass_fraction": 4.5335620897445266e-14
+        },
+        "T_plus": {
+          "bounded_max": 1.0,
+          "bounded_min": 4.5762882386899325e-17,
+          "center_drop_to_1pct_steps": 17,
+          "center_initial": 1.0,
+          "decay_log_slope_per_step": -0.05734653861520796,
+          "final_mass": 4.5335620897445266e-14,
+          "final_peak": 4.625982133770975e-17,
+          "initial_mass": 1.0,
+          "initial_peak": 1.0,
+          "mass_half_life_steps": 14,
+          "peak_drop_to_1pct_steps": 17,
+          "peak_half_life_steps": 1,
+          "r2_at": {
+            "0": 0.0,
+            "10": 2.901905000440047,
+            "100": 8.969643262454538,
+            "200": 11.385350406258292,
+            "400": 12.745032071724303,
+            "50": 6.4832008004432025
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 4.5762882386899325e-17,
+          "residual_mass_fraction": 4.5335620897445266e-14
+        }
+      },
+      "final_diagnostics": {
+        "D": 0.2,
+        "T_minus_max": 4.625982133770975e-17,
+        "T_minus_total": 4.5335620897445266e-14,
+        "T_plus_max": 4.625982133770975e-17,
+        "T_plus_total": 4.5335620897445266e-14,
+        "adapted_reference": true,
+        "name": "B_stigmergy",
+        "nonzero_cells": 0,
+        "rho": 0.05,
+        "stability_bound": 0.2375,
+        "stable": true
+      }
+    },
+    "C": {
+      "derived": {
+        "activation": {
+          "bounded_max": 0.008819999999999998,
+          "bounded_min": 1.038982098215096e-08,
+          "center_drop_to_1pct_steps": 115,
+          "center_initial": 0.008819999999999998,
+          "decay_log_slope_per_step": -0.019976299149147045,
+          "final_mass": 1.0277599830388338e-06,
+          "final_peak": 1.038982098215096e-08,
+          "initial_mass": 0.008819999999999998,
+          "initial_peak": 0.008819999999999998,
+          "mass_half_life_steps": 46,
+          "peak_drop_to_1pct_steps": 115,
+          "peak_half_life_steps": 11,
+          "r2_at": {
+            "0": 0.0,
+            "10": 0.73125558952661,
+            "100": 2.3097410606347273,
+            "200": 3.2658289041779818,
+            "400": 4.618192884594089,
+            "50": 1.6337218197422965
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 1.1779842383391113e-06,
+          "residual_mass_fraction": 0.00011652607517447098
+        },
+        "baseline": {
+          "bounded_max": 0.0006391573568619801,
+          "bounded_min": 0.0,
+          "center_drop_to_1pct_steps": null,
+          "center_initial": 0.0,
+          "decay_log_slope_per_step": -0.000619732609006032,
+          "final_mass": 0.0032676431138227505,
+          "final_peak": 0.00042860704101211884,
+          "initial_mass": 0.0,
+          "initial_peak": 0.0,
+          "mass_half_life_steps": null,
+          "peak_drop_to_1pct_steps": null,
+          "peak_half_life_steps": null,
+          "r2_at": {
+            "0": 0.0,
+            "10": 0.859544726062582,
+            "100": 1.325957783296907,
+            "200": 1.4306821451046918,
+            "400": 1.3522718466707226,
+            "50": 1.139754698472338
+          },
+          "reach_at_final_1pct": 4,
+          "residual_center_fraction": 0.0,
+          "residual_mass_fraction": 0.0
+        },
+        "fieldDepth": {
+          "bounded_max": 0.0002556810955180167,
+          "bounded_min": 1.4999250024999576e-08,
+          "center_drop_to_1pct_steps": null,
+          "center_initial": 1.4999250024999576e-08,
+          "decay_log_slope_per_step": 0.0002736150925295205,
+          "final_mass": 0.0009412929233860823,
+          "final_peak": 0.00024293715720834338,
+          "initial_mass": 1.4999250024999576e-08,
+          "initial_peak": 1.4999250024999576e-08,
+          "mass_half_life_steps": null,
+          "peak_drop_to_1pct_steps": null,
+          "peak_half_life_steps": null,
+          "r2_at": {
+            "0": 0.0,
+            "10": 0.48652752619509704,
+            "100": 1.408969970740794,
+            "200": 1.7167011833087389,
+            "400": 1.8708406045480894,
+            "50": 1.0690632545838683
+          },
+          "reach_at_final_1pct": 5,
+          "residual_center_fraction": 16196.620284576546,
+          "residual_mass_fraction": 62755.99925444331
+        },
+        "memory": {
+          "bounded_max": 0.0,
+          "bounded_min": 0.0,
+          "center_drop_to_1pct_steps": null,
+          "center_initial": 0.0,
+          "decay_log_slope_per_step": null,
+          "final_mass": 0.0,
+          "final_peak": 0.0,
+          "initial_mass": 0.0,
+          "initial_peak": 0.0,
+          "mass_half_life_steps": null,
+          "peak_drop_to_1pct_steps": null,
+          "peak_half_life_steps": null,
+          "r2_at": {
+            "0": 0.0,
+            "10": 0.0,
+            "100": 0.0,
+            "200": 0.0,
+            "400": 0.0,
+            "50": 0.0
+          },
+          "reach_at_final_1pct": 0,
+          "residual_center_fraction": 0.0,
+          "residual_mass_fraction": 0.0
+        },
+        "structuralResistance": {
+          "bounded_max": 0.5,
+          "bounded_min": 0.4568,
+          "center_drop_to_1pct_steps": null,
+          "center_initial": 0.4568,
+          "decay_log_slope_per_step": -1.1258495312717732e-18,
+          "final_mass": 511.957098465919,
+          "final_peak": 0.5,
+          "initial_mass": 511.9568,
+          "initial_peak": 0.5,
+          "mass_half_life_steps": null,
+          "peak_drop_to_1pct_steps": null,
+          "peak_half_life_steps": null,
+          "r2_at": {
+            "0": 13.077248538682584,
+            "10": 13.077248474826769,
+            "100": 13.077247900456944,
+            "200": 13.077247262969664,
+            "400": 13.077245990206755,
+            "50": 13.077248219477415
+          },
+          "reach_at_final_1pct": 23,
+          "residual_center_fraction": 1.0006533842359782,
+          "residual_mass_fraction": 1.000000582990438
+        }
+      },
+      "final_diagnostics": {
+        "activation_total": 1.0277599830388338e-06,
+        "field_count": 5,
+        "memory_max": 0.0,
+        "memory_mean": 0.0,
+        "memory_total": 0.0,
+        "name": "C_utd",
+        "nonzero_memory_cells": 0
+      }
+    },
+    "D": {
+      "derived": {},
+      "final_diagnostics": {
+        "state_absent": true
+      }
+    }
+  },
+  "stage": "stage1",
+  "started": "2026-12-13T19:20:44",
+  "superposition_raw_file": "raw/superposition.json"
+}

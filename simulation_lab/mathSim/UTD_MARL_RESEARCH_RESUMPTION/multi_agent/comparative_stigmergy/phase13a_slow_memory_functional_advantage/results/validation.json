@@ -1,0 +1,470 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "frozen_sources_unchanged",
+      "detail": [],
+      "pass": true
+    },
+    {
+      "check": "phase12a_evidence_manifest",
+      "detail": {
+        "bad": [],
+        "file_count": 434,
+        "passed": true
+      },
+      "pass": true
+    },
+    {
+      "check": "phase12b_evidence_manifest",
+      "detail": {
+        "bad": [],
+        "file_count": 27,
+        "passed": true
+      },
+      "pass": true
+    },
+    {
+      "check": "paired_initial_conditions",
+      "detail": [
+        {
+          "environment": "E1_uniform",
+          "identical_across_backends": true,
+          "seed": 13001,
+          "totals": [
+            119.99999999999997,
+            119.99999999999997,
+            119.99999999999997,
+            119.99999999999997,
+            119.99999999999997
+          ]
+        },
+        {
+          "environment": "E1_uniform",
+          "identical_across_backends": true,
+          "seed": 13002,
+          "totals": [
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0
+          ]
+        },
+        {
+          "environment": "E1_uniform",
+          "identical_across_backends": true,
+          "seed": 13003,
+          "totals": [
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0
+          ]
+        },
+        "...",
+        {
+          "environment": "E4_sparse",
+          "identical_across_backends": true,
+          "seed": 13011,
+          "totals": [
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0
+          ]
+        },
+        {
+          "environment": "E4_sparse",
+          "identical_across_backends": true,
+          "seed": 13012,
+          "totals": [
+            120.0,
+            120.0,
+            120.0,
+            120.0,
+            120.0
+          ]
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "fixed_action_task_parity",
+      "detail": {
+        "backends_compared": [
+          "A1",
+          "A2",
+          "B",
+          "C",
+          "D"
+        ],
+        "max_resource_abs_diff": 0.0,
+        "max_reward_abs_diff": 0.0
+      },
+      "pass": true
+    },
+    {
+      "check": "observation_dimension_and_mask",
+      "detail": [
+        {
+          "backend": "A1",
+          "finite": true,
+          "mask": 1.0,
+          "obs_dim": 79
+        },
+        {
+          "backend": "A2",
+          "finite": true,
+          "mask": 1.0,
+          "obs_dim": 79
+        },
+        {
+          "backend": "B",
+          "finite": true,
+          "mask": 1.0,
+          "obs_dim": 79
+        },
+        {
+          "backend": "C",
+          "finite": true,
+          "mask": 1.0,
+          "obs_dim": 79
+        },
+        {
+          "backend": "D",
+          "finite": true,
+          "mask": 0.0,
+          "obs_dim": 79
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "policies_use_substrate_observations",
+      "detail": {
+        "backend_responsive": {
+          "A1": true,
+          "A2": true,
+          "B": true,
+          "C": true
+        },
+        "matrix": [
+          {
+            "action_differences": 231,
+            "backend": "A1",
+            "policy": "P1_substrate_selection"
+          },
+          {
+            "action_differences": 105,
+            "backend": "A1",
+            "policy": "P2_depletion_aware"
+          },
+          {
+            "action_differences": 85,
+            "backend": "A1",
+            "policy": "P3_explore_revisit"
+          },
+          {
+            "action_differences": 219,
+            "backend": "A1",
+            "policy": "P4_memory_revisitation"
+          },
+          {
+            "action_differences": 227,
+            "backend": "A2",
+            "policy": "P1_substrate_selection"
+          },
+          {
+            "action_differences": 101,
+            "backend": "A2",
+            "policy": "P2_depletion_aware"
+          },
+          {
+            "action_differences": 85,
+            "backend": "A2",
+            "policy": "P3_explore_revisit"
+          },
+          {
+            "action_differences": 219,
+            "backend": "A2",
+            "policy": "P4_memory_revisitation"
+          },
+          {
+            "action_differences": 231,
+            "backend": "B",
+            "policy": "P1_substrate_selection"
+          },
+          {
+            "action_differences": 105,
+            "backend": "B",
+            "policy": "P2_depletion_aware"
+          },
+          {
+            "action_differences": 85,
+            "backend": "B",
+            "policy": "P3_explore_revisit"
+          },
+          {
+            "action_differences": 219,
+            "backend": "B",
+            "policy": "P4_memory_revisitation"
+          },
+          {
+            "action_differences": 0,
+            "backend": "C",
+            "policy": "P1_substrate_selection"
+          },
+          {
+            "action_differences": 73,
+            "backend": "C",
+            "policy": "P2_depletion_aware"
+          },
+          {
+            "action_differences": 79,
+            "backend": "C",
+            "policy": "P3_explore_revisit"
+          },
+          {
+            "action_differences": 25,
+            "backend": "C",
+            "policy": "P4_memory_revisitation"
+          }
+        ],
+        "policy_responsive": {
+          "P1_substrate_selection": true,
+          "P2_depletion_aware": true,
+          "P3_explore_revisit": true,
+          "P4_memory_revisitation": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "check": "common_reward_identity",
+      "detail": [
+        {
+          "backend": "A1",
+          "reward_identity_violations": 0
+        },
+        {
+          "backend": "A2",
+          "reward_identity_violations": 0
+        },
+        {
+          "backend": "B",
+          "reward_identity_violations": 0
+        },
+        {
+          "backend": "C",
+          "reward_identity_violations": 0
+        },
+        {
+          "backend": "D",
+          "reward_identity_violations": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "check": "independent_substrate_state",
+      "detail": {
+        "a1_field_variance": 0.0068244952670025675,
+        "c_memory_variance": 4.7318643552254326e-07,
+        "shared_object": false
+      },
+      "pass": true
+    },
+    {
+      "check": "fast_utd_kernel_parity",
+      "detail": {
+        "fields": [
+          "activation",
+          "memory",
+          "fieldDepth",
+          "baseline",
+          "structuralResistance",
+          "transport",
+          "externalInput",
+          "structuralResistance",
+          "memoryTimerSeconds",
+          "stabilityTimerSeconds",
+          "burstEwma",
+          "activationExposure",
+          "flowExposure",
+          "extentE"
+        ],
+        "max_abs_diff": 0.0,
+        "mismatched_field_steps": 0,
+        "note": "FastUTDSubstrate calls the frozen integrate_step kernel; it only skips AccelGrid's per-step Python State mirror.",
+        "steps": 120
+      },
+      "pass": true
+    },
+    {
+      "check": "phase12a_test_suite",
+      "detail": {
+        "returncode": 0,
+        "stderr_tail": "",
+        "stdout_tail": "{\n  \"phase\": \"12A\",\n  \"mode\": \"full\",\n  \"parity_steps\": 300,\n  \"elapsed_seconds\": 248.137,\n  \"frozen_sources\": {\n    \"faithful_marl_env\": \"e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377\",\n    \"java_faithful_substrate\": \"52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5\",\n    \"phase8_stage3_env\": \"6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7\",\n    \"ma_env\": \"334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5\",\n    \"accelerated_substrate\": \"3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13\"\n  },\n  \"all_passed\": true\n}\n  [PASS] test_interfaces: 46/46\n  [PASS] test_numerical_dynamics: 15/15\n  [PASS] test_utd_parity: 3/3\n  [PASS] test_environment_equivalence: 3/3\n  [PASS] test_common_reward: 8/8\nwrote /home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comparative_stigmergy/results/cstig_test_results.json\n"
+      },
+      "pass": true
+    }
+  ],
+  "config": {
+    "ablation_conditions": [
+      "intact",
+      "zero",
+      "permute",
+      "uniform"
+    ],
+    "ablation_subset": {
+      "backends": [
+        "A1",
+        "A2",
+        "B",
+        "C"
+      ],
+      "environments": [
+        "E2_patchy",
+        "E3_dynamic"
+      ],
+      "policies": [
+        "P2_depletion_aware",
+        "P4_memory_revisitation"
+      ],
+      "regen": [
+        "R2_slow",
+        "R4_rapid"
+      ],
+      "seeds": [
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006
+      ]
+    },
+    "alpha": 0.05,
+    "backends": [
+      "A1",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "bootstrap_resamples": 20000,
+    "collision_rule": "simultaneous; any contested destination -> all proposers stay",
+    "common_reward": "survival 0.01 per agent-step + 1.0 * harvested yield; no substrate term",
+    "environments": [
+      "E1_uniform",
+      "E2_patchy",
+      "E3_dynamic",
+      "E4_sparse"
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "harvest_min_fraction": 0.05,
+    "harvest_yield": 0.1,
+    "horizon": 600,
+    "kill_tests": [
+      "C must beat D under the same policy and pairing (memory usefulness)",
+      "C must beat A1 under the same policy and pairing (durability over volatile pheromone)",
+      "C must beat the cheap explicit-memory baseline D+P4 (UTD-as-substrate necessity)"
+    ],
+    "meaningful_fraction": 0.2,
+    "movement_cost": 0.0,
+    "n_agents": 2,
+    "phase": "13A",
+    "policies": [
+      "P1_substrate_selection",
+      "P2_depletion_aware",
+      "P3_explore_revisit",
+      "P4_memory_revisitation"
+    ],
+    "policy_params": {
+      "P1_substrate_selection": {
+        "distance_weight": 0.15,
+        "trace_weight": 0.8
+      },
+      "P2_depletion_aware": {
+        "distance_weight": 0.2,
+        "trace_penalty": 1.2
+      },
+      "P3_explore_revisit": {
+        "age_weight": 0.3,
+        "distance_weight": 0.1,
+        "trace_penalty": 0.8
+      },
+      "P4_memory_revisitation": {
+        "distance_weight": 0.1,
+        "explore_trace_penalty": 0.8,
+        "trace_floor": 0.03,
+        "wait_steps": 60
+      }
+    },
+    "ppo_gate": {
+      "authorized": false,
+      "conditions": [
+        "at least one substrate-aware policy shows a measurable task effect",
+        "effect reproducible across independent seeds",
+        "plausible mechanism",
+        "not explained by reward leakage or observation asymmetry",
+        "meets practical significance rule",
+        "repaired PPO passes interface/checkpoint tests"
+      ]
+    },
+    "practical_effect_abs": 6.0,
+    "practical_effect_rel": 0.1,
+    "practical_significance_rule": "paired mean advantage must be >= max(6.0 resource units, 10% of D mean) and its 95% paired bootstrap CI must exclude zero",
+    "premature_revisit_thresholds": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "primary_outcome": "total_harvest",
+    "regen_rates_fraction_of_capacity_per_step": {
+      "R1_none": 0.0,
+      "R2_slow": 0.0005,
+      "R3_intermediate": 0.002,
+      "R4_rapid": 0.008
+    },
+    "seeds": [
+      13001,
+      13002,
+      13003,
+      13004,
+      13005,
+      13006,
+      13007,
+      13008,
+      13009,
+      13010,
+      13011,
+      13012
+    ],
+    "total_initial_resource": 120.0,
+    "trace_calibration": "pre-main pilot calibrate_observation.py; config/trace_calibration.json",
+    "trace_channel": {
+      "A1": "pheromone",
+      "A2": "pheromone",
+      "B": "T_plus",
+      "C": "memory",
+      "D": null
+    },
+    "trace_saturation": {
+      "A1": 0.7105975606665138,
+      "A2": 0.72410157187888,
+      "B": 0.7105975606665138,
+      "C": 0.013797798115746492,
+      "D": 1.0
+    },
+    "unit_of_analysis": "episode (one backend x environment x regeneration x policy x seed)"
+  },
+  "phase": "13A"
+}

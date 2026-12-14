@@ -1,0 +1,187 @@
+{
+  "ablation": "zero",
+  "backends": [
+    "A1",
+    "A2",
+    "B",
+    "C"
+  ],
+  "config": {
+    "ablation_conditions": [
+      "intact",
+      "zero",
+      "permute",
+      "uniform"
+    ],
+    "ablation_subset": {
+      "backends": [
+        "A1",
+        "A2",
+        "B",
+        "C"
+      ],
+      "environments": [
+        "E2_patchy",
+        "E3_dynamic"
+      ],
+      "policies": [
+        "P2_depletion_aware",
+        "P4_memory_revisitation"
+      ],
+      "regen": [
+        "R2_slow",
+        "R4_rapid"
+      ],
+      "seeds": [
+        13001,
+        13002,
+        13003,
+        13004,
+        13005,
+        13006
+      ]
+    },
+    "alpha": 0.05,
+    "backends": [
+      "A1",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "bootstrap_resamples": 20000,
+    "collision_rule": "simultaneous; any contested destination -> all proposers stay",
+    "common_reward": "survival 0.01 per agent-step + 1.0 * harvested yield; no substrate term",
+    "environments": [
+      "E1_uniform",
+      "E2_patchy",
+      "E3_dynamic",
+      "E4_sparse"
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "harvest_min_fraction": 0.05,
+    "harvest_yield": 0.1,
+    "horizon": 600,
+    "kill_tests": [
+      "C must beat D under the same policy and pairing (memory usefulness)",
+      "C must beat A1 under the same policy and pairing (durability over volatile pheromone)",
+      "C must beat the cheap explicit-memory baseline D+P4 (UTD-as-substrate necessity)"
+    ],
+    "meaningful_fraction": 0.2,
+    "movement_cost": 0.0,
+    "n_agents": 2,
+    "phase": "13A",
+    "policies": [
+      "P1_substrate_selection",
+      "P2_depletion_aware",
+      "P3_explore_revisit",
+      "P4_memory_revisitation"
+    ],
+    "policy_params": {
+      "P1_substrate_selection": {
+        "distance_weight": 0.15,
+        "trace_weight": 0.8
+      },
+      "P2_depletion_aware": {
+        "distance_weight": 0.2,
+        "trace_penalty": 1.2
+      },
+      "P3_explore_revisit": {
+        "age_weight": 0.3,
+        "distance_weight": 0.1,
+        "trace_penalty": 0.8
+      },
+      "P4_memory_revisitation": {
+        "distance_weight": 0.1,
+        "explore_trace_penalty": 0.8,
+        "trace_floor": 0.03,
+        "wait_steps": 60
+      }
+    },
+    "ppo_gate": {
+      "authorized": false,
+      "conditions": [
+        "at least one substrate-aware policy shows a measurable task effect",
+        "effect reproducible across independent seeds",
+        "plausible mechanism",
+        "not explained by reward leakage or observation asymmetry",
+        "meets practical significance rule",
+        "repaired PPO passes interface/checkpoint tests"
+      ]
+    },
+    "practical_effect_abs": 6.0,
+    "practical_effect_rel": 0.1,
+    "practical_significance_rule": "paired mean advantage must be >= max(6.0 resource units, 10% of D mean) and its 95% paired bootstrap CI must exclude zero",
+    "premature_revisit_thresholds": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "primary_outcome": "total_harvest",
+    "regen_rates_fraction_of_capacity_per_step": {
+      "R1_none": 0.0,
+      "R2_slow": 0.0005,
+      "R3_intermediate": 0.002,
+      "R4_rapid": 0.008
+    },
+    "seeds": [
+      13001,
+      13002,
+      13003,
+      13004,
+      13005,
+      13006,
+      13007,
+      13008,
+      13009,
+      13010,
+      13011,
+      13012
+    ],
+    "total_initial_resource": 120.0,
+    "trace_calibration": "pre-main pilot calibrate_observation.py; config/trace_calibration.json",
+    "trace_channel": {
+      "A1": "pheromone",
+      "A2": "pheromone",
+      "B": "T_plus",
+      "C": "memory",
+      "D": null
+    },
+    "trace_saturation": {
+      "A1": 0.7105975606665138,
+      "A2": 0.72410157187888,
+      "B": 0.7105975606665138,
+      "C": 0.013797798115746492,
+      "D": 1.0
+    },
+    "unit_of_analysis": "episode (one backend x environment x regeneration x policy x seed)"
+  },
+  "elapsed_seconds": 159.14,
+  "environments": [
+    "E2_patchy",
+    "E3_dynamic"
+  ],
+  "episode_count": 192,
+  "episodes_file": "results/episodes_ablation_zero.jsonl",
+  "policies": [
+    "P2_depletion_aware",
+    "P4_memory_revisitation"
+  ],
+  "regens": [
+    "R2_slow",
+    "R4_rapid"
+  ],
+  "seeds": [
+    13001,
+    13002,
+    13003,
+    13004,
+    13005,
+    13006
+  ],
+  "tag": "ablation_zero",
+  "trajectories_file": null
+}

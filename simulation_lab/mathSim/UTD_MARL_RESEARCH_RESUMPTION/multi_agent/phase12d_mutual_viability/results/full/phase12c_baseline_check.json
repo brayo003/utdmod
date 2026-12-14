@@ -1,0 +1,229 @@
+{
+ "n_files": 106,
+ "claims": [
+  {
+   "name": "single_builder_receiver_vs_deposit_suppression",
+   "got": 48.78507611967392,
+   "target": 48.8,
+   "abs_err": 0.014923880326080052,
+   "pass": true,
+   "detail": {
+    "full": "center_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.json",
+    "suppressed": "center_patch_R100_sequential_recovery_d200_s0_sup0_st16-8_16-24.json",
+    "recovery_full": 48.78507611967392,
+    "recovery_sup": 0.0
+   }
+  },
+  {
+   "name": "single_builder_receiver_vs_local",
+   "got": -30.610293858791977,
+   "target": -30.6,
+   "abs_err": 0.010293858791975197,
+   "pass": true,
+   "detail": {
+    "interaction": [
+     27.995531181366324,
+     56.78505493266826
+    ],
+    "local": [
+     87.39534879146024,
+     87.39534879146024
+    ]
+   }
+  },
+  {
+   "name": "both_deposit_receiver_vs_local",
+   "got": 11.432972830132883,
+   "target": 11.4,
+   "abs_err": 0.032972830132882436,
+   "pass": true,
+   "detail": {
+    "nets": [
+     -59.39985966018779,
+     11.432972830132883
+    ],
+    "sender_index": 0,
+    "both": "center_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.json",
+    "local": "center_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.json"
+   }
+  },
+  {
+   "name": "both_deposit_sender_vs_local",
+   "got": -59.39985966018779,
+   "target": -59.4,
+   "abs_err": 0.0001403398122050703,
+   "pass": true,
+   "detail": {
+    "nets": [
+     -59.39985966018779,
+     11.432972830132883
+    ]
+   }
+  },
+  {
+   "name": "adjacent_recovery_agent0",
+   "got": 12.41180388626256,
+   "target": 12.4,
+   "abs_err": 0.011803886262558905,
+   "pass": true,
+   "detail": {
+    "recovery": [
+     12.41180388626256,
+     12.41180388626256
+    ],
+    "nets": [
+     -46.98808833045409,
+     -46.98362291555971
+    ]
+   }
+  },
+  {
+   "name": "adjacent_recovery_agent1",
+   "got": 12.41180388626256,
+   "target": 12.4,
+   "abs_err": 0.011803886262558905,
+   "pass": true,
+   "detail": {
+    "recovery": [
+     12.41180388626256,
+     12.41180388626256
+    ]
+   }
+  },
+  {
+   "name": "adjacent_net_agent_mean",
+   "got": -46.9858556230069,
+   "target": -47.0,
+   "abs_err": 0.01414437699310156,
+   "pass": true,
+   "detail": {
+    "nets": [
+     -46.98808833045409,
+     -46.98362291555971
+    ]
+   }
+  },
+  {
+   "name": "single_builder_d200_M_center_max",
+   "got": 0.40156367294552175,
+   "target": 0.4,
+   "abs_err": 0.0015636729455217324,
+   "pass": true,
+   "detail": {
+    "M_center_max": 0.40156367294552175,
+    "M_center_final": 0.257760906853627
+   }
+  },
+  {
+   "name": "diagnostic_shared_consecutive",
+   "got": 652,
+   "target": 652,
+   "abs_err": 0,
+   "pass": true,
+   "detail": {
+    "file": "center_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.json"
+   }
+  },
+  {
+   "name": "diagnostic_shared_M",
+   "got": 1.440964280490942,
+   "target": 1.44,
+   "abs_err": 0.0009642804909419933,
+   "pass": true,
+   "detail": {
+    "M": 1.440964280490942
+   }
+  },
+  {
+   "name": "gate_latency_band_77_85",
+   "got": [
+    83,
+    83,
+    6
+   ],
+   "target": [
+    77,
+    85
+   ],
+   "pass": true,
+   "detail": {
+    "values": [
+     83
+    ]
+   }
+  },
+  {
+   "name": "natural_policies_no_mutual_gain",
+   "got": 0,
+   "target": 0,
+   "pass": true,
+   "detail": {
+    "natural_episodes_with_local_pair": 32,
+    "both_beat_local_without_shared_recovery": 3,
+    "local_only": [
+     {
+      "file": "scarce_patch_R5_resource_forager_dna_s0_supnone_st10-16_22-16.json",
+      "nets": [
+       2.934685004669163,
+       8.93149976188512
+      ],
+      "recovery": [
+       0.0,
+       0.0
+      ],
+      "n_joint_cells": 2,
+      "max_M_at_shared_visit_end": 0.4764004100676241
+     },
+     {
+      "file": "center_patch_R1_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "nets": [
+       15.70028209441201,
+       15.900342337081547
+      ],
+      "recovery": [
+       0.0,
+       0.0
+      ],
+      "n_joint_cells": 5,
+      "max_M_at_shared_visit_end": 0.0
+     },
+     {
+      "file": "scarce_patch_R100_trace_follow_rest_dna_s0_supnone_st10-16_22-16.json",
+      "nets": [
+       27.8526278202434,
+       27.852627821543244
+      ],
+      "recovery": [
+       49.40148623201447,
+       49.40148623331426
+      ],
+      "n_joint_cells": 0,
+      "max_M_at_shared_visit_end": null
+     }
+    ]
+   }
+  },
+  {
+   "name": "scarcity_no_mutual_natural_gain",
+   "got": 0,
+   "target": 0,
+   "pass": true,
+   "detail": {
+    "definition": "scarce_patch or initial resource <= 5, and the shared-recovery test above"
+   }
+  },
+  {
+   "name": "same_cell_steps_zero",
+   "got": 0,
+   "target": 0,
+   "pass": true,
+   "detail": {
+    "episodes": 106
+   }
+  }
+ ],
+ "all_pass": true,
+ "notes": [
+  "3 natural episodes beat the matched local-split totals on both agents. That count is not the viability claim. Viable sharing requires both agents to beat local harvest, both to be paid recovery, a joint cell, and shared-visit memory above 1/3. The local-only episodes are: scarce_patch_R5_resource_forager_dna_s0_supnone_st10-16_22-16.json (nets [2.93, 8.93], recovery [0.0, 0.0], joint cells 2, shared-visit M 0.4764004100676241); center_patch_R1_resource_forager_dna_s0_supnone_st8-16_24-16.json (nets [15.7, 15.9], recovery [0.0, 0.0], joint cells 5, shared-visit M 0.0); scarce_patch_R100_trace_follow_rest_dna_s0_supnone_st10-16_22-16.json (nets [27.85, 27.85], recovery [49.4, 49.4], joint cells 0, shared-visit M None)."
+ ]
+}

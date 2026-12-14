@@ -1,0 +1,46 @@
+{
+  "phase": "13A",
+  "fixed_before_analysis": true,
+  "primary_outcome": "total_harvest",
+  "practical_rule": "paired mean advantage >= max(6.0 resource units, 10% of D mean) and 95% paired bootstrap CI excludes zero",
+  "primary_kill_tests": {
+    "kill_1": "C vs D under P2_depletion_aware, paired by seed, mean over all E/R strata",
+    "kill_2": "C vs A1 under P2_depletion_aware, paired by seed, mean over all E/R strata",
+    "kill_3": "C vs D under P4_memory_revisitation (D+P4 is the cheap per-cell timestamp baseline)"
+  },
+  "A": {
+    "requires": [
+      "all three primary kill tests meet the practical rule with CI > 0",
+      "the paired mean direction is positive in at least 3 of 4 environments for each kill test",
+      "the paired mean direction is positive in at least 3 of 4 regeneration regimes for each kill test",
+      "ablation/attribution supports a trace-dependent mechanism"
+    ]
+  },
+  "B": {
+    "requires": [
+      "A is not met",
+      "at least one pre-specified environment, regeneration regime, or behavioural policy shows a practical, seed-reproducible C advantage over D under P4",
+      "the intact-vs-zero C ablation supports a trace-dependent mechanism"
+    ]
+  },
+  "C": {
+    "requires": [
+      "A and B are not met",
+      "substrate-dependent outcomes exist but no primary comparison meets the practical rule"
+    ]
+  },
+  "D": {
+    "requires": [
+      "no meaningful paired differences beyond sampling noise"
+    ]
+  },
+  "E": {
+    "requires": [
+      "insufficient power, implementation limitation, or unresolved confound"
+    ]
+  },
+  "ppo": {
+    "authorized": false,
+    "note": "Phase 13A never runs PPO. A positive gate requires a separate specification."
+  }
+}

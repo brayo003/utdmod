@@ -1,0 +1,275 @@
+{
+  "artifact": "PHASE5_ROBUSTNESS",
+  "spec": "check.txt PHASE 5",
+  "exploratory": true,
+  "source_integrity": {
+    "all_ok": true,
+    "checks": {
+      "multi_agent/ma_env.py": {
+        "ok": true,
+        "expected": "334dfd09f45f0526",
+        "got": "334dfd09f45f0526"
+      },
+      "scripts/faithful_marl_env.py": {
+        "ok": true,
+        "expected": "e06d3878b7e03d0b",
+        "got": "e06d3878b7e03d0b"
+      },
+      "scripts/phase8_stage3_env.py": {
+        "ok": true,
+        "expected": "6bb4f5f1a2dcb733",
+        "got": "6bb4f5f1a2dcb733"
+      },
+      "scripts/java_faithful_substrate.py": {
+        "ok": true,
+        "expected": "52bacdac6565ed5c",
+        "got": "52bacdac6565ed5c"
+      },
+      "multi_agent/b5_1_direct_m/b51_common.py": {
+        "ok": true,
+        "expected": "129f9bcf79f75838",
+        "got": "129f9bcf79f75838"
+      },
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": {
+        "ok": true,
+        "expected": "14dbdfdf037230e6",
+        "got": "14dbdfdf037230e6"
+      },
+      "multi_agent/ma_sender.py": {
+        "ok": true,
+        "expected": "cc5971c6ce03d16f",
+        "got": "cc5971c6ce03d16f"
+      },
+      "multi_agent/b6_trace_transfer_v1/b6_common.py": {
+        "ok": true,
+        "expected": "8791e7788e4c914b",
+        "got": "8791e7788e4c914b"
+      },
+      "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py": {
+        "ok": true,
+        "expected": "fcca9df4c63ed62d",
+        "got": "fcca9df4c63ed62d"
+      },
+      "accelerated_backend/accelerated_substrate.py": {
+        "ok": true,
+        "expected": "3a6033ecc2ab4813",
+        "got": "3a6033ecc2ab4813"
+      }
+    }
+  },
+  "note": "EXPLORATORY.  No production parameter or frozen file was changed; only initial conditions (uniform resource / memory seeds), geometry (sender start) and the documented fixed action sequences were varied.",
+  "probes": {
+    "A": {
+      "probe": "A_resource_availability",
+      "exploratory": true,
+      "levels": [
+        100.0,
+        1.0,
+        0.0
+      ],
+      "configs": [
+        "C1",
+        "C6"
+      ],
+      "hypothesis": "YD becomes active (and reduces self-conditioning) only where the per-step yield < harvest_yield (a depleted cell).",
+      "rows": [
+        {
+          "init_resource": 100.0,
+          "ceiling_local_total": 79.99999999999973,
+          "baseline_self_total": 116.8680781376364,
+          "yd_self_total": 116.8680781376364,
+          "baseline_advantage": 36.86807813763667,
+          "yd_advantage": 36.86807813763667,
+          "baseline_recovery": 66.86807813763596,
+          "yd_recovery": 66.86807813763596,
+          "baseline_mean_yield": 0.10000000000000088,
+          "yd_mean_yield": 0.10000000000000088,
+          "yd_reduces_advantage": false,
+          "yd_recovery_reduction": 0.0
+        },
+        {
+          "init_resource": 1.0,
+          "ceiling_local_total": 22.680561594268212,
+          "baseline_self_total": 81.27279718344994,
+          "yd_self_total": 33.087984394448796,
+          "baseline_advantage": 58.592235589181726,
+          "yd_advantage": 10.407422800180584,
+          "baseline_recovery": 66.86807813763596,
+          "yd_recovery": 17.970857031195262,
+          "baseline_mean_yield": 0.028809438091627934,
+          "yd_mean_yield": 0.030234254726507072,
+          "yd_reduces_advantage": true,
+          "yd_recovery_reduction": 48.897221106440696
+        },
+        {
+          "init_resource": 0.0,
+          "ceiling_local_total": 21.680561594268216,
+          "baseline_self_total": 80.27279718344994,
+          "yd_self_total": 22.191709297056722,
+          "baseline_advantage": 58.592235589181726,
+          "yd_advantage": 0.5111477027885059,
+          "baseline_recovery": 66.86807813763596,
+          "yd_recovery": 8.983988360891079,
+          "baseline_mean_yield": 0.026809438091627943,
+          "yd_mean_yield": 0.02641544187233128,
+          "yd_reduces_advantage": true,
+          "yd_recovery_reduction": 57.88408977674489
+        }
+      ]
+    },
+    "B": {
+      "probe": "B_action_sequence",
+      "exploratory": true,
+      "condition": "BASELINE",
+      "configs": [
+        "C1",
+        "C6"
+      ],
+      "t_switch_sweep": [
+        300,
+        700
+      ],
+      "rows_t_switch": [
+        {
+          "t_switch": 300,
+          "self_total": 99.40164368292393,
+          "recovery": 69.40164368292378,
+          "advantage": 19.401643682924202
+        },
+        {
+          "t_switch": 700,
+          "self_total": 78.20185197158455,
+          "recovery": 8.201851971584258,
+          "advantage": -1.7981480284151843
+        }
+      ],
+      "rows_sequences": [
+        {
+          "sequence": "REST_ALL",
+          "self_total": 0.0,
+          "recovery": 0.0,
+          "advantage": -79.99999999999973
+        },
+        {
+          "sequence": "ALTERNATE",
+          "self_total": 40.0000000000003,
+          "recovery": 0.0,
+          "advantage": -39.99999999999943
+        },
+        {
+          "sequence": "REST_AFTER_500",
+          "self_total": 116.86807813762032,
+          "recovery": 66.86807813761988,
+          "advantage": 36.868078137620586
+        }
+      ],
+      "ceiling": 79.99999999999973
+    },
+    "C": {
+      "probe": "C_initial_memory",
+      "exploratory": true,
+      "levels": [
+        0.0,
+        1.0
+      ],
+      "configs": [
+        "C1"
+      ],
+      "rows": [
+        {
+          "init_memory": 0.0,
+          "baseline_absent_recovery": 66.86807813761988,
+          "se_absent_recovery": 0.0,
+          "environmental_recovery_under_SE": 0.0,
+          "self_generated_recovery": 66.86807813761988,
+          "baseline_present_total": 116.87090322997196,
+          "baseline_absent_total": 116.86807813762032,
+          "baseline_delta_sender": 0.002825092351642411
+        },
+        {
+          "init_memory": 1.0,
+          "baseline_absent_recovery": 66.86807813761988,
+          "se_absent_recovery": 51.404545307632404,
+          "environmental_recovery_under_SE": 51.404545307632404,
+          "self_generated_recovery": 15.463532829987471,
+          "baseline_present_total": 116.87090322997196,
+          "baseline_absent_total": 116.86807813762032,
+          "baseline_delta_sender": 0.002825092351642411
+        }
+      ]
+    },
+    "D": {
+      "probe": "D_geometry_distance",
+      "exploratory": true,
+      "distances": [
+        4,
+        12
+      ],
+      "configs": [
+        "C1",
+        "C6"
+      ],
+      "condition": "BASELINE",
+      "rows": [
+        {
+          "sender_distance": 4,
+          "mean_actual_distance": 4.0,
+          "present_total": 116.8709034497081,
+          "absent_total": 116.8680781376364,
+          "delta_sender": 0.002825312071692565
+        },
+        {
+          "sender_distance": 12,
+          "mean_actual_distance": 12.0,
+          "present_total": 116.87090393189698,
+          "absent_total": 116.8680781376364,
+          "delta_sender": 0.0028257942605733888
+        }
+      ]
+    },
+    "E": {
+      "probe": "E_departure_arrival",
+      "exploratory": true,
+      "t_dwell": 400,
+      "delays": [
+        0,
+        100
+      ],
+      "configs": [
+        "C1"
+      ],
+      "rows": [
+        {
+          "arrival_delay": 0,
+          "A_present_total": 75.50029672807236,
+          "A_present_recovery": 75.50029672807236,
+          "B_suppressed_total": 0.0,
+          "B_suppressed_recovery": 0.0,
+          "se_present_recovery": 75.50029672807236,
+          "delta_sender": 75.50029672807236
+        },
+        {
+          "arrival_delay": 100,
+          "A_present_total": 75.50029672807236,
+          "A_present_recovery": 75.50029672807236,
+          "B_suppressed_total": 0.0,
+          "B_suppressed_recovery": 0.0,
+          "se_present_recovery": 75.50029672807236,
+          "delta_sender": 75.50029672807236
+        }
+      ]
+    }
+  },
+  "exploratory_answers": {
+    "A_yd_reduces_advantage_below_levels": [
+      1.0,
+      0.0
+    ],
+    "A_yd_reduces_advantage_at_some_level": true,
+    "A_max_recovery_reduction": 57.88408977674489,
+    "B_advantage_varies_with_t_switch": true,
+    "C_environmental_recovery_present_under_SE": true,
+    "D_delta_sender_max": 0.0028257942605733888,
+    "E_delta_sender_max": 75.50029672807236
+  }
+}

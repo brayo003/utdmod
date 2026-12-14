@@ -1,0 +1,124 @@
+{
+  "classification_table": [
+    {
+      "classification": "not demonstrated",
+      "finding": "Global practical advantage"
+    },
+    {
+      "classification": "failed",
+      "finding": "Primary kill tests"
+    },
+    {
+      "classification": "demonstrated, subject to statistical uncertainty",
+      "finding": "E4 conditional advantage"
+    },
+    {
+      "classification": "demonstrated, subject to statistical uncertainty",
+      "finding": "R3 conditional advantage"
+    },
+    {
+      "classification": "supplementary evidence",
+      "finding": "E4 trace dependence"
+    },
+    {
+      "classification": "not demonstrated",
+      "finding": "Global superiority over A1/B"
+    },
+    {
+      "classification": "B \u2014 CONDITIONAL FUNCTIONAL ADVANTAGE",
+      "finding": "Overall classification"
+    }
+  ],
+  "code": "B",
+  "conditional_advantages": [
+    {
+      "aggregation": "paired by seed under P4; each seed's difference is averaged over the four regeneration regimes (48 paired episodes per backend; 12 independent seed units)",
+      "ci95_high": 15.3250000000002,
+      "ci95_low": 13.889583333333528,
+      "label": "C vs D, P4, E4_sparse",
+      "n_seeds": 12,
+      "paired_mean_diff": 14.593750000000199,
+      "practical_threshold": 6.0,
+      "practically_meaningful": true
+    },
+    {
+      "aggregation": "paired by seed under P4; each seed's difference is averaged over the four environments (48 paired episodes per backend; 12 independent seed units)",
+      "ci95_high": 10.803083756113656,
+      "ci95_low": 6.09595684905725,
+      "label": "C vs D, P4, R3_intermediate",
+      "n_seeds": 12,
+      "paired_mean_diff": 8.411684982130899,
+      "practical_threshold": 6.0,
+      "practically_meaningful": true
+    }
+  ],
+  "environment_majority": {
+    "kill1": [
+      3,
+      4
+    ],
+    "kill2": [
+      0,
+      4
+    ],
+    "kill3": [
+      2,
+      4
+    ]
+  },
+  "global_practical_advantage_demonstrated": false,
+  "global_superiority_over_A1_B_demonstrated": false,
+  "kill_tests": {
+    "kill_1_C_vs_D_P2": {
+      "ci95_high": 0.13265700969323943,
+      "ci95_low": -0.15587050195791158,
+      "paired_mean_diff": -0.002689921069662482,
+      "practical_threshold": 6.0,
+      "practically_meaningful": false
+    },
+    "kill_2_C_vs_A1_P2": {
+      "ci95_high": -10.26870115888523,
+      "ci95_low": -12.976906525497906,
+      "paired_mean_diff": -11.675477343396087,
+      "practical_threshold": 6.0,
+      "practically_meaningful": false
+    },
+    "kill_3_C_vs_timestamp_baseline_D_P4": {
+      "ci95_high": 3.498450256096078,
+      "ci95_low": 1.6981734723135262,
+      "paired_mean_diff": 2.641531507150232,
+      "practical_threshold": 6.0,
+      "practically_meaningful": false
+    }
+  },
+  "label": "CONDITIONAL FUNCTIONAL ADVANTAGE",
+  "mechanism": {
+    "confirmatory_ablation_preregistered": true,
+    "confirmatory_c_intact_minus_zero_mean": -4.780981387296004,
+    "confirmatory_supports_global_trace_dependence": false,
+    "supplementary_e4_ablation_non_preregistered": true,
+    "supplementary_e4_episodes": 96,
+    "supplementary_e4_supports_trace_dependence": true,
+    "wording": "The supplementary E4 ablation demonstrates that C's conditional performance is substantially trace-dependent. It provides mechanistic support for the E4 result, although the supplementary ablation was not part of the original confirmatory ablation subset. Because it compares C only against altered versions of C, it does not independently quantify D+P4's trace dependence and does not by itself prove that the entire C-vs-D+P4 gap is caused by the trace."
+  },
+  "mechanism_supported_by_ablation": false,
+  "mechanism_supported_by_supplementary_e4_ablation": true,
+  "ppo_authorized": false,
+  "ppo_gate_note": "PPO is not authorized in Phase 13A regardless of A-E; a positive gate would require a separate PPO experiment specification.",
+  "primary_kill_tests_failed": true,
+  "reason": "The global A test is not met: the three primary kill tests fail their pre-registered practical thresholds. At least one pre-specified environment or regeneration regime nevertheless shows a practical, seed-reproducible C advantage over D+P4 (the timestamp baseline), and mechanistic evidence is consistent with that condition. The confirmatory global intact-vs-zero ablation does not support a global trace effect; the E4-specific supplementary ablation does support a trace-dependent mechanism for that condition, but it is non-pre-registered and alters C only. This is a conditional advantage, not general superiority.",
+  "regen_majority": {
+    "kill1": [
+      2,
+      4
+    ],
+    "kill2": [
+      1,
+      4
+    ],
+    "kill3": [
+      3,
+      4
+    ]
+  }
+}

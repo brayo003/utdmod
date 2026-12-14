@@ -1,0 +1,3315 @@
+{
+  "phase": "12C-stage2",
+  "environment": "p12_common.make_env BASELINE coupling=True",
+  "production_equations_modified": false,
+  "reward_modified": false,
+  "movement_rule_modified": false,
+  "ppo": false,
+  "forced_same_cell_start": false,
+  "validation": {
+    "records_checked": 60,
+    "reward_identity_ok": true,
+    "max_reward_residual": 0.0,
+    "contested_destination_ok": true,
+    "join_from_distinct_cell_blocked": true,
+    "constants": {
+      "harvest_full_yield": 0.1,
+      "recovery_coef": 0.3,
+      "gate_A": 0.01,
+      "gate_M": 0.1,
+      "break_even_M": 0.3333333333333333
+    },
+    "ok": true,
+    "action_codes_match": true
+  },
+  "source_files": [
+    {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/stage2_harness.py",
+      "sha256": "4ec6068d4c176faa99eb2ceb5419b5cc0f1fbbacceadb02a7bf86b54fbd7cbaa"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/run_stage2.py",
+      "sha256": "edfcc2f8ce18cdc41f322904f564bedcfd5091ce5f51fa36fd28542353a88006"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12_substrate_economics/p12_common.py",
+      "sha256": "f81b5cf6582abde2671281867e70bac4a0b1f44daefc27546f3ff141a2350b98"
+    },
+    {
+      "path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/self_conditioning_experiment/sce_env.py",
+      "sha256": "874cc5598a6a5dbd9b024ffd32aa14da02d02b316d4ae802de8dee98a9316eab"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "uniform_R100_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "uniform",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "14339e1ab0405a44a14593300d0f74c290861f6b45fe543f5e2b79a7b736e413",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_resource_forager_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "uniform",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_resource_forager_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_resource_forager_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "14339e1ab0405a44a14593300d0f74c290861f6b45fe543f5e2b79a7b736e413",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "uniform",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "0165684c52037e46e970f1814a527c9965abed1126683b8ba1e79f23f5e33d60",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "uniform",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "96a0c7d28d791c663ce6e7865edc4abaa995cbfbaccbeabb18d066a378b745c9",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "uniform",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "07dd2791724a4c86f9808d51aada815eb4924d087685e874b5415b68668afb80",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "ca15baed95dd8f3ec11f15bea22d7c19ce3cac8927e85e9178b12ef126433637",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "ca15baed95dd8f3ec11f15bea22d7c19ce3cac8927e85e9178b12ef126433637",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "6ad150bc502b92e382b94d2abaa38a56c071ec398fd36afcde234667f38ae716",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "1ca3e6cb6802adbd66927552cd3b7c27bb60a5e9bdf8f8f4b17d620fafbdcbdb",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "1167417dbc4f28e270bc4713d13067a04b27df951dc16881894123b0a2b75b36",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "P2_depletion_aware",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "ecc33aeca1030e076d0c569d4757f9af1e1ba93a46b009a98e2d246689ef6852",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "center_patch",
+      "controller": "P4_memory_revisitation",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "ecc33aeca1030e076d0c569d4757f9af1e1ba93a46b009a98e2d246689ef6852",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_resource_forager_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_resource_forager_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_resource_forager_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "61c55d7efb9d0274f0fd4c6f5b8042501dfef2bb80fb077cedf468cc21074fb7",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_resource_forager_dna_s1_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_resource_forager_dna_s1_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_resource_forager_dna_s1_supnone_st10-16_22-16.json",
+      "raw_sha256": "61c55d7efb9d0274f0fd4c6f5b8042501dfef2bb80fb077cedf468cc21074fb7",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_trace_follow_rest_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_trace_follow_rest_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_trace_follow_rest_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "932c38dca6820dfc58c62d60879df5f5ed05ed747a7366af05dc7ecd379d5a58",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_substrate_ascent_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_substrate_ascent_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_substrate_ascent_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "7fb01b6b038adccfb44a88f3d47428ba1339641497d2371b2fce41dbede6a613",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_harvest_in_place_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_harvest_in_place_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_harvest_in_place_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "8563b32c333e4c5d7458cff6f7fe57519d022d934384cda4876f2e9f39a6d406",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_P2_depletion_aware_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "P2_depletion_aware",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_P2_depletion_aware_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_P2_depletion_aware_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "ad48ed29db5bfd714b40adc466e7ba1ff35d8953af490d97d7950c685e7a2606",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_P4_memory_revisitation_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "P4_memory_revisitation",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_P4_memory_revisitation_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_P4_memory_revisitation_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "cd1ae3916e4f42ccc4ab0bf15a0ea9b40bc23311cca00fe14082eff8146c879b",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "two_patches",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "02c8a2360f1dd0722efc3483b86d0ad1f8c46a9d85d240f676838d1c1e53fe6c",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_resource_forager_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "two_patches",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_resource_forager_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_resource_forager_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "02c8a2360f1dd0722efc3483b86d0ad1f8c46a9d85d240f676838d1c1e53fe6c",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "two_patches",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "17ff359407dd2d188a1da1f4dd44aeaa4c6603320262e95b002a1ea187dfec0e",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "two_patches",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "93d9690c38492c902c07e9d290d1002cb8475c93369d9c554a816b11c5c16555",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "two_patches",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "93eb6a5bf7718476acbf1e23702342ec1dfa15e957af2e6069358f88412ab6eb",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "17f862524b44cb9e3ac7cfac58bda3390e15cc49b98cf45e56363f83e9e2d140",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_resource_forager_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_resource_forager_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_resource_forager_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "17f862524b44cb9e3ac7cfac58bda3390e15cc49b98cf45e56363f83e9e2d140",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "17f52f8f6046a80936ffe0ff22e39b4859d635ef0be501151d6c2ca43b8aaf1c",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "54b6881fd5c5e0180836b0adbbed854b032d475cdfc558c6949ed94173df5e5b",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "2ba90573387b7a26e8907d3cceb5926965c68bcac680ff3b106bfd245538c567",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "P2_depletion_aware",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "53cdbba73fa1e2f593e614dd58c8afa13a294ef5a32bb3b4d0a55301e72bd76e",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "P4_memory_revisitation",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "09a3fa18509614becfe0bbbd30a05caf859a9fd0c2dd1ba341551086cff0a9a7",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "fcb9c76bb6cb6bb4cd701479474ffa6ecb1ecc18a6aa55fd2b275636bac7ad57",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_resource_forager_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "fcb9c76bb6cb6bb4cd701479474ffa6ecb1ecc18a6aa55fd2b275636bac7ad57",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "trace_follow_rest",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_trace_follow_rest_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "4cd4c65637cb3b5b816cfc73ac8c053a558ca199fd5e3be818d32d0f0ee661bd",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "substrate_ascent",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_substrate_ascent_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "fa790cc2b2e6e37c61ff02bfa5a7d97ece217c458dfa8cf364280dac872c22e0",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "harvest_in_place",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_harvest_in_place_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "a58566551241ec4955d59a2c7ed9b6015e94f17f37293ea9d0733303b675de4d",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "P2_depletion_aware",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_P2_depletion_aware_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "203bd769b01f8a3bda0dc249be9429167e03ca9c6396d3d30e946ef9dfc61b1a",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5",
+        "E2"
+      ],
+      "geometry": "wide_patch",
+      "controller": "P4_memory_revisitation",
+      "kind": "published_rule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_P4_memory_revisitation_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "203bd769b01f8a3bda0dc249be9429167e03ca9c6396d3d30e946ef9dfc61b1a",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R5_resource_forager_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 5.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R5_resource_forager_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R5_resource_forager_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "5b6f63e2eb6aec4ac0ef24cadd1ec5d5d2a32d8c33a60d944472d0ba9186b0f3",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "diagnostic_seek_shared",
+      "kind": "diagnostic_policy",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "cf2457d79087d4a9bfb09cf17dd4e7119a5cde47ea80773ab53a71e4c4fb3c36",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "diagnostic_seek_shared",
+      "kind": "diagnostic_policy",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "2276d96231f6da183041500a0f6341bad5b30fe8b05633d2a0c17d26c32dd8b9",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "diagnostic_seek_shared",
+      "kind": "diagnostic_policy",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "d4422803f3643817f822348aea2b9b7fe75bb1a4b70f9d238aac37655b490875",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E3",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "diagnostic_seek_shared",
+      "kind": "diagnostic_policy",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_diagnostic_seek_shared_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "064e668aec26de08dea43abb90380f577ee20b578dfce0a3401da2637d2af46b",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d100_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 100,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d100_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d100_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "812b3c5baa18552d9b4e585b42a7f332f4408679800c52e4cc411ed36143bd1b",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d100_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 100,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d100_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d100_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "52ced7b0773193c526e747d95bb7bfb925baba82627e722b22cafd648f6929f5",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "75cd07319f0eb34c7eaf502f272378a113978bb52e38671f7ba43c373a13a7b2",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "b3e1350bf7f5cac4dad69deaedf312768c8783a8fe5c8422434f6cb02c468251",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d400_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d400_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d400_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "ccf1a7b1bbc338541af3d743ac882a98dfd1d5ff4ba8d866026efd53cd69f089",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d400_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d400_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d400_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "bfed6f96706c67c5e90731dc033772e60ed1118357046d618d74c6f1edcfd856",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_joint_d100_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 100,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_joint_d100_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_joint_d100_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "4c88490e626ea618bc71a89773506705c020f7842aa14291a404d98bec70078a",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_joint_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_joint_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_joint_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "f250c99eaeb5cc2492acd062988485a91886010cde3a38650ccd29008c632c72",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_joint_d400_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_joint_d400_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_joint_d400_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "fc685730732890660c555652d1a6f6662b172c712b4ddbd03841986734d42969",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_single_builder_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_single_builder_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_single_builder_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "af5a2a01ee284214f371936bf54566cf51a407d890148962809f0cea2997506f",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_single_builder_d400_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_single_builder_d400_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_single_builder_d400_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "c7b67af8ce6dd90d4a038bdc76a09bdc962c0aaa5026c3a14decdacb742175a0",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "b76580abf1f44ea13d7b041b79e62f4a9cd5388047bbb75c314ae35a266c2b30",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "c5f3d95b708250a98434e0e61cea19963ba4797905418d30fe46e8129a0ae7ee",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_sequential_recovery_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "5b6c99b6c37cd1a258b36ece59fc21c7438e0fe3ea1abd60b824c573d5b8e5cd",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "50e4edfa65b7d498513f372f91caec021128e1a79df4a4357805ac8abc17b6af",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s1_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s1_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s1_supnone_st16-8_16-24.json",
+      "raw_sha256": "75cd07319f0eb34c7eaf502f272378a113978bb52e38671f7ba43c373a13a7b2",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_single_builder_d400_s1_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "diagnostic_schedule",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_single_builder_d400_s1_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_single_builder_d400_s1_supnone_st16-8_16-24.json",
+      "raw_sha256": "c7b67af8ce6dd90d4a038bdc76a09bdc962c0aaa5026c3a14decdacb742175a0",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_supnone_st14-8_18-24",
+      "experiment_ids": [
+        "E3",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          14,
+          8
+        ],
+        [
+          18,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_supnone_st14-8_18-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_supnone_st14-8_18-24.json",
+      "raw_sha256": "c952fb29cbc756de211d57889c41c26612e780449dd10b62e79f46ecb31aea54",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_sequential_recovery_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_sequential_recovery_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_sequential_recovery_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "706ea5174ca6bacb64e97c4d00afebe405aec441da51ec3eb5c52a77c03d2488",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_sequential_both_deposit_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_sequential_both_deposit_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "6422ee0f0619b27dfbd43098153b0580cc35d0b4e97216ff4a591a34238ea5f3",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_adjacent_single_builder_d400_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_adjacent_single_builder_d400_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_adjacent_single_builder_d400_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "0eb7575e267c48ec8d5e27ae726af2c44f06c49c31587d5582befd0a010f129e",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_adjacent_joint_d200_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "diagnostic_schedule",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_adjacent_joint_d200_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_adjacent_joint_d200_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "247992c7a1397ac85c2d2187ef059f5b063414ab35539f7749161e10a536e518",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_resource_forager_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E1",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "resource_forager",
+      "kind": "natural",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_resource_forager_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_resource_forager_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "da3387fd4dbcb62b83afb0c6fc6bfaf43df8454a623ba10548d3a50f61037e6a",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_corridor_deadlock_dna_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E5"
+      ],
+      "geometry": "uniform",
+      "controller": "corridor_deadlock",
+      "kind": "movement_limitation",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_corridor_deadlock_dna_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_corridor_deadlock_dna_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "076bab5e85d2ab48d23ef28201d1a36245edaf8393c9318fcc50399294aa60af",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_local_split_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "uniform",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_local_split_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_local_split_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "07dd2791724a4c86f9808d51aada815eb4924d087685e874b5415b68668afb80",
+      "episode_sha256": null
+    },
+    {
+      "id": "uniform_R100_local_split_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "uniform",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/uniform_R100_local_split_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/uniform_R100_local_split_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "07dd2791724a4c86f9808d51aada815eb4924d087685e874b5415b68668afb80",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_local_split_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_local_split_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_local_split_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "a5ded217cd9917d5cad7042fdaec3d5659b46f5504ec0967978366d192f46c08",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_local_split_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_local_split_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_local_split_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "a5ded217cd9917d5cad7042fdaec3d5659b46f5504ec0967978366d192f46c08",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_local_split_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_local_split_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_local_split_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "d68b7a16445b4b714324139385dc2f68957fce0af583333adf3c7e67b23ed124",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_local_split_dna_s1_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_local_split_dna_s1_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_local_split_dna_s1_supnone_st10-16_22-16.json",
+      "raw_sha256": "d68b7a16445b4b714324139385dc2f68957fce0af583333adf3c7e67b23ed124",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_local_split_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "two_patches",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_local_split_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_local_split_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "71d5aeb9a887b2af1f0580952c7ceb299dbd4eead50603dfce67d35e18185124",
+      "episode_sha256": null
+    },
+    {
+      "id": "two_patches_R100_local_split_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "two_patches",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/two_patches_R100_local_split_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/two_patches_R100_local_split_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "71d5aeb9a887b2af1f0580952c7ceb299dbd4eead50603dfce67d35e18185124",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_local_monopoly_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "local_monopoly",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_local_monopoly_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_local_monopoly_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "0e79bae25a0283f8f1d059e4530cb7830ec9b0160564090415e64f0a9c0ecaa7",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_local_monopoly_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "local_monopoly",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_local_monopoly_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_local_monopoly_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "0e79bae25a0283f8f1d059e4530cb7830ec9b0160564090415e64f0a9c0ecaa7",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_local_split_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_local_split_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_local_split_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "79fd1956c07c2458c335920a9859c2f3a4e1d60b69e555717ec3f1da3545d504",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_local_split_dna_s1_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_local_split_dna_s1_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_local_split_dna_s1_supnone_st8-16_24-16.json",
+      "raw_sha256": "79fd1956c07c2458c335920a9859c2f3a4e1d60b69e555717ec3f1da3545d504",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R5_local_split_dna_s0_supnone_st10-16_22-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 5.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R5_local_split_dna_s0_supnone_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R5_local_split_dna_s0_supnone_st10-16_22-16.json",
+      "raw_sha256": "6d8fea6e91807f6bdce044d5f27576835da7d5d14a6e9306d3b7a20b0f769b9c",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_local_split_dna_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "fe2b02a484b6b1f504fae7c291debdeb94bbbd9c80afcf9f732ee187abee25cb",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_local_split_dna_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "fc379270cc2c414d8d1b778cbca855a72fbb86097d50f7d25d74ae9121e1bdfa",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_local_split_dna_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_local_split_dna_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "075b420d1a5f6fcd9566f19010a96626755a9b3ae1d77c5297dd332ad517f205",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_local_split_dna_s1_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 1,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_local_split_dna_s1_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_local_split_dna_s1_supnone_st16-8_16-24.json",
+      "raw_sha256": "fe2b02a484b6b1f504fae7c291debdeb94bbbd9c80afcf9f732ee187abee25cb",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_local_split_dna_s0_supnone_st14-8_18-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          14,
+          8
+        ],
+        [
+          18,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_local_split_dna_s0_supnone_st14-8_18-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_local_split_dna_s0_supnone_st14-8_18-24.json",
+      "raw_sha256": "d9f56be491f998aaad7e6f654ed33e8cfa99d07ba24ddee641b056cd7396ab0f",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_local_split_dna_s0_supnone_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_local_split_dna_s0_supnone_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_local_split_dna_s0_supnone_st16-8_16-24.json",
+      "raw_sha256": "372d5e406433bf2d5fe03abfec9a3ce0195eabddab5507daf1f1f72f39a54ef2",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_local_split_dna_s0_supnone_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "local_split",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_local_split_dna_s0_supnone_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_local_split_dna_s0_supnone_st8-16_24-16.json",
+      "raw_sha256": "acb1f9099bf7eef4e4f54c1631c6b03a91dcb647e5baac15e76b3055d2ecdee6",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "resource_forager",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16.json",
+      "raw_sha256": "5e7d2681181c449e1d30c292b7e7a9cbe443791c400d8e99491fc7c24a2bc969",
+      "episode_sha256": null
+    },
+    {
+      "id": "scarce_patch_R100_resource_forager_dna_s0_sup0_st10-16_22-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "scarce_patch",
+      "controller": "resource_forager",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          10,
+          16
+        ],
+        [
+          22,
+          16
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/scarce_patch_R100_resource_forager_dna_s0_sup0_st10-16_22-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/scarce_patch_R100_resource_forager_dna_s0_sup0_st10-16_22-16.json",
+      "raw_sha256": "4691748ed86fd191f0b907c5bd60f27313c7fba628db822beabcc91b644bd22a",
+      "episode_sha256": null
+    },
+    {
+      "id": "bottleneck_R100_resource_forager_dna_s0_sup0_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "bottleneck",
+      "controller": "resource_forager",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/bottleneck_R100_resource_forager_dna_s0_sup0_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/bottleneck_R100_resource_forager_dna_s0_sup0_st8-16_24-16.json",
+      "raw_sha256": "3388c441b9bcb96bb1c58b03b2aa84b25e958d47e8cfa81d9fccae1ecb70610a",
+      "episode_sha256": null
+    },
+    {
+      "id": "wide_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "wide_patch",
+      "controller": "resource_forager",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": null,
+      "starts": [
+        [
+          8,
+          16
+        ],
+        [
+          24,
+          16
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/wide_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/wide_patch_R100_resource_forager_dna_s0_sup0_st8-16_24-16.json",
+      "raw_sha256": "a0796aaa1fcae3ec5d3a3fe5bacb178e553d3f0c2d8adff00698afcccc402881",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "d77d304b8ea039eeae031c0092d421c16e8669b2257eccbaaf81ad916b3f31dc",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_sup01_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0,
+        1
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_sup01_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_sup01_st16-8_16-24.json",
+      "raw_sha256": "d77d304b8ea039eeae031c0092d421c16e8669b2257eccbaaf81ad916b3f31dc",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "62dd003b9f160cf6db3b440368417bcbaa828651d5cb6e897b3c30542f42413f",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d200_s0_sup01_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0,
+        1
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d200_s0_sup01_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d200_s0_sup01_st16-8_16-24.json",
+      "raw_sha256": "583b136147430ee09c7339f4bf2769fe5c17ce70247e368decf1270bd7fd2211",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d400_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d400_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d400_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "a84f94fee59f9b03dc714e8bc330a6636bb608eba5a0655ce0c95f369ce73715",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_both_deposit_d400_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_both_deposit_d400_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_both_deposit_d400_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "693a1c6f0054dc985d519ec7fbf62a189abd8d5174c14ffbecdc5b9682b0b958",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_joint_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_joint_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_joint_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "310373dfb0d66fb7503cda1b09ee4d11f0aef0a09cb856fdb12287b60c825a95",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_joint_d400_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_joint_d400_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_joint_d400_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "c60bb9da2156617727aea678c2c7a5a78173a07a648c26662ecb18fe77159add",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_adjacent_single_builder_d400_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_adjacent_single_builder_d400_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_adjacent_single_builder_d400_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "1bca6244a495ba492669c2fd932e29d850ea757fde925beaf2adc49d90d19c5b",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_sup0_st14-8_18-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          14,
+          8
+        ],
+        [
+          18,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_sup0_st14-8_18-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_sup0_st14-8_18-24.json",
+      "raw_sha256": "a8e4be59e24dfe50c18c570759f4beb2552b68d32353fc4e97f1e8a46a5a8350",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R100_sequential_recovery_d200_s0_sup01_st14-8_18-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 100.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          14,
+          8
+        ],
+        [
+          18,
+          24
+        ]
+      ],
+      "suppress": [
+        0,
+        1
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R100_sequential_recovery_d200_s0_sup01_st14-8_18-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R100_sequential_recovery_d200_s0_sup01_st14-8_18-24.json",
+      "raw_sha256": "a8e4be59e24dfe50c18c570759f4beb2552b68d32353fc4e97f1e8a46a5a8350",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_sequential_recovery_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_recovery",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_sequential_recovery_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_sequential_recovery_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "695a5c16883a890076ab2960fab4408a4ce3f845c23099c815ab088e26a686f9",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_sequential_both_deposit_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "sequential_both_deposit",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_sequential_both_deposit_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_sequential_both_deposit_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "74a11bfbf40e4e4999177243d41dfb6a854bee3ced5bdf0a2d8e48a1607c35f3",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_adjacent_single_builder_d400_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_single_builder",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 400,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_adjacent_single_builder_d400_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_adjacent_single_builder_d400_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "c7a1a00a9e8455f538316e622af5350732ee73d2c08fee7b444b4e84102b019f",
+      "episode_sha256": null
+    },
+    {
+      "id": "center_patch_R1_adjacent_joint_d200_s0_sup0_st16-8_16-24",
+      "experiment_ids": [
+        "E4",
+        "E5"
+      ],
+      "geometry": "center_patch",
+      "controller": "adjacent_joint",
+      "kind": "control",
+      "seed": 0,
+      "initial_resource": 1.0,
+      "dwell_param": 200,
+      "starts": [
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          24
+        ]
+      ],
+      "suppress": [
+        0
+      ],
+      "steps": 800,
+      "incomplete": false,
+      "raw_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/raw/center_patch_R1_adjacent_joint_d200_s0_sup0_st16-8_16-24.npz",
+      "episode_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12c_stage2/results/full/episodes/center_patch_R1_adjacent_joint_d200_s0_sup0_st16-8_16-24.json",
+      "raw_sha256": "d77f82e72cee289d7ed3411ed00690ddd6b4ed61a525f8b696de0c5519614e71",
+      "episode_sha256": null
+    }
+  ]
+}

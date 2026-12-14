@@ -1,0 +1,216 @@
+{
+  "artifact": "SENDER_BENEFIT_ECONOMIC_VIABILITY_AUDIT",
+  "date": "follow-up to Phase 7",
+  "source_integrity": {
+    "all_ok": true,
+    "checks": {
+      "multi_agent/ma_env.py": {
+        "ok": true,
+        "expected": "334dfd09f45f0526",
+        "got": "334dfd09f45f0526"
+      },
+      "scripts/faithful_marl_env.py": {
+        "ok": true,
+        "expected": "e06d3878b7e03d0b",
+        "got": "e06d3878b7e03d0b"
+      },
+      "scripts/phase8_stage3_env.py": {
+        "ok": true,
+        "expected": "6bb4f5f1a2dcb733",
+        "got": "6bb4f5f1a2dcb733"
+      },
+      "scripts/java_faithful_substrate.py": {
+        "ok": true,
+        "expected": "52bacdac6565ed5c",
+        "got": "52bacdac6565ed5c"
+      },
+      "multi_agent/b5_1_direct_m/b51_common.py": {
+        "ok": true,
+        "expected": "129f9bcf79f75838",
+        "got": "129f9bcf79f75838"
+      },
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": {
+        "ok": true,
+        "expected": "14dbdfdf037230e6",
+        "got": "14dbdfdf037230e6"
+      },
+      "multi_agent/ma_sender.py": {
+        "ok": true,
+        "expected": "cc5971c6ce03d16f",
+        "got": "cc5971c6ce03d16f"
+      },
+      "multi_agent/b6_trace_transfer_v1/b6_common.py": {
+        "ok": true,
+        "expected": "8791e7788e4c914b",
+        "got": "8791e7788e4c914b"
+      },
+      "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py": {
+        "ok": true,
+        "expected": "fcca9df4c63ed62d",
+        "got": "fcca9df4c63ed62d"
+      },
+      "accelerated_backend/accelerated_substrate.py": {
+        "ok": true,
+        "expected": "3a6033ecc2ab4813",
+        "got": "3a6033ecc2ab4813"
+      }
+    }
+  },
+  "config": {
+    "id": "C1",
+    "target": [
+      16,
+      16
+    ],
+    "receiver_start": [
+      16,
+      23
+    ]
+  },
+  "issue_A_statistical": {
+    "n_geometries": 8,
+    "randomized_units": 0,
+    "randomization_note": "NOTHING was randomized. The 8 geometries are FIXED and the episodes are DETERMINISTIC; there is no draw from a population of geometries. The sign-flip test is therefore a resampling convenience, valid only under an ASSUMED sign-symmetry of the paired deviations d_i - 2.0 about the null, not under design randomization.",
+    "exchangeability_assumption": "H0 (sharp null for the test as run) asserts the observed signed deviations d_i - 2.0 are exchangeable in sign. Because the 8 effects are all positive and tightly clustered, the p-value equals the resolution floor 2^-8 = 1/256; it certifies 'all eight are on the same side of 2.0' and nothing more.",
+    "test_statistic": "mean(delta_sender - 2.0)",
+    "observed_shifted_mean": 32.9687657090447,
+    "sign_flip_p": 0.00390625,
+    "n_permutations": 256,
+    "sign_test_p_all_same_side": 0.00390625,
+    "p_equals_resolution_floor": true,
+    "mean_delta_sender": 34.9687657090447,
+    "median_delta_sender": 34.926139205408404,
+    "sd_delta_sender": 0.12480581202446994,
+    "min_delta_sender": 34.852819924033504,
+    "max_delta_sender": 35.24287879364198,
+    "range_delta_sender": 0.3900588696084739,
+    "ci95_t_model": [
+      34.86440885895815,
+      35.07312255913126
+    ],
+    "ci95_bootstrap_percentile": [
+      34.90170266501075,
+      35.06016404621025
+    ],
+    "ci_min_max_descriptive": [
+      34.852819924033504,
+      35.24287879364198
+    ],
+    "effect_vs_threshold_mean": 32.9687657090447,
+    "effect_vs_threshold_min": 32.852819924033504,
+    "leave_one_out_means": [
+      34.92960669695938,
+      34.97834476388102,
+      34.971365655247446,
+      34.97834476388036,
+      34.97136565524804,
+      34.95742398064336,
+      34.985329392617736,
+      34.978344763880315
+    ],
+    "loo_min_mean": 34.92960669695938,
+    "all_effects_above_threshold": true,
+    "conservative_analysis": {
+      "scope": "INFERENCE IS LIMITED TO THE EIGHT TESTED GEOMETRIES; no population claim is defensible from a deterministic, non-randomized 8-geometry design.",
+      "worst_case_min_effect": 34.852819924033504,
+      "worst_case_min_effect_vs_threshold": 32.852819924033504,
+      "verdict_note": "Even the single smallest of the eight geometry effects exceeds the practical threshold 2.0 by a wide margin, and the leave-one-out means stay > 33.0. So the QUALITATIVE conclusion ('the sender's impulse raises receiver recovery above 2.0 in every tested geometry') is robust within scope; the QUANTITATIVE p-value is at its floor and should not be read as a population-level significance claim."
+    }
+  },
+  "issue_B_mechanism_decomposition": {
+    "delta_recovery": 35.24502062904534,
+    "M_magnitude_channel_shapley": 38.33890011181664,
+    "A_gate_channel_shapley": -3.0938794827712996,
+    "M_channel_order1": 35.24502062904534,
+    "gate_channel_order1": 0.0,
+    "M_channel_order2": 41.43277959458794,
+    "gate_channel_order2": -6.187758965542599,
+    "steps_eligible_differs": 570,
+    "steps_M_gt_0p1_A_arm": 649,
+    "steps_M_gt_0p1_B_arm": 0,
+    "steps_A_lt_0p01_A_arm": 595,
+    "steps_A_lt_0p01_B_arm": 800,
+    "mean_M_A_arm": 0.1736342713922284,
+    "mean_M_B_arm": 0.0,
+    "max_M_A_arm": 0.2648646599327795,
+    "max_M_B_arm": 0.0,
+    "mean_A_A_arm": 0.013392522247181522,
+    "mean_A_B_arm": 0.0,
+    "delta_harvest_reward": 0.0,
+    "delta_total_reward": 35.24287879364198,
+    "max_abs_M_diff_perstep": 0.2648646599327795,
+    "resource_feedback_note": "r_recovery depends on (M_here, A_here) ONLY. The step() code never feeds the resource field back into the substrate grid, so resource/W2 differences CANNOT carry the recovery effect; they only affect a harvesting receiver's harvest reward. Here the receiver never harvests, so delta_harvest_reward is 0 and the resource confound is inert for this estimand.",
+    "coupling_off": {
+      "delta_recovery_nocoupling": 35.245020629045335,
+      "delta_total_nocoupling": 35.24287879364198
+    }
+  },
+  "part3_opportunity_cost": {
+    "trace": {
+      "total": 43.24287879364185,
+      "harvest_reward": 0.0,
+      "recovery_reward": 35.245020629045335,
+      "harvest_steps": 0,
+      "rest_steps": 793,
+      "move_steps": 7,
+      "reached_target_step": 153,
+      "eligible_steps": 570,
+      "mean_M_during_eligible": 0.2061112317488032,
+      "recovery_income_per_eligible_step": 0.06183336952464094,
+      "recovery_income_per_total_step": 0.04405627578630667
+    },
+    "local": {
+      "total": 87.99535115275279,
+      "harvest_reward": 79.99999999999973,
+      "recovery_reward": 0.0,
+      "harvest_steps": 800,
+      "eligible_steps": 0,
+      "harvest_income_per_step": 0.09999999999999966
+    },
+    "gap_total": 44.75247235911094,
+    "gap_from_harvest": 79.99999999999973,
+    "gap_from_recovery": -35.245020629045335,
+    "harvest_income_rate": 0.1,
+    "note": "LOCAL recovers 0 because HARVEST keeps the local gate A<0.01 closed while it works (harvest reward and recovery reward are mutually exclusive at the same cell in the same step). TRACE forgoes the 0.1/step harvest income during a (delay + navigation) overhead and then earns recovery at 0.3*M/eligible-step, which is below the harvest rate, so TRACE is dominated."
+  },
+  "part3_self_conditioning_vs_position": {
+    "config_id": "C1",
+    "target": [
+      16,
+      16
+    ],
+    "receiver_start": [
+      16,
+      23
+    ],
+    "receiver_at_sender_cell_selftrace_sweep": {
+      "0": {
+        "receiver_self_harvest_steps": 0,
+        "recovery_A": 35.245020629045335,
+        "recovery_B": 0.0,
+        "delta_sender_recovery": 35.245020629045335,
+        "total_A": 43.24287879364185,
+        "total_B": 7.999999999999874,
+        "delta_sender_total": 35.24287879364198
+      },
+      "200": {
+        "receiver_self_harvest_steps": 200,
+        "recovery_A": 74.03112939192691,
+        "recovery_B": 36.986049319089446,
+        "delta_sender_recovery": 37.045080072837465,
+        "total_A": 102.02898765750463,
+        "total_B": 64.9816191966709,
+        "delta_sender_total": 37.047368460833724
+      }
+    },
+    "receiver_away_from_sender_cell": {
+      "recovery_A": 0.0,
+      "recovery_B": 0.0,
+      "delta_sender_recovery": 0.0,
+      "total_A": 7.999993530520819,
+      "total_B": 7.999999999999874,
+      "distance_cells": 7
+    }
+  },
+  "runtime_s": 218.7
+}

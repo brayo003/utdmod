@@ -1,0 +1,104 @@
+{
+  "phase": 12,
+  "title": "Substrate Interaction Economics and Viability Audit",
+  "generated_by": "Phase-12 audit scripts (read-only w.r.t. frozen production)",
+  "repository": {
+    "root": "/home/lenovo/Git/new_world",
+    "subtree": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION",
+    "branch": "defect-correction-baseline",
+    "commit": "e85124f4f4a00077bba9a9f4eee0b6326952835c",
+    "working_tree_status": {
+      "production_files_modified": false,
+      "untracked_new_dirs": [
+        "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12_substrate_economics/",
+        "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/self_conditioning_experiment/"
+      ],
+      "note": "git status --porcelain shows only untracked audit directories; no tracked (production) file is modified."
+    }
+  },
+  "previous_audit_directories": {
+    "self_conditioning_experiment": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/self_conditioning_experiment/",
+    "phase12_isolated_dir": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/phase12_substrate_economics/"
+  },
+  "frozen_sources": {
+    "note": "SHA-256 (first 16 hex) verified by both sce_common.PREFLIGHT and phase12_results.meta.source_integrity; all_ok = true.",
+    "all_ok": true,
+    "files": {
+      "multi_agent/ma_env.py": "334dfd09f45f0526",
+      "scripts/faithful_marl_env.py": "e06d3878b7e03d0b",
+      "scripts/phase8_stage3_env.py": "6bb4f5f1a2dcb733",
+      "scripts/java_faithful_substrate.py": "52bacdac6565ed5c",
+      "multi_agent/b5_1_direct_m/b51_common.py": "129f9bcf79f75838",
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": "14dbdfdf037230e6",
+      "multi_agent/ma_sender.py": "cc5971c6ce03d16f",
+      "multi_agent/b6_trace_transfer_v1/b6_common.py": "8791e7788e4c914b",
+      "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py": "fcca9df4c63ed62d",
+      "accelerated_backend/accelerated_substrate.py": "3a6033ecc2ab4813"
+    }
+  },
+  "production_config": {
+    "grid": [32, 32],
+    "steps": 800,
+    "impulse_magnitude": 0.12,
+    "harvest_yield_cap": 0.1,
+    "resource_regen_rate": 0.02,
+    "initial_resource": 100.0,
+    "reward_survival": 0.01,
+    "reward_resource": 1.0,
+    "reward_degradation": -0.5,
+    "reward_recovery": 0.3,
+    "gate_A": 0.01,
+    "gate_M": 0.1,
+    "W2": {"kappa_cap": 0.5, "kappa_regen": 1.0, "M_ref": 0.05}
+  },
+  "newly_generated_files": {
+    "analysis_scripts": {
+      "p12_common.py": {"sha256": "f81b5cf6582abde2671281867e70bac4a0b1f44daefc27546f3ff141a2350b98", "role": "shared frozen-env wrapper + episode runner"},
+      "p12_experiments.py": {"sha256": "6da7b8d3cbe5e0ec552b4347b94f66974752c97c3fbe75785c1aca597009372a", "role": "phases A,B,C,D,D2,E,F driver"},
+      "p12_sender_accounting.py": {"sha256": "eb99a1230ccaf44c752b83f47cb8c0ee764960d3e2750f940df3422314e236e5", "role": "Phase-E two-agent accounting"},
+      "p12_selfcondition_control.py": {"sha256": "af0c67928e254d89ea7fee028e151ca49218fbe79f05a85f88873f36b4a516d4", "role": "decisive self-conditioning / false-positive control"},
+      "p12_joint_deposition.py": {"sha256": "5bdf3fa7e1e6b399a1eee0cde3047b86534f973203f7bdaad5ada3ddc69a8caa", "role": "strongest inter-agent regime (co-located joint deposition)"},
+      "p12_smoke.py": {"sha256": "b929a446b9e80e9b8cc2e83c53e95d938d5ca6ee37a3a439d846838b4e1b65a6", "role": "env smoke test"}
+    },
+    "tests": {
+      "test_phase12_analysis.py": {"sha256": "71790a84ec778efed7090dcf7bd2c4cddd96e9e9e953f3f815f097466c3407ea", "role": "67 pure checks recomputing every headline quantity", "result": "ALL TESTS PASSED (67 checks, 0 failed)"}
+    },
+    "result_data": {
+      "results/phase12_results.json": {"sha256": "ac7e8f635415203c8609d185f508358a5627dd2c1c539c21c93141b5aec6f99e", "bytes": 72935, "role": "phases A,B,D,D2,C,E,F"},
+      "results/phase12_selfcondition_control.json": {"sha256": "d4491cce37aadf6d96df53ffda1ee53c36d85263b2f64620e3e193f948d48582", "bytes": 6363, "role": "self-conditioning control"},
+      "results/phase12_joint_deposition.json": {"sha256": "f2fa25941cb8b8d48efb15ef42e2178c7c8183d039652f6fd2672057ccbefd49", "bytes": 8976, "role": "joint co-location regime"},
+      "results/phase12_sender_accounting.json": {"sha256": "d625ac427b2a74fa2d737f10cab1bb2c480c293f68095459a0e880ef1d1abbc8", "bytes": 14535, "role": "Phase-E two-agent accounting"}
+    },
+    "reports": [
+      "PHASE12_ECONOMIC_VIABILITY_REPORT.md",
+      "reward_model_reconstruction.md",
+      "spatial_accessibility_analysis.md",
+      "break_even_analysis.md",
+      "sender_receiver_accounting.md",
+      "statistical_methodology.md",
+      "evidence_manifest.json"
+    ]
+  },
+  "experiments_performed": [
+    {"script": "p12_experiments.py", "phase": "A", "result_json": "phase12_results.json", "runtime_s": 511.31, "outcome": "reward identity verified, max_abs_residual=0.0, n_records=120"},
+    {"script": "p12_experiments.py", "phase": "B", "outcome": "trace distance profile d0..d7; only d0 above gate_M; eligible window 570 steps"},
+    {"script": "p12_experiments.py", "phase": "D/D2", "outcome": "dwell/depositor sweep; crux dwell x resource sweep; trace_hrest beats local in 3/3 resource regimes"},
+    {"script": "p12_experiments.py", "phase": "C", "outcome": "per-step break-even M>1/3; single-sender crossing at dwell 200; best M 2.0926"},
+    {"script": "p12_experiments.py", "phase": "E/F", "outcome": "sender marginal ~0; coupling on/off identical"},
+    {"script": "p12_sender_accounting.py", "outcome": "two-agent returns; sender_gain_vs_local ~ 0"},
+    {"script": "p12_selfcondition_control.py", "outcome": "trace_hrest-self_own=+4.759 (88.7% self-generated)"},
+    {"script": "p12_joint_deposition.py", "outcome": "receiver_joint-suppress=+37.97; combined_jointA-bothlocal=+73.07"}
+  ],
+  "integrity_final_checks": {
+    "frozen_source_hashes_verified": true,
+    "production_files_changed": false,
+    "historical_data_overwritten": false,
+    "coefficients_changed": false,
+    "production_equations_changed": false,
+    "observation_changed": false,
+    "marl_campaign_launched": false,
+    "minecraft_launched": false,
+    "committed_or_pushed": false
+  },
+  "missing_data_policy": "No missing value is treated as zero. Fields that were not measured are reported as null (e.g. center_steps_to_drop_below_gate_M = null) and are not imputed."
+}

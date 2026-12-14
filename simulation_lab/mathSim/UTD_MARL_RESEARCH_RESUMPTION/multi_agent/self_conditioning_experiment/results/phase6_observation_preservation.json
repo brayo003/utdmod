@@ -1,0 +1,305 @@
+{
+  "artifact": "PHASE6_OBSERVATION_PRESERVATION",
+  "spec": "check.txt PHASE 6",
+  "source_integrity": {
+    "all_ok": true,
+    "checks": {
+      "multi_agent/ma_env.py": {
+        "ok": true,
+        "expected": "334dfd09f45f0526",
+        "got": "334dfd09f45f0526"
+      },
+      "scripts/faithful_marl_env.py": {
+        "ok": true,
+        "expected": "e06d3878b7e03d0b",
+        "got": "e06d3878b7e03d0b"
+      },
+      "scripts/phase8_stage3_env.py": {
+        "ok": true,
+        "expected": "6bb4f5f1a2dcb733",
+        "got": "6bb4f5f1a2dcb733"
+      },
+      "scripts/java_faithful_substrate.py": {
+        "ok": true,
+        "expected": "52bacdac6565ed5c",
+        "got": "52bacdac6565ed5c"
+      },
+      "multi_agent/b5_1_direct_m/b51_common.py": {
+        "ok": true,
+        "expected": "129f9bcf79f75838",
+        "got": "129f9bcf79f75838"
+      },
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": {
+        "ok": true,
+        "expected": "14dbdfdf037230e6",
+        "got": "14dbdfdf037230e6"
+      },
+      "multi_agent/ma_sender.py": {
+        "ok": true,
+        "expected": "cc5971c6ce03d16f",
+        "got": "cc5971c6ce03d16f"
+      },
+      "multi_agent/b6_trace_transfer_v1/b6_common.py": {
+        "ok": true,
+        "expected": "8791e7788e4c914b",
+        "got": "8791e7788e4c914b"
+      },
+      "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py": {
+        "ok": true,
+        "expected": "fcca9df4c63ed62d",
+        "got": "fcca9df4c63ed62d"
+      },
+      "accelerated_backend/accelerated_substrate.py": {
+        "ok": true,
+        "expected": "3a6033ecc2ab4813",
+        "got": "3a6033ecc2ab4813"
+      }
+    }
+  },
+  "observation_schema": {
+    "source": "b51_obs_adapter.obs_layout() + ma_env.MATwoAgentEnv._obs_single",
+    "obs_dim": 32,
+    "blocks": [
+      "self",
+      "neighbour_N",
+      "neighbour_S",
+      "neighbour_W",
+      "neighbour_E"
+    ],
+    "block_width": 6,
+    "per_block_fields": [
+      "activation",
+      "memory(M)",
+      "fieldDepth",
+      "baseline",
+      "structuralResistance",
+      "resource_normalised"
+    ],
+    "M_indices_per_block": 1,
+    "M_global_indices": [
+      1,
+      7,
+      13,
+      19,
+      25
+    ],
+    "position_indices": [
+      30,
+      31
+    ],
+    "neighbour_offsets": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "neighbourhood_radius": 1,
+    "neighbourhood_kind": "von_neumann_4",
+    "transport_exposed": false,
+    "sender_state_present": false,
+    "dtype": "float32",
+    "schema_sha256": "a8d1bbbd9c40189bac2e3e99a9829ee0a0a23a10e9a322add4e28c5323c4a3c3"
+  },
+  "empirical_layout_marker_test": {
+    "receiver_cell": [
+      16,
+      16
+    ],
+    "M_indices": [
+      1,
+      7,
+      13,
+      19,
+      25
+    ],
+    "M_values_observed": [
+      11.0,
+      22.0,
+      33.0,
+      44.0,
+      55.0
+    ],
+    "M_values_expected": [
+      11.0,
+      22.0,
+      33.0,
+      44.0,
+      55.0
+    ],
+    "M_mapping_ok": true,
+    "position_indices": [
+      30,
+      31
+    ],
+    "position_observed": [
+      0.5161290168762207,
+      0.5161290168762207
+    ],
+    "position_expected": [
+      0.5161290322580645,
+      0.5161290322580645
+    ],
+    "position_mapping_ok": true,
+    "obs_dim_observed": 32,
+    "obs_dim_ok": true
+  },
+  "scenarios": {
+    "S1": {
+      "scenario": "S1_matched_full_yield",
+      "cfg_id": "C1",
+      "init_resource": null,
+      "structure_invariant": true,
+      "shapes": {
+        "BASELINE": [
+          800,
+          32
+        ],
+        "YD": [
+          800,
+          32
+        ],
+        "SE": [
+          800,
+          32
+        ],
+        "YD_SE": [
+          800,
+          32
+        ]
+      },
+      "dtypes": {
+        "BASELINE": "float32",
+        "YD": "float32",
+        "SE": "float32",
+        "YD_SE": "float32"
+      },
+      "value_equality": {
+        "BASELINE_vs_YD": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "BASELINE_vs_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "BASELINE_vs_YD_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "YD_vs_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "YD_vs_YD_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "SE_vs_YD_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        }
+      },
+      "fingerprints": {
+        "BASELINE": "58ad9d735155e0719036c7854ae155dda7ee2935b4fdb98ed6bda6e98d16647b",
+        "YD": "58ad9d735155e0719036c7854ae155dda7ee2935b4fdb98ed6bda6e98d16647b",
+        "SE": "58ad9d735155e0719036c7854ae155dda7ee2935b4fdb98ed6bda6e98d16647b",
+        "YD_SE": "58ad9d735155e0719036c7854ae155dda7ee2935b4fdb98ed6bda6e98d16647b"
+      },
+      "b6_total": {
+        "BASELINE": 116.87090322997196,
+        "YD": 116.87090322997196,
+        "SE": 50.000000003088154,
+        "YD_SE": 50.000000003088154
+      }
+    },
+    "S2": {
+      "scenario": "S2_scarcity",
+      "cfg_id": "C1",
+      "init_resource": 0.0,
+      "structure_invariant": true,
+      "shapes": {
+        "BASELINE": [
+          800,
+          32
+        ],
+        "YD": [
+          800,
+          32
+        ],
+        "SE": [
+          800,
+          32
+        ],
+        "YD_SE": [
+          800,
+          32
+        ]
+      },
+      "dtypes": {
+        "BASELINE": "float32",
+        "YD": "float32",
+        "SE": "float32",
+        "YD_SE": "float32"
+      },
+      "value_equality": {
+        "BASELINE_vs_YD": {
+          "identical": false,
+          "max_abs_diff": 1.0228110551834106
+        },
+        "BASELINE_vs_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "BASELINE_vs_YD_SE": {
+          "identical": false,
+          "max_abs_diff": 1.0228110551834106
+        },
+        "YD_vs_SE": {
+          "identical": false,
+          "max_abs_diff": 1.0228110551834106
+        },
+        "YD_vs_YD_SE": {
+          "identical": true,
+          "max_abs_diff": 0.0
+        },
+        "SE_vs_YD_SE": {
+          "identical": false,
+          "max_abs_diff": 1.0228110551834106
+        }
+      },
+      "fingerprints": {
+        "BASELINE": "0e56d51729ffd733c226dade9706e77d2fd09c023df2c8c95a3f183734ec7456",
+        "YD": "04a3203e75eeb4556edf7806b9df9762a4a03f55846d228d086fcb42da0a2f82",
+        "SE": "0e56d51729ffd733c226dade9706e77d2fd09c023df2c8c95a3f183734ec7456",
+        "YD_SE": "04a3203e75eeb4556edf7806b9df9762a4a03f55846d228d086fcb42da0a2f82"
+      },
+      "b6_total": {
+        "BASELINE": 80.2754604956649,
+        "YD": 22.19316573670535,
+        "SE": 13.404557268781092,
+        "YD_SE": 13.207779400190454
+      }
+    }
+  },
+  "summary": {
+    "interface_structure_invariant_all_scenarios": true,
+    "S1_all_conditions_value_identical": true,
+    "S2_baseline_equals_SE": true,
+    "S2_yd_differs_from_baseline": true,
+    "transport_exposed": false,
+    "sender_identity_present": false,
+    "obs_dim": 32
+  }
+}

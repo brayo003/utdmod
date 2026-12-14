@@ -1,0 +1,92 @@
+{
+ "experiment": "phase12d_mutual_viability",
+ "steps": 800,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "geometries": [
+  {
+   "name": "uniform",
+   "initial_resource": 100.0,
+   "role": "development"
+  },
+  {
+   "name": "center_patch",
+   "initial_resource": 100.0,
+   "role": "development"
+  },
+  {
+   "name": "wide_patch",
+   "initial_resource": 100.0,
+   "role": "held_out"
+  },
+  {
+   "name": "two_patches",
+   "initial_resource": 100.0,
+   "role": "held_out"
+  },
+  {
+   "name": "scarce_patch",
+   "initial_resource": 100.0,
+   "role": "held_out"
+  },
+  {
+   "name": "uniform",
+   "initial_resource": 1.0,
+   "role": "held_out"
+  },
+  {
+   "name": "center_patch",
+   "initial_resource": 1.0,
+   "role": "held_out"
+  }
+ ],
+ "policies": [
+  "local_harvest",
+  "self_return",
+  "reciprocal_swap",
+  "reciprocal_two_cycle",
+  "return_remote",
+  "halo_rest",
+  "one_site_alternate",
+  "harvest_in_place",
+  "resource_forager",
+  "substrate_ascent",
+  "trace_follow_rest",
+  "substrate_aware_local",
+  "reciprocal_policy",
+  "oracle_greedy"
+ ],
+ "chosen_dwell": 500,
+ "episode_count": 201,
+ "failure_count": 0,
+ "source_hashes": {
+  "harness.py": "52c4c9b70fdbce6e1988886e76c9750a62fd0b2b573af9963d8ba273df68df09",
+  "run_phase12d.py": "7407fe616c18c4559e7bf8429838c6e21e207dbc1e44d4270522c83046645cb6",
+  "p12_common.py": "f81b5cf6582abde2671281867e70bac4a0b1f44daefc27546f3ff141a2350b98"
+ },
+ "artifacts": {
+  "report": "PHASE12D_REPORT.md",
+  "summary": "PHASE12D_SUMMARY.json",
+  "episodes": "results/full/episodes",
+  "raw": "results/full/raw",
+  "baseline_check": "results/full/phase12c_baseline_check.json",
+  "causal": "results/full/causal.json",
+  "condition_table": "results/full/condition_table.json"
+ },
+ "production_modifications": [],
+ "reward": {
+  "harvest_full_yield": 0.1,
+  "recovery": "0.3 * M",
+  "break_even_M": 0.3333333333333333
+ },
+ "communication": "none in primary runs; oracle_greedy is labelled and reads the full map",
+ "verdict": {
+  "primary": "B",
+  "also": [
+   "D"
+  ]
+ }
+}

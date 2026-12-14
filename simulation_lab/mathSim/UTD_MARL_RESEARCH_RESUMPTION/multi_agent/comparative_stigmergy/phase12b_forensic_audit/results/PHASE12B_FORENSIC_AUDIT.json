@@ -1,0 +1,1388 @@
+{
+  "answers": {
+    "could_differences_affect_task_reward": "Only through policy-mediated harvest changes. In Tier 1 survival is constant and regeneration is neutral, so a trajectory difference that does not alter harvest timing or amount cannot change common reward.",
+    "did_policies_receive_those_differences": "Yes. Dimensions, ordering and parse fidelity are correct; the policies were fed the real observation. Receiving is not using: see next.",
+    "did_policies_respond": "Only substrate_ascent and trace_follow_rest read substrate at all. In controlled state tests they change action for A1/A2/C, but not for B because the collapsed net valence is structurally non-positive. The three remaining policies are mathematically substrate-blind.",
+    "did_trajectories_differ": "For substrate_ascent, yes at every step (D harvests, others rest). For trace_follow_rest, yes after step 200 (A1 moves E, B moves S, C/D rest), but those differences did not change reward.",
+    "ppo_interfaces_operational": "Yes, in the isolated repaired module: native 7/12/17 and CC 32 all forward; checkpoint save/load round-trips parameters, optimizer state, metadata and rollout buffer; deterministic inference is stable. Original defects preserved as evidence. No training performed.",
+    "reruns_justified": "No Stage-2 rerun is justified: no defect invalidated the measurements. The new diagnostic policy (new identifier) is reported separately as a capacity probe, not as a replacement.",
+    "was_original_null_result_scientifically_valid": "Valid as a measurement of these fixed policies under this task design, but it does NOT establish substrate equivalence. It is explained by policy insensitivity plus a task/policy design limitation.",
+    "was_reward_pipeline_correct": "Yes. Max replay reward/harvest difference 0.0; only summation-order 8.7e-13.",
+    "was_substrate_integration_correct": "Yes. All eligible backends evolve and are independent; D is static.",
+    "were_substrate_observations_actually_different": "Yes. After an identical harvest stream, CC observations differ: A pheromone 1.865; B T+ = T- = 1.865 (net 0); C activation 0.172 (memory forms later); D all zero. Raw delivered vectors differ; structural masks are correct.",
+    "which_conclusions_need_qualification": "(a) 'No substrate effect' must be narrowed to 'no effect under these substrate-blind/deadlocked/fixed-harvest policies'; (b) B's outcome is additionally limited by the T+ - T- signal collapse; (c) access/signal summaries under-report B and early C; (d) the diagnostic result shows the apparatus CAN detect substrate-dependent differences, so the null result is not an apparatus failure.",
+    "why_were_rewards_identical": "Because the fixed policies either ignore the substrate (3/5), are trapped in an all-zero bootstrap deadlock (substrate_ascent on A/C, and non-positive net valence on B), or stop harvesting after step 200 (trace_follow_rest). Under Tier 1 the task state is substrate-independent for a fixed action stream, so only policy-mediated action differences could change reward; for these policies there were none that affected harvest reward."
+  },
+  "classifications": [
+    {
+      "affects_phase12a_conclusion": "explains identical reward for 3/5 policies",
+      "category": "policy_insensitivity",
+      "detail": "harvest_in_place returns HARVEST unconditionally; harvest_rest_cycle depends only on t; resource_forager reads only the common resource field. In Tier 1 the resource field evolves independently of every substrate, so their actions and rewards are identical across A1/A2/B/C/D.",
+      "evidence": [
+        "phase12a_execution/p12a_common.py:437-442 (policy bodies)",
+        "stage_a_forensics.json:per_timestep_equality.own_actions.*.all_equal_by_pair (all true)",
+        "stage_a_forensics.json:per_timestep_equality.fixed_action_stream (all true, max diff 0.0)"
+      ],
+      "finding": "Three fixed policies are substrate-independent by construction.",
+      "id": "C1"
+    },
+    {
+      "affects_phase12a_conclusion": "explains the 16.0 vs 133.32 substrate_ascent anomaly",
+      "category": "policy_insensitivity",
+      "detail": "Every substrate starts with all-zero observation signals. substrate_ascent harvests only if sig[0] > max(neighbours) and res[0] > 0; with all zeros it instead calls action_toward_signal, which returns REST because no neighbour exceeds the centre. REST deposits nothing on A/C (and only T- on B), so the signals stay non-positive forever and the agent never harvests. D is a special case (always HARVEST), so D harvests and diverges. This is a genuine behavioural difference at every timestep, not an aggregation artifact.",
+      "evidence": [
+        "phase12a_execution/p12a_common.py:443-448",
+        "stage_a_forensics.json:substrate_ascent_bootstrap (A1/A2/B/C init_sig all 0, t0_action REST, 0 harvests, reward [8,8]; D HARVEST, 1600 harvests, reward [88,88])",
+        "stage_a_forensics.json:per_timestep_equality.own_actions open_uniform cc substrate_ascent (A1-D/A2-D/B-D/C-D max per-step diff 0.1 over 800 steps)"
+      ],
+      "finding": "substrate_ascent is trapped in an all-zero bootstrap deadlock on A1/A2/B/C.",
+      "id": "C2"
+    },
+    {
+      "affects_phase12a_conclusion": "explains identical trace_follow_rest reward and why post-200 movement is reward-irrelevant",
+      "category": "experimental_design_limitation",
+      "detail": "The policy HARVESTs for t<200 and never HARVESTs again. Post-200, trajectories do differ (A1 rests 1020 / moves E 180; B moves S 1198 / rests 2; C and D rest 1200), but the Tier-1 survival reward is constant and no further harvest occurs, so the reward is exactly equal across all five backends. The identical reward is a design property of this policy, not a reward-pipeline defect.",
+      "evidence": [
+        "phase12a_execution/p12a_common.py:449-456",
+        "stage_a_forensics.json:trace_follow_fixed_phase (200 harvests/agent, 0 post-200, reward 28 each)",
+        "stage_a_forensics.json:per_timestep_equality.own_actions trace_follow_rest (all pairs equal every step)"
+      ],
+      "finding": "trace_follow_rest severs the trajectory->reward path after step 200.",
+      "id": "C3"
+    },
+    {
+      "affects_phase12a_conclusion": "the null result cannot establish substrate equivalence; the apparatus only sees behaviour-mediated differences",
+      "category": "experimental_design_limitation",
+      "detail": "Tier 1 uses neutral resource regeneration (`resource += REGEN`, independent of fields) and one common task reward (survival + harvest yield). For any fixed action sequence the task state evolves identically across A1/A2/B/C/D; only observations differ. Therefore substrate can affect common reward ONLY through policy-mediated action differences. This is documented in the environment and verified by the fixed-action-stream replay (per-step diff exactly 0.0).",
+      "evidence": [
+        "comparative_environment.py:176-183 (neutral regen), 205-218 (common reward)",
+        "stage_a_forensics.json:per_timestep_equality.fixed_action_stream (all pairs equal, max 0.0)"
+      ],
+      "finding": "Tier 1 intentionally makes the task state substrate-independent for a fixed action stream.",
+      "id": "C4"
+    },
+    {
+      "affects_phase12a_conclusion": "B's null result is partly a signal-definition limitation; B is not shown to be behaviourally inert in principle",
+      "category": "observation_utilization_limitation",
+      "detail": "B deposits T- on every action (including harvest) and an equal T+ on harvest. Both fields share identical diffusion/evaporation, so T+ <= T- pointwise always; T+ - T- is non-positive everywhere. `parse_observation` maps B to T+ - T-, and Stage 2's access metric counts only positive signal, so B's attraction is invisible to substrate_ascent/trace_follow_rest. The raw T+ channel IS delivered correctly (CC slot 0 = 1.865 after a harvest stream), and the Stage-B diagnostic using the primary channel does respond to it. This is a policy/observation-utilisation limitation, not a wiring defect.",
+      "evidence": [
+        "models/environmental_stigmergy.py:80-88 (T- on every action, T+ on harvest, equal q)",
+        "phase12a_execution/p12a_common.py:376-378 (B signal = T+ - T-)",
+        "stage_a_forensics.json:observation_delivery.raw_cc_obs_after_identical_stream (B slot0 = slot1 = 1.865, net 0)",
+        "stage_b_sensitivity.json:observation_action_sensitivity.B (existing policies unchanged; primary-channel diagnostic changes action)"
+      ],
+      "finding": "B's collapsed net valence (T+ - T-) is structurally non-positive, hiding its attraction from existing policies.",
+      "id": "C5"
+    },
+    {
+      "affects_phase12a_conclusion": "qualifies the access/signal summaries; does not affect reward totals",
+      "category": "instrumentation_limitation",
+      "detail": "`access_steps` counts sig > 1e-6 on the collapsed signal. B's net valence is <=0 and C's memory is 0 until roughly step 60, so access is reported as 0 even though the observation channels carry information. This is a reporting-metric limitation, not a reward error.",
+      "evidence": [
+        "phase12a_execution/stage2_fixed_policy.py:151-160",
+        "stage_a_forensics.json:observation_delivery (C activation 0.172 at t=39; memory 0 until later)"
+      ],
+      "finding": "The `access_fraction`/`signal` diagnostics use the positive net signal, under-reporting B and early C.",
+      "id": "C6"
+    },
+    {
+      "affects_phase12a_conclusion": "reward pipeline validated",
+      "category": "verified_correct",
+      "detail": "All backends use `common_task_reward` in Tier 1. Replaying each recorded action log reproduces the recorded reward totals with max_abs_reward_diff = 0.0 and harvest_diff = 0.0. The only nonzero difference is the float summation order between numpy pairwise sum and sequential sum, at most 8.704e-13. No backend-specific reward is substituted or overwritten.",
+      "evidence": [
+        "reward_adapter.py:41-47",
+        "comparative_environment.py:205-218",
+        "stage_a_forensics.json:determinism_and_aggregation (max reward/harvest diff 0.0; agg diff <= 8.704e-13)"
+      ],
+      "finding": "No reward-accounting defect.",
+      "id": "V1"
+    },
+    {
+      "affects_phase12a_conclusion": "observation pipeline validated",
+      "category": "verified_correct",
+      "detail": "Observed dims match the documented ones (native A1/A2=12, B=17, C=32, D=7; CC=32 for all). CC structural-zero masks are correct. Parsed signals match direct substrate values (A differs only by float32 storage, 1.94e-8). Observations do differ across backends when substrate states differ.",
+      "evidence": [
+        "observation_adapter.py:69-109",
+        "stage_a_forensics.json:observation_delivery (dims_ok true; structural_zeros_ok all true; parse_fidelity)"
+      ],
+      "finding": "No observation-wiring defect.",
+      "id": "V2"
+    },
+    {
+      "affects_phase12a_conclusion": "substrate integration validated",
+      "category": "verified_correct",
+      "detail": "A1/A2/B/C each evolve (60 distinct state hashes over 60 steps); D has no field (1 hash). Field masses change, deposits are routed to the benchmarked backend, and no backend shares another's state. Two identical runs match exactly.",
+      "evidence": [
+        "stage_a_forensics.json:substrate_execution (evolved true; distinct_state_hashes 60 vs D=1; independence)"
+      ],
+      "finding": "No substrate-integration defect.",
+      "id": "V3"
+    }
+  ],
+  "new_diagnostic_policy": {
+    "fairness": "applied identically to A1/A2/B/C/D; uses each substrate's documented primary channel; not tuned to favour UTD",
+    "id": "diagnostic_substrate_forager_v1",
+    "status": "diagnostic probe ONLY; not evidence of intelligence, learning or coordination"
+  },
+  "phase": "12B",
+  "phase12a_evidence_manifest": {
+    "all_verified": true,
+    "file_count": 434,
+    "mismatch": [],
+    "missing": [],
+    "verified": 434
+  },
+  "phase12a_evidence_unchanged": true,
+  "purpose": "Forensic audit of the Phase 12A identical Tier-1 rewards + controlled sensitivity validation + PPO repair.",
+  "rerun_decision": {
+    "new_id_results": "Stage B diagnostic (diagnostic_substrate_forager_v1), reported separately.",
+    "originals_preserved": true,
+    "reason": "No reward/observation/substrate-integration defect invalidates the Stage-2 measurements.",
+    "rerun_justified": false
+  },
+  "stage": "synthesis",
+  "stage_a": {
+    "determinism": {
+      "max_abs_aggregation_order_diff": 8.704148513061227e-13,
+      "max_abs_harvest_diff": 0.0,
+      "max_abs_reward_diff": 0.0
+    },
+    "fixed_action_stream_all_pairs_equal_every_step": true,
+    "fixed_action_stream_max_abs_per_step_diff": 0.0,
+    "observation_dims_ok": true,
+    "structural_zeros_ok": {
+      "A1": true,
+      "A2": true,
+      "B": true,
+      "C": true,
+      "D": true
+    },
+    "substrate_ascent_bootstrap": {
+      "A1": {
+        "harvest_actions_total": 0,
+        "harvest_totals": [
+          0.0,
+          0.0
+        ],
+        "initial_resources_agent0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_signals_agent0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reward_totals": [
+          7.999999999999998,
+          7.999999999999998
+        ],
+        "t0_action_agent0": 1
+      },
+      "A2": {
+        "harvest_actions_total": 0,
+        "harvest_totals": [
+          0.0,
+          0.0
+        ],
+        "initial_resources_agent0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_signals_agent0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reward_totals": [
+          7.999999999999998,
+          7.999999999999998
+        ],
+        "t0_action_agent0": 1
+      },
+      "B": {
+        "harvest_actions_total": 0,
+        "harvest_totals": [
+          0.0,
+          0.0
+        ],
+        "initial_resources_agent0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_signals_agent0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reward_totals": [
+          7.999999999999998,
+          7.999999999999998
+        ],
+        "t0_action_agent0": 1
+      },
+      "C": {
+        "harvest_actions_total": 0,
+        "harvest_totals": [
+          0.0,
+          0.0
+        ],
+        "initial_resources_agent0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_signals_agent0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reward_totals": [
+          7.999999999999998,
+          7.999999999999998
+        ],
+        "t0_action_agent0": 1
+      },
+      "D": {
+        "harvest_actions_total": 1600,
+        "harvest_totals": [
+          80.0,
+          80.0
+        ],
+        "initial_resources_agent0": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "initial_signals_agent0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "reward_totals": [
+          88.00000000000003,
+          88.00000000000003
+        ],
+        "t0_action_agent0": 0
+      }
+    },
+    "trace_follow_fixed_phase": {
+      "A1": {
+        "first_harvest_step": 0,
+        "harvest_totals": [
+          20.0,
+          20.0
+        ],
+        "last_harvest_step": 199,
+        "n_harvest_actions_agent0": 200,
+        "n_harvest_actions_agent1": 200,
+        "post200_action_counts": {
+          "0": 0,
+          "1": 1020,
+          "2": 0,
+          "3": 0,
+          "4": 180,
+          "5": 0
+        },
+        "post200_harvest_count": 0,
+        "reward_totals": [
+          28.000000000000007,
+          28.000000000000007
+        ]
+      },
+      "A2": {
+        "first_harvest_step": 0,
+        "harvest_totals": [
+          20.0,
+          20.0
+        ],
+        "last_harvest_step": 199,
+        "n_harvest_actions_agent0": 200,
+        "n_harvest_actions_agent1": 200,
+        "post200_action_counts": {
+          "0": 0,
+          "1": 1020,
+          "2": 0,
+          "3": 0,
+          "4": 180,
+          "5": 0
+        },
+        "post200_harvest_count": 0,
+        "reward_totals": [
+          28.000000000000007,
+          28.000000000000007
+        ]
+      },
+      "B": {
+        "first_harvest_step": 0,
+        "harvest_totals": [
+          20.0,
+          20.0
+        ],
+        "last_harvest_step": 199,
+        "n_harvest_actions_agent0": 200,
+        "n_harvest_actions_agent1": 200,
+        "post200_action_counts": {
+          "0": 0,
+          "1": 2,
+          "2": 1198,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "post200_harvest_count": 0,
+        "reward_totals": [
+          28.000000000000007,
+          28.000000000000007
+        ]
+      },
+      "C": {
+        "first_harvest_step": 0,
+        "harvest_totals": [
+          20.0,
+          20.0
+        ],
+        "last_harvest_step": 199,
+        "n_harvest_actions_agent0": 200,
+        "n_harvest_actions_agent1": 200,
+        "post200_action_counts": {
+          "0": 0,
+          "1": 1200,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "post200_harvest_count": 0,
+        "reward_totals": [
+          28.000000000000007,
+          28.000000000000007
+        ]
+      },
+      "D": {
+        "first_harvest_step": 0,
+        "harvest_totals": [
+          20.0,
+          20.0
+        ],
+        "last_harvest_step": 199,
+        "n_harvest_actions_agent0": 200,
+        "n_harvest_actions_agent1": 200,
+        "post200_action_counts": {
+          "0": 0,
+          "1": 1200,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "post200_harvest_count": 0,
+        "reward_totals": [
+          28.000000000000007,
+          28.000000000000007
+        ]
+      }
+    }
+  },
+  "stage_b": {
+    "counterfactual": {
+      "no_substrate_baseline_D": {
+        "center_patch": {
+          "final_field_stats": {},
+          "harvest_totals": [
+            39.879999999999995,
+            39.78
+          ],
+          "n_harvest": [
+            401,
+            400
+          ],
+          "reward_sum": 95.66000000000001,
+          "reward_totals": [
+            47.88,
+            47.78000000000001
+          ]
+        },
+        "open_uniform": {
+          "final_field_stats": {},
+          "harvest_totals": [
+            40.0,
+            40.0
+          ],
+          "n_harvest": [
+            400,
+            400
+          ],
+          "reward_sum": 96.00000000000001,
+          "reward_totals": [
+            48.00000000000001,
+            48.00000000000001
+          ]
+        }
+      },
+      "per_substrate": {
+        "A1": {
+          "center_patch": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "pheromone": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                15.979999999999997,
+                15.979999999999997
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 47.960000000000015,
+              "reward_totals": [
+                23.980000000000008,
+                23.980000000000008
+              ]
+            },
+            "intact_minus_frozen_reward": -47.699999999999996,
+            "intact_minus_suppressed_reward": -47.699999999999996,
+            "intact_vs_frozen_traj_diff_frac": 0.9975,
+            "intact_vs_suppressed_traj_diff_frac": 0.9975
+          },
+          "open_uniform": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "pheromone": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                80.0,
+                80.0
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 176.00000000000006,
+              "reward_totals": [
+                88.00000000000003,
+                88.00000000000003
+              ]
+            },
+            "intact_minus_frozen_reward": 80.00000000000004,
+            "intact_minus_suppressed_reward": 80.00000000000004,
+            "intact_vs_frozen_traj_diff_frac": 0.99875,
+            "intact_vs_suppressed_traj_diff_frac": 0.99875
+          }
+        },
+        "A2": {
+          "center_patch": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "pheromone": {
+                  "mass": 7.999999999999987,
+                  "max": 0.3769225554848739,
+                  "mean": 0.007812499999999987,
+                  "min": 2.5741402001806084e-05,
+                  "nonzero": 1024,
+                  "peak": 0.3769225554848739,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                15.979999999999997,
+                15.979999999999997
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 47.960000000000015,
+              "reward_totals": [
+                23.980000000000008,
+                23.980000000000008
+              ]
+            },
+            "intact_minus_frozen_reward": -47.699999999999996,
+            "intact_minus_suppressed_reward": -47.699999999999996,
+            "intact_vs_frozen_traj_diff_frac": 0.9975,
+            "intact_vs_suppressed_traj_diff_frac": 0.9975
+          },
+          "open_uniform": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "pheromone": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                80.0,
+                80.0
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 176.00000000000006,
+              "reward_totals": [
+                88.00000000000003,
+                88.00000000000003
+              ]
+            },
+            "intact_minus_frozen_reward": 80.00000000000004,
+            "intact_minus_suppressed_reward": 80.00000000000004,
+            "intact_vs_frozen_traj_diff_frac": 0.99875,
+            "intact_vs_suppressed_traj_diff_frac": 0.99875
+          }
+        },
+        "B": {
+          "center_patch": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "T_minus": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "T_plus": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                15.979999999999997,
+                15.979999999999997
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 47.960000000000015,
+              "reward_totals": [
+                23.980000000000008,
+                23.980000000000008
+              ]
+            },
+            "intact_minus_frozen_reward": -47.699999999999996,
+            "intact_minus_suppressed_reward": -47.699999999999996,
+            "intact_vs_frozen_traj_diff_frac": 0.9975,
+            "intact_vs_suppressed_traj_diff_frac": 0.9975
+          },
+          "open_uniform": {
+            "deposition_suppressed": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {},
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "T_minus": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "T_plus": {
+                  "mass": 39.99999999999993,
+                  "max": 1.8846127774243695,
+                  "mean": 0.03906249999999993,
+                  "min": 0.00012870701000903056,
+                  "nonzero": 1024,
+                  "peak": 1.8846127774243695,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                80.0,
+                80.0
+              ],
+              "n_harvest": [
+                800,
+                800
+              ],
+              "reward_sum": 176.00000000000006,
+              "reward_totals": [
+                88.00000000000003,
+                88.00000000000003
+              ]
+            },
+            "intact_minus_frozen_reward": 80.00000000000004,
+            "intact_minus_suppressed_reward": 80.00000000000004,
+            "intact_vs_frozen_traj_diff_frac": 0.99875,
+            "intact_vs_suppressed_traj_diff_frac": 0.99875
+          }
+        },
+        "C": {
+          "center_patch": {
+            "deposition_suppressed": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 512.0,
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "nonzero": 1024,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 512.0,
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "nonzero": 1024,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                39.879999999999995,
+                39.78
+              ],
+              "n_harvest": [
+                401,
+                400
+              ],
+              "reward_sum": 95.66000000000001,
+              "reward_totals": [
+                47.88,
+                47.78000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 1.7244268475070015,
+                  "max": 0.3793493500655334,
+                  "mean": 0.0016840105932685561,
+                  "min": 2.575439817723763e-08,
+                  "nonzero": 1024,
+                  "peak": 0.3793493500655334,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 3.1721701242213567,
+                  "max": 0.39962200012792576,
+                  "mean": 0.0030978223869349186,
+                  "min": 2.0484679829508152e-07,
+                  "nonzero": 1024,
+                  "peak": 0.39962200012792576,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.6712618769048745,
+                  "max": 0.009076659811979453,
+                  "mean": 0.0006555291766649165,
+                  "min": 3.143540467759465e-07,
+                  "nonzero": 1024,
+                  "peak": 0.009076659811979453,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 1.5548225499945991,
+                  "max": 0.8658570934533693,
+                  "mean": 0.0015183813964791007,
+                  "min": 2.147910976469396e-74,
+                  "nonzero": 109,
+                  "peak": 0.8658570934533693,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 484.7733162527221,
+                  "max": 0.5,
+                  "mean": 0.47341144165304894,
+                  "min": 0.0,
+                  "nonzero": 1023,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                39.879999999999995,
+                56.980000000000004
+              ],
+              "n_harvest": [
+                401,
+                572
+              ],
+              "reward_sum": 112.86000000000001,
+              "reward_totals": [
+                47.88,
+                64.98000000000002
+              ]
+            },
+            "intact_minus_frozen_reward": 17.200000000000003,
+            "intact_minus_suppressed_reward": 17.200000000000003,
+            "intact_vs_frozen_traj_diff_frac": 0.39,
+            "intact_vs_suppressed_traj_diff_frac": 0.39
+          },
+          "open_uniform": {
+            "deposition_suppressed": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 512.0,
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "nonzero": 1024,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "frozen": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 512.0,
+                  "max": 0.5,
+                  "mean": 0.5,
+                  "min": 0.5,
+                  "nonzero": 1024,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "intact": {
+              "final_field_stats": {
+                "activation": {
+                  "mass": 0.5883819285187994,
+                  "max": 0.010405370618886318,
+                  "mean": 0.0005745917270691401,
+                  "min": 3.312990494039923e-08,
+                  "nonzero": 1024,
+                  "peak": 0.010405370618886318,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "baseline": {
+                  "mass": 2.5576786953482893,
+                  "max": 0.009437017465243126,
+                  "mean": 0.0024977331009260638,
+                  "min": 2.0825284467631194e-07,
+                  "nonzero": 1024,
+                  "peak": 0.009437017465243126,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "fieldDepth": {
+                  "mass": 0.6796533257138669,
+                  "max": 0.0022374509468647014,
+                  "mean": 0.0006637239508924482,
+                  "min": 3.1648447008204584e-07,
+                  "nonzero": 1024,
+                  "peak": 0.0022374509468647014,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "memory": {
+                  "mass": 0.0,
+                  "max": 0.0,
+                  "mean": 0.0,
+                  "min": 0.0,
+                  "nonzero": 0,
+                  "peak": 0.0,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                },
+                "structuralResistance": {
+                  "mass": 477.5995082348496,
+                  "max": 0.5,
+                  "mean": 0.46640576976059533,
+                  "min": 0.37059326206240106,
+                  "nonzero": 1024,
+                  "peak": 0.5,
+                  "shape": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "harvest_totals": [
+                40.0,
+                40.0
+              ],
+              "n_harvest": [
+                400,
+                400
+              ],
+              "reward_sum": 96.00000000000001,
+              "reward_totals": [
+                48.00000000000001,
+                48.00000000000001
+              ]
+            },
+            "intact_minus_frozen_reward": 0.0,
+            "intact_minus_suppressed_reward": 0.0,
+            "intact_vs_frozen_traj_diff_frac": 0.0,
+            "intact_vs_suppressed_traj_diff_frac": 0.0
+          }
+        }
+      }
+    },
+    "diagnostic_policy": "diagnostic_substrate_forager_v1",
+    "end_to_end_reward_sum": {
+      "center_patch": {
+        "A1": 47.960000000000015,
+        "A2": 47.960000000000015,
+        "B": 47.960000000000015,
+        "C": 112.86000000000001,
+        "D": 95.66000000000001
+      },
+      "open_uniform": {
+        "A1": 176.00000000000006,
+        "A2": 176.00000000000006,
+        "B": 176.00000000000006,
+        "C": 96.00000000000001,
+        "D": 96.00000000000001
+      }
+    }
+  },
+  "stage_d": {
+    "original_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/UTD_STAGE_C_CALIBRATION/scripts/MARL_LEARNING/ppo_architecture.py",
+    "repaired_path": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comparative_stigmergy/phase12b_forensic_audit/ppo_repair/ppo_architecture_repaired.py",
+    "verdict": {
+      "all_repaired_checks_pass": true,
+      "original_forward_fails_low_dim": true,
+      "original_save_fails": true,
+      "repaired_actor_critic_all_dims": true,
+      "repaired_checkpoint_roundtrip": true,
+      "repaired_real_backends": true,
+      "repaired_rollout_buffer": true
+    }
+  }
+}

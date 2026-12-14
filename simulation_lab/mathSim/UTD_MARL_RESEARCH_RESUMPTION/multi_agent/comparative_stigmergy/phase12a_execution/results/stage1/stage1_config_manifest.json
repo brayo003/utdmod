@@ -1,0 +1,147 @@
+{
+  "diffusion_stability_bound": {
+    "A1_A2_B": "D <= (1-rho)/4"
+  },
+  "frozen_sources": {
+    "accelerated_substrate": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "faithful_marl_env": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "java_faithful_substrate": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ma_env": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+    "phase8_stage3_env": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7"
+  },
+  "models": {
+    "A1": {
+      "channels": [
+        "pheromone"
+      ],
+      "class": "VirtualPheromone",
+      "label": "A1 \u2014 continuous virtual pheromone (constant deposition)",
+      "params": {
+        "D": 0.2,
+        "q": 1.0,
+        "rho": 0.05,
+        "variant": "A1_constant",
+        "yield_ref": 0.1
+      },
+      "slot_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "A_pheromone"
+    },
+    "A2": {
+      "channels": [
+        "pheromone"
+      ],
+      "class": "VirtualPheromone",
+      "label": "A2 \u2014 quality-dependent reinforcement (spatialised ACO adaptation)",
+      "params": {
+        "D": 0.2,
+        "q": 1.0,
+        "rho": 0.05,
+        "variant": "A2_quality",
+        "yield_ref": 0.1
+      },
+      "slot_mask": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "A_pheromone"
+    },
+    "B": {
+      "channels": [
+        "T_plus",
+        "T_minus"
+      ],
+      "class": "EnvironmentalStigmergy",
+      "label": "B \u2014 environmental stigmergy (attracted/repulsive, adapted reference)",
+      "params": {
+        "D": 0.2,
+        "q_attract": 1.0,
+        "q_repel": 1.0,
+        "rho": 0.05
+      },
+      "slot_mask": [
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "B_stigmergy"
+    },
+    "C": {
+      "channels": [
+        "activation",
+        "memory",
+        "fieldDepth",
+        "baseline",
+        "structuralResistance"
+      ],
+      "class": "UTDSubstrate",
+      "label": "C \u2014 UTD (frozen production substrate)",
+      "params": {
+        "backend": "accelerated",
+        "impulse_magnitude": 0.12
+      },
+      "slot_mask": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "substrate_name": "C_utd"
+    },
+    "D": {
+      "channels": [],
+      "class": "NoSubstrate",
+      "label": "D \u2014 no substrate (independent-agent control)",
+      "params": {},
+      "slot_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "substrate_name": "D_none"
+    }
+  },
+  "observation_slot_masks": {
+    "A_pheromone": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "B_stigmergy": [
+      true,
+      true,
+      false,
+      false,
+      false
+    ],
+    "C_utd": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "D_none": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+}

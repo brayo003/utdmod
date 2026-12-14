@@ -1,0 +1,294 @@
+{
+  "artifact": "PHASE2_DETERMINISTIC_VALIDATION",
+  "git_head": "e85124f4f4a00077bba9a9f4eee0b6326952835c",
+  "source_integrity": {
+    "all_ok": true,
+    "checks": {
+      "multi_agent/ma_env.py": {
+        "ok": true,
+        "expected": "334dfd09f45f0526",
+        "got": "334dfd09f45f0526"
+      },
+      "scripts/faithful_marl_env.py": {
+        "ok": true,
+        "expected": "e06d3878b7e03d0b",
+        "got": "e06d3878b7e03d0b"
+      },
+      "scripts/phase8_stage3_env.py": {
+        "ok": true,
+        "expected": "6bb4f5f1a2dcb733",
+        "got": "6bb4f5f1a2dcb733"
+      },
+      "scripts/java_faithful_substrate.py": {
+        "ok": true,
+        "expected": "52bacdac6565ed5c",
+        "got": "52bacdac6565ed5c"
+      },
+      "multi_agent/b5_1_direct_m/b51_common.py": {
+        "ok": true,
+        "expected": "129f9bcf79f75838",
+        "got": "129f9bcf79f75838"
+      },
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": {
+        "ok": true,
+        "expected": "14dbdfdf037230e6",
+        "got": "14dbdfdf037230e6"
+      },
+      "multi_agent/ma_sender.py": {
+        "ok": true,
+        "expected": "cc5971c6ce03d16f",
+        "got": "cc5971c6ce03d16f"
+      },
+      "multi_agent/b6_trace_transfer_v1/b6_common.py": {
+        "ok": true,
+        "expected": "8791e7788e4c914b",
+        "got": "8791e7788e4c914b"
+      },
+      "multi_agent/pre_b6_oracle_v2/oracle_v2_common.py": {
+        "ok": true,
+        "expected": "fcca9df4c63ed62d",
+        "got": "fcca9df4c63ed62d"
+      },
+      "accelerated_backend/accelerated_substrate.py": {
+        "ok": true,
+        "expected": "3a6033ecc2ab4813",
+        "got": "3a6033ecc2ab4813"
+      }
+    }
+  },
+  "n_tests": 17,
+  "n_pass": 17,
+  "all_pass": true,
+  "results": [
+    {
+      "name": "D1 harvest dry cell (resource=0)",
+      "passed": true,
+      "detail": "BASELINE deposits the full impulse on a zero-yield cell (the confound); YIELD_DEPENDENT deposits exactly nothing.",
+      "metrics": {
+        "baseline_impulse": 0.12,
+        "yd_impulse": 0.0,
+        "baseline_extentE": 9.999500016666385e-05,
+        "yd_extentE": 0.0
+      }
+    },
+    {
+      "name": "D2 harvest partially depleted cell (resource=0.05)",
+      "passed": true,
+      "detail": "YIELD_DEPENDENT scales the impulse by yield/harvest_yield = 0.5.",
+      "metrics": {
+        "baseline_impulse": 0.12,
+        "yd_impulse": 0.06,
+        "expected_yd": 0.06
+      }
+    },
+    {
+      "name": "D3 harvest full cell (resource>=harvest_yield)",
+      "passed": true,
+      "detail": "At full yield the YIELD_DEPENDENT impulse equals the production impulse exactly.",
+      "metrics": {
+        "baseline_impulse": 0.12,
+        "yd_impulse": 0.12
+      }
+    },
+    {
+      "name": "D4 zero resource yield produces zero harvest-derived impulse",
+      "passed": true,
+      "detail": "Explicit zero-yield handling: no impulse and no extent block are deposited.",
+      "metrics": {
+        "yd_impulse": 0.0,
+        "yd_extentE": 0.0
+      }
+    },
+    {
+      "name": "D5 positive resource yield produces positive impulse",
+      "passed": true,
+      "detail": "Proportionality holds for an arbitrary partial yield (0.07 -> 0.7 scale).",
+      "metrics": {
+        "yd_impulse": 0.084,
+        "expected_yd": 0.08399999999999999
+      }
+    },
+    {
+      "name": "D6 non-harvest actions do not trigger deposition",
+      "passed": true,
+      "detail": "REST/MOVE_* deposit no impulse and accrue no extent, in both deposition modes.",
+      "metrics": {
+        "BASELINE": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "YD": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "name": "D7 no other legitimate deposition source on the grid (HARVEST is the only one)",
+      "passed": true,
+      "detail": "The only production impulse source is the HARVEST action path; the SCE does not add/modify any other deposition mechanism.",
+      "metrics": {
+        "max_impulse_no_harvest": 0.0,
+        "nonzero_cells_on_harvest": [
+          [
+            16,
+            16
+          ]
+        ]
+      }
+    },
+    {
+      "name": "R1 receiver recovers from its own trace",
+      "passed": true,
+      "detail": "Receiver (agent 1) harvests then rests on its own trace. EXISTING pays it; SELF_EXCLUDED removes it entirely (self_attributable == full).",
+      "metrics": {
+        "baseline_recovery_agent1": 18.74580891219126,
+        "se_recovery_agent1": 0.0,
+        "se_self_attributable_agent1": 18.74580891219126,
+        "se_full_agent1": 18.74580891219126
+      }
+    },
+    {
+      "name": "R2 receiver recovers from a sender-created trace (and only from it)",
+      "passed": true,
+      "detail": "Receiver never harvests; it rests on the trace the sender wrote at (16,16) then vacated. Receiver recovery is positive with the sender present and exactly zero when the sender's deposition is suppressed.",
+      "metrics": {
+        "sender_present_receiver_recovery": 35.245020629045335,
+        "sender_suppressed_receiver_recovery": 0.0
+      }
+    },
+    {
+      "name": "R3 receiver attribution correct under SELF_EXCLUDED",
+      "passed": true,
+      "detail": "Because the receiver never deposited, its self-suppressed counterfactual equals the shared field bit-for-bit: self-attributable recovery is exactly 0 and SE leaves the (sender-derived) recovery unchanged.",
+      "metrics": {
+        "baseline_receiver_recovery": 35.245020629045335,
+        "se_receiver_recovery": 35.245020629045335,
+        "se_receiver_self_attributable": 0.0
+      }
+    },
+    {
+      "name": "R4 environmental substrate evolution is not attributed to either agent",
+      "passed": true,
+      "detail": "With neither agent depositing, M stays 0 and every self-attributable recovery term is exactly 0 \u2014 no environmental change is charged to an agent.",
+      "metrics": {
+        "self_attributable": [
+          0.0,
+          0.0
+        ],
+        "recovery": [
+          0.0,
+          0.0
+        ],
+        "M_field_sum": 0.0
+      }
+    },
+    {
+      "name": "R5 suppressed sender deposition does not suppress unrelated sender actions",
+      "passed": true,
+      "detail": "ARM B withholds ONLY agent 0's substrate impulse: sender+receiver movement, occupancy and collision resolution are bit-identical to ARM A, and the sender still executes its full move sequence. The substrate (M) differs, confirming the suppression actually took effect. DOCUMENTED CONFOUND: the resource field is NOT bit-identical (regeneration reads A/D; W2 coupling reads M), so ARM A/B are not resource-identical; only movement/occupancy/collision are exactly preserved.",
+      "metrics": {
+        "positions_identical": true,
+        "sender_moved": true,
+        "max_M_field_diff": 0.16203661585711746,
+        "max_resource_diff": 19.041285253024753
+      }
+    },
+    {
+      "name": "R6 matched replay preserves receiver actions and environmental timing",
+      "passed": true,
+      "detail": "ARM A and ARM B are driven by the SAME deterministic action stream, so the receiver's action sequence, both agents' movement and the step counter are identical. DOCUMENTED CONFOUND: the resource field is NOT identical (regeneration reads A/D; W2 coupling reads M), so ARM A/B are not resource-identical; only actions/movement/timing are exactly preserved, and the result must not be read as clean causal attribution on the resource channel.",
+      "metrics": {
+        "n_steps": 800,
+        "actions_identical": true,
+        "positions_identical": true,
+        "timing_identical": true,
+        "max_resource_diff": 19.041285253024753,
+        "max_M_field_diff": 0.16203661585711746
+      }
+    },
+    {
+      "name": "E1 BASELINE == production over 300 random joint actions",
+      "passed": true,
+      "detail": "Substrate fields, resource, per-step rewards, recovery records and done flags are compared exactly.",
+      "metrics": {
+        "max_reward_diff": 0.0,
+        "max_resource_diff": 0.0,
+        "max_field_diff": 0.0,
+        "records_identical": true,
+        "done_identical": true
+      }
+    },
+    {
+      "name": "E2 BASELINE == production on the exact Phase-3 sender/receiver script",
+      "passed": true,
+      "detail": "Equivalence is required on the same deterministic action sequence the economic experiment will use.",
+      "metrics": {
+        "n_steps": 800,
+        "max_reward_diff": 0.0,
+        "max_resource_diff": 0.0,
+        "max_field_diff": 0.0,
+        "records_identical": true,
+        "done_identical": true
+      }
+    },
+    {
+      "name": "E3 episode termination identical (max_steps horizon)",
+      "passed": true,
+      "detail": "done flags and the step counter agree at every step through the horizon.",
+      "metrics": {
+        "prod_t": 50,
+        "iso_t": 50
+      }
+    },
+    {
+      "name": "E4 observation interface identical across the four conditions (blank substrate)",
+      "passed": true,
+      "detail": "dtype, 32-D length, and the M-channel values are identical across BASELINE/YD/SE/YD_SE on a blank substrate; no switch alters the observation schema (no transport, no sender identity, no added dimensions).",
+      "metrics": {
+        "obs_size": [
+          32
+        ],
+        "dtype": [
+          "float32"
+        ]
+      }
+    }
+  ]
+}

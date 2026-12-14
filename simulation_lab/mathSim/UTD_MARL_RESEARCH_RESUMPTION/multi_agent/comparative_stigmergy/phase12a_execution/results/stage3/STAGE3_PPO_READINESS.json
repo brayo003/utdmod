@@ -1,0 +1,1793 @@
+{
+  "blockers": [
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=12: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x12 and 32x12)')",
+      "mode": "native",
+      "model": "A1",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "A1",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=12: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x12 and 32x12)')",
+      "mode": "native",
+      "model": "A2",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "A2",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=17: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x17 and 32x17)')",
+      "mode": "native",
+      "model": "B",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "B",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "native",
+      "model": "C",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "C",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=7: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x7 and 32x7)')",
+      "mode": "native",
+      "model": "D",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "D",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "native",
+      "model": "C",
+      "ok": false,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "C",
+      "ok": false,
+      "tier": "utd_native"
+    }
+  ],
+  "cc_dim_expected": 32,
+  "checks": [
+    {
+      "check": "observation_shape",
+      "detail": "dims=[12, 12] expected=12",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[12, 12]",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=12: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x12 and 32x12)')",
+      "mode": "native",
+      "model": "A1",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=('pheromone', None, None, None, None) mask=(True, False, False, False, False)",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=1 log_prob=-1.17951",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "A1",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "A1",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[12, 12] expected=12",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[12, 12]",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=12: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x12 and 32x12)')",
+      "mode": "native",
+      "model": "A2",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=('pheromone', None, None, None, None) mask=(True, False, False, False, False)",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=5 log_prob=-1.03176",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "A2",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "A2",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[17, 17] expected=17",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[17, 17]",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=17: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x17 and 32x17)')",
+      "mode": "native",
+      "model": "B",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=('T_plus', 'T_minus', None, None, None) mask=(True, True, False, False, False)",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=3 log_prob=-1.4017",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "B",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "B",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=1 log_prob=-0.645102",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "native",
+      "model": "C",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=('activation', 'memory', 'fieldDepth', 'baseline', 'structuralResistance') mask=(True, True, True, True, True)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=2 log_prob=-1.47846",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "C",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[7, 7] expected=7",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[7, 7]",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=7: RuntimeError('mat1 and mat2 shapes cannot be multiplied (2x7 and 32x7)')",
+      "mode": "native",
+      "model": "D",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=(None, None, None, None, None) mask=(False, False, False, False, False)",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.01 max=0.11",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=4 log_prob=-0.908727",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "D",
+      "ok": false,
+      "tier": "common"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "D",
+      "ok": true,
+      "tier": "common"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.009989 max=0.11",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=5 log_prob=-1.0336",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "native",
+      "model": "C",
+      "ok": false,
+      "tier": "utd_native"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "native",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "observation_shape",
+      "detail": "dims=[32, 32] expected=32",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "observation_finite",
+      "detail": "dims=[32, 32]",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "observation_dtype_float32",
+      "detail": "dtypes=['float32', 'float32']",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "cc_structural_zero_mask",
+      "detail": "slots=('activation', 'memory', 'fieldDepth', 'baseline', 'structuralResistance') mask=(True, True, True, True, True)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_finite_rewards",
+      "detail": "shape=(12, 2) min=0.009989 max=0.11",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_termination",
+      "detail": "t=12 max_steps=12 done_seen=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "episode_observation_finite",
+      "detail": "steps=12",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "resource_bounds",
+      "detail": "min=99.92 max=100",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "seed_reset_reproducibility",
+      "detail": "obs=True reward=True resource=True field=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "state_isolation",
+      "detail": "resource and field arrays are separate objects",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_forward",
+      "detail": "obs_dim=32 logits=(2, 6) values=(2, 1)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_action",
+      "detail": "action=0 log_prob=-0.840538",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_checkpoint_save_api",
+      "detail": "obs_dim=32: NameError(\"name 'buffer' is not defined\")",
+      "mode": "cc",
+      "model": "C",
+      "ok": false,
+      "tier": "utd_native"
+    },
+    {
+      "check": "direct_state_dict_roundtrip",
+      "detail": "logits=True values=True",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "ppo_load_checkpoint_api",
+      "detail": "strict=True report={'actor_params_match': True, 'critic_params_match': True, 'config': {'probe': True}}",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "rollout_buffer_shapes",
+      "detail": "obs_dim=32 advantages=(8,) returns=(8,)",
+      "mode": "cc",
+      "model": "C",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "tier2_guard",
+      "detail": "rejected as required: AssertionError",
+      "mode": null,
+      "model": "A1",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "tier2_guard",
+      "detail": "rejected as required: AssertionError",
+      "mode": null,
+      "model": "A2",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "tier2_guard",
+      "detail": "rejected as required: AssertionError",
+      "mode": null,
+      "model": "B",
+      "ok": true,
+      "tier": "utd_native"
+    },
+    {
+      "check": "tier2_guard",
+      "detail": "rejected as required: AssertionError",
+      "mode": null,
+      "model": "D",
+      "ok": true,
+      "tier": "utd_native"
+    }
+  ],
+  "completed": "2026-12-13T19:56:25",
+  "frozen_sources": {
+    "accelerated_substrate": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "faithful_marl_env": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+    "java_faithful_substrate": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+    "ma_env": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+    "phase8_stage3_env": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7"
+  },
+  "frozen_sources_ok": true,
+  "matrix": {
+    "A1|common": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "model": "A1",
+      "native": {
+        "buffer": null,
+        "cc_mask_ok": null,
+        "dims": [
+          12,
+          12
+        ],
+        "direct_state_dict_roundtrip": null,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 12,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 12,
+        "ppo_action": null,
+        "ppo_checkpoint_save_api": null,
+        "ppo_forward": false,
+        "ppo_load_checkpoint_api": null,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "tier": "common"
+    },
+    "A2|common": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "model": "A2",
+      "native": {
+        "buffer": null,
+        "cc_mask_ok": null,
+        "dims": [
+          12,
+          12
+        ],
+        "direct_state_dict_roundtrip": null,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 12,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 12,
+        "ppo_action": null,
+        "ppo_checkpoint_save_api": null,
+        "ppo_forward": false,
+        "ppo_load_checkpoint_api": null,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "tier": "common"
+    },
+    "B|common": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "model": "B",
+      "native": {
+        "buffer": null,
+        "cc_mask_ok": null,
+        "dims": [
+          17,
+          17
+        ],
+        "direct_state_dict_roundtrip": null,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 17,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 17,
+        "ppo_action": null,
+        "ppo_checkpoint_save_api": null,
+        "ppo_forward": false,
+        "ppo_load_checkpoint_api": null,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "tier": "common"
+    },
+    "C|common": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "model": "C",
+      "native": {
+        "buffer": true,
+        "cc_mask_ok": null,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "tier": "common"
+    },
+    "C|utd_native": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.10999999250037498,
+        "reward_min": 0.00998905272919465,
+        "shape_ok": true
+      },
+      "model": "C",
+      "native": {
+        "buffer": true,
+        "cc_mask_ok": null,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.10999999250037498,
+        "reward_min": 0.00998905272919465,
+        "shape_ok": true
+      },
+      "tier": "utd_native"
+    },
+    "D|common": {
+      "cc": {
+        "buffer": true,
+        "cc_mask_ok": true,
+        "dims": [
+          32,
+          32
+        ],
+        "direct_state_dict_roundtrip": true,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 32,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 32,
+        "ppo_action": true,
+        "ppo_checkpoint_save_api": false,
+        "ppo_forward": true,
+        "ppo_load_checkpoint_api": true,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "model": "D",
+      "native": {
+        "buffer": null,
+        "cc_mask_ok": null,
+        "dims": [
+          7,
+          7
+        ],
+        "direct_state_dict_roundtrip": null,
+        "dtype_float32": true,
+        "episode_ok": true,
+        "expected_dim": 7,
+        "finite": true,
+        "isolated": true,
+        "obs_dim": 7,
+        "ppo_action": null,
+        "ppo_checkpoint_save_api": null,
+        "ppo_forward": false,
+        "ppo_load_checkpoint_api": null,
+        "reproducible": true,
+        "reward_max": 0.11,
+        "reward_min": 0.01,
+        "shape_ok": true
+      },
+      "tier": "common"
+    }
+  },
+  "n_blockers": 12,
+  "n_checks": 170,
+  "native_dim_expected": {
+    "A1": 12,
+    "A2": 12,
+    "B": 17,
+    "C": 32,
+    "D": 7
+  },
+  "numpy_version": "1.26.4",
+  "phase": "12A",
+  "ppo_import_error": null,
+  "ppo_import_ok": true,
+  "purpose": "PPO readiness checks only; no training",
+  "stage": "stage3",
+  "test_seed": 12500,
+  "test_steps": 12,
+  "torch_version": "2.9.1+cu128",
+  "training_updates_performed": 0
+}
