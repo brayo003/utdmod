@@ -1,0 +1,156 @@
+{
+  "phase": "14F",
+  "kind": "forensic_diagnostics",
+  "generated_utc": "2026-12-14T12:58:00Z",
+  "evidence_basis": {
+    "phase14_run": "multi_agent/phase14_autonomous_discovery/ (--stage all --updates 40 --updates-multi 20 --episodes-per-update 1 --seed 0; log EXIT=0)",
+    "production_backend": "accelerated backend bound=AccelGrid (accelerated_substrate.py sha256 3a6033ec...; numba accelerated, TBB warning only)"
+  },
+  "activation_recovery_mechanism": {
+    "evidence_class": "reproduced_from_production_source_read",
+    "step_order": ["simultaneous movement (clamped, collision->stay)", "harvest: yield<=0.1, deposit impulse 0.12 + extent block (suppressed agents deposit nothing)", "shared substrate integrate (once per step)", "resource regeneration (A/D-inhibited, W2-coupled, capped at initial_resource)", "rewards from post-integration state"],
+    "reward_identity": "r = 0.01 + 1.0*yield - 0.5*max(0, depthGain) + 0.3*M if eligible else 0",
+    "recovery_gate": {"activation_below": 0.01, "memory_above": 0.1},
+    "recovery_payout": "0.3 * M EVERY eligible step while the agent stands on the cell (stream, not one-shot)",
+    "gate_arithmetic_reproduced": {
+      "harvest_equilibrium_activation": "~0.4 (impulse 0.12, susceptibility ~0.15+, response_gain ~0.70; quadratic dissipation 0.04*A^2)",
+      "activation_decay_rate_per_rest_step": "~0.015-0.03 (0.015 + 0.025*M/(1+M) + 0.020*D/(1+D))",
+      "implied_steps_from_0.4_to_below_0.01": "~74-122",
+      "gate_reopen_time_on_harvest": "~1 step (input drive ~0.0126/step lifts A above 0.01 immediately)",
+      "memory_formation": "timer accrues while A>=0.012; qualification 10 s = 40 steps; ramp 5 s = 20 steps; formation gain 0.02, M_max 2.0, decay-rate scale ~2e-4 -> M persists far beyond the 800-step horizon",
+      "memory_during_rest": "A falls below the formation threshold within a few rest steps, so M is effectively frozen during dwell"
+    },
+    "dwell_sweep_recorded": {
+      "100": {"harvest_steps": 100, "consecutive_rests_before_first_recovery": 76, "first_recovery_step": 176, "recovery": 12.148, "total": 30.143},
+      "200": {"harvest_steps": 200, "consecutive_rests_before_first_recovery": 82, "first_recovery_step": 282, "recovery": 49.401, "total": 77.397},
+      "300": {"harvest_steps": 300, "consecutive_rests_before_first_recovery": 84, "first_recovery_step": 384, "recovery": 69.402, "total": 107.397},
+      "500": {"harvest_steps": 500, "consecutive_rests_before_first_recovery": 83, "first_recovery_step": 583, "recovery": 66.868, "total": 124.864}
+    },
+    "distinct_thresholds": {
+      "physical_gate": "A < 0.01 (decay-limited)",
+      "earliest_observed_eligibility": "76 rest steps (harvest=100 trajectory)",
+      "first_payout_step": "== eligibility step (no additional delay)",
+      "profitability_boundary": "between harvest 200 and harvest 300 prior steps on the same cell; recovery/step beats the 0.1 harvest opportunity iff M > 1/3; dwell200 recovery/step 0.0954 (M~0.32, total 77.40 < local 88.00); dwell300 recovery/step 0.134 (M~0.45, total 107.40 > 88.00)"
+    },
+    "trajectory_dependence": "rest-to-eligibility grew 76->84 with prior harvest length (higher M raises the 0.025*M/(1+M) dissipation term, slowing A decay); the interval is decay-rate-limited, not a universal constant"
+  },
+  "policy_checkpoint_diagnostics": {
+    "evidence_class": "reproduced_calculation",
+    "method": "actor/critic networks rebuilt in isolation from checkpoint state dicts (architecture nn.Linear(32,64)-ReLU-Linear(64,64)-ReLU + head, identical key names); evaluated on 35 layout-faithful probe observations (5 blocks x [A,M,D,B,S,res_norm] + position) spanning harvest states (A in {0.2,0.4} x M in {0,0.1,0.3,0.6}), dwell states (A in {0.3..0.005} x M in {0.1,0.3,0.6}), gate-eligible states (A=0.004), neighbour-with-memory states, and substrate-zeroed states (res_norm in {1.0,0.9,0.2,0.0})",
+    "probe_validation_against_recorded_eval_behaviour": {
+      "resource_arm_final": "argmax HARVEST on 35/35 probes; recorded eval = 800/800 harvest steps, total 87.995",
+      "utd_final_zeroed_states": "argmax dominated by MOVE actions on zeroed probes; recorded zeroed eval = 800/800 move steps, total 8.000",
+      "utd_final_high_resource_states": "recorded intact eval = 788 harvest + 12 move steps, total 59.306",
+      "14d_agent1_final": "argmax HARVEST-dominated; recorded eval total 87.995 with 800 harvest steps",
+      "conclusion": "probe-derived argmax structure reproduces every recorded eval action histogram qualitatively; the checkpoint readouts are trustworthy"
+    },
+    "per_checkpoint": {
+      "14a_final": {"config": {"gamma": 0.999, "lam": 0.95}, "mean_p_REST": 0.2334, "max_p_REST": 0.2510, "mean_p_HARVEST": 0.1640, "mean_entropy_over_probes": 1.6624},
+      "14b_full_u1": {"config": {"gamma": 0.995, "lam": 1.0}, "mean_p_REST": 0.2899, "max_p_REST": 0.3099, "mean_p_HARVEST": 0.1476, "mean_entropy_over_probes": 1.5666, "eligible_state_p_REST": [0.290, 0.299, 0.302], "rest_prob_flat_in_A": true},
+      "14b_full_final": {"config": {"gamma": 0.995, "lam": 1.0}, "mean_p_REST": 0.0107, "max_p_REST": 0.0517, "mean_p_HARVEST": 0.0353, "mean_entropy_over_probes": 1.2957, "eligible_state_p_REST": [0.008, 0.009, 0.010], "dwell_p_REST_by_activation_M0.3": {"0.3": 0.008, "0.1": 0.008, "0.05": 0.009, "0.02": 0.009, "0.01": 0.009, "0.005": 0.009}},
+      "14b_resource_final": {"mean_p_REST": 0.0891, "max_p_REST": 0.1079, "mean_p_HARVEST": 0.5225, "argmax_harvest_fraction": "35/35"},
+      "14d_agent0_u1": {"mean_p_REST": 0.2218, "max_p_REST": 0.2442},
+      "14d_agent1_u1": {"mean_p_REST": 0.2305, "max_p_REST": 0.2412, "argmax_REST_fraction": "34/35"},
+      "14d_agent0_final": {"mean_p_REST": 0.0157, "max_p_REST": 0.0658, "mean_entropy_over_probes": 0.4234, "argmax_move_dominated": true},
+      "14d_agent1_final": {"mean_p_REST": 0.1094, "max_p_REST": 0.1682, "mean_entropy_over_probes": 1.1899, "argmax_harvest_fraction": "35/35"}
+    },
+    "rest_probability_evolution": "p_REST fell from ~0.22-0.31 after update 1 to ~0.01-0.11 at final across ALL probe states including gate-eligible states; probability is flat in activation and only mildly increasing in memory at every checkpoint",
+    "sustained_rest_reachability": {
+      "definition": "optimistic upper bound P(76 consecutive REST) <= (max conditional p_REST over probes)^76; state-dependence cannot raise this bound",
+      "bounds": {
+        "14b_full_u1": {"max_p_REST": 0.3099, "p_bound_76": 2.175e-39, "p_bound_50": 3.665e-26, "p_bound_25": 1.914e-13, "p_bound_10": 8.181e-06},
+        "14b_full_final": {"max_p_REST": 0.0517, "p_bound_76": 1.671e-98, "p_bound_50": 4.709e-65, "p_bound_25": 6.862e-33, "p_bound_10": 1.363e-13},
+        "14d_agent0_final": {"max_p_REST": 0.0658, "p_bound_76": 1.507e-90},
+        "14d_agent1_final": {"max_p_REST": 0.1682, "p_bound_76": 1.472e-59}
+      },
+      "uniform_policy_reference": "even a perfectly uniform policy (p_REST = 1/6) gives (1/6)^76 ~ 1.1e-59",
+      "expected_longest_rest_run_in_campaign": "~7 steps (ln(32000 transitions)/ln(1/0.25) at p~0.25); the required run length is 76-84",
+      "verified_in_data": {"rest_steps_all_learned_rollouts": 0, "eligible_steps_all_learned_rollouts": 0, "mean_recovery_per_update": "0.0 in all 40 UTD updates, all 2x20 14D updates, and both 14A smoke updates"}
+    },
+    "policy_change_metrics": {
+      "14b_full_u1_to_final": {"mean_abs_prob_diff": 0.1391, "argmax_agreement": "20/35", "mean_kl_final_vs_u1": 0.768},
+      "14d_agent0_u1_to_final": {"mean_abs_prob_diff": 0.2109, "argmax_agreement": "33/35", "mean_kl": 0.931},
+      "14d_agent1_u1_to_final": {"mean_abs_prob_diff": 0.1456, "argmax_agreement": "1/35", "mean_kl": 0.453},
+      "14d_agent0_final_vs_agent1_final": {"mean_abs_prob_diff": 0.2684, "argmax_agreement": "2/35", "mean_kl": 2.529},
+      "actor_max_abs_weight_delta": {
+        "14b_full_u1_to_final": 0.1267,
+        "14d_agent0_u1_to_final": 0.1001,
+        "14d_agent1_u1_to_final": 0.0835,
+        "14d_agent0_final_vs_agent1_final": 0.8364
+      }
+    }
+  },
+  "credit_assignment": {
+    "evidence_class": "reproduced_from_recorded_summary_and_source_audit",
+    "selection": {
+      "gamma": 0.995, "lambda": 1.0,
+      "gamma_to_dwell_500": 0.08157186144027832,
+      "retention_floor": 0.05,
+      "min_discounted_gap": 0.9113418014282253,
+      "min_gae_gap_at_step0": 0.9113418014282253,
+      "rejected_gamma": [0.99],
+      "rejected_lambda": [0.95, 0.99, 0.995, 0.997, 0.999],
+      "selection_rule": "smallest gamma keeping both agents' discounted self-return above continuous local harvest on center_patch and uniform, subject to gamma^500 >= 0.05; then smallest lambda preserving the same ordering for zero-critic GAE advantages at step 0, subject to (gamma*lambda)^500 >= 0.05",
+      "selection_inputs": "real Phase 12D schedule traces replayed through the production environment; no preset constants"
+    },
+    "gae_verification": {
+      "delayed_spike_matches_reference": true,
+      "concatenated_episodes_match_reference": true,
+      "terminal_step_advantage": 1.0,
+      "truncation_flag_zeros_bootstrap": true,
+      "training_consequence": "Phase 14 buffers whole 800-step episodes and marks only the final step done; the truncation path (which zeroes the bootstrap) is never taken, so episode boundaries are handled correctly"
+    },
+    "horizon_arithmetic": {
+      "lambda_equals_one_consequence": "GAE advantages reduce to Monte-Carlo return minus baseline; the credit horizon is independent of the critic",
+      "delayed_reward_retention": "a recovery reward arriving ~80 steps after the initiating rest would retain gamma^80 ~ 0.67 of its value in the advantage of the initiating action"
+    },
+    "critic_diagnostics": {
+      "capacity_probe_on_scripted_trace": {"initial_mse": 695.379, "final_mse": 41.890, "constant_baseline_mse": 53.205, "correlation_with_mc_returns": 0.504, "beat_constant_baseline": false, "epochs": 400},
+      "checkpoint_critic_probe_values_final_policy": {"harvest_states_mean": 10.771, "dwell_states_mean": 11.271, "eligible_states_mean": 11.647, "zeroed_states_mean": 9.711},
+      "interpretation": "the critic separates probe classes by <1 value unit and never saw a recovery event, so it carries no recovery-value premium; with lambda=1 this limits only baseline quality, not the credit horizon"
+    }
+  },
+  "ppo_training_dynamics": {
+    "evidence_class": "observed_from_log_and_summary_history",
+    "utd_full_arm": {"entropy_first_last": [1.734, 1.368], "entropy_max_uniform_reference": 1.7918, "entropy_collapsed": false, "approx_kl_typical_abs": "<=0.02", "critic_loss_first_last": [8.008, 0.945], "actor_weight_delta_per_update": "0.012-0.056", "mean_return_first_last": [21.896, 46.192]},
+    "resource_only_arm": {"entropy_first_last": [1.764, 0.989], "mean_return_first_last": [24.697, 62.282], "final_eval_total": 87.995},
+    "pheromone_arm": {"entropy_first_last": [1.769, 1.211], "mean_recovery_first_update": 5.090, "mean_recovery_last_update": 48.323, "mean_return_last_update": 105.303},
+    "two_agent_arm": {"agent0_entropy_first_last": [1.764, 0.423], "agent1_entropy_first_last": [1.770, 1.566], "agent0_entropy_collapsed": true, "agent1_final_eval_total": 87.995, "agent0_final_eval_total": 62.607},
+    "recovery_sampled_ever": false,
+    "note": "single-agent entropy stayed near uniform; the only entropy collapse observed anywhere is 14D agent 0 (0.423)"
+  },
+  "observation_and_architecture": {
+    "evidence_class": "reproduced_from_observation_layout_and_probe_readouts",
+    "layout": {"obs_dim": 32, "blocks": ["self", "neighbour_N", "neighbour_S", "neighbour_W", "neighbour_E"], "per_block_fields": ["activation", "memory", "fieldDepth", "baseline", "structuralResistance", "resource_normalised"], "position_indices": [30, 31], "m_indices": [1, 7, 13, 19, 25], "resource_indices": [5, 11, 17, 23, 29]},
+    "sufficiency_for_dwell_strategy": "own-cell A and M are visible every step; during an on-cell rest the decaying A is itself a progress signal, so a feed-forward policy conditioned on (A, M, res) can represent 'continue resting while A falls and M stays high'",
+    "insufficiency_for_return_strategy": "deposit cells beyond the 1-cell von-Neumann radius are unobservable and the policy has no recurrence or deposit-map channel; leave-and-return exploitation would have to rely on position indices and re-encounter",
+    "empirical_policy_response_to_substrate": "final full-observation policy p_REST is flat in activation across 0.3 -> 0.005 and rises only mildly with memory; the trained policy does not differentiate near-eligible states because no recovery event ever entered its training data"
+  },
+  "stage_result_extraction": {
+    "14a_infrastructure_checks_all_true": ["observation_dim_32", "border_move_clamped", "collision_denied", "reward_identity", "m_ablation_zeroes_m_only", "resource_only_zeroes_all_substrate", "scramble_changes_observation", "scramble_leaves_real_memory_untouched", "scramble_preserves_memory_multiset", "view_restore_is_exact", "weights_moved", "checkpoint_loaded", "resume_incremented_update_count", "final_checkpoint_matches_live_weights", "gae_delayed_spike_match", "gae_concatenated_episode_match"],
+    "14a_observation_probe": {"harvest_steps_to_memory": 75, "memory_max": 0.0512},
+    "14b": {"utd_eval": {"total": 59.306, "harvest": 51.316, "recovery": 0.0, "rest_steps": 0, "move_steps": 12, "harvest_steps": 788, "eligible_steps": 0, "deposit_cells": 5}, "resource_eval": {"total": 87.995, "harvest": 80.0, "harvest_steps": 800, "rest_steps": 0, "move_steps": 0}, "scripted_local_harvest_total": 87.995},
+    "14c": {"intact": 59.306, "zeroed_substrate": 8.0, "permuted_substrate": 32.613, "m_ablation_secondary": 39.64, "judgement": {"beats_local": false, "has_recovery": false, "depends_on_substrate": true, "self_conditioning_demonstrated": false, "gain_over_local": -28.689, "loss_when_substrate_zeroed": 51.306}},
+    "14d": {"agent0_free_total": 62.607, "agent1_free_total": 87.995, "agent1_partner_gain_action_matched": 0.0, "agent1_partner_gain_free_running": 0.0, "partner_dependence_demonstrated": false, "replay_positions_match": true, "suppression_test_informative": false},
+    "14e": {"held_out_intact_vs_zeroed": {"scarce_patch": [59.698, 8.0], "two_patches": [49.137, 8.0], "wide_patch": [59.080, 8.0]}, "low_resource_intact": 8.274, "low_resource_zeroed": 8.0, "shifted_start_intact": 51.406, "deterministic_repeat": true, "wide_patch_first_to_final_improvement": 51.080, "comparison": {"utd_total": 59.306, "utd_recovery": 0.0, "pheromone_total": 142.025, "pheromone_recovery": 54.025, "utd_minus_pheromone": -82.719}}
+  },
+  "pheromone_comparison_forensics": {
+    "evidence_class": "reproduced_from_compare_baselines_source_and_recorded_eval",
+    "matched_elements": ["32x32 grid", "movement clamping/collision", "harvest yield 0.1", "deposit quantum 0.12", "reward coefficients (resource 1.0, recovery 0.3, survival 0.01)", "observation width 32", "6-action space", "PPO architecture/trainer/budget (40 updates, 1 episode/update)", "gamma/lambda/seed"],
+    "differences_from_production": {
+      "recovery_gate": "0.3 * P paid whenever pheromone P > 0.1; there is no activation field and no decay-wait before eligibility",
+      "reward_timing": "deposits raise P on harvest steps themselves, so recovery reward accrues concurrently with harvesting (recorded eval: eligible_steps 800, rest_steps 0, harvest_steps 800)",
+      "degradation_reward": "absent (no field-depth term)",
+      "regeneration": "constant +0.02/step, uninhibited and uncapped beyond initial_resource, versus production A/D-inhibited, W2-coupled regeneration",
+      "memory_persistence": "diffusion D=0.2 and evaporation rho=0.05 give pheromone persistence on a ~20-step scale versus substrate M persisting far beyond the horizon",
+      "observation_content": "substrate channels other than the pheromone slot are structurally zero in the pheromone observation blocks"
+    },
+    "training_discoverability_contrast": {
+      "pheromone": "mean_recovery > 0 from update 1 (5.090) under the same near-uniform initial entropy",
+      "utd": "mean_recovery = 0.0 in every one of 40 updates (32,000 transitions)",
+      "interpretation": "this sub-comparison isolates reward-timing discoverability: the ungated arm's recovery reward entered the experience stream immediately, the gated arm's never did"
+    },
+    "pheromone_zeroed_observation_control": {"intact_total": 142.025, "zeroed_total": 142.025, "equal": true, "interpretation": "the pheromone policy's score is not conditioned on its memory observation; its recovery is a by-product of continuous harvesting, not learned substrate sensing"},
+    "confound_statement": "the -82.719 total gap is consistent with the activation-gate explanation but is not causally isolated to it: reward structure (no degradation term), regeneration dynamics, memory persistence and observation content all differ between the arms"
+  }
+}

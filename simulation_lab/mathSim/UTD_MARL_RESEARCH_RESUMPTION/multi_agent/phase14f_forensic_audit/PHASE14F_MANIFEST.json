@@ -1,0 +1,91 @@
+{
+  "phase": 14,
+  "phase_name": "forensic_audit_of_autonomous_discovery_failure",
+  "generated_utc": "2026-12-14T13:09:00Z",
+  "audit_directory": "multi_agent/phase14f_forensic_audit/",
+  "execution_details": {
+    "git_head_at_audit_start_and_end": "83766d17e10d08e3a78b69059d26be710ec1c279",
+    "git_head_commit_message": "Add phase14_autonomous_discovery research files",
+    "working_tree": "clean apart from this new audit directory (untracked deliverables only)",
+    "campaign_state": "Phase 14 campaign finished (run log ends EXIT=0); no run_phase14, Minecraft or gradle process running during the audit",
+    "methods": [
+      "static reads of Phase 14 sources, summary, manifest, report and run log",
+      "static reads of production substrate/reward/observation/PPO sources",
+      "read-only checkpoint inspection and policy/critic reconstruction from saved state dicts (torch.load, map_location=cpu)",
+      "in-memory arithmetic on recorded aggregates, histories, action sequences and scripted-dwell traces",
+      "no script with file-writing side effects was executed; no environment or backend was instantiated for training"
+    ],
+    "diagnostic_limitations": [
+      "per-step learned-rollout observation vectors are not persisted; REST-probability conditioning was measured on 35 layout-faithful probe observations reconstructed from the audited observation layout and cross-validated against recorded evaluation action histograms",
+      "the pheromone comparison arm saved no checkpoint; its audit rests on compare_baselines.py source, recorded histories and evaluation records",
+      "reachability figures are optimistic upper bounds (max conditional p_REST)^n, not trajectory rollouts"
+    ]
+  },
+  "input_inventory": {
+    "phase14_sources": {
+      "multi_agent/phase14_autonomous_discovery/phase14_env.py": "bafbdca469e08a1b81d9f1bd8311cfffa459540aaeb20e41bc25127764e814d4",
+      "multi_agent/phase14_autonomous_discovery/credit.py": "c7c6c05dc714dfdaae46eb8709cea69619aee44f0f75c8c9ea509f296bdefe47",
+      "multi_agent/phase14_autonomous_discovery/ppo_trainer.py": "1f8977208170099bb6f42a48e10c283feb3db54279e23b56f219d4bc3fa8a74d",
+      "multi_agent/phase14_autonomous_discovery/evaluation.py": "53121992b0ea22674edfeb7e8473997e45fa919924e102129e5bb8f07f17d542",
+      "multi_agent/phase14_autonomous_discovery/compare_baselines.py": "6ea8ebc135148c591f92f09e19840ff8339ad91e72c0b28b8afe40971b2e8c04",
+      "multi_agent/phase14_autonomous_discovery/run_phase14.py": "9c9721f567656622f1928e51f190745f856929d24e757eb6743c66dfaee5471c"
+    },
+    "phase14_sources_manifest_verified": true,
+    "phase14_evidence": {
+      "multi_agent/phase14_autonomous_discovery/PHASE14_REPORT.md": "21eb0e4c44795178eb77ee79276ecc3ea2affa35ef0e3d86f29333b0346eb85a",
+      "multi_agent/phase14_autonomous_discovery/PHASE14_SUMMARY.json": "24b90c9cd706ff6b5d70362606de7663aa1c602e9e9d5505bd4a8a27bc5c94a9",
+      "multi_agent/phase14_autonomous_discovery/PHASE14_MANIFEST.json": "c8f721aa8cc99ac057592295e6638330a7d80224be34dec64902f8388dc44f3e",
+      "multi_agent/phase14_autonomous_discovery/results/phase14_run.log": "79f66aef217eefe3c6d1331f0d8ec8706e2b83a6ca4246f282e7f1828361c1b3",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14a/update_001.pt": "99f51efae4f3615710294db142201fbeff90c80c2c8950912e8fccdb29b5f11f",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14a/update_final.pt": "5406ac849263350b506559c592790f46cb7ea477520cdfc7bc3341a59b50525d",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14b_full/update_001.pt": "6d8e2dfefe8f2bb470b7eb45d1225389c98bef901cce61fd0d1c6befa1e8885a",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14b_full/update_final.pt": "8cdeffa298e391c3020a2b31d23709cdd71f615bb7dd064a47bf75f6394af6a4",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14b_resource/update_001.pt": "6b21347dd82ef95797ccd52666e740e36a44b236cc1bb9df85edd00eca7d61f",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14b_resource/update_final.pt": "a9163b01628ac484d03fa8a968e4a67130ae523354b2ad03c2d0f804477712e9",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14d/agent0_update_001.pt": "a79bcfd48d6de3bd42752a843c49cc4d8eba88d7916de07e67bcfe86fc0e49de",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14d/agent0_update_final.pt": "9c82d443e4bbd52601dafe0a5bace72c2e23ec242069d2b15a50d9dd1e489105",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14d/agent1_update_001.pt": "cb1c991ea2f1f12680280dcb1c24761632a58bab8cd50eb2b89e1711eeed817a",
+      "multi_agent/phase14_autonomous_discovery/results/checkpoints/14d/agent1_update_final.pt": "2f83ceefd7fac284402461443cea32cffb20483c4ff9bb252a4ffc06b083c556"
+    },
+    "production_sources_inspected_read_only": {
+      "multi_agent/self_conditioning_experiment/sce_env.py": "874cc5598a6a5dbd9b024ffd32aa14da02d02b316d4ae802de8dee98a9316eab",
+      "multi_agent/self_conditioning_experiment/sce_common.py": "2a232c1fde60ae1c3efeacdb29515a9d98a5d94f4309fa3cdc353619fcdd864a",
+      "multi_agent/ma_env.py": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+      "multi_agent/b5_1_direct_m/b51_obs_adapter.py": "14dbdfdf037230e612df4e9d2091f3cda8fc6e2a71e653d355a0c734eed37234",
+      "multi_agent/phase12_substrate_economics/p12_common.py": "f81b5cf6582abde2671281867e70bac4a0b1f44daefc27546f3ff141a2350b98",
+      "multi_agent/phase12d_mutual_viability/harness.py": "52c4c9b70fdbce6e1988886e76c9750a62fd0b2b573af9963d8ba273df68df09",
+      "multi_agent/comparative_stigmergy/phase12b_forensic_audit/ppo_repair/ppo_architecture_repaired.py": "1698a7ea79df2484be786da74b0474dc1fc12afb37d3d42dc149d1e8a3492ff6",
+      "multi_agent/comparative_stigmergy/models/_diffusion.py": "4cfd6aaebfa0c4737e879686b6262df099124f1ffc0de63d8b9cb3f13f1a21d5",
+      "scripts/java_faithful_substrate.py": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "scripts/phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+      "scripts/faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "accelerated_backend/accelerated_substrate.py": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13"
+    },
+    "evidence_role_notes": {
+      "PHASE14_SUMMARY.json": "raw and derived evidence: stage aggregates, per-update training histories, recorded evaluation action/position sequences, scripted-dwell traces, credit-selection records",
+      "results/phase14_run.log": "raw evidence: backend activation line, per-update training metrics, stage timings",
+      "checkpoints": "raw evidence: actor/critic/optimizer state dicts and configs (no rollout buffers)",
+      "phase14 sources": "code under audit; also the campaign configuration",
+      "production sources": "equations/constants used to reproduce the gate, substrate and PPO arithmetic"
+    }
+  },
+  "output_inventory": {
+    "multi_agent/phase14f_forensic_audit/PHASE14F_REPORT.md": "full forensic report with evidence-labelled findings, failure-chain table, classifications A-H and the recommendation",
+    "multi_agent/phase14f_forensic_audit/PHASE14F_SUMMARY.json": "machine-readable classifications, failure chain, decision and unresolved questions",
+    "multi_agent/phase14f_forensic_audit/PHASE14F_DIAGNOSTICS.json": "quantified diagnostics: mechanism arithmetic, dwell sweep, checkpoint policy/critic probe statistics, reachability bounds, policy-change metrics, credit/critic records, pheromone confound enumeration",
+    "multi_agent/phase14f_forensic_audit/PHASE14F_MANIFEST.json": "this file",
+    "multi_agent/phase14f_forensic_audit/.keep": "directory-creation marker created during the audit; contains no evidence"
+  },
+  "compliance": {
+    "production_files_modified": false,
+    "phase14_files_modified": false,
+    "checkpoints_modified": false,
+    "training_launched": false,
+    "minecraft_launched": false,
+    "existing_reports_regenerated": false,
+    "git_state_changed": false,
+    "files_deleted_renamed_moved": false,
+    "phase14_source_hashes_match_phase14_manifest": true,
+    "phase14_and_production_hashes_reverified_after_audit": "see final verification pass recorded in the audit session; identical to the values above"
+  }
+}

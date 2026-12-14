@@ -1,0 +1,61 @@
+{
+  "phase": "14F",
+  "phase_name": "forensic_audit_of_autonomous_discovery_failure",
+  "generated_utc": "2026-12-14T12:58:00Z",
+  "audit_mode": "strictly read-only; no production or Phase 14 file modified; no training launched",
+  "headline": {
+    "original_phase14_conclusion_preserved": "Autonomous UTD self-conditioning was not demonstrated within the tested training budget.",
+    "primary_verified_failure": "exploration sampling of the required sustained REST sequence",
+    "primary_evidence": "rest_steps=0 and eligible_steps=0 in every recorded learned rollout; mean_recovery=0.0 in all UTD/14D training updates; checkpoint reachability bound P(76 consecutive REST) <= max p_REST^76 = 2.2e-39 (update-1 policy), 1.7e-98 (final policy); expected longest random REST run in the 32000-transition campaign ~7 steps versus the required 76-84",
+    "secondary_verified_contributor": "PPO reward-myopic suppression of REST: conditional p(REST) fell from ~0.22-0.31 (update 1) to ~0.01-0.11 (final) on identical probe states including gate-eligible states",
+    "substrate_design_context": "the activation gate additionally couples profitability to a >=~250-step prior harvest accumulation on one cell (dwell-200 total 77.40 < local-harvest 88.00; dwell-300 total 107.40 > 88.00), lengthening the exact behavioural programme that must be discovered"
+  },
+  "mechanism_audit": {
+    "verdict": "gate functioning exactly per production equations",
+    "gate": {"activation_below": 0.01, "memory_above": 0.1, "payout": "0.3 * M every eligible step on the occupied cell"},
+    "eligibility_latency": {"observed_rests_to_first_recovery": {"harvest100": 76, "harvest200": 82, "harvest300": 84, "harvest500": 83}, "deduced_band_steps": "74-122 from activation dissipation rates", "trajectory_dependent": true, "immediate_payout_on_eligibility": true},
+    "profitability_threshold": {"condition": "0.3 * M > 0.1 harvest opportunity, i.e. M > 1/3", "profitable_dwell_requires_prior_harvest_steps": "between 200 and 300 on the same cell"},
+    "gate_is_not_defective": "it implements a deliberate excitation-vs-memory separation; treat any future change as a design trade-off study, not a repair"
+  },
+  "classifications": [
+    {"id": "A_activation_mechanism", "verdict": "verified_functioning", "confidence": "high", "support": ["reward identity and gate read from production source", "scripted dwell traces match deduced decay arithmetic"], "contradicting": [], "uncertainty": []},
+    {"id": "B_exploration", "verdict": "verified_failure_primary", "confidence": "high", "support": ["zero REST steps and zero eligibility in all learned rollouts", "reachability upper bounds <= 2.2e-39 even at the most REST-friendly checkpoint", "expected longest random REST run ~7 steps"], "contradicting": [], "uncertainty": ["probe observations are layout-faithful reconstructions (validated against recorded eval action histograms) because per-step rollout observations were not persisted"]},
+    {"id": "C_credit_assignment", "verdict": "verified_functioning_unexercised", "confidence": "high", "support": ["gamma=0.995 lambda=1.0 selected from real traces", "gamma^500=0.0816 >= floor", "repaired GAE matches independent reference incl. episode concatenation", "lambda=1 reduces advantage to Monte-Carlo (horizon independent of critic)", "hypothetical delay-80 reward retains gamma^80 ~ 0.67"], "contradicting": [], "uncertainty": []},
+    {"id": "D_critic", "verdict": "weak_baseline_only", "confidence": "medium", "support": ["capacity probe MSE 41.9 vs constant baseline 53.2, correlation 0.504", "checkpoint critic values separate harvest/dwell/eligible probe classes by <1 unit"], "contradicting": [], "uncertainty": ["residual advantage-noise effect unquantified; no recovery event ever existed to value"]},
+    {"id": "E_observation_architecture", "verdict": "sufficient_for_dwell_limited_for_return", "confidence": "medium", "support": ["own-cell A and M visible every step; decaying A is a dwell-progress signal", "feed-forward policy representable for A,M-conditioned rest continuation", "substrate observation dependence demonstrated: intact 59.31 vs zeroed 8.00 vs permuted-M 32.61"], "contradicting": [], "uncertainty": ["deposit cells beyond the 1-cell radius are unobservable and no recurrence exists, so leave-and-return exploitation is under-supported and untested"]},
+    {"id": "F_ppo_optimisation", "verdict": "healthy_overall_with_verified_rest_suppression", "confidence": "high", "support": ["entropy 1.734->1.368 vs uniform max 1.792 (no single-agent collapse)", "|approx_kl| <= ~0.02", "actor deltas 0.012-0.056 per update", "p(REST) suppression across identical probe states"], "contradicting": [], "uncertainty": ["whether stronger entropy scheduling would change sampling outcomes is untested", "14D agent-0 entropy collapsed to 0.423 - localised, not campaign-wide"]},
+    {"id": "G_comparative_baseline", "verdict": "consistent_with_gate_attribution_not_causally_isolated", "confidence": "high", "support": ["pheromone recovery sampled from update 1 (5.09) under identical trainer and near-uniform entropy while UTD recovery stayed 0 across 32,000 transitions", "pheromone eval: eligible_steps 800, rest_steps 0, harvest_steps 800; zeroed-obs control equals intact total (142.03)"], "contradicting": ["score gap -82.72 also reflects absent degradation term, uninhibited regeneration, ~20-step pheromone persistence, and structurally zero substrate observation channels"], "uncertainty": ["no experiment isolates the gate alone across the total-score comparison"]},
+    {"id": "H_multi_agent_discovery", "verdict": "not_discovered_suppression_test_uninformative", "confidence": "high", "support": ["zero recovery for both agents in training and all three causal rollouts", "matched replay reproduced both agents' positions exactly", "agents diverged (argmax agreement 2/35; actor max|dW| 0.836); agent 1 reached the harvest optimum 87.995"], "contradicting": [], "uncertainty": ["with a zero recovery baseline, partner suppression cannot detect anything; Phase 12D controlled-schedule findings are unaffected"]}
+  ],
+  "failure_chain": [
+    {"link": "policy assigns REST probability", "status": "verified_functioning"},
+    {"link": "76-84-step REST sequence sampled", "status": "verified_failure_primary"},
+    {"link": "activation decays during rest", "status": "verified_functioning"},
+    {"link": "eligibility reached -> payout", "status": "verified_functioning"},
+    {"link": "strategy profitability", "status": "functioning_but_requires_prior_accumulation"},
+    {"link": "credit propagation to earlier rests", "status": "functioning_unexercised"},
+    {"link": "critic recovery-value representation", "status": "weak_unresolved_secondary"},
+    {"link": "PPO reinforcement of rest", "status": "verified_contributor_secondary"},
+    {"link": "observation sufficiency", "status": "functioning_for_dwell_limited_for_return"}
+  ],
+  "recommendation": {
+    "decision": "Option 2 - retain the production substrate and the architecture; change the exploration methodology",
+    "justification": "the only verified primary bottleneck is sampling reachability of the sustained REST programme; credit, gate, payout and dwell-relevant observation all function",
+    "proposed_next_phase": "14G exploration-mechanism experiment (proposal only, not executed in 14F)",
+    "proposed_design": ["temporally correlated exploration (sticky/k-step repeated actions or macro-actions) under the unchanged production environment", "stronger or annealed entropy schedule with per-update REST-run-length histograms as a pre-registered diagnostic", "optional seeded-exploration demonstration episodes that change sampling only, never rewards or substrate", "same three-part self-conditioning judge and same prohibitions"],
+    "staged_fallbacks": [
+      "if exploration changes still never sample a qualifying dwell: Option 1 arm (recurrent/temporal-memory policy) targeted at leave-and-return exploitation, whose observation limitation is real",
+      "Option 3 (credit changes) is not indicated: delay-80 credit retention is ~0.67 with Monte-Carlo advantages",
+      "Option 4 (gate revision) is not justified by this audit; if ever studied, frame it as a substrate design trade-off with the excitation/memory separation semantics made explicit"
+    ],
+    "production_substrate_should_remain_unchanged": true,
+    "phase12d_controlled_findings_unaffected": true
+  },
+  "unresolved_questions": [
+    "whether a temporally correlated exploration scheme can sample a qualifying dwell within a reasonable budget (untested by design in this audit)",
+    "the size of the critic's residual advantage-noise effect had recovery rewards existed",
+    "whether leave-and-return exploitation is learnable at all under the current local observation (never sampled)",
+    "the isolated contribution of the activation gate to the pheromone-arm total-score gap"
+  ],
+  "deliverables": ["PHASE14F_REPORT.md", "PHASE14F_SUMMARY.json", "PHASE14F_MANIFEST.json", "PHASE14F_DIAGNOSTICS.json"]
+}
