@@ -1,0 +1,144 @@
+{
+  "phase": "14G_postmortem",
+  "phase_name": "Phase 14G Forensic Audit",
+  "generated_utc": "2026-12-14T18:09:54Z",
+  "audit_git_head": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "campaign_git_head": "83766d17e10d08e3a78b69059d26be710ec1c279",
+  "git_head_discrepancy_explained": "Post-campaign commit 02ff40d added phase14f and phase14g tracking directories only; no source file changed",
+  "campaign_start_utc": "2026-12-14T16:38:00Z",
+  "campaign_finish_utc": "2026-12-14T17:12:56Z",
+  "campaign_elapsed_seconds": 2095.878753185272,
+  "campaign_identity_verified": true,
+  "source_hashes_match_manifest": true,
+  "production_files_unchanged": true,
+  "phase14_files_unchanged": true,
+  "phase14f_files_unchanged": true,
+  "invalidated_run_isolated": true,
+  "evaluation_complete": true,
+  "evaluation_seeds": [0, 1, 2],
+  "held_out_layouts_covered": ["wide_patch", "two_patches", "scarce_patch"],
+
+  "outcome": {
+    "classification": "E",
+    "autonomous_recovery_seed0": 0.0,
+    "autonomous_recovery_seed1": 0.0,
+    "autonomous_recovery_seed2": 0.0,
+    "mean_intact_total": 34.67,
+    "std_intact_total": 37.71,
+    "local_harvest_baseline": 87.9953511347585,
+    "phase14_baseline_total": 59.31,
+    "claim1_recovery_discovery": false,
+    "claim2_substrate_dependent": false,
+    "claim3_economic_advantage": false,
+    "two_agent_campaign": "skipped_claim1_not_met"
+  },
+
+  "seed_results": [
+    {
+      "seed": 0,
+      "intact_total": 7.9999999999999,
+      "intact_recovery": 0.0,
+      "zeroed_total": 7.9999999999999,
+      "zeroed_recovery": 0.0,
+      "local_total": 87.9953511347585,
+      "action_histogram": {"HARVEST": 0, "REST": 800, "MOVE": 0},
+      "mean_p_rest": 0.8359,
+      "policy_state": "pure_REST"
+    },
+    {
+      "seed": 1,
+      "intact_total": 7.9999999999999,
+      "intact_recovery": 0.0,
+      "zeroed_total": 7.9999999999999,
+      "zeroed_recovery": 0.0,
+      "local_total": 87.9953511347585,
+      "action_histogram": {"HARVEST": 0, "REST": 800, "MOVE": 0},
+      "mean_p_rest": 0.6943,
+      "policy_state": "pure_REST"
+    },
+    {
+      "seed": 2,
+      "intact_total": 87.9953511347585,
+      "intact_recovery": 0.0,
+      "zeroed_total": 87.9953511347585,
+      "zeroed_recovery": 0.0,
+      "local_total": 87.9953511347585,
+      "action_histogram": {"HARVEST": 800, "REST": 0, "MOVE": 0},
+      "mean_p_rest": 0.0208,
+      "policy_state": "pure_HARVEST"
+    }
+  ],
+
+  "wrapper_mechanics": {
+    "sticky_p": 0.95,
+    "k": 16,
+    "action_persistence_scope": "environment_actions_not_policy_decisions",
+    "log_prob_stored": "behavior_log_b_not_policy_log_pi",
+    "ppo_ratio_in_update": "pi_new_a_s_divided_by_b_old_a_s_prev_a",
+    "wrapper_removed_at_evaluation": true,
+    "evaluation_uses_sticky_p_0_k_1": true
+  },
+
+  "ppo_probability_attribution": {
+    "ratio_formula": "exp(log_pi_new(a|s) - log_b_old(a|s,a_prev))",
+    "implementation_error": false,
+    "structural_pathology": true,
+    "forced_rest_gradient_amplification": 1.044,
+    "voluntary_rest_gradient_amplification": 133.3,
+    "amplification_basis": "pi_old_REST=0.15, sticky_p=0.95",
+    "gradient_asymmetry_ratio": 127.7,
+    "fraction_of_rest_that_is_forced": 0.95,
+    "net_effect": "gradient_on_REST_dominated_by_rare_voluntary_transitions_at_133x_magnitude"
+  },
+
+  "learning_signal": {
+    "b1_sticky_095_recovery_events": 293,
+    "b1_sticky_095_qualifying_runs_ge76": 7,
+    "b1_sticky_095_max_rest_run": 248,
+    "b1_sticky_095_entropy_collapse": true,
+    "b1_sticky_095_entropy_start": 1.710,
+    "b1_sticky_095_entropy_end": 0.170,
+    "b1_sticky_095_pREST_start": 0.158,
+    "b1_sticky_095_pREST_end": 0.229,
+    "b1_sticky_095_clip_fraction_update1": 1.000,
+    "b2_persist_16_clip_fraction_throughout": 0.0,
+    "b2_persist_16_max_run_capped_at": 64,
+    "b2_persist_64_recovery_events": 523,
+    "b2_persist_64_qualifying_runs_ge76": 2,
+    "d_combined_pREST_final": 0.836,
+    "d_combined_recovery_all_updates": 0.0,
+    "d_combined_policy_state": "pure_REST_collapse"
+  },
+
+  "recurrent_readiness": {
+    "flat_rollout_storage_present": true,
+    "gae_correct": true,
+    "episode_boundary_tracking_present": true,
+    "recurrent_actor_architecture": false,
+    "hidden_state_storage_in_buffer": false,
+    "sequential_minibatch_construction": false,
+    "burn_in_support": false,
+    "recurrent_log_prob_evaluation": false,
+    "components_reusable": ["environment", "reward", "observation", "RolloutBuffer_storage", "GAE_computation", "PPO_clipping", "checkpoint_structure"],
+    "components_requiring_new_implementation": ["LSTM_or_GRU_actor_critic", "sequential_rollout_buffer", "recurrent_minibatch_construction", "per_episode_h0_reset", "recurrent_forward_in_update"]
+  },
+
+  "root_cause_classification": {
+    "primary": "E_wrapper_prevents_autonomous_behaviour_acquisition",
+    "secondary": "A_gradient_asymmetry_between_forced_and_voluntary_REST",
+    "tertiary": "BC_reward_dilution_from_advantage_normalisation",
+    "not_found": ["implementation_error_in_ratio", "incorrect_GAE", "wrong_evaluation_procedure", "substrate_or_reward_bug"],
+    "note": "The probability accounting is not incorrect but creates a structurally pathological gradient regime"
+  },
+
+  "recommended_next_experiment": {
+    "name": "Phase 14H — Recurrent Autonomous Self-Conditioning",
+    "architecture": "LSTM_or_GRU_feedforward_actor_critic",
+    "hypothesis": "Recurrent hidden state allows policy to represent elapsed REST duration and generate autonomous qualifying sequences",
+    "wrapper": "none",
+    "production_substrate_unchanged": true,
+    "production_reward_unchanged": true,
+    "production_observation_unchanged": true,
+    "falsified_by": "zero_recovery_across_3_seeds_and_40_updates_in_autonomous_evaluation"
+  }
+}

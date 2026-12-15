@@ -1,0 +1,700 @@
+{
+  "phase": "14H",
+  "phase_name": "Recurrent Autonomous Self-Conditioning",
+  "generated_utc": "2026-12-15T00:48:43Z",
+  "git_head_before_implementation": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "git_head_before_campaign": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "git_head_after_campaign": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "campaign_start_utc": "2026-12-15T00:02:57Z",
+  "campaign_finish_utc": "2026-12-15T00:47:11Z",
+  "updates_requested": 40,
+  "seeds_requested": [
+    0,
+    1,
+    2
+  ],
+  "seeds_completed": [
+    0,
+    1,
+    2
+  ],
+  "evaluation_conditions": [
+    "intact",
+    "zeroed",
+    "permuted",
+    "m_ablation",
+    "local_harvest"
+  ],
+  "held_out_geometries": [
+    "wide_patch",
+    "two_patches",
+    "scarce_patch"
+  ],
+  "outcome": {
+    "claim1_recovery_discovery": false,
+    "claim2_substrate_dependent": false,
+    "claim3_economic_advantage": false,
+    "outcome_class": "E",
+    "mean_intact_recovery": 0.0,
+    "mean_zeroed_recovery": 0.0,
+    "mean_intact_total": 87.99535113475845,
+    "mean_local_total": 87.99535113475845,
+    "mean_gain_over_local": 0.0,
+    "intact_recovery_per_seed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "zeroed_recovery_per_seed": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "intact_total_per_seed": [
+      87.99535113475847,
+      87.99535113475847,
+      87.99535113475847
+    ],
+    "local_total_per_seed": [
+      87.99535113475847,
+      87.99535113475847,
+      87.99535113475847
+    ],
+    "recovery_events_per_seed": [
+      0,
+      0,
+      0
+    ],
+    "claim1_every_seed_recovery": false,
+    "claim1_every_seed_event": false,
+    "earliest_verified_failure": "substrate_construction_or_rest_sequence_generation",
+    "full_success": false
+  },
+  "seed_results": [
+    {
+      "seed": 0,
+      "updates": 40,
+      "claims": {
+        "claim1_recovery_discovery": false,
+        "claim2_substrate_dependent": false,
+        "claim3_economic_advantage": false,
+        "outcome_class": "E",
+        "intact_recovery": 0.0,
+        "zeroed_recovery": 0.0,
+        "intact_total": 87.99535113475847,
+        "zeroed_total": 87.99535113475847,
+        "local_total": 87.99535113475847,
+        "gain_over_local": 0.0,
+        "recovery_loss_when_zeroed": 0.0,
+        "note": "Claim 1 requires production recovery reward, not merely resting. Claim 2 requires that reward to fall when the substrate observation is zeroed. Claim 3 requires a matched local-harvest advantage."
+      },
+      "outcome": "E",
+      "intact": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "recovery_events": 0,
+        "harvest_steps": 800,
+        "rest_steps": 0,
+        "move_steps": 0,
+        "max_rest_run": 0,
+        "mean_rest_run": 0.0,
+        "qualifying_rest_runs": 0,
+        "runs_reaching_eligibility": 0,
+        "runs_with_recovery": 0,
+        "eligible_steps": 0,
+        "mean_p_rest": 0.16391694776713847,
+        "action_fractions": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "action_histogram": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "rest_run_lengths": []
+      },
+      "zeroed": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "permuted": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "m_ablation": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "local_harvest": {
+        "total": 87.99535113475847,
+        "recovery": 0.0
+      },
+      "training": {
+        "final_training_recovery": 0.0,
+        "final_training_total": 35.39403354373335,
+        "best_training_recovery": 0.0,
+        "best_training_max_rest_run": 8,
+        "training_recovery_updates": 0,
+        "training_qualifying_runs": 0,
+        "training_runs_reaching_eligibility": 0,
+        "training_recovery_events": 0,
+        "mean_rest_advantage": {
+          "first": 4.229253423615229,
+          "last": 0.3411139284753893,
+          "mean": 1.4127502894857906,
+          "min": -0.792508538253813,
+          "max": 4.593337774606841,
+          "count_updates": 40,
+          "rest_samples": 5558
+        },
+        "entropy": {
+          "first": 1.7871136665344238,
+          "last": 1.696449875831604,
+          "min": 1.6747863292694092
+        },
+        "p_rest": {
+          "first": 0.1669795785471797,
+          "last": 0.17358923701569437,
+          "max": 0.18859567247331144
+        },
+        "hidden_state": {
+          "mean_actor_variance_over_time": 0.00046985737549300156,
+          "mean_actor_h_step_change": 0.026142444671677305,
+          "all_initial_states_zero": true
+        },
+        "critic_explained_variance": {
+          "mean": -0.0191589440387013,
+          "last": -0.026018803517091404
+        },
+        "entropy_interventions": []
+      },
+      "held_out": {
+        "wide_patch": {
+          "intact_total": 87.99535113475847,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475847,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "two_patches": {
+          "intact_total": 87.99535113475554,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475554,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "scarce_patch": {
+          "intact_total": 34.67591273413156,
+          "intact_recovery": 0.0,
+          "zeroed_total": 34.67591273413156,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        }
+      },
+      "evaluation_flags": {
+        "wrapper_absent": true,
+        "deterministic_argmax": true,
+        "hidden_state_reset_at_start": true,
+        "initial_hidden_l2": [
+          0.0
+        ],
+        "action_histogram_intact": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "intact_max_rest_run": 0,
+        "intact_qualifying_rest_runs": 0,
+        "intact_runs_reaching_eligibility": 0
+      },
+      "determinism": {
+        "repeat_actions_match": true,
+        "actions_first": 800,
+        "actions_repeat": 800
+      }
+    },
+    {
+      "seed": 1,
+      "updates": 40,
+      "claims": {
+        "claim1_recovery_discovery": false,
+        "claim2_substrate_dependent": false,
+        "claim3_economic_advantage": false,
+        "outcome_class": "E",
+        "intact_recovery": 0.0,
+        "zeroed_recovery": 0.0,
+        "intact_total": 87.99535113475847,
+        "zeroed_total": 87.99535113475847,
+        "local_total": 87.99535113475847,
+        "gain_over_local": 0.0,
+        "recovery_loss_when_zeroed": 0.0,
+        "note": "Claim 1 requires production recovery reward, not merely resting. Claim 2 requires that reward to fall when the substrate observation is zeroed. Claim 3 requires a matched local-harvest advantage."
+      },
+      "outcome": "E",
+      "intact": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "recovery_events": 0,
+        "harvest_steps": 800,
+        "rest_steps": 0,
+        "move_steps": 0,
+        "max_rest_run": 0,
+        "mean_rest_run": 0.0,
+        "qualifying_rest_runs": 0,
+        "runs_reaching_eligibility": 0,
+        "runs_with_recovery": 0,
+        "eligible_steps": 0,
+        "mean_p_rest": 0.10682009027339517,
+        "action_fractions": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "action_histogram": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "rest_run_lengths": []
+      },
+      "zeroed": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "permuted": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "m_ablation": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "local_harvest": {
+        "total": 87.99535113475847,
+        "recovery": 0.0
+      },
+      "training": {
+        "final_training_recovery": 0.0,
+        "final_training_total": 32.29646801296594,
+        "best_training_recovery": 0.0,
+        "best_training_max_rest_run": 5,
+        "training_recovery_updates": 0,
+        "training_qualifying_runs": 0,
+        "training_runs_reaching_eligibility": 0,
+        "training_recovery_events": 0,
+        "mean_rest_advantage": {
+          "first": 4.464088761630226,
+          "last": 0.08827885341056914,
+          "mean": 1.797385894787098,
+          "min": -0.7402775636788224,
+          "max": 4.646550781542761,
+          "count_updates": 40,
+          "rest_samples": 5219
+        },
+        "entropy": {
+          "first": 1.7896908521652222,
+          "last": 1.7097896337509155,
+          "min": 1.7097896337509155
+        },
+        "p_rest": {
+          "first": 0.17069651084020734,
+          "last": 0.14062710596248507,
+          "max": 0.17977071963250638
+        },
+        "hidden_state": {
+          "mean_actor_variance_over_time": 0.0005865120800804686,
+          "mean_actor_h_step_change": 0.0184202724560935,
+          "all_initial_states_zero": true
+        },
+        "critic_explained_variance": {
+          "mean": -0.010887889820786183,
+          "last": 0.03353040546476527
+        },
+        "entropy_interventions": []
+      },
+      "held_out": {
+        "wide_patch": {
+          "intact_total": 87.99535113475847,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475847,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "two_patches": {
+          "intact_total": 87.99535113475554,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475554,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "scarce_patch": {
+          "intact_total": 34.67591273413156,
+          "intact_recovery": 0.0,
+          "zeroed_total": 34.67591273413156,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        }
+      },
+      "evaluation_flags": {
+        "wrapper_absent": true,
+        "deterministic_argmax": true,
+        "hidden_state_reset_at_start": true,
+        "initial_hidden_l2": [
+          0.0
+        ],
+        "action_histogram_intact": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "intact_max_rest_run": 0,
+        "intact_qualifying_rest_runs": 0,
+        "intact_runs_reaching_eligibility": 0
+      },
+      "determinism": {
+        "repeat_actions_match": true,
+        "actions_first": 800,
+        "actions_repeat": 800
+      }
+    },
+    {
+      "seed": 2,
+      "updates": 40,
+      "claims": {
+        "claim1_recovery_discovery": false,
+        "claim2_substrate_dependent": false,
+        "claim3_economic_advantage": false,
+        "outcome_class": "E",
+        "intact_recovery": 0.0,
+        "zeroed_recovery": 0.0,
+        "intact_total": 87.99535113475847,
+        "zeroed_total": 87.99535113475847,
+        "local_total": 87.99535113475847,
+        "gain_over_local": 0.0,
+        "recovery_loss_when_zeroed": 0.0,
+        "note": "Claim 1 requires production recovery reward, not merely resting. Claim 2 requires that reward to fall when the substrate observation is zeroed. Claim 3 requires a matched local-harvest advantage."
+      },
+      "outcome": "E",
+      "intact": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "recovery_events": 0,
+        "harvest_steps": 800,
+        "rest_steps": 0,
+        "move_steps": 0,
+        "max_rest_run": 0,
+        "mean_rest_run": 0.0,
+        "qualifying_rest_runs": 0,
+        "runs_reaching_eligibility": 0,
+        "runs_with_recovery": 0,
+        "eligible_steps": 0,
+        "mean_p_rest": 0.16062452377751468,
+        "action_fractions": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0
+        },
+        "action_histogram": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "rest_run_lengths": []
+      },
+      "zeroed": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "permuted": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "m_ablation": {
+        "total": 87.99535113475847,
+        "recovery": 0.0,
+        "max_rest_run": 0
+      },
+      "local_harvest": {
+        "total": 87.99535113475847,
+        "recovery": 0.0
+      },
+      "training": {
+        "final_training_recovery": 0.0,
+        "final_training_total": 44.889457224891174,
+        "best_training_recovery": 0.0,
+        "best_training_max_rest_run": 6,
+        "training_recovery_updates": 0,
+        "training_qualifying_runs": 0,
+        "training_runs_reaching_eligibility": 0,
+        "training_recovery_events": 0,
+        "mean_rest_advantage": {
+          "first": 3.8433719545785534,
+          "last": 1.360708383429279,
+          "mean": 1.9151527982499998,
+          "min": -1.5310763993475203,
+          "max": 4.340826045885245,
+          "count_updates": 40,
+          "rest_samples": 5781
+        },
+        "entropy": {
+          "first": 1.787619948387146,
+          "last": 1.441613793373108,
+          "min": 1.441613793373108
+        },
+        "p_rest": {
+          "first": 0.17939059752970934,
+          "last": 0.17250772524625063,
+          "max": 0.19413628589361906
+        },
+        "hidden_state": {
+          "mean_actor_variance_over_time": 0.0005548246559900603,
+          "mean_actor_h_step_change": 0.012305973099915615,
+          "all_initial_states_zero": true
+        },
+        "critic_explained_variance": {
+          "mean": -0.03632170479567811,
+          "last": -0.023885895385021838
+        },
+        "entropy_interventions": []
+      },
+      "held_out": {
+        "wide_patch": {
+          "intact_total": 87.99535113475847,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475847,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "two_patches": {
+          "intact_total": 87.99535113475554,
+          "intact_recovery": 0.0,
+          "zeroed_total": 87.99535113475554,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        },
+        "scarce_patch": {
+          "intact_total": 34.67591273413156,
+          "intact_recovery": 0.0,
+          "zeroed_total": 34.67591273413156,
+          "zeroed_recovery": 0.0,
+          "note": "Held-out layout, reported separately from the primary judgement."
+        }
+      },
+      "evaluation_flags": {
+        "wrapper_absent": true,
+        "deterministic_argmax": true,
+        "hidden_state_reset_at_start": true,
+        "initial_hidden_l2": [
+          0.0
+        ],
+        "action_histogram_intact": {
+          "0": 800,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "intact_max_rest_run": 0,
+        "intact_qualifying_rest_runs": 0,
+        "intact_runs_reaching_eligibility": 0
+      },
+      "determinism": {
+        "repeat_actions_match": true,
+        "actions_first": 800,
+        "actions_repeat": 800
+      }
+    }
+  ],
+  "integrity": {
+    "production_files_unchanged": true,
+    "protected_file_count": 29,
+    "source_hashes": {
+      "multi_agent/phase14h_recurrent_autonomous_discovery/PHASE14H_PREIMPLEMENTATION_AUDIT.md": "563498c8929bb87b353ef4a585ae6e5fed4391330a4e40b75ef3ef1168c29c33",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/phase14h_config.py": "85886a11e6157e99c67c0fea705ce1b077d8c0303e28e34cd8e0d39e87760541",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/phase14h_architecture.py": "6f22807a740b3d3217bc20a4c7793e28102a1d9ef50f598fcada0ddbaddcd72e",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/phase14h_trainer.py": "caa8445949357a87c6dc841c7bfd2cefe8ae9e27f7708339eea09619dde8bcea",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/phase14h_evaluation.py": "8a192ab2bdc31d9d99b97398e4522bd294c511f68506de4dd834fca92a367091",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/phase14h_tests.py": "14b1327f93ea2e171f58252de4611ea5709aaf1bc517a7e39afcb441e0fdc130",
+      "multi_agent/phase14h_recurrent_autonomous_discovery/run_phase14h.py": "9327999739011ac0b935f0680d3b44c39cfe8b45a9f3c5953435fe7ea1d9b3ee"
+    }
+  },
+  "external_persistence": {
+    "forbidden_tokens": [
+      "Explorer(",
+      "sticky_p",
+      "from exploration import",
+      "import exploration"
+    ],
+    "hits": {
+      "phase14h_architecture.py": [],
+      "phase14h_trainer.py": [],
+      "phase14h_evaluation.py": []
+    },
+    "scanned_files": [
+      "phase14h_architecture.py",
+      "phase14h_trainer.py",
+      "phase14h_evaluation.py"
+    ],
+    "run_phase14h_note": "orchestration module; it imports the trainer and evaluation modules and does not import any exploration/persistence wrapper",
+    "no_external_persistence": true,
+    "agent_flag": false,
+    "evaluation_flag": false,
+    "sticky_wrapper_used": false
+  },
+  "configuration": {
+    "generated_utc": "2026-12-15T00:02:57Z",
+    "git_head": "02ff40d80219067bfb628231492b307c33d8d39c",
+    "updates": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "episode_horizon": 800,
+    "observation_dim": 32,
+    "n_actions": 6,
+    "hidden_dim": 64,
+    "lstm_layers": 1,
+    "gamma": 0.995,
+    "lam": 1.0,
+    "learning_rate": 0.0003,
+    "clip_epsilon": 0.2,
+    "entropy_coeff_initial": 0.01,
+    "entropy_intervention_threshold": 0.9,
+    "entropy_intervention_by_update": 10,
+    "entropy_intervention_value": 0.05,
+    "value_loss_weight": 1.0,
+    "value_coeff_stored_in_phase14": 0.5,
+    "ppo_epochs": 4,
+    "episodes_per_update": 1,
+    "sequence_mode": "complete_episode",
+    "external_persistence": false,
+    "train_geometry": "center_patch",
+    "train_starts": [
+      [
+        16,
+        16
+      ]
+    ],
+    "held_out_geometries": [
+      "wide_patch",
+      "two_patches",
+      "scarce_patch"
+    ],
+    "eval_conditions": [
+      [
+        "intact",
+        "full",
+        false
+      ],
+      [
+        "zeroed",
+        "resource_only",
+        false
+      ],
+      [
+        "permuted",
+        "full",
+        true
+      ],
+      [
+        "m_ablation",
+        "m_ablation",
+        false
+      ]
+    ],
+    "local_harvest": "HARVEST every step, same geometry and start, no policy",
+    "prohibitions": [
+      "no change to production UTD activation/memory/decay equations",
+      "no change to production recovery eligibility conditions",
+      "no change to production resource regeneration",
+      "no change to production reward coefficients",
+      "no special reward for depositing substrate",
+      "no resting bonus",
+      "no cooperation bonus",
+      "no artificial activation-progress reward",
+      "no modified recovery thresholds",
+      "no manually prescribed dwell duration",
+      "no oracle action schedule",
+      "no hardcoded harvest-then-rest strategy",
+      "no external sticky-action or k-step persistence wrapper",
+      "no claim of recovery discovery from a policy that only rests",
+      "no claim of cooperation from independent self-exploitation"
+    ]
+  },
+  "failures": [],
+  "deviations": [
+    "value loss is unweighted MSE; Phase 14 stored value_coeff=0.5 but did not apply it",
+    "complete-episode sequences are used; no TBPTT chunks or burn-in",
+    "one Adam step per episode per epoch because timesteps are not shuffled",
+    "one episode per update, matching the Phase 14/14G budget"
+  ],
+  "historical_comparison": {
+    "phase14_feedforward_ppo": {
+      "mean_total": 59.31,
+      "recovery": 0.0,
+      "source": "phase14g_postmortem/PHASE14G_POSTMORTEM_REPORT.md section 6"
+    },
+    "phase14g_final": {
+      "mean_total": 34.67,
+      "recovery": 0.0,
+      "source": "phase14g_postmortem/PHASE14G_POSTMORTEM_REPORT.md section 6.2"
+    },
+    "local_harvest_historical": {
+      "mean_total_approximately": 88.0,
+      "reported_prefix": 87.9954,
+      "recovery": 0.0,
+      "source": "Phase 14G evaluation, recomputed in this campaign on the same rule"
+    },
+    "phase12d_scripted_self_return": {
+      "learned": false,
+      "controller": "self_return",
+      "geometry": "center_patch",
+      "initial_resource": 100.0,
+      "dwell": 500,
+      "seed": 0,
+      "per_agent_gain_over_local": 35.98517872626584,
+      "record_id": "center_patch_R100_self_return_d500_w180_s0_supnone_st14-16_18-16",
+      "population_mean_gain_agent_a": 45.581393201419274,
+      "population_source": "phase12d_mutual_viability/PHASE12D_SUMMARY.json populations.self_return.mean_gain_A"
+    }
+  },
+  "phase12d_note": "Phase 12D is a scripted existence reference, not learned behaviour. It shows the production gate can be exploited by a prescribed strategy.",
+  "single_agent_only": true,
+  "two_agent_campaign": "not_run_by_design"
+}

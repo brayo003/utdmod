@@ -1,0 +1,96 @@
+{
+  "phase": "14I",
+  "phase_name": "Phase 14I \u2014 Autonomous Discovery Bottleneck Isolation",
+  "generated_utc": "2026-12-15T03:42:08Z",
+  "git_head_before": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "git_head_after": "02ff40d80219067bfb628231492b307c33d8d39c",
+  "git_head_unchanged": true,
+  "production_files_unchanged": true,
+  "protected_files_changed": [],
+  "stage_a_passed": true,
+  "stage_b_any_qualifying": true,
+  "stage_b_b1_best_max_rest_run": 8,
+  "stage_b_b2_best_max_rest_run": 192,
+  "stage_c_classification": "CREDIT_SIGNAL_POSITIVE",
+  "stage_d_exploration_mode": "B2",
+  "evaluation_mean_intact_total": 77.29368585217073,
+  "evaluation_mean_recovery": 0.0,
+  "evaluation_any_success": false,
+  "classifications": [
+    "POLICY_RETENTION_FAILURE"
+  ],
+  "earliest_verified_bottleneck": "POLICY_RETENTION_FAILURE",
+  "source_hashes": {
+    "PHASE14I_PRELIMINARY_AUDIT.md": "ee9b2ed0e967602faedc4a3ab7e8d8bf541251f9eac5caa70277e1d00704ae25",
+    "phase14i_config.py": "32ffbaa70ce3525296e3f83442e241927cc4495d6ebff51190c9a01cbc5fae35",
+    "phase14i_positive_control.py": "69483b916d7c8ec38f055a65ef3a832338ee7d9df30c0cc8e6232fe51a6e488c",
+    "phase14i_sequence_generation.py": "d134ab556a703eaf8d373fa3654f8390ce0dd917a5b0de1796d8632680f21a6e",
+    "phase14i_credit_analysis.py": "d8a15f9fd464525c126391e21849525e84f7039eefd8a82f818b0638fd63b479",
+    "phase14i_learning.py": "6be532d283f22474bcb4927819fc5dfa6049f8b3cbc54756e2cb71978dedb1a4",
+    "phase14i_evaluation.py": "b26eb070d100b5ae9408c869f8c0a7e79cba63c9853131f79bad9dfdcb7aa090",
+    "phase14i_tests.py": "235cd96b9faba4a5a510c9364b4726c8d9dd1effdfa0da8f28bae4c598d70537",
+    "run_phase14i.py": "5cc98074cabb41bc28998b216759b648e477dcd84558d9e0dbf1014d38c4862f"
+  },
+  "configuration": {
+    "stage_a_harvest_steps": 300,
+    "stage_a_rest_steps": 150,
+    "stage_b_updates": 40,
+    "stage_d_updates": 40,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "gamma": 0.995,
+    "lam": 1.0,
+    "b1_logit_boost": 2.0,
+    "b1_m_boost_threshold": 0.05,
+    "b2_durations": [
+      1,
+      8,
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "historical_comparison": {
+    "phase14_feedforward_ppo": {
+      "mean_total": 59.31,
+      "recovery": 0.0
+    },
+    "phase14g_final": {
+      "mean_total": 34.67,
+      "recovery": 0.0
+    },
+    "phase14h_recurrent_ppo": {
+      "mean_total": 87.995,
+      "recovery": 0.0,
+      "note": "Collapsed to pure HARVEST at evaluation across all 3 seeds"
+    },
+    "local_harvest": {
+      "mean_total": 87.9954,
+      "recovery": 0.0
+    },
+    "phase12d_scripted_self_return": {
+      "learned": false,
+      "per_agent_gain_over_local": 35.98517872626584,
+      "population_mean_gain_a": 45.581393201419274
+    }
+  },
+  "prohibitions": [
+    "no change to production UTD activation/memory/decay equations",
+    "no change to production recovery eligibility conditions",
+    "no change to production resource regeneration",
+    "no change to production reward coefficients",
+    "no special reward for depositing substrate",
+    "no resting bonus",
+    "no cooperation bonus",
+    "no artificial activation-progress reward",
+    "no modified recovery thresholds",
+    "no manually prescribed dwell duration in learning stages",
+    "no oracle action schedule in learning stages",
+    "no sticky-action wrapper as the learned policy",
+    "no claim of autonomous discovery from externally forced sequences"
+  ]
+}
