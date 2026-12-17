@@ -190,15 +190,15 @@ class SuccessionModelTest {
         SuccessionState state = new SuccessionState();
 
         // --- Phase 1: disturbance raises H and builds degradation. ---
-        // energy=2.0 at tick=1. H_prev=0, b=1-exp(-3)≈0.9502, dt=0.2 s (dtTicks=1),
-        // a=exp(-0.2/90)≈0.9978, H_next≈0.9418 >> H_q=0.30.
+        // energy=2.0 at tick=1. H_prev=0, b=1-exp(-3)≈0.9502, dt=0.05 s (dtTicks=1 at 20 TPS),
+        // a=exp(-0.05/90)≈0.9994, H_next≈0.9497 >> H_q=0.30.
         SuccessionModel.update(state, 2.0, 0.0, 1);
         assertTrue(state.stage().isDegradation(), "disturbance must produce a degradation stage");
         assertTrue(state.degradationProgress() > 0.0, "disturbance must accumulate degradation");
         double dAfterDisturbance = state.degradationProgress();
 
         // --- Phase 2: recovery support is present but H >= H_q — gate suppresses recovery. ---
-        // Tick=2 (dtTicks=1 from tick=1): dt=0.2 s, H barely decays.
+        // Tick=2 (dtTicks=1 from tick=1): dt=0.05 s, H barely decays.
         // q = clamp(1 - H/0.30, 0, 1) = 0 since H >> 0.30.
         SuccessionModel.update(state, 0.0, 1.0, 2);
         assertTrue(state.stage().isDegradation(),
@@ -209,18 +209,12 @@ class SuccessionModelTest {
             "degradation must not change while recovery is suppressed and no disturbance occurs");
 
         // --- Phase 3: allow H to decay below H_q by advancing to a distant tick. ---
-        // After tick=1, H≈0.9418. With a gap of 600 ticks, dtTicks=600,
-        // dt = 0.8 * (600/4) = 120 s, a = exp(-120/90) = exp(-1.333) ≈ 0.2636.
-        // H_next = 0.9418 * 0.2636 ≈ 0.2483 < H_q=0.30, so q > 0 and recovery is permitted.
-        // Also need disturbance-free ticks >= recoveryLatencyTicks(dAfterDisturbance) for
-        // the latency gate. lastDisturbanceTick=1; tick=601 → free ticks=600, which
-        // exceeds the maximum latency RECOVERY_LATENCY_BASE_TICKS +
-        // RECOVERY_LATENCY_TICKS_PER_PROGRESS * MAX_PROGRESS = 300 + 250*4 = 1300.
-        // We use tick=1301 to ensure the latency gate is also satisfied.
-        // Recalculate H at tick=1301: dtTicks=1301-1=1300, dt=0.8*(1300/4)=260 s,
-        // a=exp(-260/90)=exp(-2.889)≈0.0556. H_next=0.9418*0.0556≈0.0524 < 0.30. ✓
+        // After tick=2, H≈0.9492. With a gap of ~2200 ticks, dtTicks=2199,
+        // dt = 2199/20 = 109.95 s, a = exp(-109.95/90) = exp(-1.2217) ≈ 0.2947.
+        // H_next = 0.9492 * 0.2947 ≈ 0.2797 < H_q=0.30, so q > 0 and recovery is permitted.
+        // Recovery start timing now emerges solely from H decaying below H_q (no latency gate).
         List<Stage> observed = new ArrayList<>();
-        long step = 1301;
+        long step = 2201;
         while (state.stage() != Stage.HEALTHY && step < 20000) {
             SuccessionModel.update(state, 0.0, 1.0, step);
             if (observed.isEmpty() || observed.get(observed.size() - 1) != state.stage()) {
@@ -228,7 +222,7 @@ class SuccessionModelTest {
             }
             assertTrue(state.stage().isRecovery() || state.stage() == Stage.HEALTHY,
                 "once H gate opens, sustained support on a degraded unit must yield a recovery stage");
-            step += 4; // one full region step (0.8 s) per call
+            step += 4; // 4 ticks = 0.2 s of physical time at 20 TPS
         }
 
         // --- Phase 4: recovery completion is D-authoritative. ---
@@ -264,7 +258,7 @@ class SuccessionModelTest {
     void renewedDisturbanceInterruptsRecovery() {
         SuccessionState state = new SuccessionState();
         // Step 1: Degrade the unit and allow H to build up.
-        // One event of energy 1.0 builds H significantly (~0.775 at dt=0.8s).
+        // One event of energy 1.0 builds H significantly (~0.776 at dt=0.05 s).
         // With H >= H_q = 0.30, the recovery gate q = clamp(1 - H/H_q, 0, 1) = 0,
         // fully suppressing recovery.
         SuccessionModel.update(state, 1.0, 0.0, 1);
@@ -302,9 +296,9 @@ class SuccessionModelTest {
 
         // Step 6: Once H decays below H_q, recovery is permitted again (subsequent recovery
         // follows the approved gate and D-authoritative completion rule).
-        // Use tick=1303 (gap=1300 from tick=3): dtTicks=1300, dt=260s, a=exp(-260/90)≈0.056.
-        // H_prev ≈ something > H_q. H_next = H_prev * 0.056 << H_q. Recovery permitted.
-        SuccessionModel.update(state, 0.0, 1.0, 1303);
+        // Use tick=2203 (gap ~2200 from tick=3): dt=110 s, a=exp(-110/90)≈0.295.
+        // H_prev ≈ something > H_q. H_next = H_prev * 0.295 << H_q. Recovery permitted.
+        SuccessionModel.update(state, 0.0, 1.0, 2203);
         // H has decayed; q > 0; recovery is now possible.
         // The stage must have entered a recovery family if recoveryProgress advanced, OR be
         // degradation family if conditions (regen potential, etc.) prevent it this step.
@@ -361,12 +355,9 @@ class SuccessionModelTest {
             "recovery still suppressed one tick after interrupt; H has not yet decayed below H_q");
 
         // --- Phase 6: H decays below H_q — recovery resumes. ---
-        // tick=1303 (gap=1300 from tick=3): dtTicks=1300, dt=0.8*(1300/4)=260 s,
-        // a=exp(-260/90)=exp(-2.889)≈0.0556.
-        // H_prev (after tick=4, dtTicks=1 from 3): H≈H_at_3 * exp(-0.2/90)≈same magnitude.
-        // At tick=1303, dtTicks from tick=4: 1303-4=1299, dt=0.8*(1299/4)=259.8 s.
-        // H_next = H_at_4 * exp(-259.8/90) ≈ H_at_4 * 0.056 << H_q. Recovery permitted.
-        SuccessionModel.update(state, 0.0, 1.0, 1303);
+        // tick=2303 (gap=2299 from tick=4): dt=2299/20=114.95 s, a=exp(-114.95/90)≈0.2786.
+        // H_prev (after tick=4): H≈0.949. H_next = 0.949 * 0.2786 ≈ 0.264 << H_q. Permitted.
+        SuccessionModel.update(state, 0.0, 1.0, 2303);
         // H must now be below H_q.
         assertTrue(state.history() < SuccessionModel.H_Q,
             "after sufficient time, H must decay below H_q = " + SuccessionModel.H_Q);
@@ -405,18 +396,16 @@ class SuccessionModelTest {
         assertEquals(0.0, state.regenerationPotential(), 1e-12,
             "sustained severe disturbance exhausts the regeneration capacity");
 
-        // --- Recovery phase: start at tick=step+1300 to let H decay below H_q. ---
-        // H after FRACTURED: H is elevated from sustained disturbance (~0.9418 or higher).
-        // A gap of 1300 ticks: dtTicks=1300, dt=0.8*(1300/4)=260 s, a=exp(-260/90)≈0.056.
-        // H_next ≈ 1.0 * 0.056 << H_q=0.30. Recovery gate opens.
-        // Also, a gap of 1300 ticks satisfies the recovery latency gate:
-        // max latency = RECOVERY_LATENCY_BASE_TICKS + RECOVERY_LATENCY_TICKS_PER_PROGRESS * 4
-        //             = 300 + 250*4 = 1300 (exactly). We use step+1301 to exceed it.
-        long recoveryStart = (long) step + 1301;
+        // --- Recovery phase: start at tick=step+2300 to let H decay below H_q. ---
+        // H after FRACTURED: H is elevated from sustained disturbance (~0.9994).
+        // A gap of 2300 ticks: dt=2300/20=115 s, a=exp(-115/90)≈0.279.
+        // H_next ≈ 0.9994 * 0.279 ≈ 0.279 < H_q=0.30. Recovery gate opens.
+        // Recovery start timing emerges solely from H decaying below H_q (no latency gate).
+        long recoveryStart = (long) step + 2301;
         long recoveryStep = recoveryStart;
         while (state.stage() != Stage.HEALTHY && recoveryStep < recoveryStart + 20000) {
             SuccessionModel.update(state, 0.0, 1.0, recoveryStep);
-            recoveryStep += 4; // one full region step (0.8 s) per call
+            recoveryStep += 4; // 4 ticks = 0.2 s of physical time at 20 TPS
         }
         assertEquals(Stage.HEALTHY, state.stage(),
             "FRACTURED must be recoverable under sustained support, not a permanent absorbing state");

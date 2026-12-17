@@ -1,11 +1,14 @@
 package com.utdmod.core;
 
 import com.utdmod.experiment.WorldMutationAudit;
+import com.utdmod.tension.ChunkTensionData;
+import com.utdmod.tension.SpatialTrafficLedger;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.ChunkPos;
 
 /**
  * Shared terrain-mutation safety contract for the two surface-mutating subsystems: organic road
@@ -31,10 +34,12 @@ import net.minecraft.util.math.BlockPos;
  *   <li>The road's durable surface is {@code DIRT_PATH}. Ecology never rewrites it, so an
  *       established road is not silently eroded by recovery.</li>
  *   <li>{@code DIRT} and {@code COARSE_DIRT} are transitional materials produced by <em>both</em>
- *       systems (road wear and ecological bare ground). Either may reclaim them without erasing
- *       the other's persisted state: the road's durable-wear ledger and the ecological unit state
- *       are independent, so re-wearing or re-greening a transitional column never destroys
- *       persistence.</li>
+ *       systems (road wear and ecological bare ground). While the column's cell has an active
+ *       durable-wear claim in the road's persisted {@link SpatialTrafficLedger}
+ *       ({@code durableWear > 0.0}), road wear takes priority and ecological restoration skips
+ *       its ground write. Once the claim decays to zero, ecological restoration is eligible
+ *       again. The road's durable-wear ledger and the ecological unit state remain independent,
+ *       so neither system's persistence is destroyed.</li>
  *   <li>Neither subsystem writes through an event hook, so a system-generated block change is
  *       never misread as a player construction/traversal event and cannot feed an event loop.</li>
  *   <li>Both call sites re-read the current block immediately before writing.</li>
@@ -142,6 +147,50 @@ public final class TerrainMutationSafety {
         return material == GroundMaterial.DIRT || material == GroundMaterial.COARSE_DIRT;
     }
 
+    /**
+     * True when the column {@code (worldX, worldZ)} has an active durable-wear claim: its chunk
+     * has a {@link SpatialTrafficLedger} and the cell containing the column has
+     * {@code durableWear > 0.0}. A missing ledger or zero wear means no claim. The ledger's own
+     * decay prunes expired wear to zero, so claims expire without separate state.
+     */
+    public static boolean isRoadClaimedAt(SpatialTrafficLedger ledger, double worldX, double worldZ) {
+        if (ledger == null) {
+            return false;
+        }
+        int cell = SpatialTrafficLedger.cellIndexAt(worldX, worldZ);
+        if (cell < 0 || cell >= SpatialTrafficLedger.CELLS) {
+            return false;
+        }
+        return ledger.getDurableWear(cell) > 0.0;
+    }
+
+    /** Chunk-lookup form of {@link #isRoadClaimedAt(SpatialTrafficLedger, double, double)}. */
+    public static boolean isRoadClaimedAt(ChunkTensionData data, double worldX, double worldZ) {
+        if (data == null || !Double.isFinite(worldX) || !Double.isFinite(worldZ)) {
+            return false;
+        }
+        int chunkX = (int) Math.floorDiv((long) Math.floor(worldX), 16L);
+        int chunkZ = (int) Math.floorDiv((long) Math.floor(worldZ), 16L);
+        return isRoadClaimedAt(data.getSpatialTraffic(new ChunkPos(chunkX, chunkZ)), worldX, worldZ);
+    }
+
+    /** World-lookup form of {@link #isRoadClaimedAt(ChunkTensionData, double, double)}. */
+    public static boolean isRoadClaimedAt(ServerWorld world, BlockPos pos) {
+        if (world == null || pos == null) {
+            return false;
+        }
+        return isRoadClaimedAt(ChunkTensionData.getServerState(world), pos.getX(), pos.getZ());
+    }
+
+    /**
+     * Combined D1 restoration gate: the current material must be recoverable ground and the
+     * column must not be under an active durable-wear claim.
+     */
+    public static boolean isRestorationAllowed(GroundMaterial material, ChunkTensionData data,
+                                               double worldX, double worldZ) {
+        return isRecoverableGround(material) && !isRoadClaimedAt(data, worldX, worldZ);
+    }
+
     // ---------------------------------------------------------------------------------------------
     // Block adapters (behaviour identical to the rules above; used by the two subsystems)
     // ---------------------------------------------------------------------------------------------
@@ -173,14 +222,22 @@ public final class TerrainMutationSafety {
     /**
      * TOCTOU-safe restoration of degraded ground to {@code GRASS_BLOCK}. Mutates only when the
      * current block is still a recoverable transitional ground material (never an established road
-     * surface), re-reading the block immediately before writing — mirroring the road path's
-     * guarded write so both subsystems obey one mutation-safety contract.
+     * surface) and the column has no active durable-wear claim, re-reading the block immediately
+     * before writing — mirroring the road path's guarded write so both subsystems obey one
+     * mutation-safety contract.
      *
      * @return {@code true} when the block was mutated
      */
     public static boolean restoreGroundToGrass(ServerWorld world, BlockPos pos) {
         BlockState current = world.getBlockState(pos);
-        if (!isRecoverableGround(current.getBlock())) {
+        GroundMaterial material = classify(current.getBlock());
+        if (!isRecoverableGround(material)) {
+            return false;
+        }
+        // Active durable road wear takes priority: skip ecological ground restoration while the
+        // column's spatial-wear cell is claimed, and resume once the ledger decays to zero.
+        if (!isRestorationAllowed(material, ChunkTensionData.getServerState(world),
+                pos.getX(), pos.getZ())) {
             return false;
         }
         // Re-read immediately before mutation so a block changed since the eligibility check

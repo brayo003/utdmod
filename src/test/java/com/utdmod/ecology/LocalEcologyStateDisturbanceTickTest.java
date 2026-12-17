@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Regression for the state-copy defect identified by the audit: {@code lastDisturbanceTick} is part
- * of the canonical {@link SuccessionState} model (it drives {@link SuccessionModel#recoveryQualified})
- * and is serialized as {@code lastDisturbance}. {@link LocalEcologyState#copy()} and
+ * of the canonical {@link SuccessionState} model (persisted disturbance-recency metadata) and is
+ * serialized as {@code lastDisturbance}. {@link LocalEcologyState#copy()} and
  * {@link LocalEcologyState#fromNbt} must therefore preserve it rather than silently resetting it.
  */
 class LocalEcologyStateDisturbanceTickTest {

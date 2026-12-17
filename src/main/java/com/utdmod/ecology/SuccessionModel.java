@@ -41,8 +41,10 @@ import org.joml.Vector3d;
  * decay. Multiple events in one step are combined b_combined = 1 - exp(-eta_H * Σ U_i) before the
  * single decay application. H gates the recovery gate q = clamp(1 - H/H_q, 0, 1), H_q = 0.30.
  * H is persisted with the ecology state and survives save/load, chunk unload/reload, restart, and
- * copy. The actual elapsed timestep dt should be used where the scheduler supports it; the nominal
- * design default is Δt = 0.8 s.
+ * copy. {@code dt} is elapsed <em>physical</em> seconds: the tick difference is divided by
+ * {@link #TICKS_PER_SECOND} (20). The design step of Δt = 0.8 s therefore corresponds to ~16
+ * server ticks, matching the observed local cadence (mean 15.85 ticks → 0.79 s). The nominal
+ * 0.8 s value is used only as the first-update fallback when no tick difference is available.
  *
  * <h2>Calibration status</h2>
  * The rates below are <em>provisional</em>. The specification requires controlled runtime
@@ -189,70 +191,14 @@ public final class SuccessionModel {
     public static final double STABILITY_RESTORE_RATE = 0.08;
 
     // ---------------------------------------------------------------------------------------------
-    // Recovery qualification: disturbance-recency latency.
+    // Recovery qualification: q(H) gate only.
     //
-    // The measured S3-B Run 1 defect was not that recovery was too fast in isolation, but that
-    // recovery ran continuously between isolated disturbance impulses. At 0.140 trees/s a tree
-    // arrives every ~143 ticks while the local unit steps every >=20 ticks, so the old model
-    // performed ~7 recovery steps for every disturbance impulse and the steady-state severity was
-    // ~0.1. Lowering RECOVERY_RATE alone cannot fix this: the same factor would make recovery from
-    // SEVERELY_DEGRADED exceed the 2000-tick recovery criterion.
-    //
-    // The correction is therefore a temporal one. Recovery is not permitted to *start* until the
-    // unit has been free of disturbance for a damage-scaled latency. This separates the
-    // disturbance-impulse timescale from the recovery timescale without changing any rate,
-    // weight, cap or stage threshold:
-    //
-    //   latency(severity) = BASE + PER_PROGRESS * severity        [ticks]
-    //
-    // Consequences (Minecraft 20 TPS):
-    //   * one isolated tree (severity ~0.12) waits ~330 ticks (16.5 s) before recovering;
-    //   * sustained forestry at 0.140 trees/s (interval ~143 ticks) never satisfies the latency
-    //     while it continues, so impulses accumulate instead of being drained between them;
-    //   * light selective logging (< ~0.07 trees/s, interval > ~330 ticks) is absorbed because
-    //     recovery starts between trees;
-    //   * after cessation, recovery starts within BASE + PER_PROGRESS*4 = 1300 ticks (65 s), well
-    //     inside the 2000-tick recovery-acceptance window, and remains unchanged thereafter.
-    //
-    // The latency is expressed in simulation ticks, not update steps, so it is invariant to the
-    // region round-robin cadence and to whether a chunk was temporarily unloaded.
+    // Recovery is gated solely by q = clamp(1 - H/H_q, 0, 1). The former disturbance-recency
+    // latency predicate (recoveryQualified / recoveryLatencyTicks / disturbanceFreeTicks) was
+    // never wired in production and has been retired per design decision CP-8; recovery start
+    // timing emerges from H decaying below H_q. lastDisturbanceTick is retained as persisted
+    // state/diagnostic metadata.
     // ---------------------------------------------------------------------------------------------
-
-    /** Minimum disturbance-free ticks before any recovery may start. */
-    public static final long RECOVERY_LATENCY_BASE_TICKS = 300L;
-    /** Additional disturbance-free ticks required per unit of accumulated degradation severity. */
-    public static final double RECOVERY_LATENCY_TICKS_PER_PROGRESS = 250.0;
-
-    /**
-     * Damage-scaled delay before recovery may begin, in simulation ticks. Bounded by the maximum
-     * severity so a FRACTURED unit requires {@link #RECOVERY_LATENCY_BASE_TICKS} +
-     * {@link #RECOVERY_LATENCY_TICKS_PER_PROGRESS} * 4 ticks of quiet.
-     */
-    public static long recoveryLatencyTicks(double degradationProgress) {
-        double severity = sanitize(degradationProgress, 0.0, MAX_PROGRESS, 0.0);
-        return RECOVERY_LATENCY_BASE_TICKS
-            + Math.round(severity * RECOVERY_LATENCY_TICKS_PER_PROGRESS);
-    }
-
-    /** Ticks since the unit last received active disturbance (never negative). */
-    public static long disturbanceFreeTicks(SuccessionState state, long tick) {
-        if (state == null) {
-            return 0L;
-        }
-        return Math.max(0L, tick - state.lastDisturbanceTick());
-    }
-
-    /**
-     * Whether this unit has been disturbance-free long enough for recovery support to be applied.
-     * A unit with no degradation needs no recovery and is trivially qualified. This is a pure
-     * predicate: it never mutates state and never changes a rate or threshold.
-     */
-    public static boolean recoveryQualified(SuccessionState state, long tick) {
-        if (state == null || state.degradationProgress() <= 0.0) {
-            return true;
-        }
-        return disturbanceFreeTicks(state, tick) >= recoveryLatencyTicks(state.degradationProgress());
-    }
 
     /** ecologicalStability assigned to a freshly created (healthy) state. */
     public static final double DEFAULT_STABILITY = 0.5;
@@ -317,6 +263,9 @@ public final class SuccessionModel {
     static final double TAU_H = 90.0;
     static final double ETAN_H = 1.5;
     static final double H_Q = 0.30;
+    /** Minecraft server ticks per simulated second (20 TPS). */
+    public static final double TICKS_PER_SECOND = 20.0;
+    /** First-update fallback only; the design step observed at the local cadence (~16 ticks). */
     static final double NOMINAL_DT = 0.8;
 
     /**
@@ -365,15 +314,14 @@ public final class SuccessionModel {
         // -------------------------------------------------------------------
         double hPrev = state.history(); // H_t in [0,1]
 
-        // Compute the elapsed timestep dt.
-        // Use the actual tick difference; the nominal design default is Δt = 0.8 s per region step
-        // (4 ticks). If the scheduler supports actual elapsed time, compute dt from the tick difference.
+        // Compute the elapsed timestep dt in physical seconds.
+        // Minecraft's server clock runs at 20 ticks/s, so dt = dtTicks / 20. The design step
+        // Δt = 0.8 s therefore corresponds to ~16 ticks, matching the observed local cadence.
+        // NOMINAL_DT is only a first-update fallback when no tick difference is available.
         long dtTicks = tick - state.historyUpdateTick();
-        double dt = NOMINAL_DT; // default: assume one region step = 0.8 s
+        double dt = NOMINAL_DT;
         if (dtTicks > 0) {
-            // Design: 4 ticks per region step at the design TPS gives dt = 0.8 s.
-            // Compute dt proportionally: dt = 0.8 * (dtTicks / 4).
-            dt = NOMINAL_DT * (dtTicks / 4.0);
+            dt = dtTicks / TICKS_PER_SECOND;
         }
         // Apply the B recurrence.
         // b = 1 - exp(-eta_H * U_event), where U_event = disturbance (the accepted energy for the step).
