@@ -1,5 +1,6 @@
 package com.utdmod.field;
 
+import com.utdmod.core.TerrainMutationSafety;
 import com.utdmod.experiment.WorldMutationAudit;
 import com.utdmod.UTDMod;
 import com.utdmod.diag.DiagnosticLogs;
@@ -756,22 +757,53 @@ public final class ResourceRegenerationActuator implements FieldActuator {
     }
   }
 
+  /**
+   * Testable seam for the surface-recovery column scan. Production wraps the live
+   * {@link ServerWorld}; tests wrap an in-memory target. Mutation itself is only reachable
+   * through {@link TerrainMutationSafety#restoreGroundToGrass}, so the actuator cannot bypass
+   * the central D1 durable-wear arbitration.
+   */
+  interface SurfaceRecoveryAccess {
+    boolean isCoarseDirt(BlockPos pos);
+
+    boolean restoreGroundToGrass(BlockPos pos);
+  }
+
+  private static final class ServerWorldSurfaceRecoveryAccess implements SurfaceRecoveryAccess {
+    private final ServerWorld world;
+
+    ServerWorldSurfaceRecoveryAccess(ServerWorld world) {
+      this.world = world;
+    }
+
+    @Override
+    public boolean isCoarseDirt(BlockPos pos) {
+      return world.getBlockState(pos).getBlock() == Blocks.COARSE_DIRT;
+    }
+
+    @Override
+    public boolean restoreGroundToGrass(BlockPos pos) {
+      return TerrainMutationSafety.restoreGroundToGrass(world, pos);
+    }
+  }
+
   private RegenResult regenerateSurfaceRecoveryImpl(ServerWorld world, ChunkPos chunkPos, SubstrateSemantics semantics) {
-    if (semantics.recoveryState < 0.5) {
+    return regenerateSurfaceRecoveryImpl(
+        new ServerWorldSurfaceRecoveryAccess(world), chunkPos, semantics.recoveryState);
+  }
+
+  static RegenResult regenerateSurfaceRecoveryImpl(SurfaceRecoveryAccess world, ChunkPos chunkPos,
+                                                   double recoveryState) {
+    if (recoveryState < 0.5) {
       return RegenResult.NO_TARGET;
     }
     int x = chunkPos.getStartX() + 4;
     int z = chunkPos.getStartZ() + 4;
     for (int y = 60; y < 100; y++) {
       BlockPos pos = new BlockPos(x, y, z);
-      if (world.getBlockState(pos).getBlock() == Blocks.COARSE_DIRT) {
-        BlockState oldState = world.getBlockState(pos);
-        world.setBlockState(pos, Blocks.GRASS_BLOCK.getDefaultState());
-        BlockState newState = world.getBlockState(pos);
-        WorldMutationAudit.mutation(world, "research", getClass().getName(),
-            "ResourceRegenerationActuator.regenerateSurfaceRecovery", pos, "GROUND_RESTORATION", oldState, newState);
-        boolean changed = !newState.equals(oldState);
-        return changed ? RegenResult.CHANGED : RegenResult.NO_CHANGE;
+      if (world.isCoarseDirt(pos)) {
+        boolean accepted = world.restoreGroundToGrass(pos);
+        return accepted ? RegenResult.CHANGED : RegenResult.NO_CHANGE;
       }
     }
     return RegenResult.NO_TARGET;

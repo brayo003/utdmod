@@ -1,0 +1,94 @@
+=== PRE-SETUP SPAWN / BIOME / CLOCK QUERIES ===
+[2026-12-17T05:08:04] > data get entity Dev Pos
+Dev has the following entity data: [-4.5d, 77.0d, -6.5d]
+LOCATE plains: The nearest minecraft:plains is at [-37, 77, 57] (71 blocks away)
+LOCATE sunflower_plains: The nearest minecraft:sunflower_plains is at [-1029, 77, -327] (1072 blocks away)
+LOCATE forest: The nearest minecraft:forest is at [-5, 77, -7] (0 blocks away)
+LOCATE birch_forest: The nearest minecraft:birch_forest is at [155, 77, -199] (249 blocks away)
+LOCATE flower_forest: The nearest minecraft:flower_forest is at [-837, 77, -327] (891 blocks away)
+LOCATE dark_forest: The nearest minecraft:dark_forest is at [-453, 77, 409] (611 blocks away)
+LOCATE meadow: The nearest minecraft:meadow is at [-325, 77, -71] (326 blocks away)
+LOCATE savanna: The nearest minecraft:savanna is at [-325, 77, -295] (430 blocks away)
+LOCATE savanna_plateau: The nearest minecraft:savanna_plateau is at [347, 141, -7] (357 blocks away)
+LOCATE taiga: The nearest minecraft:taiga is at [-421, 77, 985] (1075 blocks away)
+LOCATE swamp: The nearest minecraft:swamp is at [1083, 77, 1081] (1538 blocks away)
+LOCATE mangrove_swamp: The nearest minecraft:mangrove_swamp is at [1147, 77, 953] (1499 blocks away)
+LOCATE snowy_plains: The nearest minecraft:snowy_plains is at [-3525, 77, 3705] (5115 blocks away)
+LOCATE ice_spikes: The nearest minecraft:ice_spikes is at [-3589, 77, 4345] (5637 blocks away)
+LOCATE frozen_river: The nearest minecraft:frozen_river is at [-3685, 77, 3769] (5272 blocks away)
+LOCATE desert: The nearest minecraft:desert is at [763, 77, -807] (1108 blocks away)
+LOCATE badlands: The nearest minecraft:badlands is at [1307, 77, -647] (1459 blocks away)
+LOCATE ocean: The nearest minecraft:ocean is at [-453, 77, 441] (633 blocks away)
+LOCATE beach: The nearest minecraft:beach is at [-389, 77, 473] (614 blocks away)
+
+=== MANDATORY PLAYER SETUP (§10.3 / §12.2) ===
+[2026-12-17T05:08:35] > time set day
+Set the time to 1000
+[2026-12-17T05:08:36] > gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+[2026-12-17T05:08:36] > effect give Dev minecraft:haste 999999 4 true
+Applied effect Haste to Dev
+[2026-12-17T05:08:36] > effect give Dev minecraft:resistance 999999 2 true
+Applied effect Resistance to Dev
+[2026-12-17T05:08:36] > effect give Dev minecraft:regeneration 999999 1 true
+Applied effect Regeneration to Dev
+[2026-12-17T05:08:36] > effect give Dev minecraft:saturation 999999 1 true
+Applied effect Saturation to Dev
+[2026-12-17T05:08:36] > give Dev minecraft:netherite_axe 1
+Gave 1 [Netherite Axe] to Dev
+[2026-12-17T05:08:37] > give Dev minecraft:netherite_pickaxe 1
+Gave 1 [Netherite Pickaxe] to Dev
+[2026-12-17T05:08:37] > give Dev minecraft:netherite_shovel 1
+Gave 1 [Netherite Shovel] to Dev
+[2026-12-17T05:08:37] > give Dev minecraft:netherite_sword 1
+Gave 1 [Netherite Sword] to Dev
+[2026-12-17T05:08:37] > give Dev minecraft:cooked_beef 16
+Gave 16 [Steak] to Dev
+[2026-12-17T05:08:37] > give Dev minecraft:torch 64
+Gave 64 [Torch] to Dev
+
+=== POST-SETUP VERIFICATION QUERIES ===
+[2026-12-17T05:08:37] > time query gametime
+The time is 3060
+[2026-12-17T05:08:38] > time query daytime
+The time is 1016
+[2026-12-17T05:08:38] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+[2026-12-17T05:08:38] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+[2026-12-17T05:08:38] > weather query
+Incorrect argument for commandweather query<--[HERE]
+[2026-12-17T05:08:38] > data get entity Dev Pos
+Dev has the following entity data: [-4.5d, 77.0d, -6.5d]
+[2026-12-17T05:08:38] > data get entity Dev active_effects
+Dev has the following entity data: [{duration: 19999832, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:regeneration", show_particles: 0b}, {duration: 19999807, show_icon: 0b, amplifier: 4b, ambient: 0b, id: "minecraft:haste", show_particles: 0b}, {duration: 19999818, show_icon: 0b, amplifier: 2b, ambient: 0b, id: "minecraft:resistance", show_particles: 0b}, {duration: 999863, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:saturation", show_particles: 0b}]
+[2026-12-17T05:08:39] > data get entity Dev Inventory
+Dev has the following entity data: [{Slot: 0b, id: "minecraft:netherite_axe", Count: 1b, tag: {Damage: 0}}, {Slot: 1b, id: "minecraft:netherite_pickaxe", Count: 1b, tag: {Damage: 0}}, {Slot: 2b, id: "minecraft:netherite_shovel", Count: 1b, tag: {Damage: 0}}, {Slot: 3b, id: "minecraft:netherite_sword", Count: 1b, tag: {Damage: 0}}, {Slot: 4b, id: "minecraft:cooked_beef", Count: 16b}, {Slot: 5b, id: "minecraft:torch", Count: 64b}]
+
+=== §11 RESUME: RE-APPLY §10.3 SETUP (after client relaunch) ===
+> time set day
+Set the time to 1000
+> gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+> effect give Dev minecraft:haste 999999 4 true
+Applied effect Haste to Dev
+> effect give Dev minecraft:resistance 999999 2 true
+Applied effect Resistance to Dev
+> effect give Dev minecraft:regeneration 999999 1 true
+Applied effect Regeneration to Dev
+> effect give Dev minecraft:saturation 999999 1 true
+Applied effect Saturation to Dev
+> give Dev minecraft:netherite_axe 1
+Gave 1 [Netherite Axe] to Dev
+> give Dev minecraft:netherite_pickaxe 1
+Gave 1 [Netherite Pickaxe] to Dev
+> give Dev minecraft:netherite_shovel 1
+Gave 1 [Netherite Shovel] to Dev
+> give Dev minecraft:netherite_sword 1
+Gave 1 [Netherite Sword] to Dev
+> give Dev minecraft:cooked_beef 16
+Gave 16 [Steak] to Dev
+> give Dev minecraft:torch 64
+Gave 64 [Torch] to Dev
+> data get entity Dev Pos
+Dev has the following entity data: [-4.5d, 77.0d, -6.5d]

@@ -1,0 +1,70 @@
+[04:21:36] ===== PRE-WINDOW BASELINE (fresh corrected-world run) =====
+[04:21:36] > time query gametime
+The time is 21281
+[04:21:36] > data get entity Dev Pos
+Dev has the following entity data: [-10.540955938528146d, 66.9375d, -27.5d]
+[04:21:36] > data get entity Dev ActiveEffects
+Found no elements matching ActiveEffects
+[04:21:36] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+[04:21:36] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+[04:21:36] > utdserver chunkinfo -1 -2
+[UTD-CHUNK] chunk=-1,-2 exposure=917.425 axisX=911.122 axisZ=9.838 corridor=7.787e-17 road=0.000000 traversalThreshold=31.0 eligible=true regionalIdentity=2 state=DORMANT localDisturbance=917.425[UTD-CHUNK-FIELD] A=0.000000 M=0.315530 D=0.004861 B=0.185580 S=0.500000 T=0.071682[UTD-CHUNK-COUPLING] GM=0.567995 GD=0.956940 GS=0.744522 litter=0.281044 soil=0.998420 tree=0.858857 shrub=0.042099 habitat=0.444731[UTD-CHUNK-SPATIAL] 0=NATURAL:0.000/0.000:0 1=NATURAL:0.000/0.000:0 2=ESTABLISHED_TRAIL:4.022/4.022:4 3=NATURAL:0.000/0.000:0 4=ESTABLISHED_ROAD:124.942/124.942:4 5=ESTABLISHED_ROAD:307.192/307.192:0 6=ESTABLISHED_ROAD:311.646/311.646:8 7=ESTABLISHED_ROAD:169.623/169.623:8 8=NATURAL:0.000/0.000:0 9=NATURAL:0.000/0.000:0 10=NATURAL:0.000/0.000:0 11=NATURAL:0.000/0.000:0 12=NATURAL:0.000/0.000:0 13=NATURAL:0.000/0.000:0 14=NATURAL:0.000/0.000:0 15=NATURAL:0.000/0.000:0[UTD-CHUNK-ECO] identity=2 state=DORMANT stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=0.5000 localUpdates=4354 regionalUpdates=2317 blocksApplied=45 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000
+[04:21:36] > utdserver chunkinfo -2 -1
+[UTD-CHUNK] chunk=-2,-1 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000000 traversalThreshold=31.0 eligible=false regionalIdentity=none localDisturbance=0.000[UTD-CHUNK-FIELD] absent (no substrate state for this chunk)[UTD-CHUNK-COUPLING] absent (no local ecological unit)[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)
+[04:21:36] > utdserver regions
+[UTD-REGION] ephemeralId=1 identity=2 world=minecraft:overworld chunks=3 age=750 maturity=0.0883 state=DORMANT trees=0 mined=0 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+[04:21:36] > utdserver regioninfo
+[UTD-REGION-INFO] identity=2 world=minecraft:overworld chunks=3 age=750 maturity=0.0883 state=DORMANT centroid=-1.00,-2.00 members=-1,-3 -1,-2 -1,-1[UTD-REGION-INFO] total=1
+[04:21:36] > utdserver ecology
+[UTD-ECOLOGY] registered=true region_steps=2322 regions_processed=2318 regional_succession_updates=2318 local_succession_updates=4356 blocks_applied=45 spatial_exchange_pairs=951 spatial_exchange_events=951 spatial_litter_moved=0.1978820880557156 spatial_propagule_steps=4076 selection_cursors=1 selection_cursors_built=1 selection_calls=1118 selection_cycle_rollovers=745 last_processed_tick=9288 last_processed_identity=2 retained_identities=1 retained_local_units=3 visual_columns=8683 visual_refuges=0 visual_transitional=0 visual_thinned=0 visual_exposed=0 visual_dead_bush=0 visual_scars=0 visual_restored=0 visual_regrown=45 visual_ancient=0 visual_us_mean=43.796547621789706 visual_us_max=35884.747[UTD-ECOLOGY-REGION] identity=2 id=1 state=DORMANT chunks=3 meanT=0.0652 maturity=0.0883 age=750 stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=0.5000 lastTick=9288 history=trees=0 mined=0 fire=0 built=0 killed=0 crops=0 lastDisturbance=0.0000 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000 total=0.0000
+[04:21:36] > execute if block -12 66 -28 minecraft:grass_block
+Test failed
+[04:21:36] > execute if block -12 66 -28 minecraft:dirt
+Test failed
+[04:21:36] > execute if block -12 66 -28 minecraft:coarse_dirt
+Test passed
+[04:21:36] > execute if block -12 66 -28 minecraft:dirt_path
+Test failed
+[04:21:36] > execute if block -12 66 -28 minecraft:air
+Test failed
+[04:21:36] > execute if block -16 90 -32 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -16 -14 -32 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -16 90 -31 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -16 -14 -31 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -16 90 -30 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -16 -14 -30 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 90 -32 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 -14 -32 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 90 -31 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 -14 -31 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 90 -30 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -15 -14 -30 minecraft:red_wool
+Test passed
+[04:21:36] > execute if block -14 90 -32 minecraft:red_wool
+Test passed
+[04:21:37] > execute if block -14 -14 -32 minecraft:red_wool
+Test passed
+[04:21:37] > execute if block -14 90 -31 minecraft:red_wool
+Test passed
+[04:21:37] > execute if block -14 -14 -31 minecraft:red_wool
+Test passed
+[04:21:37] > execute if block -14 90 -30 minecraft:red_wool
+Test passed
+[04:21:37] > execute if block -14 -14 -30 minecraft:red_wool
+Test passed
+[04:21:37] STRUCTURE_RED_WOOL=18/18 BAD=[]
+[04:21:37] PREWINDOW_TELEMETRY_SESSION=cmt-1797729201282 lines=8820 last_seq=8820 last_tick=9300
+[04:21:37] ===== PRE-WINDOW BASELINE END =====

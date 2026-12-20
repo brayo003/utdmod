@@ -1,0 +1,150 @@
+=== PRE-WINDOW IDEMPOTENT SETUP + BASELINE RECORD ===
+[14:09:01] > time set day
+Set the time to 1000
+
+[14:09:01] > gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+
+[14:09:02] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+
+[14:09:02] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+
+[14:09:02] > effect give Dev minecraft:haste 999999 4 true
+Applied effect Haste to Dev
+
+[14:09:03] > effect give Dev minecraft:resistance 999999 2 true
+Applied effect Resistance to Dev
+
+[14:09:03] > effect give Dev minecraft:regeneration 999999 1 true
+Applied effect Regeneration to Dev
+
+[14:09:03] > effect give Dev minecraft:saturation 999999 1 true
+Applied effect Saturation to Dev
+
+[14:09:04] > give Dev minecraft:netherite_axe 1
+Gave 1 [Netherite Axe] to Dev
+
+[14:09:04] > give Dev minecraft:netherite_pickaxe 1
+Gave 1 [Netherite Pickaxe] to Dev
+
+[14:09:04] > give Dev minecraft:netherite_shovel 1
+Gave 1 [Netherite Shovel] to Dev
+
+[14:09:05] > give Dev minecraft:netherite_sword 1
+Gave 1 [Netherite Sword] to Dev
+
+[14:09:05] > give Dev minecraft:cooked_beef 16
+Gave 16 [Steak] to Dev
+
+[14:09:05] > give Dev minecraft:torch 64
+Gave 64 [Torch] to Dev
+
+[14:09:05] > data get entity Dev ActiveEffects
+Found no elements matching ActiveEffects
+
+[14:09:05] > data get entity Dev Pos
+Dev has the following entity data: [10.5d, 76.0d, -8.5d]
+
+[14:09:06] > time query gametime
+The time is 2251
+
+[14:09:06] > time query daytime
+The time is 1002
+
+[14:09:06] > tp Dev -13.5 68.2 -26.5 -90 0
+Teleported Dev to -13.500000, 68.200000, -26.500000
+
+[14:09:06] > data get entity Dev Pos
+Dev has the following entity data: [-13.5d, 68.2d, -26.5d]
+
+[14:09:07] > utdserver chunkinfo -1 -2
+[UTD-CHUNK] chunk=-1,-2 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000033 traversalThreshold=31.0 eligible=false regionalIdentity=none localDisturbance=0.000[UTD-CHUNK-FIELD] A=0.000220 M=0.000000 D=0.000000 B=0.000000 S=0.500000 T=0.000104[UTD-CHUNK-COUPLING] absent (no local ecological unit)[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)
+
+TARGET_CHUNKINFO_RAW: [UTD-CHUNK] chunk=-1,-2 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000033 traversalThreshold=31.0 eligible=false regionalIdentity=none localDisturbance=0.000[UTD-CHUNK-FIELD] A=0.000220 M=0.000000 D=0.000000 B=0.000000 S=0.500000 T=0.000104[UTD-CHUNK-COUPLING] absent (no local ecological unit)[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)
+[14:09:09] > utdserver chunkinfo -2 -1
+[UTD-CHUNK] chunk=-2,-1 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000000 traversalThreshold=31.0 eligible=false regionalIdentity=none localDisturbance=0.000[UTD-CHUNK-FIELD] absent (no substrate state for this chunk)[UTD-CHUNK-COUPLING] absent (no local ecological unit)[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)
+
+[14:09:09] > utdserver regions
+[UTD-REGION] total=0
+
+[14:09:09] > utdserver regioninfo
+[UTD-REGION-INFO] total=0
+
+[14:09:09] > utdserver ecology
+[UTD-ECOLOGY] registered=true region_steps=565 regions_processed=0 regional_succession_updates=0 local_succession_updates=0 blocks_applied=0 spatial_exchange_pairs=0 spatial_exchange_events=0 spatial_litter_moved=0.0 spatial_propagule_steps=0 selection_cursors=0 selection_cursors_built=0 selection_calls=0 selection_cycle_rollovers=0 last_processed_tick=-1 last_processed_identity=-1 retained_identities=0 retained_local_units=0 visual_columns=0 visual_refuges=0 visual_transitional=0 visual_thinned=0 visual_exposed=0 visual_dead_bush=0 visual_scars=0 visual_restored=0 visual_regrown=0 visual_ancient=0 visual_us_mean=0.0 visual_us_max=0.0
+
+[14:09:09] > execute if block -16 90 -32 minecraft:red_wool
+Test failed
+
+[14:09:09] > execute if block -16 -14 -32 minecraft:red_wool
+Test failed
+
+[14:09:09] > execute if block -16 90 -31 minecraft:red_wool
+Test failed
+
+[14:09:09] > execute if block -16 -14 -31 minecraft:red_wool
+Test failed
+
+[14:09:10] > execute if block -16 90 -30 minecraft:red_wool
+Test failed
+
+[14:09:10] > execute if block -16 -14 -30 minecraft:red_wool
+Test failed
+
+[14:09:10] > execute if block -15 90 -32 minecraft:red_wool
+Test failed
+
+[14:09:10] > execute if block -15 -14 -32 minecraft:red_wool
+Test failed
+
+[14:09:10] > execute if block -15 90 -31 minecraft:red_wool
+Test failed
+
+[14:09:11] > execute if block -15 -14 -31 minecraft:red_wool
+Test failed
+
+[14:09:11] > execute if block -15 90 -30 minecraft:red_wool
+Test failed
+
+[14:09:11] > execute if block -15 -14 -30 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 90 -32 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 -14 -32 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 90 -31 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 -14 -31 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 90 -30 minecraft:red_wool
+Test failed
+
+[14:09:12] > execute if block -14 -14 -30 minecraft:red_wool
+Test failed
+
+STRUCTURE_RED_WOOL=0/18 BAD=[(-16, 90, -32), (-16, -14, -32), (-16, 90, -31), (-16, -14, -31), (-16, 90, -30), (-16, -14, -30), (-15, 90, -32), (-15, -14, -32), (-15, 90, -31), (-15, -14, -31), (-15, 90, -30), (-15, -14, -30), (-14, 90, -32), (-14, -14, -32), (-14, 90, -31), (-14, -14, -31), (-14, 90, -30), (-14, -14, -30)]
+[14:09:12] > execute if block -12 66 -28 minecraft:grass_block
+Test passed
+
+[14:09:12] > execute if block -12 66 -28 minecraft:dirt
+Test failed
+
+[14:09:12] > execute if block -12 66 -28 minecraft:coarse_dirt
+Test failed
+
+[14:09:12] > execute if block -12 66 -28 minecraft:dirt_path
+Test failed
+
+[14:09:12] > execute if block -12 67 -28 minecraft:air
+Test passed
+
+[14:09:13] > list
+There are 1 of a max of 20 players online: Dev
+

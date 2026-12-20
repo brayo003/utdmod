@@ -1,0 +1,83 @@
+=== POST-RESTART PERSISTENCE CHECK (same world, protocol §11) ===
+[14:02:18] > time query gametime
+The time is 24254
+
+[14:02:18] > utdserver chunkinfo -1 -2
+[UTD-CHUNK] chunk=-1,-2 exposure=913.450 axisX=903.462 axisZ=32.007 corridor=1.170e-08 road=0.001697 traversalThreshold=31.0 eligible=true regionalIdentity=1 state=DORMANT localDisturbance=913.450[UTD-CHUNK-FIELD] A=0.011314 M=0.194339 D=0.009921 B=0.131395 S=0.500000 T=0.055434[UTD-CHUNK-COUPLING] GM=0.590835 GD=0.682765 GS=0.485280 litter=0.349674 soil=0.952577 tree=0.117414 shrub=0.128541 habitat=0.224606[UTD-CHUNK-SPATIAL] 0=NATURAL:0.000/0.000:0 1=NATURAL:0.000/0.000:0 2=NATURAL:0.000/0.000:0 3=NATURAL:0.000/0.000:0 4=ESTABLISHED_ROAD:104.725/104.725:10 5=ESTABLISHED_ROAD:263.354/263.354:14 6=ESTABLISHED_ROAD:256.216/256.216:8 7=ESTABLISHED_ROAD:187.946/187.946:12 8=INITIAL_WEAR:9.931/9.931:4 9=ESTABLISHED_TRAIL:29.322/29.322:12 10=ESTABLISHED_TRAIL:16.216/16.216:6 11=NATURAL:0.000/0.000:0 12=NATURAL:0.000/0.000:0 13=NATURAL:0.000/0.000:0 14=INITIAL_WEAR:20.465/20.465:2 15=INITIAL_WEAR:25.276/25.276:8[UTD-CHUNK-ECO] identity=1 state=DORMANT stress=0 succession=stage=HEALTHY degradation=0.0000 ground=0.0000 vegetation=1.0000 regeneration=1.0000 stability=0.5000 localUpdates=118 regionalUpdates=59 blocksApplied=1 dominant=null breakdown=F=0.0000 M=0.0000 B=0.0000 C=0.0000 H=0.0000 A=0.0000
+
+[14:02:18] > utdserver regions
+[UTD-REGION] ephemeralId=1 identity=1 world=minecraft:overworld chunks=2 age=143 maturity=0.0252 state=DORMANT trees=0 mined=0 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+
+[14:02:18] > execute if block -16 90 -32 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -16 -14 -32 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -16 90 -31 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -16 -14 -31 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -16 90 -30 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -16 -14 -30 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 90 -32 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 -14 -32 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 90 -31 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 -14 -31 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 90 -30 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -15 -14 -30 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -14 90 -32 minecraft:red_wool
+Test passed
+
+[14:02:18] > execute if block -14 -14 -32 minecraft:red_wool
+Test passed
+
+[14:02:19] > execute if block -14 90 -31 minecraft:red_wool
+Test passed
+
+[14:02:19] > execute if block -14 -14 -31 minecraft:red_wool
+Test passed
+
+[14:02:19] > execute if block -14 90 -30 minecraft:red_wool
+Test passed
+
+[14:02:19] > execute if block -14 -14 -30 minecraft:red_wool
+Test passed
+
+STRUCTURE_RED_WOOL=18/18 BAD=[]
+[14:02:19] > execute if block -12 66 -28 minecraft:grass_block
+Test failed
+
+[14:02:19] > execute if block -12 66 -28 minecraft:dirt
+Test failed
+
+[14:02:19] > execute if block -12 66 -28 minecraft:coarse_dirt
+Test passed
+
+[14:02:19] > execute if block -12 66 -28 minecraft:dirt_path
+Test failed
+
+[14:02:19] > execute if block -12 67 -28 minecraft:air
+Test passed
+
+[14:02:19] > list
+There are 0 of a max of 20 players online: 
+

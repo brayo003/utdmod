@@ -1,0 +1,138 @@
+=== CORRECTED D1 REVALIDATION JOIN + MANDATORY PLAYER SETUP §10.3 + §12 ===
+
+[23:59:24] > list
+There are 1 of a max of 20 players online: Dev
+
+[23:59:24] > time query gametime
+The time is 12131
+
+[23:59:24] > time set day
+Set the time to 1000
+
+[23:59:25] > gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+
+[23:59:25] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+
+[23:59:25] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+
+[23:59:25] > data get entity Dev Pos
+Dev has the following entity data: [-8.5d, 75.0d, 3.5d]
+
+[23:59:25] > locate biome minecraft:forest
+The nearest minecraft:forest is at [0, 71, 0] (0 blocks away)
+
+[23:59:26] > locate biome minecraft:plains
+The nearest minecraft:plains is at [-32, 71, 64] (71 blocks away)
+
+[23:59:26] > effect give Dev minecraft:haste 999999 4 true
+Applied effect Haste to Dev
+
+[23:59:26] > effect give Dev minecraft:resistance 999999 2 true
+Applied effect Resistance to Dev
+
+[23:59:26] > effect give Dev minecraft:regeneration 999999 1 true
+Applied effect Regeneration to Dev
+
+[23:59:26] > effect give Dev minecraft:saturation 999999 1 true
+Applied effect Saturation to Dev
+
+[23:59:26] > give Dev minecraft:netherite_axe 1
+Gave 1 [Netherite Axe] to Dev
+
+[23:59:26] > give Dev minecraft:netherite_pickaxe 1
+Gave 1 [Netherite Pickaxe] to Dev
+
+[23:59:26] > give Dev minecraft:netherite_shovel 1
+Gave 1 [Netherite Shovel] to Dev
+
+[23:59:27] > give Dev minecraft:netherite_sword 1
+Gave 1 [Netherite Sword] to Dev
+
+[23:59:27] > give Dev minecraft:cooked_beef 16
+Gave 16 [Steak] to Dev
+
+[23:59:27] > give Dev minecraft:torch 64
+Gave 64 [Torch] to Dev
+
+[23:59:27] > data get entity Dev
+Dev has the following entity data: {Brain: {memories: {}}, HurtByTimestamp: 0, SleepTimer: 0s, Attributes: [{Base: 1.0d, Name: "minecraft:generic.attack_damage"}, {Base: 4.0d, Modifiers: [{Amount: 0.5000000074505806d, Operation: 2, UUID: [I; -1349816769, 858278922, -1439278174, -1147289869], Name: "effect.minecraft.haste 4"}], Name: "minecraft:generic.attack_speed"}, {Base: 0.10000000149011612d, Name: "minecraft:generic.movement_speed"}], Invulnerable: 0b, FallFlying: 0b, PortalCooldown: 0, AbsorptionAmount: 0.0f, abilities: {invulnerable: 0b, mayfly: 0b, instabuild: 0b, walkSpeed: 0.1f, mayBuild: 1b, flying: 0b, flySpeed: 0.05f}, FallDistance: 0.0f, active_effects: [{duration: 999992, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:saturation", show_particles: 0b}, {duration: 19999969, show_icon: 0b, amplifier: 2b, ambient: 0b, id: "minecraft:resistance", show_particles: 0b}, {duration: 19999971, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:regeneration", show_particles: 0b}, {duration: 19999967, show_icon: 0b, amplifier: 4b, ambient: 0b, id: "minecraft:haste", show_particles: 0b}], recipeBook: {recipes: ["minecraft:crafting_table"], isBlastingFurnaceFilteringCraftable: 0b, isSmokerGuiOpen: 0b, isFilteringCraftable: 0b, toBeDisplayed: ["minecraft:crafting_table"], isFurnaceGuiOpen: 0b, isGuiOpen: 0b, isFurnaceFilteringCraftable: 0b, isBlastingFurnaceGuiOpen: 0b, isSmokerFilteringCraftable: 0b}, DeathTime: 0s, XpSeed: 0, XpTotal: 0, UUID: [I; 940439953, -167562164, -1601161573, -1389718966], playerGameType: 0, SelectedItem: {id: "minecraft:netherite_axe", Count: 1b, tag: {Damage: 0}}, seenCredits: 0b, Motion: [0.0d, -0.0784000015258789d, 0.0d], Health: 20.0f, foodSaturationLevel: 20.0f, Air: 300s, OnGround: 1b, Dimension: "minecraft:overworld", Rotation: [-30.150116f, 18.734211f], XpLevel: 0, warden_spawn_tracker: {warning_level: 0, ticks_since_last_warning: 10774, cooldown_ticks: 0}, Score: 0, Pos: [-8.5d, 75.0d, 3.5d], Fire: -20s, XpP: 0.0f, EnderItems: [], DataVersion: 3700, foodLevel: 20, foodExhaustionLevel: 0.0f, HurtTime: 0s, SelectedItemSlot: 0, Inventory: [{Slot: 0b, id: "minecraft:netherite_axe", Count: 1b, tag: {Damage: 0}}, {Slot: 1b, id: "minecraft:netherite_pickaxe", Count: 1b, tag: {Damage: 0}}, {Slot: 2b, id: "minecraft:netherite_shovel", Count: 1b, tag: {Damage: 0}}, {Slot: 3b, id: "minecraft:netherite_sword", Count: 1b, tag: {Damage: 0}}, {Slot: 4b, id: "minecraft:cooked_beef", Count: 16b}, {Slot: 5b, id: "minecraft:torch", Count: 64b}], foodTickTimer: 0}
+
+[23:59:27] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+
+[23:59:27] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+
+[23:59:27] > time query gametime
+The time is 12156
+
+[23:59:27] > time query daytime
+The time is 1001
+
+=== POST-RESTART IDEMPOTENT SETUP VERIFICATION (2026-12-19) ===
+
+[14:03:15] > list
+There are 1 of a max of 20 players online: Dev
+
+[14:03:15] > time set day
+Set the time to 1000
+
+[14:03:15] > gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+
+[14:03:15] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+
+[14:03:16] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+
+[14:03:16] > data get entity Dev Pos
+Dev has the following entity data: [-10.535206767003961d, 69.0d, -20.893579139209642d]
+
+[14:03:16] > data get entity Dev
+Dev has the following entity data: {Brain: {memories: {}}, HurtByTimestamp: 0, SleepTimer: 0s, Attributes: [{Base: 0.10000000149011612d, Name: "minecraft:generic.movement_speed"}, {Base: 1.0d, Name: "minecraft:generic.attack_damage"}, {Base: 4.0d, Modifiers: [{Amount: 0.5000000074505806d, Operation: 2, UUID: [I; -1349816769, 858278922, -1439278174, -1147289869], Name: "effect.minecraft.haste 4"}], Name: "minecraft:generic.attack_speed"}], Invulnerable: 0b, FallFlying: 0b, PortalCooldown: 0, AbsorptionAmount: 0.0f, abilities: {invulnerable: 0b, mayfly: 0b, instabuild: 0b, walkSpeed: 0.1f, mayBuild: 1b, flying: 0b, flySpeed: 0.05f}, FallDistance: 0.0f, active_effects: [{duration: 19988028, show_icon: 0b, amplifier: 2b, ambient: 0b, id: "minecraft:resistance", show_particles: 0b}, {duration: 988051, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:saturation", show_particles: 0b}, {duration: 19988030, show_icon: 0b, amplifier: 1b, ambient: 0b, id: "minecraft:regeneration", show_particles: 0b}, {duration: 19988026, show_icon: 0b, amplifier: 4b, ambient: 0b, id: "minecraft:haste", show_particles: 0b}], recipeBook: {recipes: ["minecraft:crafting_table"], isBlastingFurnaceFilteringCraftable: 0b, isSmokerGuiOpen: 0b, isFilteringCraftable: 0b, toBeDisplayed: ["minecraft:crafting_table"], isFurnaceGuiOpen: 0b, isGuiOpen: 0b, isFurnaceFilteringCraftable: 0b, isBlastingFurnaceGuiOpen: 0b, isSmokerFilteringCraftable: 0b}, DeathTime: 0s, XpSeed: -1989347111, XpTotal: 0, UUID: [I; 940439953, -167562164, -1601161573, -1389718966], playerGameType: 0, SelectedItem: {id: "minecraft:netherite_axe", Count: 1b, tag: {Damage: 0}}, seenCredits: 0b, Motion: [0.0d, -0.0784000015258789d, 0.0d], Health: 20.0f, foodSaturationLevel: 20.0f, Air: 300s, OnGround: 1b, Dimension: "minecraft:overworld", Rotation: [-74.69998f, -52.721066f], XpLevel: 0, warden_spawn_tracker: {warning_level: 0, ticks_since_last_warning: 10714, cooldown_ticks: 0}, Score: 0, Pos: [-10.535206767003961d, 69.0d, -20.893579139209642d], Fire: -20s, XpP: 0.0f, EnderItems: [], DataVersion: 3700, foodLevel: 20, foodExhaustionLevel: 3.2970023f, HurtTime: 0s, SelectedItemSlot: 0, Inventory: [{Slot: 0b, id: "minecraft:netherite_axe", Count: 1b, tag: {Damage: 0}}, {Slot: 1b, id: "minecraft:netherite_pickaxe", Count: 1b, tag: {Damage: 0}}, {Slot: 2b, id: "minecraft:netherite_shovel", Count: 1b, tag: {Damage: 0}}, {Slot: 3b, id: "minecraft:netherite_sword", Count: 1b, tag: {Damage: 0}}, {Slot: 4b, id: "minecraft:cooked_beef", Count: 16b}, {Slot: 5b, id: "minecraft:torch", Count: 64b}, {Slot: 6b, id: "minecraft:wheat_seeds", Count: 1b}], foodTickTimer: 0}
+
+[14:03:16] > effect give Dev minecraft:haste 999999 4 true
+Applied effect Haste to Dev
+
+[14:03:16] > effect give Dev minecraft:resistance 999999 2 true
+Applied effect Resistance to Dev
+
+[14:03:16] > effect give Dev minecraft:regeneration 999999 1 true
+Applied effect Regeneration to Dev
+
+[14:03:17] > effect give Dev minecraft:saturation 999999 1 true
+Applied effect Saturation to Dev
+
+[14:03:17] > give Dev minecraft:netherite_axe 1
+Gave 1 [Netherite Axe] to Dev
+
+[14:03:17] > give Dev minecraft:netherite_pickaxe 1
+Gave 1 [Netherite Pickaxe] to Dev
+
+[14:03:17] > give Dev minecraft:netherite_shovel 1
+Gave 1 [Netherite Shovel] to Dev
+
+[14:03:17] > give Dev minecraft:netherite_sword 1
+Gave 1 [Netherite Sword] to Dev
+
+[14:03:17] > give Dev minecraft:cooked_beef 16
+Gave 16 [Steak] to Dev
+
+[14:03:17] > give Dev minecraft:torch 64
+Gave 64 [Torch] to Dev
+
+[14:03:18] > time query gametime
+The time is 25307
+
+[14:03:18] > time query daytime
+The time is 1000
+
+[14:03:18] > utdserver regions
+[UTD-REGION] ephemeralId=1 identity=1 world=minecraft:overworld chunks=2 age=196 maturity=0.0350 state=DORMANT trees=0 mined=0 fires=0 structures=0 animals=0 crops=0 stress=0[UTD-REGION] total=1
+
+[14:03:18] > utdserver perf
+[UTD-PERF] mspt count=1310 mean_ms=16.200 median_ms=3.795 p90_ms=43.622 p95_ms=61.950 p99_ms=190.831 max_ms=471.670 tps=20.000 overrun50=97 warning100=41 sample_s=65.5[UTD-PERF] resource_regeneration.actuate count=786 min_us=62.180 mean_us=432.511 median_us=174.028 p90_us=422.459 p95_us=1215.400 p99_us=5261.982 max_us=24611.761 total_ms=339.954 sample_s=98.1[UTD-PERF] resource_regeneration.ore count=524 min_us=4.046 mean_us=66.738 median_us=11.407 p90_us=23.974 p95_us=31.894 p99_us=578.839 max_us=14345.153 total_ms=34.971 sample_s=98.1[UTD-PERF] resource_regeneration.crop count=786 min_us=20.661 mean_us=80.143 median_us=43.272 p90_us=114.756 p95_us=184.585 p99_us=407.794 max_us=10999.697 total_ms=62.993 sample_s=98.1[UTD-PERF] resource_regeneration.surface count=786 min_us=2.938 mean_us=35.308 median_us=8.437 p90_us=20.821 p95_us=29.687 p99_us=213.304 max_us=7985.818 total_ms=27.752 sample_s=98.1

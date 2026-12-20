@@ -1,0 +1,113 @@
+{
+ "window": {
+  "t0": 42948,
+  "final_gametime": 47955,
+  "in_window_records": 5307
+ },
+ "events": {
+  "('policy_evaluation', None)": 4927,
+  "('causal_mutation', None)": 380
+ },
+ "mutation_categories": {
+  "ROAD_WEAR": 142,
+  "GROUND_RESTORATION": 126,
+  "ORE_PLACEMENT": 24,
+  "COVER_PLACEMENT": 84,
+  "FRONTIER_MARKER": 4
+ },
+ "distinct_mutation_positions": 122,
+ "positions_with_road_and_ground": 1,
+ "positions_with_alternations": 1,
+ "per_category": {
+  "COVER_PLACEMENT": {
+   "count": 84,
+   "distinct_positions": 84,
+   "transitions": {
+    "block.minecraft.air->block.minecraft.short_grass": 43,
+    "block.minecraft.air->block.minecraft.moss_carpet": 11,
+    "block.minecraft.air->block.minecraft.oxeye_daisy": 4,
+    "block.minecraft.air->block.minecraft.fern": 16,
+    "block.minecraft.air->block.minecraft.poppy": 2,
+    "block.minecraft.air->block.minecraft.dandelion": 4,
+    "block.minecraft.air->block.minecraft.cornflower": 4
+   },
+   "tick_min": 43100,
+   "tick_max": 47064
+  },
+  "FRONTIER_MARKER": {
+   "count": 4,
+   "distinct_positions": 4,
+   "transitions": {
+    "block.minecraft.air->block.minecraft.torch": 4
+   },
+   "tick_min": 43995,
+   "tick_max": 47150
+  },
+  "GROUND_RESTORATION": {
+   "count": 126,
+   "distinct_positions": 1,
+   "transitions": {
+    "block.minecraft.coarse_dirt->block.minecraft.grass_block": 126
+   },
+   "tick_min": 42950,
+   "tick_max": 47950
+  },
+  "ORE_PLACEMENT": {
+   "count": 24,
+   "distinct_positions": 24,
+   "transitions": {
+    "block.minecraft.deepslate->block.minecraft.iron_ore": 14,
+    "block.minecraft.deepslate->block.minecraft.lapis_ore": 10
+   },
+   "tick_min": 43025,
+   "tick_max": 47825
+  },
+  "ROAD_WEAR": {
+   "count": 142,
+   "distinct_positions": 10,
+   "transitions": {
+    "block.minecraft.grass_block->block.minecraft.coarse_dirt": 126,
+    "block.minecraft.grass_block->block.minecraft.dirt_path": 3,
+    "block.minecraft.grass_block->block.minecraft.dirt": 13
+   },
+   "tick_min": 42950,
+   "tick_max": 47950
+  }
+ },
+ "oscillation_detail": {
+  "position": [
+   -12,
+   66,
+   -28
+  ],
+  "chunk": "-1,-2",
+  "chunk_local": [
+   4,
+   4
+  ],
+  "cell": "1,1 (cell index 5 at 4x4-cell layout; see SpatialTrafficLedger.cellIndexAt)",
+  "road_stage_before_and_after": "ESTABLISHED_ROAD durableWear ~827.961 pre-window / ~1169.128 post-window",
+  "road_wear_count": 126,
+  "ground_restoration_count": 126,
+  "total_mutations": 252,
+  "first_tick": 42950,
+  "last_tick": 47950,
+  "inter_flip_tick_delta": 40,
+  "alternations": 251,
+  "road_wear_method": "SpatialBehaviorHelper.wearColumnTo",
+  "ground_method": "ResourceRegenerationActuator.regenerateSurfaceRecovery",
+  "road_wear_transition": "grass_block->coarse_dirt",
+  "ground_transition": "coarse_dirt->grass_block",
+  "sequence_file": "scenarios/r2_oscillation_sequence.tsv"
+ },
+ "other_notes": {
+  "mining_intervention": "4/4 batches accepted quoted syntax but returned mined=0 status=IN_PROGRESS; degradation=0.0000 throughout",
+  "wool_coord_mutations": 0,
+  "window_final_gametime": 47955,
+  "requested_end": 47948,
+  "post_window_census_ticks": {
+   "target": 53637,
+   "control": 54549
+  }
+ }
+}

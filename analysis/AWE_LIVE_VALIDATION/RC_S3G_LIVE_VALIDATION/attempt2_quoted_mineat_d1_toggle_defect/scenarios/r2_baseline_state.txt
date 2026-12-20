@@ -1,0 +1,46 @@
+=== ATTEMPT 2 (R2) BASELINE STATE AFTER REGION FORMATION / DURABLE WEAR ESTABLISHMENT ===
+
+[19:14:49] > time query gametime
+The time is 35053
+
+[19:14:49] > time query daytime
+The time is 1002
+
+[19:14:49] > data get entity Dev Pos
+Dev has the following entity data: [-7.985351767694992d, 66.9375d, -26.5d]
+
+[19:14:49] > data get entity Dev ActiveEffects
+Found no elements matching ActiveEffects
+
+[19:14:49] > gamerule doDaylightCycle
+Gamerule doDaylightCycle is currently set to: false
+
+[19:14:49] > gamerule doWeatherCycle
+Gamerule doWeatherCycle is currently set to: true
+
+[19:14:50] > utdserver regions
+[UTD-REGION] total=0
+
+[19:14:50] > utdserver regioninfo
+[UTD-REGION-INFO] total=0
+
+[19:14:50] > utdserver chunkinfo -1 -2
+[UTD-CHUNK] chunk=-1,-2 exposure=2225.247 axisX=2224.305 axisZ=1.131 corridor=5.723e-10 road=0.000300 traversalThreshold=31.0 eligible=true regionalIdentity=none localDisturbance=2225.247[UTD-CHUNK-FIELD] A=0.001998 M=0.037788 D=0.010411 B=0.031947 S=0.500000 T=0.014072[UTD-CHUNK-COUPLING] GM=0.279174 GD=0.167579 GS=0.243435 litter=0.415230 soil=0.075090 tree=0.214691 shrub=0.249308 habitat=0.265327[UTD-CHUNK-SPATIAL] 0=NATURAL:0.000/0.000:0 1=NATURAL:0.000/0.000:0 2=NATURAL:0.000/0.000:0 3=NATURAL:0.000/0.000:0 4=ESTABLISHED_ROAD:98.444/98.444:4 5=ESTABLISHED_ROAD:827.961/827.961:4 6=ESTABLISHED_ROAD:911.505/911.505:12 7=ESTABLISHED_ROAD:387.338/387.338:8 8=NATURAL:0.000/0.000:0 9=NATURAL:0.000/0.000:0 10=NATURAL:0.000/0.000:0 11=NATURAL:0.000/0.000:0 12=NATURAL:0.000/0.000:0 13=NATURAL:0.000/0.000:0 14=NATURAL:0.000/0.000:0 15=NATURAL:0.000/0.000:0
+
+[19:14:50] > utdserver chunkinfo -2 -1
+[UTD-CHUNK] chunk=-2,-1 exposure=0.000 axisX=0.000 axisZ=0.000 corridor=0.000e+00 road=0.000000 traversalThreshold=31.0 eligible=false regionalIdentity=none localDisturbance=0.000[UTD-CHUNK-FIELD] absent (no substrate state for this chunk)[UTD-CHUNK-COUPLING] absent (no local ecological unit)[UTD-CHUNK-SPATIAL] absent (no spatial traffic ledger)
+
+[19:14:50] > utdserver ecology
+[UTD-ECOLOGY] registered=true region_steps=8770 regions_processed=15 regional_succession_updates=15 local_succession_updates=15 blocks_applied=4 spatial_exchange_pairs=0 spatial_exchange_events=0 spatial_litter_moved=0.0 spatial_propagule_steps=0 selection_cursors=0 selection_cursors_built=0 selection_calls=0 selection_cycle_rollovers=0 last_processed_tick=34436 last_processed_identity=2 retained_identities=2 retained_local_units=1 visual_columns=30 visual_refuges=0 visual_transitional=0 visual_thinned=0 visual_exposed=0 visual_dead_bush=0 visual_scars=0 visual_restored=0 visual_regrown=4 visual_ancient=0 visual_us_mean=129.2823 visual_us_max=1740.288
+
+structure_red_wool_intact=18/18 bad=[]
+
+utd_logs/causal_mutations entries=['cmt-1796439975724', 'cmt-1796446993356', 'cmt-1796447976219', 'cmt-1796474193216', 'cmt-1796497777012', 'cmt-1796497961748', 'cmt-1796498270273', 'cmt-1796498543047', 'cmt-1796498637958', 'cmt-1797473091647', 'cmt-1797521055503', 'cmt-1797522271364']
+
+logs/utd_experiments entries=['2026-12-05T06-06-15', '2026-12-05T08-03-13', '2026-12-05T08-19-36', '2026-12-05T15-36-33', '2026-12-05T22-09-36', '2026-12-05T22-12-41', '2026-12-05T22-17-50', '2026-12-05T22-22-23', '2026-12-05T22-23-57', '2026-12-17T05-04-51', '2026-12-17T18-24-15', '2026-12-17T18-44-31']
+
+utd_logs/semantic_telemetry entries=['2026-12-05T06-11-19', '2026-12-05T08-03-28', '2026-12-05T08-19-51', '2026-12-05T15-36-51', '2026-12-05T22-09-58', '2026-12-05T22-13-00', '2026-12-05T22-18-10', '2026-12-05T22-22-40', '2026-12-05T22-24-15', '2026-12-17T05-06-54', '2026-12-17T18-25-50', '2026-12-17T18-46-06']
+
+server_pid=['38193', '46143', '46162']
+
+client_pid=['38662', '46143', '46164']

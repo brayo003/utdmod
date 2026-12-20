@@ -220,6 +220,56 @@ public final class TerrainMutationSafety {
     }
 
     /**
+     * World-free restoration seam. The live {@link #restoreGroundToGrass(ServerWorld, BlockPos)}
+     * adapter supplies the block reads/write and audit call through this contract; tests supply
+     * an in-memory adapter so the shared eligibility, durable-wear claim, TOCTOU re-read and
+     * audit-ordering behaviour can be exercised without initialising the Minecraft block registry.
+     */
+    public interface RestorationTarget {
+        /** Classify the block currently at the target column. */
+        GroundMaterial currentMaterial();
+
+        /** Whether restoration is allowed at the target column under the shared D1 gate. */
+        boolean isRestorationCurrentlyAllowed(GroundMaterial material);
+
+        /** Re-read the target immediately before writing; true when it is unchanged. */
+        boolean unchangedSinceRead();
+
+        /** Write {@code GRASS_BLOCK} at the target column. */
+        void writeGrass();
+
+        /** Emit the successful {@code GROUND_RESTORATION} audit event. */
+        void auditRestoration();
+    }
+
+    /**
+     * Block-free core of {@link #restoreGroundToGrass(ServerWorld, BlockPos)}. Preserves the
+     * exact ordering: recoverable-material check, active durable-wear claim rejection, immediate
+     * re-read, write, then audit — audit is emitted only after a successful write.
+     *
+     * @return {@code true} when the block was mutated
+     */
+    public static boolean restoreGroundToGrass(RestorationTarget target) {
+        GroundMaterial material = target.currentMaterial();
+        if (!isRecoverableGround(material)) {
+            return false;
+        }
+        // Active durable road wear takes priority: skip ecological ground restoration while the
+        // column's spatial-wear cell is claimed, and resume once the ledger decays to zero.
+        if (!target.isRestorationCurrentlyAllowed(material)) {
+            return false;
+        }
+        // Re-read immediately before mutation so a block changed since the eligibility check
+        // (e.g. an established road surface) is never overwritten.
+        if (!target.unchangedSinceRead()) {
+            return false;
+        }
+        target.writeGrass();
+        target.auditRestoration();
+        return true;
+    }
+
+    /**
      * TOCTOU-safe restoration of degraded ground to {@code GRASS_BLOCK}. Mutates only when the
      * current block is still a recoverable transitional ground material (never an established road
      * surface) and the column has no active durable-wear claim, re-reading the block immediately
@@ -229,26 +279,36 @@ public final class TerrainMutationSafety {
      * @return {@code true} when the block was mutated
      */
     public static boolean restoreGroundToGrass(ServerWorld world, BlockPos pos) {
-        BlockState current = world.getBlockState(pos);
-        GroundMaterial material = classify(current.getBlock());
-        if (!isRecoverableGround(material)) {
-            return false;
-        }
-        // Active durable road wear takes priority: skip ecological ground restoration while the
-        // column's spatial-wear cell is claimed, and resume once the ledger decays to zero.
-        if (!isRestorationAllowed(material, ChunkTensionData.getServerState(world),
-                pos.getX(), pos.getZ())) {
-            return false;
-        }
-        // Re-read immediately before mutation so a block changed since the eligibility check
-        // (e.g. an established road surface) is never overwritten.
-        if (world.getBlockState(pos).getBlock() != current.getBlock()) {
-            return false;
-        }
-        world.setBlockState(pos, Blocks.GRASS_BLOCK.getDefaultState());
-        WorldMutationAudit.mutation(world, "recovery", TerrainMutationSafety.class.getName(),
-            "TerrainMutationSafety.restoreGroundToGrass", pos, "GROUND_RESTORATION",
-            current, Blocks.GRASS_BLOCK.getDefaultState());
-        return true;
+        BlockState initial = world.getBlockState(pos);
+        return restoreGroundToGrass(new RestorationTarget() {
+            @Override
+            public GroundMaterial currentMaterial() {
+                return classify(initial.getBlock());
+            }
+
+            @Override
+            public boolean isRestorationCurrentlyAllowed(GroundMaterial material) {
+                return isRestorationAllowed(material, ChunkTensionData.getServerState(world),
+                    pos.getX(), pos.getZ());
+            }
+
+            @Override
+            public boolean unchangedSinceRead() {
+                return world.getBlockState(pos).getBlock() == initial.getBlock();
+            }
+
+            @Override
+            public void writeGrass() {
+                world.setBlockState(pos, Blocks.GRASS_BLOCK.getDefaultState());
+            }
+
+            @Override
+            public void auditRestoration() {
+                BlockState grass = Blocks.GRASS_BLOCK.getDefaultState();
+                WorldMutationAudit.mutation(world, "recovery", TerrainMutationSafety.class.getName(),
+                    "TerrainMutationSafety.restoreGroundToGrass", pos, "GROUND_RESTORATION",
+                    initial, grass);
+            }
+        });
     }
 }
