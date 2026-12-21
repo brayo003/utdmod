@@ -78,6 +78,8 @@ import stage2b_d_ckpt as CKPT                  # noqa: E402
 from faithful_marl_env import FaithfulMARLEnv  # noqa: E402
 from stagec_env import ShamMARLEnv             # noqa: E402
 
+import field_ablation_config_v2 as CFG         # noqa: E402  V2 config (no G2 edits)
+
 # ------------------------------------------------------------------ field / condition maps
 FIELD_IDX = {"A": 0, "M": 1, "D": 2, "B": 3, "S": 4}
 FIELD_NAMES = ("A", "M", "D", "B", "S")
@@ -211,11 +213,18 @@ def _runs_root(root=None):
 
 
 def b_ckpt_path(seed, root=None):
-    return os.path.join(_runs_root(root), f"armB_seed{int(seed)}", "latest.ckpt.pt")
+    if root is not None:
+        return os.path.join(root, f"armB_seed{int(seed)}", "latest.ckpt.pt")
+    return os.path.join(CFG.runs_root_for_seed(seed), f"armB_seed{int(seed)}", "latest.ckpt.pt")
 
 
 def c_ckpt_path(seed, root=None):
-    return os.path.join(_runs_root(root), f"armC_seed{int(seed)}", "latest.ckpt.pt")
+    if root is not None:
+        return os.path.join(root, f"armC_seed{int(seed)}", "latest.ckpt.pt")
+    if int(seed) in CFG.LEGACY_SEEDS:
+        return os.path.join(os.path.join(_DIAG, "stage2b_d_gate2_runs"),
+                            f"armC_seed{int(seed)}", "latest.ckpt.pt")
+    return os.path.join(CFG.EXTENSION_RUNS_ROOT, f"armC_seed{int(seed)}", "latest.ckpt.pt")
 
 
 def load_b_policy(seed, root=None):
@@ -253,6 +262,32 @@ def registered_sham_start_index(seed, root=None):
     if idx is None:
         raise RuntimeError(f"arm-C checkpoint for seed {seed} carries no episode_index")
     return int(idx)
+
+
+def sham_start_for(seed):
+    """Spatial-sham schedule anchor for any registered V2 seed.
+
+    Legacy seeds 0-5 use the registered arm-C checkpoint anchor verbatim.  Fresh seeds 7-9 use the
+    pre-registered deterministic constant 501 documented in FIELD_ABLATION_DESIGN_V2.json
+    (the Gate-2 training convention: initial -1, constructor reset -> 0, mirror_setup reset -> 1,
+    then 500 episode resets -> 501).  The constant is verified against all legacy arm-C
+    checkpoints by the V2 pre-flight.
+    """
+    seed = int(seed)
+    if seed in CFG.LEGACY_SEEDS:
+        return registered_sham_start_index(seed)
+    if seed in CFG.FRESH_SEEDS:
+        return int(CFG.SHAM_START_EPISODE_INDEX)
+    raise ValueError(f"unregistered V2 seed {seed}")
+
+
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 # ------------------------------------------------------------------ augmented rollout
@@ -361,6 +396,12 @@ def run_condition_seed(job):
     snap_cache = G2.build_snap_cache(snap)
     e_prim, e_gen = G2.eval_sets()
 
+    ckpt_file = b_ckpt_path(seed)
+    ckpt_file_sha = _sha256_file(ckpt_file)
+    expected_ckpt = job.get("expected_ckpt_sha256")
+    if expected_ckpt is not None and ckpt_file_sha != expected_ckpt:
+        raise RuntimeError(f"arm-B checkpoint hash mismatch for seed {seed}: "
+                           f"{ckpt_file_sha} != expected {expected_ckpt}")
     policy, ckpt = load_b_policy(seed)
     if ckpt.get("snapshot_hash") != snap_h:
         raise RuntimeError(f"arm-B checkpoint snapshot {ckpt.get('snapshot_hash')} != {snap_h}")
@@ -374,7 +415,7 @@ def run_condition_seed(job):
     # Reproduce the registered spatial-scramble schedule AFTER the probe consumed one reset.
     sham_start = None
     if cond == "SPATIAL_SHAM":
-        sham_start = registered_sham_start_index(seed)
+        sham_start = sham_start_for(seed)
         env._episode_index = sham_start
 
     with GE2._rng_guard():
@@ -387,6 +428,9 @@ def run_condition_seed(job):
         "arm_policy": "B",
         "checkpoint": os.path.relpath(b_ckpt_path(seed), _DIAG),
         "checkpoint_actor_hash": ckpt["agents"][0]["hashes"]["actor"],
+        "checkpoint_file_sha256": ckpt_file_sha,
+        "design_v2_sha256": CFG.DESIGN_SHA256,
+        "protocol_version": "field_ablation_v2",
         "snapshot_hash": snap_h,
         "config_fingerprint": CKPT.config_fingerprint(),
         "zeroed_block_fields": list(cond_fields(cond)),

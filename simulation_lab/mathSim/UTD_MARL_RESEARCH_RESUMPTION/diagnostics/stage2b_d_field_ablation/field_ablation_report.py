@@ -35,6 +35,7 @@ for _p in (_HERE, _DIAG):
 import field_ablation_lib as L          # noqa: E402
 import field_ablation_stats as S        # noqa: E402
 import field_ablation_integrity as INT  # noqa: E402
+import field_ablation_config_v2 as CFG  # noqa: E402
 
 SPEC = os.path.join(_HERE, "FIELD_ABLATION_SPEC.md")
 DECISION = os.path.join(_HERE, "FIELD_ABLATION_DECISION.json")
@@ -513,6 +514,147 @@ def _b6(stats, integrity):
             f"({FIELD_LABEL[least]}) as a candidate null/placebo channel.  All of this is "
             f"descriptive at n=6; a confirmatory B6-lite would need its own preregistered design "
             f"with adequate power.  B6-lite is NOT authorized by this report.")
+
+
+# ================================================================== V2 (n=9) reporting
+def load_v2_unit_records(seeds=None, conditions=None, v2_runs_dir=None, legacy_runs_dir=None):
+    """Read available V2/legacy unit records without modifying anything. Returns (records, paths)."""
+    seeds = [int(s) for s in (seeds if seeds is not None else CFG.SEEDS)]
+    conditions = list(conditions if conditions is not None else CFG.CONDITIONS)
+    v2_runs_dir = v2_runs_dir or CFG.V2_RUNS_DIR
+    legacy_runs_dir = legacy_runs_dir or CFG.LEGACY_RUNS_DIR
+    records, paths = [], {}
+    for s in seeds:
+        for c in conditions:
+            p_new = os.path.join(v2_runs_dir, f"{c}_seed{s}.json")
+            p_leg = os.path.join(legacy_runs_dir, f"{c}_seed{s}.json")
+            p = p_new if os.path.exists(p_new) else (p_leg if os.path.exists(p_leg) else None)
+            if p is not None:
+                with open(p) as f:
+                    records.append(json.load(f))
+                paths[f"{c}_seed{s}"] = p
+    return records, paths
+
+
+def _v2_build_spec(decision):
+    cls = decision.get("decision_class")
+    lines = [
+        "# FIELD_ABLATION_SPEC_N9.md — Stage 2b-D Per-Field Observation Ablation (V2, n=9)",
+        "",
+        "*Design/implementation spec. Generated from `FIELD_ABLATION_DESIGN_V2.json`.*",
+        "",
+        f"* Design config SHA-256: `{CFG.DESIGN_SHA256}`",
+        f"* Registered seeds (n=9): {CFG.SEEDS} (seed 6 excluded: diagnostic pilot)",
+        f"* Conditions (8): {', '.join(CFG.CONDITIONS)}",
+        "* Primary endpoint: `E_prim.sampled.recovery_mean` (32 held-out odd-start geometries),",
+        "  nested within independent policy seeds (never treated as independent seeds).",
+        "* Primary family: BASE − {A_ZERO, M_ZERO, D_ZERO, B_ZERO, S_ZERO}; exact one-sided paired",
+        "  sign-flip permutation over policy seeds; Holm–Bonferroni step-down at α = 0.05.",
+        "* Contextual (outside Holm family): BASE − RESOURCE_ONLY, BASE − SPATIAL_SHAM.",
+        f"* This run's decision class: **{cls}**",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _v2_build_report(decision, integrity=None):
+    cls = decision.get("decision_class")
+    lines = [
+        "# FIELD_ABLATION_REPORT_N9.md — Stage 2b-D Per-Field Observation Ablation (V2, n=9)",
+        "",
+        "*Evaluation-only causal-input intervention. Gate-2 historical verdict remains "
+        "`NO EVIDENCE` and is not re-decided. A non-significant field is NOT evidence of "
+        "irrelevance.*",
+        "",
+        f"* Decision class: **{cls}**",
+    ]
+    if decision.get("reason"):
+        lines.append(f"* Reason: `{decision['reason']}`")
+    if decision.get("decision_class") in ("INTEGRITY_FAILURE", "INCONCLUSIVE") and not decision.get("classified"):
+        val = decision.get("integrity_validation", {})
+        if val.get("integrity_errors"):
+            lines.append("* Integrity errors: " + "; ".join(val["integrity_errors"][:20]))
+        if val.get("missing_units"):
+            lines.append("* Missing units: " + ", ".join(val["missing_units"][:20]))
+        return "\n".join(lines) + "\n"
+    classified = decision.get("classified", {})
+    per = classified.get("per_field", {})
+    lines += [
+        "",
+        "## Per-field primary results (E_prim sampled recovery)",
+        "",
+        "| Field | mean Δ | median Δ | +seeds | −seeds | p(1-sided) | Holm 1-sided reject | "
+        "p(2-sided) | classification |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for fld in L.FIELD_NAMES:
+        r = per.get(fld)
+        if not r:
+            continue
+        lines.append(
+            f"| {fld} | {_f(r['mean_diff'])} | {_f(r['median_diff'])} | "
+            f"{r['n_positive']}/{decision['n_seeds']} | {r['n_negative']}/{decision['n_seeds']} | "
+            f"{_f(r['p_one_sided_greater'], 4)} | "
+            f"{r['holm_one_sided']['reject']} | {_f(r['p_two_sided'], 4)} | "
+            f"{r['classification']} |")
+    sp = classified.get("spatial_organisation_contextual", {})
+    mf = classified.get("multiple_field_dependence", {})
+    lines += [
+        "",
+        "## Contextual controls (outside the five-field Holm family)",
+        "",
+    ]
+    for c, d in sp.get("controls", {}).items():
+        if d.get("available"):
+            lines.append(f"* {c}: mean Δ = {_f(d.get('mean_diff'))}, "
+                         f"+seeds = {d.get('n_positive')}/{decision['n_seeds']}, "
+                         f"nominal p(1-sided) = {_f(d.get('p_one_sided_greater'), 4)}, "
+                         f"criterion met = {d.get('criterion_met')}")
+    lines += [
+        "",
+        f"* Spatial-organisation contextual criterion met: {sp.get('both_criteria_met')}",
+        f"* Multiple-field dependence supported: {mf.get('multiple_field_dependence_supported')}",
+        "",
+        "## Interpretation guard",
+        "",
+        "* Positive fields: " + (", ".join(classified.get("positive_fields", [])) or "none"),
+        "* Negative/opposite-direction fields: "
+        + (", ".join(classified.get("negative_fields", [])) or "none"),
+        "* Any field not classified CONTRIBUTION_SUPPORTED is reported as no statistically "
+        "detectable dependence at n=9; it must not be described as irrelevant.",
+        "",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def write_v2_outputs(decision, outroot=None):
+    """Write V2 decision/report/spec to the isolated V2 output root (legacy untouched)."""
+    outroot = outroot or CFG.V2_OUTPUT_ROOT
+    os.makedirs(outroot, exist_ok=True)
+    paths = {
+        "decision": os.path.join(outroot, "FIELD_ABLATION_DECISION_N9.json"),
+        "report": os.path.join(outroot, "FIELD_ABLATION_REPORT_N9.md"),
+        "spec": os.path.join(outroot, "FIELD_ABLATION_SPEC_N9.md"),
+    }
+    _write_json_atomic(paths["decision"], decision)
+    with open(paths["spec"], "w") as f:
+        f.write(_v2_build_spec(decision))
+    with open(paths["report"], "w") as f:
+        f.write(_v2_build_report(decision))
+    return paths
+
+
+def main_v2():
+    records, paths = load_v2_unit_records()
+    import field_ablation_integrity as INT
+    manifest = INT.checkpoint_manifest_v2(load_actor_hash=True)
+    decision = S.evaluate_v2(records, seeds=CFG.SEEDS, conditions=CFG.CONDITIONS,
+                             checkpoint_manifest=manifest)
+    decision["input_paths"] = paths
+    paths_out = write_v2_outputs(decision)
+    print(json.dumps({"decision_class": decision["decision_class"],
+                      "n_records": len(records), "outputs": paths_out}, indent=2))
+    return 0
 
 
 # ------------------------------------------------------------------ main

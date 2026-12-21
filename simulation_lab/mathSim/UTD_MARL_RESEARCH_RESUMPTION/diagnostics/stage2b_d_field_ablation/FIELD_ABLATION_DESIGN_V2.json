@@ -1,0 +1,178 @@
+{
+  "schema": "stage2b_d_field_ablation_design_v2",
+  "version": "2.0",
+  "status": "REGISTERED_DESIGN_NOT_EXECUTED",
+  "created_utc": "2026-12-21",
+  "notes": "Controlling implementation configuration for the n=9 Stage 2b-D per-field observation-ablation redesign. Design documents: FIELD_ABLATION_STATISTICAL_REDESIGN.md, FIELD_ABLATION_EXECUTION_PLAN.md, FIELD_ABLATION_DESIGN_AUDIT.md. This file defines design/configuration only; it does not execute training or evaluation.",
+  "seeds": {
+    "registered": [0, 1, 2, 3, 4, 5, 7, 8, 9],
+    "legacy": [0, 1, 2, 3, 4, 5],
+    "fresh": [7, 8, 9],
+    "excluded": [6],
+    "excluded_reason": "Seed 6 was consumed by the non-registered 250-episode Gate-2 diagnostic pilot (stage2b_d_gate2_pilot_seed6); it is not an independent 500-episode registered training seed."
+  },
+  "conditions": {
+    "all": ["BASE", "A_ZERO", "M_ZERO", "D_ZERO", "B_ZERO", "S_ZERO", "RESOURCE_ONLY", "SPATIAL_SHAM"],
+    "single_field_family": ["A_ZERO", "M_ZERO", "D_ZERO", "B_ZERO", "S_ZERO"],
+    "contextual": ["RESOURCE_ONLY", "SPATIAL_SHAM"],
+    "field_block_index": {"A": 0, "M": 1, "D": 2, "B": 3, "S": 4},
+    "primary_contrasts": [
+      "BASE-A_ZERO",
+      "BASE-M_ZERO",
+      "BASE-D_ZERO",
+      "BASE-B_ZERO",
+      "BASE-S_ZERO"
+    ],
+    "definition": {
+      "BASE": "registered obs_mode=full (no intervention)",
+      "single_field": "zero the named field in all five observation blocks (own cell + four neighbours) via FieldAblationEnv; M_ZERO reuses registered obs_mode=m_ablation",
+      "RESOURCE_ONLY": "zero all five substrate fields; resource and position retained; registered obs_mode=resource_only",
+      "SPATIAL_SHAM": "registered ShamMARLEnv joint per-episode cell permutation of the five substrate fields; resource and position untouched (sham_seed = SHAM_BASE + seed)"
+    }
+  },
+  "evaluation": {
+    "primary_endpoint": "E_prim.sampled.recovery_mean",
+    "primary_set": "E_prim",
+    "E_prim_geometries": 32,
+    "E_prim_definition": "TRAIN_CENTRES x D4_ODD (4 centres x 8 unseen odd starts)",
+    "E_gen_geometries": 8,
+    "E_gen_definition": "HOLDOUT_CENTRE x D4_EVEN (1 held-out centre x 8 even starts)",
+    "modes": ["sampled", "greedy"],
+    "sampled_primary": true,
+    "ep_key_base_E_prim": 3000,
+    "ep_key_base_E_gen": 4000,
+    "horizon_steps": 800,
+    "statistical_unit": "independently trained policy seed",
+    "nested_note": "Evaluation geometries and episodes are nested observations within a policy seed and are never independent statistical units."
+  },
+  "statistics": {
+    "estimator": "per-seed paired difference Delta_f = recovery_sampled(BASE) - recovery_sampled(f_ZERO) on E_prim",
+    "test": "exact one-sided paired sign-flip permutation over policy seeds",
+    "alternative": "greater",
+    "family_size": 5,
+    "correction": "Holm-Bonferroni step-down",
+    "alpha": 0.05,
+    "n_seeds": 9,
+    "n_min_attainability": 7,
+    "n_min_attainable_one_sided_p": 0.001953125,
+    "attainability_note": "At n=9 the minimum one-sided exact p is 2^-9=0.001953125 <= 0.05/5=0.01, so the first Holm threshold and all five ranks are attainable. Attainability is not power.",
+    "attainability_by_n": {
+      "6": {"min_one_sided_p": 0.015625, "first_holm_attainable": false, "all_five_ranks_attainable": false},
+      "7": {"min_one_sided_p": 0.0078125, "first_holm_attainable": true, "all_five_ranks_attainable": true},
+      "8": {"min_one_sided_p": 0.00390625, "first_holm_attainable": true, "all_five_ranks_attainable": true},
+      "9": {"min_one_sided_p": 0.001953125, "first_holm_attainable": true, "all_five_ranks_attainable": true},
+      "10": {"min_one_sided_p": 0.0009765625, "first_holm_attainable": true, "all_five_ranks_attainable": true},
+      "12": {"min_one_sided_p": 0.000244140625, "first_holm_attainable": true, "all_five_ranks_attainable": true}
+    },
+    "decision_rules": {
+      "contribution_supported": "Holm rejection (one-sided p, five-field family, alpha=0.05) AND mean Delta > 0 AND at least 7/9 seeds have Delta > 0.",
+      "negative_or_opposite_evidence": "Diagnostic two-sided p Holm rejection across the five-field family AND mean Delta < 0 AND at least 7/9 seeds have Delta < 0; classified as negative evidence / opposite direction, never as support for contribution.",
+      "not_supported": "Any non-rejection is reported as no statistically detectable dependence under this design; it is NOT evidence that the field is irrelevant/not necessary.",
+      "multiple_fields": "At least two single fields individually supported OR RESOURCE_ONLY drop exceeds the largest single-field drop with paired best_single_ZERO - RESOURCE_ONLY > 0, nominal one-sided p <= 0.05 and at least 7/9 positive seeds.",
+      "spatial_organisation": "Contextual (unadjusted) BASE-RESOURCE_ONLY and BASE-SPATIAL_SHAM both positive with at least 7/9 positive seeds and nominal one-sided p <= 0.05; reported outside the Holm family.",
+      "inconclusive": "No supported field and no integrity failure; or incomplete/missing units. Never converted into a claim of irrelevance.",
+      "integrity_failure": "Any duplicate unit, wrong checkpoint hash, wrong condition/masking, substrate or reward change, mismatched evaluation geometries, wrong source/config fingerprint, missing required field, or failed probe assertion."
+    }
+  },
+  "integrity": {
+    "snapshot_hash": "5889ebc7e3ee20b5",
+    "config_fingerprint": "937f907e6175fdc2ff875179fe1378d9cc6a34600b991b84b7fd3f03e116b57e",
+    "protected_source_anchors": {
+      "java_faithful_substrate": {"relpath": "UTD_STAGE_C_CALIBRATION/scripts/java_faithful_substrate.py", "sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5"},
+      "faithful_marl_env": {"relpath": "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py", "sha256": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377"},
+      "stagec_env": {"relpath": "UTD_STAGE_C_CALIBRATION/scripts/stagec_env.py", "sha256": "6b795dbe3dc7add01624be1174f2ea554a064e9abc7ff22a809803768e8a4840"},
+      "ppo_architecture": {"relpath": "UTD_STAGE_C_CALIBRATION/scripts/MARL_LEARNING/ppo_architecture.py", "sha256": "24b6b1c2bb32a4e453dd1a89badd261db01b690fd52ed808cbff4ba98259a4b9"},
+      "accelerated_substrate": {"relpath": "accelerated_backend/accelerated_substrate.py", "sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13"},
+      "stage2b_b_ppo": {"relpath": "diagnostics/stage2b_b_ppo.py", "sha256": "50e3cb735504a873626f1037f2f2651d19f7ada5586958cee8f86e31291dd0da"},
+      "stage2b_d_gate2_common": {"relpath": "diagnostics/stage2b_d_gate2_common.py", "sha256": "db573d6492b1eff5b61f64ba42de066baf81e663ea137a888843f746e85ceb54"},
+      "stage2b_d_gate2_eval": {"relpath": "diagnostics/stage2b_d_gate2_eval.py", "sha256": "d7724ed1589fb85c1ff71883eea06137387c277db19276bbb02921ed8f655fd5"},
+      "stage2b_d_gate2_stats": {"relpath": "diagnostics/stage2b_d_gate2_stats.py", "sha256": "56fcf5dcb39b81bcff161f907da37669644a42b6a6064c1f2230a5be0978fa31"},
+      "stage2b_d_ckpt": {"relpath": "diagnostics/stage2b_d_ckpt.py", "sha256": "b75bfaf4032c2bbe138daf2309393db3072fe26d108b2f6991472e7dd369de32"},
+      "stage2b_d_gate2_runner": {"relpath": "diagnostics/stage2b_d_gate2_runner.py", "sha256": "736a1b0926981aeb79b5f32a1ac020cc51d673b6602480249fe980aefeb36609"},
+      "stage2b_d_gate2_campaign": {"relpath": "diagnostics/stage2b_d_gate2_campaign.py", "sha256": "c24251a51ca48b3ac5e14822d1793a6919aededef3b5368fe95e6294a0747fe0"}
+    },
+    "legacy_unit_manifest": {
+      "BASE_seed0": {"path": "runs/BASE_seed0.json"},
+      "BASE_seed1": {"path": "runs/BASE_seed1.json"},
+      "BASE_seed2": {"path": "runs/BASE_seed2.json"},
+      "BASE_seed3": {"path": "runs/BASE_seed3.json"},
+      "BASE_seed4": {"path": "runs/BASE_seed4.json"},
+      "BASE_seed5": {"path": "runs/BASE_seed5.json"},
+      "A_ZERO_seed0": {"path": "runs/A_ZERO_seed0.json"},
+      "A_ZERO_seed1": {"path": "runs/A_ZERO_seed1.json"},
+      "A_ZERO_seed2": {"path": "runs/A_ZERO_seed2.json"}
+    },
+    "legacy_unit_sha256": {
+      "BASE_seed0": "b1611149a693095a4f2932643d809ae380f1500adba7bd220548ea46a7cb7b02",
+      "BASE_seed1": "31b757769516a8e16fe9f9ebf8f55c6a7984d5a9a2e23eaa67a49523c9c8e86b",
+      "BASE_seed2": "c6fb849538d9c62a53a93829b42361cd68e0b87dd0f8be19630d69fc19bdad26",
+      "BASE_seed3": "be7abb3929c55a9c3b29b91439a3db808b51a58ad2f2b7acc452457a5c5f86e1",
+      "BASE_seed4": "efb735cf2ed219a38d8d5a209684f58585a646e5aad922403bd9f4fe1bd1e1da",
+      "BASE_seed5": "142ee2ce88afa79c69efec058b0201eb202a9316f51234f87a0d930b77f61ac5",
+      "A_ZERO_seed0": "8ce56962abe38483591887065912e09c2da8e3f5eb339785a7d579b007376665",
+      "A_ZERO_seed1": "2a6b6b75e3749c6576b879b7d40601f84f627477e38ee7f99b5a6ba3c12f542c",
+      "A_ZERO_seed2": "ed224e3aaa580f33c5ee8bd2454ab2b1584291228b81574bc5045d5c6e7cb34b"
+    },
+    "checkpoint_manifest": {
+      "legacy_arm_b": {
+        "0": {"sha256": "9de5d5268394feac270bde0966872ab3e3e423b294ce36704b378c0d5efdc2f3", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed0/latest.ckpt.pt"},
+        "1": {"sha256": "8ccdb9e11c4ceda857933529771962a9db1f86c55925e02e8a53f0959c1ed71a", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed1/latest.ckpt.pt"},
+        "2": {"sha256": "f28e6ed46e26cf2a5ff3547561f2fecaa3323133143279e573ba8f2e19b81010", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed2/latest.ckpt.pt"},
+        "3": {"sha256": "678ae5bd27ddab762fbf0ccbd33cfcf35977defd0f90abe28fed8bbfd8a47b47", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed3/latest.ckpt.pt"},
+        "4": {"sha256": "fe107887b4a95cb8da8e668347a1f0cc8a6f37698f1390ad3d09e722c3a07fe4", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed4/latest.ckpt.pt"},
+        "5": {"sha256": "accb731a63169dd7f9c1e35b08874b83d0c10d5110fff36175284e152ed7c9fa", "relpath": "diagnostics/stage2b_d_gate2_runs/armB_seed5/latest.ckpt.pt"}
+      },
+      "fresh_arm_b": {
+        "7": {"sha256": null, "relpath": "diagnostics/stage2b_d_gate2_extension_runs/armB_seed7/latest.ckpt.pt", "status": "PENDING_TRAINING"},
+        "8": {"sha256": null, "relpath": "diagnostics/stage2b_d_gate2_extension_runs/armB_seed8/latest.ckpt.pt", "status": "PENDING_TRAINING"},
+        "9": {"sha256": null, "relpath": "diagnostics/stage2b_d_gate2_extension_runs/armB_seed9/latest.ckpt.pt", "status": "PENDING_TRAINING"}
+      },
+      "legacy_arm_c": {
+        "0": {"sha256": "07537cd2a92d6f171ebcb96b0e54a5582c38583c3b2e819f877387d45ce99d48", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed0/latest.ckpt.pt"},
+        "1": {"sha256": "f4624de33a60e8384574b533ff78e6707ad5ad1e022e9b0ab818b8c3d0d534a8", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed1/latest.ckpt.pt"},
+        "2": {"sha256": "d240d207481f5d9c1c929faf9a41ce9e59b51732f2ef17e3e63b6b440bb9b345", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed2/latest.ckpt.pt"},
+        "3": {"sha256": "f7247ddb3c1475ead7e3abf43b3b9099e9bd9690294c3366db92c2cf24c401c7", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed3/latest.ckpt.pt"},
+        "4": {"sha256": "1a00552b6722ced296ff5be933aecde5329308d81a7bad7b5a395678c59a6fce", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed4/latest.ckpt.pt"},
+        "5": {"sha256": "ab224d204e36c60a43af8de7422b29228a514579bf8b4a1e2bea08930f41e501", "relpath": "diagnostics/stage2b_d_gate2_runs/armC_seed5/latest.ckpt.pt"}
+      }
+    },
+    "sham_anchor": {
+      "mode": "constant",
+      "value": 501,
+      "justification": "ShamMARLEnv._episode_index starts at -1; FaithfulMARLEnv.__init__ calls reset() -> 0; the Gate-2 runner's mirror_setup integrity restore_episode call consumes one further reset -> 1; each of the 500 training episodes calls restore_at -> env.reset(), incrementing to 501. All six legacy arm-C checkpoints store episode_index=501 at episodes_done=500, confirming this deterministic convention. Fresh arm-B seeds 7-9 trained with the same unmodified 500-episode Gate-2 runner (mirror_setup=True) must therefore reach episode_index=501 before evaluation.",
+      "legacy_arm_c_expected_episode_index": 501,
+      "verify_legacy_arm_c_checkpoints": [0, 1, 2, 3, 4, 5]
+    },
+    "field_ablation_source_files": [
+      "diagnostics/stage2b_d_field_ablation/field_ablation_lib.py",
+      "diagnostics/stage2b_d_field_ablation/field_ablation_run.py",
+      "diagnostics/stage2b_d_field_ablation/field_ablation_stats.py",
+      "diagnostics/stage2b_d_field_ablation/field_ablation_integrity.py",
+      "diagnostics/stage2b_d_field_ablation/field_ablation_report.py",
+      "diagnostics/stage2b_d_field_ablation/field_ablation_config_v2.py",
+      "diagnostics/stage2b_d_field_ablation/FIELD_ABLATION_DESIGN_V2.json"
+    ]
+  },
+  "artifacts": {
+    "legacy_runs_dir": "diagnostics/stage2b_d_field_ablation/runs",
+    "v2_output_root": "diagnostics/stage2b_d_field_ablation/redesign",
+    "v2_runs_dir": "diagnostics/stage2b_d_field_ablation/redesign/runs",
+    "extension_training_root": "diagnostics/stage2b_d_gate2_extension_runs",
+    "v2_preflight_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_INTEGRITY_PREFLIGHT_V2.json",
+    "v2_decision_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_DECISION_N9.json",
+    "v2_report_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_REPORT_N9.md",
+    "v2_spec_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_SPEC_N9.md",
+    "v2_runs_jsonl_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_RUNS_N9.jsonl",
+    "v2_execution_log_path": "diagnostics/stage2b_d_field_ablation/redesign/FIELD_ABLATION_EXECUTION_N9.log"
+  },
+  "expected_units": {
+    "total": 72,
+    "conditions": 8,
+    "seeds": 9,
+    "reusable_legacy": [
+      "BASE_seed0", "BASE_seed1", "BASE_seed2", "BASE_seed3", "BASE_seed4", "BASE_seed5",
+      "A_ZERO_seed0", "A_ZERO_seed1", "A_ZERO_seed2"
+    ],
+    "new_units_required": 63
+  }
+}
