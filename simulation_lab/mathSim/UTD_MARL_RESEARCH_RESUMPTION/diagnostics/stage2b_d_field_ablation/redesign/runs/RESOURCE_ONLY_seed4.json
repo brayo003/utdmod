@@ -1,0 +1,5178 @@
+{
+  "condition": "RESOURCE_ONLY",
+  "seed": 4,
+  "arm_policy": "B",
+  "checkpoint": "stage2b_d_gate2_runs/armB_seed4/latest.ckpt.pt",
+  "checkpoint_actor_hash": "e472feeb2afeb4b8472db0c5550abc45edbea82685f70f279151bcb92740b32c",
+  "checkpoint_file_sha256": "fe107887b4a95cb8da8e668347a1f0cc8a6f37698f1390ad3d09e722c3a07fe4",
+  "design_v2_sha256": "071d157e63ab702f160893c7ca1ab52929b4baf5f3755fcaadb0025cf3a82152",
+  "protocol_version": "field_ablation_v2",
+  "snapshot_hash": "5889ebc7e3ee20b5",
+  "config_fingerprint": "937f907e6175fdc2ff875179fe1378d9cc6a34600b991b84b7fd3f03e116b57e",
+  "zeroed_block_fields": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "zeroed_absolute_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    20,
+    21,
+    22,
+    24,
+    25,
+    26,
+    27,
+    28
+  ],
+  "sham_start_episode_index": null,
+  "sham_seed": null,
+  "probe": {
+    "obs_agent1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.6129032373428345,
+      0.5483871102333069
+    ],
+    "grid_state_hash": "644302a76aa77e9b",
+    "resource_hash": "ce3c93ba72b72995",
+    "agent_cell_fields": {
+      "A": 0.0012477183499949886,
+      "M": 0.00041066932899026885,
+      "D": 0.0040395676231631365,
+      "B": 0.004397323496504877,
+      "S": 0.5,
+      "res": 100.0,
+      "recovery_eligible": false
+    },
+    "probe_centre": [
+      16,
+      16
+    ],
+    "probe_offset": [
+      3,
+      1
+    ]
+  },
+  "reward_probe": {
+    "state_hash_after": "f6f134b1ef597fc5",
+    "resource_hash_after": "b53e36059490e13a",
+    "initial_state_hash": "644302a76aa77e9b",
+    "initial_resource_hash": "ce3c93ba72b72995",
+    "reward_components": {
+      "harvest": 0.0,
+      "degradation": -3.3406650737432056e-06,
+      "recovery": 0.0,
+      "survival": 0.24000000000000007,
+      "total": 0.23999665933492625,
+      "steps": 24
+    }
+  },
+  "E_prim": {
+    "sampled": {
+      "n": 32,
+      "recovery_mean": 0.11825305105705855,
+      "recovery_per_geom": [
+        0.0,
+        0.0,
+        0.11272194772156734,
+        0.485930885092832,
+        0.0,
+        0.3369929110685048,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.09259284264698905,
+        0.42621454531406977,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2921473403499454,
+        1.519770595670782,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4329928027379825,
+        0.08473376322320057,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discovery_rate": 0.28125,
+      "discovery_by_geom": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "eligible_mean": 1.28125,
+      "patch_mean": 1.28125,
+      "occupancy_ratio_mean": 0.28125,
+      "entropy_mean": 1.5445929119875654,
+      "action_dist": [
+        0.295859375,
+        0.14578125,
+        0.1362890625,
+        0.2182421875,
+        0.203828125
+      ],
+      "harvest_used_total": 0
+    },
+    "greedy": {
+      "n": 32,
+      "recovery_mean": 0.0221658257337737,
+      "recovery_per_geom": [
+        0.0,
+        0.0,
+        0.0,
+        0.09259284264698905,
+        0.08473376322320057,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.09259284264698905,
+        0.08473376322320057,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.09259284264698905,
+        0.08473376322320057,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.09259284264698905,
+        0.08473376322320057,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discovery_rate": 0.25,
+      "discovery_by_geom": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "eligible_mean": 0.25,
+      "patch_mean": 0.25,
+      "occupancy_ratio_mean": 0.25,
+      "entropy_mean": 1.5484770557982848,
+      "action_dist": [
+        0.9871875,
+        0.0,
+        0.0,
+        0.0128125,
+        0.0
+      ],
+      "harvest_used_total": 0
+    },
+    "geometries": [
+      [
+        [
+          16,
+          16
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          -3,
+          1
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          -3,
+          -1
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      [
+        [
+          16,
+          16
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          -3,
+          1
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          -3,
+          -1
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      [
+        [
+          12,
+          13
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          -3,
+          1
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          -3,
+          -1
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      [
+        [
+          20,
+          14
+        ],
+        [
+          3,
+          -1
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          -3,
+          1
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          -3,
+          -1
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          -1,
+          -3
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          1,
+          -3
+        ]
+      ],
+      [
+        [
+          13,
+          20
+        ],
+        [
+          3,
+          -1
+        ]
+      ]
+    ],
+    "sampled_records": [
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          19,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          237,
+          116,
+          114,
+          171,
+          162
+        ],
+        "entropy_mean": 1.5397188894450664,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 4.4663329069232e-10,
+          "M": 4.3033275869522063e-14,
+          "D": 5.656380877472879e-07,
+          "B": 3.246054003369358e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -4.199446077076184e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999995800553899,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          17,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          236,
+          124,
+          117,
+          167,
+          156
+        ],
+        "entropy_mean": 1.5436537875235081,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 1.7414668887692877e-10,
+          "M": 1.0921061428429864e-20,
+          "D": 3.5594359176089745e-08,
+          "B": 2.069516710745288e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.232777436815664e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999992767222546,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          15,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.11272194772156734,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 21,
+        "action_counts": [
+          226,
+          124,
+          113,
+          176,
+          161
+        ],
+        "entropy_mean": 1.549451337903738,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 3.8136928637602843e-11,
+          "M": 2.890576315746596e-30,
+          "D": 9.398580100997122e-10,
+          "B": 5.812332266346982e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          30,
+          8
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -9.489385078373572e-06,
+          "recovery": 0.11272194772156734,
+          "survival": 7.999999999999874,
+          "total": 8.112712458336473,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          13,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.485930885092832,
+        "eligible_steps": 5,
+        "steps_on_patch": 5,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 8,
+        "action_counts": [
+          261,
+          112,
+          107,
+          168,
+          152
+        ],
+        "entropy_mean": 1.5397762559354304,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 2.474141857408676e-10,
+          "M": 7.306017233827578e-19,
+          "D": 9.736064366920268e-08,
+          "B": 5.626019637199254e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.893037501096657e-06,
+          "recovery": 0.485930885092832,
+          "survival": 7.999999999999874,
+          "total": 8.485922992055324,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          13,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          254,
+          111,
+          104,
+          175,
+          156
+        ],
+        "entropy_mean": 1.54718386054039,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 7.329351142392735e-11,
+          "M": 1.8324517621805316e-26,
+          "D": 5.285804518431822e-09,
+          "B": 3.1409913457115714e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          8
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.353658305855151e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996646341665,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          15,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.3369929110685048,
+        "eligible_steps": 4,
+        "steps_on_patch": 4,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 10,
+        "action_counts": [
+          248,
+          115,
+          108,
+          170,
+          159
+        ],
+        "entropy_mean": 1.5389930725097656,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 5.2686063227870135e-11,
+          "M": 6.203553012835245e-28,
+          "D": 3.052806684577285e-09,
+          "B": 1.8268329352709808e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          5
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.202020561433479e-06,
+          "recovery": 0.3369929110685048,
+          "survival": 7.999999999999874,
+          "total": 8.336991709047934,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          17,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          220,
+          126,
+          122,
+          171,
+          161
+        ],
+        "entropy_mean": 1.551439500749111,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.3695435197030306e-10,
+          "M": 4.527491777170494e-23,
+          "D": 2.361692613643473e-08,
+          "B": 1.379843435842208e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          9
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.908561413096219e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996091438568,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          19,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          229,
+          115,
+          112,
+          173,
+          171
+        ],
+        "entropy_mean": 1.5533083586394787,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 9.892494591708897e-10,
+          "M": 4.132189440943753e-09,
+          "D": 0.00011778656563342612,
+          "B": 6.770098411798948e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          21,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.78696950723028e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999992213030451,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          15,
+          14
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          231,
+          119,
+          114,
+          174,
+          162
+        ],
+        "entropy_mean": 1.5475570152699947,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 7.118297195394759e-11,
+          "M": 1.748864966620065e-24,
+          "D": 4.68483340317549e-09,
+          "B": 2.783682350926475e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          9
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.151157821159873e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999994848842168,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          13,
+          16
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          250,
+          118,
+          110,
+          168,
+          154
+        ],
+        "entropy_mean": 1.5337886403501033,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 2.0806583460683192e-10,
+          "M": 3.58888971152069e-20,
+          "D": 6.522676950691382e-08,
+          "B": 3.780052392988652e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          8
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.792341745071027e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997207658243,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          11,
+          16
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          243,
+          112,
+          98,
+          182,
+          165
+        ],
+        "entropy_mean": 1.5349914540350438,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 1.6240497650930037e-11,
+          "M": 1.3502912596327926e-33,
+          "D": 2.6341495203576986e-10,
+          "B": 1.6727504860960665e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          3
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.1577613464684805e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.9999978422386455,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          9,
+          14
+        ],
+        "steps": 800,
+        "recovery": 0.09259284264698905,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          222,
+          119,
+          112,
+          181,
+          166
+        ],
+        "entropy_mean": 1.547864843159914,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.1740906333836608e-10,
+          "M": 2.087144945344799e-23,
+          "D": 1.5637321623910214e-08,
+          "B": 9.16429416211331e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          7
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.2956025971779757e-06,
+          "recovery": 0.09259284264698905,
+          "survival": 7.999999999999874,
+          "total": 8.092591547044377,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          9,
+          12
+        ],
+        "steps": 800,
+        "recovery": 0.42621454531406977,
+        "eligible_steps": 4,
+        "steps_on_patch": 4,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          250,
+          109,
+          102,
+          181,
+          158
+        ],
+        "entropy_mean": 1.5359069147706033,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 6.498364081763412e-12,
+          "M": 2.7615218165547817e-36,
+          "D": 5.302412215635351e-11,
+          "B": 3.564048395876936e-11,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          29,
+          5
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.017433023081898e-06,
+          "recovery": 0.42621454531406977,
+          "survival": 7.999999999999874,
+          "total": 8.426207527881049,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          11,
+          10
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          244,
+          105,
+          100,
+          183,
+          168
+        ],
+        "entropy_mean": 1.5468838074803353,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 2.991915903463554e-11,
+          "M": 2.890424495090748e-30,
+          "D": 8.516092967264981e-10,
+          "B": 5.232111516087175e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          5
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.616874615696727e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999994383125384,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          13,
+          10
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          214,
+          113,
+          114,
+          187,
+          172
+        ],
+        "entropy_mean": 1.5511119443178176,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 3.2715464868235787e-11,
+          "M": 2.955122651787029e-26,
+          "D": 9.223291265710963e-10,
+          "B": 5.652775840735033e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -6.402370074704052e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999993597629913,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          15,
+          12
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          259,
+          117,
+          108,
+          164,
+          152
+        ],
+        "entropy_mean": 1.539865530282259,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 1.6240497650930037e-11,
+          "M": 1.3502912596327926e-33,
+          "D": 2.6341495203576986e-10,
+          "B": 1.6727504860960665e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          3
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -8.445298175401143e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999991554701828,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          23,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          245,
+          115,
+          109,
+          166,
+          165
+        ],
+        "entropy_mean": 1.5486820928752423,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 9.518005488626607e-10,
+          "M": 4.83548427276133e-09,
+          "D": 0.00011701031638092537,
+          "B": 6.724727095939395e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          9
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.849564940960244e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999981504350533,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          21,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          247,
+          113,
+          107,
+          168,
+          165
+        ],
+        "entropy_mean": 1.5494202007353306,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 1.193633835456582e-09,
+          "M": 1.467673129545001e-06,
+          "D": 0.0005667001796130152,
+          "B": 0.0003245842414457088,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.629961669285087e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999992370038283,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          19,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          237,
+          123,
+          113,
+          166,
+          161
+        ],
+        "entropy_mean": 1.5520493015646935,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 6.964766288047138e-10,
+          "M": 1.205557910282984e-10,
+          "D": 3.3182054908362066e-05,
+          "B": 1.885089852422669e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          7
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -9.569875205075871e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999990430124743,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          17,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.2921473403499454,
+        "eligible_steps": 3,
+        "steps_on_patch": 3,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          234,
+          114,
+          105,
+          179,
+          168
+        ],
+        "entropy_mean": 1.5553529757261275,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 3.3617679810969247e-10,
+          "M": 7.403730148301024e-18,
+          "D": 3.813618268660455e-07,
+          "B": 2.500818477884247e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          6
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.4495065526701184e-05,
+          "recovery": 0.2921473403499454,
+          "survival": 7.999999999999874,
+          "total": 8.292132845284346,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          17,
+          13
+        ],
+        "steps": 800,
+        "recovery": 1.519770595670782,
+        "eligible_steps": 18,
+        "steps_on_patch": 18,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 8,
+        "action_counts": [
+          242,
+          110,
+          105,
+          175,
+          168
+        ],
+        "entropy_mean": 1.5430072963237762,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 7.211984014880714e-10,
+          "M": 1.6015787964236025e-09,
+          "D": 5.129753342786542e-05,
+          "B": 2.908041806109352e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          22,
+          7
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.918057178285738e-06,
+          "recovery": 1.519770595670782,
+          "survival": 7.999999999999874,
+          "total": 9.519764677613567,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          19,
+          11
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          240,
+          119,
+          113,
+          169,
+          159
+        ],
+        "entropy_mean": 1.5479671619832516,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 2.961552958015508e-10,
+          "M": 6.158498428156204e-18,
+          "D": 2.2538151711026846e-07,
+          "B": 1.326287074457126e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          5
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.0438195039797366e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.99998956180491,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          21,
+          11
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          235,
+          114,
+          113,
+          173,
+          165
+        ],
+        "entropy_mean": 1.5470708867907523,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 6.462061376313359e-10,
+          "M": 1.0426460157845343e-13,
+          "D": 2.4754847819008153e-06,
+          "B": 1.6968983947416302e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          10
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.514612770715546e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997485387176,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          23,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          250,
+          115,
+          108,
+          165,
+          162
+        ],
+        "entropy_mean": 1.549698537737131,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 5.070939806305977e-10,
+          "M": 1.8357473291415453e-13,
+          "D": 1.9877859348061033e-06,
+          "B": 1.4358967962303806e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          6
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.566693867766046e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.99999243330607,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          16,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          228,
+          116,
+          102,
+          183,
+          171
+        ],
+        "entropy_mean": 1.5438917346298695,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 7.006935305806916e-12,
+          "M": 4.175341847607287e-37,
+          "D": 7.068712702797034e-11,
+          "B": 4.6631192668998775e-11,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          7
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.134044941959682e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997865955062,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          14,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          228,
+          128,
+          116,
+          171,
+          157
+        ],
+        "entropy_mean": 1.5472676494717599,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 1.3573582597365296e-11,
+          "M": 7.239177104403982e-34,
+          "D": 1.966872421676535e-10,
+          "B": 1.2592118333629587e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.371961384431816e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999994628038615,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          12,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          237,
+          110,
+          99,
+          184,
+          170
+        ],
+        "entropy_mean": 1.5347406181693077,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 7.075919246440468e-11,
+          "M": 1.8324517625290393e-26,
+          "D": 5.273171760486637e-09,
+          "B": 3.131909669189727e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.8595659520375027e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997140434045,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          10,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.4329928027379825,
+        "eligible_steps": 4,
+        "steps_on_patch": 4,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 6,
+        "action_counts": [
+          238,
+          127,
+          111,
+          167,
+          157
+        ],
+        "entropy_mean": 1.541899076551199,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.4658486188055153e-11,
+          "M": 4.482678544532248e-32,
+          "D": 2.6585483994357477e-10,
+          "B": 1.672953647467647e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          21,
+          5
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.9407222868625337e-06,
+          "recovery": 0.4329928027379825,
+          "survival": 7.999999999999874,
+          "total": 8.432990862015693,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          10,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.08473376322320057,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          234,
+          119,
+          106,
+          179,
+          162
+        ],
+        "entropy_mean": 1.5410519856214524,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 6.566996518121715e-12,
+          "M": 3.875220010914352e-37,
+          "D": 6.49355099621271e-11,
+          "B": 4.289516843872804e-11,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          6
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.56890378645549e-06,
+          "recovery": 0.08473376322320057,
+          "survival": 7.999999999999874,
+          "total": 8.084730194319407,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          12,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          234,
+          111,
+          100,
+          186,
+          169
+        ],
+        "entropy_mean": 1.5446075737476348,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.0443446867682825e-12,
+          "M": 6.262659591056173e-45,
+          "D": 5.727763346886096e-12,
+          "B": 3.87110061795992e-12,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          29,
+          6
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.6918199172728108e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996308180081,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          14,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          200,
+          123,
+          115,
+          186,
+          176
+        ],
+        "entropy_mean": 1.5356445927917957,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 7.114475203550215e-11,
+          "M": 3.3110657951063615e-26,
+          "D": 6.049499991523579e-09,
+          "B": 3.5830918994351263e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          22,
+          9
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.3903932339204056e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996609606747,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          16,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          221,
+          120,
+          112,
+          179,
+          168
+        ],
+        "entropy_mean": 1.543126285970211,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 2.1889844588297332e-11,
+          "M": 6.721444551317737e-32,
+          "D": 4.826402901747379e-10,
+          "B": 3.007002264907098e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -4.311508982627161e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999995688491011,
+          "steps": 800
+        }
+      }
+    ],
+    "greedy_records": [
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          19,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          793,
+          0,
+          0,
+          7,
+          0
+        ],
+        "entropy_mean": 1.5482732665538788,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 4.4685183410643015e-10,
+          "M": 2.8550476609271916e-14,
+          "D": 5.66477938046769e-07,
+          "B": 3.2508568989114133e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.6509523402844378e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998349047621,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          17,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          790,
+          0,
+          0,
+          10,
+          0
+        ],
+        "entropy_mean": 1.539447944611311,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 2.807942697361848e-10,
+          "M": 4.307184921389617e-18,
+          "D": 1.3496710877223574e-07,
+          "B": 7.780272967067767e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.8328614735933897e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998167138495,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          15,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          788,
+          0,
+          0,
+          12,
+          0
+        ],
+        "entropy_mean": 1.5390210019052029,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 2.807942697361848e-10,
+          "M": 4.307184921389617e-18,
+          "D": 1.3496710877223574e-07,
+          "B": 7.780272967067767e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7838153952697372e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998216184572,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          13,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.09259284264698905,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          787,
+          0,
+          0,
+          13,
+          0
+        ],
+        "entropy_mean": 1.5471535751223564,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 4.4685183410643015e-10,
+          "M": 2.8550476609271916e-14,
+          "D": 5.66477938046769e-07,
+          "B": 3.2508568989114133e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.548528092899213e-06,
+          "recovery": 0.09259284264698905,
+          "survival": 7.999999999999874,
+          "total": 8.092591294118856,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          13,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.08473376322320057,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          788,
+          0,
+          0,
+          12,
+          0
+        ],
+        "entropy_mean": 1.5535040397942066,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 5.95260373469771e-10,
+          "M": 2.343316931254251e-12,
+          "D": 1.670016638013871e-06,
+          "B": 9.877143900136882e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.085520372915659e-06,
+          "recovery": 0.08473376322320057,
+          "survival": 7.999999999999874,
+          "total": 8.084731677702829,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          15,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          791,
+          0,
+          0,
+          9,
+          0
+        ],
+        "entropy_mean": 1.558912080824375,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 6.660840790622275e-10,
+          "M": 1.5998872485584976e-12,
+          "D": 3.866245781384667e-06,
+          "B": 2.6854097277582863e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          13
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.5655702142702128e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996434429785,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          17,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          793,
+          0,
+          0,
+          7,
+          0
+        ],
+        "entropy_mean": 1.5592299899458886,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 6.660840790622275e-10,
+          "M": 1.5998872485584976e-12,
+          "D": 3.866245781384667e-06,
+          "B": 2.6854097277582863e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          13
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.6210674388066614e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.99999637893256,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          16,
+          16
+        ],
+        "start": [
+          19,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          794,
+          0,
+          0,
+          6,
+          0
+        ],
+        "entropy_mean": 1.5546605862677096,
+        "harvest_used": 0,
+        "initial_hash": "644302a76aa77e9b",
+        "final_state_hash": "1f10d35e181c47d3",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 5.95260373469771e-10,
+          "M": 2.343316931254251e-12,
+          "D": 1.670016638013871e-06,
+          "B": 9.877143900136882e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.1894213005485075e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997810578698,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          15,
+          14
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          790,
+          0,
+          0,
+          10,
+          0
+        ],
+        "entropy_mean": 1.5578056006133556,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.46447846823218e-10,
+          "M": 7.339317297551582e-20,
+          "D": 2.393437097170827e-08,
+          "B": 1.393404964930094e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          14
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.3778817335472844e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998622118252,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          13,
+          16
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          787,
+          0,
+          0,
+          13,
+          0
+        ],
+        "entropy_mean": 1.5510602487623693,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 8.099641007185673e-11,
+          "M": 8.64161276125284e-24,
+          "D": 6.139367795006411e-09,
+          "B": 3.632029472503775e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          16
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.768164436132777e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998231835554,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          11,
+          16
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          785,
+          0,
+          0,
+          15,
+          0
+        ],
+        "entropy_mean": 1.5503809361159802,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 8.099641007185673e-11,
+          "M": 8.64161276125284e-24,
+          "D": 6.139367795006411e-09,
+          "B": 3.632029472503775e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          16
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7191188055514664e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998280881186,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          9,
+          14
+        ],
+        "steps": 800,
+        "recovery": 0.09259284264698905,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          784,
+          0,
+          0,
+          16,
+          0
+        ],
+        "entropy_mean": 1.5559966279566289,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.46447846823218e-10,
+          "M": 7.339317297551582e-20,
+          "D": 2.393437097170827e-08,
+          "B": 1.393404964930094e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          14
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.2755408476503559e-06,
+          "recovery": 0.09259284264698905,
+          "survival": 7.999999999999874,
+          "total": 8.092591567106128,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          9,
+          12
+        ],
+        "steps": 800,
+        "recovery": 0.08473376322320057,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          785,
+          0,
+          0,
+          15,
+          0
+        ],
+        "entropy_mean": 1.5594468109309674,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 2.204422827787996e-10,
+          "M": 1.0207971941345284e-17,
+          "D": 6.848995549343152e-08,
+          "B": 3.9566699259796836e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.2870071492090678e-06,
+          "recovery": 0.08473376322320057,
+          "survival": 7.999999999999874,
+          "total": 8.08473247621602,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          11,
+          10
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          788,
+          0,
+          0,
+          12,
+          0
+        ],
+        "entropy_mean": 1.5584758144617081,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 2.7687638425512216e-10,
+          "M": 1.1162259519595941e-17,
+          "D": 1.3427730077298309e-07,
+          "B": 7.740533889213285e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          10
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.72049375831467e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998279506215,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          13,
+          10
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          790,
+          0,
+          0,
+          10,
+          0
+        ],
+        "entropy_mean": 1.55902263879776,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 2.7687638425512216e-10,
+          "M": 1.1162259519595941e-17,
+          "D": 1.3427730077298309e-07,
+          "B": 7.740533889213285e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          10
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7688307385993379e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998231169235,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          12,
+          13
+        ],
+        "start": [
+          15,
+          12
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          791,
+          0,
+          0,
+          9,
+          0
+        ],
+        "entropy_mean": 1.5613317888975144,
+        "harvest_used": 0,
+        "initial_hash": "f3acc4fa24ca2357",
+        "final_state_hash": "39d682ef6db0d051",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 2.204422827787996e-10,
+          "M": 1.0207971941345284e-17,
+          "D": 6.848995549343152e-08,
+          "B": 3.9566699259796836e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.388985635625742e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998611014334,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          23,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          798,
+          0,
+          0,
+          2,
+          0
+        ],
+        "entropy_mean": 1.5548624113202094,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.239527876226989e-09,
+          "M": 4.309309061597282e-06,
+          "D": 0.0006106421111884592,
+          "B": 0.00034841709376104364,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.8088715270825973e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999971911284612,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          21,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          795,
+          0,
+          0,
+          5,
+          0
+        ],
+        "entropy_mean": 1.5484253381192685,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 9.939470472659197e-10,
+          "M": 1.3621697584807515e-09,
+          "D": 9.114835682329896e-05,
+          "B": 5.2267704818361064e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -9.824744505744699e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.9999901752553955,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          19,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          793,
+          0,
+          0,
+          7,
+          0
+        ],
+        "entropy_mean": 1.5482732665538788,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 9.939470472659197e-10,
+          "M": 1.3621697584807515e-09,
+          "D": 9.114835682329896e-05,
+          "B": 5.2267704818361064e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -9.603823458458725e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999990396176443,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          17,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.09259284264698905,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          792,
+          0,
+          0,
+          8,
+          0
+        ],
+        "entropy_mean": 1.55447294652462,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 1.239527876226989e-09,
+          "M": 4.309309061597282e-06,
+          "D": 0.0006106421111884592,
+          "B": 0.00034841709376104364,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.5734876351305672e-05,
+          "recovery": 0.09259284264698905,
+          "survival": 7.999999999999874,
+          "total": 8.09256710777052,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          17,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.08473376322320057,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          793,
+          0,
+          0,
+          7,
+          0
+        ],
+        "entropy_mean": 1.559192367941141,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 1.305256866195361e-09,
+          "M": 0.00010837615346944556,
+          "D": 0.0015651677203118418,
+          "B": 0.0009634453029500198,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          13
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.1054596894075485e-05,
+          "recovery": 0.08473376322320057,
+          "survival": 7.999999999999874,
+          "total": 8.084702708626178,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          19,
+          11
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          796,
+          0,
+          0,
+          4,
+          0
+        ],
+        "entropy_mean": 1.558422182649374,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.2304110630361971e-09,
+          "M": 2.5514692828921692e-05,
+          "D": 0.0012657850266072168,
+          "B": 0.0007321056235929779,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.100189329919927e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999968998106573,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          21,
+          11
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          798,
+          0,
+          0,
+          2,
+          0
+        ],
+        "entropy_mean": 1.558514528721571,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.2304110630361971e-09,
+          "M": 2.5514692828921692e-05,
+          "D": 0.0012657850266072168,
+          "B": 0.0007321056235929779,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.2074763438332725e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999967925236434,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          20,
+          14
+        ],
+        "start": [
+          23,
+          13
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          799,
+          0,
+          0,
+          1,
+          0
+        ],
+        "entropy_mean": 1.5596102209389209,
+        "harvest_used": 0,
+        "initial_hash": "9233d73c808c5a3c",
+        "final_state_hash": "9a8f09c139fe3e96",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 1.305256866195361e-09,
+          "M": 0.00010837615346944556,
+          "D": 0.0015651677203118418,
+          "B": 0.0009634453029500198,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          13
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.511869231169831e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999964881307561,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          16,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          788,
+          0,
+          0,
+          12,
+          0
+        ],
+        "entropy_mean": 1.528547175079584,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 5.857443709035938e-11,
+          "M": 8.478962521529245e-24,
+          "D": 2.928525528257852e-09,
+          "B": 1.7521676407888116e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          21
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.3673619136371014e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998632638089,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          14,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          785,
+          0,
+          0,
+          15,
+          0
+        ],
+        "entropy_mean": 1.5154062290489674,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 3.1307738935745877e-11,
+          "M": 8.620184297293223e-28,
+          "D": 7.855021290721514e-10,
+          "B": 4.842533585179431e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          29,
+          23
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7654869904038815e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998234513005,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          12,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          783,
+          0,
+          0,
+          17,
+          0
+        ],
+        "entropy_mean": 1.5147128067910671,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          3
+        ],
+        "agent_cell_fields": {
+          "A": 3.1307738935745877e-11,
+          "M": 8.620184297293223e-28,
+          "D": 7.855021290721514e-10,
+          "B": 4.842533585179431e-10,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          29,
+          23
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7164413598320354e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998283558637,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          10,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.09259284264698905,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          782,
+          0,
+          0,
+          18,
+          0
+        ],
+        "entropy_mean": 1.526569766253233,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          1
+        ],
+        "agent_cell_fields": {
+          "A": 5.857443709035938e-11,
+          "M": 8.478962521529245e-24,
+          "D": 2.928525528257852e-09,
+          "B": 1.7521676407888116e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          21
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.2650210307323292e-06,
+          "recovery": 0.09259284264698905,
+          "survival": 7.999999999999874,
+          "total": 8.092591577625958,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          10,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.08473376322320057,
+        "eligible_steps": 1,
+        "steps_on_patch": 1,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          783,
+          0,
+          0,
+          17,
+          0
+        ],
+        "entropy_mean": 1.5371677008271218,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 9.397059320981587e-11,
+          "M": 1.5755983824479335e-21,
+          "D": 8.353149328859233e-09,
+          "B": 4.91832220188478e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.2568385984470748e-06,
+          "recovery": 0.08473376322320057,
+          "survival": 7.999999999999874,
+          "total": 8.084732506384592,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          12,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          786,
+          0,
+          0,
+          14,
+          0
+        ],
+        "entropy_mean": 1.5467456631362437,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.2673368759680644e-10,
+          "M": 2.2267245975889445e-21,
+          "D": 1.714596576233281e-08,
+          "B": 1.0022144155967811e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.661654858615751e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998338345132,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          14,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          788,
+          0,
+          0,
+          12,
+          0
+        ],
+        "entropy_mean": 1.5473655384778977,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          1,
+          -3
+        ],
+        "agent_cell_fields": {
+          "A": 1.2673368759680644e-10,
+          "M": 2.2267245975889445e-21,
+          "D": 1.714596576233281e-08,
+          "B": 1.0022144155967811e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.7099913965008953e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998290008595,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          13,
+          20
+        ],
+        "start": [
+          16,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          789,
+          0,
+          0,
+          11,
+          0
+        ],
+        "entropy_mean": 1.5392546916007996,
+        "harvest_used": 0,
+        "initial_hash": "3efdd72e4984a589",
+        "final_state_hash": "001c5e1b28328f45",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          3,
+          -1
+        ],
+        "agent_cell_fields": {
+          "A": 9.397059320981587e-11,
+          "M": 1.5755983824479335e-21,
+          "D": 8.353149328859233e-09,
+          "B": 4.91832220188478e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.3588169848719755e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998641183003,
+          "steps": 800
+        }
+      }
+    ]
+  },
+  "E_gen": {
+    "sampled": {
+      "n": 8,
+      "recovery_mean": 0.03407151487349606,
+      "recovery_per_geom": [
+        0.0,
+        0.0,
+        0.27257211898796846,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discovery_rate": 0.125,
+      "discovery_by_geom": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "eligible_mean": 0.375,
+      "patch_mean": 0.375,
+      "occupancy_ratio_mean": 0.125,
+      "entropy_mean": 1.5488968233205378,
+      "action_dist": [
+        0.2946875,
+        0.14484375,
+        0.13375,
+        0.21828125,
+        0.2084375
+      ],
+      "harvest_used_total": 0
+    },
+    "greedy": {
+      "n": 8,
+      "recovery_mean": 8.004078564881166,
+      "recovery_per_geom": [
+        0.0,
+        0.0,
+        64.03262851904933,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "discovery_rate": 0.125,
+      "discovery_by_geom": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "eligible_mean": 99.75,
+      "patch_mean": 99.75,
+      "occupancy_ratio_mean": 0.125,
+      "entropy_mean": 1.5259973394125699,
+      "action_dist": [
+        0.866875,
+        0.0,
+        0.0,
+        0.133125,
+        0.0
+      ],
+      "harvest_used_total": 0
+    },
+    "geometries": [
+      [
+        [
+          19,
+          19
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          -4,
+          0
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          0,
+          -4
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          2,
+          -2
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          -2,
+          2
+        ]
+      ],
+      [
+        [
+          19,
+          19
+        ],
+        [
+          -2,
+          -2
+        ]
+      ]
+    ],
+    "sampled_records": [
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          23,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          243,
+          119,
+          108,
+          165,
+          165
+        ],
+        "entropy_mean": 1.5549184779822827,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          4,
+          0
+        ],
+        "agent_cell_fields": {
+          "A": 1.8929331098570407e-10,
+          "M": 1.6439530712983548e-18,
+          "D": 6.520722262028758e-08,
+          "B": 3.767381770398008e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          23,
+          8
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.234441263669742e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.99998765558736,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          19,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          237,
+          118,
+          104,
+          175,
+          166
+        ],
+        "entropy_mean": 1.5431793436408043,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          0,
+          4
+        ],
+        "agent_cell_fields": {
+          "A": 1.3990567232224526e-10,
+          "M": 8.777603135128453e-23,
+          "D": 2.790470725366884e-08,
+          "B": 1.6294044234321902e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          9
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.43080181478151e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.99999656919816,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          15,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.27257211898796846,
+        "eligible_steps": 3,
+        "steps_on_patch": 3,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          246,
+          112,
+          104,
+          175,
+          163
+        ],
+        "entropy_mean": 1.5517231766879558,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -4,
+          0
+        ],
+        "agent_cell_fields": {
+          "A": 3.2565365662498127e-10,
+          "M": 7.403730179547125e-18,
+          "D": 3.8116235473050156e-07,
+          "B": 2.499562999560236e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          11
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.515894273538554e-06,
+          "recovery": 0.27257211898796846,
+          "survival": 7.999999999999874,
+          "total": 8.272566603093665,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          19,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          252,
+          115,
+          112,
+          164,
+          157
+        ],
+        "entropy_mean": 1.5472907847166062,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          0,
+          -4
+        ],
+        "agent_cell_fields": {
+          "A": 5.04433479780353e-10,
+          "M": 9.287599922847342e-15,
+          "D": 5.089158638319927e-06,
+          "B": 2.8967409112183062e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          12
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.8420254908302614e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.9999961579745005,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          21,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          230,
+          119,
+          111,
+          176,
+          164
+        ],
+        "entropy_mean": 1.5425114151835442,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          2,
+          2
+        ],
+        "agent_cell_fields": {
+          "A": 2.140893984338068e-10,
+          "M": 3.1276770383913274e-23,
+          "D": 2.6124043488668034e-08,
+          "B": 1.537543111823227e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          31,
+          13
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.0849365434200585e-05,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999989150634547,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          21,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          229,
+          102,
+          100,
+          187,
+          182
+        ],
+        "entropy_mean": 1.5520241416990757,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          2,
+          -2
+        ],
+        "agent_cell_fields": {
+          "A": 7.423574311916666e-10,
+          "M": 4.168675872105467e-12,
+          "D": 1.946268888239902e-05,
+          "B": 1.1084789085288794e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -6.750120153194602e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999993249879818,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          17,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          236,
+          118,
+          104,
+          175,
+          167
+        ],
+        "entropy_mean": 1.5481992439925671,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -2,
+          2
+        ],
+        "agent_cell_fields": {
+          "A": 1.1216663774770738e-10,
+          "M": 1.051668750888976e-21,
+          "D": 1.7304910225537686e-08,
+          "B": 1.0096334717272283e-08,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          24,
+          7
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -9.880307982697344e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999990119691987,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          17,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          213,
+          124,
+          113,
+          180,
+          170
+        ],
+        "entropy_mean": 1.5513280026614666,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "sampled",
+        "offset": [
+          -2,
+          -2
+        ],
+        "agent_cell_fields": {
+          "A": 5.1000615787773035e-11,
+          "M": 1.3628978334413152e-26,
+          "D": 2.896880463317414e-09,
+          "B": 1.7293976924068053e-09,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          6
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -3.35755056605528e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999996642449403,
+          "steps": 800
+        }
+      }
+    ],
+    "greedy_records": [
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          23,
+          19
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          796,
+          0,
+          0,
+          4,
+          0
+        ],
+        "entropy_mean": 1.539957121014595,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          4,
+          0
+        ],
+        "agent_cell_fields": {
+          "A": 8.004356850259751e-10,
+          "M": 3.30414057413386e-10,
+          "D": 7.438674873870743e-06,
+          "B": 5.2488238085212925e-06,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          27,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -4.4333681276400535e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.9999955666318785,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          19,
+          23
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          790,
+          0,
+          0,
+          10,
+          0
+        ],
+        "entropy_mean": 1.5164189492166043,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          0,
+          4
+        ],
+        "agent_cell_fields": {
+          "A": 3.977523538651818e-10,
+          "M": 1.546034722472061e-17,
+          "D": 2.7041593848481465e-07,
+          "B": 1.5589265814631582e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          29,
+          23
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -1.5176049669936557e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999998482395007,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          15,
+          19
+        ],
+        "steps": 800,
+        "recovery": 64.03262851904933,
+        "eligible_steps": 798,
+        "steps_on_patch": 798,
+        "occupancy_ratio": 1.0,
+        "discovered": true,
+        "time_to_discovery": 3,
+        "action_counts": [
+          0,
+          0,
+          0,
+          800,
+          0
+        ],
+        "entropy_mean": 1.4425675965845586,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -4,
+          0
+        ],
+        "agent_cell_fields": {
+          "A": 8.504745434076673e-10,
+          "M": 0.20362248402712407,
+          "D": 0.000777762731850456,
+          "B": 0.14809828560180543,
+          "S": 0.0062100993946961475,
+          "res": 100.0,
+          "recovery_eligible": true
+        },
+        "agent_final_pos": [
+          18,
+          19
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -5.302558795292642e-05,
+          "recovery": 64.03262851904933,
+          "survival": 7.999999999999874,
+          "total": 72.03257549346132,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          19,
+          15
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          794,
+          0,
+          0,
+          6,
+          0
+        ],
+        "entropy_mean": 1.5546605862677096,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          0,
+          -4
+        ],
+        "agent_cell_fields": {
+          "A": 8.745664068704441e-10,
+          "M": 1.4324902614596963e-10,
+          "D": 4.9217049809799426e-05,
+          "B": 2.8270815081589827e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          25,
+          15
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -6.293054376417481e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999993706945528,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          21,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          793,
+          0,
+          0,
+          7,
+          0
+        ],
+        "entropy_mean": 1.5291914211213589,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          2,
+          2
+        ],
+        "agent_cell_fields": {
+          "A": 6.060946042569564e-10,
+          "M": 2.0541174050615456e-13,
+          "D": 1.4103223887969684e-06,
+          "B": 8.327221204443385e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          21
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.4951459317520364e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997504854047,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          21,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          795,
+          0,
+          0,
+          5,
+          0
+        ],
+        "entropy_mean": 1.5484253381192685,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          2,
+          -2
+        ],
+        "agent_cell_fields": {
+          "A": 9.04369481753601e-10,
+          "M": 6.955615931835443e-10,
+          "D": 5.263672875476163e-05,
+          "B": 2.9878116752114796e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -7.105116858326188e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999992894883044,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          17,
+          21
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          789,
+          0,
+          0,
+          11,
+          0
+        ],
+        "entropy_mean": 1.5287510932981967,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -2,
+          2
+        ],
+        "agent_cell_fields": {
+          "A": 6.060946042569564e-10,
+          "M": 2.0541174050615456e-13,
+          "D": 1.4103223887969684e-06,
+          "B": 8.327221204443385e-07,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          28,
+          21
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -2.3932742758413404e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999997606725703,
+          "steps": 800
+        }
+      },
+      {
+        "centre": [
+          19,
+          19
+        ],
+        "start": [
+          17,
+          17
+        ],
+        "steps": 800,
+        "recovery": 0.0,
+        "eligible_steps": 0,
+        "steps_on_patch": 0,
+        "occupancy_ratio": 0.0,
+        "discovered": false,
+        "time_to_discovery": null,
+        "action_counts": [
+          791,
+          0,
+          0,
+          9,
+          0
+        ],
+        "entropy_mean": 1.5480066096782685,
+        "harvest_used": 0,
+        "initial_hash": "dd53a05b6cc82d33",
+        "final_state_hash": "d86d3da664ba87b7",
+        "final_resource_hash": "6fbf3a5ab117d9c7",
+        "mode": "greedy",
+        "offset": [
+          -2,
+          -2
+        ],
+        "agent_cell_fields": {
+          "A": 9.04369481753601e-10,
+          "M": 6.955615931835443e-10,
+          "D": 5.263672875476163e-05,
+          "B": 2.9878116752114796e-05,
+          "S": 0.5,
+          "res": 100.0,
+          "recovery_eligible": false
+        },
+        "agent_final_pos": [
+          26,
+          17
+        ],
+        "reward_components": {
+          "harvest": 0.0,
+          "degradation": -6.788408045040075e-06,
+          "recovery": 0.0,
+          "survival": 7.999999999999874,
+          "total": 7.999993211591857,
+          "steps": 800
+        }
+      }
+    ]
+  },
+  "wall_seconds": 409.38
+}
