@@ -1,0 +1,328 @@
+{
+  "artifact": "STAGE2_REPRODUCTION_MANIFEST",
+  "artifacts": {
+    "STAGE2_ECONOMIC_REPRODUCTION_REPORT.md": {
+      "sha256": "f1c6e739c00e2e8bdd08a936da7195456f91efe163ab5025f650437aeacde8c5",
+      "size": 16576
+    },
+    "manifests/protected_hashes_after.json": {
+      "sha256": "bdaec9665a62fead4617f4f6ac52a13472ef85f911dc33b1f4ee7d2d1db228f0",
+      "size": 180140
+    },
+    "manifests/protected_hashes_before.json": {
+      "sha256": "d09a5414926cb021b537137ae61328e8eb2b045635a2d8cdf38c119a49a54d26",
+      "size": 180043
+    },
+    "results/scalar_pheromone_calibration.json": {
+      "sha256": "4da581e95726d9488db5e72684bed21c62e60cf45b3c5876a22ba2050653155d",
+      "size": 7958
+    },
+    "results/stage2_reproduction_results.json": {
+      "sha256": "3708c4a47652077ad802f932fa30038d7acddd52b6aa626c3aa3ba988fbdc406",
+      "size": 38784
+    },
+    "results/validation_results.json": {
+      "sha256": "8ce1a8c0b3ded69b069561deeb0c89de49d5f9d290d55a6bef97c4289385ea54",
+      "size": 5921
+    },
+    "scripts/observation_wrappers.py": {
+      "sha256": "8bd8c250b3f903ab6fc8e35cd29885e9091b361e8a7b42b717f5153c85e66082",
+      "size": 2054
+    },
+    "scripts/scalar_pheromone_calibration.py": {
+      "sha256": "5f42fc8fb0048589220a945fe87bdc91c6fa94729f7e98219fc17a124a6e12ac",
+      "size": 6307
+    },
+    "scripts/stage2_reproduction.py": {
+      "sha256": "d8fa9a2b58a776b604e79f1a978d909962d02c582c56c4b7d3633132fba49174",
+      "size": 15777
+    },
+    "scripts/turnover_handover.py": {
+      "sha256": "14842220bf564c968cc74dd586d57b6f3e0c03d864738b18159ad3797ca8f73c",
+      "size": 3248
+    },
+    "scripts/validate_stage2_and_design.py": {
+      "sha256": "583905819349175688d69bb0502ec2d88217c48d3e3d7c1220a98fee165cf928",
+      "size": 15897
+    }
+  },
+  "classification": "INDEPENDENT_REPRODUCTION",
+  "date": "2026-12-23",
+  "discrepancies": [
+    {
+      "item": "spread trace exact 56.6 / t=578 / M~0.12-0.15",
+      "reason": "five-cell geometry and harvest order not specified in supplied audit; five candidate geometries tested, all below harvest-only 88.0; plus_center_second gives 57.015 and plus_center_last t_ready=579",
+      "status": "EXPLAINED_NOT_EXACT"
+    },
+    {
+      "item": "turnover gen-1 87.9 vs 87.727; inheritance 266.3 vs 266.093",
+      "reason": "unspecified exact timing of eligibility check/teleport in original script; gens 2-3 and reset total match to rounding",
+      "status": "EXPLAINED_SMALL_TIMING"
+    },
+    {
+      "item": "L600 best 77.1 at T_h=375 vs coarse sweep max 77.347 at T_h=350",
+      "reason": "exact T_h grid not supplied; at T_h=375 reproduced 77.095",
+      "status": "EXPLAINED_COARSE_GRID"
+    },
+    {
+      "item": "turnover reset 176.0 requires matched resource reset or fresh harvest sites",
+      "reason": "matched resource preserve in both arms gives reset 140.927; Protocol B primary preserves resource in both arms and documents alternative",
+      "status": "EXPLAINED_RESOURCE_TREATMENT"
+    }
+  ],
+  "environment": {
+    "backend": "accelerated AccelGrid via stagec_backend.activate(\"accelerated\"), SHA256 3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+    "determinism": "deterministic substrate and scripted actions; env seed inert for IC-0; single trajectories not multi-seed estimates",
+    "parameters": {
+      "grid": [
+        32,
+        32
+      ],
+      "harvest_yield": 0.1,
+      "impulse_magnitude": 0.12,
+      "initial_resource": 100.0,
+      "n_agents": 2,
+      "resource_regen_rate": 0.02,
+      "reward_degradation": -0.5,
+      "reward_recovery": 0.3,
+      "reward_resource": 1.0,
+      "reward_survival": 0.01
+    },
+    "production_env": "multi_agent/ma_env.py make_ma_env(\"A\", seed=0)",
+    "threads": 1
+  },
+  "original_scripts": {
+    "classification": "UNAVAILABLE",
+    "found": false,
+    "requested": [
+      "econ1.py",
+      "econ2.py",
+      "econ3.py",
+      "econ4.py",
+      "gen_vt.py"
+    ],
+    "searched": [
+      "full repository tree",
+      "git history all branches including main and origin/*",
+      "limited /tmp/opencode and /home/lenovo search",
+      "distinctive numeric strings"
+    ],
+    "statement": "Original economic scripts were not present in repository or Git history. All Stage 2 numbers are independent reproduction on the production environment, never REPRODUCED FROM ORIGINAL SCRIPT."
+  },
+  "protected_artifacts": {
+    "after_manifest": "manifests/protected_hashes_after.json",
+    "all_unchanged": true,
+    "before_manifest": "manifests/protected_hashes_before.json",
+    "changed_files": [],
+    "missing_files": [],
+    "n_files_checked": 754,
+    "n_stage2b_d_units": 72
+  },
+  "reference_vs_reproduced": {
+    "horizon_partner_D400": {
+      "100": 26.875,
+      "200": 51.847,
+      "300": 75.046,
+      "400": 96.603,
+      "600": 135.273
+    },
+    "joint_independent_two_agent_total": 249.727,
+    "joint_transfer": {
+      "300": {
+        "joint": 202.893,
+        "receiver": 115.702,
+        "sender": 87.191
+      },
+      "400": {
+        "joint": 218.918,
+        "receiver": 131.727,
+        "sender": 87.191
+      },
+      "500": {
+        "joint": 220.121,
+        "receiver": 132.93,
+        "sender": 87.191
+      }
+    },
+    "k_sensitivity": {
+      "0.3": {
+        "harvest_only_800": 87.995,
+        "lone_best": 124.864,
+        "lone_best_T_h": 500,
+        "partner_D300": 124.036,
+        "partner_D400": 168.748,
+        "spread_primary": 57.015
+      },
+      "0.5": {
+        "harvest_only_800": 87.995,
+        "lone_best": 173.829,
+        "lone_best_T_h": 400,
+        "partner_D300": 201.393,
+        "partner_D400": 275.913,
+        "spread_primary": 89.692
+      },
+      "1.0": {
+        "harvest_only_800": 87.995,
+        "lone_best": 299.663,
+        "lone_best_T_h": 400,
+        "partner_D300": 394.787,
+        "partner_D400": 543.827,
+        "spread_primary": 171.384
+      },
+      "2.0": {
+        "harvest_only_800": 87.995,
+        "lone_best": 551.331,
+        "lone_best_T_h": 400,
+        "partner_D300": 781.573,
+        "partner_D400": 1079.653,
+        "spread_primary": 334.768
+      }
+    },
+    "lone_L600_sweep": {
+      "0": 6.0,
+      "100": 28.143,
+      "200": 58.735,
+      "300": 74.875,
+      "350": 77.347,
+      "375": 77.095,
+      "400": 75.854,
+      "450": 70.756,
+      "500": 61.624,
+      "600": 65.995
+    },
+    "lone_frontier_total_by_T_h": {
+      "0": 8.0,
+      "100": 30.143,
+      "200": 77.397,
+      "300": 107.397,
+      "400": 123.496,
+      "500": 124.864,
+      "600": 111.974,
+      "700": 86.197,
+      "800": 87.995
+    },
+    "spread_geometries": {
+      "block_2x2_plus1": {
+        "t_ready": 525,
+        "total": 40.662
+      },
+      "checker": {
+        "t_ready": 517,
+        "total": 14.062
+      },
+      "line_5": {
+        "t_ready": 513,
+        "total": 51.669
+      },
+      "plus_center_last": {
+        "t_ready": 579,
+        "total": 52.245
+      },
+      "plus_center_second": {
+        "t_ready": 552,
+        "total": 57.015
+      }
+    },
+    "turnover_primary_matched_resource_reset": {
+      "inheritance_per_generation": [
+        43.996,
+        87.727,
+        76.723,
+        57.648
+      ],
+      "inheritance_total": 266.093,
+      "reset_total": 175.982
+    },
+    "turnover_variant_matched_resource_preserve": {
+      "inheritance_total": 266.093,
+      "reset_total": 140.927
+    },
+    "vacated_concentrated": {
+      "200": {
+        "M_at_ready": 0.3893,
+        "t_ready": 283,
+        "total": 76.751
+      },
+      "300": {
+        "M_at_ready": 0.6523,
+        "t_ready": 385,
+        "total": 124.036
+      },
+      "400": {
+        "M_at_ready": 0.8957,
+        "t_ready": 485,
+        "total": 168.748
+      },
+      "500": {
+        "M_at_ready": 1.1098,
+        "t_ready": 584,
+        "total": 209.112
+      },
+      "600": {
+        "M_at_ready": 1.2929,
+        "t_ready": 683,
+        "total": 244.634
+      },
+      "800": {
+        "M_at_ready": 1.5773,
+        "t_ready": 880,
+        "total": 302.323
+      }
+    }
+  },
+  "repository": {
+    "branch": "defect-correction-baseline",
+    "commits_made": false,
+    "head": "7faec68b27d06ac9004bdcd6a55afda2580d30da",
+    "production_modified": false,
+    "protected_stage2b_d_modified": false,
+    "root": "/home/lenovo/Git/new_world",
+    "workstream": "."
+  },
+  "scalar_calibration": {
+    "classification": "INDEPENDENT_REPRODUCTION / DESIGN_PROPOSAL",
+    "fit": {
+      "max_abs_residual": 0.01969023014053308,
+      "message": "`ftol` termination condition is satisfied.",
+      "method": "scipy.optimize.least_squares, raw M least squares within Manhattan radius 6",
+      "nfev": 11,
+      "pearson_r": 0.9988277039856412,
+      "r2": 0.997573950131055,
+      "rmse": 0.004938664404664763,
+      "success": true
+    },
+    "parameters": {
+      "P_update": "P <- decay*((1-4d)P + d*(N+S+E+W)); then P[target] += delta on HARVEST steps",
+      "boundary": "out-of-bounds neighbours contribute zero",
+      "d": 0.0006723946508132617,
+      "d_initial_guess": 0.002,
+      "decay": 0.9998,
+      "delta": 0.004497752612825716,
+      "delta_initial_guess": 0.0035
+    },
+    "source": "sender-only D=400 profile at t_ready=485; no receiver performance data"
+  },
+  "stage2_status": "PASS_INDEPENDENT_REPRODUCTION_ORIGINAL_SCRIPTS_UNAVAILABLE",
+  "validation": {
+    "all_pass": true,
+    "results_path": "results/validation_results.json",
+    "tests": {
+      "handover_state_matching": true,
+      "horizon_partner_D400": true,
+      "joint_independent": true,
+      "joint_transfer": true,
+      "k_sensitivity": true,
+      "lone_L600": true,
+      "lone_frontier": true,
+      "observation_wrappers": true,
+      "protected_artifacts": true,
+      "reward_accounting_identity": true,
+      "scalar_calibration": true,
+      "spread_qualitative": true,
+      "turnover_primary": true,
+      "vacated_concentrated": true,
+      "workstream_confinement": true
+    }
+  },
+  "version": "1.0"
+}

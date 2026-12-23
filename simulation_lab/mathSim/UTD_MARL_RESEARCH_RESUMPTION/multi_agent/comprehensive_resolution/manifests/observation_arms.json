@@ -1,0 +1,40 @@
+{
+  "artifact": "OBSERVATION_ARMS_SPEC",
+  "version": "1.0",
+  "date": "2026-12-23",
+  "status": "IMPLEMENTED_AND_VALIDATED_NOT_EXECUTED_IN_STAGE3",
+  "classification": "DESIGN_PROPOSAL",
+  "implementation": "scripts/observation_wrappers.py",
+  "observation_dim": 32,
+  "blocks": 5,
+  "block_size": 6,
+  "block_order": ["self", "N", "S", "W", "E"],
+  "substrate_fields_per_block": ["A", "M", "D", "B", "S"],
+  "substrate_indices_per_block": [0, 1, 2, 3, 4],
+  "resource_index_per_block": 5,
+  "position_indices": [30, 31],
+  "arms": ["RAW", "LOG", "BLIND", "M_ONLY", "B_ONLY", "A_ONLY", "D_ONLY"],
+  "transformations": {
+    "RAW": "identity on all 32 entries",
+    "LOG": "T(x)=sign(x)*log10(1+|x|/1e-8)/8 applied to A,M,D,B,S in all five blocks; resource and position unchanged; T(0)=0",
+    "BLIND": "zero all five substrate fields in all five blocks; keep resource and position",
+    "M_ONLY": "keep M channel only in all five blocks; zero A,D,B,S; keep resource and position",
+    "B_ONLY": "keep B channel only in all five blocks; zero A,M,D,S; keep resource and position",
+    "A_ONLY": "keep A channel only in all five blocks; zero M,D,B,S; keep resource and position",
+    "D_ONLY": "keep D channel only in all five blocks; zero A,M,B,S; keep resource and position"
+  },
+  "privilege_rules": {
+    "no_target_coordinate_in_deployable_obs": true,
+    "no_sender_location_in_deployable_obs": true,
+    "no_global_field_map_in_deployable_obs": true,
+    "privileged_oracle_separate_and_explicit": true,
+    "boundary_out_of_bounds_zero": true,
+    "wrapper_signature": "transform_observation(obs, arm)",
+    "production_substrate_or_reward_modified": false
+  },
+  "validation": {
+    "script": "scripts/validate_stage2_and_design.py",
+    "results": "results/validation_results.json",
+    "checks": ["shape and raw identity", "LOG applied consistently to substrate channels", "BLIND zeroes substrate only", "single-channel arms keep only named field", "boundary zeros preserved", "no privileged inputs in signature"]
+  }
+}

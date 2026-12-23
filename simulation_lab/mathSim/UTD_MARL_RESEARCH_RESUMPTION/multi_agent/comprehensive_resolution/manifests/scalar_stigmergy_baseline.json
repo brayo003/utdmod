@@ -1,0 +1,75 @@
+{
+  "artifact": "SCALAR_STIGMERGY_BASELINE",
+  "version": "1.0",
+  "date": "2026-12-23",
+  "status": "CALIBRATED_SENDER_ONLY_NOT_EXECUTED",
+  "classification": "INDEPENDENT_REPRODUCTION_DESIGN_PROPOSAL",
+  "spec": "SCALAR_STIGMERGY_BASELINE_SPEC.md",
+  "field": "P",
+  "update_equation": "P_next = decay * ((1 - 4d) * P + d * (P_N + P_S + P_E + P_W)); P_next[target] += delta on HARVEST",
+  "boundary": "out-of-bounds neighbours contribute zero",
+  "deposition": "unconditional on yield, HARVEST only, movement and REST deposit nothing",
+  "parameters": {
+    "delta": 0.004497752612825716,
+    "d": 0.0006723946508132617,
+    "decay": 0.9998
+  },
+  "initial_guesses": {
+    "delta": 0.0035,
+    "d": 0.002,
+    "decay": 0.9998
+  },
+  "calibration": {
+    "script": "scripts/scalar_pheromone_calibration.py",
+    "results": "results/scalar_pheromone_calibration.json",
+    "source_data": "SENDER-ONLY D=400 vacated single-cell trace at t_ready=485; no receiver actions or performance data",
+    "target": [16, 16],
+    "radius": 6,
+    "n_cells": 85,
+    "objective": "unweighted least squares on raw UTD M within Manhattan radius 6 at t_ready=485",
+    "receiver_performance_data_used": false,
+    "fit": {
+      "success": true,
+      "rmse": 0.004938664404664763,
+      "r2": 0.997573950131055,
+      "pearson_r": 0.9988277039856412,
+      "max_abs_residual": 0.01969023014053308
+    },
+    "stopping_criteria": {
+      "optimizer_converged": true,
+      "r2_min": 0.95,
+      "rmse_max": 0.02,
+      "radial_ordering_r0_to_r3_preserved": true,
+      "accepted": true
+    }
+  },
+  "radial_profile_means": {
+    "0": {"n": 1, "M_mean": 0.8957232958845703, "P_mean": 0.8926165816944194},
+    "1": {"n": 4, "M_mean": 0.13942884193199434, "P_mean": 0.1486560480731426},
+    "2": {"n": 8, "M_mean": 0.035025374037323684, "P_mean": 0.022142225906900008},
+    "3": {"n": 12, "M_mean": 0.0034395278736207204, "P_mean": 0.0025912753265648074},
+    "4": {"n": 16, "M_mean": 7.273929059169176e-05, "P_mean": 0.00025506833730539185},
+    "5": {"n": 20, "M_mean": 1.0353337111890347e-06, "P_mean": 2.1795114933037416e-05},
+    "6": {"n": 24, "M_mean": 1.1934244659446256e-08, "P_mean": 1.6481395824160094e-06}
+  },
+  "tail_mismatch_disclosed": "beyond radius 3 scalar P tail is broader than UTD M (r=6 mean P ~138x M); cannot be tuned against receiver outcomes",
+  "matching_dimensions": [
+    "spatial-profile similarity",
+    "persistence similarity",
+    "receiver detectability",
+    "information access",
+    "deposition opportunity and cost",
+    "spatial reach",
+    "training and evaluation budgets"
+  ],
+  "observation_access": "same five-cell block geometry and RAW/LOG transforms as UTD; scalar exposes P in place of five UTD fields; no privileged inputs",
+  "validation_tests": {
+    "sender_only_provenance": "PASS",
+    "no_receiver_performance_leakage": "PASS",
+    "fit_quality": "PASS",
+    "boundary_rule": "PASS_BY_CONSTRUCTION_AND_WRAPPER_BOUNDARY_TEST",
+    "same_observation_access_wrapper": "DESIGN_PROPOSAL_TO_IMPLEMENT_BEFORE_STAGE4",
+    "persistence_time_series": "NOT_TESTED"
+  },
+  "utd_advantage_status": "HYPOTHESIS_NOT_TESTED"
+}

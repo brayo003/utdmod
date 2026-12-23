@@ -1,0 +1,256 @@
+{
+  "artifact": "PROTOCOL_A_SINGLE_CELL_ATTRIBUTION",
+  "version": "1.0",
+  "date": "2026-12-23",
+  "status": "DESIGN_PROPOSAL_FROZEN_NOT_EXECUTED",
+  "classification": "DESIGN_PROPOSAL",
+  "executed": false,
+  "governing_documents": [
+    "Master Prompt (backbone)",
+    "Addendum v1.1 (governing overlay)",
+    "Experiment D (joint-welfare estimand and regime matrix)"
+  ],
+  "question": "Can one agent leave a concentrated trace that another agent can physically reach and economically exploit under production movement, collision and reward rules?",
+  "production_environment": {
+    "env_module": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_env.py",
+    "factory": "make_ma_env(\"A\", seed=0, max_steps=...)",
+    "backend": "accelerated AccelGrid via stagec_backend.activate('accelerated'), single-threaded",
+    "grid": [32, 32],
+    "n_agents": 2,
+    "initial_condition": "IC-0 blank substrate: A=M=D=B=0, S=0.5, resource=100.0",
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "reward": {
+      "survival": 0.01,
+      "harvest_multiplier": 1.0,
+      "degradation_multiplier": -0.5,
+      "recovery_multiplier": 0.3,
+      "recovery_gate": "A < 0.01 AND M > 0.1"
+    },
+    "actions": ["HARVEST", "REST", "MOVE_N", "MOVE_S", "MOVE_E", "MOVE_W"],
+    "collision_rule": "destination proposed by more than one agent is entered by none; REST proposes own cell",
+    "reward_unchanged": true
+  },
+  "sender_schedule": {
+    "name": "DwellThenLeave",
+    "agent_index": 0,
+    "start": "target",
+    "dwell_action": "HARVEST for D steps at target",
+    "leave": "axis-first movement from target to park; movement deposits nothing",
+    "park_rule": "REST at park; Manhattan(park, target) = 12",
+    "deposition_unconditional_on_yield": true
+  },
+  "receiver_schedule": {
+    "agent_index": 1,
+    "start": "registered start cell",
+    "release_rule": "forced REST at start for receiver_release_step steps after sender first move-away; matched in all arms",
+    "primary_route": "deterministic Manhattan shortest path (axis-first x then y) start->target, then REST",
+    "harvest_available": true,
+    "collision_resolution": "production real movement/collision; no teleport"
+  },
+  "configurations": [
+    {
+      "id": "A1",
+      "target": [16, 16],
+      "start": [19, 16],
+      "start_distance_manhattan": 3,
+      "D": 400,
+      "horizon": 800,
+      "receiver_release_step": 0,
+      "arrival_timing": "early",
+      "trace_age_at_release": 0,
+      "resource_condition": "standard",
+      "park": [16, 4]
+    },
+    {
+      "id": "A2",
+      "target": [12, 13],
+      "start": [15, 13],
+      "start_distance_manhattan": 3,
+      "D": 400,
+      "horizon": 800,
+      "receiver_release_step": 85,
+      "arrival_timing": "near_eligibility",
+      "trace_age_at_release": 85,
+      "resource_condition": "standard",
+      "park": [24, 13]
+    },
+    {
+      "id": "A3",
+      "target": [20, 14],
+      "start": [20, 17],
+      "start_distance_manhattan": 3,
+      "D": 400,
+      "horizon": 600,
+      "receiver_release_step": 0,
+      "arrival_timing": "early_short_horizon",
+      "trace_age_at_release": 0,
+      "resource_condition": "standard",
+      "park": [8, 14]
+    },
+    {
+      "id": "A4",
+      "target": [13, 20],
+      "start": [16, 20],
+      "start_distance_manhattan": 3,
+      "D": 400,
+      "horizon": 800,
+      "receiver_release_step": 200,
+      "arrival_timing": "late",
+      "trace_age_at_release": 200,
+      "resource_condition": "standard",
+      "park": [13, 8]
+    },
+    {
+      "id": "A5",
+      "target": [19, 19],
+      "start": [19, 16],
+      "start_distance_manhattan": 3,
+      "D": 400,
+      "horizon": 800,
+      "receiver_release_step": 0,
+      "arrival_timing": "early",
+      "trace_age_at_release": 0,
+      "resource_condition": "target_zero",
+      "resource_override": {"target_initial_resource": 0.0, "other_cells_initial_resource": 100.0},
+      "park": [19, 31]
+    },
+    {
+      "id": "A6",
+      "target": [16, 20],
+      "start": [22, 20],
+      "start_distance_manhattan": 6,
+      "D": 400,
+      "horizon": 800,
+      "receiver_release_step": 0,
+      "arrival_timing": "early_distance6",
+      "trace_age_at_release": 0,
+      "resource_condition": "standard",
+      "park": [4, 20]
+    },
+    {
+      "id": "A7",
+      "target": [12, 20],
+      "start": [12, 14],
+      "start_distance_manhattan": 6,
+      "D": 300,
+      "horizon": 800,
+      "receiver_release_step": 0,
+      "arrival_timing": "early_distance6_short_dwell",
+      "trace_age_at_release": 0,
+      "resource_condition": "standard",
+      "park": [24, 20]
+    },
+    {
+      "id": "A8",
+      "target": [20, 19],
+      "start": [20, 13],
+      "start_distance_manhattan": 6,
+      "D": 500,
+      "horizon": 800,
+      "receiver_release_step": 300,
+      "arrival_timing": "late_distance6_long_dwell",
+      "trace_age_at_release": 300,
+      "resource_condition": "standard",
+      "park": [8, 19]
+    }
+  ],
+  "configurations_frozen": true,
+  "arms": [
+    {
+      "id": "HARVEST_IN_PLACE",
+      "sender_substrate": "suppressed via _suppress=(0,)",
+      "receiver_policy": "placed at target at release; HARVEST every step",
+      "role": "harvest-only baseline"
+    },
+    {
+      "id": "VACATED_TRACE",
+      "sender_substrate": "deposited D steps then vacated",
+      "receiver_policy": "scripted route start->target then REST",
+      "role": "primary physical/economic trace arm"
+    },
+    {
+      "id": "SENDER_SUPPRESSED",
+      "sender_substrate": "same sender movement/resource history, substrate suppressed via _suppress=(0,)",
+      "receiver_policy": "same scripted route and REST as VACATED_TRACE",
+      "role": "matched sender-suppressed control"
+    },
+    {
+      "id": "SELF_BUILD",
+      "sender_substrate": "suppressed",
+      "receiver_policy": "scripted route start->target; HARVEST D steps at target; then REST",
+      "role": "receiver self-conditioning control"
+    },
+    {
+      "id": "SCRAMBLED_TRACE",
+      "sender_substrate": "deposited D steps then vacated",
+      "receiver_policy": "same as VACATED_TRACE with M observation channel spatially permuted by fixed permutation",
+      "role": "interface-level spatial-correspondence control; substrate-relocated trace optional diagnostic"
+    },
+    {
+      "id": "LOCAL_M_GRADIENT_READER",
+      "sender_substrate": "deposited D steps then vacated",
+      "receiver_policy": "deployable local five-cell M reader: HARVEST if max observed M < 1e-3, else ascend M gradient, latch at local max, REST",
+      "role": "deployable observability/physical access arm"
+    },
+    {
+      "id": "PRIVILEGED_TARGET_ORACLE",
+      "sender_substrate": "deposited D steps then vacated",
+      "receiver_policy": "knows target and raw A,M timing; navigates to target and RESTs; never HARVESTs",
+      "role": "diagnostic upper bound only; explicitly privileged; not deployable"
+    },
+    {
+      "id": "NO_RECOVERY_CONTROL",
+      "sender_substrate": "deposited D steps then vacated",
+      "receiver_policy": "same as VACATED_TRACE",
+      "role": "analysis-level control zeroing recovery component; no production reward change"
+    }
+  ],
+  "primary_estimand": {
+    "name": "receiver_attributable_return_contrasts",
+    "receiver_return": "R_rec^arm(c) = sum over matched receiver window of total production reward",
+    "contrasts": [
+      "delta_harvest(c) = R_rec^VACATED_TRACE(c) - R_rec^HARVEST_IN_PLACE(c)",
+      "delta_selfbuild(c) = R_rec^VACATED_TRACE(c) - R_rec^SELF_BUILD(c)",
+      "delta_suppressed(c) = R_rec^VACATED_TRACE(c) - R_rec^SENDER_SUPPRESSED(c)"
+    ],
+    "practical_margin": "M_c = 0.10 * R_rec^HARVEST_IN_PLACE(c)",
+    "gate_a_pass": "at least 7 of 8 configurations satisfy all three contrasts >= M_c",
+    "invalid_run_rule": "failed/invalid runs are reported as failures, never silently counted as success",
+    "unit_of_analysis": "frozen configuration A1..A8"
+  },
+  "timeline_events": [
+    "last_sender_harvest",
+    "sender_first_move_away",
+    "confirmed_sender_departure",
+    "receiver_first_movement",
+    "receiver_arrival",
+    "first_recovery_eligible_step",
+    "first_recovery_reward",
+    "last_recovery_eligible_step",
+    "receiver_harvest_opportunity",
+    "receiver_movement_cost",
+    "receiver_waiting_cost"
+  ],
+  "rg2_reconciliation": {
+    "rg2_path": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/stage4_sender_attribution_design/STAGE4_PREREGISTRATION.json",
+    "rg2_binding": false,
+    "rg2_executed": false,
+    "rg2_preserved_unchanged": true,
+    "differences": {
+      "start_distance": "RG-2 fixed 7; Protocol A 3 primary (5 configs) and 6 secondary (3 configs)",
+      "configurations": "RG-2 8 Oracle V2 triples; Protocol A 8 configs varying target/distance/D/horizon/release/trace age/resource",
+      "primary_estimand": "RG-2 fixed-replay Delta_sender; Protocol A receiver-attributable return vs three matched controls",
+      "margin": "RG-2 proposed absolute 2.0/5.0; Protocol A >=10% of matched harvest-only baseline",
+      "arms": "RG-2 A-E; Protocol A 8 arms including self-build, local M reader, no-recovery control",
+      "turnover_scalar": "not in RG-2; separate Protocol B and scalar baseline"
+    }
+  },
+  "execution_constraints": {
+    "stage3_executed": false,
+    "training_executed": false,
+    "production_modified": false,
+    "protected_stage2b_d_modified": false
+  }
+}

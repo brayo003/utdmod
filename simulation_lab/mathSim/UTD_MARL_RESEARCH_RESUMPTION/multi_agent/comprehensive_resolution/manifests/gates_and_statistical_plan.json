@@ -1,0 +1,113 @@
+{
+  "artifact": "GATES_AND_STATISTICAL_PLAN",
+  "version": "1.0",
+  "date": "2026-12-23",
+  "status": "DESIGN_PROPOSAL_FROZEN_NOT_EXECUTED",
+  "classification": "DESIGN_PROPOSAL",
+  "governing_overlay": "Addendum v1.1",
+  "stage_order": [
+    {"stage": 2, "name": "economic reproduction", "status": "complete_independent_reproduction"},
+    {"stage": 3, "name": "Gate A physical and economic viability", "status": "not_executed"},
+    {"stage": 4, "name": "Gate B deployable observability and discovery", "status": "not_executed"},
+    {"stage": 5, "name": "Gate C learned receiver retention", "status": "not_executed"},
+    {"stage": 6, "name": "learned sender and incentive (exploratory)", "status": "not_executed_requires_gate_c_pass"},
+    {"stage": 7, "name": "joint welfare, scalar baseline, generalization", "status": "not_executed"},
+    {"stage": 8, "name": "final evidence synthesis", "status": "not_executed"}
+  ],
+  "non_compensation": [
+    "Gate B cannot compensate for Gate A failure",
+    "Gate C cannot compensate for Gate A or Gate B failure",
+    "Stage 6 not run if Gate C fails"
+  ],
+  "evidence_labels": [
+    "VERIFIED FROM SOURCE",
+    "REPRODUCED FROM ORIGINAL SCRIPT",
+    "INDEPENDENT REPRODUCTION",
+    "REPORTED BUT UNVERIFIED",
+    "DESIGN PROPOSAL",
+    "HYPOTHESIS",
+    "NOT TESTED"
+  ],
+  "preserved_distinctions": [
+    "physical substrate persistence",
+    "physical trace accessibility",
+    "receiver-attributable benefit",
+    "receiver benefit relative to independent self-conditioning",
+    "sender cost and sender return",
+    "positive joint welfare",
+    "autonomous discovery",
+    "learned receiver exploitation",
+    "learned sender behaviour",
+    "advantage over conventional stigmergy"
+  ],
+  "gate_A": {
+    "name": "physical and economic viability",
+    "protocol_A_configs": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"],
+    "success_criterion": "at least 7 of 8 frozen configurations satisfy all three contrasts >= practical margin",
+    "controls": ["HARVEST_IN_PLACE", "SELF_BUILD", "SENDER_SUPPRESSED"],
+    "practical_margin": "M_c = 0.10 * R_rec^HARVEST_IN_PLACE(c)",
+    "contrasts": [
+      "delta_harvest(c) = R_VACATED_TRACE - R_HARVEST_IN_PLACE",
+      "delta_selfbuild(c) = R_VACATED_TRACE - R_SELF_BUILD",
+      "delta_suppressed(c) = R_VACATED_TRACE - R_SENDER_SUPPRESSED"
+    ],
+    "receiver_requirements": ["HARVEST available", "real movement", "real collision resolution"],
+    "invalid_run_rule": "failed/invalid run counts as failure; report reasons; never drop silently",
+    "privileged_oracle_excluded_from_gate": true,
+    "confirmatory_test": "one-sided exact paired sign-flip permutation test over 8 configurations, alpha=0.05, min p=1/256",
+    "fixed_sequence_primaries": ["vs harvest-in-place", "vs self-build", "vs sender-suppressed"],
+    "unit_of_analysis": "configuration"
+  },
+  "gate_A_turnover": {
+    "protocol_B_configs": ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"],
+    "estimand": "delta_W_inherit = W_inherit - W_reset",
+    "practical_margin": "at least 10% of W_reset in the same direction; zero W_reset flagged",
+    "confirmatory_test": "one-sided exact paired sign-flip permutation test across frozen configurations/seeds, alpha=0.05",
+    "unit_of_analysis": "independent matched configuration/seed pair",
+    "experiment_d": "delta_W = W_transfer - W_best_feasible_independent per regime with equivalent constraints"
+  },
+  "gate_B": {
+    "name": "deployable observability and discovery",
+    "criterion": "at least one deployable observation interface achieves >= 2x blind-exploration discovery rate at start distance 6",
+    "deployable_arms": ["RAW", "LOG", "M_ONLY", "B_ONLY", "A_ONLY", "D_ONLY"],
+    "blind_reference": "BLIND",
+    "privileged_oracle_deployable": false,
+    "reporting": "absolute discovery rates and uncertainty intervals, not ratio alone; near-zero baseline disclosed",
+    "failure_rule": "restrict demonstrated scope to distance actually supported by evidence",
+    "unit_of_analysis": "independent configuration/seed",
+    "discovery_metrics": ["probability of reaching usable trace", "time to first trace encounter", "distance from start", "number of moves", "false discoveries", "discovery across seeds/configs"],
+    "exploitation_metrics": ["recovery reward after encounter", "harvest opportunity cost", "time spent waiting", "total receiver return", "return relative to harvest-only and self-building controls"]
+  },
+  "gate_C": {
+    "name": "learned receiver retention",
+    "criterion": "learned receiver reaches >= 50% of scripted-oracle return in at least 4 independent training seeds",
+    "unit_of_analysis": "independent training seed",
+    "forbidden_independence": ["episodes from same trained policy", "steps", "cells", "rollouts"],
+    "multiplicity": "fixed-sequence gatekeeping with no more than 3 ordered primary comparisons at alpha=0.05, or at least 8 independent training seeds",
+    "practical_margin": "maintain >=10% of matched harvest-only baseline where applicable",
+    "report_discovery_and_exploitation_separately": true,
+    "failure_interpretation": "failure under tested configuration, not universal impossibility"
+  },
+  "statistical_reporting_checklist": [
+    "number of independent units",
+    "exact unit definition",
+    "pairing structure",
+    "effect size",
+    "absolute difference",
+    "relative difference",
+    "confidence or uncertainty interval",
+    "statistical test",
+    "multiplicity correction or fixed-sequence order",
+    "practical threshold and whether met",
+    "missing or invalid units",
+    "all individual unit outcomes"
+  ],
+  "prohibited": [
+    "counting steps, cells, or episodes from one trained policy as independent training seeds",
+    "changing primary endpoint after seeing results",
+    "tuning thresholds after inspecting treatment outcomes",
+    "silently dropping failed or invalid configurations",
+    "reporting a ratio without absolute rates when baseline can be near zero"
+  ],
+  "amendment_rule": "any change to frozen thresholds, configurations, arms, exclusions, or primary endpoints requires a versioned amendment registered before execution"
+}

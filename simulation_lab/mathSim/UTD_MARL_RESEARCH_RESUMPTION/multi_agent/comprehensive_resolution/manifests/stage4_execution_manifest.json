@@ -1,0 +1,317 @@
+{
+  "artifact": "STAGE4_EXECUTION_MANIFEST",
+  "version": "1.1",
+  "date": "2026-12-23",
+  "status": "FROZEN_BEFORE_RECEIVER_EXPERIMENTS",
+  "classification": "DESIGN_PROPOSAL_WITH_VERIFIED_SOURCE_SETTINGS",
+  "evidence_label": "DESIGN PROPOSAL",
+  "stage": "Stage 4 — Gate B deployable observability and autonomous discovery",
+  "executed_before_freeze": false,
+  "receiver_outcomes_seen_before_freeze": false,
+  "repository": {
+    "root": "/home/lenovo/Git/new_world",
+    "branch": "defect-correction-baseline",
+    "head": "7faec68b27d06ac9004bdcd6a55afda2580d30da",
+    "workstream_dir": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/"
+  },
+  "governing_documents": [
+    "GATE_DEFINITIONS_AND_STATISTICAL_PLAN.md",
+    "manifests/gates_and_statistical_plan.json",
+    "manifests/observation_arms.json",
+    "SCALAR_STIGMERGY_BASELINE_SPEC.md",
+    "manifests/scalar_stigmergy_baseline.json",
+    "DESIGN_CLARIFICATIONS.md",
+    "STAGE3_EXECUTION_REPORT.md",
+    "UTD_MARL_COMPREHENSIVE_AUDIT.md"
+  ],
+  "advisory_rg2_reconciliation": {
+    "path": "multi_agent/stage4_sender_attribution_design/STAGE4_PREREGISTRATION.json",
+    "binding": false,
+    "preserved_unchanged": true,
+    "not_silently_replaced": true,
+    "adopted_elements": [
+      "8 frozen target/direction/park triples C1..C8 (RG-2 targets and parks)",
+      "sender dwell-then-leave schedule: HARVEST T_dwell=400 at target, axis-first movement to park at Manhattan distance 12, REST thereafter",
+      "IC-0 blank substrate and resource 100.0",
+      "registered RNG base 940000",
+      "horizon_steps=800 after sender departure/receiver release",
+      "production environment constants (grid 32x32, n_agents 2, harvest_yield 0.1, impulse 0.12, regen 0.02, reward terms, recovery gate, collision rule)"
+    ],
+    "differences_frozen_by_versioned_amendment": [
+      "A1: Stage 4 receiver controller registered as OD-LGS (observation-driven local gradient-and-search) rather than RG-2's unspecified pi; no training and no parameter fitting on receiver outcomes.",
+      "A2: receiver start distances are 3 and 6 (Gate B requires distance 6; audit hybrid uses distance 3 primary / 6 secondary) instead of RG-2's advisory distance 7; start cells are derived from the same RG-2 target and direction unit vectors scaled to Manhattan distance 3 or 6.",
+      "A3: independent discovery units are (configuration, controller seed) pairs: 8 frozen configurations x 4 registered controller seeds = 32 units per distance per arm; environment seed remains 0 because IC-0 is deterministic.",
+      "A4: scalar comparison arms (RAW, LOG, BLIND, SCRAMBLED) are included under the frozen scalar baseline spec; RG-2 had no scalar arm.",
+      "A5: privileged target oracle is diagnostic-only and excluded from deployable Gate B evidence; RG-2's five arms and Delta_sender estimand are not substituted for Gate B discovery.",
+      "A6: production default make_ma_env('A', seed=0, max_steps=1200) is used unchanged (coupling=True with kappa_cap=0.0, kappa_regen=0.0, M_ref=0.05, numerically coupling-off); RG-2 advisory kappa values 0.5/1.0 were not applied because production default and Stage 3 used the production factory defaults."
+    ]
+  },
+  "versioned_amendments": [
+    {
+      "id": "S4-A1",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "deployable receiver controller",
+      "registration": "Stage4 Observation-Driven Local Gradient-and-Search Controller (OD-LGS), fully specified below; no learned parameters; no receiver-outcome tuning."
+    },
+    {
+      "id": "S4-A2",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "start distances and initial positions",
+      "registration": "Distances 3 and 6; target/park/direction from RG-2 C1..C8; start = target + distance * unit(offset)."
+    },
+    {
+      "id": "S4-A3",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "independent units and random seeds",
+      "registration": "8 configs x 4 controller seeds = 32 independent units per distance per arm; seed formula and RNG below."
+    },
+    {
+      "id": "S4-A4",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "scalar comparison arms",
+      "registration": "Scalar RAW, LOG, BLIND (comparison) and SCRAMBLED (diagnostic) using frozen scalar params and isolated scalar wrapper; no scalar parameter change."
+    },
+    {
+      "id": "S4-A5",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "replay/offline validation",
+      "registration": "Replay/offline evaluator validated against production before reliance; main discovery experiments run directly on production env and do not substitute replay."
+    },
+    {
+      "id": "S4-A6",
+      "status": "REGISTERED_BEFORE_EXECUTION",
+      "topic": "environment constants",
+      "registration": "Production factory defaults retained unchanged; no W2 kappa boost applied; no production substrate/reward modification."
+    },
+    {
+      "id": "S4-A7",
+      "status": "REGISTERED_BEFORE_RECEIVER_OUTCOMES_INSPECTED",
+      "topic": "explicit scalar arm namespace",
+      "registration": "Scalar comparison and diagnostic arms are labeled SCALAR_RAW, SCALAR_LOG, SCALAR_BLIND, SCALAR_SCRAMBLED so that they cannot collide with UTD RAW, LOG, BLIND in records or raw paths. Scalar transformation semantics and all matched settings are unchanged. An initial pre-outcome run that used colliding labels was aborted before any receiver outcome was inspected; partial raw files were deleted and no outcomes entered the protocol."
+    }
+  ],
+  "frozen_thresholds_unchanged": {
+    "gate_b_criterion": "at least one deployable observation interface achieves >= 2x BLIND discovery rate at start distance 6",
+    "deployable_arms": ["RAW", "LOG", "M_ONLY", "B_ONLY", "A_ONLY", "D_ONLY"],
+    "blind_reference": "BLIND",
+    "discovery_definition": "receiver occupies target cell at a post-step within the receiver horizon where the production target state satisfies A < 0.01 AND M > 0.1",
+    "privileged_oracle_excluded": true,
+    "threshold_changed": false,
+    "discovery_definition_changed": false
+  },
+  "environment": {
+    "factory": "make_ma_env('A', seed=0, max_steps=1200)",
+    "module": "multi_agent/ma_env.py",
+    "backend": "accelerated AccelGrid via stagec_backend.activate('accelerated'), single-threaded",
+    "grid": [32, 32],
+    "n_agents": 2,
+    "initial_condition": "IC-0: A=M=D=B=0, S=0.5, resource=100.0 everywhere",
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "initial_resource": 100.0,
+    "reward": {
+      "survival": 0.01,
+      "harvest_multiplier": 1.0,
+      "degradation_multiplier": -0.5,
+      "recovery_multiplier": 0.3,
+      "recovery_gate": "A < 0.01 AND M > 0.1"
+    },
+    "actions": ["HARVEST", "REST", "MOVE_N", "MOVE_S", "MOVE_W", "MOVE_E"],
+    "collision_rule": "destination proposed by more than one agent is entered by none; REST proposes own cell",
+    "w2_coupling": {"enabled_argument": true, "kappa_cap": 0.0, "kappa_regen": 0.0, "M_ref": 0.05, "note": "production factory defaults; numerically coupling-off"},
+    "production_modified": false,
+    "reward_modified": false,
+    "observation_dim_utd": 32,
+    "observation_dim_scalar": 12
+  },
+  "sender_schedule": {
+    "agent_index": 0,
+    "start": "target",
+    "dwell_steps": 400,
+    "dwell_action": "HARVEST",
+    "leave": "axis-first movement from target toward registered park (x first, then y); movement deposits nothing",
+    "park_rule": "RG-2 park; Manhattan(park, target) = 12",
+    "post_park_action": "REST",
+    "deposition_unconditional_on_yield": true,
+    "deposition": "UTD production HARVEST impulse; scalar P deposits delta at every HARVEST cell each step"
+  },
+  "receiver_schedule": {
+    "agent_index": 1,
+    "initial_position": "registered start cell for the configuration and distance",
+    "pre_release_action": "forced REST for global steps 1..400 (0-based t=0..399)",
+    "release_global_step_1based": 401,
+    "horizon_steps": 800,
+    "receiver_window_global_steps_1based": [401, 1200],
+    "total_steps": 1200,
+    "movement_and_collision": "production real movement and collision resolution; no teleport"
+  },
+  "configurations": [
+    {"id": "C1", "target": [16, 16], "direction": [0, 1], "start_distance_3": [16, 19], "start_distance_6": [16, 22], "park": [16, 4]},
+    {"id": "C2", "target": [12, 13], "direction": [-1, 0], "start_distance_3": [9, 13], "start_distance_6": [6, 13], "park": [24, 13]},
+    {"id": "C3", "target": [20, 14], "direction": [1, 0], "start_distance_3": [23, 14], "start_distance_6": [26, 14], "park": [8, 14]},
+    {"id": "C4", "target": [13, 20], "direction": [0, 1], "start_distance_3": [13, 23], "start_distance_6": [13, 26], "park": [13, 8]},
+    {"id": "C5", "target": [19, 19], "direction": [0, -1], "start_distance_3": [19, 16], "start_distance_6": [19, 13], "park": [19, 31]},
+    {"id": "C6", "target": [16, 20], "direction": [1, 0], "start_distance_3": [19, 20], "start_distance_6": [22, 20], "park": [4, 20]},
+    {"id": "C7", "target": [12, 20], "direction": [-1, 0], "start_distance_3": [9, 20], "start_distance_6": [6, 20], "park": [24, 20]},
+    {"id": "C8", "target": [20, 19], "direction": [1, 0], "start_distance_3": [23, 19], "start_distance_6": [26, 19], "park": [8, 19]}
+  ],
+  "start_distances": [3, 6],
+  "observation_arms": {
+    "utd_deployable": ["RAW", "LOG", "M_ONLY", "B_ONLY", "A_ONLY", "D_ONLY"],
+    "utd_blind_reference": "BLIND",
+    "utd_diagnostic_not_gate_b": ["SCRAMBLED"],
+    "scalar_comparison": ["SCALAR_RAW", "SCALAR_LOG", "SCALAR_BLIND"],
+    "scalar_diagnostic_not_gate_b": ["SCALAR_SCRAMBLED"],
+    "privileged_diagnostic_only": ["PRIVILEGED_TARGET_ORACLE"],
+    "utd_transform_source": "scripts/observation_wrappers.py and preflight/scalar_observation_wrapper.py",
+    "scalar_transform_source": "preflight/scalar_observation_wrapper.py",
+    "privileged_rules": {
+      "no_target_coordinates_in_deployable_observation": true,
+      "no_sender_location_in_deployable_observation": true,
+      "no_global_map_in_deployable_observation": true,
+      "no_trace_identity_in_deployable_observation": true,
+      "oracle_excluded_from_gate_b": true
+    }
+  },
+  "receiver_controller": {
+    "name": "OD-LGS (Observation-Driven Local Gradient-and-Search)",
+    "deployable": true,
+    "uses_only_observation": true,
+    "privileged_inputs": false,
+    "parameters": {
+      "potential_threshold": 0.0,
+      "gradient_epsilon": 1e-12,
+      "rng": "numpy.random.RandomState(controller_seed)"
+    },
+    "potential_definition": {
+      "utd_all_or_log_or_blind": "per-cell sum of the five transformed substrate channel entries in that cell's 6-entry block (A,M,D,B,S); resource and position are not used for movement",
+      "utd_single_channel_arms": "per-cell value of the named transformed channel in that cell's 6-entry block",
+      "scalar_all_or_log_or_blind": "per-cell scalar P entry (index 0) in that cell's 2-entry block for SCALAR_RAW/SCALAR_LOG/SCALAR_BLIND; resource and position are not used for movement",
+      "scalar_scrambled": "per-cell scalar P entry for SCALAR_SCRAMBLED after the frozen SCRAMBLED permutation of the five blocks"
+    },
+    "decision_rule": [
+      "Extract five-cell potentials in block order self, N, S, W, E from the transformed observation only.",
+      "If max potential <= potential_threshold: sample uniformly among the ordered tuple (MOVE_N, MOVE_S, MOVE_W, MOVE_E) via rng.randint(0,4) using the controller RNG (blind exploration; no HARVEST/REST).",
+      "Else compute positive differences neighbour_potential - self_potential.",
+      "If best difference > gradient_epsilon: move in the direction of the best neighbour; exact ties among equal best differences are broken uniformly using the controller RNG.",
+      "Else: REST (latch at local maximum; this includes the target once self is highest)."
+    ],
+    "no_training": true,
+    "no_parameter_fitting_on_receiver_outcomes": true,
+    "same_controller_for_all_arms": true
+  },
+  "discovery_definition": {
+    "usable_trace_gate": "target post-step A < 0.01 AND M > 0.1",
+    "discovery_event": "receiver occupies the target cell on at least one post-step within receiver global steps 401..1200 while the target post-step state satisfies A < 0.01 AND M > 0.1",
+    "evaluator_may_inspect_true_state": true,
+    "receiver_receives_privileged_state": false,
+    "discovery_not_exploitation": true,
+    "false_discovery": "target occupancy on a post-step before the first true discovery while the target is not usable (A >= 0.01 OR M <= 0.1); per-episode indicator and count of ineligible target-occupancy steps recorded",
+    "recorded_fields": [
+      "discovered",
+      "first_discovery_global_step",
+      "first_discovery_horizon_step",
+      "time_to_first_discovery_horizon_steps",
+      "first_target_occupancy_global_step",
+      "first_target_occupancy_horizon_step",
+      "first_target_occupancy_usable",
+      "false_discovery_episode",
+      "false_discovery_target_steps",
+      "moves_attempted",
+      "moves_effective",
+      "distance_travelled_manhattan",
+      "receiver_total_reward",
+      "receiver_recovery_reward",
+      "receiver_harvest_reward",
+      "receiver_eligible_steps"
+    ]
+  },
+  "invalid_run_rules": {
+    "conditions": [
+      "sender fails to vacate target by global step 401 (first move-away step) or confirmed departure later than step 401",
+      "receiver does not complete all 800 horizon steps or production step raises an exception",
+      "target is never recovery-eligible within receiver horizon",
+      "any non-finite observation, reward, or state in recorded trajectory",
+      "replay/offline validation discrepancy if replay were used (main experiments use production directly)"
+    ],
+    "handling": "Invalid runs are reported with reasons and never silently dropped; for Gate B an invalid discovery unit is counted as discovered=false (failure) and also reported in invalid-run records.",
+    "no_selective_retry": true
+  },
+  "primary_endpoint": {
+    "gate": "Gate B",
+    "start_distance": 6,
+    "criterion": "at least one deployable observation interface achieves >= 2x the BLIND discovery rate",
+    "unit_of_analysis": "independent (configuration, controller_seed) pair",
+    "n_units_per_distance_per_arm": 32,
+    "reporting": [
+      "absolute discovery rates",
+      "Wilson 95% uncertainty intervals",
+      "absolute differences and ratios vs BLIND",
+      "per-unit binary outcomes",
+      "invalid/missing units",
+      "near-zero BLIND baseline disclosure",
+      "practical and statistical interpretation"
+    ],
+    "oracle_excluded": true,
+    "threshold_change_prohibited": true,
+    "failure_scope_rule": "if Gate B fails at distance 6, state the maximum distance supported by evidence (distance 3 results are reported separately)"
+  },
+  "secondary_endpoints_and_diagnostics": {
+    "distance_3_discovery": "same arms and metrics at start distance 3",
+    "scalar_vs_utd": "compare scalar RAW, LOG, BLIND (and SCRAMBLED diagnostic) discovery and exploitation metrics with matched UTD arms on identical units/schedules/reward/horizon; disclose scalar temporal-shape and far-tail mismatches; report scalar matching or exceeding UTD without reinterpretation",
+    "observation_distribution_diagnostics": "per-channel magnitudes/ranges, by Manhattan distance to target, RAW vs LOG vs field-only, boundary effects",
+    "substrate_accessibility": "M/A/B/D means by Manhattan distance, local five-cell profiles, pre-target accessibility; sender-only and trajectory-derived",
+    "controller_response": "empirical action frequencies conditional on observations, pre/post encounter distributions, M gradients, causal input interventions, channel-removal behavior; associational and causal diagnostics labelled separately",
+    "privileged_diagnostics_separate": true,
+    "replay_offline_validation": "required before reliance; compare observations, rewards, positions, movement, collision, substrate, boundaries including random-walk edge cases; main runs use production directly"
+  },
+  "statistical_procedure": {
+    "gate_b_implementation": "preflight/statistical_validation.py::gate_b_evaluate",
+    "uncertainty": "Wilson 95% intervals per arm; paired absolute differences and ratios vs BLIND; exact McNemar test on discordant paired outcomes as secondary diagnostic",
+    "multiplicity": "single primary Gate B criterion evaluated across deployable interfaces; all arms and outcomes reported; no post-outcome threshold or endpoint change",
+    "pseudoreplication_prevention": "unit is (configuration, controller_seed); steps/cells/observations/episodes within a unit are not independent units",
+    "paired_design": "same configurations, controller seeds, sender schedule, horizon, reward, and evaluation budget across arms"
+  },
+  "evaluation_budget": {
+    "configurations": 8,
+    "controller_seeds_per_configuration": 4,
+    "independent_units_per_distance_per_arm": 32,
+    "distances": [3, 6],
+    "utd_deployable_arms": 6,
+    "utd_blind_arms": 1,
+    "scalar_comparison_arms": 3,
+    "scalar_diagnostic_arms": 1,
+    "privileged_oracle_arms": 1,
+    "total_arms": 12,
+    "total_episodes": 768,
+    "receiver_horizon_steps": 800,
+    "total_env_steps_per_episode": 1200,
+    "total_env_steps": 921600,
+    "training_runs": 0,
+    "learned_receiver_training": false,
+    "stage5_or_later_executed": false
+  },
+  "random_seed_provenance": {
+    "environment_seed": 0,
+    "environment_seed_note": "IC-0 reset is deterministic; env seed is inert as registered in RG-2",
+    "controller_rng_base": 940000,
+    "controller_seed_formula": "seed = 940000 + 1000 * config_index (C1=1..C8=8) + 10 * start_distance (3 or 6) + seed_index (0..3)",
+    "controller_rng": "numpy.random.RandomState(seed)",
+    "seed_index_range": [0, 1, 2, 3],
+    "examples": {"C1_distance3_seed0": 941030, "C1_distance6_seed3": 941063, "C8_distance6_seed3": 948063},
+    "same_seed_across_arms": true
+  },
+  "outputs": {
+    "per_unit_records": "results/stage4_discovery_records.json",
+    "raw_records_dir": "results/stage4_raw/",
+    "statistics": "results/stage4_statistics.json",
+    "mechanistic_diagnostics": "results/stage4_mechanistic_diagnostics.json",
+    "invalid_runs": "results/stage4_invalid_runs.json",
+    "scalar_persistence_validation": "results/stage4_scalar_persistence_validation.json",
+    "scalar_wrapper_validation": "results/stage4_scalar_wrapper_validation.json",
+    "observation_arm_validation": "results/stage4_observation_arm_validation.json",
+    "replay_validation": "results/stage4_replay_validation.json",
+    "integrity_manifest": "results/stage4_reproducibility_integrity_manifest.json"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "artifact": "PROTOCOL_B_FOUR_GENERATION_INHERITANCE",
+  "version": "1.0",
+  "date": "2026-12-23",
+  "status": "DESIGN_PROPOSAL_FROZEN_NOT_EXECUTED",
+  "classification": "DESIGN_PROPOSAL",
+  "executed": false,
+  "question": "Does preserving UTD substrate across successive agent generations produce greater total return than resetting the substrate between generations?",
+  "generations": 4,
+  "steps_per_generation": 400,
+  "total_steps": 1600,
+  "arms": ["INHERITANCE", "RESET"],
+  "only_treatment_difference": "substrate grid preserved vs reset to blank production grid at handover",
+  "handover_spec": "TURNOVER_HANDOVER_STATE_SPEC.md",
+  "handover_implementation": "scripts/turnover_handover.py",
+  "resource_treatment": {
+    "primary": "preserve resource in BOTH arms",
+    "alternative_sensitivity": "matched reset resource to initial_resource=100.0 in BOTH arms",
+    "forbidden": "resetting resource in one arm only"
+  },
+  "handover_matching": {
+    "substrate_fields_13": ["activation", "memory", "transport", "fieldDepth", "baseline", "externalInput", "structuralResistance", "memoryTimerSeconds", "stabilityTimerSeconds", "burstEwma", "activationExposure", "flowExposure", "extentE"],
+    "inheritance": "preserve all 13 fields",
+    "reset": "replace grid with blank production AccelGrid (A=M=D=B=0, S=0.5, other fields 0)",
+    "resource": "same treatment both arms",
+    "positions": "matched spawn/park",
+    "controller_state": "same treatment; fresh generation controller initialized identically",
+    "generation_budget": 400,
+    "reward_accounting": "continuous across generations",
+    "rng": "matched protocol; env seed inert under IC-0",
+    "step_counter_and_last_records": "reset/cleared at generation start in both arms",
+    "parked_agent": "forced REST at park (Manhattan 12 from target)"
+  },
+  "configurations": [
+    {"id": "B1", "target": [16, 16], "spawn_start": [19, 16], "start_distance_manhattan": 3, "D_primary": 400, "resource_condition": "standard", "park": [16, 4]},
+    {"id": "B2", "target": [12, 13], "spawn_start": [15, 13], "start_distance_manhattan": 3, "D_primary": 400, "resource_condition": "standard", "park": [24, 13]},
+    {"id": "B3", "target": [20, 14], "spawn_start": [20, 17], "start_distance_manhattan": 3, "D_primary": 400, "resource_condition": "standard", "park": [8, 14]},
+    {"id": "B4", "target": [13, 20], "spawn_start": [16, 20], "start_distance_manhattan": 3, "D_primary": 400, "resource_condition": "standard", "park": [13, 8]},
+    {"id": "B5", "target": [19, 19], "spawn_start": [19, 16], "start_distance_manhattan": 3, "D_primary": 400, "resource_condition": "target_zero", "resource_override": {"target_initial_resource": 0.0, "other_cells_initial_resource": 100.0}, "park": [19, 31]},
+    {"id": "B6", "target": [16, 20], "spawn_start": [22, 20], "start_distance_manhattan": 6, "D_primary": 400, "resource_condition": "standard", "park": [4, 20]},
+    {"id": "B7", "target": [12, 20], "spawn_start": [12, 14], "start_distance_manhattan": 6, "D_primary": 400, "resource_condition": "standard", "park": [24, 20]},
+    {"id": "B8", "target": [20, 19], "spawn_start": [20, 13], "start_distance_manhattan": 6, "D_primary": 400, "resource_condition": "standard", "park": [8, 19]}
+  ],
+  "configurations_frozen": true,
+  "controllers": {
+    "T1_primary_scripted": {
+      "deployable": false,
+      "uses_target_coordinates": true,
+      "generation_0": "start at target; HARVEST 400 steps",
+      "generations_1_to_3": [
+        "if A<0.01 and M>0.1 at target: route start->target then REST",
+        "elif M>0.1 at target: HARVEST at start while waiting until eligible, then route to target and REST",
+        "else: route to target and HARVEST every step"
+      ]
+    },
+    "T2_secondary_local_reader": {
+      "deployable": true,
+      "uses_target_coordinates": false,
+      "rule": "five-cell local observation only; if max observed M < 1e-3 HARVEST in place; else ascend observed M gradient, latch at local max, REST"
+    }
+  },
+  "primary_estimand": {
+    "W_inherit": "sum over g=1..4 of active generation agent production reward in INHERITANCE arm",
+    "W_reset": "sum over g=1..4 of active generation agent production reward in RESET arm",
+    "delta_W_inherit": "W_inherit - W_reset",
+    "unit": "independent matched configuration/seed pair (B1..B8; training seed for learned policies)",
+    "report": ["absolute difference", "relative difference", "per-generation returns", "per-agent-slot returns", "recovery and harvest decomposition", "handover substrate state", "uncertainty intervals", "all unsuccessful units"],
+    "parked_placeholder": "forced REST; reward recorded separately and excluded from primary W; all-agent total including parked survival also reported",
+    "confirmatory_test": "one-sided exact paired sign-flip permutation test across 8 frozen configurations, alpha=0.05, min p=1/256"
+  },
+  "experiment_d": {
+    "estimand": "delta_W = W_transfer - W_best_feasible_independent",
+    "independent_baseline_rule": "equivalent resources, action opportunities, time, movement capability, horizon and environmental constraints; best over pre-registered feasible independent baselines; never artificially weak",
+    "regime_matrix": [
+      {"id": "R1_short_horizon", "manipulation": "receiver horizon 200 or 400 steps", "baseline": "same resources/horizon/actions; harvest-in-place, self-build, or two independent self-conditioners; best feasible"},
+      {"id": "R2_late_arrival", "manipulation": "receiver release 200-300 steps after sender departure (aged trace)", "baseline": "same release delay, resources and action opportunities; no transfer"},
+      {"id": "R3_heterogeneous_capability", "manipulation": "asymmetric horizon/capability (pre-registered receiver 400-step horizon, sender 800-step, or wrapper-level action mask)", "baseline": "same asymmetry applied to independent agents; no transfer"},
+      {"id": "R4_site_constrained", "manipulation": "target initial resource 0.0 or single-site availability", "baseline": "same constrained resource condition; no transfer"}
+    ]
+  },
+  "scalar_pheromone_comparison": {
+    "spec": "SCALAR_STIGMERGY_BASELINE_SPEC.md",
+    "parameters": {"delta": 0.004497752612825716, "d": 0.0006723946508132617, "decay": 0.9998},
+    "calibration_source": "sender-only D=400 profile at t_ready=485; no receiver data",
+    "arms": ["UTD_INHERITANCE", "UTD_RESET", "SCALAR_INHERITANCE", "SCALAR_RESET"],
+    "matched": ["generations", "steps", "handover state", "resource", "controller", "observation access", "reward", "budgets"],
+    "utd_advantage_status": "HYPOTHESIS_NOT_TESTED"
+  },
+  "stage2_reference_note": {
+    "classification": "INDEPENDENT_REPRODUCTION",
+    "original_scripts_available": false,
+    "stage2_inheritance_total": 266.093,
+    "stage2_reset_total_matched_resource_reset": 175.982,
+    "stage2_reset_total_matched_resource_preserve": 140.927,
+    "note": "Protocol B is a new frozen design with spawn distance 3/6 and primary resource preserve; Stage 2 numbers are not acceptance targets."
+  },
+  "execution_constraints": {
+    "stage3_executed": false,
+    "training_executed": false,
+    "production_modified": false,
+    "protected_stage2b_d_modified": false
+  }
+}
