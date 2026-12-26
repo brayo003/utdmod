@@ -1,0 +1,827 @@
+{
+  "artifact": "STAGE5_EXECUTION_MANIFEST",
+  "classification": "VERSIONED_PRE_TRAINING_REGISTRATION",
+  "condition_information_budget": {
+    "blind": "5 blocks x (0,0,0,0,0,resource) + (x,y)",
+    "no_parameter_sharing_across_conditions": true,
+    "no_target_sender_privileged_inputs": true,
+    "per_frame_dim": 32,
+    "scalar_raw": "5 blocks x (P,resource) + (x,y) = 12 real values, zero-padded to 32",
+    "scrambled": "permutation (2,0,4,1,3) applied to each of A,M,D,B,S across 5 blocks; resource and position unchanged",
+    "temporal_shuffle": "random permutation of the H=5 authorized history frames each decision; marginal multiset preserved; no future frames",
+    "utd_raw": "5 blocks x (A,M,D,B,S,resource) + (x,y)"
+  },
+  "conditions": {
+    "A_H1": {
+      "H": 1,
+      "obs_dim": 32,
+      "purpose": "primary learned receiver",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD RAW"
+    },
+    "A_H3": {
+      "H": 3,
+      "obs_dim": 96,
+      "purpose": "short history comparison",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD RAW"
+    },
+    "A_H5": {
+      "H": 5,
+      "obs_dim": 160,
+      "purpose": "extended history comparison",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD RAW"
+    },
+    "B_H1": {
+      "H": 1,
+      "obs_dim": 32,
+      "purpose": "UTD versus scalar stigmergy",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "Scalar RAW (frozen parameters; 12-dim padded to 32)"
+    },
+    "C_H1": {
+      "H": 1,
+      "obs_dim": 32,
+      "purpose": "substrate-independent control",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD BLIND (substrate fields zero; resource/position retained)"
+    },
+    "C_H5": {
+      "H": 5,
+      "obs_dim": 160,
+      "purpose": "position/history control",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD BLIND"
+    },
+    "D_frozen": {
+      "H": 0,
+      "obs_dim": 32,
+      "purpose": "preserved Stage 4 baseline; not rerun",
+      "receiver": "Frozen OD-LGS",
+      "shuffle_history": false,
+      "source": "results/stage4_discovery_records.json",
+      "substrate": "UTD RAW"
+    },
+    "E_H1": {
+      "H": 1,
+      "obs_dim": 32,
+      "purpose": "spatial substrate dependence",
+      "receiver": "learned PPO",
+      "shuffle_history": false,
+      "substrate": "UTD spatially scrambled RAW (frozen permutation applied to all 5 substrate fields across 5 local blocks)"
+    },
+    "F_H5": {
+      "H": 5,
+      "obs_dim": 160,
+      "purpose": "temporal-history dependence",
+      "receiver": "learned PPO",
+      "shuffle_history": true,
+      "substrate": "UTD RAW with temporal order of authorized H=5 history buffer shuffled each decision"
+    }
+  },
+  "date": "2026-12-23",
+  "dependencies": {
+    "numba": "0.67.0",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.17.4-76061704-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12",
+    "scipy": "1.15.3",
+    "torch": "2.9.1+cu128"
+  },
+  "endpoints": {
+    "historical_total_return_criterion": {
+      "criterion": "per-seed mean total return >= 78.11 (50% of 156.22) in >=4 independent training seeds",
+      "reported_separately_not_proof_of_novel_behavior": true,
+      "seeds_required": 4,
+      "threshold": 78.11
+    },
+    "primary": "learned receiver harvest reward (seed mean across C1..C8 distance 6)",
+    "secondary": [
+      "total return",
+      "recovery return",
+      "discovery rate",
+      "harvest-action frequency",
+      "harvest reward at target",
+      "harvest reward away from target",
+      "degradation cost",
+      "survival",
+      "temporal-history benefit",
+      "substrate dependence"
+    ]
+  },
+  "evaluation_protocol": {
+    "configurations": "C1..C8 frozen from Stage 4 manifest",
+    "episodes_per_seed_per_distance": 8,
+    "eval_seed_base_for_F_shuffle": 970000,
+    "metrics_recorded": [
+      "total return",
+      "recovery return",
+      "harvest return",
+      "discovery success",
+      "discovery time",
+      "harvest frequency",
+      "harvest location",
+      "harvest at target",
+      "harvest away from target",
+      "resource depletion",
+      "substrate state changes",
+      "degradation penalty",
+      "survival",
+      "checkpoint identity",
+      "configuration identity"
+    ],
+    "policy_action": "deterministic argmax",
+    "primary_distance": 6,
+    "raw_data_saved_per_episode": true,
+    "secondary_distance": 3
+  },
+  "executed_before_freeze": {
+    "leakage_validation": true,
+    "oracle_calibration": true,
+    "receiver_evaluation": false,
+    "receiver_training": false,
+    "snapshot_preparation": true
+  },
+  "frozen_at_utc": "2026-12-23T02:48:43Z",
+  "governing_documents": [
+    "GATE_DEFINITIONS_AND_STATISTICAL_PLAN.md",
+    "STAGE5_CORRECTED_AUDIT.md",
+    "STAGE5_GATE_C_AMENDMENT.md",
+    "manifests/stage4_execution_manifest.json",
+    "STAGE4_EXECUTION_REPORT.md"
+  ],
+  "historical_stage4_preserved": {
+    "od_lgs_raw_harvest": 0.0,
+    "od_lgs_raw_recovery": 148.22,
+    "od_lgs_raw_total": 156.22,
+    "original_oracle_controller": "navigate via _step_towards then REST; privileged target coordinates only",
+    "original_oracle_harvest": 0.0,
+    "original_oracle_total": 156.22,
+    "original_stage4_units": "8 configs x 4 controller seeds = 32 environment replications per distance per arm; not independently trained policy seeds",
+    "raw_episodes": 768,
+    "rerun_od_lgs_in_stage5": false
+  },
+  "leakage_validation": {
+    "all_passed": true,
+    "n_passed": 68,
+    "n_tests": 68,
+    "results_file": "results/stage5_leakage_tests.json",
+    "training_blocked_if_any_failure": true
+  },
+  "oracle": {
+    "new_harvest_capable": {
+      "calibration_selected": {
+        "k": 250,
+        "kind": "harvest_then_rest",
+        "name": "harvest_then_rest_k250"
+      },
+      "calibration_selection_rule": "Among candidates with mean harvest reward > 0 across C1..C8 at distance 6, select maximum mean total receiver reward; tie-break smaller mean harvest steps, then policy name.",
+      "continuous_harvest_reference": {
+        "mean_harvest": 77.43164038143874,
+        "mean_total": 85.43121465576537
+      },
+      "definition": "navigate to target using privileged target coordinates; HARVEST at target for k=250 receiver actions; then REST",
+      "id": "STAGE5_HARVEST_ORACLE_V1",
+      "policy": {
+        "k": 250,
+        "kind": "harvest_then_rest",
+        "name": "harvest_then_rest_k250"
+      },
+      "privileges": [
+        "target coordinates",
+        "target cell state",
+        "target cell resource",
+        "horizon step"
+      ],
+      "reference_env_seed_variability": {
+        "degradation_reward": {
+          "note": "production reset is deterministic IC-0; env seed is inert",
+          "per_env_seed_means": [
+            -0.00031396486971399984,
+            -0.00031396486971399984,
+            -0.00031396486971399984,
+            -0.00031396486971399984
+          ],
+          "std_across_env_seeds": 0.0
+        },
+        "harvest_reward": {
+          "note": "production reset is deterministic IC-0; env seed is inert",
+          "per_env_seed_means": [
+            25.000000000000085,
+            25.000000000000085,
+            25.000000000000085,
+            25.000000000000085
+          ],
+          "std_across_env_seeds": 0.0
+        },
+        "recovery_reward": {
+          "note": "production reset is deterministic IC-0; env seed is inert",
+          "per_env_seed_means": [
+            163.4703892216176,
+            163.4703892216176,
+            163.4703892216176,
+            163.4703892216176
+          ],
+          "std_across_env_seeds": 0.0
+        },
+        "survival_reward": {
+          "note": "production reset is deterministic IC-0; env seed is inert",
+          "per_env_seed_means": [
+            7.999999999999874,
+            7.999999999999874,
+            7.999999999999874,
+            7.999999999999874
+          ],
+          "std_across_env_seeds": 0.0
+        },
+        "total_reward": {
+          "note": "production reset is deterministic IC-0; env seed is inert",
+          "per_env_seed_means": [
+            196.47007525674815,
+            196.47007525674815,
+            196.47007525674815,
+            196.47007525674815
+          ],
+          "std_across_env_seeds": 0.0
+        }
+      },
+      "reference_mean_degradation_reward_C1_C8_d6": -0.00031396486971399984,
+      "reference_mean_harvest_reward_C1_C8_d6": 25.000000000000085,
+      "reference_mean_harvest_steps": 250.0,
+      "reference_mean_recovery_reward_C1_C8_d6": 163.4703892216176,
+      "reference_mean_survival_reward_C1_C8_d6": 7.999999999999874,
+      "reference_mean_total_reward_C1_C8_d6": 196.47007525674815,
+      "rest_only_check": {
+        "mean_recovery": 148.22288286194305,
+        "mean_total": 156.22284806722703
+      }
+    },
+    "original_stage4": {
+      "id": "PRIVILEGED_TARGET_ORACLE",
+      "mean_harvest_return": 0.0,
+      "mean_total_return": 156.22,
+      "preserved_in": "preflight/stage4_runner.py"
+    }
+  },
+  "outputs": {
+    "checkpoints": "results/stage5_checkpoints/{condition}/seed{seed}.pt",
+    "evaluation_records": "results/stage5_eval_records/{condition}/seed{seed}_d{distance}.json",
+    "final_report": "STAGE5_EXECUTION_REPORT.md",
+    "integrity_manifest": "results/stage5_reproducibility_integrity_manifest.json",
+    "oracle_calibration": "results/stage5_oracle/stage5_oracle_calibration.json",
+    "oracle_reference": "results/stage5_oracle/stage5_harvest_oracle_reference.json",
+    "raw_evaluation_data": "results/stage5_eval_raw/{condition}/seed{seed}/d{distance}_{config}.npz",
+    "statistics": "results/stage5_stats/stage5_statistics.json",
+    "training_records": "results/stage5_training/records/{condition}/seed{seed}.json"
+  },
+  "practical_margin": {
+    "amendment_id": "S5-A1",
+    "fraction": 0.1,
+    "matched_harvest_reference": "STAGE5_HARVEST_ORACLE_V1 mean harvest reward over C1..C8 distance 6",
+    "original_zero_baseline_disclosure": "Stage 4 scripted arms earned 0 harvest reward; 10% of zero is not a meaningful margin; resolved by amendment before training",
+    "practical_margin_value": 2.5,
+    "reference_value": 25.000000000000085
+  },
+  "repository": {
+    "branch": "defect-correction-baseline",
+    "head": "7042bcdf4c9e490ac86000a6863cc9737349d78e",
+    "root": "/home/lenovo/Git/new_world",
+    "workstream_dir": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution"
+  },
+  "snapshots": {
+    "artifact": "STAGE5_SNAPSHOT_METADATA",
+    "distances": {
+      "3": {
+        "configs": {
+          "C1": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              16,
+              4
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              16,
+              19
+            ],
+            "target": [
+              16,
+              16
+            ]
+          },
+          "C2": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              24,
+              13
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              9,
+              13
+            ],
+            "target": [
+              12,
+              13
+            ]
+          },
+          "C3": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              8,
+              14
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              23,
+              14
+            ],
+            "target": [
+              20,
+              14
+            ]
+          },
+          "C4": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              13,
+              8
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              13,
+              23
+            ],
+            "target": [
+              13,
+              20
+            ]
+          },
+          "C5": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              19,
+              31
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              19,
+              16
+            ],
+            "target": [
+              19,
+              19
+            ]
+          },
+          "C6": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              4,
+              20
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              19,
+              20
+            ],
+            "target": [
+              16,
+              20
+            ]
+          },
+          "C7": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              24,
+              20
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              9,
+              20
+            ],
+            "target": [
+              12,
+              20
+            ]
+          },
+          "C8": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              8,
+              19
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              23,
+              19
+            ],
+            "target": [
+              20,
+              19
+            ]
+          }
+        },
+        "distance": 3,
+        "file": "results/stage5_snapshots_d3.npz",
+        "sha256": "8f9d663f787aca45e0163fb45076aabeab514dae53dfb4fb5e0cc84af8583755"
+      },
+      "6": {
+        "configs": {
+          "C1": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              16,
+              4
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              16,
+              22
+            ],
+            "target": [
+              16,
+              16
+            ]
+          },
+          "C2": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              24,
+              13
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              6,
+              13
+            ],
+            "target": [
+              12,
+              13
+            ]
+          },
+          "C3": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              8,
+              14
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              26,
+              14
+            ],
+            "target": [
+              20,
+              14
+            ]
+          },
+          "C4": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              13,
+              8
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              13,
+              26
+            ],
+            "target": [
+              13,
+              20
+            ]
+          },
+          "C5": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              19,
+              31
+            ],
+            "resource_at_target": 66.23975292021511,
+            "start": [
+              19,
+              13
+            ],
+            "target": [
+              19,
+              19
+            ]
+          },
+          "C6": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              4,
+              20
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              22,
+              20
+            ],
+            "target": [
+              16,
+              20
+            ]
+          },
+          "C7": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              24,
+              20
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              6,
+              20
+            ],
+            "target": [
+              12,
+              20
+            ]
+          },
+          "C8": {
+            "P_at_target": 1.1059103830615027,
+            "grid_shape": [
+              13,
+              32,
+              32
+            ],
+            "park": [
+              8,
+              19
+            ],
+            "resource_at_target": 66.2397529202151,
+            "start": [
+              26,
+              19
+            ],
+            "target": [
+              20,
+              19
+            ]
+          }
+        },
+        "distance": 6,
+        "file": "results/stage5_snapshots_d6.npz",
+        "sha256": "8f9d663f787aca45e0163fb45076aabeab514dae53dfb4fb5e0cc84af8583755"
+      }
+    },
+    "note": "Snapshot after deterministic 400-step sender dwell; receiver forced REST. Restoring it is equivalent to global step 400 pre-step in Stage 4 runner.",
+    "version": "1.0"
+  },
+  "source_and_config_hashes": {
+    "STAGE5_CORRECTED_AUDIT.md": {
+      "sha256": "13be6d079778e02428f4450279c9a1e9e405ea7291d02b8be3dfe2914ba69b15",
+      "size": 13720
+    },
+    "STAGE5_GATE_C_AMENDMENT.md": {
+      "sha256": "cf3064fe78d958b847cf90a451028ffa8d31045f2735e55152e57d4f5f3fd7c2",
+      "size": 7711
+    },
+    "results/stage5_leakage_tests.json": {
+      "sha256": "a674c47490e4c780ec3d6920324e8a99fd86a69c83d447eb968b412b876b9afe",
+      "size": 10562
+    },
+    "results/stage5_oracle/stage5_harvest_oracle_reference.json": {
+      "sha256": "ab88fd2a35925760ae027d52fa93ab201e085aeaef5f7a7d0052591dc593d455",
+      "size": 1314844
+    },
+    "results/stage5_oracle/stage5_oracle_calibration.json": {
+      "sha256": "31b402cb8c38ce9131a033d5a60a87a9131a2d9d58132c43088a426abfe8a285",
+      "size": 503900
+    },
+    "results/stage5_snapshots_metadata.json": {
+      "sha256": "9f8b18b2e5c8618cf215cdff870f912aacd7c463cb9b64d9e61b308e21b6ddd1",
+      "size": 7067
+    },
+    "scripts/stage5_evaluate.py": {
+      "sha256": "8f80d2a6aa3022f9785b4123a085d0a47398c75e5d382b8bead9dfbfed1d983a",
+      "size": 1858
+    },
+    "scripts/stage5_freeze_manifest.py": {
+      "sha256": "02077b85139423692372bba53b2f1643baceaf518fd943f5911276b5d5bf8edb",
+      "size": 17072
+    },
+    "scripts/stage5_leakage_tests.py": {
+      "sha256": "d1f2f44b675af742463f7d8648f685cbad7671d8e00901bf31dbb3e4c06e32eb",
+      "size": 726
+    },
+    "scripts/stage5_oracle_calibration.py": {
+      "sha256": "2a014da333622b314a2a3f7797b7dac3faa08c9292bc1a146a4fd361e78ddf8b",
+      "size": 10009
+    },
+    "scripts/stage5_prepare_snapshots.py": {
+      "sha256": "31e885fb29d2cbafcc0de2730967a09786aa1be588c69ab75db5eb43865758e6",
+      "size": 1194
+    },
+    "scripts/stage5_train.py": {
+      "sha256": "a6ead13400c76fe28e774b58fd29a42011fc8569e72f16a1af13951a298b048b",
+      "size": 2171
+    },
+    "stage5/__init__.py": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "stage5/constants.py": {
+      "sha256": "76be79c74e8dd8c15a198e0573e14607c576438e49ba29066cfe747fe4907ca9",
+      "size": 2088
+    },
+    "stage5/env_wrapper.py": {
+      "sha256": "2497fc4d869e6d1e0670460df52fdda562f8d7cd6a953e49bca663b89c5df100",
+      "size": 12718
+    },
+    "stage5/evaluate.py": {
+      "sha256": "c200ff6dec4fda483c9a49901d36b493595322523058e4c46127d8bb98a6c061",
+      "size": 14376
+    },
+    "stage5/leakage_tests.py": {
+      "sha256": "f9c33e3d1ae54c49b1e72d866fad7c82f40e104c2de86bb4b2fdaf9a9a99c136",
+      "size": 11794
+    },
+    "stage5/oracle.py": {
+      "sha256": "13ae1d952a26c07b8261f98e7d125495a8fd4c0c242d475a049425f2e6394605",
+      "size": 9659
+    },
+    "stage5/receiver.py": {
+      "sha256": "1579066715560ac2412b38b42a200257b55448a4d86cfeb9b65f04d56779013c",
+      "size": 8144
+    },
+    "stage5/train.py": {
+      "sha256": "fba49d93f8c41f77d10c3af73965f2683830bb526053cfe73513e7c7445bf791",
+      "size": 9258
+    }
+  },
+  "stage": "Stage 5 \u2014 Gate C learned receiver harvest/recovery/retention",
+  "statistical_procedure": {
+    "alpha": 0.05,
+    "amendment_id": "S5-A2/S5-A3",
+    "confidence_intervals": {
+      "bootstrap_percentile_95": true,
+      "n_bootstrap": 10000,
+      "proportion_intervals": "Wilson 95%",
+      "seed": 20261223
+    },
+    "effect_size": "mean/median paired difference; relative difference; standardized paired d_z = mean(diff)/sd(diff) with Hedges correction where defined",
+    "missing_or_failed_runs": "recorded with reasons; never silently excluded",
+    "n_independent_training_seeds": 8,
+    "ordered_primaries_fixed_sequence": [
+      {
+        "description": "A_H1 harvest reward >= practical margin in >=7/8 seeds (exact binomial)",
+        "id": "P1",
+        "name": "primary_harvest_A_H1"
+      },
+      {
+        "description": "A_H5 harvest reward > F_H5 temporal-shuffled control (paired sign-flip)",
+        "id": "P2",
+        "name": "retention_A_H5_gt_F_H5"
+      },
+      {
+        "description": "A_H1 harvest reward > B_H1 scalar control (paired sign-flip)",
+        "id": "P3",
+        "name": "utd_A_H1_gt_scalar_B_H1"
+      }
+    ],
+    "practical_threshold_per_seed": 2.5,
+    "primary_condition": "A_H1",
+    "primary_endpoint": "harvest reward",
+    "primary_test": "one-sided exact binomial test H0: p=0.5 vs p>0.5 on count of qualifying seeds; n=8; p(7/8)=0.03515625; p(8/8)=0.00390625",
+    "qualifying_seeds_required": 7,
+    "secondary_tests": "paired exact sign-flip permutation tests with Holm correction within secondary family",
+    "training_seeds": [
+      951001,
+      951002,
+      951003,
+      951004,
+      951005,
+      951006,
+      951007,
+      951008
+    ],
+    "unit_of_analysis": "independent training seed; seed outcome = mean across frozen C1..C8 distance-6 deterministic evaluation episodes"
+  },
+  "status": "FROZEN_BEFORE_LEARNED_RECEIVER_TRAINING",
+  "training_protocol": {
+    "architecture": "feedforward PPO with explicit observation history window; independent actor and critic; six discrete actions",
+    "checkpoint_every_seed": true,
+    "distance_cycle": [
+      6,
+      3,
+      6
+    ],
+    "episode_horizon_steps": 800,
+    "existing_infrastructure_reused": [
+      "PPODiscreteActor",
+      "PPOCritic",
+      "PPOAgent",
+      "RolloutBuffer"
+    ],
+    "no_eval_data_for_training": true,
+    "no_tuning_on_evaluation_episodes": true,
+    "observation_normalization": "per-feature running mean/std saved in checkpoint; normalize clips to [-10,10]",
+    "pilot_runs": "none used for confirmatory evaluation; any exploratory run excluded and documented",
+    "ppo_config": {
+      "advantage_estimator": "gae",
+      "clip_epsilon": 0.2,
+      "entropy_coeff": 0.01,
+      "epochs": 4,
+      "gamma": 0.99,
+      "grad_clip": 0.5,
+      "hidden_dim": 64,
+      "lam": 0.95,
+      "lr": 0.0003,
+      "mini_batch_size": 128,
+      "n_actions": 6,
+      "value_coeff": 0.5
+    },
+    "sender_schedule": "DwellThenLeave: 400-step HARVEST at target; axis-first move to registered park; REST thereafter",
+    "snapshot_global_step": 400,
+    "source": "UTD_STAGE_C_CALIBRATION/scripts/MARL_LEARNING/ppo_architecture.py",
+    "training_episodes_per_seed": 24,
+    "training_evaluation_separation": "training seeds 951001..951008; evaluation deterministic on frozen C1..C8 with separate eval RNG for F shuffle",
+    "training_objective": "receiver total production reward"
+  },
+  "version": "1.0"
+}

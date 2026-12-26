@@ -1,0 +1,446 @@
+{
+  "audit": "stage5_spatial_observability_temporal_inference_audit",
+  "deliverable": "target_readiness_observability.json",
+  "definitions": {
+    "target_readiness": "usable iff pre-step target A < 0.01 and pre-step target M > 0.1",
+    "geometric_coverage": "target located in one of the five cells represented by the observation blocks",
+    "state_observability": "the target cell's recorded raw local A and M fields are present and numerically equivalent to the true pre-step target state; separately from geometric presence",
+    "raw_A_M_rule": "use obs_input[target_block*6 + 0] (A) and obs_input[target_block*6 + 1] (M); predict usable iff A < 0.01 and M > 0.1",
+    "policy_visible_normalized_rule": "use policy-normalized clipped values z = clip((raw-mean)/std,-10,10) from the frozen checkpoint normalizer; invert approximately as z*std+mean then apply A < 0.01 and M > 0.1, exactly matching the prior audit's normalized rule",
+    "outside_window": "target block is absent from the 32-dim observation; no target-cell A or M field exists in current observation",
+    "missing_data": "outside-window obs_target_A/M are recorded as null/NaN in derived data; they are never replaced with zero"
+  },
+  "scope": {
+    "episodes_total": {
+      "value": 128,
+      "numerator": 128,
+      "denominator": 1,
+      "unit": "episodes",
+      "definition": "all A_H1 deterministic evaluation episodes",
+      "numerator_definition": "all A_H1 deterministic evaluation episodes",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "steps_total": {
+      "value": 102400,
+      "numerator": 102400,
+      "denominator": 1,
+      "unit": "decision steps",
+      "definition": "all decision steps evaluated",
+      "numerator_definition": "all decision steps evaluated",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "in_window_steps": {
+      "value": 895,
+      "numerator": 895,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "steps where target is geometrically in five-cell window",
+      "numerator_definition": "steps where target is geometrically in five-cell window",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "outside_window_steps": {
+      "value": 101505,
+      "numerator": 101505,
+      "denominator": 1,
+      "unit": "decision steps",
+      "definition": "steps where target is outside five-cell window",
+      "numerator_definition": "steps where target is outside five-cell window",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "in_window_usable_steps": {
+      "value": 208,
+      "numerator": 208,
+      "denominator": 1,
+      "unit": "usable in-window decision steps",
+      "definition": "usable target states with geometric coverage",
+      "numerator_definition": "usable target states with geometric coverage",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "outside_window_usable_steps": {
+      "value": 89892,
+      "numerator": 89892,
+      "denominator": 1,
+      "unit": "usable outside-window decision steps",
+      "definition": "usable target states without geometric coverage",
+      "numerator_definition": "usable target states without geometric coverage",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "in_window_unusable_steps": {
+      "value": 687,
+      "numerator": 687,
+      "denominator": 1,
+      "unit": "unusable in-window decision steps",
+      "definition": "unusable target states with geometric coverage",
+      "numerator_definition": "unusable target states with geometric coverage",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "outside_window_unusable_steps": {
+      "value": 11613,
+      "numerator": 11613,
+      "denominator": 1,
+      "unit": "unusable outside-window decision steps",
+      "definition": "unusable target states without geometric coverage",
+      "numerator_definition": "unusable target states without geometric coverage",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    }
+  },
+  "field_fidelity_when_in_window": {
+    "A_exact_float32_match": {
+      "value": 1.0,
+      "numerator": 895,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "steps where raw target-block A equals true pre-step target A cast to float32 exactly and raw M matches likewise",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "A_only_exact_match": {
+      "value": 1.0,
+      "numerator": 895,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "raw target-block A exact float32 match to pre-step target A",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "M_only_exact_match": {
+      "value": 1.0,
+      "numerator": 895,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "raw target-block M exact float32 match to pre-step target M",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "max_abs_A_error_float32": {
+      "value_mean": 0.0,
+      "value_median": 0.0,
+      "value_min": 0.0,
+      "value_max": 0.0,
+      "value_std_population": 0.0,
+      "numerator": "statistic of the listed per-unit values (not a pooled count)",
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "max absolute error of raw A vs true pre-step target A cast to float32; summary across in-window steps",
+      "numerator_definition": "mean/median/min/max/std of per-unit values",
+      "denominator_definition": "number of in-window decision steps units summarized"
+    },
+    "max_abs_M_error_float32": {
+      "value_mean": 0.0,
+      "value_median": 0.0,
+      "value_min": 0.0,
+      "value_max": 0.0,
+      "value_std_population": 0.0,
+      "numerator": "statistic of the listed per-unit values (not a pooled count)",
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "max absolute error of raw M vs true pre-step target M cast to float32; summary across in-window steps",
+      "numerator_definition": "mean/median/min/max/std of per-unit values",
+      "denominator_definition": "number of in-window decision steps units summarized"
+    },
+    "normalizer_clipped_A_count": {
+      "value": 0.004469273743016759,
+      "numerator": 4,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "in-window target-block A normalized value at clipping boundary |z|>=10-1e-6",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "normalizer_clipped_M_count": {
+      "value": 0.7798882681564245,
+      "numerator": 698,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "in-window target-block M normalized value at clipping boundary |z|>=10-1e-6",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    }
+  },
+  "in_window_discrimination_raw_fields": {
+    "true_positive": {
+      "value": 208,
+      "numerator": 208,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "usable target predicted usable",
+      "numerator_definition": "usable target predicted usable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "true_negative": {
+      "value": 687,
+      "numerator": 687,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "unusable target predicted unusable",
+      "numerator_definition": "unusable target predicted unusable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "false_positive": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "unusable target predicted usable",
+      "numerator_definition": "unusable target predicted usable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "false_negative": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "usable target predicted unusable",
+      "numerator_definition": "usable target predicted unusable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "precision_ppv": {
+      "value": 1.0,
+      "numerator": 208,
+      "denominator": 208,
+      "unit": "in-window decision steps",
+      "definition": "TP / (TP+FP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "sensitivity_recall_tpr": {
+      "value": 1.0,
+      "numerator": 208,
+      "denominator": 208,
+      "unit": "usable in-window decision steps",
+      "definition": "TP / (TP+FN)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "specificity_tnr": {
+      "value": 1.0,
+      "numerator": 687,
+      "denominator": 687,
+      "unit": "unusable in-window decision steps",
+      "definition": "TN / (TN+FP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "false_positive_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 687,
+      "unit": "unusable in-window decision steps",
+      "definition": "FP / (FP+TN)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "false_negative_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 208,
+      "unit": "usable in-window decision steps",
+      "definition": "FN / (FN+TP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "accuracy": {
+      "value": 1.0,
+      "numerator": 895,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "(TP+TN)/all in-window decisions",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "balanced_accuracy": {
+      "value": 1.0,
+      "numerator": "mean of sensitivity and specificity",
+      "denominator": 2,
+      "unit": "in-window decision steps",
+      "definition": "0.5*(TP/(TP+FN) + TN/(TN+FP))",
+      "numerator_definition": "sum of class-wise true-positive and true-negative fractions",
+      "denominator_definition": "two target classes (usable, unusable)"
+    }
+  },
+  "in_window_discrimination_policy_visible_normalized_fields": {
+    "true_positive": {
+      "value": 208,
+      "numerator": 208,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "usable target predicted usable",
+      "numerator_definition": "usable target predicted usable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "true_negative": {
+      "value": 687,
+      "numerator": 687,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "unusable target predicted unusable",
+      "numerator_definition": "unusable target predicted unusable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "false_positive": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "unusable target predicted usable",
+      "numerator_definition": "unusable target predicted usable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "false_negative": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "usable target predicted unusable",
+      "numerator_definition": "usable target predicted unusable",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "precision_ppv": {
+      "value": 1.0,
+      "numerator": 208,
+      "denominator": 208,
+      "unit": "in-window decision steps",
+      "definition": "TP / (TP+FP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "sensitivity_recall_tpr": {
+      "value": 1.0,
+      "numerator": 208,
+      "denominator": 208,
+      "unit": "usable in-window decision steps",
+      "definition": "TP / (TP+FN)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "specificity_tnr": {
+      "value": 1.0,
+      "numerator": 687,
+      "denominator": 687,
+      "unit": "unusable in-window decision steps",
+      "definition": "TN / (TN+FP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "false_positive_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 687,
+      "unit": "unusable in-window decision steps",
+      "definition": "FP / (FP+TN)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "false_negative_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 208,
+      "unit": "usable in-window decision steps",
+      "definition": "FN / (FN+TP)",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "accuracy": {
+      "value": 1.0,
+      "numerator": 895,
+      "denominator": 895,
+      "unit": "in-window decision steps",
+      "definition": "(TP+TN)/all in-window decisions",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "balanced_accuracy": {
+      "value": 1.0,
+      "numerator": "mean of sensitivity and specificity",
+      "denominator": 2,
+      "unit": "in-window decision steps",
+      "definition": "0.5*(TP/(TP+FN) + TN/(TN+FP))",
+      "numerator_definition": "sum of class-wise true-positive and true-negative fractions",
+      "denominator_definition": "two target classes (usable, unusable)"
+    }
+  },
+  "rule_agreement": {
+    "raw_vs_normalized_predictions_mismatches": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "in-window decisions where raw-field and normalized-field threshold rules disagree",
+      "numerator_definition": "in-window decisions where raw-field and normalized-field threshold rules disagree",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "raw_vs_true_readiness_mismatches": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "in-window decisions where raw-field threshold rule differs from true readiness",
+      "numerator_definition": "in-window decisions where raw-field threshold rule differs from true readiness",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "normalized_vs_true_readiness_mismatches": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "in-window decision steps",
+      "definition": "in-window decisions where normalized-field threshold rule differs from true readiness",
+      "numerator_definition": "in-window decisions where normalized-field threshold rule differs from true readiness",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    }
+  },
+  "local_state_observability_classification": {
+    "B_local_state_observability_when_geometrically_covered": "PASS on observed in-window subset: raw local A and M reproduce true pre-step target A/M exactly on 895/895 in-window steps and the A<0.01 & M>0.1 rule has TP=208 TN=687 FP=0 FN=0 (accuracy 1.0, balanced accuracy 1.0). The policy-visible normalized rule also has TP=208 TN=687 FP=0 FN=0 on this subset despite target-block clipping counts.",
+    "A_spatial_coverage": "INSUFFICIENT: 208/90100 usable decisions (0.2309%) have the target in the five-cell window; 89892/90100 (99.7691%) lie outside. 687/895 in-window steps are unusable; only 10/128 episodes ever enter the window.",
+    "separation_statement": "Geometric coverage and state observability are reported separately; perfect A/M fidelity conditional on being inside the window does not imply coverage, and absent target fields outside the window are not zero-filled."
+  },
+  "unobservable_outside_window": {
+    "target_state_field_availability": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 1,
+      "unit": "outside-window decision steps with target-cell A/M field in current observation",
+      "definition": "number of outside-window steps whose 32-dim current observation contains the target cell's A/M fields; zero by geometry",
+      "numerator_definition": "number of outside-window steps whose 32-dim current observation contains the target cell's A/M fields; zero by geometry",
+      "denominator_definition": "single count (denominator 1 for reporting)"
+    },
+    "usable_outside_window_without_target_field": {
+      "value": 0.9976914539400666,
+      "numerator": 89892,
+      "denominator": 90100,
+      "unit": "usable decision steps",
+      "definition": "fraction of usable decisions lacking current target-cell A/M fields",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "unusable_outside_window_without_target_field": {
+      "value": 0.9441463414634146,
+      "numerator": 11613,
+      "denominator": 12300,
+      "unit": "unusable decision steps",
+      "definition": "fraction of unusable decisions lacking current target-cell A/M fields",
+      "numerator_definition": "count satisfying the stated condition",
+      "denominator_definition": "count of eligible analysis units"
+    },
+    "note": "outside-window readiness cannot be read from the current 32-dim observation; temporal inference is evaluated separately in temporal_inference_analysis.json"
+  },
+  "source_validations": {
+    "episode_count": 128,
+    "step_count": 102400,
+    "policy_argmax_action_mismatches": 0,
+    "max_abs_target_block_obs_A_error_vs_pre_target_A": 0.0,
+    "max_abs_target_block_obs_M_error_vs_pre_target_M": 0.0,
+    "in_window_steps_with_exact_float32_A_and_M_match": 895,
+    "in_window_steps_total": 895,
+    "pre_usable_threshold_vs_recorded_shift_mismatches": 0,
+    "checkpoint_sha256": {
+      "seed951001": "8d4dc0ccc77effa4de1a127cde33643ed6408f24cc172f36c7fe012f9771b1cd",
+      "seed951002": "4841ed1e0383c9fa79f1d1f7009224b13a378b0433a1cc896de13dbb283a2d9a",
+      "seed951003": "43e6ba1799660bad1d0a8e708a69907bde02cf79fa1105e1e6ceaa115a605208",
+      "seed951004": "1f6cc0c8c649c27855b45a80e626dbf28b71af77240cbd0775702559022fd9af",
+      "seed951005": "be132ab8210d0551ed59aa8fa7e63bd3616938f5e7fbee745c6fdcc4eb325f51",
+      "seed951006": "40f8ad929e8605820b64ecd609a6cac38947c1df32bb2cd7ff6a93f0aa1238b2",
+      "seed951007": "2a65fdbbd81c440096945a9958f872b7f247525ec16bb95268f3b79b5e9cb4c2",
+      "seed951008": "6a8f52d13a4ba2a3a784c22929d34ff3d3a24b5c5c97d393baf8a4d9d7a5dbf9"
+    }
+  }
+}

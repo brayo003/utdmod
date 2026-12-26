@@ -1,0 +1,659 @@
+{
+  "artifact": "RECOVERY_INCENTIVE_ISOLATION_INTEGRITY_MANIFEST",
+  "configuration_and_preflight_checks": {
+    "baseline_config_matches_original": true,
+    "gate_c_remains_not_passed": true,
+    "intervention_differs_only_in_reward_recovery": true,
+    "matched_modified_objective_oracle_constructed": false,
+    "no_source_files_modified": true,
+    "original_gate_c_threshold_98_24_used": false,
+    "pre_registration_sha256": "d46470550f3b12e67b2479a06d699e73c9370840e3398435c2a2480e01fae48f",
+    "preflight_checks": {
+      "baseline_recovery_identity_max_abs_err": 0.0,
+      "intervention_recovery_exactly_zero_every_step": true,
+      "max_grid_state_abs_diff": 0.0,
+      "max_harvest_credit_abs_diff": 0.0,
+      "max_nonrecovery_record_abs_diff": 0.0,
+      "max_obs_abs_diff": 0.0,
+      "max_resource_abs_diff": 0.0,
+      "max_shaping_abs_diff": 0.0,
+      "observations_bit_identical": true,
+      "positions_identical_all_agents": true,
+      "reward_and_objective_difference_equals_removed_recovery": true
+    },
+    "preflight_sha256": "e8a860ad8860ada5c1c93e424c117b5607d1cf61419c86271abf9c5ccc3ef982",
+    "preflight_verdict": "PASS: reward_recovery=0.0 independently removes only the recovery reward component; state, observations, positions, resources, shaping, harvest credit, and other reward components are unchanged on identical actions."
+  },
+  "deliverables": {
+    "all_required_present": true,
+    "required_names": [
+      "RECOVERY_INCENTIVE_ISOLATION_REPORT.md",
+      "experiment_configurations.json",
+      "seed_and_run_registry.json",
+      "per_episode_metrics.jsonl",
+      "per_seed_summary.json",
+      "action_selection_analysis.json",
+      "reward_component_analysis.json",
+      "target_state_timing_analysis.json",
+      "integrity_manifest.json"
+    ],
+    "required_present": {
+      "RECOVERY_INCENTIVE_ISOLATION_REPORT.md": true,
+      "action_selection_analysis.json": true,
+      "experiment_configurations.json": true,
+      "integrity_manifest.json": true,
+      "per_episode_metrics.jsonl": true,
+      "per_seed_summary.json": true,
+      "reward_component_analysis.json": true,
+      "seed_and_run_registry.json": true,
+      "target_state_timing_analysis.json": true
+    }
+  },
+  "evaluation_reproduction_checks": {
+    "all_raw_metric_reproductions_passed": true,
+    "checks": {
+      "action_argmax_mismatches": 0,
+      "all_raw_metric_reproductions_passed": true,
+      "count_mismatches": [],
+      "max_abs_err_action_probs_recomputed_from_checkpoint": 5.960464477539063e-08,
+      "max_abs_err_degradation_reward_sum_vs_record": 1.2741072086264182e-11,
+      "max_abs_err_harvest_credited_sum_vs_record": 1.1506719062026605e-06,
+      "max_abs_err_harvest_original_sum_vs_record": 1.192093165514052e-06,
+      "max_abs_err_objective_identity_per_step": 2.9802322387695312e-08,
+      "max_abs_err_original_identity_per_step": 2.9802322387695312e-08,
+      "max_abs_err_recovery_identity_per_step": 1.4831413874816235e-08,
+      "max_abs_err_recovery_reward_sum_vs_record": 1.391693160712748e-07,
+      "max_abs_err_reward_objective_sum_vs_record": 1.5449530206268491e-06,
+      "max_abs_err_reward_original_sum_vs_record": 2.390491999904043e-07,
+      "max_abs_err_shaping_reward_sum_vs_record": 8.940696738513054e-09,
+      "max_abs_err_survival_reward_sum_vs_record": 1.7881380820483628e-07,
+      "n_episodes_checked": 48,
+      "n_recovery_baseline_nonzero_steps": 3933,
+      "n_recovery_intervention_nonzero_steps": 0,
+      "n_steps_checked": 38400,
+      "recomputed_action_argmax_mismatches": 0,
+      "recomputed_action_prob_minus_saved_max_abs": 5.960464477539063e-08
+    },
+    "per_episode_metrics_jsonl_lines": 48,
+    "raw_npz_files_count": 48
+  },
+  "experiment": "Stage 5 recovery-incentive isolation diagnostic pilot",
+  "gate_c_status": "NOT PASSED",
+  "generated_utc": "2026-12-24T19:15:06Z",
+  "git": {
+    "after": {
+      "branch": "defect-correction-baseline",
+      "head": "7042bcdf4c9e490ac86000a6863cc9737349d78e",
+      "new_output_dir_abs": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation",
+      "new_output_dir_exists": true,
+      "new_output_dir_rel_to_repo": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation",
+      "snapshot_utc": "2026-12-24T19:15:06Z",
+      "status_line_count": 33,
+      "status_porcelain_v1": [
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_AUDIT_CORRECTIONS_AND_GATE_C_CLOSURE.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_CORRECTED_AUDIT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_DIAGNOSTIC_RESULTS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_EXECUTION_REPORT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_FAILURE_DIAGNOSIS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_GATE_C_AMENDMENT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_MEGA_RUN_READINESS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT3_TRAJECTORY_FORENSIC_DIAGNOSIS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_EXECUTION_REPORT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_INTEGRITY_MANIFEST.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_STATISTICS.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PREIMPLEMENTATION_AUDIT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/manifests/stage5_execution_manifest.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_analyze.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_diag_raw_reconstruct.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_evaluate.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_freeze_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_integrity_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_leakage_tests.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_oracle_calibration.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_integrity_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_pilot1.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_prepare.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_render_reports.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_run.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_statistics.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_tests.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_prepare_snapshots.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_train.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5_diag/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5_pilot_v2/"
+      ]
+    },
+    "before": {
+      "branch": "defect-correction-baseline",
+      "head": "7042bcdf4c9e490ac86000a6863cc9737349d78e",
+      "new_output_dir_abs": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation",
+      "new_output_dir_exists": true,
+      "new_output_dir_rel_to_repo": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation",
+      "snapshot_utc": "2026-12-24T18:58:57Z",
+      "status_line_count": 33,
+      "status_porcelain_v1": [
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_AUDIT_CORRECTIONS_AND_GATE_C_CLOSURE.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_CORRECTED_AUDIT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_DIAGNOSTIC_RESULTS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_EXECUTION_REPORT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_FAILURE_DIAGNOSIS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_GATE_C_AMENDMENT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_MEGA_RUN_READINESS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT3_TRAJECTORY_FORENSIC_DIAGNOSIS.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_EXECUTION_REPORT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_INTEGRITY_MANIFEST.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PILOT_STATISTICS.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/STAGE5_PREIMPLEMENTATION_AUDIT.md",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/manifests/stage5_execution_manifest.json",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_analyze.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_diag_raw_reconstruct.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_evaluate.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_freeze_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_integrity_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_leakage_tests.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_oracle_calibration.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_integrity_manifest.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_pilot1.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_prepare.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_render_reports.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_run.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_statistics.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_pilot_v2_tests.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_prepare_snapshots.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/scripts/stage5_train.py",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5_diag/",
+        "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5_pilot_v2/"
+      ]
+    },
+    "branch_and_head_match": true,
+    "branch_match": true,
+    "head_match": true,
+    "no_tracked_changes_introduced": true,
+    "note": "All changes are new untracked output files inside the already-untracked results/ directory; branch, HEAD and existing Git status entries are unchanged.",
+    "repository": "/home/lenovo/Git/new_world",
+    "status_porcelain_v1_match": true,
+    "working_tree_status_unchanged": true
+  },
+  "manifest_self_excluded_note": "This manifest file is excluded from its own hash list; all other output files in the new results directory are hashed above.",
+  "no_git_commit_push_reset_branch_change": true,
+  "no_mega_run": true,
+  "no_minecraft": true,
+  "output_directory": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation",
+  "output_files_count": 96,
+  "output_files_sha256_excluding_this_manifest": {
+    "RECOVERY_INCENTIVE_ISOLATION_REPORT.md": {
+      "bytes": 48205,
+      "sha256": "2249d0a7b7e41c3e9bcb06e00bae00e31e644d193103f91be516b5e15290ee23"
+    },
+    "action_selection_analysis.json": {
+      "bytes": 58715,
+      "sha256": "5fe99619bd59910442f73d7ce479f1cc572371bff8ea9a2d75c6949bec5f4812"
+    },
+    "analysis_core.json": {
+      "bytes": 252262,
+      "sha256": "c96310fa4d2351f1fdf953159f1658531dcf21ce166b594a2093fb1f98a6730a"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C1v.npz": {
+      "bytes": 87422,
+      "sha256": "c4ec44177b99ca7d508b81222150d8ec1d733bac970aa14660520d1b1e283afc"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C2v.npz": {
+      "bytes": 85695,
+      "sha256": "b999ebd55174c4305f11269a93e1548736dcd96bcdb9f57fc28501de2d3fbc85"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C3v.npz": {
+      "bytes": 88730,
+      "sha256": "ec309872f5eab2b1e6ee3ed9a045fd97dc964cd613057f0b02aeb4b988a20fe7"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C4v.npz": {
+      "bytes": 93993,
+      "sha256": "b0b32e6cea36660844f9f9fdfe20f0ce0feb6759a0287886ba627336067c3669"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C5v.npz": {
+      "bytes": 86062,
+      "sha256": "de41afde3e9f4edb1a7d5be9a21d7f3d74180c0f100532f52065a3c32b884fd2"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C6v.npz": {
+      "bytes": 88930,
+      "sha256": "daf053b2e8a2a13e22c78e6dcf9294722a7ab4fedb766074fab40b982e364d1b"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C7v.npz": {
+      "bytes": 93932,
+      "sha256": "4d21e28d65d57e83cb51781224196349ce7b03c7d87fd82e0a19af3aa7a237cb"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953001/validation_d6_C8v.npz": {
+      "bytes": 86081,
+      "sha256": "de01697c2421b7a6473480d5845e603405b2eff52d7372193921eeb6cd1972d6"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C1v.npz": {
+      "bytes": 87677,
+      "sha256": "68dbd2ee6a5f7d9b501892dc18f78087e5c9e6a5896e69c981ba2287fbeff977"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C2v.npz": {
+      "bytes": 87753,
+      "sha256": "2829fb02012d224798f5dddcf8e93f6edbbb5c44acd2aff7c50e849904449346"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C3v.npz": {
+      "bytes": 87640,
+      "sha256": "8098aff5b06212d909e3c05e619989dc2f00e92885717918c0fc42a2fd4f7e85"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C4v.npz": {
+      "bytes": 87646,
+      "sha256": "192c42fb7a0ae5f20a15bbd4eadb6f0bbbdfea966e3b5f70b3c0508fccf5fb9a"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C5v.npz": {
+      "bytes": 87647,
+      "sha256": "fb899df93c71b9c3c17bd74492bfa8cb197345e020b370e9f5903fbfe777c190"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C6v.npz": {
+      "bytes": 87689,
+      "sha256": "cc18e394addca673d7fe00d12d7c1977101242304c2e4028821e96af1ac305d9"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C7v.npz": {
+      "bytes": 87683,
+      "sha256": "f76165f1b7df1eea58ba48c08469e9697ad0ee3d4f624519fc4364271f29ae84"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953002/validation_d6_C8v.npz": {
+      "bytes": 87651,
+      "sha256": "3d458a37daa0bebe6dd0e08ff6a628d9d74d265d37a94ea1e52a41035a4b1afc"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C1v.npz": {
+      "bytes": 93380,
+      "sha256": "231f6ba4e43865802d3e537201a987027d8bbbb657f9a91f8a543da030aec362"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C2v.npz": {
+      "bytes": 87255,
+      "sha256": "c6f32f8958caadefe456b2cfea519ccf44834817a937934b71bc31e402656d79"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C3v.npz": {
+      "bytes": 87747,
+      "sha256": "8c3f9b5005039b5a6ba6f3e0bdc0b745f64eb3e9b507a18fb802e66c761609f4"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C4v.npz": {
+      "bytes": 92624,
+      "sha256": "b6f69df7a6d676fb18320ffd03110ecb880df538819f8245959ac8b9402e1a2a"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C5v.npz": {
+      "bytes": 92497,
+      "sha256": "dbb26e1121fd9da7bb3f47fe325b9e12a53ab9bff2fa4514113e76abb25389ef"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C6v.npz": {
+      "bytes": 87747,
+      "sha256": "bb2d3229d6820775ac33a5909c15f5e102f26d8f9370fd5458a3be88aee628b0"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C7v.npz": {
+      "bytes": 87322,
+      "sha256": "b943aab05a8eb5ced04546f034189d44f30b18dc0c6db17ebc555246fc602dee"
+    },
+    "eval_raw/PRIVILEGED_BASELINE/seed953003/validation_d6_C8v.npz": {
+      "bytes": 86617,
+      "sha256": "7ea6c4ff10243f2644d373f78c7e687e629c0b6843209631884351a4dbfdaabf"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C1v.npz": {
+      "bytes": 87297,
+      "sha256": "b543aa0bc3ee66f7f27fd81cd2456a388adaa1c9dd33a84ac2312360d7fbd003"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C2v.npz": {
+      "bytes": 87784,
+      "sha256": "8a0aeb97542777fdcbf68f818fb4e5b5c4ed286c9916f22b7e185d94d1aaea11"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C3v.npz": {
+      "bytes": 85975,
+      "sha256": "ecd9688e561192b50ea313773d3dab62881bbe898943155bd021d11a0c646897"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C4v.npz": {
+      "bytes": 87298,
+      "sha256": "f3c96375035fd7ba9056a8c77d2e7ea7dc867b10b58273336fa4344d77fe4e54"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C5v.npz": {
+      "bytes": 87649,
+      "sha256": "e00d2435d5f3088aa2723f39f0e610693b92e4c0493c236d8ce1a96042b9ba7f"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C6v.npz": {
+      "bytes": 87664,
+      "sha256": "eae369d1bdd7e8aec52a6bdcc88b7d7479c349cb5ec0cdb05ca79f0433a3e54d"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C7v.npz": {
+      "bytes": 87814,
+      "sha256": "7c430ff4452e34c383e238c985798b3f9948140eceb98ae66f32b3681cdce218"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954001/validation_d6_C8v.npz": {
+      "bytes": 85361,
+      "sha256": "8e4b9a4e6372a4567f285db5eb7ffa1acb2837d80eaa7439e07b6ec2042c081d"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C1v.npz": {
+      "bytes": 87671,
+      "sha256": "9ebbad2edbc6d22ad3636813eb638d633fe397acbf28a578965b34fda905e12b"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C2v.npz": {
+      "bytes": 88000,
+      "sha256": "a6718d630d7af9dd37b9b3a06fc0596b6f92e902f9d3f9c9ccd5da3bcbb56e49"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C3v.npz": {
+      "bytes": 88589,
+      "sha256": "0948262dbe386fe82300572142b07406d28bdbcc160f8141bb59ff5013c4e693"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C4v.npz": {
+      "bytes": 85425,
+      "sha256": "db410d6e2b48203d01dee2605209490fc4437f60b84922e2e6ca1e7fc183b8a3"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C5v.npz": {
+      "bytes": 87964,
+      "sha256": "1b2602e9547c4315779eea47040428273d872e7d03a5e079060f712b1e21b373"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C6v.npz": {
+      "bytes": 74934,
+      "sha256": "c3c11024f810edd3209255aa9f97d43f8cab0e601a151bf891d18df4d176a862"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C7v.npz": {
+      "bytes": 86649,
+      "sha256": "8915be3dc208ff528d20f37aacbf2b7db89334ea5aabb39986ff4e2b3874bbd3"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954002/validation_d6_C8v.npz": {
+      "bytes": 88303,
+      "sha256": "44b453bf50f45db19674e896b39df7f3430da5f9abe847e195c6cc9b2cb0a2bb"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C1v.npz": {
+      "bytes": 87907,
+      "sha256": "b8ebe7bd1ca1ba7f56a1b8316227dd2831e033760b4f5107c9ecc32d91581ecd"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C2v.npz": {
+      "bytes": 86101,
+      "sha256": "7b92fb9ef7fd6644842b9e87b011215e6a7e5681d159d59fece9187c6dc3870b"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C3v.npz": {
+      "bytes": 87799,
+      "sha256": "4479df46e4a605fd558c547f3bb8e92db4429a7a4da461c2a7604141f6ee2ae8"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C4v.npz": {
+      "bytes": 87963,
+      "sha256": "0e0e79196ea5b4adef18ee044c1b2a4d9d7f8d9012d5f4ebb5f8659fc92094e6"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C5v.npz": {
+      "bytes": 87416,
+      "sha256": "67b4f77f28472f45b1bc907b8cc2627b2ac72a73bdeb41dd93b952d81b30f4a3"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C6v.npz": {
+      "bytes": 87775,
+      "sha256": "239736e062d61b9fe8bf983652ff6c84696a923f0029fc577d3eff0852c4b95a"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C7v.npz": {
+      "bytes": 88352,
+      "sha256": "6b02f837665ac769fe990109e489e480abcff708d9382defe6a52144f6fc135c"
+    },
+    "eval_raw/PRIVILEGED_NO_RECOVERY/seed954003/validation_d6_C8v.npz": {
+      "bytes": 87796,
+      "sha256": "d9ad737b823da6125a7490f3d7391a52568e3c88f773c06649e4bf89718b9809"
+    },
+    "eval_records/PRIVILEGED_BASELINE/seed953001_validation_d6.json": {
+      "bytes": 32878,
+      "sha256": "419f84a9872d4f8f30f1395fc7b60b105f7bed0a1b8e69cc609f8e42ce6580b8"
+    },
+    "eval_records/PRIVILEGED_BASELINE/seed953002_validation_d6.json": {
+      "bytes": 335763,
+      "sha256": "3aa5b809c09629d0caa09ff069c451ad94a0396ea70fbffb6a3384a4b2e25b97"
+    },
+    "eval_records/PRIVILEGED_BASELINE/seed953003_validation_d6.json": {
+      "bytes": 32658,
+      "sha256": "7f5aef14ebd0ddd3b14b665348b515415f808d669dba25207ad46d0b48a31a10"
+    },
+    "eval_records/PRIVILEGED_NO_RECOVERY/seed954001_validation_d6.json": {
+      "bytes": 224079,
+      "sha256": "4caaa8797aac7e0dc66991b1d8ab4664a7587963fa39e58afd613a5890f7aed0"
+    },
+    "eval_records/PRIVILEGED_NO_RECOVERY/seed954002_validation_d6.json": {
+      "bytes": 299578,
+      "sha256": "08e7726da45be879fca724ff1f234deba58759cb0a2616a70d5b5c708c6c725e"
+    },
+    "eval_records/PRIVILEGED_NO_RECOVERY/seed954003_validation_d6.json": {
+      "bytes": 260376,
+      "sha256": "19e2d56e7faf540e8462437e8451d48f385f345c59c9d3d13a2495a8d5eb48a7"
+    },
+    "eval_run.log": {
+      "bytes": 3475,
+      "sha256": "a3802002a97be7cdf7ec936851c2fa500f7708de8b46d5099416d69fd880e400"
+    },
+    "eval_summaries.json": {
+      "bytes": 2597,
+      "sha256": "7c8fdcf5f6cf902b5f91c3725d91e813e8b85e3bf561c2d313079ca10c865ccf"
+    },
+    "experiment_configurations.json": {
+      "bytes": 25787,
+      "sha256": "d2c31c8909c817e69a3fbb73227ff13c6d521b484700c421ea1c7346375f5023"
+    },
+    "per_episode_metrics.jsonl": {
+      "bytes": 264329,
+      "sha256": "f0f5fd39dc683d6b3d5e1c948e4dee1bae821bf691dfdf881e89721e9e85df93"
+    },
+    "per_seed_summary.json": {
+      "bytes": 305688,
+      "sha256": "0bcc4b3003c3b5f9f8e632db78655bf6845c4e2b73dec2fd184eeb3ffe9c8c81"
+    },
+    "pre_registration.json": {
+      "bytes": 15861,
+      "sha256": "d46470550f3b12e67b2479a06d699e73c9370840e3398435c2a2480e01fae48f"
+    },
+    "preflight/recovery_override_isolation_check.json": {
+      "bytes": 4394,
+      "sha256": "e8a860ad8860ada5c1c93e424c117b5607d1cf61419c86271abf9c5ccc3ef982"
+    },
+    "protected_after_snapshot.json": {
+      "bytes": 166990,
+      "sha256": "c2ceeac2e4419660e088ce17c6199cd32226b4507deb08e73b76c12a45ae280b"
+    },
+    "protected_before_snapshot.json": {
+      "bytes": 166984,
+      "sha256": "bbc29f3b7b9d82af7f639e7b5fcd65cd6ac4ec1fa4c9fa61e9719b3f52ac04c9"
+    },
+    "reward_component_analysis.json": {
+      "bytes": 48644,
+      "sha256": "50e62254222f40489acf658609e8756105dbf9f454d315d01ae2138d659abad1"
+    },
+    "runner/analyze.py": {
+      "bytes": 86668,
+      "sha256": "ea428501d46045167310fe94484e86e6ca5eccb3ee08eb336b4fdb0bddf54403"
+    },
+    "runner/evaluate_detailed.py": {
+      "bytes": 23664,
+      "sha256": "274ae48fbc55450e194d8873a0731e6d139e1e243cfb81bbccb6162295385dbc"
+    },
+    "runner/finalize_integrity.py": {
+      "bytes": 10390,
+      "sha256": "29ebbb2e19c137259afb76ad86de7e0ce5abb48eea6a6417c6706c85679abf94"
+    },
+    "runner/finalize_training_links.py": {
+      "bytes": 3440,
+      "sha256": "d19a0049fb419aa1376685c0e4ef24c98259583202a946836be3592263b20ca4"
+    },
+    "runner/preflight_isolation.py": {
+      "bytes": 10994,
+      "sha256": "5ab83cf14738ec655449fa98e121bcd7b405a5d5c47899cdc319daee77b41bed"
+    },
+    "runner/render_report.py": {
+      "bytes": 49053,
+      "sha256": "6e466b8733d4e9b6265076924760aeda9654d893f76467f6e1e9ed5cdb101844"
+    },
+    "runner/run_training.py": {
+      "bytes": 4591,
+      "sha256": "4a262dbdbf14eb415b30dc09a51b5b9d911ef86622ed99cb225414f167bc77ae"
+    },
+    "runs/PRIVILEGED_BASELINE/checkpoints/PRIVILEGED/seed953001.pt": {
+      "bytes": 172853,
+      "sha256": "4e0f7fa326df5ab080948ff542493b43959da95ac30d819879f22b503af0dedc"
+    },
+    "runs/PRIVILEGED_BASELINE/checkpoints/PRIVILEGED/seed953002.pt": {
+      "bytes": 172853,
+      "sha256": "a42cd5c23af78649045358e1115b8548639d3671f7418d93c71c9b68c5fa0fdc"
+    },
+    "runs/PRIVILEGED_BASELINE/checkpoints/PRIVILEGED/seed953003.pt": {
+      "bytes": 172853,
+      "sha256": "53432cf18169c5aa3817cc273cde74807d8d5f6da3c9d51d18272b5ea101c3d4"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953001.json": {
+      "bytes": 28672,
+      "sha256": "6e89068df494d5ed7f72165374130c6e58dad0b06878740ca1be1ddf4eb0ec8d"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953001_arm_link.json": {
+      "bytes": 2383,
+      "sha256": "2e46a2134ce91819096b7a7b6f30b11d3de3bff483b79b85b9327d9cfa83aeec"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953002.json": {
+      "bytes": 28614,
+      "sha256": "31a5745ec569699ddf9021b152f22c20066e847af6e1c84b501a988fb6b7e712"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953002_arm_link.json": {
+      "bytes": 2332,
+      "sha256": "45c96a302e8eb8b8caea515705bb006263ee84cbe76c86a0c4feb0e67acbc263"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953003.json": {
+      "bytes": 28609,
+      "sha256": "515584d0281ee243167889b673b4b84923eb05ee31e50490fb111a7fede8f63d"
+    },
+    "runs/PRIVILEGED_BASELINE/training_records/PRIVILEGED/seed953003_arm_link.json": {
+      "bytes": 2383,
+      "sha256": "b71f196323fc1414a3d140947f5f4ab95ef7b4ee574234f3ddbde4a3928797fe"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/checkpoints/PRIVILEGED/seed954001.pt": {
+      "bytes": 172853,
+      "sha256": "537012f32d5cc701adc84bcf3e646e564e5efe18f77775784ceb4bfb3195c2c4"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/checkpoints/PRIVILEGED/seed954002.pt": {
+      "bytes": 172853,
+      "sha256": "2cb10fb699061d8d298220dfcbe8870af206620d08369dea745ee19b11d284c1"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/checkpoints/PRIVILEGED/seed954003.pt": {
+      "bytes": 172853,
+      "sha256": "813ab2f9359409ae1fbc27f050b2e812317db395e92ade8ae2787c2ffb305883"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954001.json": {
+      "bytes": 28296,
+      "sha256": "6cc9c43c65e94fad2982cc3fbcdb2faa4ad6f472c0d8da3ffbe0f1da596d34ae"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954001_arm_link.json": {
+      "bytes": 2362,
+      "sha256": "72c45b2cd4735dc84944f869615042cb44151531138fde4c4d4696a22fdc5a8a"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954002.json": {
+      "bytes": 28348,
+      "sha256": "e7867e538b5e20279fe32839e647fdd38a79050727816bfdb26aba65debd678e"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954002_arm_link.json": {
+      "bytes": 2364,
+      "sha256": "00f64ddaabd164cec255b49b9004799d105d25b1654359bea4fb29102ee1662b"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954003.json": {
+      "bytes": 28415,
+      "sha256": "02ab80351300686efab28dfe9cbc31a0b069d0d08436597e814581f155de48fe"
+    },
+    "runs/PRIVILEGED_NO_RECOVERY/training_records/PRIVILEGED/seed954003_arm_link.json": {
+      "bytes": 2376,
+      "sha256": "649b40a987fe9d1e62a93a11803f434cb2c0cc9a84e5d4c8c2dfea0ebe8d5710"
+    },
+    "runs/training_runner_summary.json": {
+      "bytes": 15481,
+      "sha256": "3d05bd79dae7fd6386c8e45c4ddf1b83422cb17084d52b6cf935c6427de132c0"
+    },
+    "runs_training.log": {
+      "bytes": 2999,
+      "sha256": "2438d28d7a43b9747821b7a2a14c626e5b23af01eb9b0ba1297f3a2f9ff19016"
+    },
+    "seed_and_run_registry.json": {
+      "bytes": 45211,
+      "sha256": "dfc6d3a9a357569118693142a1fba2c7f4d9c9f4177337b410a2cdde39f047ff"
+    },
+    "target_state_timing_analysis.json": {
+      "bytes": 71836,
+      "sha256": "394b42f4d787257de4fd24dbfa9a070baa3bb7aa9e4496194c09a917453efcf5"
+    }
+  },
+  "protected_evidence": {
+    "added_files": [],
+    "after_snapshot": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation/protected_after_snapshot.json",
+    "after_snapshot_sha256": "c2ceeac2e4419660e088ce17c6199cd32226b4507deb08e73b76c12a45ae280b",
+    "all_protected_hashes_unchanged": true,
+    "before_snapshot": "/home/lenovo/Git/new_world/simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_pilot_v2/recovery_incentive_isolation/protected_before_snapshot.json",
+    "before_snapshot_sha256": "bbc29f3b7b9d82af7f639e7b5fcd65cd6ac4ec1fa4c9fa61e9719b3f52ac04c9",
+    "changed_files": [],
+    "missing_files": [],
+    "n_files_after": 555,
+    "n_files_before": 555,
+    "protected_sets_cover": "all files under results/stage5_pilot_v2 (excluding this new output dir), manifests/, stage5/, stage5_pilot_v2/, preflight/, scripts/, top-level STAGE5 reports/manifests, upstream ma_env.py, phase8_stage3_env.py, faithful_marl_env.py, ppo_architecture.py, accelerated backend files"
+  },
+  "seed_and_run_checks": {
+    "all_evaluation_runs_complete": true,
+    "all_expected_runs_complete": true,
+    "all_training_runs_complete": true,
+    "arms": {
+      "baseline_training_seeds": [
+        953001,
+        953002,
+        953003
+      ],
+      "evaluation_seeds": {
+        "added_to_training_seeds": false,
+        "env_reset_rng": "np.random.RandomState(0) per evaluation episode, matching original eval_v2 protocol",
+        "policy_load_seed": "checkpoint training_seed is passed only to reinitialize then overwrite with saved checkpoint weights; no stochastic action sampling"
+      },
+      "held_out_validation_construction": "C1v..C8v are central reflections (x,y)->(31-x,31-y) of C1..C8, preserving distances; new target/start/park coordinates never used in training/configuration selection",
+      "historical_privileged_pilot3_seeds_not_reused_for_training": [
+        952001,
+        952002,
+        952003
+      ],
+      "intervention_training_seeds": [
+        954001,
+        954002,
+        954003
+      ],
+      "reason": "Fresh independent training-seed replicates per arm; training/evaluation seeds and held-out validation configs (central reflection C1v..C8v) disjoint from training configs; no seed is shared across arms or with historical evidence."
+    },
+    "failures": [],
+    "n_evaluation_runs": 6,
+    "n_training_runs": 6,
+    "seed_disjointness": {
+      "arms_share_no_training_seeds": true,
+      "baseline_training_seeds": [
+        953001,
+        953002,
+        953003
+      ],
+      "evaluation_configs_held_out_reflections": [
+        "C1v",
+        "C2v",
+        "C3v",
+        "C4v",
+        "C5v",
+        "C6v",
+        "C7v",
+        "C8v"
+      ],
+      "evaluation_seed_role": "Deterministic evaluation uses np.random.RandomState(0) per episode and checkpoint loading seed=training_seed to initialize then overwrite; no stochastic action sampling and no evaluation seed equals any training seed.",
+      "historical_final_pilot3_privileged_training_seeds_not_reused": [
+        952001,
+        952002,
+        952003
+      ],
+      "intervention_training_seeds": [
+        954001,
+        954002,
+        954003
+      ],
+      "no_new_training_seed_in_historical_or_other_arm_set": true,
+      "training_configs": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "verified": true
+    }
+  }
+}

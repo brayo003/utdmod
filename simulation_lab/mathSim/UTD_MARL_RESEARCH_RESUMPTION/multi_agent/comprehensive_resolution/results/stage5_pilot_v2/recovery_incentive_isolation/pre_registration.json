@@ -1,0 +1,280 @@
+{
+  "analysis_and_uncertainty_plan": {
+    "decision_rules": {
+      "B_usable_interval_effect": "if A target HARVEST increases: supported exploitation signal only if target HARVESTs occur during usable-target intervals; if increase occurs exclusively during unusable intervals classify as incentive effect, not successful exploitation; report pre- and post-step usable definitions and both if divergent",
+      "C_rest_vs_harvest": "report seed-level at-target HARVEST share and REST share and mean p(HARVEST)/p(REST); label changed if A rule met in either HARVEST share or p(HARVEST) with direction consistent with action counts, otherwise no detected change",
+      "D_discovery_occupancy": "apply the same directional rule to discovery rate and usable-target occupancy; if A supported and D decreases, explicitly report trade-off",
+      "E_AM_dynamics": "descriptive seed-level comparisons of target A/M before/after target actions and final trajectories; no causal claim beyond observed dynamics",
+      "F_reward_only": "if objective/recovery changes as manipulated (recovery exactly 0 in intervention) while A target action selection is unsupported, classify as reward-component reduction without target action-selection change",
+      "directional_increase_supported": "intervention seed mean > baseline seed mean AND at least 2 of 3 intervention seeds exceed the maximum of the 3 baseline seed values (a priori small-pilot rule; label directional/not confirmatory)",
+      "gate_c": "Stage 5 Gate C remains NOT PASSED regardless; no comparison to 98.24 or original oracle threshold",
+      "increase_inconclusive": "intervention seed mean > baseline seed mean but fewer than 2 of 3 intervention seeds exceed the baseline maximum",
+      "increase_unsupported": "intervention seed mean <= baseline seed mean",
+      "no_fabricated_explanation": "if no meaningful change, state recovery-reward hypothesis not supported by this experiment; do not invent cause",
+      "overall_hypothesis_A_target_harvest": "apply rule to P2 target HARVEST actions per episode as primary; also report P1, P3, P4; supported only directionally if rule met, else unsupported/inconclusive",
+      "structural_limitation_rule": "always report that observation cannot distinguish usable/unusable target at identical position and feedforward policy cannot learn when to harvest from this experiment; positive result cannot establish timing learning"
+    },
+    "reported_statistics": [
+      "each seed value",
+      "arm mean",
+      "arm SD",
+      "arm min/max",
+      "difference in means",
+      "Hedges g or standardized mean difference where SD>0",
+      "Welch 95% CI with Welch-Satterthwaite df",
+      "two-sided exact permutation p over all C(6,3)=20 arm assignments (minimum attainable p=0.10)",
+      "pooled episode counts only as descriptive, never as independent replication"
+    ],
+    "unit_of_inference": "trained seed (n=3 independent training seeds per arm), not pooled episodes; episode values summarized to per-seed means/proportions first; arm effect = unweighted mean of 3 intervention seed summaries minus mean of 3 baseline seed summaries"
+  },
+  "architecture_and_preprocessing": {
+    "actor": "PPODiscreteActor: Linear(obs_dim=32,64) -> ReLU -> Linear(64,64) -> ReLU -> Linear(64,6) softmax logits; Xavier uniform weights, zero biases",
+    "critic": "PPOCritic: Linear(32,64) -> ReLU -> Linear(64,64) -> ReLU -> Linear(64,1); normalize=False",
+    "initialization_and_seeding": "random.seed(training_seed), np.random.seed(training_seed), torch.manual_seed(training_seed), policy seed=training_seed; deterministic eval argmax softmax action",
+    "optimizer": "separate torch.optim.Adam for actor and critic, lr=3e-4",
+    "oracle_or_objective_note": "Intervention changes the reward objective; no raw-reward comparison to original Stage 5 Gate C threshold 98.24, no oracle comparison without a matched modified-objective oracle, diagnostic only; Gate C remains NOT PASSED",
+    "policy_class": "stage5_pilot_v2.receiver_v2.PilotReceiverPolicy",
+    "ppo_config": {
+      "advantage_estimator": "gae",
+      "clip_epsilon": 0.2,
+      "entropy_coeff": 0.01,
+      "epochs": 4,
+      "gamma": 0.99,
+      "grad_clip": 0.5,
+      "hidden_dim": 64,
+      "lam": 0.95,
+      "lr": 0.0003,
+      "mini_batch_size": 128,
+      "n_actions": 6,
+      "value_coeff": 0.5
+    },
+    "preprocessing": "identity for PRIVILEGED (no normalizer, no mean/std subtraction, no scaling); obs_dim=32, H=1",
+    "training_runner": "stage5_pilot_v2.train_v2.train_run unchanged except intervention swaps in NoRecoveryPilotEpisode subclass with the same call signature; baseline calls train_run directly"
+  },
+  "arms": {
+    "PRIVILEGED_BASELINE": {
+      "H": 1,
+      "channel": "privileged",
+      "condition_key": "PRIVILEGED",
+      "env_recovery_override": "none (stock FaithfulMARLEnv default reward_recovery=0.3)",
+      "env_reward_recovery": 0.3,
+      "preprocessing": "identity",
+      "reward_mode": "target_harvest_shaped",
+      "role": "Condition A: exact reproduction of existing PRIVILEGED pilot configuration and original recovery reward",
+      "run_root_relative": "runs/PRIVILEGED_BASELINE",
+      "training_seeds": [
+        953001,
+        953002,
+        953003
+      ]
+    },
+    "PRIVILEGED_NO_RECOVERY": {
+      "H": 1,
+      "channel": "privileged",
+      "condition_key": "PRIVILEGED",
+      "env_recovery_override": "NoRecoveryPilotEpisode subclass sets self.env.reward_recovery = 0.0 immediately after PilotEpisode __init__/restore_env and before any step; no source file edits",
+      "env_reward_recovery": 0.0,
+      "preprocessing": "identity",
+      "reward_mode": "target_harvest_shaped",
+      "role": "Condition B: identical to Condition A except recovery reward coefficient is zero",
+      "run_root_relative": "runs/PRIVILEGED_NO_RECOVERY",
+      "training_seeds": [
+        954001,
+        954002,
+        954003
+      ]
+    }
+  },
+  "artifact": "RECOVERY_INCENTIVE_ISOLATION_PRE_REGISTRATION",
+  "budgets": {
+    "evaluation_configs": [
+      "C1v",
+      "C2v",
+      "C3v",
+      "C4v",
+      "C5v",
+      "C6v",
+      "C7v",
+      "C8v"
+    ],
+    "evaluation_distance": 6,
+    "evaluation_episodes_per_arm": 24,
+    "evaluation_episodes_per_checkpoint": 8,
+    "evaluation_episodes_total": 48,
+    "evaluation_is_deterministic": true,
+    "evaluation_steps_per_episode": 800,
+    "mega_run": false,
+    "minecraft": false,
+    "stochastic_evaluation_included": false,
+    "training_config_ids": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "training_distance_cycle_by_schedule": [
+      6,
+      3,
+      6
+    ],
+    "training_episodes_per_seed": 24,
+    "training_runs_total": 6,
+    "training_seeds_per_arm": 3,
+    "training_steps_per_episode": 800,
+    "training_total_env_steps_per_seed": 19200
+  },
+  "evaluation_protocol": {
+    "action_selection": "deterministic argmax via policy.act(obs_raw, deterministic=True)",
+    "checkpoint_load": "PilotReceiverPolicy.load_checkpoint(path, seed=training_seed)",
+    "configs": "C1v..C8v sorted, held-out validation",
+    "distance": 6,
+    "episode_constructor": "PilotEpisode(config, distance=6, condition='PRIVILEGED', snapshot, np.random.RandomState(0), reward_mode='target_harvest_shaped') or NoRecoveryPilotEpisode for intervention",
+    "raw_logging": "Every step records obs_raw, action, 6-way action probabilities, pre/post receiver and sender positions, pre/post target A/M/D/B/S, pre/post target usability, at-target flags, actions, all reward components (objective/original/harvest_credited/harvest_original/recovery/survival/degradation/shaping), target resource, distances, discovered flags, first event timings",
+    "reward_mode": "target_harvest_shaped",
+    "steps": 800
+  },
+  "exact_configuration_diff": {
+    "only_difference": "environment instance attribute reward_recovery: 0.3 (baseline) vs 0.0 (intervention), applied before the first environment step",
+    "unchanged": [
+      "observation channel (privileged) and 32-float content",
+      "H=1",
+      "identity preprocessing",
+      "reward_mode=target_harvest_shaped",
+      "reward_resource=1.0",
+      "reward_degradation=-0.5",
+      "reward_survival=0.01",
+      "harvest_yield=0.1",
+      "resource_regen_rate=0.02",
+      "impulse_magnitude=0.12",
+      "TARGET_SHAPING_COEFF=0.10",
+      "target-only harvest credit logic",
+      "all substrate equations/parameters",
+      "action mapping [HARVEST,REST,MOVE_N,MOVE_S,MOVE_E,MOVE_W]",
+      "PPO architecture/config",
+      "episode budget",
+      "training schedule generation",
+      "evaluation configs/protocol/timing"
+    ]
+  },
+  "hypothesis": "H_recovery_incentive: removing the recovery reward (reward_recovery: 0.3 -> 0.0), while keeping every other reward term, dynamics, observation, preprocessing, architecture, budget and evaluation rule fixed, will increase learned target HARVEST selection and/or target HARVEST action probability relative to the matched baseline; if HARVEST increases only while the target is unusable, it is an incentive effect, not successful exploitation.",
+  "preflight_evidence_relative": "preflight/recovery_override_isolation_check.json",
+  "prereg_revision_note": "Clarified P5 wording before any training/evaluation; no design change.",
+  "primary_endpoints": {
+    "P1_episodes_with_target_harvest": "count and proportion of the 8 evaluation episodes per training seed with >=1 action==HARVEST while receiver at target (pre_pos_r == target; HARVEST does not move receiver); report per-seed and arm aggregate",
+    "P2_target_harvest_actions": "number of HARVEST actions at target per seed (sum over episodes) and per episode; report both",
+    "P3_target_harvest_reward_credited": "total harvest_credited reward credited at target steps (wrapper credits harvest_original only when post_pos_r==target; same as episode harvest_credited total); report sums/mean per episode and per seed",
+    "P4_harvest_action_probability_at_target_states": "softmax p(HARVEST) computed from checkpoint logits on saved pre-decision obs_raw at every step with receiver at target; split by pre-decision target_usable (A<0.01 and M>0.1) true/false and also post-step target_usable true/false; report counts, mean, SD, per-seed; null if no observations",
+    "P5_harvest_during_usable_target_intervals": "number/proportion of episodes with >=1 target HARVEST whose pre-decision target state is usable (primary usable-interval definition = target usable at start of decision, reconstructed from prior post-step state/initial state); also report same for post-step usable and count of target HARVEST steps by pre-usability; pre- and post-step definitions kept distinct",
+    "notes": "Enumerate all at-target decisions by pre_pos_r==target (for HARVEST pre and post are identical). Do not infer one endpoint from another; report counts, zeros, nulls separately."
+  },
+  "protected_snapshot_before_relative_to_tmp": "/tmp/opencode/protected_before.json",
+  "registered_before_training_utc": "2026-12-24T19:00:32Z",
+  "research_question": "In the PRIVILEGED condition (unrestricted target-relative position observation), does the unrestricted recovery reward suppress target HARVEST action selection, and if removed does the learned deterministic policy increase target HARVEST (especially during usable-target intervals) rather than only reducing total reward?",
+  "secondary_endpoints": {
+    "at_target_action_distribution": {
+      "definition": "selected action on decisions with pre_pos_r==target",
+      "metrics": [
+        "counts and proportions of REST, HARVEST, MOVE_N/S/E/W",
+        "REST-vs-HARVEST shares",
+        "mean softmax probabilities of all 6 actions at those states"
+      ]
+    },
+    "distance": {
+      "metrics": [
+        "min target distance",
+        "final target distance",
+        "initial distance"
+      ]
+    },
+    "granularity": "per-episode JSONL plus per-seed summaries; also report arm-level seed mean/SD/range and effect sizes with uncertainty",
+    "reward_components": {
+      "metrics": [
+        "reward_objective",
+        "reward_original (pre-wrapper)",
+        "harvest_credited",
+        "harvest_original",
+        "harvest_at_target_reward",
+        "harvest_away_original_reward",
+        "recovery_reward",
+        "survival_reward",
+        "degradation_reward",
+        "shaping_reward"
+      ],
+      "separate_not_total": true
+    },
+    "target_AM_dynamics": {
+      "metrics": [
+        "initial/final target A,M,D,B,S and resource",
+        "pre-decision target A/M vs post-step target A/M at each at-target action",
+        "at-target action-grouped mean delta A/M",
+        "min/max target distance",
+        "final target distance",
+        "moves attempted/effective/toward/away/lateral"
+      ]
+    },
+    "target_discovery": {
+      "definition": "post_pos_r == target and post-step target_usable (A<0.01 and M>0.1)",
+      "metrics": [
+        "frequency = episodes/8",
+        "first_discovery_step (1-based)",
+        "discovered boolean",
+        "count target discovery episodes"
+      ]
+    },
+    "target_occupancy": {
+      "definition": "post_pos_r == target after each step",
+      "metrics": [
+        "frequency = steps/800",
+        "duration = count steps",
+        "first_target_occupancy_step (1-based)",
+        "episode boolean ever at target"
+      ]
+    },
+    "target_usability": {
+      "definition": "post-step target cell satisfies A<0.01 and M>0.1, independent of receiver position",
+      "metrics": [
+        "target usable steps/frequency",
+        "first_eligible_step",
+        "target A/M trajectory"
+      ]
+    },
+    "usable_target_occupancy": {
+      "definition": "post_pos_r == target and post-step target_usable",
+      "metrics": [
+        "steps/duration",
+        "frequency",
+        "episodes with any usable-target occupancy"
+      ]
+    }
+  },
+  "seed_roles_and_disjointness": {
+    "baseline_training_seeds": [
+      953001,
+      953002,
+      953003
+    ],
+    "evaluation_seeds": {
+      "added_to_training_seeds": false,
+      "env_reset_rng": "np.random.RandomState(0) per evaluation episode, matching original eval_v2 protocol",
+      "policy_load_seed": "checkpoint training_seed is passed only to reinitialize then overwrite with saved checkpoint weights; no stochastic action sampling"
+    },
+    "held_out_validation_construction": "C1v..C8v are central reflections (x,y)->(31-x,31-y) of C1..C8, preserving distances; new target/start/park coordinates never used in training/configuration selection",
+    "historical_privileged_pilot3_seeds_not_reused_for_training": [
+      952001,
+      952002,
+      952003
+    ],
+    "intervention_training_seeds": [
+      954001,
+      954002,
+      954003
+    ],
+    "reason": "Fresh independent training-seed replicates per arm; training/evaluation seeds and held-out validation configs (central reflection C1v..C8v) disjoint from training configs; no seed is shared across arms or with historical evidence."
+  },
+  "status_before_training": "PRE-REGISTERED; no training/evaluation of this experiment had been executed at registration time",
+  "structural_limitation_predeclared": "PRIVILEGED observation is only (target-x - receiver-x)/31, (target-y - receiver-y)/31, Manhattan_distance/62, receiver_x/31, receiver_y/31, 1.0, then zeros; H=1 and identity preprocessing. It contains no target activation A, memory M, depth D, baseline B, structural resistance S, resource, usability, elapsed time, history, or recurrence. Usable vs unusable target states at the same receiver position are observationally identical to the feedforward policy, so a positive result cannot establish that the policy learned when to harvest. No observation modifications are permitted in this experiment."
+}

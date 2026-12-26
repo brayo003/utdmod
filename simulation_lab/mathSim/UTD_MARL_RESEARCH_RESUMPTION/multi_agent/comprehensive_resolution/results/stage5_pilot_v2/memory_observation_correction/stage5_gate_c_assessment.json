@@ -1,0 +1,241 @@
+{
+  "artifact": "STAGE5_MEMORY_OBSERVATION_CORRECTION_GATE_C_ASSESSMENT",
+  "version": "1.0",
+  "experiment_id": "stage5_memory_observation_correction_v1",
+  "date": "2026-12-25",
+  "gate_c_definition": "Learned receiver reaches at least 50% of scripted-oracle return in at least 4 independent training seeds; no claim from one seed, harvest frequency, recovery reward, privileged information, scripted controllers, or training reward without held-out deterministic evaluation.",
+  "pre_registered_thresholds": {
+    "user_specified_primary_total_return_threshold": 98.24,
+    "user_specified_basis": "50% of harvest-capable oracle total 196.470075 (196.470075 * 0.50 = 98.235, user-stated 98.24)",
+    "seeds_required_user_primary": 4,
+    "historical_preserved_total_return_threshold": 78.11,
+    "historical_basis": "50% of historical Stage 4 OD-LGS oracle total 156.22 (preserved in stage5.constants; reported separately)",
+    "amended_harvest_margin_threshold": 2.5,
+    "amended_harvest_margin_seeds_required": 7,
+    "oracle_total_reference": 196.47007525674815,
+    "reconciliation": "Threshold 98.24 is the primary user-specified Gate C total-return condition, applied pre-registered and not redefined after results.  Historical 78.11 and the amended harvest margin (2.500 in >=7/8 seeds) are reported separately; no threshold is mixed with another."
+  },
+  "comparability_check": {
+    "objective": "original Stage 5 reward objective (not v2 target-only harvest or shaping) for both arms",
+    "control_arm_original_path": true,
+    "intervention_arm_only_memory_representation_differs": true,
+    "evaluation": "deterministic argmax, frozen original C1..C8 distance 6 for Gate C comparability plus held-out C1v..C8v distance 6 for held-out-config behaviour",
+    "eval_rng_original_base": 971000,
+    "eval_rng_heldout_base": 972000,
+    "disjoint_from_training_and_original_experiments": true,
+    "reward_oracle_comparable": true
+  },
+  "datasets": {
+    "original_C1_C8_d6": {
+      "CONTROL_ORIGINAL": {
+        "per_seed_episode_mean_total_reward": [
+          87.99537195549243,
+          86.82033663545842,
+          43.31466957910314,
+          86.58590190305092,
+          86.20848132280052,
+          51.326929811614285,
+          28.87411771508991,
+          87.24234088411635
+        ],
+        "per_seed_episode_mean_harvest_reward": [
+          79.99999999999973,
+          78.8249999999998,
+          35.32499999999991,
+          78.6124999999998,
+          78.09999999999984,
+          43.33750000000011,
+          18.58750000000002,
+          79.24999999999977
+        ],
+        "per_seed_episode_mean_harvest_reward_at_usable_target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_episode_total_reward_across_seeds": 69.79601872584075,
+        "median_episode_total_reward_across_seeds": 86.39719161292572,
+        "min_episode_total_reward_across_seeds": 28.87411771508991,
+        "max_episode_total_reward_across_seeds": 87.99537195549243,
+        "seeds_ge_user_threshold_98.24": 0,
+        "user_primary_total_return_gate_passed": false,
+        "seeds_ge_historical_threshold_78.11": 5,
+        "historical_total_return_reference_passed": true,
+        "seeds_ge_harvest_margin_2.500": 8,
+        "amended_harvest_margin_passed": true,
+        "fraction_seeds_with_any_discovery_episode": 0.125,
+        "episode_discovery_rate": 0.015625,
+        "mean_recovery_reward": 0.30413787220064575,
+        "exploitation_reward_mean": 0.0,
+        "harvest_frequency_mean": 0.76880859375
+      },
+      "INTERVENTION_CORRECTED_MEMORY": {
+        "per_seed_episode_mean_total_reward": [
+          87.99537195549243,
+          86.19005580790326,
+          78.87734476744433,
+          82.36191779684164,
+          46.7295825644273,
+          83.57399866517855,
+          42.32427519922507,
+          86.86395661605391
+        ],
+        "per_seed_episode_mean_harvest_reward": [
+          79.99999999999973,
+          78.19999999999985,
+          70.88749999999985,
+          74.39999999999996,
+          38.73750000000001,
+          75.61249999999997,
+          28.487500000000136,
+          78.87499999999979
+        ],
+        "per_seed_episode_mean_harvest_reward_at_usable_target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_episode_total_reward_across_seeds": 74.36456292157081,
+        "median_episode_total_reward_across_seeds": 82.9679582310101,
+        "min_episode_total_reward_across_seeds": 42.32427519922507,
+        "max_episode_total_reward_across_seeds": 87.99537195549243,
+        "seeds_ge_user_threshold_98.24": 0,
+        "user_primary_total_return_gate_passed": false,
+        "seeds_ge_historical_threshold_78.11": 6,
+        "historical_total_return_reference_passed": true,
+        "seeds_ge_harvest_margin_2.500": 8,
+        "amended_harvest_margin_passed": true,
+        "fraction_seeds_with_any_discovery_episode": 0.0,
+        "episode_discovery_rate": 0.0,
+        "mean_recovery_reward": 0.7319441758530031,
+        "exploitation_reward_mean": 0.0,
+        "harvest_frequency_mean": 0.8206250000000002
+      },
+      "gate_c_status": {
+        "user_primary_threshold_98.24_ge4_seeds": "NOT_PASSED",
+        "historical_threshold_78.11_ge4_seeds": "PASSED",
+        "amended_harvest_margin_2.500_ge7_seeds": "PASSED",
+        "note": "Gate C requires total reward >= 50% of harvest-capable oracle in >=4 independent seeds; harvest-frequency or recovery reward cannot substitute. If total reward is composed mainly of harvest away from the target (not learned target exploitation), that is the original Stage 5 objective and is reported as such, not as target readiness."
+      }
+    },
+    "heldout_C1v_C8v_d6": {
+      "CONTROL_ORIGINAL": {
+        "per_seed_episode_mean_total_reward": [
+          87.99537195549243,
+          87.6571080124879,
+          52.201125627711555,
+          85.27960976945542,
+          86.2749109781839,
+          65.3883010441873,
+          37.59007320545987,
+          87.54333498184263
+        ],
+        "per_seed_episode_mean_harvest_reward": [
+          79.99999999999973,
+          79.66249999999975,
+          44.21249999999988,
+          77.31249999999989,
+          78.22499999999984,
+          57.39999999999998,
+          26.512500000000106,
+          79.53749999999977
+        ],
+        "per_seed_episode_mean_harvest_reward_at_usable_target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_episode_total_reward_across_seeds": 73.74122944685263,
+        "median_episode_total_reward_across_seeds": 85.77726037381966,
+        "min_episode_total_reward_across_seeds": 37.59007320545987,
+        "max_episode_total_reward_across_seeds": 87.99537195549243,
+        "seeds_ge_user_threshold_98.24": 0,
+        "user_primary_total_return_gate_passed": false,
+        "seeds_ge_historical_threshold_78.11": 5,
+        "historical_total_return_reference_passed": true,
+        "seeds_ge_harvest_margin_2.500": 8,
+        "amended_harvest_margin_passed": true,
+        "fraction_seeds_with_any_discovery_episode": 0.125,
+        "episode_discovery_rate": 0.03125,
+        "mean_recovery_reward": 0.39703910983425955,
+        "exploitation_reward_mean": 0.0,
+        "harvest_frequency_mean": 0.8169726562499999
+      },
+      "INTERVENTION_CORRECTED_MEMORY": {
+        "per_seed_episode_mean_total_reward": [
+          87.99537195549243,
+          86.33874204708032,
+          70.41545503858569,
+          69.69340064991428,
+          57.727015952374565,
+          84.24746149737405,
+          42.17562066413458,
+          87.2800248861241
+        ],
+        "per_seed_episode_mean_harvest_reward": [
+          79.99999999999973,
+          78.34999999999982,
+          62.42499999999987,
+          61.72500000000014,
+          49.737499999999955,
+          76.28749999999995,
+          29.475000000000147,
+          79.26249999999978
+        ],
+        "per_seed_episode_mean_harvest_reward_at_usable_target": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_episode_total_reward_across_seeds": 73.23413658638499,
+        "median_episode_total_reward_across_seeds": 77.33145826797987,
+        "min_episode_total_reward_across_seeds": 42.17562066413458,
+        "max_episode_total_reward_across_seeds": 87.99537195549243,
+        "seeds_ge_user_threshold_98.24": 0,
+        "user_primary_total_return_gate_passed": false,
+        "seeds_ge_historical_threshold_78.11": 4,
+        "historical_total_return_reference_passed": true,
+        "seeds_ge_harvest_margin_2.500": 8,
+        "amended_harvest_margin_passed": true,
+        "fraction_seeds_with_any_discovery_episode": 0.0,
+        "episode_discovery_rate": 0.0,
+        "mean_recovery_reward": 0.5926070542643508,
+        "exploitation_reward_mean": 0.0,
+        "harvest_frequency_mean": 0.8082226562499999
+      },
+      "gate_c_status": {
+        "user_primary_threshold_98.24_ge4_seeds": "NOT_PASSED",
+        "historical_threshold_78.11_ge4_seeds": "PASSED",
+        "amended_harvest_margin_2.500_ge7_seeds": "PASSED",
+        "note": "Gate C requires total reward >= 50% of harvest-capable oracle in >=4 independent seeds; harvest-frequency or recovery reward cannot substitute. If total reward is composed mainly of harvest away from the target (not learned target exploitation), that is the original Stage 5 objective and is reported as such, not as target readiness."
+      }
+    }
+  },
+  "overall_gate_c_status": {
+    "user_primary_98.24_ge4_seeds_original_configs": "NOT_PASSED",
+    "user_primary_98.24_ge4_seeds_heldout_configs": "NOT_PASSED",
+    "historical_78.11_ge4_seeds_original_configs": "PASSED",
+    "amended_harvest_margin_2.500_ge7_seeds_original_configs": "PASSED",
+    "claim_rule": "A Gate C claim is made only for the pre-registered user primary total-return threshold >=98.24 in >=4/8 independent seeds on the held-out deterministic evaluation; the historical and amended thresholds are reported separately and never substituted."
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "artifact": "STAGE5_MEMORY_OBSERVATION_CORRECTION_TARGET_READINESS_OBSERVABILITY",
+  "version": "1.0",
+  "experiment_id": "stage5_memory_observation_correction_v1",
+  "date": "2026-12-25",
+  "phase": "Phase C - separate target-readiness observability assessment",
+  "readiness_predicate": "pre-step target cell activation A < 0.01 AND memory M > 0.1",
+  "observation_scope": "unchanged local 5-cell cross (self,N,S,W,E), 32-dim H=1; no target coordinates, readiness flags, hidden state or radius change",
+  "replay_dataset": {
+    "source": "original Stage 5 A_H1 deterministic evaluation raw trajectories (results/stage5_eval_raw/A_H1/seed951001..951008, d6 & d3, C1..C8)",
+    "episodes": 128,
+    "steps": 102400
+  },
+  "coverage_analysis": {
+    "pre_usable_steps": 90100,
+    "pre_usable_in_local_window_steps": 208,
+    "pre_usable_outside_local_window_steps": 89892,
+    "fraction_usable_pre_outside_local_window": 0.9976914539400666,
+    "fraction_usable_pre_in_local_window": 0.0023085460599334075,
+    "receiver_at_target_pre_steps": 1,
+    "pre_usable_at_target_steps": 0,
+    "within_local_window_pre_steps": 895,
+    "target_in_window_steps": 895,
+    "target_in_window_usable_steps": 208,
+    "target_in_window_unusable_steps": 687,
+    "coverage_limitation": "For the frozen original Stage 5 A_H1 deterministic evaluation trajectories, 99.77% of usable target decisions occur while the target is outside the 5-cell local observation window. The prior broader-corpus investigation reported 96.77% outside (934,519/965,760). No numerical memory correction can make an out-of-window target cell observable without changing coverage.",
+    "prior_broader_corpus_reference": {
+      "source": "memory_observation_fidelity_investigation",
+      "pre_usable_steps": 965760,
+      "outside_local_window": 934519,
+      "outside_fraction": 0.9676513833664678,
+      "in_window_rule_accuracy": 0.9998
+    }
+  },
+  "in_window_discriminability": {
+    "exact_ceiling_A_and_M": {
+      "TP": 208,
+      "FP": 0,
+      "TN": 687,
+      "FN": 0,
+      "total": 895,
+      "accuracy": 1.0,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0
+    },
+    "corrected_memory_plus_original_activation_A_rule": {
+      "TP": 208,
+      "FP": 0,
+      "TN": 687,
+      "FN": 0,
+      "total": 895,
+      "accuracy": 1.0,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0
+    },
+    "corrected_memory_M_only_rule": {
+      "TP": 208,
+      "FP": 687,
+      "TN": 0,
+      "FN": 0,
+      "total": 895,
+      "accuracy": 0.2324022346368715,
+      "sensitivity_recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.2324022346368715
+    },
+    "original_stage5_normalizer_A_and_M_rule": {
+      "TP": 208,
+      "FP": 0,
+      "TN": 687,
+      "FN": 0,
+      "total": 895,
+      "accuracy": 1.0,
+      "sensitivity_recall": 1.0,
+      "specificity": 1.0,
+      "precision": 1.0
+    },
+    "original_stage5_normalizer_M_only_rule": {
+      "TP": 208,
+      "FP": 687,
+      "TN": 0,
+      "FN": 0,
+      "total": 895,
+      "accuracy": 0.2324022346368715,
+      "sensitivity_recall": 1.0,
+      "specificity": 0.0,
+      "precision": 0.2324022346368715
+    },
+    "corrected_vs_original_M_rule_disagreements": 0,
+    "corrected_vs_original_M_rule_disagreements_usable": 0,
+    "target_in_window_usable_obs_M_zero_corrected": 0,
+    "target_in_window_usable_obs_M_zero_original": 0,
+    "normalizer_clipped_target_A_values": 4,
+    "normalizer_clipped_target_M_values": 698,
+    "interpretation": "When the target cell is inside the local 5-cell cross, corrected M plus the unchanged normalized A identifies readiness perfectly on this corpus (208/208 usable, 687/687 unusable; 895/895). M alone is insufficient because unusable target states can have M > 0.1 while A >= 0.01 (687 false positives). Corrected M removes M normalizer clipping (698 clipped target M values in original path) and yields zero usable in-window M zeros. This does not resolve out-of-window coverage."
+  },
+  "target_readiness_inference_without_hidden_state": {
+    "possible_when_target_in_local_window": true,
+    "possible_globally_from_local_observation": false,
+    "reason": "Outside the 5-cell cross no observation field contains the target cell A/M state; position/resource channels do not encode readiness generally."
+  },
+  "other_channels_prior_reference": {
+    "BLIND": "substrate fields zeroed by condition design; target A/M unavailable",
+    "SCALAR": "scalar P channel only; no UTD A/M readiness channel",
+    "SCRAMBLED": "memory values present but spatial block origin permuted; target identity not reliable",
+    "PRIVILEGED": "position-only observation; prior analysis found 218 mixed-label observation keys covering 104021/108800 steps (95.6%), so readiness cannot be inferred there either",
+    "note": "These controls were not altered or re-evaluated in the matched primary comparison."
+  },
+  "assessment_classification": "TARGET_READINESS_OBSERVABLE_ONLY_IN_WINDOW_COVERAGE_LIMITATION_REMAINS",
+  "limitations": [
+    "The primary matched experiment remains A_H1 with unchanged local coverage; this Phase C replay is on original A_H1 evaluation trajectories, not a new coverage policy.",
+    "In-window accuracy is measured on the limited number of in-window steps (895; 208 usable) available in these trajectories; it shows the channel is sufficient when present, not that the agent visits the target often (it does not in control)."
+  ]
+}

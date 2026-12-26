@@ -1,0 +1,17 @@
+{
+  "artifact": "UTD_SUBSTRATE_INTEGRITY_REPLAY_RUN_METADATA",
+  "task_count": 110,
+  "episode_count": 1392,
+  "expected_episode_count": 1392,
+  "workers": 4,
+  "elapsed_seconds": 3155.462704181671,
+  "output_file": "episode_audit_records.jsonl.gz",
+  "output_sha256": "12df2e960fbb88f336cabd85df9804334b677d8656ee8d791e32ee0cdcf6281a",
+  "snapshot_sha256": {
+    "results/stage5_snapshots_d3.npz": "8f9d663f787aca45e0163fb45076aabeab514dae53dfb4fb5e0cc84af8583755",
+    "results/stage5_snapshots_d6.npz": "8f9d663f787aca45e0163fb45076aabeab514dae53dfb4fb5e0cc84af8583755",
+    "results/stage5_pilot_v2/validation_snapshots_d6.npz": "915408a2ef111578bca8c4a28c7ce07f1f4d52a8d08330f80769dd50adc88b80"
+  },
+  "backend": "accelerated_substrate.integrate_step_serial (frozen reference parity verified bit-exact)",
+  "determinism": "Actions read from raw logs; sender schedule and movement/collision/harvest/resource-regeneration rule reimplemented exactly from stage5.env_wrapper/ma_env; grid initial state from frozen snapshots; observations not re-predicted for policy (actions are logged)."
+}

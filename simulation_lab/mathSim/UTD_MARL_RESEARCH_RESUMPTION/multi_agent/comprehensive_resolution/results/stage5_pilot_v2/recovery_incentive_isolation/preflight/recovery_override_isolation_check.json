@@ -1,0 +1,83 @@
+{
+  "artifact": "RECOVERY_OVERRIDE_ISOLATION_PREFLIGHT",
+  "at_target_harvest_on_usable_steps_in_script": 0,
+  "at_target_steps": 215,
+  "at_target_usable_steps": 136,
+  "baseline_recovery_total": 34.744170959433525,
+  "baseline_reward_objective_total": 37.54415678296257,
+  "baseline_reward_original_total": 36.944156782962565,
+  "checks": {
+    "baseline_recovery_identity_max_abs_err": 0.0,
+    "intervention_recovery_exactly_zero_every_step": true,
+    "max_grid_state_abs_diff": 0.0,
+    "max_harvest_credit_abs_diff": 0.0,
+    "max_nonrecovery_record_abs_diff": 0.0,
+    "max_obs_abs_diff": 0.0,
+    "max_resource_abs_diff": 0.0,
+    "max_shaping_abs_diff": 0.0,
+    "observations_bit_identical": true,
+    "positions_identical_all_agents": true,
+    "reward_and_objective_difference_equals_removed_recovery": true
+  },
+  "eligible_recovery_steps_baseline": 136,
+  "intervention_recovery_total": 0.0,
+  "intervention_reward_objective_total": 2.799985823528997,
+  "intervention_reward_original_total": 2.19998582352901,
+  "objective_difference_baseline_minus_intervention": 34.74417095943357,
+  "protocol": {
+    "action_script": "deterministic move-to-target then REST for 220 steps, same actions fed to both envs",
+    "baseline": "stock PilotEpisode (trusted env default reward_recovery=0.3)",
+    "episode": "validation C1v, distance 6, reward_mode=target_harvest_shaped, PRIVILEGED",
+    "intervention": "NoRecoveryPilotEpisode: exact PilotEpisode then env.reward_recovery=0.0 after restore, before any step"
+  },
+  "reward_recovery_initial_attributes": {
+    "baseline": 0.3,
+    "intervention": 0.0
+  },
+  "source_inspection": {
+    "all_reward_recovery_occurrences_in_inspected_files": [
+      {
+        "file": "multi_agent/ma_env.py",
+        "line": 280,
+        "text": "r_recovery = self.reward_recovery * st.memory if eligible else 0.0"
+      },
+      {
+        "file": "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+        "line": 15,
+        "text": "+ reward_survival  +  reward_recovery\u00b7M\u00b7[A<0.01 \u2227 M>0.1]"
+      },
+      {
+        "file": "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+        "line": 49,
+        "text": "reward_recovery=0.3, reward_survival=0.01,"
+      },
+      {
+        "file": "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+        "line": 59,
+        "text": "self.reward_recovery = reward_recovery"
+      },
+      {
+        "file": "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py",
+        "line": 149,
+        "text": "r_recovery = self.reward_recovery * st.memory if eligible else 0.0"
+      },
+      {
+        "file": "scripts/phase8_stage3_env.py",
+        "line": 181,
+        "text": "r_recovery = self.reward_recovery * st.memory if eligible else 0.0"
+      }
+    ],
+    "mechanism": "FaithfulMARLEnv.__init__ stores reward_recovery (default 0.3); MATwoAgentEnv.step/Stage3Env.step compute r_recovery = self.reward_recovery * st.memory if eligible on the receiver current cell, then total = survival + harvest + degradation + recovery. No other use of reward_recovery was found in the inspected production/wrapper files. make_ma_env does not expose a reward_recovery kwarg, so isolation sets the instance attribute on the freshly constructed per-episode env after restore_env and before step 1.",
+    "source_files_sha256": {
+      "UTD_STAGE_C_CALIBRATION/scripts/faithful_marl_env.py": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "multi_agent/comprehensive_resolution/stage5/env_wrapper.py": "2497fc4d869e6d1e0670460df52fdda562f8d7cd6a953e49bca663b89c5df100",
+      "multi_agent/comprehensive_resolution/stage5_pilot_v2/env_v2.py": "e0fc9f8ac61b2b82ebce18c9fccbe01f6fd0874b16f1b346eb9068e5200c2276",
+      "multi_agent/comprehensive_resolution/stage5_pilot_v2/train_v2.py": "e590f76c5718e40078371a89baa47ee03dc16080e32b2588b7dd227270dcfa9f",
+      "multi_agent/ma_env.py": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+      "scripts/phase8_stage3_env.py": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7"
+    }
+  },
+  "steps_checked": 220,
+  "timestamp_utc": "2026-12-24T18:58:57Z",
+  "verdict": "PASS: reward_recovery=0.0 independently removes only the recovery reward component; state, observations, positions, resources, shaping, harvest credit, and other reward components are unchanged on identical actions."
+}

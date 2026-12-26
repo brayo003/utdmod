@@ -1,0 +1,535 @@
+{
+  "artifact": "STAGE5_SPATIAL_OBSERVATION_INTERVENTION_PREFLIGHT_VALIDATION",
+  "version": "1.0",
+  "experiment_id": "stage5_spatial_observation_intervention_v1",
+  "date": "2026-12-26",
+  "status": "PASS",
+  "all_10_checks_passed": true,
+  "checks_required_in_order": [
+    "observation_dimensions_and_ordering",
+    "value_fidelity",
+    "no_privileged_target_information",
+    "no_future_leakage",
+    "spatial_mapping",
+    "action_mapping",
+    "identical_substrate_transitions_across_matched_arms",
+    "reward_identity_and_accounting",
+    "deterministic_inference_and_replay",
+    "checkpoint_eval_separation"
+  ],
+  "checks_passed_count": 10,
+  "checks_total": 10,
+  "checks": [
+    {
+      "check": "observation_dimensions_and_ordering",
+      "passed": true,
+      "details": {
+        "arm_a_obs_shape": [
+          32
+        ],
+        "arm_b_obs_shape": [
+          52
+        ],
+        "arm_a_obs_dim_property": 32,
+        "arm_b_obs_dim_property": 52,
+        "prefix_32_exact_match": true,
+        "suffix_20_exact_match_recomputed": true,
+        "all_finite": true,
+        "layout_names_52_and_ordering_ok": true,
+        "field_major_direction_minor_ordering_ok": true,
+        "new_feature_names": [
+          "d_A_N",
+          "d_A_S",
+          "d_A_W",
+          "d_A_E",
+          "d_M_N",
+          "d_M_S",
+          "d_M_W",
+          "d_M_E",
+          "d_D_N",
+          "d_D_S",
+          "d_D_W",
+          "d_D_E",
+          "d_B_N",
+          "d_B_S",
+          "d_B_W",
+          "d_B_E",
+          "d_S_N",
+          "d_S_S",
+          "d_S_W",
+          "d_S_E"
+        ]
+      }
+    },
+    {
+      "check": "value_fidelity",
+      "passed": true,
+      "details": {
+        "steps_checked": 30,
+        "max_abs_error_arm_a_obs_vs_direct_env_state": 0.0,
+        "max_abs_error_arm_b_prefix_vs_direct_env_state": 0.0,
+        "max_abs_error_arm_b_directional_block_vs_recomputed_direct": 0.0,
+        "exact_float32_matches_arm_a": "30/30",
+        "fields_compared": "A, M, D, B, S, normalised resource, normalised (x,y) across five cells"
+      }
+    },
+    {
+      "check": "no_privileged_target_information",
+      "passed": true,
+      "details": {
+        "feature_function_signature": [
+          "frame32"
+        ],
+        "takes_only_32dim_local_frame": true,
+        "invariant_to_resource_field_perturbation": true,
+        "invariant_to_position_perturbation": true,
+        "responds_to_substrate_field_perturbation": true,
+        "arm_b_feature_block_depends_only_on_local_frame": true,
+        "uses_target_coordinates": false,
+        "uses_target_readiness_labels": false,
+        "uses_global_state_or_global_field": false,
+        "uses_future_information": false,
+        "note": "Directional block reads only fields (A,M,D,B,S) at self and four adjacent cells of the current frame; target identity/state/resource/position are not inputs."
+      }
+    },
+    {
+      "check": "no_future_leakage",
+      "passed": true,
+      "details": {
+        "initial_observation_matches_pre_step_state": true,
+        "observe_is_non_mutating_repeatable": true,
+        "step_advances_time_by_one": true,
+        "post_step_observation_matches_post_step_state_for_next_decision": true,
+        "observation_changed_after_move": true,
+        "horizon_history_length": 1,
+        "note": "H=1 current frame; no future frame or post-action field enters the decision-time observation."
+      }
+    },
+    {
+      "check": "spatial_mapping",
+      "passed": true,
+      "details": {
+        "block_order": [
+          "self",
+          "N",
+          "S",
+          "W",
+          "E"
+        ],
+        "block_offsets_dx_dy": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "directional_direction_order": [
+          "N",
+          "S",
+          "W",
+          "E"
+        ],
+        "directional_offsets_dx_dy": [
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "all_five_blocks_match_direct_grid_cells": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "position_features_match_normalised_xy": true,
+        "fields_order": [
+          "A",
+          "M",
+          "D",
+          "B",
+          "S"
+        ]
+      }
+    },
+    {
+      "check": "action_mapping",
+      "passed": true,
+      "details": {
+        "action_constants": {
+          "HARVEST": 0,
+          "REST": 1,
+          "MOVE_N": 2,
+          "MOVE_S": 3,
+          "MOVE_E": 4,
+          "MOVE_W": 5
+        },
+        "constants_ok": true,
+        "sequential_action_position_checks": [
+          {
+            "action": 2,
+            "pre_pos": [
+              16,
+              22
+            ],
+            "post_pos_arm_a": [
+              16,
+              21
+            ],
+            "post_pos_arm_b": [
+              16,
+              21
+            ],
+            "expected_post_pos": [
+              16,
+              21
+            ],
+            "ok": true
+          },
+          {
+            "action": 3,
+            "pre_pos": [
+              16,
+              21
+            ],
+            "post_pos_arm_a": [
+              16,
+              22
+            ],
+            "post_pos_arm_b": [
+              16,
+              22
+            ],
+            "expected_post_pos": [
+              16,
+              22
+            ],
+            "ok": true
+          },
+          {
+            "action": 5,
+            "pre_pos": [
+              16,
+              22
+            ],
+            "post_pos_arm_a": [
+              15,
+              22
+            ],
+            "post_pos_arm_b": [
+              15,
+              22
+            ],
+            "expected_post_pos": [
+              15,
+              22
+            ],
+            "ok": true
+          },
+          {
+            "action": 4,
+            "pre_pos": [
+              15,
+              22
+            ],
+            "post_pos_arm_a": [
+              16,
+              22
+            ],
+            "post_pos_arm_b": [
+              16,
+              22
+            ],
+            "expected_post_pos": [
+              16,
+              22
+            ],
+            "ok": true
+          },
+          {
+            "action": 1,
+            "pre_pos": [
+              16,
+              22
+            ],
+            "post_pos_arm_a": [
+              16,
+              22
+            ],
+            "post_pos_arm_b": [
+              16,
+              22
+            ],
+            "expected_post_pos": [
+              16,
+              22
+            ],
+            "ok": true
+          },
+          {
+            "action": 0,
+            "pre_pos": [
+              16,
+              22
+            ],
+            "post_pos_arm_a": [
+              16,
+              22
+            ],
+            "post_pos_arm_b": [
+              16,
+              22
+            ],
+            "expected_post_pos": [
+              16,
+              22
+            ],
+            "ok": true
+          }
+        ],
+        "arm_a_b_identical_actions_identical_positions": true
+      }
+    },
+    {
+      "check": "identical_substrate_transitions_across_matched_arms",
+      "passed": true,
+      "details": {
+        "scenarios": [
+          {
+            "config_id": "C1",
+            "distance": 6,
+            "steps": 800
+          },
+          {
+            "config_id": "C2",
+            "distance": 6,
+            "steps": 800
+          }
+        ],
+        "paired_steps_compared": 1600,
+        "mismatch_steps": 0,
+        "max_abs_grid_state_difference": 0.0,
+        "max_abs_resource_difference": 0.0,
+        "max_abs_reward_difference": 0.0,
+        "max_abs_receiver_position_difference": 0.0,
+        "action_sequence": "identical random action sequence applied to both arms",
+        "paired_trace_file": "raw/preflight/paired_transition_traces.npz"
+      }
+    },
+    {
+      "check": "reward_identity_and_accounting",
+      "passed": true,
+      "details": {
+        "reward_coefficient_checks": {
+          "reward_resource": {
+            "arm_a": 1.0,
+            "arm_b": 1.0,
+            "expected": 1.0,
+            "ok": true
+          },
+          "reward_degradation": {
+            "arm_a": -0.5,
+            "arm_b": -0.5,
+            "expected": -0.5,
+            "ok": true
+          },
+          "reward_recovery": {
+            "arm_a": 0.3,
+            "arm_b": 0.3,
+            "expected": 0.3,
+            "ok": true
+          },
+          "reward_survival": {
+            "arm_a": 0.01,
+            "arm_b": 0.01,
+            "expected": 0.01,
+            "ok": true
+          },
+          "harvest_yield": {
+            "arm_a": 0.1,
+            "arm_b": 0.1,
+            "expected": 0.1,
+            "ok": true
+          }
+        },
+        "all_coefficients_unchanged": true,
+        "steps_checked": 120,
+        "max_abs_component_sum_residual": 0.0,
+        "max_abs_arm_a_vs_arm_b_reward_difference": 0.0,
+        "target_usable_rule": "A < 0.01 and M > 0.1 (pre-step target state)",
+        "target_usable_rule_mismatches": 0,
+        "no_reward_shaping_or_semantic_change": true
+      }
+    },
+    {
+      "check": "deterministic_inference_and_replay",
+      "passed": true,
+      "details": {
+        "ARM_A_ORIGINAL_FIVE_CELL": {
+          "obs_dim": 32,
+          "normalizer_dim": 32,
+          "checkpoint_path": "raw/preflight/checkpoints/ARM_A_ORIGINAL_FIVE_CELL.pt",
+          "checkpoint_sha256": "a138c242291a7a2b404740b5c9f39cd892148ab924c16ebcab0635e70672ce06",
+          "checkpoint_sha_unchanged_after_load": true,
+          "deterministic_replay_action_match": true,
+          "checkpoint_roundtrip_action_match": true,
+          "max_abs_policy_probability_difference_roundtrip": 0.0,
+          "actions_first_20": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "ok": true
+        },
+        "ARM_B_DIRECTIONAL_FIELD": {
+          "obs_dim": 52,
+          "normalizer_dim": 32,
+          "checkpoint_path": "raw/preflight/checkpoints/ARM_B_DIRECTIONAL_FIELD.pt",
+          "checkpoint_sha256": "24fe5608ac16aacb99b998d714f4c17f33375ec1a755a468242df0cb5feb13f5",
+          "checkpoint_sha_unchanged_after_load": true,
+          "deterministic_replay_action_match": true,
+          "checkpoint_roundtrip_action_match": true,
+          "max_abs_policy_probability_difference_roundtrip": 0.0,
+          "actions_first_20": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "ok": true
+        }
+      }
+    },
+    {
+      "check": "checkpoint_eval_separation",
+      "passed": true,
+      "details": {
+        "arms": {
+          "ARM_A_ORIGINAL_FIVE_CELL": {
+            "checkpoint_path": "raw/preflight/checkpoints/sep_ARM_A_ORIGINAL_FIVE_CELL.pt",
+            "checkpoint_sha256_before_eval": "9e95fb26a01a3420a8a7ec2bab4994230a6db2a61cf661100389d05f6ac05d01",
+            "checkpoint_sha256_after_eval": "9e95fb26a01a3420a8a7ec2bab4994230a6db2a61cf661100389d05f6ac05d01",
+            "checkpoint_unchanged_by_eval": true,
+            "normalizer_state_unchanged_by_eval": true,
+            "training_step_counters_unchanged_by_eval": true,
+            "deterministic_eval_replay_match": true,
+            "eval_actions_first_10": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "ok": true
+          },
+          "ARM_B_DIRECTIONAL_FIELD": {
+            "checkpoint_path": "raw/preflight/checkpoints/sep_ARM_B_DIRECTIONAL_FIELD.pt",
+            "checkpoint_sha256_before_eval": "ebbffde15ccbac5e0c99ce3cbe09536abf5baa6368ca61ae6f1e708814e2b425",
+            "checkpoint_sha256_after_eval": "ebbffde15ccbac5e0c99ce3cbe09536abf5baa6368ca61ae6f1e708814e2b425",
+            "checkpoint_unchanged_by_eval": true,
+            "normalizer_state_unchanged_by_eval": true,
+            "training_step_counters_unchanged_by_eval": true,
+            "deterministic_eval_replay_match": true,
+            "eval_actions_first_10": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "ok": true
+          }
+        },
+        "training_seeds": [
+          954001,
+          954002,
+          954003,
+          954004,
+          954005,
+          954006,
+          954007,
+          954008
+        ],
+        "eval_seed_base_original": 973000,
+        "eval_seed_base_heldout": 974000,
+        "eval_seeds_disjoint_from_training_seeds": true,
+        "heldout_validation_snapshots_available": true,
+        "note": "Evaluation uses deterministic argmax over read-only loaded checkpoints with disjoint evaluation RNG bases; no optimizer update or normalizer update is invoked."
+      }
+    }
+  ],
+  "arm_a": "ARM_A_ORIGINAL_FIVE_CELL",
+  "arm_b": "ARM_B_DIRECTIONAL_FIELD",
+  "wall_seconds": 24.129786014556885,
+  "training_permitted": true
+}

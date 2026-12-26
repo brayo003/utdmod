@@ -1,0 +1,206 @@
+{
+  "artifact": "STAGE5_MEMORY_OBSERVATION_CORRECTION_EXPERIMENT_REGISTRY",
+  "version": "1.0",
+  "experiment_id": "stage5_memory_observation_correction_v1",
+  "date": "2026-12-25",
+  "status": "COMPLETED_MATCHED_TRAINING_AND_DETERMINISTIC_EVALUATION",
+  "scope": "Isolated memory-observation representation correction experiment under original Stage 5 A_H1 condition; original code/evidence/substrate/rewards/PPO/actions/dynamics/coverage/target generation unchanged; corrected pathway isolated behind new experimental modules.",
+  "selected_representation": {
+    "id": "stable_signed_log1p_eps1e8_f64_to_f32",
+    "formula": "sign(x) * log1p(|x| / 1e-8) / (8 * ln(10)); computed in float64 from exact float64 substrate memory for the same 5 local cells (self,N,S,W,E), cast once to float32 at the observation interface; corrected M slots bypass the running normalizer; non-M fields keep the original raw frame and original RunningNormalizer.",
+    "selection": "pre-registered after Phase A comparison of stable log1p primary, range-matched eps=2^-153, sqrt-log1p, and references",
+    "representation_alternatives_considered": [
+      "stable_signed_log1p_eps1e8_f64_to_f32 (selected)",
+      "stable_signed_log1p_eps2^-153_f64_to_f32",
+      "signed_sqrt_log1p_eps1e8_f64_to_f32",
+      "stable_signed_log1p_eps1e8_f64_to_f64 (incompatible interface)",
+      "frozen_sign_log_f32_to_f32",
+      "raw_float32_identity"
+    ]
+  },
+  "conditions": {
+    "control_arm": "CONTROL_ORIGINAL",
+    "intervention_arm": "INTERVENTION_CORRECTED_MEMORY",
+    "stage5_condition": "A_H1",
+    "observation_dim": 32,
+    "history": 1,
+    "substrate": "UTD_RAW",
+    "sensor_coverage": "unchanged local 5-cell cross (self,N,S,W,E)",
+    "action_space": 6,
+    "horizon": 800,
+    "dwell": 400
+  },
+  "arms": {
+    "CONTROL_ORIGINAL": {
+      "episode_class": "stage5.env_wrapper.Stage5Episode (unmodified original)",
+      "policy_class": "stage5.receiver.ReceiverPolicy (unmodified original)",
+      "preprocessing": "original RunningNormalizer on all 32 features",
+      "representation": "original_running_normalizer"
+    },
+    "INTERVENTION_CORRECTED_MEMORY": {
+      "episode_class": "code.corrected_env.CorrectedMemoryEpisode",
+      "policy_class": "code.corrected_receiver.CorrectedMemoryReceiverPolicy",
+      "preprocessing": "original RunningNormalizer for non-M fields; corrected M slots bypass normalizer; all other logic unchanged",
+      "representation": "stable_signed_log1p_eps1e8_f64_to_f32"
+    }
+  },
+  "training": {
+    "train_episodes_per_seed": 24,
+    "train_distance_cycle": [
+      6,
+      3,
+      6
+    ],
+    "train_config_ids": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8"
+    ],
+    "schedule": "seed+17 RandomState shuffles C1..C8 per distance in [6,3,6]",
+    "independent_matched_seeds": [
+      953001,
+      953002,
+      953003,
+      953004,
+      953005,
+      953006,
+      953007,
+      953008
+    ],
+    "seeds_disjoint_from": [
+      951001,
+      951002,
+      951003,
+      951004,
+      951005,
+      951006,
+      951007,
+      951008,
+      952001,
+      970000,
+      971000,
+      972000
+    ],
+    "total_runs": 16,
+    "ppo_config": {
+      "hidden_dim": 64,
+      "n_actions": 6,
+      "lr": 0.0003,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "clip_epsilon": 0.2,
+      "entropy_coeff": 0.01,
+      "value_coeff": 0.5,
+      "grad_clip": 0.5,
+      "epochs": 4,
+      "mini_batch_size": 128,
+      "advantage_estimator": "gae"
+    },
+    "checkpoints_path": "checkpoints/{arm}/seed{seed}.pt",
+    "records_path": "raw/training_records/{arm}/seed{seed}.json",
+    "raw_traces_path": "raw/training_raw/{arm}/seed{seed}/"
+  },
+  "evaluation": {
+    "policy": "deterministic argmax",
+    "horizon": 800,
+    "distance": 6,
+    "datasets": {
+      "original_C1_C8_d6": {
+        "configs": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8"
+        ],
+        "eval_rng_base": 971000,
+        "purpose": "Gate C comparability with original Stage 5 protocol"
+      },
+      "heldout_C1v_C8v_d6": {
+        "configs": [
+          "C1v",
+          "C2v",
+          "C3v",
+          "C4v",
+          "C5v",
+          "C6v",
+          "C7v",
+          "C8v"
+        ],
+        "eval_rng_base": 972000,
+        "purpose": "held-out-config behaviour, never seen in training"
+      }
+    },
+    "episodes_per_arm_dataset_seed": 8,
+    "total_episodes": 256,
+    "records_path": "raw/eval_records/{arm}/{dataset}/seed{seed}.json",
+    "raw_traces_path": "raw/eval_raw/{arm}/{dataset}/seed{seed}/"
+  },
+  "phase_abc_validation": {
+    "source": "original Stage 5 A_H1 deterministic evaluation raw trajectories (seeds 951001..951008, C1..C8, distances 6 and 3), 128 episodes, 102400 steps, 5120 sampled full-grid frozen states",
+    "phase_a_status": "PASS_WITH_QUANTIFIED_RESIDUAL_TAIL",
+    "phase_b_status": "PASS",
+    "phase_c_status": "TARGET_READINESS_OBSERVABLE_ONLY_IN_WINDOW_COVERAGE_LIMITATION_REMAINS",
+    "validation_completed_before_training": true,
+    "deliverables": [
+      "representation_validation.json",
+      "observation_semantics_validation.json",
+      "target_readiness_observability.json"
+    ]
+  },
+  "gate_c_registration": {
+    "user_specified_primary_total_return_threshold": 98.24,
+    "user_specified_basis": "50% of harvest-capable oracle total 196.470075 (196.470075 * 0.50 = 98.235, user-stated 98.24)",
+    "seeds_required_user_primary": 4,
+    "historical_preserved_total_return_threshold": 78.11,
+    "historical_basis": "50% of historical Stage 4 OD-LGS oracle total 156.22 (preserved in stage5.constants; reported separately)",
+    "amended_harvest_margin_threshold": 2.5,
+    "amended_harvest_margin_seeds_required": 7,
+    "oracle_total_reference": 196.47007525674815,
+    "reconciliation": "Threshold 98.24 is the primary user-specified Gate C total-return condition, applied pre-registered and not redefined after results.  Historical 78.11 and the amended harvest margin (2.500 in >=7/8 seeds) are reported separately; no threshold is mixed with another."
+  },
+  "deliverables": [
+    "MEMORY_OBSERVATION_CORRECTION_REPORT.md",
+    "representation_validation.json",
+    "observation_semantics_validation.json",
+    "target_readiness_observability.json",
+    "experiment_registry.json",
+    "per_episode_metrics.jsonl",
+    "per_seed_comparison.json",
+    "learning_performance_comparison.json",
+    "stage5_gate_c_assessment.json",
+    "integrity_manifest.json"
+  ],
+  "raw_evidence_preserved": {
+    "training_records": "raw/training_records/",
+    "training_raw_npz": "raw/training_raw/",
+    "training_summary": "raw/training_summary.json",
+    "training_run_log": "raw/training_run.log",
+    "eval_records": "raw/eval_records/",
+    "eval_raw_npz": "raw/eval_raw/",
+    "eval_summary": "raw/eval_summary.json",
+    "phase_abc_raw": "raw/phase_abc_raw.json",
+    "phase_abc_run_log": "raw/phase_abc_run.log",
+    "semantics_tests": "raw/semantics_tests.json",
+    "protected_before_snapshot": "raw/protected_before_snapshot.json",
+    "checkpoints": "checkpoints/"
+  },
+  "protected_evidence_integrity": "see integrity_manifest.json; original files unchanged; no Git commits/pushes/branch changes",
+  "classifications_taxonomy_available": [
+    "CORRECTION_VALIDATED",
+    "CORRECTION_NUMERICALLY_VALID_BUT_NO_LEARNING_GAIN",
+    "CORRECTION_IMPROVES_LEARNING_BUT_GATE_C_NOT_PASSED",
+    "CORRECTION_PASSES_GATE_C",
+    "OBSERVABILITY_LIMITATION_REMAINS",
+    "NUMERICAL_CORRECTION_INSUFFICIENT",
+    "INSUFFICIENT_EVIDENCE"
+  ]
+}

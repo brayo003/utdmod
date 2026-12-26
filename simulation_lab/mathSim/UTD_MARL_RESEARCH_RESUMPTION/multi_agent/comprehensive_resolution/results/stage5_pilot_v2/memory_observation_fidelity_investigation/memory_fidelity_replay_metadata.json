@@ -1,0 +1,29 @@
+{
+  "artifact": "MEMORY_OBSERVATION_FIDELITY_REPLAY_METADATA",
+  "task_count": 110,
+  "episode_count": 1392,
+  "workers": 4,
+  "elapsed_seconds": 1119.1405200958252,
+  "episode_records_file": "memory_fidelity_episode_records.jsonl.gz",
+  "episode_records_sha256": "a602fdccccb52a62a68637f2217dcc484002073cc1f532f04fcda5699b5cb30f",
+  "task_aggregates_file": "memory_fidelity_task_aggregates.json.gz",
+  "task_aggregates_sha256": "08e4c3ce791a432f7a866f365eb1f53d4ac1d40e53a0768a0238fa86b4058795",
+  "backend": "accelerated_substrate.integrate_step_serial (frozen reference parity previously verified bit-exact)",
+  "timeline": "snapshot post-dwell t=0 + 800 post-action steps; full-grid loss evaluated on post-step memory; observed local features evaluated on logged pre-step observation inputs",
+  "log_transform_constants": {
+    "eps": 1e-08,
+    "divisor": 8.0,
+    "base": 10,
+    "expanded_formula": "sign(x)*log10(1+|x|/1e-8)/8"
+  },
+  "candidate_thresholds": {
+    "T_CANCEL_F64": 1.1102230246251566e-24,
+    "F32_MIN_SUBNORMAL": 1.401298464324817e-45,
+    "F32_ROUND_TO_ZERO": 7.006492321624085e-46,
+    "X_STABLE_F32_OUT_ZERO": 1.290643581915909e-52,
+    "COMPACT_LOG_FLOOR": 1e-130,
+    "COMPACT_LOG_DENOM": 130.0
+  },
+  "D_resolution_floor_transformed_units": 1e-12,
+  "spatial_sample_stride": 20
+}

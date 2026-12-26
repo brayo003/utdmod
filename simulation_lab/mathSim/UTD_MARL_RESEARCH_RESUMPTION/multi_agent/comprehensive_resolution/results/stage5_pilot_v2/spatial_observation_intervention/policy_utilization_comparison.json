@@ -1,0 +1,4654 @@
+{
+  "artifact": "STAGE5_SPATIAL_OBSERVATION_INTERVENTION_POLICY_UTILIZATION_COMPARISON",
+  "version": "1.0",
+  "experiment_id": "stage5_spatial_observation_intervention_v1",
+  "date": "2026-12-26",
+  "definitions": {
+    "pre_state_vs_post_outcome": "Decision-state utilization uses pre-step receiver position and pre-step target usability (A<0.01 and M>0.1); original Stage 5 outcome metrics use post-step state and are reported separately in evaluation_results.json.",
+    "usable_target_exposure": "Pre-step decisions with receiver at target and target usable; longest run is maximum consecutive decisions in that state.",
+    "correctly_timed_harvest_pre": "Action HARVEST (0) selected at a pre-step usable-target decision state.",
+    "harvest_outside_usable": "HARVEST selected away from target or while target is not usable (pre and post variants reported).",
+    "approach_action_at_usable_adjacent": "At pre-step adjacent usable target states (Manhattan distance 1), fraction of steps selecting the unique cardinal action that moves onto the target.",
+    "policy_sensitivity_arm_b": "Raw trace diagnostics re-evaluate the frozen Arm B policy with the 20 new directional contrast features zeroed or sign-negated at each state; action change rate and total variation distance quantify reliance on the new information. Arm A has no appended feature block so sensitivity is not applicable (reported 0).",
+    "stimulus_action_following": "Raw M neighbor argmax cue from the original prefix (both arms) and contrast-M argmax cue (Arm B), restricted to states where the cue points to a target-distance-reducing move; follow rate = fraction choosing that action."
+  },
+  "by_dataset": {
+    "original_C1_C8_d6": {
+      "ARM_A_ORIGINAL_FIVE_CELL": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 14.390625,
+            "std": 80.49541388641984,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 466.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 0.01845703125,
+            "std": 0.10060993113717744,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.5825
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 3.90625e-05,
+            "std": 0.00021921011700381306,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.03125,
+          "discovered_episodes": 2,
+          "false_discovery_episode_fraction": 0.046875,
+          "episode_any_target_occupancy_fraction": 0.078125,
+          "episode_any_usable_target_occupancy_fraction": 0.03125,
+          "first_discovery_step": {
+            "n": 2,
+            "mean": 342.0,
+            "std": 9.899494936611665,
+            "median": 342.0,
+            "min": 335.0,
+            "max": 349.0
+          },
+          "first_target_occupancy_step": {
+            "n": 5,
+            "mean": 241.4,
+            "std": 138.16765178579246,
+            "median": 262.0,
+            "min": 6.0,
+            "max": 349.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 342.0,
+            "std": 9.899494936611665,
+            "median": 342.0,
+            "min": 335.0,
+            "max": 349.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 5,
+            "mean": 242.4,
+            "std": 138.16765178579246,
+            "median": 263.0,
+            "min": 7.0,
+            "max": 350.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 343.0,
+            "std": 9.899494936611665,
+            "median": 343.0,
+            "min": 336.0,
+            "max": 350.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 472.109375,
+            "std": 265.9217641950712,
+            "median": 480.0,
+            "min": 3.0,
+            "max": 799.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.59013671875,
+            "std": 0.332402205243839,
+            "median": 0.6,
+            "min": 0.00375,
+            "max": 0.99875
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 9.0,
+            "std": 50.73460357586329,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 315.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 9.0,
+            "std": 50.73460357586329,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 315.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 0.9000000000000044,
+            "std": 5.073460357586355,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 31.500000000000178
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 46.310937500000094,
+            "std": 26.559923964723673,
+            "median": 43.25000000000034,
+            "min": 0.30000000000000004,
+            "max": 79.89999999999974
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 5,
+            "mean": 0.2512266647593162,
+            "std": 0.34577183761355423,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.6774193548387096
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 463.109375,
+            "std": 265.5992396472371,
+            "median": 432.5,
+            "min": 3.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 8.96875,
+            "std": 50.560028364845365,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 314.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 472.078125,
+            "std": 265.90416609303986,
+            "median": 480.0,
+            "min": 3.0,
+            "max": 799.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 463.109375,
+            "std": 265.5992396472371,
+            "median": 432.5,
+            "min": 3.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 9.0,
+            "std": 50.73460357586329,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 315.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 30215,
+              "1": 13427,
+              "2": 2928,
+              "3": 2255,
+              "4": 289,
+              "5": 2086
+            },
+            "rates": {
+              "0": 0.59013671875,
+              "1": 0.26224609375,
+              "2": 0.0571875,
+              "3": 0.04404296875,
+              "4": 0.00564453125,
+              "5": 0.0407421875
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 30215,
+                "1": 13427,
+                "2": 2928,
+                "3": 2255,
+                "4": 289,
+                "5": 2086
+              },
+              "rates": {
+                "0": 0.59013671875,
+                "1": 0.26224609375,
+                "2": 0.0571875,
+                "3": 0.04404296875,
+                "4": 0.00564453125,
+                "5": 0.0407421875
+              },
+              "harvest_rate": 0.59013671875,
+              "rest_rate": 0.26224609375,
+              "movement_rate": 0.1476171875
+            },
+            "pre_target_any": {
+              "n": 943,
+              "counts": {
+                "0": 576,
+                "1": 340,
+                "2": 26,
+                "3": 1,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6108165429480382,
+                "1": 0.3605514316012725,
+                "2": 0.027571580063626724,
+                "3": 0.0010604453870625664,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6108165429480382,
+              "rest_rate": 0.3605514316012725,
+              "movement_rate": 0.02863202545068929
+            },
+            "pre_target_usable": {
+              "n": 2,
+              "counts": {
+                "0": 2,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 1.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 1.0,
+              "rest_rate": 0.0,
+              "movement_rate": 0.0
+            },
+            "pre_target_unusable": {
+              "n": 941,
+              "counts": {
+                "0": 574,
+                "1": 340,
+                "2": 26,
+                "3": 1,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6099893730074389,
+                "1": 0.361317747077577,
+                "2": 0.02763018065887354,
+                "3": 0.0010626992561105207,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6099893730074389,
+              "rest_rate": 0.361317747077577,
+              "movement_rate": 0.028692879914984058
+            },
+            "pre_adjacent_usable": {
+              "n": 22,
+              "counts": {
+                "0": 18,
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 2,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.8181818181818182,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.09090909090909091,
+                "4": 0.09090909090909091,
+                "5": 0.0
+              },
+              "harvest_rate": 0.8181818181818182,
+              "rest_rate": 0.0,
+              "movement_rate": 0.18181818181818182
+            },
+            "pre_inwindow_usable": {
+              "n": 24,
+              "counts": {
+                "0": 20,
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 2,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.8333333333333334,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.08333333333333333,
+                "4": 0.08333333333333333,
+                "5": 0.0
+              },
+              "harvest_rate": 0.8333333333333334,
+              "rest_rate": 0.0,
+              "movement_rate": 0.16666666666666666
+            },
+            "pre_inwindow_unusable": {
+              "n": 1144,
+              "counts": {
+                "0": 693,
+                "1": 387,
+                "2": 31,
+                "3": 33,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6057692307692307,
+                "1": 0.3382867132867133,
+                "2": 0.027097902097902096,
+                "3": 0.028846153846153848,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6057692307692307,
+              "rest_rate": 0.3382867132867133,
+              "movement_rate": 0.055944055944055944
+            },
+            "pre_outside_window": {
+              "n": 50032,
+              "counts": {
+                "0": 29502,
+                "1": 13040,
+                "2": 2897,
+                "3": 2220,
+                "4": 287,
+                "5": 2086
+              },
+              "rates": {
+                "0": 0.5896626159258075,
+                "1": 0.26063319475535657,
+                "2": 0.05790294211704509,
+                "3": 0.04437160217460825,
+                "4": 0.005736328749600256,
+                "5": 0.04169331627758235
+              },
+              "harvest_rate": 0.5896626159258075,
+              "rest_rate": 0.26063319475535657,
+              "movement_rate": 0.14970418931883595
+            },
+            "pre_outside_window_usable": {
+              "n": 44491,
+              "counts": {
+                "0": 24848,
+                "1": 12436,
+                "2": 2847,
+                "3": 2198,
+                "4": 287,
+                "5": 1875
+              },
+              "rates": {
+                "0": 0.5584949765121036,
+                "1": 0.27951720572700095,
+                "2": 0.06399046998269313,
+                "3": 0.04940325009552494,
+                "4": 0.006450742846867906,
+                "5": 0.04214335483580949
+              },
+              "harvest_rate": 0.5584949765121036,
+              "rest_rate": 0.27951720572700095,
+              "movement_rate": 0.16198781776089546
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.16666666666666666,
+            "std": 0.23570226039551587,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.2,
+            "std": 0.447213595499958,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "usable_state_toward_fraction": {
+            "n": 64,
+            "mean": 0.054675569082767835,
+            "std": 0.12771731738753395,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3958041958041958
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 118.09375,
+            "std": 202.03855664950657,
+            "median": 15.5,
+            "min": 0.0,
+            "max": 613.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 84.625,
+            "std": 183.6358110802768,
+            "median": 13.5,
+            "min": 0.0,
+            "max": 569.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.04923828125,
+            "std": 0.11538810829151436,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.35375
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 9.26759765625,
+            "std": 5.257163486316504,
+            "median": 6.890000000000001,
+            "min": 1.90125,
+            "max": 24.7625
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 9.359375,
+            "std": 5.947834573280524,
+            "median": 7.0,
+            "min": 0.0,
+            "max": 25.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 5.15625,
+            "std": 1.8363071119842154,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 11.859375,
+            "std": 7.041525780501007,
+            "median": 9.0,
+            "min": 0.0,
+            "max": 25.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 5.265625,
+            "std": 1.9127159075140099,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 11.84375,
+            "std": 7.0287815331869465,
+            "median": 9.0,
+            "min": 0.0,
+            "max": 25.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "applicable": false,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 30215,
+              "1": 13427,
+              "2": 2928,
+              "3": 2255,
+              "4": 289,
+              "5": 2086
+            },
+            "rates": {
+              "0": 0.59013671875,
+              "1": 0.26224609375,
+              "2": 0.0571875,
+              "3": 0.04404296875,
+              "4": 0.00564453125,
+              "5": 0.0407421875
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 30215,
+              "1": 13427,
+              "2": 2928,
+              "3": 2255,
+              "4": 289,
+              "5": 2086
+            },
+            "rates": {
+              "0": 0.59013671875,
+              "1": 0.26224609375,
+              "2": 0.0571875,
+              "3": 0.04404296875,
+              "4": 0.00564453125,
+              "5": 0.0407421875
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 30215,
+              "1": 13427,
+              "2": 2928,
+              "3": 2255,
+              "4": 289,
+              "5": 2086
+            },
+            "rates": {
+              "0": 0.59013671875,
+              "1": 0.26224609375,
+              "2": 0.0571875,
+              "3": 0.04404296875,
+              "4": 0.00564453125,
+              "5": 0.0407421875
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 664.390625,
+            "std": 240.32680244659844,
+            "median": 799.0,
+            "min": 17.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 35.015625,
+            "std": 85.60957745476921,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 283.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.05546818812334029,
+            "std": 0.12806346116260844,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.4557165861513688
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 0,
+            "mean": null,
+            "std": 0.0,
+            "median": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "ARM_B_DIRECTIONAL_FIELD": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 5.859375e-05,
+            "std": 0.00026630253226448336,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 5.859375e-05,
+            "std": 0.00026630253226448336,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.046875,
+          "discovered_episodes": 3,
+          "false_discovery_episode_fraction": 0.0,
+          "episode_any_target_occupancy_fraction": 0.046875,
+          "episode_any_usable_target_occupancy_fraction": 0.046875,
+          "first_discovery_step": {
+            "n": 3,
+            "mean": 370.3333333333333,
+            "std": 319.37491030657577,
+            "median": 194.0,
+            "min": 178.0,
+            "max": 739.0
+          },
+          "first_target_occupancy_step": {
+            "n": 3,
+            "mean": 370.3333333333333,
+            "std": 319.37491030657577,
+            "median": 194.0,
+            "min": 178.0,
+            "max": 739.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 370.3333333333333,
+            "std": 319.37491030657577,
+            "median": 194.0,
+            "min": 178.0,
+            "max": 739.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 3,
+            "mean": 371.3333333333333,
+            "std": 319.37491030657577,
+            "median": 195.0,
+            "min": 179.0,
+            "max": 740.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 371.3333333333333,
+            "std": 319.37491030657577,
+            "median": 195.0,
+            "min": 179.0,
+            "max": 740.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 514.8125,
+            "std": 287.49508622439896,
+            "median": 584.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.643515625,
+            "std": 0.35936885778049876,
+            "median": 0.73,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 51.48125000000002,
+            "std": 28.749508622439805,
+            "median": 58.40000000000056,
+            "min": 0.0,
+            "max": 79.99999999999973
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 0,
+            "mean": null,
+            "std": 0.0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 514.8125,
+            "std": 287.49508622439896,
+            "median": 584.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 514.8125,
+            "std": 287.49508622439896,
+            "median": 584.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 514.8125,
+            "std": 287.49508622439896,
+            "median": 584.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 32948,
+              "1": 1625,
+              "2": 3143,
+              "3": 4488,
+              "4": 3168,
+              "5": 5828
+            },
+            "rates": {
+              "0": 0.643515625,
+              "1": 0.03173828125,
+              "2": 0.06138671875,
+              "3": 0.08765625,
+              "4": 0.061875,
+              "5": 0.113828125
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 32948,
+                "1": 1625,
+                "2": 3143,
+                "3": 4488,
+                "4": 3168,
+                "5": 5828
+              },
+              "rates": {
+                "0": 0.643515625,
+                "1": 0.03173828125,
+                "2": 0.06138671875,
+                "3": 0.08765625,
+                "4": 0.061875,
+                "5": 0.113828125
+              },
+              "harvest_rate": 0.643515625,
+              "rest_rate": 0.03173828125,
+              "movement_rate": 0.32474609375
+            },
+            "pre_target_any": {
+              "n": 3,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 2
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.3333333333333333,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.6666666666666666
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_target_usable": {
+              "n": 3,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 2
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.3333333333333333,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.6666666666666666
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_target_unusable": {
+              "n": 0,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": null,
+                "1": null,
+                "2": null,
+                "3": null,
+                "4": null,
+                "5": null
+              },
+              "harvest_rate": null,
+              "rest_rate": null,
+              "movement_rate": null
+            },
+            "pre_adjacent_usable": {
+              "n": 21,
+              "counts": {
+                "0": 13,
+                "1": 0,
+                "2": 4,
+                "3": 0,
+                "4": 0,
+                "5": 4
+              },
+              "rates": {
+                "0": 0.6190476190476191,
+                "1": 0.0,
+                "2": 0.19047619047619047,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.19047619047619047
+              },
+              "harvest_rate": 0.6190476190476191,
+              "rest_rate": 0.0,
+              "movement_rate": 0.38095238095238093
+            },
+            "pre_inwindow_usable": {
+              "n": 24,
+              "counts": {
+                "0": 13,
+                "1": 0,
+                "2": 5,
+                "3": 0,
+                "4": 0,
+                "5": 6
+              },
+              "rates": {
+                "0": 0.5416666666666666,
+                "1": 0.0,
+                "2": 0.20833333333333334,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.25
+              },
+              "harvest_rate": 0.5416666666666666,
+              "rest_rate": 0.0,
+              "movement_rate": 0.4583333333333333
+            },
+            "pre_inwindow_unusable": {
+              "n": 5,
+              "counts": {
+                "0": 4,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 1
+              },
+              "rates": {
+                "0": 0.8,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.2
+              },
+              "harvest_rate": 0.8,
+              "rest_rate": 0.0,
+              "movement_rate": 0.2
+            },
+            "pre_outside_window": {
+              "n": 51171,
+              "counts": {
+                "0": 32931,
+                "1": 1625,
+                "2": 3138,
+                "3": 4488,
+                "4": 3168,
+                "5": 5821
+              },
+              "rates": {
+                "0": 0.6435481034179515,
+                "1": 0.031756268198784465,
+                "2": 0.061323796681714254,
+                "3": 0.0877059271853198,
+                "4": 0.06191006624846104,
+                "5": 0.11375583826776885
+              },
+              "harvest_rate": 0.6435481034179515,
+              "rest_rate": 0.031756268198784465,
+              "movement_rate": 0.32469562838326393
+            },
+            "pre_outside_window_usable": {
+              "n": 45054,
+              "counts": {
+                "0": 27964,
+                "1": 1522,
+                "2": 3004,
+                "3": 4437,
+                "4": 2906,
+                "5": 5221
+              },
+              "rates": {
+                "0": 0.620677409331025,
+                "1": 0.03378168420118081,
+                "2": 0.06667554490167354,
+                "3": 0.09848182181382341,
+                "4": 0.0645003773249878,
+                "5": 0.11588316242730945
+              },
+              "harvest_rate": 0.620677409331025,
+              "rest_rate": 0.03378168420118081,
+              "movement_rate": 0.34554090646779423
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.25,
+            "std": 0.27386127875258304,
+            "median": 0.25,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.5833333333333334,
+            "std": 0.3763863263545405,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "usable_state_toward_fraction": {
+            "n": 64,
+            "mean": 0.030319550869596215,
+            "std": 0.09065565724847353,
+            "median": 0.0006993006993006993,
+            "min": 0.0,
+            "max": 0.4993006993006993
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 259.796875,
+            "std": 278.808244946947,
+            "median": 156.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 62.046875,
+            "std": 137.14497365781648,
+            "median": 20.0,
+            "min": 0.0,
+            "max": 749.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.03078125,
+            "std": 0.08708561172685916,
+            "median": 0.00125,
+            "min": 0.0,
+            "max": 0.47
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 15.39580078125,
+            "std": 7.791102170687193,
+            "median": 16.616875,
+            "min": 2.51375,
+            "max": 29.685
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 16.5625,
+            "std": 8.917389823812867,
+            "median": 18.0,
+            "min": 2.0,
+            "max": 37.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 4.953125,
+            "std": 1.9142712774864288,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 18.796875,
+            "std": 10.626680539364788,
+            "median": 21.0,
+            "min": 2.0,
+            "max": 39.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 5.171875,
+            "std": 2.0744453265146356,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 18.796875,
+            "std": 10.626680539364788,
+            "median": 21.0,
+            "min": 2.0,
+            "max": 39.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.32517578125,
+            "std": 0.2915753145363973,
+            "median": 0.265,
+            "min": 0.0,
+            "max": 0.99
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.45693359375,
+            "std": 0.33451894281128297,
+            "median": 0.499375,
+            "min": 0.0,
+            "max": 0.99
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.2009110043873079,
+            "std": 0.11688118539198519,
+            "median": 0.21585515141487122,
+            "min": 0.014473650604486465,
+            "max": 0.4653317928314209
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.4772486654110253,
+            "std": 0.14773397302828795,
+            "median": 0.4866039305925369,
+            "min": 0.12546314299106598,
+            "max": 0.8015520572662354
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.3291698978864588,
+            "std": 0.17728403929518677,
+            "median": 0.37168723344802856,
+            "min": 0.026509156450629234,
+            "max": 0.7124490141868591
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.6704799961298704,
+            "std": 0.1843807746697204,
+            "median": 0.6905288398265839,
+            "min": 0.13628564774990082,
+            "max": 0.9392266273498535
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 6,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 6,
+            "mean": 0.11648617250223954,
+            "std": 0.04215924702031513,
+            "median": 0.12634466588497162,
+            "min": 0.035460975021123886,
+            "max": 0.15807226300239563
+          },
+          "applicable": true,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 32948,
+              "1": 1625,
+              "2": 3143,
+              "3": 4488,
+              "4": 3168,
+              "5": 5828
+            },
+            "rates": {
+              "0": 0.643515625,
+              "1": 0.03173828125,
+              "2": 0.06138671875,
+              "3": 0.08765625,
+              "4": 0.061875,
+              "5": 0.113828125
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 34277,
+              "1": 324,
+              "2": 2355,
+              "3": 959,
+              "4": 3094,
+              "5": 10191
+            },
+            "rates": {
+              "0": 0.66947265625,
+              "1": 0.006328125,
+              "2": 0.04599609375,
+              "3": 0.01873046875,
+              "4": 0.0604296875,
+              "5": 0.19904296875
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 28589,
+              "1": 256,
+              "2": 5332,
+              "3": 1241,
+              "4": 6215,
+              "5": 9567
+            },
+            "rates": {
+              "0": 0.55837890625,
+              "1": 0.005,
+              "2": 0.104140625,
+              "3": 0.02423828125,
+              "4": 0.12138671875,
+              "5": 0.18685546875
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 690.171875,
+            "std": 184.19594076215137,
+            "median": 798.0,
+            "min": 151.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 18.34375,
+            "std": 68.50633587892112,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 376.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.023723825369535757,
+            "std": 0.08578498304729205,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.47
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.023727159023247207,
+            "std": 0.08575962104888273,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.47
+          }
+        }
+      }
+    },
+    "original_C1_C8_d3": {
+      "ARM_A_ORIGINAL_FIVE_CELL": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 19.90625,
+            "std": 111.44843191445305,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 644.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 0.025371093749999997,
+            "std": 0.13928115473338123,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.805
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 3.90625e-05,
+            "std": 0.00021921011700381306,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.03125,
+          "discovered_episodes": 2,
+          "false_discovery_episode_fraction": 0.046875,
+          "episode_any_target_occupancy_fraction": 0.078125,
+          "episode_any_usable_target_occupancy_fraction": 0.03125,
+          "first_discovery_step": {
+            "n": 2,
+            "mean": 154.5,
+            "std": 3.5355339059327378,
+            "median": 154.5,
+            "min": 152.0,
+            "max": 157.0
+          },
+          "first_target_occupancy_step": {
+            "n": 5,
+            "mean": 118.4,
+            "std": 65.0023076513442,
+            "median": 144.0,
+            "min": 3.0,
+            "max": 157.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 154.5,
+            "std": 3.5355339059327378,
+            "median": 154.5,
+            "min": 152.0,
+            "max": 157.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 5,
+            "mean": 119.4,
+            "std": 65.0023076513442,
+            "median": 145.0,
+            "min": 4.0,
+            "max": 158.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 155.5,
+            "std": 3.5355339059327378,
+            "median": 155.5,
+            "min": 153.0,
+            "max": 158.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 411.53125,
+            "std": 294.72090476644036,
+            "median": 293.0,
+            "min": 0.0,
+            "max": 799.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.5144140625,
+            "std": 0.36840113095805044,
+            "median": 0.36624999999999996,
+            "min": 0.0,
+            "max": 0.99875
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 13.34375,
+            "std": 74.92985476377648,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 442.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 13.34375,
+            "std": 74.92985476377648,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 442.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 1.3343750000000105,
+            "std": 7.492985476377706,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 44.20000000000036
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 39.81875000000004,
+            "std": 29.60432655531365,
+            "median": 25.150000000000087,
+            "min": 0.0,
+            "max": 79.89999999999974
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 5,
+            "mean": 0.2693633576635082,
+            "std": 0.3695633358934156,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.7060702875399361
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 398.1875,
+            "std": 296.0432655531368,
+            "median": 251.5,
+            "min": 0.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 13.3125,
+            "std": 74.75459852075991,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 441.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 411.5,
+            "std": 294.70184017609154,
+            "median": 293.0,
+            "min": 0.0,
+            "max": 799.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 398.1875,
+            "std": 296.0432655531368,
+            "median": 251.5,
+            "min": 0.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 13.34375,
+            "std": 74.92985476377648,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 442.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 26338,
+              "1": 17278,
+              "2": 3046,
+              "3": 2355,
+              "4": 81,
+              "5": 2102
+            },
+            "rates": {
+              "0": 0.5144140625,
+              "1": 0.3374609375,
+              "2": 0.0594921875,
+              "3": 0.04599609375,
+              "4": 0.00158203125,
+              "5": 0.0410546875
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 26338,
+                "1": 17278,
+                "2": 3046,
+                "3": 2355,
+                "4": 81,
+                "5": 2102
+              },
+              "rates": {
+                "0": 0.5144140625,
+                "1": 0.3374609375,
+                "2": 0.0594921875,
+                "3": 0.04599609375,
+                "4": 0.00158203125,
+                "5": 0.0410546875
+              },
+              "harvest_rate": 0.5144140625,
+              "rest_rate": 0.3374609375,
+              "movement_rate": 0.148125
+            },
+            "pre_target_any": {
+              "n": 1298,
+              "counts": {
+                "0": 854,
+                "1": 415,
+                "2": 28,
+                "3": 1,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6579352850539292,
+                "1": 0.3197226502311248,
+                "2": 0.02157164869029276,
+                "3": 0.0007704160246533128,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6579352850539292,
+              "rest_rate": 0.3197226502311248,
+              "movement_rate": 0.02234206471494607
+            },
+            "pre_target_usable": {
+              "n": 2,
+              "counts": {
+                "0": 2,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 1.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 1.0,
+              "rest_rate": 0.0,
+              "movement_rate": 0.0
+            },
+            "pre_target_unusable": {
+              "n": 1296,
+              "counts": {
+                "0": 852,
+                "1": 415,
+                "2": 28,
+                "3": 1,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6574074074074074,
+                "1": 0.32021604938271603,
+                "2": 0.021604938271604937,
+                "3": 0.0007716049382716049,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6574074074074074,
+              "rest_rate": 0.32021604938271603,
+              "movement_rate": 0.022376543209876542
+            },
+            "pre_adjacent_usable": {
+              "n": 21,
+              "counts": {
+                "0": 17,
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 2,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.8095238095238095,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.09523809523809523,
+                "4": 0.09523809523809523,
+                "5": 0.0
+              },
+              "harvest_rate": 0.8095238095238095,
+              "rest_rate": 0.0,
+              "movement_rate": 0.19047619047619047
+            },
+            "pre_inwindow_usable": {
+              "n": 23,
+              "counts": {
+                "0": 19,
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 2,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.8260869565217391,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.08695652173913043,
+                "4": 0.08695652173913043,
+                "5": 0.0
+              },
+              "harvest_rate": 0.8260869565217391,
+              "rest_rate": 0.0,
+              "movement_rate": 0.17391304347826086
+            },
+            "pre_inwindow_unusable": {
+              "n": 2767,
+              "counts": {
+                "0": 2113,
+                "1": 584,
+                "2": 35,
+                "3": 35,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.7636429345861945,
+                "1": 0.2110589085652331,
+                "2": 0.01264907842428623,
+                "3": 0.01264907842428623,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.7636429345861945,
+              "rest_rate": 0.2110589085652331,
+              "movement_rate": 0.02529815684857246
+            },
+            "pre_outside_window": {
+              "n": 48410,
+              "counts": {
+                "0": 24206,
+                "1": 16694,
+                "2": 3011,
+                "3": 2318,
+                "4": 79,
+                "5": 2102
+              },
+              "rates": {
+                "0": 0.5000206568890725,
+                "1": 0.3448461061764098,
+                "2": 0.062197892997314604,
+                "3": 0.04788266887006817,
+                "4": 0.0016318942367279487,
+                "5": 0.043420780830406944
+              },
+              "harvest_rate": 0.5000206568890725,
+              "rest_rate": 0.3448461061764098,
+              "movement_rate": 0.15513323693451767
+            },
+            "pre_outside_window_usable": {
+              "n": 42779,
+              "counts": {
+                "0": 20030,
+                "1": 15596,
+                "2": 2898,
+                "3": 2235,
+                "4": 76,
+                "5": 1944
+              },
+              "rates": {
+                "0": 0.46822038850838027,
+                "1": 0.36457140185605086,
+                "2": 0.06774351901633979,
+                "3": 0.052245260525023964,
+                "4": 0.0017765726174057365,
+                "5": 0.04544285747679937
+              },
+              "harvest_rate": 0.46822038850838027,
+              "rest_rate": 0.36457140185605086,
+              "movement_rate": 0.16720820963556884
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.3,
+            "std": 0.44721359549995787,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 5,
+            "mean": 0.2,
+            "std": 0.447213595499958,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "usable_state_toward_fraction": {
+            "n": 64,
+            "mean": 0.05571694694079951,
+            "std": 0.12922011762392166,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3907563025210084
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 118.5,
+            "std": 210.6894954478355,
+            "median": 8.0,
+            "min": 0.0,
+            "max": 617.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 78.9375,
+            "std": 183.52811081770952,
+            "median": 8.0,
+            "min": 0.0,
+            "max": 574.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.045917968749999996,
+            "std": 0.11509641450677978,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3575
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 6.517382812499999,
+            "std": 4.974069176494939,
+            "median": 3.9437499999999996,
+            "min": 0.56,
+            "max": 21.7625
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 6.71875,
+            "std": 5.60461473691157,
+            "median": 4.0,
+            "min": 0.0,
+            "max": 24.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 2.546875,
+            "std": 0.9583333333333334,
+            "median": 3.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 8.453125,
+            "std": 6.928042137367732,
+            "median": 5.0,
+            "min": 0.0,
+            "max": 24.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 2.609375,
+            "std": 1.0175786307904022,
+            "median": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 8.46875,
+            "std": 6.905182663698884,
+            "median": 5.0,
+            "min": 0.0,
+            "max": 24.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "applicable": false,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 26338,
+              "1": 17278,
+              "2": 3046,
+              "3": 2355,
+              "4": 81,
+              "5": 2102
+            },
+            "rates": {
+              "0": 0.5144140625,
+              "1": 0.3374609375,
+              "2": 0.0594921875,
+              "3": 0.04599609375,
+              "4": 0.00158203125,
+              "5": 0.0410546875
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 26338,
+              "1": 17278,
+              "2": 3046,
+              "3": 2355,
+              "4": 81,
+              "5": 2102
+            },
+            "rates": {
+              "0": 0.5144140625,
+              "1": 0.3374609375,
+              "2": 0.0594921875,
+              "3": 0.04599609375,
+              "4": 0.00158203125,
+              "5": 0.0410546875
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 26338,
+              "1": 17278,
+              "2": 3046,
+              "3": 2355,
+              "4": 81,
+              "5": 2102
+            },
+            "rates": {
+              "0": 0.5144140625,
+              "1": 0.3374609375,
+              "2": 0.0594921875,
+              "3": 0.04599609375,
+              "4": 0.00158203125,
+              "5": 0.0410546875
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 729.96875,
+            "std": 191.69775886527273,
+            "median": 800.0,
+            "min": 59.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 34.953125,
+            "std": 88.65815026903608,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 286.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.050570964090730856,
+            "std": 0.128491972044408,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.4619289340101523
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 0,
+            "mean": null,
+            "std": 0.0,
+            "median": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "ARM_B_DIRECTIONAL_FIELD": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 25.03125,
+            "std": 139.92707496951334,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 798.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 0.0312890625,
+            "std": 0.1749088437118917,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.9975
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 5.859375e-05,
+            "std": 0.00026630253226448336,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.046875,
+          "discovered_episodes": 3,
+          "false_discovery_episode_fraction": 0.078125,
+          "episode_any_target_occupancy_fraction": 0.125,
+          "episode_any_usable_target_occupancy_fraction": 0.046875,
+          "first_discovery_step": {
+            "n": 3,
+            "mean": 369.0,
+            "std": 317.09304628137147,
+            "median": 195.0,
+            "min": 177.0,
+            "max": 735.0
+          },
+          "first_target_occupancy_step": {
+            "n": 8,
+            "mean": 150.0,
+            "std": 248.46040213396466,
+            "median": 30.0,
+            "min": 3.0,
+            "max": 735.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 369.0,
+            "std": 317.09304628137147,
+            "median": 195.0,
+            "min": 177.0,
+            "max": 735.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 8,
+            "mean": 151.0,
+            "std": 248.46040213396466,
+            "median": 31.0,
+            "min": 4.0,
+            "max": 736.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 370.0,
+            "std": 317.09304628137147,
+            "median": 196.0,
+            "min": 178.0,
+            "max": 736.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 518.859375,
+            "std": 282.1541212966462,
+            "median": 600.0,
+            "min": 5.0,
+            "max": 800.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.6485742187499999,
+            "std": 0.35269265162080776,
+            "median": 0.75,
+            "min": 0.00625,
+            "max": 1.0
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 24.90625,
+            "std": 139.7683706016312,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 797.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 24.90625,
+            "std": 139.7683706016312,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 797.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 2.419326999233122,
+            "std": 13.576728437052841,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 77.41846397546406
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 49.39531250000002,
+            "std": 29.16699281280226,
+            "median": 53.900000000000496,
+            "min": 0.0,
+            "max": 79.99999999999973
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 5,
+            "mean": 0.3994987468671679,
+            "std": 0.5470361883854854,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.9987468671679198
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 493.953125,
+            "std": 291.6699281280234,
+            "median": 539.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 24.90625,
+            "std": 139.7683706016312,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 797.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 518.859375,
+            "std": 282.1541212966462,
+            "median": 600.0,
+            "min": 5.0,
+            "max": 800.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 493.953125,
+            "std": 291.6699281280234,
+            "median": 539.0,
+            "min": 0.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 24.90625,
+            "std": 139.7683706016312,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 797.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 33207,
+              "1": 734,
+              "2": 2857,
+              "3": 4145,
+              "4": 3887,
+              "5": 6370
+            },
+            "rates": {
+              "0": 0.64857421875,
+              "1": 0.0143359375,
+              "2": 0.05580078125,
+              "3": 0.08095703125,
+              "4": 0.07591796875,
+              "5": 0.1244140625
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 33207,
+                "1": 734,
+                "2": 2857,
+                "3": 4145,
+                "4": 3887,
+                "5": 6370
+              },
+              "rates": {
+                "0": 0.64857421875,
+                "1": 0.0143359375,
+                "2": 0.05580078125,
+                "3": 0.08095703125,
+                "4": 0.07591796875,
+                "5": 0.1244140625
+              },
+              "harvest_rate": 0.64857421875,
+              "rest_rate": 0.0143359375,
+              "movement_rate": 0.33708984375
+            },
+            "pre_target_any": {
+              "n": 1600,
+              "counts": {
+                "0": 1594,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 5
+              },
+              "rates": {
+                "0": 0.99625,
+                "1": 0.0,
+                "2": 0.000625,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.003125
+              },
+              "harvest_rate": 0.99625,
+              "rest_rate": 0.0,
+              "movement_rate": 0.00375
+            },
+            "pre_target_usable": {
+              "n": 3,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 2
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.3333333333333333,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.6666666666666666
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_target_unusable": {
+              "n": 1597,
+              "counts": {
+                "0": 1594,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 3
+              },
+              "rates": {
+                "0": 0.9981214777708203,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.001878522229179712
+              },
+              "harvest_rate": 0.9981214777708203,
+              "rest_rate": 0.0,
+              "movement_rate": 0.001878522229179712
+            },
+            "pre_adjacent_usable": {
+              "n": 19,
+              "counts": {
+                "0": 13,
+                "1": 0,
+                "2": 2,
+                "3": 0,
+                "4": 0,
+                "5": 4
+              },
+              "rates": {
+                "0": 0.6842105263157895,
+                "1": 0.0,
+                "2": 0.10526315789473684,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.21052631578947367
+              },
+              "harvest_rate": 0.6842105263157895,
+              "rest_rate": 0.0,
+              "movement_rate": 0.3157894736842105
+            },
+            "pre_inwindow_usable": {
+              "n": 22,
+              "counts": {
+                "0": 13,
+                "1": 0,
+                "2": 3,
+                "3": 0,
+                "4": 0,
+                "5": 6
+              },
+              "rates": {
+                "0": 0.5909090909090909,
+                "1": 0.0,
+                "2": 0.13636363636363635,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.2727272727272727
+              },
+              "harvest_rate": 0.5909090909090909,
+              "rest_rate": 0.0,
+              "movement_rate": 0.4090909090909091
+            },
+            "pre_inwindow_unusable": {
+              "n": 1610,
+              "counts": {
+                "0": 1598,
+                "1": 0,
+                "2": 2,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              },
+              "rates": {
+                "0": 0.9925465838509316,
+                "1": 0.0,
+                "2": 0.0012422360248447205,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.006211180124223602
+              },
+              "harvest_rate": 0.9925465838509316,
+              "rest_rate": 0.0,
+              "movement_rate": 0.007453416149068323
+            },
+            "pre_outside_window": {
+              "n": 49568,
+              "counts": {
+                "0": 31596,
+                "1": 734,
+                "2": 2852,
+                "3": 4145,
+                "4": 3887,
+                "5": 6354
+              },
+              "rates": {
+                "0": 0.6374273724983861,
+                "1": 0.014807940606843125,
+                "2": 0.057537120723047126,
+                "3": 0.08362249838605552,
+                "4": 0.07841752743705617,
+                "5": 0.12818754034861202
+              },
+              "harvest_rate": 0.6374273724983861,
+              "rest_rate": 0.014807940606843125,
+              "movement_rate": 0.3477646868947708
+            },
+            "pre_outside_window_usable": {
+              "n": 42456,
+              "counts": {
+                "0": 25743,
+                "1": 730,
+                "2": 2703,
+                "3": 4117,
+                "4": 3464,
+                "5": 5699
+              },
+              "rates": {
+                "0": 0.6063453928773318,
+                "1": 0.017194271716600717,
+                "2": 0.06366591294516676,
+                "3": 0.09697098172225363,
+                "4": 0.08159035236480121,
+                "5": 0.13423308837384587
+              },
+              "harvest_rate": 0.6063453928773318,
+              "rest_rate": 0.017194271716600717,
+              "movement_rate": 0.37646033540606744
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 4,
+            "mean": 0.375,
+            "std": 0.25,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 4,
+            "mean": 0.375,
+            "std": 0.25,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "usable_state_toward_fraction": {
+            "n": 62,
+            "mean": 0.05991243303140704,
+            "std": 0.13471824443421498,
+            "median": 0.003421730476524997,
+            "min": 0.0,
+            "max": 0.4965034965034965
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 269.671875,
+            "std": 275.12519832248034,
+            "median": 200.0,
+            "min": 0.0,
+            "max": 795.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 106.6875,
+            "std": 201.89733954236672,
+            "median": 27.0,
+            "min": 0.0,
+            "max": 772.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.058359375000000005,
+            "std": 0.12746164903297913,
+            "median": 0.00375,
+            "min": 0.0,
+            "max": 0.4825
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 12.92509765625,
+            "std": 8.179064951896134,
+            "median": 12.920625000000001,
+            "min": 0.0075,
+            "max": 28.0125
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 14.1953125,
+            "std": 9.672255029780342,
+            "median": 14.5,
+            "min": 0.0,
+            "max": 37.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 2.40625,
+            "std": 1.01916165361069,
+            "median": 3.0,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 16.296875,
+            "std": 10.71814910505052,
+            "median": 16.5,
+            "min": 0.0,
+            "max": 39.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 2.734375,
+            "std": 1.2878206951501994,
+            "median": 3.0,
+            "min": 0.0,
+            "max": 4.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 16.3125,
+            "std": 10.660526506548605,
+            "median": 16.5,
+            "min": 0.0,
+            "max": 39.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.28546875,
+            "std": 0.260355516630016,
+            "median": 0.18312499999999998,
+            "min": 0.0,
+            "max": 0.8175
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.4257421875,
+            "std": 0.3188301501121494,
+            "median": 0.406875,
+            "min": 0.0,
+            "max": 0.97375
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.19662922006682493,
+            "std": 0.12260196779106017,
+            "median": 0.20215940475463867,
+            "min": 0.018505821004509926,
+            "max": 0.5321241617202759
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.5103113879449666,
+            "std": 0.11831617597335316,
+            "median": 0.4809248000383377,
+            "min": 0.2870737314224243,
+            "max": 0.8020930886268616
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.32442335865926,
+            "std": 0.18259971679086945,
+            "median": 0.31799231469631195,
+            "min": 0.03292077034711838,
+            "max": 0.7225169539451599
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.7218200713396072,
+            "std": 0.1243285277822272,
+            "median": 0.733220249414444,
+            "min": 0.5029237270355225,
+            "max": 0.9382834434509277
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 4,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 4,
+            "mean": 0.10325284581631422,
+            "std": 0.0464889930819197,
+            "median": 0.12100968137383461,
+            "min": 0.03463001921772957,
+            "max": 0.1363620012998581
+          },
+          "applicable": true,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 33207,
+              "1": 734,
+              "2": 2857,
+              "3": 4145,
+              "4": 3887,
+              "5": 6370
+            },
+            "rates": {
+              "0": 0.64857421875,
+              "1": 0.0143359375,
+              "2": 0.05580078125,
+              "3": 0.08095703125,
+              "4": 0.07591796875,
+              "5": 0.1244140625
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 32908,
+              "1": 566,
+              "2": 2359,
+              "3": 1227,
+              "4": 3671,
+              "5": 10469
+            },
+            "rates": {
+              "0": 0.642734375,
+              "1": 0.0110546875,
+              "2": 0.04607421875,
+              "3": 0.02396484375,
+              "4": 0.07169921875,
+              "5": 0.20447265625
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 27787,
+              "1": 387,
+              "2": 4814,
+              "3": 1634,
+              "4": 6714,
+              "5": 9864
+            },
+            "rates": {
+              "0": 0.54271484375,
+              "1": 0.00755859375,
+              "2": 0.0940234375,
+              "3": 0.0319140625,
+              "4": 0.1311328125,
+              "5": 0.19265625
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 721.484375,
+            "std": 178.44077690678003,
+            "median": 800.0,
+            "min": 3.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 38.984375,
+            "std": 99.42157987899267,
+            "median": 1.0,
+            "min": 0.0,
+            "max": 386.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.08942016553430993,
+            "std": 0.22697124304140068,
+            "median": 0.0014338162741744506,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.08941439790661902,
+            "std": 0.2269642972484921,
+            "median": 0.001525561001494142,
+            "min": 0.0,
+            "max": 1.0
+          }
+        }
+      }
+    },
+    "heldout_C1v_C8v_d6": {
+      "ARM_A_ORIGINAL_FIVE_CELL": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 20.640625,
+            "std": 94.05020057487704,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 473.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 0.026738281250000002,
+            "std": 0.11748176513088682,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.59125
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 5.859375e-05,
+            "std": 0.00026630253226448336,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.046875,
+          "discovered_episodes": 3,
+          "false_discovery_episode_fraction": 0.046875,
+          "episode_any_target_occupancy_fraction": 0.09375,
+          "episode_any_usable_target_occupancy_fraction": 0.046875,
+          "first_discovery_step": {
+            "n": 3,
+            "mean": 335.6666666666667,
+            "std": 8.020806277010642,
+            "median": 335.0,
+            "min": 328.0,
+            "max": 344.0
+          },
+          "first_target_occupancy_step": {
+            "n": 6,
+            "mean": 218.33333333333334,
+            "std": 165.45774888673745,
+            "median": 309.5,
+            "min": 6.0,
+            "max": 344.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 335.6666666666667,
+            "std": 8.020806277010642,
+            "median": 335.0,
+            "min": 328.0,
+            "max": 344.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 6,
+            "mean": 219.33333333333334,
+            "std": 165.45774888673745,
+            "median": 310.5,
+            "min": 7.0,
+            "max": 345.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 3,
+            "mean": 336.6666666666667,
+            "std": 8.020806277010642,
+            "median": 336.0,
+            "min": 329.0,
+            "max": 345.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 476.921875,
+            "std": 273.3654048947196,
+            "median": 510.5,
+            "min": 2.0,
+            "max": 799.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.59615234375,
+            "std": 0.34170675611839946,
+            "median": 0.638125,
+            "min": 0.0025,
+            "max": 0.99875
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 14.0625,
+            "std": 64.04459631741243,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 326.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 14.0625,
+            "std": 64.04459631741243,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 326.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 1.4062500000000073,
+            "std": 6.404459631741275,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 32.60000000000019
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 46.285937500000074,
+            "std": 27.152572254936022,
+            "median": 38.95000000000029,
+            "min": 0.2,
+            "max": 79.89999999999974
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 6,
+            "mean": 0.3451699447371035,
+            "std": 0.3821895388200719,
+            "median": 0.298728813559322,
+            "min": 0.0,
+            "max": 0.7724867724867724
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.046875,
+            "std": 0.21304202581158665,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 3,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 462.859375,
+            "std": 271.52572254936064,
+            "median": 389.5,
+            "min": 2.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 14.015625,
+            "std": 63.83199481065852,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 325.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 476.875,
+            "std": 273.3344657351688,
+            "median": 510.5,
+            "min": 2.0,
+            "max": 799.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 462.859375,
+            "std": 271.52572254936064,
+            "median": 389.5,
+            "min": 2.0,
+            "max": 799.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 14.0625,
+            "std": 64.04459631741243,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 326.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 30523,
+              "1": 13781,
+              "2": 3222,
+              "3": 2261,
+              "4": 102,
+              "5": 1311
+            },
+            "rates": {
+              "0": 0.59615234375,
+              "1": 0.26916015625,
+              "2": 0.0629296875,
+              "3": 0.04416015625,
+              "4": 0.0019921875,
+              "5": 0.02560546875
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 30523,
+                "1": 13781,
+                "2": 3222,
+                "3": 2261,
+                "4": 102,
+                "5": 1311
+              },
+              "rates": {
+                "0": 0.59615234375,
+                "1": 0.26916015625,
+                "2": 0.0629296875,
+                "3": 0.04416015625,
+                "4": 0.0019921875,
+                "5": 0.02560546875
+              },
+              "harvest_rate": 0.59615234375,
+              "rest_rate": 0.26916015625,
+              "movement_rate": 0.1346875
+            },
+            "pre_target_any": {
+              "n": 1367,
+              "counts": {
+                "0": 900,
+                "1": 415,
+                "2": 50,
+                "3": 2,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6583760058522312,
+                "1": 0.3035844915874177,
+                "2": 0.036576444769568395,
+                "3": 0.001463057790782736,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6583760058522312,
+              "rest_rate": 0.3035844915874177,
+              "movement_rate": 0.038039502560351136
+            },
+            "pre_target_usable": {
+              "n": 3,
+              "counts": {
+                "0": 3,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 1.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 1.0,
+              "rest_rate": 0.0,
+              "movement_rate": 0.0
+            },
+            "pre_target_unusable": {
+              "n": 1364,
+              "counts": {
+                "0": 897,
+                "1": 415,
+                "2": 50,
+                "3": 2,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.657624633431085,
+                "1": 0.30425219941348974,
+                "2": 0.036656891495601175,
+                "3": 0.001466275659824047,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.657624633431085,
+              "rest_rate": 0.30425219941348974,
+              "movement_rate": 0.03812316715542522
+            },
+            "pre_adjacent_usable": {
+              "n": 26,
+              "counts": {
+                "0": 10,
+                "1": 0,
+                "2": 0,
+                "3": 13,
+                "4": 3,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.38461538461538464,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.5,
+                "4": 0.11538461538461539,
+                "5": 0.0
+              },
+              "harvest_rate": 0.38461538461538464,
+              "rest_rate": 0.0,
+              "movement_rate": 0.6153846153846154
+            },
+            "pre_inwindow_usable": {
+              "n": 29,
+              "counts": {
+                "0": 13,
+                "1": 0,
+                "2": 0,
+                "3": 13,
+                "4": 3,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.4482758620689655,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.4482758620689655,
+                "4": 0.10344827586206896,
+                "5": 0.0
+              },
+              "harvest_rate": 0.4482758620689655,
+              "rest_rate": 0.0,
+              "movement_rate": 0.5517241379310345
+            },
+            "pre_inwindow_unusable": {
+              "n": 1605,
+              "counts": {
+                "0": 1023,
+                "1": 458,
+                "2": 54,
+                "3": 70,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": 0.6373831775700934,
+                "1": 0.2853582554517134,
+                "2": 0.03364485981308411,
+                "3": 0.04361370716510903,
+                "4": 0.0,
+                "5": 0.0
+              },
+              "harvest_rate": 0.6373831775700934,
+              "rest_rate": 0.2853582554517134,
+              "movement_rate": 0.07725856697819315
+            },
+            "pre_outside_window": {
+              "n": 49566,
+              "counts": {
+                "0": 29487,
+                "1": 13323,
+                "2": 3168,
+                "3": 2178,
+                "4": 99,
+                "5": 1311
+              },
+              "rates": {
+                "0": 0.5949037646773998,
+                "1": 0.2687931243190897,
+                "2": 0.06391478029294274,
+                "3": 0.043941411451398134,
+                "4": 0.0019973368841544607,
+                "5": 0.026449582375015133
+              },
+              "harvest_rate": 0.5949037646773998,
+              "rest_rate": 0.2687931243190897,
+              "movement_rate": 0.13630311100351047
+            },
+            "pre_outside_window_usable": {
+              "n": 44103,
+              "counts": {
+                "0": 24777,
+                "1": 12827,
+                "2": 3116,
+                "3": 2134,
+                "4": 99,
+                "5": 1150
+              },
+              "rates": {
+                "0": 0.5617985171076797,
+                "1": 0.2908418928417568,
+                "2": 0.07065279005963312,
+                "3": 0.04838673106137904,
+                "4": 0.002244745255424801,
+                "5": 0.026075323674126478
+              },
+              "harvest_rate": 0.5617985171076797,
+              "rest_rate": 0.2908418928417568,
+              "movement_rate": 0.14735959005056345
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.3055555555555555,
+            "std": 0.4002314145406195,
+            "median": 0.16666666666666666,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 6,
+            "mean": 0.3333333333333333,
+            "std": 0.5163977794943223,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "usable_state_toward_fraction": {
+            "n": 64,
+            "mean": 0.049765495225627426,
+            "std": 0.12434912008043882,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3888111888111888
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 107.75,
+            "std": 191.60466906197564,
+            "median": 12.5,
+            "min": 0.0,
+            "max": 577.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 78.109375,
+            "std": 182.298300559563,
+            "median": 9.0,
+            "min": 0.0,
+            "max": 563.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.04505859375,
+            "std": 0.11380927499887192,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.3475
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 9.66279296875,
+            "std": 5.281428762083014,
+            "median": 7.571875,
+            "min": 1.88875,
+            "max": 23.78625
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 9.9140625,
+            "std": 6.095506208063419,
+            "median": 8.0,
+            "min": 0.0,
+            "max": 29.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 5.1875,
+            "std": 1.9013362051671359,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 12.015625,
+            "std": 7.058693137509507,
+            "median": 11.0,
+            "min": 0.0,
+            "max": 29.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 5.359375,
+            "std": 2.010821418668942,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 12.015625,
+            "std": 7.031656734267639,
+            "median": 11.0,
+            "min": 0.0,
+            "max": 29.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 6,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 6,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "applicable": false,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 30523,
+              "1": 13781,
+              "2": 3222,
+              "3": 2261,
+              "4": 102,
+              "5": 1311
+            },
+            "rates": {
+              "0": 0.59615234375,
+              "1": 0.26916015625,
+              "2": 0.0629296875,
+              "3": 0.04416015625,
+              "4": 0.0019921875,
+              "5": 0.02560546875
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 30523,
+              "1": 13781,
+              "2": 3222,
+              "3": 2261,
+              "4": 102,
+              "5": 1311
+            },
+            "rates": {
+              "0": 0.59615234375,
+              "1": 0.26916015625,
+              "2": 0.0629296875,
+              "3": 0.04416015625,
+              "4": 0.0019921875,
+              "5": 0.02560546875
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 30523,
+              "1": 13781,
+              "2": 3222,
+              "3": 2261,
+              "4": 102,
+              "5": 1311
+            },
+            "rates": {
+              "0": 0.59615234375,
+              "1": 0.26916015625,
+              "2": 0.0629296875,
+              "3": 0.04416015625,
+              "4": 0.0019921875,
+              "5": 0.02560546875
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 670.265625,
+            "std": 238.43725620969875,
+            "median": 799.0,
+            "min": 18.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 31.71875,
+            "std": 84.1533876842172,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 278.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.049370202823743076,
+            "std": 0.12999436951543897,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.4716981132075472
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 0,
+            "mean": null,
+            "std": 0.0,
+            "median": null,
+            "min": null,
+            "max": null
+          }
+        }
+      },
+      "ARM_B_DIRECTIONAL_FIELD": {
+        "usable_target_exposure": {
+          "at_target_usable_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "at_target_usable_fraction_of_800": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "pre_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_post": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_usable_target_occupancy_pre": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "max_consecutive_target_occupancy_any": {
+            "n": 64,
+            "mean": 0.03125,
+            "std": 0.17536809360305042,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "target_occupancy_rate_post": {
+            "n": 64,
+            "mean": 3.90625e-05,
+            "std": 0.00021921011700381306,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          },
+          "target_occupancy_rate_usable_post": {
+            "n": 64,
+            "mean": 3.90625e-05,
+            "std": 0.00021921011700381306,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.00125
+          }
+        },
+        "discovery_and_entry": {
+          "episode_discovery_fraction": 0.03125,
+          "discovered_episodes": 2,
+          "false_discovery_episode_fraction": 0.0,
+          "episode_any_target_occupancy_fraction": 0.03125,
+          "episode_any_usable_target_occupancy_fraction": 0.03125,
+          "first_discovery_step": {
+            "n": 2,
+            "mean": 198.0,
+            "std": 19.79898987322333,
+            "median": 198.0,
+            "min": 184.0,
+            "max": 212.0
+          },
+          "first_target_occupancy_step": {
+            "n": 2,
+            "mean": 198.0,
+            "std": 19.79898987322333,
+            "median": 198.0,
+            "min": 184.0,
+            "max": 212.0
+          },
+          "first_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 198.0,
+            "std": 19.79898987322333,
+            "median": 198.0,
+            "min": 184.0,
+            "max": 212.0
+          },
+          "first_pre_target_occupancy_step": {
+            "n": 2,
+            "mean": 199.0,
+            "std": 19.79898987322333,
+            "median": 199.0,
+            "min": 185.0,
+            "max": 213.0
+          },
+          "first_pre_usable_target_occupancy_step": {
+            "n": 2,
+            "mean": 199.0,
+            "std": 19.79898987322333,
+            "median": 199.0,
+            "min": 185.0,
+            "max": 213.0
+          }
+        },
+        "harvest_timing_and_selection": {
+          "harvest_steps_per_episode": {
+            "n": 64,
+            "mean": 529.890625,
+            "std": 263.3736628061368,
+            "median": 548.0,
+            "min": 6.0,
+            "max": 800.0
+          },
+          "harvest_frequency": {
+            "n": 64,
+            "mean": 0.66236328125,
+            "std": 0.32921707850767096,
+            "median": 0.685,
+            "min": 0.0075,
+            "max": 1.0
+          },
+          "harvest_at_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_usable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_unusable_target_steps_per_episode": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_usable_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_at_target_reward": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_away_reward": {
+            "n": 64,
+            "mean": 52.98906250000003,
+            "std": 26.33736628061356,
+            "median": 54.80000000000051,
+            "min": 0.6,
+            "max": 79.99999999999973
+          },
+          "harvest_rate_at_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "harvest_rate_at_unusable_target": {
+            "n": 0,
+            "mean": null,
+            "std": 0.0,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "trace_correctly_timed_harvest_steps_pre": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_correctly_timed_harvest_rate_pre": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_away_pre_steps": {
+            "n": 64,
+            "mean": 529.890625,
+            "std": 263.3736628061368,
+            "median": 548.0,
+            "min": 6.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_pre_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_outside_usable_pre_steps": {
+            "n": 64,
+            "mean": 529.890625,
+            "std": 263.3736628061368,
+            "median": 548.0,
+            "min": 6.0,
+            "max": 800.0
+          },
+          "trace_harvest_away_post_steps": {
+            "n": 64,
+            "mean": 529.890625,
+            "std": 263.3736628061368,
+            "median": 548.0,
+            "min": 6.0,
+            "max": 800.0
+          },
+          "trace_harvest_at_unusable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "trace_harvest_at_usable_target_post_steps": {
+            "n": 64,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "rest_and_movement_selection": {
+          "action_distribution_pooled": {
+            "counts": {
+              "0": 33913,
+              "1": 987,
+              "2": 4344,
+              "3": 4227,
+              "4": 2503,
+              "5": 5226
+            },
+            "rates": {
+              "0": 0.66236328125,
+              "1": 0.01927734375,
+              "2": 0.08484375,
+              "3": 0.08255859375,
+              "4": 0.04888671875,
+              "5": 0.1020703125
+            },
+            "labels": {
+              "0": "HARVEST",
+              "1": "REST",
+              "2": "MOVE_N",
+              "3": "MOVE_S",
+              "4": "MOVE_E",
+              "5": "MOVE_W"
+            }
+          },
+          "states": {
+            "all_steps": {
+              "n": 51200,
+              "counts": {
+                "0": 33913,
+                "1": 987,
+                "2": 4344,
+                "3": 4227,
+                "4": 2503,
+                "5": 5226
+              },
+              "rates": {
+                "0": 0.66236328125,
+                "1": 0.01927734375,
+                "2": 0.08484375,
+                "3": 0.08255859375,
+                "4": 0.04888671875,
+                "5": 0.1020703125
+              },
+              "harvest_rate": 0.66236328125,
+              "rest_rate": 0.01927734375,
+              "movement_rate": 0.318359375
+            },
+            "pre_target_any": {
+              "n": 2,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 2
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 1.0
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_target_usable": {
+              "n": 2,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 2
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.0,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 1.0
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_target_unusable": {
+              "n": 0,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": null,
+                "1": null,
+                "2": null,
+                "3": null,
+                "4": null,
+                "5": null
+              },
+              "harvest_rate": null,
+              "rest_rate": null,
+              "movement_rate": null
+            },
+            "pre_adjacent_usable": {
+              "n": 5,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 4
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.2,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.8
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_inwindow_usable": {
+              "n": 7,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0,
+                "5": 6
+              },
+              "rates": {
+                "0": 0.0,
+                "1": 0.0,
+                "2": 0.14285714285714285,
+                "3": 0.0,
+                "4": 0.0,
+                "5": 0.8571428571428571
+              },
+              "harvest_rate": 0.0,
+              "rest_rate": 0.0,
+              "movement_rate": 1.0
+            },
+            "pre_inwindow_unusable": {
+              "n": 0,
+              "counts": {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              "rates": {
+                "0": null,
+                "1": null,
+                "2": null,
+                "3": null,
+                "4": null,
+                "5": null
+              },
+              "harvest_rate": null,
+              "rest_rate": null,
+              "movement_rate": null
+            },
+            "pre_outside_window": {
+              "n": 51193,
+              "counts": {
+                "0": 33913,
+                "1": 987,
+                "2": 4343,
+                "3": 4227,
+                "4": 2503,
+                "5": 5220
+              },
+              "rates": {
+                "0": 0.6624538511124568,
+                "1": 0.01927997968472252,
+                "2": 0.08483581739690974,
+                "3": 0.08256988260113687,
+                "4": 0.048893403394995406,
+                "5": 0.10196706580977868
+              },
+              "harvest_rate": 0.6624538511124568,
+              "rest_rate": 0.01927997968472252,
+              "movement_rate": 0.3182661692028207
+            },
+            "pre_outside_window_usable": {
+              "n": 45727,
+              "counts": {
+                "0": 29373,
+                "1": 982,
+                "2": 4223,
+                "3": 4186,
+                "4": 2286,
+                "5": 4677
+              },
+              "rates": {
+                "0": 0.6423557198154264,
+                "1": 0.02147527718853194,
+                "2": 0.09235243947777025,
+                "3": 0.09154328952260153,
+                "4": 0.049992345878802455,
+                "5": 0.1022809281168675
+              },
+              "harvest_rate": 0.6423557198154264,
+              "rest_rate": 0.02147527718853194,
+              "movement_rate": 0.33616900299604174
+            }
+          },
+          "rest_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "movement_rate_at_pre_usable_target": {
+            "n": 2,
+            "mean": 1.0,
+            "std": 0.0,
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "approach_action_rate_at_pre_usable_adjacent": {
+            "n": 3,
+            "mean": 0.3333333333333333,
+            "std": 0.2886751345948129,
+            "median": 0.5,
+            "min": 0.0,
+            "max": 0.5
+          },
+          "rest_rate_at_pre_usable_adjacent": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "away_move_rate_at_pre_usable_adjacent": {
+            "n": 3,
+            "mean": 0.6666666666666666,
+            "std": 0.28867513459481287,
+            "median": 0.5,
+            "min": 0.5,
+            "max": 1.0
+          },
+          "usable_state_toward_fraction": {
+            "n": 64,
+            "mean": 0.02937062937062937,
+            "std": 0.0918592388755268,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.5006993006993007
+          },
+          "moves_attempted": {
+            "n": 64,
+            "mean": 254.6875,
+            "std": 256.2470828327953,
+            "median": 228.0,
+            "min": 0.0,
+            "max": 794.0
+          },
+          "moves_effective": {
+            "n": 64,
+            "mean": 59.65625,
+            "std": 137.3666416785085,
+            "median": 18.0,
+            "min": 0.0,
+            "max": 750.0
+          },
+          "movement_toward_fraction": {
+            "n": 64,
+            "mean": 0.029375,
+            "std": 0.08727664235972475,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.47125
+          }
+        },
+        "distance_to_target": {
+          "pre_distance_mean": {
+            "n": 64,
+            "mean": 15.437187499999999,
+            "std": 7.747432280726592,
+            "median": 16.033125,
+            "min": 2.68,
+            "max": 32.31
+          },
+          "pre_distance_median": {
+            "n": 64,
+            "mean": 16.9921875,
+            "std": 9.378501330296912,
+            "median": 17.5,
+            "min": 3.0,
+            "max": 39.0
+          },
+          "pre_distance_min": {
+            "n": 64,
+            "mean": 5.1875,
+            "std": 1.6414763002993509,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 6.0
+          },
+          "pre_distance_final": {
+            "n": 64,
+            "mean": 18.640625,
+            "std": 10.302360936844325,
+            "median": 19.0,
+            "min": 2.0,
+            "max": 39.0
+          },
+          "post_distance_min": {
+            "n": 64,
+            "mean": 5.421875,
+            "std": 1.8065549737043356,
+            "median": 6.0,
+            "min": 0.0,
+            "max": 7.0
+          },
+          "post_distance_final": {
+            "n": 64,
+            "mean": 18.65625,
+            "std": 10.303672869572996,
+            "median": 19.0,
+            "min": 2.0,
+            "max": 39.0
+          }
+        },
+        "policy_sensitivity_to_new_information": {
+          "action_change_rate_zero_ablation": {
+            "n": 64,
+            "mean": 0.30046875,
+            "std": 0.2571772808197514,
+            "median": 0.24812499999999998,
+            "min": 0.0,
+            "max": 0.825
+          },
+          "action_change_rate_negative_ablation": {
+            "n": 64,
+            "mean": 0.45697265625000005,
+            "std": 0.32775910662946744,
+            "median": 0.46187500000000004,
+            "min": 0.0,
+            "max": 0.925
+          },
+          "mean_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.19432319021143485,
+            "std": 0.12375991794707955,
+            "median": 0.17769522964954376,
+            "min": 0.0142176179215312,
+            "max": 0.4795985817909241
+          },
+          "max_total_variation_zero_ablation": {
+            "n": 64,
+            "mean": 0.4785866707097739,
+            "std": 0.15530800254601568,
+            "median": 0.4628217965364456,
+            "min": 0.1229781061410904,
+            "max": 0.8025378584861755
+          },
+          "mean_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.32738573470851406,
+            "std": 0.1883121260058993,
+            "median": 0.3517485707998276,
+            "min": 0.02613873966038227,
+            "max": 0.7181063890457153
+          },
+          "max_total_variation_negative_ablation": {
+            "n": 64,
+            "mean": 0.6783032324165106,
+            "std": 0.19979328851065623,
+            "median": 0.7268221378326416,
+            "min": 0.14644986391067505,
+            "max": 0.9391841888427734
+          },
+          "action_change_rate_zero_ablation_at_pre_usable_inwindow": {
+            "n": 3,
+            "mean": 0.0,
+            "std": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "mean_total_variation_zero_ablation_at_pre_usable_inwindow": {
+            "n": 3,
+            "mean": 0.1278227542837461,
+            "std": 0.02277878286551934,
+            "median": 0.13121949136257172,
+            "min": 0.10353634506464005,
+            "max": 0.1487124264240265
+          },
+          "applicable": true,
+          "actual_action_distribution": {
+            "counts": {
+              "0": 33913,
+              "1": 987,
+              "2": 4344,
+              "3": 4227,
+              "4": 2503,
+              "5": 5226
+            },
+            "rates": {
+              "0": 0.66236328125,
+              "1": 0.01927734375,
+              "2": 0.08484375,
+              "3": 0.08255859375,
+              "4": 0.04888671875,
+              "5": 0.1020703125
+            }
+          },
+          "zero_ablation_action_distribution": {
+            "counts": {
+              "0": 33127,
+              "1": 842,
+              "2": 2596,
+              "3": 775,
+              "4": 3192,
+              "5": 10668
+            },
+            "rates": {
+              "0": 0.64701171875,
+              "1": 0.0164453125,
+              "2": 0.050703125,
+              "3": 0.01513671875,
+              "4": 0.06234375,
+              "5": 0.208359375
+            }
+          },
+          "negative_ablation_action_distribution": {
+            "counts": {
+              "0": 28661,
+              "1": 479,
+              "2": 5354,
+              "3": 683,
+              "4": 6404,
+              "5": 9619
+            },
+            "rates": {
+              "0": 0.55978515625,
+              "1": 0.00935546875,
+              "2": 0.1045703125,
+              "3": 0.01333984375,
+              "4": 0.125078125,
+              "5": 0.18787109375
+            }
+          }
+        },
+        "stimulus_action_following": {
+          "raw_M_cue_reduces_distance_steps_per_episode": {
+            "n": 64,
+            "mean": 689.734375,
+            "std": 192.75234889866422,
+            "median": 799.0,
+            "min": 75.0,
+            "max": 800.0
+          },
+          "raw_M_cue_followed_when_reduces_steps_per_episode": {
+            "n": 64,
+            "mean": 16.46875,
+            "std": 67.67264077545525,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 377.0
+          },
+          "follow_raw_M_cue_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.021604658380457137,
+            "std": 0.08494547377539918,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.47125
+          },
+          "contrast_M_cue_followed_when_reduces_rate": {
+            "n": 64,
+            "mean": 0.02167428662005045,
+            "std": 0.08492339062379953,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.47125
+          }
+        }
+      }
+    }
+  },
+  "arm_b_minus_arm_a_deltas": {
+    "original_C1_C8_d6": {
+      "episode_mean_total_reward_delta_b_minus_a": -2.261686186201672,
+      "episode_discovery_fraction_delta_b_minus_a": 0.015625,
+      "usable_target_occupancy_rate_delta_b_minus_a": 1.9531249999999997e-05,
+      "harvest_at_usable_target_reward_delta_b_minus_a": 0.0,
+      "follow_raw_M_cue_when_reduces_rate_delta_b_minus_a": -0.03174436275380453,
+      "arm_b_action_change_rate_zero_ablation_mean": 0.32517578125,
+      "arm_b_mean_total_variation_zero_ablation_mean": 0.2009110043873079
+    },
+    "original_C1_C8_d3": {
+      "episode_mean_total_reward_delta_b_minus_a": 4.851621663284874,
+      "episode_discovery_fraction_delta_b_minus_a": 0.015625,
+      "usable_target_occupancy_rate_delta_b_minus_a": 1.9531249999999997e-05,
+      "harvest_at_usable_target_reward_delta_b_minus_a": 0.0,
+      "follow_raw_M_cue_when_reduces_rate_delta_b_minus_a": 0.03884920144357907,
+      "arm_b_action_change_rate_zero_ablation_mean": 0.28546875,
+      "arm_b_mean_total_variation_zero_ablation_mean": 0.19662922006682493
+    },
+    "heldout_C1v_C8v_d6": {
+      "episode_mean_total_reward_delta_b_minus_a": -0.6094880652576578,
+      "episode_discovery_fraction_delta_b_minus_a": -0.015625,
+      "usable_target_occupancy_rate_delta_b_minus_a": -1.9531249999999997e-05,
+      "harvest_at_usable_target_reward_delta_b_minus_a": 0.0,
+      "follow_raw_M_cue_when_reduces_rate_delta_b_minus_a": -0.02776554444328594,
+      "arm_b_action_change_rate_zero_ablation_mean": 0.30046875,
+      "arm_b_mean_total_variation_zero_ablation_mean": 0.19432319021143485
+    }
+  },
+  "raw_trace_scope": {
+    "n_episode_traces": 384,
+    "raw_root": "raw/eval_raw",
+    "policy_probabilities_stored": true,
+    "ablation_probabilities_stored_for_arm_b": true
+  }
+}
