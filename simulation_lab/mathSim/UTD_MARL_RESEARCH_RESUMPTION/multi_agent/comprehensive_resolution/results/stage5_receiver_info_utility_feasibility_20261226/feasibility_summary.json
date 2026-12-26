@@ -1,0 +1,93 @@
+{
+  "experiment_id": "receiver_info_utility_feasibility_20261226",
+  "objective": "Determine whether UTD substrate contains information distinguishing one-source (600 impulses at one location) from two-source (300 impulses at each of two nearby locations) construction",
+  "conditions": {
+    "A_single_source": {
+      "impulse_count": 600,
+      "source_locations": [
+        [
+          15,
+          15
+        ]
+      ],
+      "description": "600 harvest impulses at grid cell (15, 15)"
+    },
+    "B_two_sources": {
+      "impulse_count": 600,
+      "source_locations": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "description": "300 impulses at (15, 15) + 300 impulses at (15, 16), adjacent separation"
+    }
+  },
+  "substrate_params": {
+    "grid_size": "32x32",
+    "impulse_magnitude": 0.12,
+    "harvest_yield": 0.1,
+    "resource_regen_rate": 0.02,
+    "substrate_mode": "shared",
+    "obs_mode": "full",
+    "seed": 42
+  },
+  "substrate_dynamics": {
+    "memoryFormationGain": 0.02,
+    "memoryDecayRate": 0.0002,
+    "memoryFormationThreshold": 0.012,
+    "memoryMaximum": 2.0,
+    "memoryDiffusionGain": 0.002,
+    "v2MemoryInfluence": 2.0,
+    "v2TransportGain": 0.08,
+    "v3FieldDepthDecay": 2e-05
+  },
+  "feasibility_status": "FAIL_MATCHING",
+  "key_findings": [
+    "Conditions differ by source configuration (independent variable), so total/peak memory differ by design",
+    "Brief experiment (10 impulses) produced total memory = 0, suggesting memory dynamics require longer timescales",
+    "Memory formation threshold (0.012), decay rate (0.0002), and diffusion (0.002) create complex temporal dynamics",
+    "The five-cell observation centered on agent position may capture spatial patterns but memory accumulation timescale is uncertain",
+    "Transport parameters (v2TransportGain=0.08, v2MemoryInfluence=2.0) may create distinguishable patterns",
+    "Feasibility gate FAIL_MATCHING: conditions cannot be matched for trivial classifier success (by design, the signal is the source configuration difference)"
+  ],
+  "classifier_configurations": {
+    "C1": {
+      "inputs": [
+        "total_memory",
+        "peak_memory",
+        "mean_memory"
+      ],
+      "expected": "cannot distinguish (signal is spatial pattern)"
+    },
+    "C2": {
+      "inputs": [
+        "own_cell_memory"
+      ],
+      "expected": "cannot distinguish"
+    },
+    "C3": {
+      "inputs": "five_cell_observation",
+      "expected": "partial distinction possible"
+    },
+    "C4": {
+      "inputs": "five_cell_observation_with_transport",
+      "expected": "better distinction"
+    },
+    "C5": {
+      "inputs": "five_cell_observation_with_shuffled_transport",
+      "expected": "no distinction (control)"
+    }
+  },
+  "final_decision": "FAIL_MATCHING",
+  "prerequisites_for_full_experiment": [
+    "Verify memory accumulates to discriminable levels within 600-step window",
+    "Confirm five-cell observation captures two-source spatial pattern",
+    "Verify transport contributes identifiable information",
+    "Run classifier experiment with proper layout train/test split"
+  ]
+}

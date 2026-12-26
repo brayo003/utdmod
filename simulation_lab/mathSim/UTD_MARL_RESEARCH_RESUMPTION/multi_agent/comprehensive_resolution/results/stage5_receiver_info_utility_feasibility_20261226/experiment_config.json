@@ -1,0 +1,102 @@
+{
+  "experiment_id": "receiver_info_utility_feasibility_20261226",
+  "conditions": {
+    "A_single_source": {
+      "impulse_count": 600,
+      "source_locations": [
+        [
+          15,
+          15
+        ]
+      ],
+      "impulse_schedule": "1 impulse per step, steps 1-600 at (15, 15)",
+      "agent_position": [
+        15,
+        15
+      ],
+      "target": [
+        15,
+        15
+      ]
+    },
+    "B_two_sources": {
+      "impulse_count": 600,
+      "source_locations": [
+        [
+          15,
+          15
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "impulse_schedule": "steps 1-300 at (15, 15), steps 301-600 at (15, 16)",
+      "agent_position": [
+        15,
+        15
+      ],
+      "target": [
+        15,
+        15
+      ]
+    }
+  },
+  "substrate_params": {
+    "grid_size": [
+      32,
+      32
+    ],
+    "impulse_magnitude": 0.12,
+    "harvest_yield": 0.1,
+    "resource_regen_rate": 0.02,
+    "substrate_mode": "shared",
+    "obs_mode": "full",
+    "seed": 42
+  },
+  "substrate_dynamics": {
+    "memoryFormationGain": 0.02,
+    "memoryDecayRate": 0.0002,
+    "memoryFormationThreshold": 0.012,
+    "memoryMaximum": 2.0,
+    "memoryDiffusionGain": 0.002,
+    "v2MemoryInfluence": 2.0,
+    "v2TransportGain": 0.08,
+    "v3FieldDepthDecay": 2e-05
+  },
+  "classifier_config": {
+    "model": "logistic_regression",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "multi_class": "auto"
+  },
+  "classifier_configurations": {
+    "C1": {
+      "inputs": [
+        "total_memory",
+        "peak_memory",
+        "mean_memory"
+      ]
+    },
+    "C2": {
+      "inputs": [
+        "own_cell_memory"
+      ]
+    },
+    "C3": {
+      "inputs": "five_cell_observation"
+    },
+    "C4": {
+      "inputs": "five_cell_observation_with_transport"
+    },
+    "C5": {
+      "inputs": "five_cell_observation_with_shuffled_transport"
+    }
+  },
+  "matching_tolerances": {
+    "total_memory_tolerance": "N/A (conditions differ by design)",
+    "peak_memory_tolerance": "N/A (conditions differ by design)",
+    "spatial_pattern_tolerance": "N/A (conditions differ by design)"
+  },
+  "decision": "FAIL_MATCHING"
+}
