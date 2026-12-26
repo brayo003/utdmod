@@ -1,0 +1,61 @@
+{
+  "conditions": {
+    "Original UTD_RAW": {
+      "observation": "Original UTD 5-block local observation (self, N, S, W, E x A,M,D,B,S, resource_norm), original RunningNormalizer, H=1",
+      "action_space": "Original six actions: [HARVEST, REST, MOVE_N, MOVE_S, MOVE_E, MOVE_W]",
+      "key_behavioral_findings": {
+        "navigation": "Impaired: never approaches target consistently across seeds",
+        "state_discrimination": "Impaired: observations identical for usable/unusable target states",
+        "exploitation": "Seed-dependent: 952003 HARVESTs 100% in-place, 952002 HARVESTs 33% away from target, 952001 HARVESTs 0%",
+        "at_target_usable": "0 episodes with target occupancy and usability",
+        "harvest_at_target": "0.00 reward (effectively; seed 952003 HARVESTs in place but never at target)"
+      },
+      "observation_dim": 32,
+      "preprocessing": "RunningNormalizer (per-feature running mean/std, float32, clip \u00b110)",
+      "notable": "Per-block normalizer destroys local spatial gradient; float32 cancellation affects tiny fields"
+    },
+    "PRIVILEGED": {
+      "observation": "Privileged observation: (target_rel_x, target_rel_y, dist/62, receiver_x/31, receiver_y/31, 1.0, 0...0) dims 6-31=0; H=1 identity preprocessing",
+      "action_space": "Original six actions: [HARVEST, REST, MOVE_N, MOVE_S, MOVE_E, MOVE_W]",
+      "key_behavioral_findings": {
+        "navigation": "Capable: reaches and occupies target in many episodes (99+ at-target steps per seed)",
+        "state_discrimination": "Impaired: observations identical for usable/unusable target states (max diff = 0.0)",
+        "exploitation": "Blocked: never selects HARVEST at target, even when usable; chooses MOVE/REST instead",
+        "at_target_usable": "PRIV 952001: 358 steps; PRIV 952003: 716 steps (rest at target); HARVEST prob = 0.0",
+        "harvest_at_target": "0.00 harvest-at-target reward across all seeds and 24 episodes"
+      },
+      "observation_dim": 32,
+      "preprocessing": "Identity (no normalization, no transformation)",
+      "notable": "Explicit target-relative displacement information present but policy does not use it for HARVEST selection"
+    },
+    "Corrected UTD_RAW": {
+      "observation": "V2-I2: frozen monotonic sign-log transform per substrate field; identity scaler; no per-block mean subtraction; UTD fields preserved",
+      "action_space": "Original six actions",
+      "key_behavioral_findings": {
+        "navigation": "Not tested in confirmatory protocol; pilot 48-episode test: 0 discoveries, 0 harvest-at-target",
+        "state_discrimination": "Partially restored: log transform preserves gradient sign directionality",
+        "exploitation": "Not achieved: target-only harvest + log preprocessing insufficient for UTD_RAW target harvest",
+        "at_target_usable": "0/24 episodes across 3 seeds",
+        "harvest_at_target": "0.00 across all tested budgets"
+      },
+      "observation_dim": 32,
+      "preprocessing": "Frozen log transform T(x)=sign(x)*log10(1+|x|/1e-8)/8 per field; identity scaler",
+      "notable": "Pilot 2 showed PRIVILEGED learns target navigation with shaping; UTD_RAW still fails without additional interventions"
+    },
+    "Directional UTD_RAW": {
+      "observation": "V2-I2 + V2-I3: original UTD + 20 directional contrast features (A,M,D,B,S x N,S,W,E, frozen sign-log(neighbor-self))",
+      "action_space": "Original six actions",
+      "key_behavioral_findings": "Not tested in confirmatory protocol; this comparison documents the observational space expansion",
+      "observation_dim": 52,
+      "preprocessing": "First 32 dims: original RunningNormalizer; appended 20: bypass normaliser, enter unchanged",
+      "notable": "Documented for future confirmatory evaluation; not part of current pilot budget"
+    }
+  },
+  "cross_condition_summary": {
+    "navigation_capable": "PRIVILEGED only",
+    "state_discrimination_capable": "Neither condition can distinguish usable from unusable target states",
+    "exploitation_capable": "PRIVILEGED blocked (HARVEST never selected at target); UTD_RAW seed-dependent",
+    "harvest_at_target_success": "0/6 condition-seed combinations achieve systematic harvest at target",
+    "key_insight": "The fundamental bottleneck is observation-based state discrimination, not policy optimization or reward structure alone"
+  }
+}

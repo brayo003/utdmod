@@ -1,0 +1,69 @@
+{
+  "harlvest_at_usable_target_immediate_reward": {
+    "guaranteed_components": {
+      "survival": 0.01,
+      "harvest_credit": 0.1,
+      "total_immediate": 0.11
+    },
+    "known_effects": [
+      "HARVEST injects impulse_magnitude=0.12 at harvested cell",
+      "This raises target activation A (observed: +0.036 in UTD_RAW at-target HARVEST)",
+      "Raised A can break A < 0.01 recovery eligibility",
+      "Post-harvest M may change per substrate dynamics",
+      "Degradation depends on post vs pre fieldDepth difference",
+      "Recovery may or may not be earned depending on post-harvest M > 0.1"
+    ],
+    "observed_from_data": {
+      "UTD_RAW_single_HARVEST_at_target": {
+        "target_A_before": 0.02322,
+        "target_A_after": 0.05945,
+        "delta_A": 0.03623,
+        "reward_credited": 0.1,
+        "reward_recovery": 0.0,
+        "reward_objective": 0.10999999940395355
+      },
+      "BLIND_per_step_HARVEST_at_target": {
+        "mean_delta_A_per_step": 0.000275,
+        "total_harvest_reward": 77.4316,
+        "mean_objective_per_step": 0.10752,
+        "mean_recovery": 0.0
+      }
+    },
+    "counterfactual_note": "Exact post-harvest PRIVILEGED dynamics unreconstructed because no PRIVILEGED HARVEST at target occurred in evaluation"
+  },
+  "rest_at_usable_target_immediate_reward": {
+    "guaranteed_components": {
+      "survival": 0.01,
+      "total_immediate": 0.01
+    },
+    "known_effects": [
+      "REST leaves agent position unchanged",
+      "Target state (A, M, D, B, S) evolves per substrate dynamics without HARVEST impulse",
+      "Recovery eligibility preserved (A < 0.01 and M > 0.1 maintained across steps)",
+      "Observed: REST earns mean objective reward 0.21684 per step at usable target (from PRIVILEGED forensic data)",
+      "Shaping -0.1 per step if distance-based shaping active"
+    ],
+    "observed_from_data": {
+      "PRIVILEGED_at_target_usable": {
+        "mean_objective_reward_per_step": 0.21684,
+        "mean_recovery_per_step": 0.20684,
+        "mean_shaping": 0.0,
+        "mean_degradation": "~0"
+      }
+    }
+  },
+  "harvest_away_from_target": {
+    "immediate_reward": {
+      "survival": 0.01,
+      "harvest_credit": 0.1,
+      "total_typical": 0.11
+    },
+    "known_consequences": [
+      "Resource at harvested cell depleted by min(0.1, resource)",
+      "Extent block accumulates at harvested cell",
+      "May raise or lower target usability depending on which cell harvested",
+      "HARVEST at adjacent cell (step 119 in C7v) raised target A from 0.009330 to 0.010297",
+      "This made target unusable, preventing discovery even when agent later reached target"
+    ]
+  }
+}

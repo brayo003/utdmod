@@ -1,0 +1,66 @@
+{
+  "h1_original_harvest_away_from_target": {
+    "label": "CONFIRMED",
+    "description": "Original A_H1 harvest reward 53.841 is entirely earned away from target; 0/64 discoveries; 0.000 harvest-at-target",
+    "evidence": [
+      "A_H1 mean harvest reward 53.841 across 64 episodes (d6): 0.000 harvest-at-target reward",
+      "All 53.841 harvest earned at non-target cells",
+      "0/64 target discoveries",
+      "A_H1 harvest-at-target reward = 0.000 in original Stage 5 execution report"
+    ]
+  },
+  "h2_v2i1_enables_utd_target_harvest": {
+    "label": "NOT_SUPPORTED",
+    "description": "V2-I1 (target-only harvest) does not enable UTD_RAW to earn harvest-at-target reward or discover target",
+    "evidence": [
+      "UTD_RAW V2-I1+V2-I2 (48 episodes, seed 952001): 0 discoveries, 0 harvest-at-target steps, harvest-at-target reward 0.0",
+      "UTD_RAW per-seed (24 episodes, target_harvest_shaped): seed 952001 harvest credited 0.00/harvest-at-target 0.00 0/8 discoveries; seed 952002: 0.03/0.03 0/8; seed 952003: 0.00/0.00 0/8",
+      "V2-I1 removes off-target harvest local optimum (88.0->8.0) but UTD_RAW cannot convert to target harvest"
+    ]
+  },
+  "h3_v2i1+i2_enables_utd_target_harvest": {
+    "label": "NOT_SUPPORTED",
+    "description": "V2-I1+V2-I2 (target-only + log preprocessing) does not enable UTD_RAW target harvest",
+    "evidence": [
+      "Same as H2; log preprocessing alone does not convert UTD_RAW policy to target harvest",
+      "Pilot 3 UTD_RAW 3 seeds x 24 episodes: 0/24 discovered configs, 0.01 max harvest credited (effectively 0.00 harvest-at-target)"
+    ]
+  },
+  "h4_48episode_enables_utd_target_harvest": {
+    "label": "NOT_SUPPORTED",
+    "description": "48-episode budget does not enable UTD_RAW target harvest",
+    "evidence": [
+      "Pilot 3 exploratory_48ep_v2 UTD_RAW: 0 discoveries, 0 harvest-at-target steps, harvest-at-target reward 0.0 across seeds 952001-952003",
+      "Doubling budget from 24 to 48 episodes does not solve UTD_RAW target harvest failure"
+    ]
+  },
+  "h5_privileged_can_learn_target_harvest": {
+    "label": "SUPPORTED_NAVIGATION_ONLY",
+    "description": "PRIVILEGED learns target navigation but zero HARVEST at target",
+    "evidence": [
+      "PRIVILEGED pilot 3: 99.71 at-target steps, 0/24 episodes with harvest-at-target steps",
+      "PRIVILEGED zero harvest-at-target reward",
+      "PRIVILEGED recovery 25.71 but not target-restricted",
+      "Explicit target delta in observation enables navigation but not HARVEST selection at target"
+    ]
+  },
+  "h6_blind_can_learn_target_harvest": {
+    "label": "SUPPORTED_SINGLE_EPISODE",
+    "description": "BLIND can learn target HARVEST sporadically in one episode/condition only",
+    "evidence": [
+      "BLIND seed 952002 C8v: 794 HARVEST at target steps 7-800, 77.4316 harvest reward",
+      "Not reproducible across seeds: BLIND seeds 952001 and 952003 are stationary HARVEST in place with no target activity",
+      "This confirms HARVEST-at-target selection is representable by frozen policy, but occurrence is sporadic"
+    ]
+  },
+  "h7_utd_obs+i2+i3_enables_target_harvest": {
+    "label": "NOT_SUPPORTED",
+    "description": "UDT observations + corrected preprocessing + shaping does not enable systematic target harvest",
+    "evidence": [
+      "No UTD condition across any budget (24 or 48 episodes) achieves systematic target harvest",
+      "Max harvest-at-target reward 0.03 (seed 952002, 3 seeds)",
+      "PRIVILEGED with V2-I1+V2-I2+V2-I3: zero HARVEST at target despite 99.71 at-target steps",
+      "SCRAMBLED_RANDOM has 2/8 discoveries but 0 harvest-at-target"
+    ]
+  }
+}

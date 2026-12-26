@@ -1,0 +1,37 @@
+{
+  "original_gate_c_criterion": {
+    "threshold_total_return": 78.11,
+    "seeds_required": 4,
+    "description": "Learned receiver reaches at least 50% of scripted-oracle return (156.22) in at least 4 independent training seeds",
+    "status": "NOT_PASSED_At_Minimum",
+    "details": "Original Stage 5 report met criterion at minimum: 4/8 seeds with mean total return >= 78.11, but scientific interpretation is that return is earned entirely away from target, not by target exploitation. A_H1: 53.841 harvest all away from target; 0/64 discoveries."
+  },
+  "amended_gate_c_criterion": {
+    "practical_margin": 2.5,
+    "harvest_oracle": 25.0,
+    "seeds_required": 7,
+    "n_seeds": 8,
+    "alpha": 0.05,
+    "binomial_p_at_7_8": 0.03515625,
+    "description": "At least 7 of 8 seeds qualify with mean harvest reward >= 2.500 per episode across C1..C8 distance 6; exact one-sided binomial test p <= 0.05 against H0: p=0.5; N=8 seeds",
+    "status": "NOT_PASSED",
+    "details": "UTD_RAW: no seed reaches mean harvest reward >= 2.500; harvest-at-target reward 0.00 across all seeds. A_H1 mean harvest 53.841 but 0.00 harvest-at-target; all harvest away from target. P1 (primary harvest) fails: 0/8 seeds qualify at practical threshold 2.500."
+  },
+  "gate_c_ordered_primaries": {
+    "P1_primary_harvest_A_H1": {
+      "description": "A_H1 harvest reward >= practical margin in >=7/8 seeds (exact binomial)",
+      "status": "FAILED",
+      "seed_qualification": "0/8 seeds have mean harvest reward >= 2.500"
+    },
+    "P2_retention_A_H5_gt_F_H5": {
+      "description": "A_H5 harvest reward > F_H5 temporal-shuffled control (paired sign-flip)",
+      "status": "PENDING_SECONDARY",
+      "note": "Not reached due to P1 failure"
+    },
+    "P3_utd_A_H1_gt_scalar_B_H1": {
+      "description": "A_H1 harvest reward > B_H1 scalar control (paired sign-flip)",
+      "status": "PENDING_SECONDARY",
+      "note": "Not reached due to P1 failure"
+    }
+  }
+}

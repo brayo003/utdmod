@@ -1,0 +1,32 @@
+{
+  "primary_classification": "TARGET_STATE_INFORMATION_ABSENT",
+  "supporting_classifications": [
+    "TARGET_STATE_INFORMATION_ABSENT",
+    "POLICY_ACTION_SELECTION_FAILURE",
+    "MULTIPLE_INTERACTING_FAILURES"
+  ],
+  "classification_rationale": [
+    "TARGET_STATE_INFORMATION_ABSENT: The policy observation contains no field that differs between usable and unusable target states. max|obs_usable - obs_unusable| = 0.0 across all conditions/seeds. The PRIVILEGED observation has no A/M/D/B/S/resource usability fields; UTD_RAW observation has running normalizer that collapses spatial gradients. Neither policy can condition HARVEST on target usability.",
+    "POLICY_ACTION_SELECTION_FAILURE: Even when the target is approached (PRIVILEGED), the deterministic policy never selects HARVEST at target states. The action probability distribution keeps HARVEST probability at ~0.0 regardless of state. This is not a convergence issue (entropy remains high ~1.7-1.8) but a structural selection failure.",
+    "MULTIPLE_INTERACTING_FAILURES: The failure involves at least two interacting mechanisms: (1) observation cannot represent target usability, and (2) even when target is reached (PRIVILEGED), the policy does not select HARVEST. The relative contribution of each mechanism cannot be fully isolated from existing records, but the observation deficit is primary since it affects both conditions."
+  ],
+  "alternative_considered_and_rejected": [
+    {
+      "classification": "TARGET_STATE_INFORMATION_DEGRADED",
+      "reason_against": "Max observation diff = 0.0, not degraded. Information is entirely absent, not merely degraded. The fields that would encode usability (A, M at target) are simply not in the observation."
+    },
+    {
+      "classification": "TARGET_STATE_INFORMATION_PRESENT_BUT_UNUSED",
+      "reason_against": "Contradicted by evidence. Observations are identical for usable/unusable, so information is absent, not present but unused. The policy cannot use what it does not observe."
+    },
+    {
+      "classification": "NAVIGATION_FAILURE",
+      "reason_against": "Partially true for UTD_RAW but not for PRIVILEGED. PRIVILEGED navigates to target successfully. The failure is specifically in state discrimination and action selection at target, not navigation."
+    },
+    {
+      "classification": "ACTION_CONSEQUENCE_MISUNDERSTANDING",
+      "reason_against": "Not supported. The consequences of HARVEST (impulse 0.12, A increase, potential eligibility loss) are well-documented in the evidence, and the policy's failure is upstream of consequence evaluation (it never selects HARVEST at target)."
+    }
+  ],
+  "final_classification_summary": "The dominant failure is TARGET_STATE_INFORMATION_ABSENT: the policy observation does not contain any field that differs between usable and unusable target states, making condition-action selection for HARVEST impossible. This is a fundamental observability deficit. Secondary is POLICY_ACTION_SELECTION_FAILURE: even when target state information were available, the policy's deterministic action selection does not include HARVEST as the argmax at target states. These two failures are tightly intertwined (the observation deficit directly causes the action selection failure), but the observation deficit is the root cause."
+}

@@ -1,0 +1,99 @@
+{
+  "condition": "UTD_RAW",
+  "config_id": "C7v",
+  "training_seed": 952002,
+  "raw_file": "results/stage5_pilot_v2/final_pilot3/eval_raw/UTD_RAW/seed952002/validation_d6_C7v.npz",
+  "target_coordinates": [
+    19,
+    11
+  ],
+  "first_eligible_step": {
+    "value": 85,
+    "definition": "first horizon step where target state satisfies A<0.01 and M>0.1 (post-step, regardless of agent position)",
+    "confirmed_from_raw": true,
+    "step_85_attributes": {
+      "step_1based": 85,
+      "target_A": 0.009810179471969604,
+      "target_M": 0.895723283290863,
+      "target_usable": true
+    }
+  },
+  "first_target_occupancy_step": {
+    "value": 121,
+    "definition": "first horizon step where agent position equals target [19,11] (post-step)",
+    "confirmed_from_raw": true,
+    "step_121_attributes": {
+      "step_1based": 121,
+      "target_A": 0.012425684370100498,
+      "target_M": 0.8719761371612549,
+      "target_usable": false,
+      "agent_position": [
+        19,
+        11
+      ],
+      "action": 5,
+      "harvest_at_target": false,
+      "harvest_credited": 0.0,
+      "reward_objective": 0.10999999940395355
+    }
+  },
+  "discovery": {
+    "value": 0,
+    "definition": "at_target AND target_usable (post-step)",
+    "steps": [],
+    "never_occurred": true
+  },
+  "harvest_at_target": {
+    "value": 0,
+    "total_credited_reward": 0.0,
+    "definition": "HARVEST action + post-step receiver position == target (V2-I1 rule)"
+  },
+  "target_A_trajectory_around_gap": {
+    "steps_118_to_122": [
+      {
+        "step_1based": 118,
+        "A": 0.009329937398433685,
+        "M": 0.8739112019538879,
+        "tu": true,
+        "hat": false
+      },
+      {
+        "step_1based": 119,
+        "A": 0.010296862572431564,
+        "M": 0.873263418674469,
+        "tu": false,
+        "hat": false
+      },
+      {
+        "step_1based": 120,
+        "A": 0.011331307701766491,
+        "M": 0.8726183176040649,
+        "tu": false,
+        "hat": false
+      },
+      {
+        "step_1based": 121,
+        "A": 0.012425684370100498,
+        "M": 0.8719761371612549,
+        "tu": false,
+        "hat": false
+      },
+      {
+        "step_1based": 122,
+        "A": 0.013284618966281414,
+        "M": 0.8713369369506836,
+        "tu": false,
+        "hat": false
+      }
+    ],
+    "gap_explanation": "HARVEST at adjacent cell step 119 (pos (20,11)) raises target A from 0.009330 to 0.010297, after which target remains unusable even when agent reaches it at step 121"
+  },
+  "classification": "RESOLVED_VALID",
+  "classification_rationale": [
+    "first_eligible_step=85 is correct: step 85 has target_A=0.009810<0.01 and target_M=0.8957>0.1, so target_usable=True",
+    "first_target_occupancy_step=121 is correct: step 121 has receiver_positions=(19,11)=target, confirmed from raw NPZ",
+    "Both values are correct under their respective predicates",
+    "The gap (85 to 121) is explained by substrate dynamics: HARVEST at adjacent cell step 119 raises target activation above usability threshold (A>0.01)",
+    "No other discrepancy records exist in the evidence"
+  ]
+}

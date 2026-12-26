@@ -1,0 +1,110 @@
+{
+  "audit_directory": "results/stage5_receiver_action_selection_audit_20261226",
+  "generated_utc": "2026-12-26T15:00:00Z",
+  "git_state": {
+    "branch": "defect-correction-baseline",
+    "head": "8c89177ab860e85ad2b5448b8505f4b65ea98acd",
+    "porcelain_v1": "0 lines",
+    "status_short": "no tracked modifications"
+  },
+  "protected_evidence_dirs": [
+    {
+      "path": "results/stage5_pilot_v2/final_pilot3",
+      "description": "Frozen checkpoints/eval_raw/eval_records/training_records/summaries, v2.1, 393M"
+    },
+    {
+      "path": "results/stage5_pilot_v2/offline_policy_sensitivity_audit",
+      "description": "C7v discrepancy, policy metrics, replay verification, 6.7M"
+    },
+    {
+      "path": "results/stage5_pilot_v2/recovery_incentive_isolation",
+      "description": "Recovery incentive isolation experiment, 356K"
+    },
+    {
+      "path": "results/stage5_pilot_v2/target_state_action_investigation",
+      "description": "Target-action reward reconstruction, 99K"
+    },
+    {
+      "path": "results/stage5_pilot_v2/spatial_observation_intervention",
+      "description": "Spatial observation intervention (preflight 10/10), 1.7M"
+    },
+    {
+      "path": "results/stage5_eval_raw",
+      "description": "Original Stage 5 raw eval NPZ, 67M, 1,024 npz files"
+    },
+    {
+      "path": "results/stage5_checkpoints",
+      "description": "Original Stage 5 checkpoints (8 cond x 8 seeds), 17M, 64 pt files"
+    },
+    {
+      "path": "results/stage5_snapshots_d3.npz,results/stage5_snapshots_d6.npz",
+      "description": "Deterministic pre-horizon snapshots, 760K"
+    }
+  ],
+  "new_deliverables": [
+    {
+      "file": "STAGE5_RECEIVER_ACTION_SELECTION_AUDIT.md",
+      "type": "markdown"
+    },
+    {
+      "file": "evidence_inventory.json",
+      "type": "json"
+    },
+    {
+      "file": "c7v_discrepancy_check.json",
+      "type": "json"
+    },
+    {
+      "file": "reward_action_hypothesis_assessment.json",
+      "type": "json"
+    },
+    {
+      "file": "gate_c_status.json",
+      "type": "json"
+    },
+    {
+      "file": "pilot3_condition_summary.json",
+      "type": "json"
+    },
+    {
+      "file": "checkpoint_reproduction.json",
+      "type": "json"
+    },
+    {
+      "file": "matched_target_states.json",
+      "type": "json"
+    },
+    {
+      "file": "policy_action_probabilities.json",
+      "type": "json"
+    },
+    {
+      "file": "observation_sufficiency.json",
+      "type": "json"
+    },
+    {
+      "file": "action_consequence_analysis.json",
+      "type": "json"
+    },
+    {
+      "file": "capability_decomposition.json",
+      "type": "json"
+    },
+    {
+      "file": "intervention_assessment.json",
+      "type": "json"
+    },
+    {
+      "file": "integrity_manifest.json",
+      "type": "json"
+    }
+  ],
+  "no_modifications_to": [
+    "source code (.py under stage5/, ma_env.py, stage5_pilot_v2/)",
+    "checkpoint files (.pt under results/stage5_checkpoints/, results/stage5_pilot_v2/final_pilot3/checkpoints/)",
+    "raw evaluation NPZ files (results/stage5_eval_raw/ and results/stage5_pilot_v2/final_pilot3/eval_raw/)",
+    "evaluation records and training records",
+    "Git state (branch, HEAD, porcelain)",
+    "Dropbox or any external sync"
+  ]
+}

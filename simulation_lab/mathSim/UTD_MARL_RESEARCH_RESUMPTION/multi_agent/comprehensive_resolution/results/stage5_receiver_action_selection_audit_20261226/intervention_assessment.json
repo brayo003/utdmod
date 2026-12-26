@@ -1,0 +1,73 @@
+{
+  "candidate_interventions": {
+    "A_improve_target_state_information": {
+      "addresses_failure": "TARGET_STATE_INFORMATION_ABSENT",
+      "evidence": "Observation max diff = 0.0; no field differs between usable/unusable target states",
+      "what_it_would_change": "Add target usability encoding to observation: e.g., include target_A, target_M, or target_usable flag; or use corrected log preprocessing (V2-I2) which preserves gradient sign directionality",
+      "what_it_would_leave_unchanged": "Policy architecture, reward structure, PPO hyperparameters, environment dynamics, action space; only observation content changes",
+      "control_condition": "Compare same policy/architecture with and without target usability information in observation; hold all else identical; use matched seeds",
+      "measurable_success_criterion": "HARVEST probability at usable target increases from 0.0 to >0.5; deterministic action at target changes from MOVE/REST to HARVEST; harvest-at-target reward > 0 in evaluation",
+      "preserves_original_task": "Yes - still evaluating same Stage 5 receiver policy with same reward function; only adds usability information to observation",
+      "readiness": "READY_FOR_TARGET_STATE_INFORMATION_INTERVENTION",
+      "prerequisites": "Must use fresh independent seeds not previously used; evaluation on held-out validation configs; preserve original reward structure"
+    },
+    "B_improve_state_conditioned_action_selection": {
+      "addresses_failure": "POLICY_ACTION_SELECTION_FAILURE",
+      "evidence": "PRIVILEGED has navigation capability (99+ at-target steps) but HARVEST prob = 0.0 at target; action entropy high (~1.7-1.8) indicating policy not concentrated on HARVEST",
+      "what_it_would_change": "Modify policy action selection mechanism: e.g., add target-state conditioning head, or temperature annealing to concentrate probability on HARVEST; or action masking to enable HARVEST only at target",
+      "what_it_would_leave_unchanged": "Observation content, reward structure, PPO hyperparameters, environment dynamics; only policy internal selection mechanism changes",
+      "control_condition": "Same policy architecture with modified action selection mechanism; evaluate on identical held-out configs; compare HARVEST probability at target",
+      "measurable_success_criterion": "HARVEST probability at usable target > 0.5; deterministic action at target = HARVEST; harvest-at-target reward > 0",
+      "preserves_original_task": "Yes - same task, same reward, same observation; only changes how policy selects actions",
+      "readiness": "READY_FOR_POLICY_ACTION_SELECTION_INTERVENTION",
+      "prerequisites": "Requires first resolving the observation deficit (A); cannot select what cannot be observed"
+    },
+    "C_improve_temporal_credit_assignment": {
+      "addresses_failure": "MULTIPLE_INTERACTING_FAILURES",
+      "evidence": "HARVEST impulse (0.12) affects target eligibility (A < 0.01 threshold); recovery not target-restricted; consequences of HARVEST propagate through substrate",
+      "what_it_would_change": "Modify reward shaping or credit assignment: e.g., add intermediate shaping rewards for approaching target; or modify substrate dynamics to make post-harvest state more observable",
+      "what_it_would_leave_unchanged": "Observation content, policy architecture, action space; only modifies reward/transition dynamics",
+      "control_condition": "Same MDP with modified reward/transition; compare learning curves and final HARVEST policy",
+      "measurable_success_criterion": "Policy learns to HARVEST at target within modified budget; harvest-at-target reward increases",
+      "preserves_original_task": "Partial - modifies reward structure but preserves core task structure",
+      "readiness": "NOT_YET - requires resolving observation deficit first",
+      "prerequisites": "Must resolve observation deficit (A) before credit assignment can be effective"
+    },
+    "D_change_action_space": {
+      "addresses_failure": "MULTIPLE_INTERACTING_FAILURES",
+      "evidence": "Current six-action space includes HARVEST but policy never selects it at target",
+      "what_it_would_change": "Add/modify actions: e.g., separate 'HARVEST_AT_TARGET' action, or continuous harvest duration action",
+      "what_it_would_leave_unchanged": "Observation content, reward structure (except any shaped for new action), policy architecture; only changes discrete action space",
+      "control_condition": "Same policy with modified action space; evaluate on identical conditions",
+      "measurable_success_criterion": "New action space enables HARVEST-at-target; measurable increase in harvest-at-target reward",
+      "preserves_original_task": "No - changes the action space from original Stage 5 specification",
+      "readiness": "NOT_RECOMMENDED - changes fundamental task specification; would invalidate comparison with historical evidence",
+      "prerequisites": "Not recommended without first resolving A and B interventions"
+    },
+    "E_change_reward_structure": {
+      "addresses_failure": "MULTIPLE_INTERACTING_FAILURES",
+      "evidence": "Recovery reward (75.58% of objective) is not target-restricted; original harvest reward pays for HARVEST anywhere; V2-I1 (target-only harvest) removed off-target local optimum but insufficient for UTD_RAW",
+      "what_it_would_change": "Modify reward function: e.g., add target-usability bonus, shape HARVEST reward by target usability, or restrict recovery to target cells only",
+      "what_it_would_leave_unchanged": "Observation content, policy architecture, action space; only modifies reward computation",
+      "control_condition": "Same MDP with modified reward; compare learning curves and final behavior",
+      "measurable_success_criterion": "HARVEST at usable target increases; harvest-at-target reward > 0; policy demonstrates target exploitation",
+      "preserves_original_task": "Partial - modifies reward but preserves core task structure; V2-I1 was already approved as a versioned amendment",
+      "readiness": "READY_FOR_CONTROLLED_REWARD_STRUCTURE_INTERVENTION (as separate experiment)",
+      "prerequisites": "V2-I1 target-only harvest already versioned; this would be a further modification; must not silently rewrite Gate C"
+    }
+  },
+  "intervention_recommendation": {
+    "primary_recommendation": "READY_FOR_TARGET_STATE_INFORMATION_INTERVENTION",
+    "reason": "The dominant failure classification is TARGET_STATE_INFORMATION_ABSENT. The smallest scientifically defensible next step is to improve the policy's access to target-state information. This intervention addresses the root cause, is minimally invasive (only observation change), and can be tested with a controlled experiment using fresh seeds and held-out evaluation configs.",
+    "alternative_if_unsuccessful": "READY_FOR_POLICY_ACTION_SELECTION_INTERVENTION if target information is added but policy still cannot select HARVEST",
+    "not_recommended": "D (change action space) and E (change reward structure) as primary interventions without first trying A; C (credit assignment) requires A to be at least partially resolved first",
+    "prerequisites_for_any_intervention": [
+      "Use fresh independent training seeds (not 951001-951008 or 952001-952003)",
+      "Evaluate on held-out validation configs C1v-C8v at distance 6",
+      "Preserve original reward structure unless intervention explicitly modifies it",
+      "Maintain all other invariants (same PPO config, same horizon, same schedule, same preprocessing for comparison arms)",
+      "Record all measurements before and after intervention with full state/action/reward decomposition"
+    ]
+  },
+  "final_decision": "READY_FOR_TARGET_STATE_INFORMATION_INTERVENTION"
+}
