@@ -1,0 +1,394 @@
+{
+  "all_passed": true,
+  "artifact": "STAGE5_USABILITY_INTERVENTION_PREFLIGHT_VALIDATION",
+  "c_marginal_calibration_summary": {
+    "calibration_file": "c_marginal_preflight.json",
+    "p_train_environment_only": 0.89375,
+    "p_validation_environment_only": 0.89375,
+    "train_k_ones_per_800": 715
+  },
+  "checks": [
+    {
+      "check": "observation_dimensions_prefix_and_base_reproduction",
+      "details": {
+        "B_C_prefix_exact_match_A": {
+          "B": true,
+          "C": true
+        },
+        "B_feature_equals_direct_prestep_usability": true,
+        "B_initial_feature": 0.0,
+        "C_initial_feature": 1.0,
+        "D_obs_exact_match_base_PilotEpisode_PRIVILEGED": true,
+        "direct_initial_prestep_usable": false,
+        "obs_dim_properties": {
+          "A_CURRENT": 32,
+          "B_USABILITY_INFORMATION": 33,
+          "C_SHUFFLED_USABILITY_CONTROL": 33,
+          "D_PRIVILEGED_REFERENCE": 32
+        },
+        "shapes": {
+          "A_CURRENT": [
+            32
+          ],
+          "B_USABILITY_INFORMATION": [
+            33
+          ],
+          "C_SHUFFLED_USABILITY_CONTROL": [
+            33
+          ],
+          "D_PRIVILEGED_REFERENCE": [
+            32
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "feature_timing_matches_prestep_state_and_no_future_leakage",
+      "details": {
+        "B_feature_vs_direct_prestep_usability_mismatches": 0,
+        "branch_next_feature_matches_each_prestep_state": true,
+        "branch_step0_actions": {
+          "env1": "REST",
+          "env2": "HARVEST"
+        },
+        "config": "C7 train d6 seed955002",
+        "initial_feature_before_action": 0.0,
+        "observed_feature_values_set": [
+          0.0,
+          1.0
+        ],
+        "same_state_initial_observation_identical_before_action": true,
+        "steps_checked": 800,
+        "steps_where_prestep_and_poststep_usability_differ": 1
+      },
+      "passed": true
+    },
+    {
+      "check": "c_stream_reproducibility_exact_marginal_and_independence",
+      "details": {
+        "action_independence_note": "C stream is generated from deterministic key only, before env interaction; verified identical under different action traces",
+        "correlation_C_feature_vs_B_actual_usability_300steps": 0.021755316448339102,
+        "correlation_between_two_C_stream_runs": 0.9999999999999998,
+        "different_config_changes_stream": true,
+        "different_split_changes_stream": true,
+        "different_training_seed_changes_stream": true,
+        "exact_marginal_count": true,
+        "expected_ones_per_800": 715,
+        "marginal_rate_p_train": 0.89375,
+        "observed_ones_first_stream": 715,
+        "same_key_reproducible_exact": true,
+        "stream_seed_example": 283028387,
+        "two_action_traces_same_C_feature_stream": true
+      },
+      "passed": true
+    },
+    {
+      "check": "dynamics_reward_termination_invariance_across_conditions",
+      "details": {
+        "D_exact_match_base_PilotEpisode_PRIVILEGED_trace": true,
+        "config": "C3 train d6; identical fixed action sequence across A/B/C/D",
+        "max_differences_vs_A": {
+          "degradation": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "harvest_credited": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "harvest_original": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "post_pos": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "post_target_usable": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "pre_pos": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "pre_target_usable": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "recovery": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "reward_objective": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "reward_original": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "survival": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "target_post": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          },
+          "target_pre": {
+            "A_CURRENT": 0.0,
+            "B_USABILITY_INFORMATION": 0.0,
+            "C_SHUFFLED_USABILITY_CONTROL": 0.0,
+            "D_PRIVILEGED_REFERENCE": 0.0
+          }
+        },
+        "note": "B/C add only the appended feature; D uses existing PRIVILEGED channel. No dynamics/reward changed.",
+        "steps_checked": 240
+      },
+      "passed": true
+    },
+    {
+      "check": "receiver_architecture_only_input_dim_changes_and_preprocessing",
+      "details": {
+        "A_actor_linear_layers": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            6,
+            64
+          ]
+        ],
+        "A_critic_linear_layers": [
+          [
+            64,
+            32
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            64
+          ]
+        ],
+        "B_C_feature_passthrough_unchanged_by_preprocessing": true,
+        "B_action_probabilities_normalized": true,
+        "B_actor_linear_layers": [
+          [
+            64,
+            33
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            6,
+            64
+          ]
+        ],
+        "B_critic_linear_layers": [
+          [
+            64,
+            33
+          ],
+          [
+            64,
+            64
+          ],
+          [
+            1,
+            64
+          ]
+        ],
+        "B_preprocessed_prefix_32_exact_match_A": true,
+        "PPO_hparams": {
+          "advantage_estimator": "gae",
+          "clip_epsilon": 0.2,
+          "entropy_coeff": 0.01,
+          "epochs": 4,
+          "gamma": 0.99,
+          "grad_clip": 0.5,
+          "hidden_dim": 64,
+          "lam": 0.95,
+          "lr": 0.0003,
+          "mini_batch_size": 128,
+          "n_actions": 6,
+          "value_coeff": 0.5
+        },
+        "actor_only_first_linear_input_width_changes": true,
+        "critic_only_first_linear_input_width_changes": true,
+        "policy_structures": {
+          "A_CURRENT": {
+            "actor_first_weight": null,
+            "actor_layers": [
+              [
+                64,
+                32
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                6,
+                64
+              ]
+            ],
+            "critic_layers": [
+              [
+                64,
+                32
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                64
+              ]
+            ],
+            "obs_dim": 32,
+            "param_count": 12999
+          },
+          "B_USABILITY_INFORMATION": {
+            "actor_first_weight": null,
+            "actor_layers": [
+              [
+                64,
+                33
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                6,
+                64
+              ]
+            ],
+            "critic_layers": [
+              [
+                64,
+                33
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                64
+              ]
+            ],
+            "obs_dim": 33,
+            "param_count": 13127
+          },
+          "C_SHUFFLED_USABILITY_CONTROL": {
+            "actor_first_weight": null,
+            "actor_layers": [
+              [
+                64,
+                33
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                6,
+                64
+              ]
+            ],
+            "critic_layers": [
+              [
+                64,
+                33
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                64
+              ]
+            ],
+            "obs_dim": 33,
+            "param_count": 13127
+          },
+          "D_PRIVILEGED_REFERENCE": {
+            "actor_first_weight": null,
+            "actor_layers": [
+              [
+                64,
+                32
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                6,
+                64
+              ]
+            ],
+            "critic_layers": [
+              [
+                64,
+                32
+              ],
+              [
+                64,
+                64
+              ],
+              [
+                1,
+                64
+              ]
+            ],
+            "obs_dim": 32,
+            "param_count": 12999
+          }
+        }
+      },
+      "passed": true
+    }
+  ],
+  "experiment_id": "stage5_receiver_usability_information_intervention_20261227",
+  "version": "1.0"
+}

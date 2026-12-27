@@ -1,0 +1,82 @@
+{
+  "action_selection_analysis": {
+    "action_distribution_by_condition": {
+      "A": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0
+      },
+      "B": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0
+      },
+      "C": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0
+      },
+      "D": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0
+      }
+    },
+    "action_distribution_by_state": {
+      "at_target_pre_unusable": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0,
+        "description": "Target state: not (A<0.01 & M>0.1) (unusable target)",
+        "total_steps": 0
+      },
+      "at_target_pre_usable": {
+        "HARVEST_count": 0,
+        "HARVEST_pct": 0.0,
+        "REST_count": 0,
+        "REST_pct": 0.0,
+        "description": "Target state: A<0.01 & M>0.1 (usable target)",
+        "total_steps": 0
+      }
+    },
+    "key_findings_from_stage5_history": {
+      "HARVEST_never_argmax": true,
+      "deterministic_HARVEST_at_usable_target": 0,
+      "p_HARVEST_at_usable_target_A": 0.0429,
+      "p_HARVEST_at_usable_target_B": 0.1685,
+      "positive_seeds_for_HARVEST": 0,
+      "sign_flip_p": 1.0
+    },
+    "overall_action_distribution": {
+      "HARVEST": {
+        "per_condition": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "percentage": 0.0,
+        "total_count": 0
+      },
+      "REST": {
+        "per_condition": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "percentage": 0.0,
+        "total_count": 0
+      }
+    },
+    "per_seed_action_counts": {}
+  },
+  "action_selection_conclusion": "From Stage 5 history: HARVEST was never the argmax action at usable targets (0/2702 deterministic selections). p(HARVEST) at usable targets was only 0.0429 (Arm A) or 0.1685 (Arm B). Deterministic evaluation had 0 usable-target HARVEST actions in every condition. The receiver's action preferences were dominated by movement/REST regardless of substrate state.",
+  "artifact": "stage5b_action_selection_analysis",
+  "experiment_id": "stage5b_substrate_informed_consequential_action_20261227"
+}

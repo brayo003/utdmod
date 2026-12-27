@@ -1,0 +1,62 @@
+{
+  "architecture": {
+    "batch_size": 32,
+    "hidden_layers": "[64, 32] with ReLU activation and 0.1 dropout",
+    "input_dim": 160,
+    "loss_function": "binary cross-entropy (BCE)",
+    "optimizer": "Adam with lr=0.001",
+    "output_activation": "sigmoid",
+    "output_layer": "single sigmoid unit \u2192 probability of HARVEST",
+    "training_epochs": 200
+  },
+  "artifact": "stage5b_receiver_architecture",
+  "critical_observation": "probe local resource_norm is exactly 1.0 in all conditions and at all times; substrate A,M,D,B,S at target cell carries usability information (A<0.01 & M>0.1 = usable target)",
+  "evaluation_protocol": {
+    "deterministic_evaluation": true,
+    "eval_episodes_per_seed": 8,
+    "eval_seeds": [
+      61001,
+      61006,
+      61007,
+      61012,
+      61013,
+      61018,
+      61019,
+      61024,
+      61025,
+      61026,
+      61032,
+      61033,
+      61037,
+      61038,
+      61042,
+      61043,
+      61048
+    ],
+    "evaluation_metrics": [
+      "balanced_accuracy",
+      "accuracy",
+      "auc",
+      "log_loss",
+      "brier"
+    ]
+  },
+  "model_initialization": "MLP reinitialized fresh for each arm (same architecture, different preprocessing)",
+  "model_type": "MLP (multi-layer perceptron) classifier",
+  "observation_input": {
+    "arm_a_ordinary_only": "32-D observation with substrate channels zeroed (first 125 of 160 features zeroed); effectively ordinary-only features",
+    "arm_b_substrate_informed": "Full 160-dim combined feature vector (5 time offsets \u00d7 32-D observation): ordinary (resource_norm + position) + substrate (A,M,D,B,S at 5 cells \u00d7 5 time offsets)",
+    "arm_c_ablated": "Same as arm A: substrate channels (first 125 of 160) zeroed; only ordinary features remain",
+    "arm_d_ablated_or_shuffled": "Same as arm C: substrate channels zeroed (arm D ablated) or shuffled per episode (arm D shuffled)"
+  },
+  "training_protocol": {
+    "batch_size": 32,
+    "early_stopping": "based on validation loss patience=10",
+    "epochs": 200,
+    "model_reinitialization": "model reinitialized fresh for each arm; no weight sharing across arms",
+    "optimizer": "Adam, lr=0.001",
+    "shuffle": true,
+    "training_data": "32 train seeds \u00d7 24 episodes per seed = 768 training episodes",
+    "training_ratio": "80/20 train/validation split of training data"
+  }
+}

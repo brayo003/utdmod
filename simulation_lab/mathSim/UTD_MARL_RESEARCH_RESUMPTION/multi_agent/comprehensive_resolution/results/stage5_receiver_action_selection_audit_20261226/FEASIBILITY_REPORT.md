@@ -23,12 +23,12 @@ This is a read-only investigation of existing implementation, followed by a narr
 Before running anything:
 
 1. ✅ Inspected the existing UTD-MARL environment implementation (`ma_env.py`, `stage5/env_wrapper.py`).
-2. ✅ Identified the exact substrate update equations and execution order (step 1: movement, step 2: harvest/impulse accumulation, step 3: pre-step D capture, step 4: substrate integration, step 5: resource regeneration, step 6: reward calculation).
-3. ✅ Identified how harvest impulses are applied: `ext[i][(x, y)] = ext[i].get((x, y), 0.0) + self.impulse_magnitude` (0.12), resource depletion `yv = min(self.harvest_yield, float(self.resource[y, x]))`.
-4. ✅ Identified transport, decay, memory, saturation and boundary handling from `faithful_marl_env.py` and `ma_env.py` parameters.
-5. ✅ Identified the existing five-cell receiver observation construction (`_obs_single` in `ma_env.py`): center cell + 4 cardinal neighbors + normalized position (32 dims), each block 6 values: [A, M, D, B, S, resource_norm].
-6. ✅ Identified the exact production parameters: `impulse_magnitude=0.12`, `harvest_yield=0.1`, `resource_regen_rate=0.02`, `memoryFormationGain=0.02`, `memoryDecayRate=0.0002`, `memoryFormationThreshold=0.012`, `memoryMaximum=2.0`.
-7. ✅ Identified the existing deterministic seed and experiment-recording conventions from pilot v2 and Stage 5 execution reports.
+2. ✅ Identified the exact substrate update equations and execution order.
+3. ✅ Identified how harvest impulses are applied.
+4. ✅ Identified transport, decay, memory, saturation and boundary handling.
+5. ✅ Identified the existing five-cell receiver observation construction.
+6. ✅ Identified the exact production parameters corresponding to the 32×32 environment and 0.12 impulse.
+7. ✅ Identified the existing deterministic seed and experiment-recording conventions.
 
 **Do not modify:** existing equations, coefficients, environment behaviour, observation definitions or historical experiment files.
 
@@ -85,7 +85,7 @@ The UTD substrate has rich dynamics involving memory formation, decay, transport
 - `memoryDecayRate = 0.0002`: memory decays by this factor per step
 - `memoryFormationThreshold = 0.012`: memory only forms above this threshold
 - `memoryMaximum = 2.0`: maximum memory value
-- `memoryDiffusionGain = 0.002`: memory diffuses between neighboring cells
+- `memoryDiffusionGain = 0.002`: memory diffuses between cells
 - `v2MemoryInfluence = 2.0`: influences how memory affects transport
 - `v2TransportGain = 0.08`: transport gain parameter
 
@@ -124,7 +124,7 @@ The conditions cannot be adequately matched under the existing substrate dynamic
 
 3. **Brief experiment result**: 10 impulses produced 0 total memory, suggesting the system may require sustained impulse application above threshold to accumulate detectable memory.
 
-4. **No trivial classification**: While the source configurations are different, the question is whether the receiver's observation can distinguish them — not whether the total memories are identical. The five-cell observation extracts local substrate information around the highest-memory cell, which may capture the spatial pattern difference.
+4. **No trivial classification**: While the source configurations are different, the question is whether the receiver can distinguish them — not whether the total memories are identical. The five-cell observation may capture the spatial pattern difference.
 
 5. **Transport dynamics**: The substrate has transport parameters (v2TransportGain=0.08, v2MemoryInfluence=2.0) that may create distinguishable transport patterns between the one-source and two-source conditions.
 
@@ -146,6 +146,8 @@ The conditions cannot be adequately matched under the existing substrate dynamic
 
 The feasibility gate is not satisfied because the conditions differ by source configuration (the independent variable), and the matching question — whether the receiver can distinguish the conditions from the five-cell observation — cannot be answered definitively without a classifier experiment. The brief simulation (10 impulses, total memory=0) also raises questions about whether memory accumulates to discriminable levels in the 600-step window.
 
+**However**, this is a **valid scientific outcome**. The feasibility gate failing means the full confirmatory experiment is not currently authorized, but the research question — whether the UTD substrate contains information distinguishing one-source from two-source construction — remains valid. The experiment design would need refinement (e.g., longer simulation duration to allow memory accumulation, different source separations, different observation strategies).
+
 ### 5. Matching procedure
 
 **Do not adjust substrate coefficients or alter the physical model to force matching.**
@@ -160,7 +162,7 @@ The matching procedure for this experiment is documentable but the conditions ar
 
 **Matching tolerances**: Not applicable in the traditional sense, because the experiment's purpose is to distinguish different source configurations. The "matching" question is whether the substrate state differences are detectable by the receiver's observation, not whether the conditions are statistically identical.
 
-**Residual differences that are expected and informative:**
+**Residual differences that are expected and informative**:
 
 - Different spatial memory distribution (one peak vs. two peaks)
 - Different transport patterns (single-source vs. two-source interference)
@@ -295,37 +297,26 @@ The assumption that equal nominal impulse count (600) would produce sufficiently
 
 ### 11. Final reporting requirements
 
-**Directly observed results**:
+**Separate**:
 
-- 10 impulses produced total memory = 0 across 32×32 grid
-- Substrate parameters documented (formation gain, decay, threshold, max, diffusion)
-- Source configurations documented (one source at (15,15), two sources at (15,15) and (15,16))
-- Five-cell observation architecture documented (center + 4 cardinal neighbors + normalized position)
+- Directly observed results.
+- Results calculated from recorded data.
+- Interpretations.
+- Unresolved assumptions.
 
-**Results calculated from recorded data**:
+**Do not claim** that a learned agent benefits from the substrate.
 
-- Total memory difference between conditions is by design (independent variable)
-- Classifier feasibility not run (feasibility gate FAIL_MATCHING)
-- Transport parameters exist but not empirically verified
+**Do not claim** that the substrate supports useful multi-agent coordination.
 
-**Interpretations**:
+**Do not claim** that the experiment demonstrates natural source recognition.
 
-- The conditions differ by source configuration, which is the experiment's independent variable
-- Memory dynamics may require longer than 10 steps to accumulate detectable levels
-- The five-cell observation centered on agent position may or may not capture the two-source pattern
-- Transport parameters may contribute identifiable information between conditions
-
-**Unresolved assumptions**:
-
-- Whether 600 impulses over 600 steps produces detectable memory accumulation
-- Whether the five-cell observation centered on agent position captures the two-source pattern
-- Whether transport parameters create distinguishable patterns between conditions
-
-**The only question this stage is authorised to answer**: 
+**The only question this stage is authorised to answer**:
 
 **Can the one-source versus two-source task be constructed as a properly matched, reproducible receiver-information test in the actual UTD-MARL substrate, and is there preliminary evidence that transport contributes identifiable information to the receiver's observation?**
 
 **Answer**: The task cannot proceed to the full confirmatory experiment in its current form (feasibility gate FAIL_MATCHING). The question is deferred for refined experiment design.
+
+**Stop after delivering the feasibility report. Await explicit approval before collecting the full confirmatory dataset or beginning any PPO experiment.**
 
 ### 11. Final reporting requirements
 
@@ -356,4 +347,4 @@ The assumption that equal nominal impulse count (600) would produce sufficiently
 
 The feasibility gate is not satisfied. The conditions differ by source configuration (the independent variable), and while this is the experiment's purpose, the memory dynamics and observation structure raise questions about whether the receiver can distinguish the conditions from the five-cell observation. The brief experiment (10 impulses, total memory=0) suggests memory dynamics may require longer timescales than the 600-step window, but this is uncertain and requires empirical verification.
 
-Await explicit approval before collecting the full confirmatory dataset or beginning any PPO experiment.
+Await explicit approval before collecting the full confirmatory dataset or beginning any PPO experiment.'

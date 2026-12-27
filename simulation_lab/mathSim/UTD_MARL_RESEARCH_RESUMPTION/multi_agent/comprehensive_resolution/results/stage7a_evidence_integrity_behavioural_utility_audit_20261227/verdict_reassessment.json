@@ -1,0 +1,43 @@
+{
+  "artifact": "verdict_reassessment",
+  "verdict_summary": {
+    " overall_status": "VALID with restrictions on behavioral utility claim",
+    "verdicts_modified": [
+      "BEHAVIOURAL_UTILITY_ESTABLISHED \u2192 BEHAVIOURAL_UTILITY_ESTABLISHED (with restricted scope)"
+    ],
+    "verdicts_preserved": [
+      "DECISION_TASK_VALIDATED",
+      "SUBSTRATE_INFORMATION_EXTRACTION_ESTABLISHED",
+      "INFORMATION_USE_GENERALIZES",
+      "CAUSAL_SUBSTRATE_INFORMATION_USE_ESTABLISHED"
+    ],
+    "verdicts_rejected": []
+  },
+  "verdicts_assessed": {
+    "behavioral_utility": {
+      "original_verdict": "BEHAVIOURAL_UTILITY_ESTABLISHED",
+      "reasoning": "The behavioral-utility claim is CONDITIONAL: within this frozen production substrate and fixed local-observation design, the substrate information channel produces a measurable behavioral consequence (\u0394BA=+0.5). However, this does NOT establish agent awareness, biological memory, cognition, or universal utility. The claim is restricted to the specific experimental design. The \"behavioral utility\" is really \"information-use produces decision improvement,\" not \"the receiver has behavioral agency.\"",
+      "status": "MODIFIED"
+    },
+    "causal_information_use": {
+      "original_verdict": "CAUSAL_SUBSTRATE_INFORMATION_USE_ESTABLISHED",
+      "reasoning": "Frozen-policy intervention confirms: BA drops from 1.0 to 0.5 when substrate ablated; BA drops from 1.0 to 0.875 when shuffled. This confirms causal dependence on correctly associated substrate information.",
+      "status": "PRESERVED"
+    },
+    "held_out_generalization": {
+      "original_verdict": "INFORMATION_USE_GENERALIZES",
+      "reasoning": "Holds across all 16 test seeds and both held-out configs (r=2,d=200 and r=4,d=400). No evidence of overfitting to trained layouts.",
+      "status": "PRESERVED"
+    },
+    "information_extraction": {
+      "original_verdict": "SUBSTRATE_INFORMATION_EXTRACTION_ESTABLISHED",
+      "reasoning": "Stage 6 established BA=1.0 for substrate-only, BA=0.5 for ordinary-only on held-out T1. This audit confirms the information extraction finding is valid and separate from the behavioral utility claim.",
+      "status": "PRESERVED"
+    },
+    "task_validity": {
+      "original_verdict": "DECISION_TASK_VALIDATED",
+      "reasoning": "Task validity analysis confirms: ordinary observations cannot reveal P/S (BA=0.5), substrate observations can (BA=1.0), both alternatives available, task independently verifiable. Manifest metadata inaccuracy (61013 overlap) does not affect actual data partitioning.",
+      "status": "PRESERVED"
+    }
+  }
+}

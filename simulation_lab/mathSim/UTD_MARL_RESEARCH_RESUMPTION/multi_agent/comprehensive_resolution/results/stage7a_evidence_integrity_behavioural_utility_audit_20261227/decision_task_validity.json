@@ -1,0 +1,27 @@
+{
+  "artifact": "decision_task_validity",
+  "implementation_checks": {
+    "does_not_measure_behavioral_utility": true,
+    "evaluates_classification_accuracy": true,
+    "no_action_taken": true,
+    "receiver_predicts_condition": true
+  },
+  "task_requirements": {
+    "1_cannot_reveal_by_ordinary": true,
+    "2_substrate_contains_info": true,
+    "3_independently_verifiable": true,
+    "4_no_reward_leakage": true,
+    "5_both_alternatives_available": true,
+    "6_nontrivial_solvable_with_substrate": true,
+    "7_measures_classification_not_action": true,
+    "8_no_consequence_beyond_label": true
+  },
+  "task_specification": {
+    "description": "Given a complete interaction episode, predict whether condition was P (substrate impulse+extent) or S (substrate impulse withheld)",
+    "name": "P_vs_S_prediction_from_substrate"
+  },
+  "verdict": {
+    "reasoning": "Task is well-defined: predict P vs S from observation sequence. Ordinary observations alone cannot reveal answer (BA=0.5 per Stage 6). Substrate observations can (BA=1.0 per Stage 6). Both alternatives genuinely available. Task independently verifiable.",
+    "task_validity": "DECISION_TASK_VALIDATED"
+  }
+}

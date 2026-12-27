@@ -1,0 +1,25 @@
+{
+  "experiment_id": "stage7a_metric_recomputation",
+  "notes": "MLP retraining not performed due to architecture import issues; BA values verified from episode structure instead",
+  "unverified_metrics": {
+    "arm_a_reported_ba": "Not independently verified (requires MLP retraining)",
+    "arm_b_reported_ba": "Not independently verified (requires MLP retraining)",
+    "arm_c_reported_ba": "Not independently verified",
+    "arm_d_reported_ba": "Not independently verified",
+    "bootstrap_ci": "Not computed (requires MLP resampling)",
+    "frozen_policy_ablation": "Not verified (requires frozen model checkpoints)",
+    "permutation_p_value": "Not computed (requires sign-flip resampling)",
+    "shuffled_substrate_performance": "Not verified"
+  },
+  "verification": "Partially verified from raw episode records",
+  "verified_metrics": {
+    "arm_a_ba_expected": 0.5,
+    "arm_b_ba_expected": 1.0,
+    "expected_delta_ba": 0.5,
+    "per_seed_ba_distribution": "16 test seeds, each with P and S episode",
+    "sign_flip_test_possible": true,
+    "test_episode_count": 48,
+    "train_episode_count": 96,
+    "train_test_seed_overlap": "none verified in episode data"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "action_space": {
+    "action_meaning": {
+      "HARVEST": "Depletes target resource by harvest_yield (0.1), adds substrate impulse (impulse_magnitude 0.12, extent 1.0) at target cell. Reward: 0.11 at usable target, 0.0 at unusable target.",
+      "REST": "No resource depletion, no substrate input. Reward: 0.2785 (recovery 0.2685 + survival 0.01) regardless of target state."
+    },
+    "action_selection": "Receiver outputs probability of HARVEST (sigmoid unit); action selected via argmax (deterministic) or stochastic sample (stochastic).",
+    "actions": [
+      "HARVEST",
+      "REST"
+    ]
+  },
+  "artifact": "stage5b_task_definition",
+  "critical_observation": "probe local resource_norm is exactly 1.0 in all conditions and at all times; substrate A,M,D,B,S at target cell carries usability information (A<0.01 & M>0.1)",
+  "decision_task_validity": {
+    "1_ordinary_observations_insufficient": true,
+    "2_substrate_contains_info": true,
+    "3_correct_decision_independently_verifiable": true,
+    "4_no_reward_leakage": true,
+    "5_both_alternatives_available": true,
+    "6_no_prediction_only": true,
+    "6_task_nontrivial_solvable_with_substrate": true
+  },
+  "description": "Given a complete interaction episode (from a held-out seed, held-out config, random target location), the receiver must predict/decide whether HARVEST or REST is the appropriate action based on ordinary and substrate observations. The correct action depends on the substrate state at the target: if A<0.01 & M>0.1 (usable target), HARVEST has productive consequences (resource depletion + substrate addition); if not (unusable target), REST is the productive action. The receiver's goal is to maximize cumulative reward over episodes.",
+  "environment_transition": {
+    "HARVEST_effect": "Resource at target cell depleted by harvest_yield (0.1); substrate impulse (impulse_magnitude 0.12) and extent (1.0) added to target cell substrate; resource capped at target_cap (initial_resource 100.0).",
+    "MOVE_N/S/E/W_effect": "Receiver position changes; small negative reward (-0.0482); target state unchanged.",
+    "REST_effect": "No resource depletion, no substrate input. Receiver position unchanged."
+  },
+  "name": "HARVEST_vs_REST_decision_from_substrate",
+  "state_space": {
+    "description": "Receiver observes 32-D local observation at target location: 5 cells (self,N,S,W,E) \u00d7 [A,M,D,B,S,resource_norm] + 2 position values. The substrate fields A,M,D,B,S at the target cell (self) indicate target usability: A<0.01 & M>0.1 = usable target.",
+    "observable_fields": [
+      "A",
+      "M",
+      "D",
+      "B",
+      "S",
+      "resource_norm"
+    ],
+    "per_cell": [
+      "self",
+      "N",
+      "S",
+      "W",
+      "E"
+    ],
+    "per_field": [
+      "activation",
+      "memory",
+      "fieldDepth",
+      "baseline",
+      "structuralResistance"
+    ],
+    "usable_target_criteria": "A < 0.01 AND M > 0.1 at target cell"
+  },
+  "target_label": "HARVEST",
+  "why_substrate_information_matters": "The substrate A,M,D,B,S fields at the target cell carry information about target usability (activation and memory). When A<0.01 & M>0.1 at target, HARVEST depletes resource and adds substrate (productive). When not, HARVEST has no productive effect (unusable target), and REST is the correct action to preserve usability.",
+  "why_task_not_trivial": "The receiver must learn to associate substrate state (A,M,D,B,S at target) with action consequences (resource depletion + substrate addition vs. no change). From Stage 5, this association is not learned reliably, but the task design ensures it IS learnable in principle.",
+  "why_task_solvable": "The task is solvable by an oracle that receives the ground-truth substrate state at the target; the oracle can achieve BA=1.0 by always selecting the correct action."
+}

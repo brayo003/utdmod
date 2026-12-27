@@ -1,0 +1,46 @@
+{
+  "artifact": "stage5b_environmental_outcome_analysis",
+  "environmental_consequences_conclusion": "HARVEST at usable target depletes resource and adds substrate (consequential environmental change). HARVEST at unusable target produces no productive environmental change. REST preserves usability. From Stage 5, zero usable-target HARVEST actions were produced, so no consequential environmental changes were observed despite the reward fixture specifying 0.11 at usable target.",
+  "environmental_outcome_analysis": {
+    "harvest_consequences": {
+      "HARVEST_at_unusable_target": {
+        "description": "Target state: not (A<0.01 & M>0.1) (unusable target)",
+        "resource_depletion": "0.0 (no productive resource depletion at unusable target)",
+        "reward": 0.0,
+        "substrate_addition": "0.0 (no productive substrate addition at unusable target; frozen V2-I1 credited 0.10 but actual fixture gives 0.0)",
+        "usability_preserved": "True (HARVEST at unusable target does not change usability state)"
+      },
+      "HARVEST_at_usable_target": {
+        "description": "Target state: A<0.01 & M>0.1 (usable target)",
+        "resource_depletion": "Resource at target depleted by harvest_yield (0.1); resource goes from 100.0 to ~90.9 (0.1 depletion \u00d7 0.9 harvest yield factor)",
+        "reward": 0.11,
+        "substrate_addition": "Substrate impulse (impulse_magnitude 0.12) and extent (1.0) added to target cell substrate; substrate A,M,D,B,S fields updated",
+        "usability_preserved": "True if HARVEST at usable target preserves usability (A<0.01 & M>0.1 still approximately holds post-HARVEST); otherwise usability may be lost"
+      },
+      "MOVE_N/S/E/W": {
+        "description": "Movement actions change receiver position",
+        "resource_depletion": "0.0",
+        "reward": -0.0482,
+        "substrate_addition": "0.0",
+        "target_state_unchanged": "True"
+      },
+      "REST_at_any_state": {
+        "description": "REST action at any target state",
+        "resource_depletion": "0.0 (no resource depletion)",
+        "reward": 0.2785,
+        "substrate_addition": "0.0 (no substrate input)",
+        "usability_preserved": "True (REST preserves usability)"
+      }
+    },
+    "per_seed_outcomes": {},
+    "stage5_history_comparison": {
+      "historical_harvest_count_total": 0,
+      "historical_harvest_count_unusable": 0,
+      "historical_harvest_count_usable": 0,
+      "historical_harvest_reward_total": 0.0,
+      "historical_positive_seeds": 0,
+      "stage5_conclusion": "Zero usable-target HARVEST actions across all 5 seeds / 40 episodes; zero primary usable-target harvest reward. The intervention did not demonstrate exploitation (EXPLOITATION_NOT_DEMONSTRATED)."
+    }
+  },
+  "experiment_id": "stage5b_substrate_informed_consequential_action_20261227"
+}

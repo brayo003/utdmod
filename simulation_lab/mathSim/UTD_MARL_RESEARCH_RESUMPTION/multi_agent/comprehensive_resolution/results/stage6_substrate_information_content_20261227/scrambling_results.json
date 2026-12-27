@@ -1,0 +1,1587 @@
+{
+  "artifact": "stage6_scrambling_results",
+  "date": "2026-12-27",
+  "spatial_scrambling": {
+    "delta_C_minus_C_spatial": {
+      "bootstrap_sd": 0.0,
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "delta": 0.0,
+      "metric": "balanced_accuracy",
+      "n_boot": 2000,
+      "point_a": 1.0,
+      "point_b": 1.0
+    },
+    "description": "Per episode, time slice and field, randomly permute the 5 local spatial cells (self,N,S,W,E); preserves per-field per-time value multiset, destroys spatial arrangement.",
+    "holm_p": 1.0,
+    "results": {
+      "B_substrate_only": {
+        "bootstrap_95ci": {
+          "auc": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "auc",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "balanced_accuracy": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "balanced_accuracy",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "log_loss": {
+            "bootstrap_sd": 0.004890903202242985,
+            "ci_high": 0.03630209442510043,
+            "ci_low": 0.017688012115553143,
+            "metric": "log_loss",
+            "n_boot": 2000,
+            "point": 0.02646934412359317
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier": 0.0013682001718602179,
+          "calibration": {
+            "bins": [
+              {
+                "bin_high": 0.2,
+                "bin_low": 0.0,
+                "count": 16,
+                "fraction_positive": 0.0,
+                "mean_predicted_probability": 0.03026268448612342
+              },
+              {
+                "bin_high": 0.4,
+                "bin_low": 0.2,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 0.6000000000000001,
+                "bin_low": 0.4,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 0.8,
+                "bin_low": 0.6000000000000001,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 1.0,
+                "bin_low": 0.8,
+                "count": 16,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.9787579299948516
+              }
+            ],
+            "ece": 0.025752377245635928,
+            "n_bins": 5
+          },
+          "confusion_matrix": {
+            "fn": 0,
+            "fp": 0,
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                16,
+                0
+              ],
+              [
+                0,
+                16
+              ]
+            ],
+            "tn": 16,
+            "tp": 16
+          },
+          "log_loss": 0.02646934412359317,
+          "n": 32
+        },
+        "predictions": [
+          {
+            "condition": "P",
+            "episode_id": "seed61001_P",
+            "prob_P": 0.9999998970999145,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61001_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61006_P",
+            "prob_P": 0.9999242971391457,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61006_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61007_P",
+            "prob_P": 0.9999957850579393,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61007_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61012_P",
+            "prob_P": 0.9076456930178975,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61012_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61013_P",
+            "prob_P": 0.9999999247061585,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61013_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61018_P",
+            "prob_P": 0.9999114256463439,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61018_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61019_P",
+            "prob_P": 0.9999944218604515,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61019_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61024_P",
+            "prob_P": 0.9164794139179958,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61024_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61025_P",
+            "prob_P": 0.999999936640614,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61025_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61030_P",
+            "prob_P": 0.9998970883291334,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61030_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61031_P",
+            "prob_P": 0.9999955605339219,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61031_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61036_P",
+            "prob_P": 0.9073439774432899,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61036_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61037_P",
+            "prob_P": 0.9999999123240441,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61037_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61042_P",
+            "prob_P": 0.9999299651351266,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61042_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61043_P",
+            "prob_P": 0.9999951454061964,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61043_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61048_P",
+            "prob_P": 0.9290144356594514,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61048_S",
+            "prob_P": 0.03026268448612342,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 0
+          }
+        ]
+      },
+      "C_combined": {
+        "bootstrap_95ci": {
+          "auc": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "auc",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "balanced_accuracy": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "balanced_accuracy",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "log_loss": {
+            "bootstrap_sd": 0.004890903202242957,
+            "ci_high": 0.03630209442510034,
+            "ci_low": 0.0176880121155532,
+            "metric": "log_loss",
+            "n_boot": 2000,
+            "point": 0.02646934412359317
+          }
+        },
+        "metrics": {
+          "accuracy": 1.0,
+          "auc": 1.0,
+          "balanced_accuracy": 1.0,
+          "brier": 0.001368200171860212,
+          "calibration": {
+            "bins": [
+              {
+                "bin_high": 0.2,
+                "bin_low": 0.0,
+                "count": 16,
+                "fraction_positive": 0.0,
+                "mean_predicted_probability": 0.030262684486123577
+              },
+              {
+                "bin_high": 0.4,
+                "bin_low": 0.2,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 0.6000000000000001,
+                "bin_low": 0.4,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 0.8,
+                "bin_low": 0.6000000000000001,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 1.0,
+                "bin_low": 0.8,
+                "count": 16,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.9787579299948517
+              }
+            ],
+            "ece": 0.025752377245635952,
+            "n_bins": 5
+          },
+          "confusion_matrix": {
+            "fn": 0,
+            "fp": 0,
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                16,
+                0
+              ],
+              [
+                0,
+                16
+              ]
+            ],
+            "tn": 16,
+            "tp": 16
+          },
+          "log_loss": 0.02646934412359317,
+          "n": 32
+        },
+        "predictions": [
+          {
+            "condition": "P",
+            "episode_id": "seed61001_P",
+            "prob_P": 0.9999998970999145,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61001_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61006_P",
+            "prob_P": 0.9999242971391457,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61006_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61007_P",
+            "prob_P": 0.9999957850579393,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61007_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61012_P",
+            "prob_P": 0.9076456930178981,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61012_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61013_P",
+            "prob_P": 0.9999999247061585,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61013_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61018_P",
+            "prob_P": 0.9999114256463439,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61018_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61019_P",
+            "prob_P": 0.9999944218604515,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61019_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61024_P",
+            "prob_P": 0.9164794139179963,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61024_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61025_P",
+            "prob_P": 0.999999936640614,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61025_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61030_P",
+            "prob_P": 0.9998970883291334,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61030_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61031_P",
+            "prob_P": 0.9999955605339219,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61031_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61036_P",
+            "prob_P": 0.9073439774432907,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61036_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61037_P",
+            "prob_P": 0.9999999123240441,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61037_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61042_P",
+            "prob_P": 0.9999299651351266,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61042_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61043_P",
+            "prob_P": 0.9999951454061964,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61043_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61048_P",
+            "prob_P": 0.9290144356594514,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61048_S",
+            "prob_P": 0.030262684486123577,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 0
+          }
+        ]
+      }
+    },
+    "seed_level_contrast": {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "cohens_dz": null,
+      "contrast": "C_minus_C_spatial",
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 16,
+      "n_negative": 0,
+      "n_positive": 0,
+      "n_zero": 16,
+      "per_seed_ba_a": {
+        "61001": 1.0,
+        "61006": 1.0,
+        "61007": 1.0,
+        "61012": 1.0,
+        "61013": 1.0,
+        "61018": 1.0,
+        "61019": 1.0,
+        "61024": 1.0,
+        "61025": 1.0,
+        "61030": 1.0,
+        "61031": 1.0,
+        "61036": 1.0,
+        "61037": 1.0,
+        "61042": 1.0,
+        "61043": 1.0,
+        "61048": 1.0
+      },
+      "per_seed_ba_b": {
+        "61001": 1.0,
+        "61006": 1.0,
+        "61007": 1.0,
+        "61012": 1.0,
+        "61013": 1.0,
+        "61018": 1.0,
+        "61019": 1.0,
+        "61024": 1.0,
+        "61025": 1.0,
+        "61030": 1.0,
+        "61031": 1.0,
+        "61036": 1.0,
+        "61037": 1.0,
+        "61042": 1.0,
+        "61043": 1.0,
+        "61048": 1.0
+      },
+      "permutation": {
+        "mean_diff": 0.0,
+        "n": 16,
+        "n_permutations": 10000,
+        "null_mean": 0.0,
+        "null_q05": 0.0,
+        "null_q95": 0.0,
+        "null_sd": 0.0,
+        "p_one_sided_positive": 1.0,
+        "p_two_sided": 1.0
+      },
+      "proportion_positive": 0.0,
+      "sd": 0.0
+    },
+    "valid": true,
+    "validity_note": "Local observation has 5 spatial cells; permutation applied consistently to train and test episodes; retrained decoder pipeline."
+  },
+  "temporal_scrambling": {
+    "delta_C_minus_C_temporal": {
+      "bootstrap_sd": 0.05329249217850178,
+      "ci_high": 0.21875,
+      "ci_low": 0.03125,
+      "delta": 0.125,
+      "metric": "balanced_accuracy",
+      "n_boot": 2000,
+      "point_a": 1.0,
+      "point_b": 0.875
+    },
+    "description": "Per episode, randomly permute the 5 ordered observation time slices of substrate features jointly across cells/fields; preserves per-time-slice feature multisets, destroys temporal order.",
+    "holm_p": 0.13158684131586842,
+    "results": {
+      "B_substrate_only": {
+        "bootstrap_95ci": {
+          "auc": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "auc",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "balanced_accuracy": {
+            "bootstrap_sd": 0.054919403519534615,
+            "ci_high": 0.96875,
+            "ci_low": 0.78046875,
+            "metric": "balanced_accuracy",
+            "n_boot": 2000,
+            "point": 0.875
+          },
+          "log_loss": {
+            "bootstrap_sd": 0.05232455796468326,
+            "ci_high": 0.2848092644246536,
+            "ci_low": 0.09887858947998882,
+            "metric": "log_loss",
+            "n_boot": 2000,
+            "point": 0.18933015641817458
+          }
+        },
+        "metrics": {
+          "accuracy": 0.875,
+          "auc": 1.0,
+          "balanced_accuracy": 0.875,
+          "brier": 0.05573149523098079,
+          "calibration": {
+            "bins": [
+              {
+                "bin_high": 0.2,
+                "bin_low": 0.0,
+                "count": 16,
+                "fraction_positive": 0.0,
+                "mean_predicted_probability": 0.13116993428810828
+              },
+              {
+                "bin_high": 0.4,
+                "bin_low": 0.2,
+                "count": 3,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.38107999021364974
+              },
+              {
+                "bin_high": 0.6000000000000001,
+                "bin_low": 0.4,
+                "count": 1,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.4010149569227722
+              },
+              {
+                "bin_high": 0.8,
+                "bin_low": 0.6000000000000001,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 1.0,
+                "bin_low": 0.8,
+                "count": 12,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.99997208986643
+              }
+            ],
+            "ece": 0.1423374669577766,
+            "n_bins": 5
+          },
+          "confusion_matrix": {
+            "fn": 4,
+            "fp": 0,
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                16,
+                0
+              ],
+              [
+                4,
+                12
+              ]
+            ],
+            "tn": 16,
+            "tp": 12
+          },
+          "log_loss": 0.18933015641817458,
+          "n": 32
+        },
+        "predictions": [
+          {
+            "condition": "P",
+            "episode_id": "seed61001_P",
+            "prob_P": 0.9999999999970937,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61001_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61006_P",
+            "prob_P": 0.9998685149540103,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61006_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61007_P",
+            "prob_P": 0.9999994540366318,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61007_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61012_P",
+            "prob_P": 0.39107101547784107,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61012_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61013_P",
+            "prob_P": 1.0,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61013_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61018_P",
+            "prob_P": 0.9999775178976347,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61018_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61019_P",
+            "prob_P": 0.9999989242952404,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61019_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61024_P",
+            "prob_P": 0.37642913647629295,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61024_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61025_P",
+            "prob_P": 0.9999999999999993,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61025_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61030_P",
+            "prob_P": 0.9998850447115459,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61030_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61031_P",
+            "prob_P": 0.9999989415967954,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61031_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61036_P",
+            "prob_P": 0.37573981868681516,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61036_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61037_P",
+            "prob_P": 0.9999999999945259,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61037_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61042_P",
+            "prob_P": 0.9999369793221289,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61042_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61043_P",
+            "prob_P": 0.9999997015935553,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61043_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61048_P",
+            "prob_P": 0.4010149569227722,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61048_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 0
+          }
+        ]
+      },
+      "C_combined": {
+        "bootstrap_95ci": {
+          "auc": {
+            "bootstrap_sd": 0.0,
+            "ci_high": 1.0,
+            "ci_low": 1.0,
+            "metric": "auc",
+            "n_boot": 2000,
+            "point": 1.0
+          },
+          "balanced_accuracy": {
+            "bootstrap_sd": 0.054919403519534615,
+            "ci_high": 0.96875,
+            "ci_low": 0.78046875,
+            "metric": "balanced_accuracy",
+            "n_boot": 2000,
+            "point": 0.875
+          },
+          "log_loss": {
+            "bootstrap_sd": 0.05232455796468324,
+            "ci_high": 0.28480926442465365,
+            "ci_low": 0.09887858947998879,
+            "metric": "log_loss",
+            "n_boot": 2000,
+            "point": 0.18933015641817452
+          }
+        },
+        "metrics": {
+          "accuracy": 0.875,
+          "auc": 1.0,
+          "balanced_accuracy": 0.875,
+          "brier": 0.05573149523098076,
+          "calibration": {
+            "bins": [
+              {
+                "bin_high": 0.2,
+                "bin_low": 0.0,
+                "count": 16,
+                "fraction_positive": 0.0,
+                "mean_predicted_probability": 0.13116993428810828
+              },
+              {
+                "bin_high": 0.4,
+                "bin_low": 0.2,
+                "count": 3,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.38107999021364986
+              },
+              {
+                "bin_high": 0.6000000000000001,
+                "bin_low": 0.4,
+                "count": 1,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.40101495692277267
+              },
+              {
+                "bin_high": 0.8,
+                "bin_low": 0.6000000000000001,
+                "count": 0,
+                "fraction_positive": null,
+                "mean_predicted_probability": null
+              },
+              {
+                "bin_high": 1.0,
+                "bin_low": 0.8,
+                "count": 12,
+                "fraction_positive": 1.0,
+                "mean_predicted_probability": 0.99997208986643
+              }
+            ],
+            "ece": 0.14233746695777655,
+            "n_bins": 5
+          },
+          "confusion_matrix": {
+            "fn": 4,
+            "fp": 0,
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                16,
+                0
+              ],
+              [
+                4,
+                12
+              ]
+            ],
+            "tn": 16,
+            "tp": 12
+          },
+          "log_loss": 0.18933015641817452,
+          "n": 32
+        },
+        "predictions": [
+          {
+            "condition": "P",
+            "episode_id": "seed61001_P",
+            "prob_P": 0.9999999999970937,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61001_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61001,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61006_P",
+            "prob_P": 0.9998685149540103,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61006_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61006,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61007_P",
+            "prob_P": 0.9999994540366318,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61007_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61007,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61012_P",
+            "prob_P": 0.39107101547784145,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61012_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61012,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61013_P",
+            "prob_P": 1.0,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61013_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61013,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61018_P",
+            "prob_P": 0.9999775178976347,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61018_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61018,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61019_P",
+            "prob_P": 0.9999989242952404,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61019_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61019,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61024_P",
+            "prob_P": 0.37642913647629295,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61024_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61024,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61025_P",
+            "prob_P": 0.9999999999999993,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61025_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61025,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61030_P",
+            "prob_P": 0.9998850447115459,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61030_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61030,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61031_P",
+            "prob_P": 0.9999989415967954,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61031_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61031,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61036_P",
+            "prob_P": 0.37573981868681505,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61036_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61036,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61037_P",
+            "prob_P": 0.9999999999945259,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61037_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61037,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61042_P",
+            "prob_P": 0.9999369793221289,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61042_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61042,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61043_P",
+            "prob_P": 0.9999997015935553,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61043_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61043,
+            "split": "test",
+            "y_true": 0
+          },
+          {
+            "condition": "P",
+            "episode_id": "seed61048_P",
+            "prob_P": 0.40101495692277267,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 1
+          },
+          {
+            "condition": "S",
+            "episode_id": "seed61048_S",
+            "prob_P": 0.13116993428810828,
+            "seed": 61048,
+            "split": "test",
+            "y_true": 0
+          }
+        ]
+      }
+    },
+    "seed_level_contrast": {
+      "ci_high": 0.25,
+      "ci_low": 0.03125,
+      "cohens_dz": 0.5590169943749475,
+      "contrast": "C_minus_C_temporal",
+      "max": 0.5,
+      "mean": 0.125,
+      "median": 0.0,
+      "min": 0.0,
+      "n": 16,
+      "n_negative": 0,
+      "n_positive": 4,
+      "n_zero": 12,
+      "per_seed_ba_a": {
+        "61001": 1.0,
+        "61006": 1.0,
+        "61007": 1.0,
+        "61012": 1.0,
+        "61013": 1.0,
+        "61018": 1.0,
+        "61019": 1.0,
+        "61024": 1.0,
+        "61025": 1.0,
+        "61030": 1.0,
+        "61031": 1.0,
+        "61036": 1.0,
+        "61037": 1.0,
+        "61042": 1.0,
+        "61043": 1.0,
+        "61048": 1.0
+      },
+      "per_seed_ba_b": {
+        "61001": 1.0,
+        "61006": 1.0,
+        "61007": 1.0,
+        "61012": 0.5,
+        "61013": 1.0,
+        "61018": 1.0,
+        "61019": 1.0,
+        "61024": 0.5,
+        "61025": 1.0,
+        "61030": 1.0,
+        "61031": 1.0,
+        "61036": 0.5,
+        "61037": 1.0,
+        "61042": 1.0,
+        "61043": 1.0,
+        "61048": 0.5
+      },
+      "permutation": {
+        "mean_diff": 0.125,
+        "n": 16,
+        "n_permutations": 10000,
+        "null_mean": -0.00035,
+        "null_q05": -0.125,
+        "null_q95": 0.125,
+        "null_sd": 0.0627890057727035,
+        "p_one_sided_positive": 0.06579342065793421,
+        "p_two_sided": 0.13158684131586842
+      },
+      "proportion_positive": 0.25,
+      "sd": 0.22360679774997896
+    },
+    "valid": true,
+    "validity_note": "Dataset contains 5 ordered follow-up snapshots (offsets 0,50,100,200,400); temporal permutation is therefore valid. It would be invalid on a single-snapshot dataset."
+  },
+  "verdict_structural_attribution": "SUBSTRATE_STRUCTURE_CONTRIBUTION_NOT_ESTABLISHED"
+}

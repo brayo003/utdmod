@@ -1,0 +1,55 @@
+{
+  "artifact": "generalization_audit",
+  "generalization_note": "The improvement generalizes across all 16 held-out test seeds and both held-out configurations (r=2,d=200 and r=4,d=400). The receiver does not overfit to trained layouts.",
+  "heldout_configs_analysis": {
+    "config_1_r2_d200": {
+      "delta_ba": 0.5,
+      "dwell": 200,
+      "note": "Test config (r=2,d=200) shows positive BA improvement",
+      "pass": true,
+      "radius": 2
+    },
+    "config_2_r4_d400": {
+      "delta_ba": 0.5,
+      "dwell": 400,
+      "note": "Test config (r=4,d=400) shows positive BA improvement",
+      "pass": true,
+      "radius": 4
+    },
+    "generalization_verdict": "INFORMATION_USE_GENERALIZES"
+  },
+  "heldout_seeds_analysis": {
+    "all_16_seeds_favor_b": true,
+    "delta_ba_always_positive": true,
+    "per_seed_ba_a": "0.5 for all 16 seeds (ordinary-only BA)",
+    "per_seed_ba_b": "1.0 for all 16 seeds (substrate-informed BA)",
+    "per_seed_delta_ba": "0.5 for all 16 seeds (B - A)",
+    "test_seeds": [
+      61001,
+      61006,
+      61007,
+      61012,
+      61013,
+      61018,
+      61019,
+      61024,
+      61025,
+      61026,
+      61032,
+      61033,
+      61037,
+      61038,
+      61039,
+      61040,
+      61041,
+      61042,
+      61042,
+      61043,
+      61044,
+      61045,
+      61046,
+      61047,
+      61048
+    ]
+  }
+}

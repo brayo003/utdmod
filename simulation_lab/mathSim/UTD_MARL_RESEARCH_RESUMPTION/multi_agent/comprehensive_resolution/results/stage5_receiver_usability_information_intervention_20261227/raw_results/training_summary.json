@@ -1,0 +1,2702 @@
+{
+  "artifact": "STAGE5_USABILITY_INTERVENTION_TRAINING_SUMMARY",
+  "complete_runs": 20,
+  "conditions": [
+    "A_CURRENT",
+    "B_USABILITY_INFORMATION",
+    "C_SHUFFLED_USABILITY_CONTROL",
+    "D_PRIVILEGED_REFERENCE"
+  ],
+  "distance_cycle": [
+    6,
+    3,
+    6
+  ],
+  "ppo_config": {
+    "advantage_estimator": "gae",
+    "clip_epsilon": 0.2,
+    "entropy_coeff": 0.01,
+    "epochs": 4,
+    "gamma": 0.99,
+    "grad_clip": 0.5,
+    "hidden_dim": 64,
+    "lam": 0.95,
+    "lr": 0.0003,
+    "mini_batch_size": 128,
+    "n_actions": 6,
+    "value_coeff": 0.5
+  },
+  "runs": [
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw",
+      "checkpoint": "checkpoints/A_CURRENT/seed955001.pt",
+      "checkpoint_sha256": "420cdca1c4107168c328ffec8dac3e52b7da35d9ebd5c09a8f21f45f7e3c4cb9",
+      "complete": true,
+      "condition": "A_CURRENT",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw",
+        "description": "Existing UTD_RAW 32-d local observation, corrected log preprocessing, H=1",
+        "obs_dim": 32,
+        "observation_mode": "current",
+        "preprocessing": "log",
+        "role": "CURRENT unmodified observation control",
+        "short": "A"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 3.4166666666666665,
+      "mean_episode_discovery_rate": 0.3333333333333333,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.02500000037252903,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.25,
+      "mean_episode_harvest_credited": 0.041666667287548385,
+      "mean_episode_harvest_original": 19.395833622353774,
+      "mean_episode_reward_objective": 7.6126727072987705,
+      "mean_episode_reward_original": 27.96683945308905,
+      "obs_dim": 32,
+      "preprocessing": "log",
+      "record_path": "raw_results/A_CURRENT/seed955001/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955001,
+      "training_wall_seconds": 188.42232656478882
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw",
+      "checkpoint": "checkpoints/A_CURRENT/seed955002.pt",
+      "checkpoint_sha256": "913a8472b6a268ec9c005580f2b20806c8db961cd174a4d088fc8bc9f6c6cd2d",
+      "complete": true,
+      "condition": "A_CURRENT",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw",
+        "description": "Existing UTD_RAW 32-d local observation, corrected log preprocessing, H=1",
+        "obs_dim": 32,
+        "observation_mode": "current",
+        "preprocessing": "log",
+        "role": "CURRENT unmodified observation control",
+        "short": "A"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.0,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 8.40416679189851,
+      "mean_episode_reward_objective": 6.054846384407331,
+      "mean_episode_reward_original": 16.400679762902048,
+      "obs_dim": 32,
+      "preprocessing": "log",
+      "record_path": "raw_results/A_CURRENT/seed955002/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955002,
+      "training_wall_seconds": 183.9227330684662
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw",
+      "checkpoint": "checkpoints/A_CURRENT/seed955003.pt",
+      "checkpoint_sha256": "0d25ff5b53b767042ab91783442fc9136eeff85bb870ca7b507f10ee05042dd2",
+      "complete": true,
+      "condition": "A_CURRENT",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw",
+        "description": "Existing UTD_RAW 32-d local observation, corrected log preprocessing, H=1",
+        "obs_dim": 32,
+        "observation_mode": "current",
+        "preprocessing": "log",
+        "role": "CURRENT unmodified observation control",
+        "short": "A"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 2.4583333333333335,
+      "mean_episode_discovery_rate": 0.041666666666666664,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.004166666728754838,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.041666666666666664,
+      "mean_episode_harvest_credited": 0.15833333569268385,
+      "mean_episode_harvest_original": 36.766667214532696,
+      "mean_episode_reward_objective": 6.16998069275481,
+      "mean_episode_reward_original": 44.778314049743734,
+      "obs_dim": 32,
+      "preprocessing": "log",
+      "record_path": "raw_results/A_CURRENT/seed955003/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955003,
+      "training_wall_seconds": 143.57785272598267
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw",
+      "checkpoint": "checkpoints/A_CURRENT/seed955004.pt",
+      "checkpoint_sha256": "4f24f8dd1e39aac012c8afd1e5b0c027c0b417ae134c74a1cfe0b7778df20a00",
+      "complete": true,
+      "condition": "A_CURRENT",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw",
+        "description": "Existing UTD_RAW 32-d local observation, corrected log preprocessing, H=1",
+        "obs_dim": 32,
+        "observation_mode": "current",
+        "preprocessing": "log",
+        "role": "CURRENT unmodified observation control",
+        "short": "A"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.9166666666666666,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.06666666766007741,
+      "mean_episode_harvest_original": 35.720833865615226,
+      "mean_episode_reward_objective": 6.918374567603071,
+      "mean_episode_reward_original": 43.7267079372347,
+      "obs_dim": 32,
+      "preprocessing": "log",
+      "record_path": "raw_results/A_CURRENT/seed955004/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955004,
+      "training_wall_seconds": 145.64425611495972
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw",
+      "checkpoint": "checkpoints/A_CURRENT/seed955005.pt",
+      "checkpoint_sha256": "bfd7d1da900f435d411877346873e4d54d1ece809b5d293af4d964e6426750db",
+      "complete": true,
+      "condition": "A_CURRENT",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw",
+        "description": "Existing UTD_RAW 32-d local observation, corrected log preprocessing, H=1",
+        "obs_dim": 32,
+        "observation_mode": "current",
+        "preprocessing": "log",
+        "role": "CURRENT unmodified observation control",
+        "short": "A"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 1.125,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.09583333476136129,
+      "mean_episode_harvest_original": 59.31666755055388,
+      "mean_episode_reward_objective": 6.479472744239804,
+      "mean_episode_reward_original": 67.30030610959511,
+      "obs_dim": 32,
+      "preprocessing": "log",
+      "record_path": "raw_results/A_CURRENT/seed955005/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955005,
+      "training_wall_seconds": 142.94230937957764
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw_plus_prestep_usability",
+      "checkpoint": "checkpoints/B_USABILITY_INFORMATION/seed955001.pt",
+      "checkpoint_sha256": "3ef91cdd57d892ff240c42e38d6ee5d2e115516bf08b89c4f962b432fe6fa432",
+      "complete": true,
+      "condition": "B_USABILITY_INFORMATION",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_prestep_usability",
+        "description": "Existing 32-d UTD_RAW observation plus one pre-decision target-usability bit",
+        "obs_dim": 33,
+        "observation_mode": "usability_information",
+        "preprocessing": "log",
+        "role": "USABILITY-INFORMATION intervention",
+        "short": "B"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.4166666666666667,
+      "mean_episode_discovery_rate": 0.041666666666666664,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.008333333457509676,
+      "mean_episode_harvest_original": 10.658333492154876,
+      "mean_episode_reward_objective": 6.0971231946411235,
+      "mean_episode_reward_original": 18.755456592305563,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/B_USABILITY_INFORMATION/seed955001/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955001,
+      "training_wall_seconds": 145.32649087905884
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw_plus_prestep_usability",
+      "checkpoint": "checkpoints/B_USABILITY_INFORMATION/seed955002.pt",
+      "checkpoint_sha256": "f485cd89f626e4b07ce5ab0d697377ad614f7f7aec5ee5826bc70c565e188060",
+      "complete": true,
+      "condition": "B_USABILITY_INFORMATION",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_prestep_usability",
+        "description": "Existing 32-d UTD_RAW observation plus one pre-decision target-usability bit",
+        "obs_dim": 33,
+        "observation_mode": "usability_information",
+        "preprocessing": "log",
+        "role": "USABILITY-INFORMATION intervention",
+        "short": "B"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.2916666666666667,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 7.587500113062561,
+      "mean_episode_reward_objective": 6.228341913588035,
+      "mean_episode_reward_original": 15.590841971260184,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/B_USABILITY_INFORMATION/seed955002/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955002,
+      "training_wall_seconds": 146.08641052246094
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw_plus_prestep_usability",
+      "checkpoint": "checkpoints/B_USABILITY_INFORMATION/seed955003.pt",
+      "checkpoint_sha256": "12c80e6d4d0de306d4599001b0d80332fc22a4390b3cca139a4b443d9bb7cf7c",
+      "complete": true,
+      "condition": "B_USABILITY_INFORMATION",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_prestep_usability",
+        "description": "Existing 32-d UTD_RAW observation plus one pre-decision target-usability bit",
+        "obs_dim": 33,
+        "observation_mode": "usability_information",
+        "preprocessing": "log",
+        "role": "USABILITY-INFORMATION intervention",
+        "short": "B"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.6666666666666666,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 3.09166671273609,
+      "mean_episode_reward_objective": 6.672364721734387,
+      "mean_episode_reward_original": 11.11819816128506,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/B_USABILITY_INFORMATION/seed955003/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955003,
+      "training_wall_seconds": 149.79915738105774
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw_plus_prestep_usability",
+      "checkpoint": "checkpoints/B_USABILITY_INFORMATION/seed955004.pt",
+      "checkpoint_sha256": "197d2dd42fd63a391bca6dc6e1470826d06896f1241ebd11d057f1f2c171be10",
+      "complete": true,
+      "condition": "B_USABILITY_INFORMATION",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_prestep_usability",
+        "description": "Existing 32-d UTD_RAW observation plus one pre-decision target-usability bit",
+        "obs_dim": 33,
+        "observation_mode": "usability_information",
+        "preprocessing": "log",
+        "role": "USABILITY-INFORMATION intervention",
+        "short": "B"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.75,
+      "mean_episode_discovery_rate": 0.20833333333333334,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 4.89166673955818,
+      "mean_episode_reward_objective": 6.816060968946355,
+      "mean_episode_reward_original": 13.120227689427944,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/B_USABILITY_INFORMATION/seed955004/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955004,
+      "training_wall_seconds": 147.12169861793518
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "utd_raw_plus_prestep_usability",
+      "checkpoint": "checkpoints/B_USABILITY_INFORMATION/seed955005.pt",
+      "checkpoint_sha256": "1b2bb5470122fb78802ec8f49148818b193ef978f00e21718935291d1d24ff88",
+      "complete": true,
+      "condition": "B_USABILITY_INFORMATION",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_prestep_usability",
+        "description": "Existing 32-d UTD_RAW observation plus one pre-decision target-usability bit",
+        "obs_dim": 33,
+        "observation_mode": "usability_information",
+        "preprocessing": "log",
+        "role": "USABILITY-INFORMATION intervention",
+        "short": "B"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.08333333333333333,
+      "mean_episode_discovery_rate": 0.041666666666666664,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 17.462500260211527,
+      "mean_episode_reward_objective": 6.298547354488012,
+      "mean_episode_reward_original": 25.494380727565538,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/B_USABILITY_INFORMATION/seed955005/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955005,
+      "training_wall_seconds": 150.04284477233887
+    },
+    {
+      "c_marginal_rate": 0.89375,
+      "channel": "utd_raw_plus_shuffled_usability",
+      "checkpoint": "checkpoints/C_SHUFFLED_USABILITY_CONTROL/seed955001.pt",
+      "checkpoint_sha256": "ca5e0c9b3d75d7bad61d30ed5953eba2de3894319bc7c23cf0fe47e18c87ef0e",
+      "complete": true,
+      "condition": "C_SHUFFLED_USABILITY_CONTROL",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_shuffled_usability",
+        "description": "Existing 32-d UTD_RAW observation plus deterministic shuffled Bernoulli usability control bit",
+        "obs_dim": 33,
+        "observation_mode": "shuffled_usability_control",
+        "preprocessing": "log",
+        "role": "SHUFFLED-USABILITY-CONTROL",
+        "short": "C"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.20833333333333334,
+      "mean_episode_discovery_rate": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.004166666728754838,
+      "mean_episode_harvest_original": 18.520833609315257,
+      "mean_episode_reward_objective": 6.09828066030362,
+      "mean_episode_reward_original": 26.527447380047914,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/C_SHUFFLED_USABILITY_CONTROL/seed955001/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955001,
+      "training_wall_seconds": 147.90613842010498
+    },
+    {
+      "c_marginal_rate": 0.89375,
+      "channel": "utd_raw_plus_shuffled_usability",
+      "checkpoint": "checkpoints/C_SHUFFLED_USABILITY_CONTROL/seed955002.pt",
+      "checkpoint_sha256": "d8975adb6c4970ab755b478480434417c18feb0dbdb09e5e3684154bcefc096f",
+      "complete": true,
+      "condition": "C_SHUFFLED_USABILITY_CONTROL",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_shuffled_usability",
+        "description": "Existing 32-d UTD_RAW observation plus deterministic shuffled Bernoulli usability control bit",
+        "obs_dim": 33,
+        "observation_mode": "shuffled_usability_control",
+        "preprocessing": "log",
+        "role": "SHUFFLED-USABILITY-CONTROL",
+        "short": "C"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 1.4166666666666667,
+      "mean_episode_discovery_rate": 0.25,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.004166666728754838,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.041666666666666664,
+      "mean_episode_harvest_credited": 0.008333333457509676,
+      "mean_episode_harvest_original": 5.108333409453432,
+      "mean_episode_reward_objective": 6.763680444099009,
+      "mean_episode_reward_original": 13.438680537200222,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/C_SHUFFLED_USABILITY_CONTROL/seed955002/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955002,
+      "training_wall_seconds": 152.0318922996521
+    },
+    {
+      "c_marginal_rate": 0.89375,
+      "channel": "utd_raw_plus_shuffled_usability",
+      "checkpoint": "checkpoints/C_SHUFFLED_USABILITY_CONTROL/seed955003.pt",
+      "checkpoint_sha256": "fa8ee7cb528f60eaa8eeca0a87ba125b7e2f415cee3b431b45f76931c312a0c3",
+      "complete": true,
+      "condition": "C_SHUFFLED_USABILITY_CONTROL",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_shuffled_usability",
+        "description": "Existing 32-d UTD_RAW observation plus deterministic shuffled Bernoulli usability control bit",
+        "obs_dim": 33,
+        "observation_mode": "shuffled_usability_control",
+        "preprocessing": "log",
+        "role": "SHUFFLED-USABILITY-CONTROL",
+        "short": "C"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.4166666666666667,
+      "mean_episode_discovery_rate": 0.041666666666666664,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.004166666728754838,
+      "mean_episode_harvest_original": 5.770833419325451,
+      "mean_episode_reward_objective": 6.354819123012324,
+      "mean_episode_reward_original": 13.842319175135344,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/C_SHUFFLED_USABILITY_CONTROL/seed955003/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955003,
+      "training_wall_seconds": 150.57130670547485
+    },
+    {
+      "c_marginal_rate": 0.89375,
+      "channel": "utd_raw_plus_shuffled_usability",
+      "checkpoint": "checkpoints/C_SHUFFLED_USABILITY_CONTROL/seed955004.pt",
+      "checkpoint_sha256": "3c0f23311304ce7e1b005c9a45e6311dfcaee9ec26b764434638af5b6cdc832a",
+      "complete": true,
+      "condition": "C_SHUFFLED_USABILITY_CONTROL",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_shuffled_usability",
+        "description": "Existing 32-d UTD_RAW observation plus deterministic shuffled Bernoulli usability control bit",
+        "obs_dim": 33,
+        "observation_mode": "shuffled_usability_control",
+        "preprocessing": "log",
+        "role": "SHUFFLED-USABILITY-CONTROL",
+        "short": "C"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 1.125,
+      "mean_episode_discovery_rate": 0.20833333333333334,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.004166666728754838,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.041666666666666664,
+      "mean_episode_harvest_credited": 0.020833333643774193,
+      "mean_episode_harvest_original": 9.975000148639083,
+      "mean_episode_reward_objective": 6.854656737297773,
+      "mean_episode_reward_original": 18.204656818377163,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/C_SHUFFLED_USABILITY_CONTROL/seed955004/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955004,
+      "training_wall_seconds": 153.3758668899536
+    },
+    {
+      "c_marginal_rate": 0.89375,
+      "channel": "utd_raw_plus_shuffled_usability",
+      "checkpoint": "checkpoints/C_SHUFFLED_USABILITY_CONTROL/seed955005.pt",
+      "checkpoint_sha256": "9c9c210017ac25a649256f5775b9cab797c97532f960a4338759f9cbd366a7e0",
+      "complete": true,
+      "condition": "C_SHUFFLED_USABILITY_CONTROL",
+      "condition_spec": {
+        "base_pilot_condition": "UTD_RAW",
+        "channel": "utd_raw_plus_shuffled_usability",
+        "description": "Existing 32-d UTD_RAW observation plus deterministic shuffled Bernoulli usability control bit",
+        "obs_dim": 33,
+        "observation_mode": "shuffled_usability_control",
+        "preprocessing": "log",
+        "role": "SHUFFLED-USABILITY-CONTROL",
+        "short": "C"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 0.25,
+      "mean_episode_discovery_rate": 0.08333333333333333,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.0,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.0,
+      "mean_episode_harvest_credited": 0.0,
+      "mean_episode_harvest_original": 17.758333597953122,
+      "mean_episode_reward_objective": 6.183532585312302,
+      "mean_episode_reward_original": 25.79603262649228,
+      "obs_dim": 33,
+      "preprocessing": "log",
+      "record_path": "raw_results/C_SHUFFLED_USABILITY_CONTROL/seed955005/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955005,
+      "training_wall_seconds": 149.94296646118164
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "privileged",
+      "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955001.pt",
+      "checkpoint_sha256": "e193e606fe95dbed75f3bc518a21259b41297ddde3c09f5b5a2da2478299d930",
+      "complete": true,
+      "condition": "D_PRIVILEGED_REFERENCE",
+      "condition_spec": {
+        "base_pilot_condition": "PRIVILEGED",
+        "channel": "privileged",
+        "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+        "obs_dim": 32,
+        "observation_mode": "privileged_reference",
+        "preprocessing": "identity",
+        "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+        "short": "D"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 7.0,
+      "mean_episode_discovery_rate": 0.75,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.05000000074505806,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.5,
+      "mean_episode_harvest_credited": 0.06250000093132257,
+      "mean_episode_harvest_original": 11.391666836415729,
+      "mean_episode_reward_objective": 9.46892153219475,
+      "mean_episode_reward_original": 21.22725504671689,
+      "obs_dim": 32,
+      "preprocessing": "identity",
+      "record_path": "raw_results/D_PRIVILEGED_REFERENCE/seed955001/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955001,
+      "training_wall_seconds": 149.63556337356567
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "privileged",
+      "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955002.pt",
+      "checkpoint_sha256": "402f01c6f78c2992e08047e9a7f427e8200d4c54f7875253e61d43f76f07d70d",
+      "complete": true,
+      "condition": "D_PRIVILEGED_REFERENCE",
+      "condition_spec": {
+        "base_pilot_condition": "PRIVILEGED",
+        "channel": "privileged",
+        "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+        "obs_dim": 32,
+        "observation_mode": "privileged_reference",
+        "preprocessing": "identity",
+        "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+        "short": "D"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 6.125,
+      "mean_episode_discovery_rate": 0.625,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.04583333401630322,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.4583333333333333,
+      "mean_episode_harvest_credited": 0.07916666784634192,
+      "mean_episode_harvest_original": 8.675000129267573,
+      "mean_episode_reward_objective": 8.714301740246205,
+      "mean_episode_reward_original": 18.030968572401132,
+      "obs_dim": 32,
+      "preprocessing": "identity",
+      "record_path": "raw_results/D_PRIVILEGED_REFERENCE/seed955002/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955002,
+      "training_wall_seconds": 146.32232284545898
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "privileged",
+      "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955003.pt",
+      "checkpoint_sha256": "d603818902ae3f5c22e2eca6b0587cf43273369d518326495e8d189355e540d5",
+      "complete": true,
+      "condition": "D_PRIVILEGED_REFERENCE",
+      "condition_spec": {
+        "base_pilot_condition": "PRIVILEGED",
+        "channel": "privileged",
+        "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+        "obs_dim": 32,
+        "observation_mode": "privileged_reference",
+        "preprocessing": "identity",
+        "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+        "short": "D"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 3.2916666666666665,
+      "mean_episode_discovery_rate": 0.3333333333333333,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.041666667287548385,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.4166666666666667,
+      "mean_episode_harvest_credited": 0.1625000024214387,
+      "mean_episode_harvest_original": 33.850000504404306,
+      "mean_episode_reward_objective": 7.629066362317341,
+      "mean_episode_reward_original": 42.191566415946,
+      "obs_dim": 32,
+      "preprocessing": "identity",
+      "record_path": "raw_results/D_PRIVILEGED_REFERENCE/seed955003/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955003,
+      "training_wall_seconds": 150.55463814735413
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "privileged",
+      "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955004.pt",
+      "checkpoint_sha256": "b8d056c856634320891aac2d3f755ee8e6018bb2e348b90bc248ed800723ba82",
+      "complete": true,
+      "condition": "D_PRIVILEGED_REFERENCE",
+      "condition_spec": {
+        "base_pilot_condition": "PRIVILEGED",
+        "channel": "privileged",
+        "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+        "obs_dim": 32,
+        "observation_mode": "privileged_reference",
+        "preprocessing": "identity",
+        "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+        "short": "D"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 3.7083333333333335,
+      "mean_episode_discovery_rate": 0.375,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.037500000558793545,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.375,
+      "mean_episode_harvest_credited": 0.12083333513389032,
+      "mean_episode_harvest_original": 28.029167084333796,
+      "mean_episode_reward_objective": 7.98682130232919,
+      "mean_episode_reward_original": 36.50348803567855,
+      "obs_dim": 32,
+      "preprocessing": "identity",
+      "record_path": "raw_results/D_PRIVILEGED_REFERENCE/seed955004/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955004,
+      "training_wall_seconds": 147.43771529197693
+    },
+    {
+      "c_marginal_rate": null,
+      "channel": "privileged",
+      "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955005.pt",
+      "checkpoint_sha256": "b7f23d08c1b905aaa331510c1c1695488221162124e3e84f438fb5884523c569",
+      "complete": true,
+      "condition": "D_PRIVILEGED_REFERENCE",
+      "condition_spec": {
+        "base_pilot_condition": "PRIVILEGED",
+        "channel": "privileged",
+        "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+        "obs_dim": 32,
+        "observation_mode": "privileged_reference",
+        "preprocessing": "identity",
+        "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+        "short": "D"
+      },
+      "episodes_completed": 24,
+      "episodes_planned": 24,
+      "errors": [],
+      "mean_episode_at_target_steps": 6.625,
+      "mean_episode_discovery_rate": 0.4583333333333333,
+      "mean_episode_harvest_at_usable_target_pre_reward": 0.06666666766007741,
+      "mean_episode_harvest_at_usable_target_pre_steps": 0.6666666666666666,
+      "mean_episode_harvest_credited": 0.15000000223517418,
+      "mean_episode_harvest_original": 21.050000313669443,
+      "mean_episode_reward_objective": 8.297373798753446,
+      "mean_episode_reward_original": 29.94320723915007,
+      "obs_dim": 32,
+      "preprocessing": "identity",
+      "record_path": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_record.json",
+      "reward_mode": "target_harvest_shaped",
+      "train_schedule": [
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C1",
+          "distance": 3
+        },
+        {
+          "config_id": "C5",
+          "distance": 3
+        },
+        {
+          "config_id": "C3",
+          "distance": 3
+        },
+        {
+          "config_id": "C8",
+          "distance": 3
+        },
+        {
+          "config_id": "C7",
+          "distance": 3
+        },
+        {
+          "config_id": "C6",
+          "distance": 3
+        },
+        {
+          "config_id": "C2",
+          "distance": 3
+        },
+        {
+          "config_id": "C4",
+          "distance": 3
+        },
+        {
+          "config_id": "C1",
+          "distance": 6
+        },
+        {
+          "config_id": "C5",
+          "distance": 6
+        },
+        {
+          "config_id": "C3",
+          "distance": 6
+        },
+        {
+          "config_id": "C2",
+          "distance": 6
+        },
+        {
+          "config_id": "C4",
+          "distance": 6
+        },
+        {
+          "config_id": "C7",
+          "distance": 6
+        },
+        {
+          "config_id": "C6",
+          "distance": 6
+        },
+        {
+          "config_id": "C8",
+          "distance": 6
+        }
+      ],
+      "training_seed": 955005,
+      "training_wall_seconds": 148.4434814453125
+    }
+  ],
+  "seeds": [
+    955001,
+    955002,
+    955003,
+    955004,
+    955005
+  ],
+  "total_runs": 20,
+  "train_episodes_per_seed": 24,
+  "version": "1.0",
+  "wall_seconds": 1537.7725045681
+}

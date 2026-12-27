@@ -1,0 +1,34 @@
+{
+  "architecture_description": "MLP (multi-layer perceptron) classifier",
+  "artifact": "receiver_architecture_audit",
+  "critical_observation": "probe local resource_norm is exactly 1.0 in all conditions (P, S, N) and at all times",
+  "input_specification": {
+    "feature_source": "32-D production local observation at 5 decoder time offsets [0, 50, 100, 200, 400]",
+    "input_dim": 160,
+    "input_type": "combined ordinary + substrate features",
+    "preprocessing": "arm-dependent: A zeroes substrate, B uses full, C zeroes substrate, D shuffles substrate"
+  },
+  "model_details": {
+    "batch_size": 32,
+    "hidden_layers": "[64, 32] with ReLU activation and 0.1 dropout",
+    "loss_function": "binary cross-entropy (BCE)",
+    "model_type": "MLP (multi-layer perceptron)",
+    "optimizer": "Adam with lr=0.001",
+    "output_activation": "sigmoid",
+    "output_layer": "single sigmoid unit \u2192 probability of condition P",
+    "training_epochs": 200
+  },
+  "observation_interface": {
+    "decoder_offsets": "[0, 50, 100, 200, 400]",
+    "format": "32-D vector: 5 cells \u00d7 [A,M,D,B,S,resource_norm] + 2 position",
+    "per_offset_content": "5 cells \u00d7 6 fields (A,M,D,B,S,resource_norm) + 2 position = 32 features per time",
+    "source": "env._obs_single(agent_idx=1)"
+  },
+  "therefore": "Arm A (ordinary-only) cannot distinguish P from S using only resource_norm + position, since these are constant",
+  "training_protocol": {
+    "identical_across_arms": true,
+    "model_reinitialization": "model reinitialized fresh for each arm",
+    "training_data": "34 train seeds \u00d7 3 conditions = 96 episodes",
+    "treatment_difference_only": "substrate access (zeroed/shuffled/full)"
+  }
+}

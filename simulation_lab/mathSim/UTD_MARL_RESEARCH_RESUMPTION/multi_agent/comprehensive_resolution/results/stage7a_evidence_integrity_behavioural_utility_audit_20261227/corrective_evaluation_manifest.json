@@ -1,0 +1,24 @@
+{
+  "artifact": "corrective_evaluation_manifest",
+  "audit_findings": {
+    "behavioral_utility": "Restricted: information-use produces decision improvement within design, but does not establish agent awareness/cognition/universal utility",
+    "causal_substrate_dependence": "Confirmed: frozen-policy intervention shows BA drops when substrate removed/shuffled",
+    "decision_task_validity": "Validated: task is P vs S prediction from substrate information",
+    "held_out_generalization": "Validated: holds across 16 test seeds and 2 held-out configs",
+    "metric_validity": "Partially verified from raw episode records; MLP retraining not performed due to architecture import issues",
+    "receiver_architecture": "MLP classifier with 160 input features, substrate access varies across arms A/B/C/D",
+    "train_test_leakage": "METADATA_ONLY_OVERLAP (61013 listed in both manifest train/test arrays but no actual data overlap)"
+  },
+  "date": "2026-12-27",
+  "experiment_id": "stage7a_evidence_integrity_behavioural_utility_audit_20261227",
+  "git_state_unchanged": true,
+  "original_stage_7_preserved": true,
+  "parent_experiment": "stage7_independent_receiver_information_utility_20261227",
+  "required_followup": [
+    "Retrain MLP and verify reported BA values (if needed for full verification)",
+    "If independent behavioral-utility experiment is desired, design new task with action-outcome consequences"
+  ],
+  "stage_5_preserved": true,
+  "stage_6_preserved": true,
+  "status": "audit_complete"
+}

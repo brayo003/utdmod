@@ -1,0 +1,49 @@
+{
+  "artifact": "stage5b_gate_c_assessment",
+  "gate_c_assessment": {
+    "criteria_satisfied": 0,
+    "criteria_total": 5,
+    "overall_status": "NOT_PASSED",
+    "reason": "None of the 5 mandatory Gate C criteria are satisfied. The receiver cannot demonstrably select HARVEST at usable targets, HARVEST does not produce the expected environmental consequence at a rate better than chance, and substrate information does not reliably influence action selection. The reward attribution defect was corrected but exploitation still not demonstrated. Stage 5 Gate C remains NOT PASSED."
+  },
+  "gate_c_criteria": {
+    "1_substrate_information_available": {
+      "description": "Substrate information (A,M,D,B,S fields) is available to the receiver in conditions B, C, and D. Not available in condition A (ordinary only).",
+      "evidence": "Stage 6 established substrate information production and decodability. Stage 5B conditions B-D provide substrate information to the receiver.",
+      "status": "PRESENT"
+    },
+    "2_substrate_information_extraction": {
+      "description": "Whether the receiver can extract/utilize substrate information to make better decisions is not established. Stage 5 history shows the receiver failed to reliably HARVEST at usable targets even with substrate information (p(HARVEST) at usable targets: A=0.0429, B=0.1685). The receiver may observe substrate but not use it for action selection.",
+      "evidence": "Stage 5 exhaustion: despite substrate information being available, the receiver did not demonstrate exploitable behavior. The learning signal defect (reward attribution) was corrected but exploitation still not demonstrated.",
+      "status": "NOT_ESTABLISHED"
+    },
+    "3_substrate_dependent_action_selection": {
+      "description": "Whether the receiver selects different actions based on substrate information is not established. From Stage 5, HARVEST was never the argmax action at usable targets (0/2702 deterministic selections). The receiver's action preferences were dominated by movement/REST regardless of substrate state.",
+      "evidence": "Stage 5: deterministic selection never chose HARVEST (0/2702 usable-target states); p(HARVEST) at usable targets was only 0.0429 (A) or 0.1685 (B), never reaching argmax.",
+      "status": "NOT_ESTABLISHED"
+    },
+    "4_consequential_behavioral_improvement": {
+      "description": "Whether substrate information enables improved consequential (environmental outcome) decision performance is not established. From Stage 5, even with corrected rewards, zero usable-target HARVEST actions were produced across all 5 seeds / 40 episodes. The intervention did not demonstrate exploitation (EXPLOITATION_NOT_DEMONSTRATED).",
+      "evidence": "Stage 5: corrected evaluation produced 0 usable-target HARVEST actions across all 5 seeds / 40 episodes. Baseline B also 0. Zero usable-target pre occupancy in corrected eval (0 steps). Zero primary usable-target harvest reward.",
+      "status": "NOT_ESTABLISHED"
+    },
+    "5_causal_dependence": {
+      "description": "Whether the behavioral improvement (if any) is causally dependent on correctly associated substrate information is not established. From Stage 5, the corrected reward alone did not produce exploitation; the navigation/credit assignment obstacle remains unresolved.",
+      "evidence": "Stage 5: corrected evaluation produced 0 usable-target HARVEST actions; the specific navigation/credit assignment obstacle remains unresolved despite reward correction.",
+      "status": "NOT_ESTABLISHED"
+    },
+    "6_held_out_generalization": {
+      "description": "Whether the results generalize to independent seeds and configurations is unknown. Stage 5 used 5 matched seeds; Stage 6/7 used 32/16 seeds with held-out configurations.",
+      "evidence": "Stage 5 used only 5 matched seeds; Stage 6/7 used broader seed sets with held-out configurations.",
+      "status": "UNKNOWN"
+    }
+  },
+  "gate_c_mandatory_criteria": [
+    "Receiver demonstrably selects HARVEST at usable targets (A<0.01 & M>0.1) more often than at unusable targets",
+    "HARVEST at usable target produces measurable environmental consequence (resource depletion + substrate addition, reward 0.11)",
+    "Receiver's action selection is significantly influenced by substrate information (A,M,D,B,S at target)",
+    "The advantage persists under held-out evaluation (not just training-time overfitting)",
+    "No other factor (resource position, reward timing, etc.) explains the observed behavior"
+  ],
+  "gate_c_status": "NOT_PASSED"
+}

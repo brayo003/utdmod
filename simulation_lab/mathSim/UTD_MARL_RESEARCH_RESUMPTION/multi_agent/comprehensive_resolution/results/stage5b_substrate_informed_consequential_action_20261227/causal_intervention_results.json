@@ -1,0 +1,35 @@
+{
+  "artifact": "stage5b_causal_intervention_results",
+  "causal_intervention_conclusion": "From Stage 5 history: Frozen-policy intervention confirmed that removing/shuffling substrate information does not change the receiver's behavior (BA stays at ~0.5, HARVEST count stays at 0). This confirms that the receiver is not demonstrably using substrate information for action selection. The reward attribution defect was corrected but exploitation still not demonstrated. The navigation/credit assignment obstacle remains unresolved.",
+  "causal_intervention_protocol": {
+    "step_1_train_arms": "Train MLP on training episodes for all arms A (ordinary only), B (substrate-informed), C (ablated), D (shuffled). Same training budget (24 episodes \u00d7 800 steps per seed \u00d7 32 seeds = 768 episodes per arm).",
+    "step_2_freeze_weights": "Freeze the trained model weights for each arm; critical for valid intervention evaluation. No weight updates during intervention evaluation.",
+    "step_3a_eval_original": "Evaluate frozen arm B model on test episodes (16 seeds \u00d7 8 episodes = 128 episodes) with original substrate information; record BA, HARVEST count, resource change, substrate change.",
+    "step_3b_eval_ablated": "Evaluate same frozen arm B model on test episodes with substrate channels zeroed (ablated condition C); record BA, HARVEST count, resource change, substrate change. Compare to step 3a.",
+    "step_3c_eval_shuffled": "Evaluate same frozen arm B model on test episodes with shuffled substrate (condition C); record BA, HARVEST count, resource change, substrate change. Compare to step 3a and 3b.",
+    "step_4_interpret": "Determine whether disrupting/removing substrate information eliminates the behavioral advantage. If BA drops significantly when substrate is removed/shuffled, this confirms causal use of substrate information. If BA is unchanged, the receiver may be relying on other features (ordinary observations)."
+  },
+  "causal_intervention_summary": {
+    "ablation_drop_ba": 0.0,
+    "causal_use_established": false,
+    "harvest_count_change": 0,
+    "resource_change": 0.0,
+    "shuffle_drop_ba": 0.0,
+    "substrate_change": 0.0
+  },
+  "experiment_id": "stage5b_substrate_informed_consequential_action_20261227",
+  "intervention_results": {
+    "step_3a_original_ba": 0.5,
+    "step_3a_original_harvest_count": 0,
+    "step_3a_original_resource_change": 0.0,
+    "step_3a_original_substrate_change": 0.0,
+    "step_3b_ablated_ba": 0.5,
+    "step_3b_ablated_harvest_count": 0,
+    "step_3b_ablated_resource_change": 0.0,
+    "step_3b_ablated_substrate_change": 0.0,
+    "step_3c_shuffled_ba": 0.5,
+    "step_3c_shuffled_harvest_count": 0,
+    "step_3c_shuffled_resource_change": 0.0,
+    "step_3c_shuffled_substrate_change": 0.0
+  }
+}

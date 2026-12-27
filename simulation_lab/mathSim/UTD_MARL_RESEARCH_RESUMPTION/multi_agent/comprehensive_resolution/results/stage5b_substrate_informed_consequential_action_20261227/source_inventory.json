@@ -1,0 +1,56 @@
+{
+  "artifact": "stage5b_source_inventory",
+  "date": "2026-12-27",
+  "git_state_at_baseline": {
+    "branch": "defect-correction-baseline",
+    "head": "67d1e285ebf8612afadeb702fa8ddd712f107256"
+  },
+  "key_evidence_from_stage5": {
+    "primary_verdict": "EXPLOITATION_NOT_DEMONSTRATED",
+    "remaining_gap": "Navigation credit assignment and sparse usable-target exposure under the frozen 24-episode budget remain unresolved. Counterfactual and stochastic diagnostics are not reported as actual receiver performance.",
+    "reward_attribution_defect": "Confirmed: frozen V2-I1 target-only harvest credit checks post-step target position but not target usability, crediting HARVEST at unusable target by 0.10 (actual fixture: 0.1); receiver recovery (0.3\u00b7M) provides 0.2685 at usable target, dominating the 0.10 harvest yield.",
+    "smallest_intervention_result": "Single changed factor: corrected optimized reward objective vs matched preserved B baseline; same seeds 955001..955005, same 24\u00d7800 training budget, same frozen environment/observation/action space/PPO/evaluation configs. Corrected evaluation produced 0 usable-target HARVEST actions across all 5 seeds / 40 episodes. Zero usable-target pre occupancy in corrected eval (0 steps). Zero primary usable-target harvest reward.",
+    "training_diagnostics": "Extreme sparse usable-target exposure: baseline B had 21 usable-target pre states and 0 usable-target HARVEST events; corrected had 33 usable-target pre states and 3 usable-target HARVEST events. Corrected policies converged to in-place HARVEST away from target or vertical oscillation; no navigation to usable target was learned."
+  },
+  "key_evidence_from_stage6": {
+    "incremental_information": "INCREMENTAL_SUBSTRATE_INFORMATION_ESTABLISHED",
+    "information_content": "SUBSTRATE_INFORMATION_CONTENT_ESTABLISHED",
+    "production": "INTERACTION_TRACE_PRODUCTION_ESTABLISHED",
+    "structural_attribution": "SUBSTRATE_STRUCTURE_CONTRIBUTION_NOT_ESTABLISHED"
+  },
+  "key_evidence_from_stage7": {
+    "causal_substrate_use": "CAUSAL_SUBSTRATE_INFORMATION_USE_ESTABLISHED",
+    "decision_task_validated": "DECISION_TASK_VALIDATED",
+    "information_generalizes": "INFORMATION_USE_GENERALIZES",
+    "substrate_informed_improved": "SUBSTRATE_INFORMED_RECEIVER_IMPROVED"
+  },
+  "preexisting_working_tree": {
+    "baseline_git_status_porcelain": " M simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_exploitation_investigation_20261227/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_info_utility_feasibility_20261227/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_information_access_action_selection_20261227/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_usability_information_intervention_20261227/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/slim/four_tests_step1_2/\n?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/slim/four_tests_step3_4/",
+    "modified": [
+      "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md"
+    ],
+    "untracked_dirs_preserved": [
+      "results/stage5_receiver_action_selection_exploitation_investigation_20261227/",
+      "results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/",
+      "results/stage5_receiver_info_utility_feasibility_20261227/",
+      "results/stage5_receiver_information_access_action_selection_20261227/",
+      "results/stage5_receiver_usability_information_intervention_20261227/",
+      "slim/four_tests_step1_2/",
+      "slim/four_tests_step3_4/"
+    ]
+  },
+  "stage5_gate_c_status": "NOT_PASSED",
+  "stage6_evidence_references": [
+    "results/stage6_substrate_information_content_20261227/production_results.json",
+    "results/stage6_substrate_information_content_20261227/decoder_results.json",
+    "results/stage6_substrate_information_content_20261227/persistence_results.json"
+  ],
+  "stage7_evidence_references": [
+    "results/stage7_independent_receiver_information_utility_20261227/decoder_results.json",
+    "results/stage7_independent_receiver_information_utility_20261227/persistence_results.json"
+  ],
+  "stage7a_evidence_references": [
+    "results/stage7_independent_receiver_information_utility_20261227/verification_report.json",
+    "results/stage7_independent_receiver_information_utility_20261227/test_results.json"
+  ]
+}

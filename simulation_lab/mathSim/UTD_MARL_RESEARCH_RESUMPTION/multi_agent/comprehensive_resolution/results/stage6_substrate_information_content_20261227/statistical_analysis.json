@@ -1,0 +1,225 @@
+{
+  "artifact": "stage6_statistical_analysis",
+  "confirmatory_analyses": [
+    "T1 primary logistic A/B/C/D comparisons and all four verdict families"
+  ],
+  "date": "2026-12-27",
+  "decoder_verdict_criteria": {
+    "behavioural_utility": "NOT_TESTED",
+    "incremental_criteria": {
+      "A_BA": 0.5,
+      "C_BA": 1.0,
+      "ablation_BA": 0.5,
+      "ablation_delta_C_minus_ablated": true,
+      "controls_ok": true,
+      "delta_BA_95ci": [
+        0.5,
+        0.5
+      ],
+      "delta_BA_C_minus_A": 0.5,
+      "delta_BA_label_perm_p": 0.004975124378109453,
+      "delta_BA_seed_signflip_p_one_sided": 0.00019998000199980003,
+      "delta_logloss_boot": {
+        "bootstrap_sd": 0.004297740924701309,
+        "ci_high": -0.6574483093907137,
+        "ci_low": -0.6749094408780046,
+        "delta": -0.6674224544994694,
+        "metric": "log_loss",
+        "n_boot": 2000,
+        "point_a": 0.02572472606047589,
+        "point_b": 0.6931471805599453
+      },
+      "established": true,
+      "matched_N_background_BA": 0.5,
+      "matched_S_control_BA": 0.5,
+      "not_established": false
+    },
+    "incremental_information": "INCREMENTAL_SUBSTRATE_INFORMATION_ESTABLISHED",
+    "information_content": "SUBSTRATE_INFORMATION_CONTENT_ESTABLISHED",
+    "information_criteria": {
+      "B_ba_ci_high": 1.0,
+      "B_ba_ci_low": 1.0,
+      "B_balanced_accuracy": 1.0,
+      "B_on_N_background_BA": 0.5,
+      "B_perm_p": 0.004975124378109453,
+      "background_ok": true,
+      "established": true,
+      "matched_S_control_BA": 0.5,
+      "not_established": false
+    },
+    "production": "INTERACTION_TRACE_PRODUCTION_ESTABLISHED",
+    "structural_attribution": "SUBSTRATE_STRUCTURE_CONTRIBUTION_NOT_ESTABLISHED",
+    "structural_criteria": {
+      "established": false,
+      "not_established": true,
+      "spatial_delta_B": {
+        "bootstrap_sd": 0.0,
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "delta": 0.0,
+        "metric": "balanced_accuracy",
+        "n_boot": 2000,
+        "point_a": 1.0,
+        "point_b": 1.0
+      },
+      "spatial_delta_BA_C_minus_Cspatial": {
+        "bootstrap_sd": 0.0,
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "delta": 0.0,
+        "metric": "balanced_accuracy",
+        "n_boot": 2000,
+        "point_a": 1.0,
+        "point_b": 1.0
+      },
+      "spatial_holm_p": 1.0,
+      "spatial_ok": false,
+      "spatial_seed_signflip_p_one_sided": 1.0,
+      "temporal_delta_B": {
+        "bootstrap_sd": 0.05391359522406539,
+        "ci_high": 0.21875,
+        "ci_low": 0.03125,
+        "delta": 0.125,
+        "metric": "balanced_accuracy",
+        "n_boot": 2000,
+        "point_a": 1.0,
+        "point_b": 0.875
+      },
+      "temporal_delta_BA_C_minus_Ctemporal": {
+        "bootstrap_sd": 0.05329249217850178,
+        "ci_high": 0.21875,
+        "ci_low": 0.03125,
+        "delta": 0.125,
+        "metric": "balanced_accuracy",
+        "n_boot": 2000,
+        "point_a": 1.0,
+        "point_b": 0.875
+      },
+      "temporal_holm_p": 0.13158684131586842,
+      "temporal_ok": false,
+      "temporal_seed_signflip_p_one_sided": 0.06579342065793421
+    }
+  },
+  "exploratory_analyses": [
+    "decision_tree and random_forest models for T1",
+    "secondary exploratory targets T2 (dwell duration among P) and T3 (direction axis among P)",
+    "radial profiles, diagnostic field dynamics, resource/substrate coupling traces"
+  ],
+  "failed_runs_and_missing": [],
+  "multiple_comparison_corrections": {
+    "production_5_produced_fields_Holm": {
+      "activation": 0.0004999500049995,
+      "baseline": 0.0004999500049995,
+      "fieldDepth": 0.0004999500049995,
+      "memory": 0.0004999500049995,
+      "structuralResistance": 1.0
+    },
+    "structural_two_scrambles_Holm": {
+      "spatial": 1.0,
+      "temporal": 0.13158684131586842
+    }
+  },
+  "notes": "All p-values from paired sign-flip/permutation or label permutation; CIs are bootstrap over independent seeds. Full per-episode predictions and null distributions are preserved in raw_results/.",
+  "primary_contrasts": {
+    "incremental_C_minus_A_BA": {
+      "bootstrap_sd": 0.0,
+      "ci_high": 0.5,
+      "ci_low": 0.5,
+      "delta": 0.5,
+      "metric": "balanced_accuracy",
+      "n_boot": 2000,
+      "point_a": 1.0,
+      "point_b": 0.5
+    },
+    "information_B_BA": 1.0,
+    "production_M_target_offset0_P_minus_N": {
+      "ci_high": 0.7237978400967592,
+      "ci_low": 0.566981412923346,
+      "cohens_dz": 2.3756121072042884,
+      "contrast": "P_minus_N_M_target_offset0",
+      "max": 0.9142177873787664,
+      "mean": 0.6453896265100526,
+      "median": 0.6453896265100522,
+      "min": 0.3765614656413439,
+      "n": 48,
+      "n_negative": 0,
+      "n_positive": 48,
+      "n_zero": 0,
+      "p_mean": 0.6453896265100526,
+      "permutation": {
+        "mean_diff": 0.6453896265100526,
+        "n": 48,
+        "n_permutations": 10000,
+        "null_mean": -0.0011690259134984964,
+        "null_q05": -0.16805969229818288,
+        "null_q95": 0.16805969229818288,
+        "null_sd": 0.10164611913455977,
+        "p_one_sided_positive": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "proportion_positive": 1.0,
+      "q_mean": 0.0,
+      "sd": 0.27167298253483474
+    },
+    "production_M_target_offset0_P_minus_S": {
+      "ci_high": 0.7237978400967592,
+      "ci_low": 0.566981412923346,
+      "cohens_dz": 2.3756121072042884,
+      "contrast": "P_minus_S_M_target_offset0",
+      "max": 0.9142177873787664,
+      "mean": 0.6453896265100526,
+      "median": 0.6453896265100522,
+      "min": 0.3765614656413439,
+      "n": 48,
+      "n_negative": 0,
+      "n_positive": 48,
+      "n_zero": 0,
+      "p_mean": 0.6453896265100526,
+      "permutation": {
+        "mean_diff": 0.6453896265100526,
+        "n": 48,
+        "n_permutations": 10000,
+        "null_mean": -0.0011690259134984964,
+        "null_q05": -0.16805969229818288,
+        "null_q95": 0.16805969229818288,
+        "null_sd": 0.10164611913455977,
+        "p_one_sided_positive": 9.999000099990002e-05,
+        "p_two_sided": 0.00019998000199980003
+      },
+      "proportion_positive": 1.0,
+      "q_mean": 0.0,
+      "sd": 0.27167298253483474
+    },
+    "structural_C_minus_C_spatial_BA": {
+      "bootstrap_sd": 0.0,
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "delta": 0.0,
+      "metric": "balanced_accuracy",
+      "n_boot": 2000,
+      "point_a": 1.0,
+      "point_b": 1.0
+    },
+    "structural_C_minus_C_temporal_BA": {
+      "bootstrap_sd": 0.05329249217850178,
+      "ci_high": 0.21875,
+      "ci_low": 0.03125,
+      "delta": 0.125,
+      "metric": "balanced_accuracy",
+      "n_boot": 2000,
+      "point_a": 1.0,
+      "point_b": 0.875
+    }
+  },
+  "sample_sizes": {
+    "T1_test_episodes": 32,
+    "T1_test_seeds": 16,
+    "T1_train_episodes": 64,
+    "T1_train_seeds": 32,
+    "complete_seed_triples": 48,
+    "loaded_episodes": 144,
+    "missing_or_failed": [],
+    "planned_episodes": 144
+  },
+  "unit_of_analysis": "seed (48 independent seed configurations; 32 train / 16 held-out test); P/S/N episodes matched within seed"
+}

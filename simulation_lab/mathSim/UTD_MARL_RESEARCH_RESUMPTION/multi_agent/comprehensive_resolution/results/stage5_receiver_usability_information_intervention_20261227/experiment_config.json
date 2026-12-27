@@ -1,0 +1,209 @@
+{
+  "artifact": "STAGE5_RECEIVER_USABILITY_INFORMATION_INTERVENTION_CONFIG",
+  "experiment_id": "stage5_receiver_usability_information_intervention_20261227",
+  "experiment_version": "1.0",
+  "date": "2026-12-27",
+  "preregistered_before_main_training": true,
+  "scope": "Controlled receiver usability-information intervention; no substrate, reward-function, action-space, target-generation or training-procedure redesign.",
+  "git_baseline": {
+    "branch": "defect-correction-baseline",
+    "commit": "67d1e285ebf8612afadeb702fa8ddd712f107256",
+    "existing_tracked_modifications_present_before_experiment": [
+      "results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md"
+    ],
+    "no_commits_branches_resets_by_experiment": true
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "platform": "Linux-6.17.4-76061704-generic-x86_64-with-glibc2.35",
+    "cpu_count": 4,
+    "numpy": "1.26.4",
+    "torch": "2.9.1+cu128",
+    "scipy": "1.15.3",
+    "training_worker_processes_planned": 2,
+    "evaluation_worker_processes_planned": 2,
+    "thread_limits": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "1",
+      "torch.set_num_threads": 1
+    },
+    "compute_constraint_note": "Host has 4 CPU cores and approximately 1.3-1.4 GB available RAM (plus swap); worker count is limited to 2 to avoid memory pressure."
+  },
+  "conditions": {
+    "A_CURRENT": {
+      "role": "CURRENT unmodified receiver observation (control)",
+      "base_pilot_condition": "UTD_RAW",
+      "channel": "utd_raw",
+      "preprocessing": "log",
+      "obs_dim": 32,
+      "description": "Existing pilot-v2 UTD_RAW 32-d five-cell local observation with corrected sign-log preprocessing, H=1; no extra feature."
+    },
+    "B_USABILITY_INFORMATION": {
+      "role": "USABILITY-INFORMATION intervention",
+      "base_pilot_condition": "UTD_RAW",
+      "channel": "utd_raw_plus_prestep_usability",
+      "preprocessing": "log",
+      "obs_dim": 33,
+      "extra_feature": {
+        "dimension": 1,
+        "index": 32,
+        "timing": "decision-time pre-step target state, before action selection",
+        "definition": "1 if target cell activation A < 0.01 and target cell memory M > 0.1, else 0",
+        "exposed_information": "actual target usability bit only; no target coordinates, sender state or future state",
+        "preprocessing": "binary feature passed through unchanged; original 32 dims receive the unchanged pilot-v2 log transform"
+      },
+      "description": "Existing 32-d UTD_RAW observation with appended pre-step target-usability bit."
+    },
+    "C_SHUFFLED_USABILITY_CONTROL": {
+      "role": "SHUFFLED-USABILITY-CONTROL independent of action/future reward",
+      "base_pilot_condition": "UTD_RAW",
+      "channel": "utd_raw_plus_shuffled_usability",
+      "preprocessing": "log",
+      "obs_dim": 33,
+      "extra_feature": {
+        "dimension": 1,
+        "index": 32,
+        "marginal_rate_p": 0.89375,
+        "ones_per_800_steps": 715,
+        "generation": "For each (split, training_seed, config_id, distance), create a length-800 float vector with exactly round(p*800) ones, then shuffle with numpy RandomState seeded by first 4 bytes of SHA-256 of 'stage5_receiver_usability_information_intervention_20261227|C_SHUFFLED_USABILITY|split|seed|config_id|distance'.",
+        "independence": "Generated before environment interaction from key only; never reads policy actions, environment state, or rewards. Therefore temporally shuffled, exact-marginal, action/reward-independent.",
+        "marginal_calibration": "Environment-only fixed-action (receiver REST) pre-step target-usability rate over 24 training-config episodes matching the [6,3,6] distance distribution; p=0.89375, k=715."
+      },
+      "description": "Same 33-d architecture and preprocessing as B, with independently generated shuffled usability control bit."
+    },
+    "D_PRIVILEGED_REFERENCE": {
+      "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/information access",
+      "base_pilot_condition": "PRIVILEGED",
+      "channel": "privileged",
+      "preprocessing": "identity",
+      "obs_dim": 32,
+      "description": "Exact existing pilot-v2 PRIVILEGED channel and identity preprocessing; not a deployable receiver observation; reference only."
+    }
+  },
+  "matched_controls": {
+    "environment_and_substrate": "Unchanged frozen production/accelerated backend, snapshots, sender DwellThenLeave schedule, target generation, grid dynamics, coefficients, thresholds, decay/recovery mechanics, action space.",
+    "reward_mode": "target_harvest_shaped (pilot-v2 V2-I1 target-only harvest credit + V2-I3 potential shaping coefficient 0.10); identical across all four conditions",
+    "policy_architecture": "PilotReceiverPolicy PPO actor/critic hidden 64, 6 actions, separate Adam lr 3e-4; only first linear layer input width changes 32->33 for B/C (documented necessary dimension adjustment); C identical to B (33 input)",
+    "training_algorithm_and_hyperparameters": {
+      "PPO_CONFIG": {
+        "hidden_dim": 64,
+        "n_actions": 6,
+        "lr": 0.0003,
+        "gamma": 0.99,
+        "lam": 0.95,
+        "clip_epsilon": 0.2,
+        "entropy_coeff": 0.01,
+        "value_coeff": 0.5,
+        "grad_clip": 0.5,
+        "epochs": 4,
+        "mini_batch_size": 128,
+        "advantage_estimator": "gae"
+      }
+    },
+    "training_budget": {
+      "episodes_per_seed": 24,
+      "steps_per_episode": 800,
+      "distance_cycle": [
+        6,
+        3,
+        6
+      ],
+      "train_configs": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ],
+      "schedule_source": "stage5_pilot_v2.train_v2.schedule_for_seed with same seed",
+      "seed_initialization": "random.seed, np.random.seed, torch.manual_seed with same training_seed; no warm start"
+    },
+    "evaluation_protocol": {
+      "config_kind": "validation held-out central-reflection configs C1v..C8v",
+      "distance": 6,
+      "steps_per_episode": 800,
+      "episodes_per_seed": 8,
+      "policies": "deterministic argmax of PPO logits; no stochastic evaluation",
+      "env_rng_seed": 0,
+      "reward_mode": "target_harvest_shaped",
+      "budget_per_condition": "5 seeds x 8 episodes = 40 episodes / 32000 steps; all conditions matched"
+    },
+    "evaluation_total": {
+      "conditions": 4,
+      "seeds_per_condition": 5,
+      "episodes_total": 160,
+      "steps_total": 128000
+    }
+  },
+  "seed_set": {
+    "training_seeds": [
+      955001,
+      955002,
+      955003,
+      955004,
+      955005
+    ],
+    "pairing": "All four conditions use the same five independent training seeds; seed-level analyses pair conditions by training seed.",
+    "disjointness": "New seed block 955001..955005; disjoint from historical Stage 5/pilot seed blocks 951001..951008, 952001..952003, 953001..953003, 954001..954008, 970000+, 973000+, 974000+.",
+    "c_stream_seed_derivation": "See derive_c_stream_seed in experiment_code/common.py; example stream seed for train/955001/C1/d6 = 283028387"
+  },
+  "preflight_evidence": {
+    "preflight_validation_file": "preflight_validation.json",
+    "preflight_validation_sha256": "b9810e4a6e2ac2171c92832d0899cb6f02d12b25711234b3fc21c2c59ed59276",
+    "event_accounting_validation_file": "event_accounting_validation.json",
+    "event_accounting_validation_sha256": "c9dd140a59b0cd48213bed0e210db211cdb63306dd63a91991a0bd58af61ebf2",
+    "c_marginal_preflight_file": "c_marginal_preflight.json",
+    "c_marginal_preflight_sha256": "1bfad61e85ba32463e8f91c92748a92fcb6cf3c0063d5510d299048b6ffcddf8"
+  },
+  "primary_hypothesis": "Giving the receiver an explicit decision-time target-usability bit (B) improves usable-target harvesting relative to unmodified observation A and matched shuffled-usability control C consistently across matched training seeds.",
+  "primary_outcome": {
+    "name": "harvest_at_usable_target_reward_per_episode",
+    "definition": "Sum over an evaluation episode of wrapper harvest_credited on steps where action==HARVEST, pre-decision receiver position == target, and pre-step target state satisfies A < 0.01 and M > 0.1; then average over the 8 held-out validation episodes within a training seed.",
+    "unit_of_inference": "training seed (n=5 paired seeds per condition)",
+    "secondary_variant_reported": "post-step usable-target harvest reward (using post-step target state), plus pre-step and post-step usable-target HARVEST action counts/rates."
+  },
+  "secondary_endpoints": {
+    "usable_target_harvest_rate": {
+      "name": "usable_target_harvest_action_rate_pre",
+      "definition": "At the seed level: total steps with action==HARVEST at pre-decision target and pre-step target usable / total decision steps at pre-decision target with pre-step target usable.",
+      "explicit_denominator": "usable_target_occupancy_pre_steps (receiver at target and pre-step target usable)",
+      "zero_denominator_rule": "report null and denominator 0, never substitute NaN/0/0 as zero rate"
+    },
+    "event_metrics": [
+      "target_occupancy_pre_steps and target_occupancy_post_steps",
+      "target_discovery_post_steps (existing post-step at_target & usable definition) and discovered_post_episode",
+      "target_usable_pre_steps and target_usable_post_steps",
+      "usable_target_occupancy_pre_steps and unusable_target_occupancy_pre_steps; post variants",
+      "harvest_selected_steps and harvest_selected_rate_all_steps",
+      "harvest_at_target_pre_steps and harvest_at_target_post_steps",
+      "harvest_at_usable_target_pre_steps and harvest_at_unusable_target_pre_steps; post variants",
+      "harvest_at_target_credited_reward, harvest_at_usable_target_pre_credited_reward, harvest_at_unusable_target_pre_credited_reward",
+      "reward_from_harvesting_elsewhere_original and reward_from_harvesting_elsewhere_credited",
+      "reward components objective/original/recovery/survival/degradation/shaping/harvest",
+      "action probabilities at pre-decision target states split by pre-step target usable/unusable and all steps"
+    ]
+  },
+  "statistical_analysis": {
+    "paired_contrasts": [
+      "B-A",
+      "B-C",
+      "B-D",
+      "A-C"
+    ],
+    "seed_level_summary": "For each condition/seed compute mean per-episode primary outcome over 8 validation episodes; for rates use specified ratio or explicitly stated mean of episode ratios; report raw seed values.",
+    "effect_size": "Mean paired difference (comparison minus reference), paired SD, 95% paired t CI with df=4, paired Cohen's d_z = mean(diff)/sd(diff), exact two-sided paired sign-flip permutation p over all 2^5=32 sign assignments (minimum two-sided p=0.0625; one-sided p=0.03125).",
+    "no_post_hoc_test_selection": "All pre-registered primary/secondary endpoints and all four contrasts reported; no endpoint substitution by total reward.",
+    "primary_decision_rule": {
+      "USABILITY_INFORMATION_UTILITY_SUPPORTED": "Complete execution AND B seed-mean primary outcome > A seed-mean AND B seed-mean > C seed-mean AND B>A paired difference > 0 in at least 4 of 5 matched seeds AND B>C paired difference > 0 in at least 4 of 5 matched seeds.",
+      "USABILITY_INFORMATION_UTILITY_NOT_SUPPORTED": "Complete execution AND (B seed-mean <= A seed-mean OR B seed-mean <= C seed-mean).",
+      "USABILITY_INFORMATION_UTILITY_INCONCLUSIVE": "Complete execution AND B seed-mean > both A and C but the >=4/5 matched-seed consistency requirement fails for at least one contrast; or incomplete/noisy execution that is not a hard blocker.",
+      "EXECUTION_BLOCKED": "Only if experiment cannot be executed/completed due to a concrete documented technical blocker."
+    }
+  },
+  "scope_limits": "Findings apply only to this controlled pilot-v2-derived receiver task, fixed budget, reward mode and seeds. No substrate redesign, no reward manipulation, no broad UTD claims, no Gate C confirmation; Stage 5 Gate C remains NOT PASSED."
+}

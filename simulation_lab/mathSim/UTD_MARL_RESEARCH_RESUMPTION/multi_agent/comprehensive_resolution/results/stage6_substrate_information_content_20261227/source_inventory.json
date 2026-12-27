@@ -1,0 +1,458 @@
+{
+  "artifact": "stage6_source_inventory",
+  "authoritative_substrate_summary": {
+    "backend_availability": "AccelGrid exposes state_matrix() with all 13 packed fields; production receiver observation exposes A,M,D,B,S,resource_norm locally; Java SubstrateObservationModel exposes derived composites; no hidden raw field array is used by Stage 6 decoders",
+    "diagnostic_or_flux_fields": [
+      "transport",
+      "externalInput",
+      "memoryTimerSeconds",
+      "stabilityTimerSeconds",
+      "burstEwma",
+      "activationExposure",
+      "flowExposure",
+      "extentE"
+    ],
+    "externally_produced_fields": [
+      "activation",
+      "memory",
+      "fieldDepth",
+      "baseline",
+      "structuralResistance"
+    ],
+    "interaction_input_semantics": "HARVEST adds impulse_magnitude=0.12 to externalInput and 1.0 to extent accrued blocks at the harvested cell through faithful_marl_env/ma_env step; S controls use suppress_agents=(0,) which withholds both maps while preserving resource depletion",
+    "observable_production_receiver_fields": [
+      "A",
+      "M",
+      "D",
+      "B",
+      "S",
+      "resource_norm"
+    ],
+    "spatial_resolution": "32x32 grid; observation is 5 cells (self + N,S,W,E) at one-cell von Neumann resolution; substrate transport/diffusion stencil radius 1 with v3FieldDepthRadius=0.0",
+    "state_fields_python_accel": [
+      "activation",
+      "memory",
+      "transport",
+      "fieldDepth",
+      "baseline",
+      "externalInput",
+      "structuralResistance",
+      "memoryTimerSeconds",
+      "stabilityTimerSeconds",
+      "burstEwma",
+      "activationExposure",
+      "flowExposure",
+      "extentE"
+    ],
+    "temporal_resolution": "integration dt = 0.25 s per environment step; one synchronous grid integration per env.step; memory qualification 10 s (40 steps), ramp 5 s (20 steps)"
+  },
+  "date": "2026-12-27",
+  "git_state_at_baseline": {
+    "branch": "defect-correction-baseline",
+    "file_count": 9,
+    "head": "67d1e285ebf8612afadeb702fa8ddd712f107256",
+    "status_porcelain": " M multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_exploitation_investigation_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_info_utility_feasibility_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_information_access_action_selection_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_usability_information_intervention_20261227/\n?? multi_agent/comprehensive_resolution/results/stage6_substrate_information_content_20261227/\n?? slim/four_tests_step1_2/\n?? slim/four_tests_step3_4/"
+  },
+  "historical_evidence": [
+    {
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/FINAL_REPORT.md",
+      "file_sha256": "e8ac3577d362f1d5b9a51f3522c81cb771985059572d0832bed01a9075ae7d6a",
+      "finding_summary": "Primary verdict LEARNING_FAILURE_PERSISTS; supporting EXPOSURE_INSUFFICIENT_TO_EXPLAIN_FAILURE, EXPLOITATION_NOT_DEMONSTRATED; Gate C NOT PASSED; preserved read-only.",
+      "id": "STAGE5_20261227_REPORT"
+    },
+    {
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/b6_trace_transfer_v1/B6_TRACE_TRANSFER_REPORT.md",
+      "file_sha256": "a8863a77bc9616f245fd9cf66ce40a97880f2dce3fe08f7ac18a90fd85613fb0",
+      "finding_summary": "Historical Stage 6/B6 trace-transfer experiment: sender trace forms (target M~0.7041) but privileged oracle sender-caused delta +0.0028 vs threshold >=5.0; Gate E FAIL, receiver training not run; preserved read-only.",
+      "id": "B6_TRACE_TRANSFER_REPORT"
+    },
+    {
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/b6_trace_transfer_v1/B6_TRACE_TRANSFER_DECISION.json",
+      "file_sha256": "31110e69365a13631962da642e02fac6f27749bb4fe486275935d785d16bcf46",
+      "finding_summary": "Decision INFEASIBLE under registered stop rule; H1 trace formation supported, H2 economic feasibility rejected; preserved read-only.",
+      "id": "B6_TRACE_TRANSFER_DECISION"
+    },
+    {
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage4_mechanistic_diagnostics.json",
+      "file_sha256": "846c60b3d84feaf3a01bc1f92d20e8abac81edc476a44680ec5b8db9614e8fce",
+      "finding_summary": "Historical Stage 4 substrate mechanistic diagnostic evidence; preserved read-only.",
+      "id": "STAGE4_MECHANISTIC_DIAGNOSTICS"
+    },
+    {
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage4_scalar_persistence_validation.json",
+      "file_sha256": "f0d980e2d4390aee2af2b0923238d96c386df5fe2025e29ab54c1911c9fe5a35",
+      "finding_summary": "Historical Stage 4 scalar persistence comparison; preserved read-only.",
+      "id": "STAGE4_SCALAR_PERSISTENCE"
+    }
+  ],
+  "preexisting_working_tree": {
+    "baseline_git_status_porcelain": " M multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_exploitation_investigation_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_info_utility_feasibility_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_information_access_action_selection_20261227/\n?? multi_agent/comprehensive_resolution/results/stage5_receiver_usability_information_intervention_20261227/\n?? multi_agent/comprehensive_resolution/results/stage6_substrate_information_content_20261227/\n?? slim/four_tests_step1_2/\n?? slim/four_tests_step3_4/",
+    "modified": [
+      "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5_receiver_action_selection_audit_20261226/FEASIBILITY_REPORT.md"
+    ],
+    "note": "All Stage 6 files are added only inside the new results/stage6_substrate_information_content_20261227/ directory.",
+    "untracked_dirs_preserved": [
+      "results/stage5_receiver_action_selection_exploitation_investigation_20261227/",
+      "results/stage5_receiver_exploitation_acquisition_learning_exposure_20261227/",
+      "results/stage5_receiver_info_utility_feasibility_20261227/",
+      "results/stage5_receiver_information_access_action_selection_20261227/",
+      "results/stage5_receiver_usability_information_intervention_20261227/",
+      "slim/four_tests_step1_2/",
+      "slim/four_tests_step3_4/"
+    ]
+  },
+  "source_references": [
+    {
+      "category": "substrate_equations",
+      "description": "Frozen production substrate parameter defaults, including transport, memory formation/decay, depth, structural resistance, exposure ledgers and dt=0.25s.",
+      "excerpt": "class JParams:\n    # transport / activation\n    v2TransportGain: float = 0.08\n    v2MemoryInfluence: float = 2.0\n    v2MemoryEffectK: float = 0.1\n    v3DepthTransportGain: float = 0.20\n    v3DistanceDecay: float = 1.0\n    v3FieldDepthRadius: float = 0.0\n    v3FieldDepthEffectK: float = 0.1\n    v3DepthGradientGain: float = 0.12\n    # memory\n    memoryFormationGain: float = 0.02\n    memoryMaximum: float = 2.0\n    memoryFormationThreshold: float = 0.012\n    memoryDiffusionGain: float = 0.002\n    memoryDepthRetentionGain: float = 0.8\n    memoryDecayRate: float = 0.0002\n    memoryQualificationSeconds: float = 10.0\n    memoryFormationRampSeconds: float = 5.0\n    # depth\n    depthMaximum: float = 2.0\n    depthCapacityFromMemory: float = 1.0\n    depthErosionGain: float = 0.03\n    v3FieldDepthDecay: float = 0.00002\n    v3FieldDepthDiffusionGain: float = 0.0002\n    depthSelfDamping: float = 0.0001\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_PARAMS_PY",
+      "line_end": 117,
+      "line_start": 40,
+      "symbol": "JParams"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Qualification/ramp gate used for memory formation and stability gates.",
+      "excerpt": "def ramp_gate(timer_seconds: float, qualify_seconds: float, ramp_seconds: float) -> float:\n    if timer_seconds < qualify_seconds:\n        return 0.0\n    ramp = max(1e-6, ramp_seconds)\n    return min(1.0, (timer_seconds - qualify_seconds) / ramp)\n\n\n# ------------------------------------------------------------------------------------------------\n# FieldStepContext.java",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_RAMP_PY",
+      "line_end": 137,
+      "line_start": 129,
+      "symbol": "ramp_gate"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Spatial transport flux over four neighbours (radius 1 because v3FieldDepthRadius=0), edge conductance, depth modulation.",
+      "excerpt": "        s.depthCurvature = -s.depthLaplacian\n        s.baselineCurvature = -s.baselineLaplacian\n        return s\n\n\n# ------------------------------------------------------------------------------------------------\n# SubstrateTransport.java\n# ------------------------------------------------------------------------------------------------\ndef _depth_modulation(depth: float, p: JParams) -> float:\n    saturating_depth = max(0.0, depth)\n    depth_scale = max(1e-6, p.v3FieldDepthEffectK)\n    return min(1.0, saturating_depth / (saturating_depth + depth_scale))\n\n\ndef _depth_feedback(depth: float, p: JParams) -> float:\n    depth_scale = max(1e-6, p.v3FieldDepthEffectK)\n    return min(1.0, depth / (depth + depth_scale))\n\n\ndef _transport_modifier(activation, memory, depth, baseline,\n                        neighborActivation, neighborMemory, neighborDepth, neighborBaseline,\n                        \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_TRANSPORT_PY",
+      "line_end": 321,
+      "line_start": 217,
+      "symbol": "compute_incoming / compute_absolute_throughput"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Memory formation threshold/depth modulation and depth-dependent forgetting rate.",
+      "excerpt": "def _memory_formation(activation, baseline, depth, p: JParams) -> float:\n    activation_drive = max(0.0, activation - p.memoryFormationThreshold)\n    if activation_drive <= 0.0:\n        return 0.0\n    depth_modulation = 1.0 + p.memoryDepthRetentionGain * min(1.0, depth / (1.0 + depth))\n    normalized_drive = activation_drive / (1.0 + activation_drive)\n    return p.memoryFormationGain * normalized_drive * depth_modulation\n\n\ndef _memory_decay_rate(depth, p: JParams) -> float:\n    retention = 1.0 / (1.0 + p.memoryDepthRetentionGain * max(0.0, depth))\n    return p.memoryDecayRate * retention\n\n\n@dataclass\nclass Deriv:\n    dA: float\n    dM: float",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_DERIV_PY",
+      "line_end": 365,
+      "line_start": 348,
+      "symbol": "_memory_formation / _memory_decay_rate"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Coupled A/M/D/B/S derivatives; external input attenuated by (1 - sResistanceRho*S); impulse loss and organization build in S.",
+      "excerpt": "def compute_unified(A, M, D, B, S, stencil: Stencil, external, transport, p: JParams,\n                    ctx: Ctx) -> Deriv:\n    # ---- Structural resistance attenuation to external input only ----\n    effective_external = external * (1.0 - p.sResistanceRho * S)\n\n    memory_susceptibility = M / (1.0 + M)\n    depth_susceptibility = D / (1.0 + D)\n    baseline_susceptibility = B / (1.0 + B)\n\n    # ---- Activation ----\n    diffusion_a = p.v3DepthTransportGain * stencil.activationLaplacian\n    aspect_gate = ctx.aspectExposure / (1.0 + ctx.aspectExposure)\n    susceptibility = (0.15\n                      + 0.35 * memory_susceptibility\n                      + 0.20 * depth_susceptibility\n                      + 0.20 * baseline_susceptibility\n                      + p.aspectSusceptibilityGain * aspect_gate)\n    input_drive = effective_external * susceptibility\n    transport_drive = transport + 0.\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_UNIFIED_PY",
+      "line_end": 466,
+      "line_start": 371,
+      "symbol": "compute_unified"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Per-step state update: burst/exposure EWMA, timers, gates, derivative application, clamps; state fields are updated synchronously.",
+      "excerpt": "    def apply_unified_field_step(self, externalInput: float, incomingTransport: float,\n                                 absoluteThroughput: float, regionalBaselineTarget: float,\n                                 aspectExposure: float, stencil: Stencil, p: JParams,\n                                 extentAccruedBlocks: float) -> None:\n        # Extent ledger (bounded monotone accumulator).\n        extent_delta = max(0.0, extentAccruedBlocks)\n        if extent_delta > 0.0:\n            k = max(1.0, p.extentK)\n            self.extentE = 1.0 - (1.0 - self.extentE) * math.exp(-extent_delta / k)\n            if self.extentE > 1.0:\n                self.extentE = 1.0\n\n        prevA, prevM, prevD = self.activation, self.memory, self.fieldDepth\n        prevB, prevS = self.baseline, self.structuralResistance\n\n        dt = p.INTEGRATION_DT_SECONDS\n        impulse = max(0.0, externalInput)\n        abs_fl\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_STATE_STEP_PY",
+      "line_end": 590,
+      "line_start": 528,
+      "symbol": "State.apply_unified_field_step"
+    },
+    {
+      "category": "interaction_pathway",
+      "description": "Synchronous grid integration; impulse_fn supplies external_input, extent_fn supplies extent accrued blocks; frozen snapshot avoids partial-neighbour reads.",
+      "excerpt": "    def integrate(self, impulse_fn: Callable[[Pos], float],\n                  extent_fn: Callable[[Pos], float]) -> None:\n        # Frozen snapshot (reads never see partially-updated neighbours).\n        snapshot = {pos: st.copy() for pos, st in self.states.items()}\n        lookup = snapshot.get\n        staged: Dict[Pos, State] = {}\n        for pos in self.coords:\n            cur = snapshot[pos]\n            stencil = Stencil.from_neighbors(pos, cur, snapshot)\n            incoming = compute_incoming(pos, cur, self.p, lookup)\n            abs_throughput = compute_absolute_throughput(pos, cur, self.p, lookup)\n            regional_b = moore_neighborhood_target(pos, cur, lookup, self.p.baselineRegionRadius)\n            external = impulse_fn(pos)\n            extent_blocks = extent_fn(pos)\n            staged[pos] = cur.integrate_copy(external, incoming, abs_throughput, regional_b,\n              \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_faithful_substrate.py",
+      "file_sha256": "52bacdac6565ed5cb7e790915d20de50c4b8188365f56d109cd4505f87c3a9a5",
+      "id": "SUB_GRID_PY",
+      "line_end": 630,
+      "line_start": 612,
+      "symbol": "Grid.integrate"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Authoritative Java parameter declarations/defaults and dt=0.25; includes sResistanceRho=0.60, sImpulseGain=12.0, sImpulseThreshold=0.060.",
+      "excerpt": "    public double v2TransportGain;\n    public double v2ActivationDecay;\n    @Deprecated\n    public double v2MemoryGain;\n    @Deprecated\n    public double v2MemoryDecay;\n    public double v2MemoryInfluence;\n    public double v2MemoryEffectK;\n    public double memoryFormationGain;\n    public double memoryMaximum;\n    public double depthMaximum;\n    public double depthCapacityFromMemory;\n    public double memoryFormationThreshold;\n    public double memoryDiffusionGain;\n    public double memoryDepthRetentionGain;\n    public double memoryDecayRate;\n    public double v2ClampMax;\n    public double v3FieldDepthGain;\n    public double depthGrowthGain;\n    public double depthErosionGain;\n    public double v3FieldDepthDecay;\n    public double v3FieldDepthRadius;\n    public double v3DistanceDecay;\n    public double v3FieldDepthEffectK;\n    public double v3FieldDepthDiffusionGain;\n    public double v\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/ParameterSet.java",
+      "file_sha256": "f3cb2e875a80767f234562f2f13fd6589cd4d64a1be087b23deda1ce758b3efc",
+      "id": "JAVA_PARAMS",
+      "line_end": 137,
+      "line_start": 34,
+      "symbol": "ParameterSet"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Authoritative Java A/M/D/B/S derivative equations mirrored by java_faithful_substrate.compute_unified.",
+      "excerpt": "    public static FieldDerivative computeUnified(double A, double M, double D, double B, double S,\n                                                  SpatialStencil stencil,\n                                                  double external, double transport,\n                                                  ParameterSet parameters,\n                                                  FieldStepContext ctx,\n                                                  EndogenousSource endogenous,\n                                                  FieldAttribution attribution) {\n        if (ctx == null) {\n            ctx = FieldStepContext.fullyQualified().withImpulse(external);\n        }\n        if (endogenous == null) {\n            endogenous = EndogenousSource.NONE;\n        }\n\n        // ---- Apply structural resistance attenuation to external input only ----\n        double effectiveExternal = external *\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/FieldDerivative.java",
+      "file_sha256": "c3ec3175882beebe75b9469d9a86c5e07ecfae735eddd6753f28180dae5018d0",
+      "id": "JAVA_DERIV",
+      "line_end": 256,
+      "line_start": 117,
+      "symbol": "FieldDerivative.computeUnified"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Authoritative Java state update and gating; Java fields include transport/externalInput/diagnostic timers beyond A/M/D/B/S.",
+      "excerpt": "    public void applyUnifiedFieldStep(double externalInput, double incomingTransport,\n                                      double absoluteThroughput, double regionalBaselineTarget,\n                                      double aspectExposure,\n                                      SpatialStencil stencil, ParameterSet parameters,\n                                      EndogenousSource endogenous,\n                                      FieldAttribution attribution) {\n        applyUnifiedFieldStep(externalInput, incomingTransport, absoluteThroughput,\n            regionalBaselineTarget, aspectExposure, stencil, parameters, endogenous, attribution, 0.0);\n    }\n\n    /**\n     * Euler step with extent accrual (D-4 fix). E is updated first (bounded monotone\n     * accumulator), then the canonical derivative runs with the post-accrual E in the\n     * step context. extentAccruedBlocks = 0 reproduces t\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/SubstrateState.java",
+      "file_sha256": "e07e640ae34663fb4f83440a5e6841fdd3c2e80e7344fb934a8712f45c4b92f1",
+      "id": "JAVA_STATE",
+      "line_end": 340,
+      "line_start": 247,
+      "symbol": "SubstrateState.applyUnifiedFieldStep"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Authoritative Java transport integration and v2TransportGain.",
+      "excerpt": "    public static double computePairwiseNetFlux(ChunkPos pos, SubstrateState center,\n                                                ParameterSet parameters, NeighborLookup lookup) {\n        return accumulateEdgeFlux(pos, center, parameters, lookup, false);\n    }\n\n    /**\n     * Absolute edge throughput at {@code pos}: sum of |pairwise flux| over neighbors.\n     * Used by the Depth ledger so inbound and outbound traffic cannot cancel.\n     * Applies transport gain and depth modulation, but not the local A-sink used by net incoming,\n     * so high-activation corridor nodes still record traffic history.\n     */\n    public static double computeAbsoluteThroughput(ChunkPos pos, SubstrateState center,\n                                                   ParameterSet parameters, NeighborLookup lookup) {\n        double absFlux = accumulateEdgeFlux(pos, center, parameters, lookup, true);\n        ab\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/SubstrateTransport.java",
+      "file_sha256": "1443c8ee39c62218b5d66ca9d93e4800e7df8e303a141e4020ae72357d7e35bd",
+      "id": "JAVA_TRANSPORT",
+      "line_end": 70,
+      "line_start": 40,
+      "symbol": "SubstrateTransport"
+    },
+    {
+      "category": "backend_implementation",
+      "description": "Packed 13-field state layout used by accelerated backend: activation, memory, transport, fieldDepth, baseline, externalInput, structuralResistance, timers, burstEwma, activationExposure, flowExposure, extentE.",
+      "excerpt": "F_ACT, F_MEM, F_TRANS, F_DEP, F_BAS, F_EXT, F_SRES = 0, 1, 2, 3, 4, 5, 6\nF_MTIM, F_STIM, F_BURST, F_AEXP, F_FEXP, F_EEXT = 7, 8, 9, 10, 11, 12\nNF = 13",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/accelerated_backend/accelerated_substrate.py",
+      "file_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+      "id": "ACCEL_FIELDS",
+      "line_end": 56,
+      "line_start": 54,
+      "symbol": "F_* / NF"
+    },
+    {
+      "category": "backend_implementation",
+      "description": "Numba-accelerated mirror of frozen equations; updates all 13 packed fields.",
+      "excerpt": "def _cell_step(src, dst, imp, exta, x, z, W, H, pv):\n    dl = abs(x + 0)  # no-op to keep x used even in degenerate grids\n\n    A = src[F_ACT, x, z]\n    M = src[F_MEM, x, z]\n    C = src[F_DEP, x, z]\n    B = src[F_BAS, x, z]\n    S = src[F_SRES, x, z]\n\n    depth_effect_k = pv[I_v3FieldDepthEffectK]\n\n    # ---- Stencil (4-neighbour, fixed order (0,-1),(0,1),(-1,0),(1,0)) ----\n    sumA = 0.0; sumM = 0.0; sumD = 0.0; sumB = 0.0\n    maxDiffA = 0.0; maxDiffM = 0.0; maxDiffD = 0.0; maxDiffB = 0.0\n    count = 0\n    # neighbor 0: (0,-1)\n    nx = x + 0; nz = z - 1\n    if 0 <= nx < W and 0 <= nz < H:\n        nA = src[F_ACT, nx, nz]; nM = src[F_MEM, nx, nz]\n        nD = src[F_DEP, nx, nz]; nB = src[F_BAS, nx, nz]\n        sumA += nA; sumM += nM; sumD += nD; sumB += nB\n        maxDiffA = max(maxDiffA, abs(nA - A)); maxDiffM = max(maxDiffM, abs(nM - M))\n        maxDiffD = max(maxDiffD, abs(nD - C)); maxD\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/accelerated_backend/accelerated_substrate.py",
+      "file_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+      "id": "ACCEL_CELLSTEP",
+      "line_end": 512,
+      "line_start": 203,
+      "symbol": "_cell_step"
+    },
+    {
+      "category": "backend_implementation",
+      "description": "Parallel/serial per-step kernel dispatch.",
+      "excerpt": "def integrate_step(src, dst, imp, exta, W, H, pv):\n    for idx in nb.prange(W * H):\n        x = idx // H\n        z = idx % H\n        _cell_step(src, dst, imp, exta, x, z, W, H, pv)\n\n\n@nb.njit(cache=True, fastmath=False)\ndef integrate_step_serial(src, dst, imp, exta, W, H, pv):\n    for x in range(W):\n        for z in range(H):\n            _cell_step(src, dst, imp, exta, x, z, W, H, pv)",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/accelerated_backend/accelerated_substrate.py",
+      "file_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+      "id": "ACCEL_INTEGRATE",
+      "line_end": 529,
+      "line_start": 518,
+      "symbol": "integrate_step / integrate_step_serial"
+    },
+    {
+      "category": "backend_implementation",
+      "description": "Drop-in AccelGrid for Grid; state_matrix returns (13,W,H) source array; integrate fills _imp/_ext from impulse_fn/extent_fn and swaps _src/_dst.",
+      "excerpt": "class AccelGrid:\n    \"\"\"Drop-in replacement for `java_faithful_substrate.Grid` (same interface).\"\"\"\n\n    def __init__(self, coords, p: Optional[JParams] = None):\n        self.p = p or JParams()\n        self.coords: List[Pos] = list(coords)\n        self.W = max(x for x, _ in self.coords) + 1\n        self.H = max(z for _, z in self.coords) + 1\n        self._pv = pack_params(self.p)\n\n        self._src = np.zeros((NF, self.W, self.H), np.float64)\n        self._dst = np.zeros((NF, self.W, self.H), np.float64)\n        self._src[F_SRES, :, :] = 0.5  # State default structuralResistance\n        self._dst[F_SRES, :, :] = 0.5\n        self._imp = np.zeros((self.W, self.H), np.float64)\n        self._ext = np.zeros((self.W, self.H), np.float64)\n\n        # Dict of frozen State objects, kept as a faithful mirror of the arrays.\n        self.states: Dict[Pos, State] = {c: State() for c in self.coords}\n  \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/accelerated_backend/accelerated_substrate.py",
+      "file_sha256": "3a6033ecc2ab4813dc9ffccaef22011a7e351f2dd6fc0c6e16e96a1c6e4aad13",
+      "id": "ACCEL_GRID",
+      "line_end": 608,
+      "line_start": 539,
+      "symbol": "AccelGrid"
+    },
+    {
+      "category": "backend_implementation",
+      "description": "Production backend binding; pins accelerated_substrate SHA-256 and binds faithful_marl_env.Grid = AccelGrid.",
+      "excerpt": "def activate(mode: str = \"accelerated\", verify: bool = True,\n             expected_sha: Optional[str] = None, verbose: bool = True) -> dict:\n    \"\"\"Install the requested substrate backend into the frozen env module.\n\n    Parameters\n    ----------\n    mode : {\"accelerated\", \"reference\"}\n    verify : bool\n        When True (default), refuse to install the accelerated backend unless its SHA-256 equals\n        ``expected_sha`` (defaulting to the adopted digest).\n    expected_sha : str | None\n        Override the pinned digest (for re-validation only).\n\n    Returns\n    -------\n    dict  \u2014 the activation record (mode, resolved module paths, sha, host, utc).\n    \"\"\"\n    if mode not in VALID_MODES:\n        raise ValueError(f\"mode must be one of {VALID_MODES}, got {mode!r}\")\n\n    import faithful_marl_env as fe  # frozen env module (read-only use)\n    import java_faithful_substrate as ref\n\n    acc\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/accelerated_backend/stagec_backend.py",
+      "file_sha256": "39b1481d8f2fd91985fb7daa63aeb455621aaafae365e81a49ff68a3be4cbe5e",
+      "id": "ACCEL_BIND",
+      "line_end": 225,
+      "line_start": 173,
+      "symbol": "activate"
+    },
+    {
+      "category": "environment_config",
+      "description": "Production env defaults: impulse_magnitude=0.037 (overridden to 0.12 by ma_env factory), harvest_yield default 10.0 (overridden to 0.1), blank substrate grid and resource=100 initial state, agent positions.",
+      "excerpt": "class FaithfulMARLEnv:\n    def __init__(self, grid_size=(4, 4), n_agents=2, max_steps=500,\n                 impulse_magnitude=0.037, reward_resource=1.0, reward_degradation=-0.5,\n                 reward_recovery=0.3, reward_survival=0.01,\n                 initial_resource=100.0, resource_regen_rate=0.02, harvest_yield=10.0,\n                 obs_mode=\"full\", seed=0):\n        assert obs_mode in OBS_MODES, obs_mode\n        self.w, self.h = grid_size\n        self.n_agents = n_agents\n        self.max_steps = max_steps\n        self.impulse_magnitude = impulse_magnitude\n        self.reward_resource = reward_resource\n        self.reward_degradation = reward_degradation\n        self.reward_recovery = reward_recovery\n        self.reward_survival = reward_survival\n        self.initial_resource = initial_resource\n        self.resource_regen_rate = resource_regen_rate\n        self.harvest_yield = har\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/faithful_marl_env.py",
+      "file_sha256": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "id": "ENV_FAITHFUL_INIT",
+      "line_end": 78,
+      "line_start": 46,
+      "symbol": "FaithfulMARLEnv.__init__ / reset"
+    },
+    {
+      "category": "interaction_pathway",
+      "description": "Actions: movement then HARVEST resource depletion + substrate impulse/extent accumulation; substrate integrate; resource regeneration inhibited by 1/(1+A+D); reward decomposition.",
+      "excerpt": "    def step(self, actions):\n        w, h = self.w, self.h\n\n        # 1) Resolve simultaneous movements (collision -> stay put).\n        proposed = {}\n        for i, a in enumerate(actions):\n            x, y = self.pos[i]\n            if a in MOVE_DELTA:\n                dx, dy = MOVE_DELTA[a]\n                proposed[i] = (max(0, min(w - 1, x + dx)), max(0, min(h - 1, y + dy)))\n            else:\n                proposed[i] = (x, y)\n        counts = {}\n        for p in proposed.values():\n            counts[p] = counts.get(p, 0) + 1\n        for i in range(self.n_agents):\n            if counts[proposed[i]] == 1:\n                self.pos[i] = proposed[i]\n\n        # 2) Harvest: deplete resource, accumulate substrate impulse + extent.\n        ext, ext_blocks = {}, {}\n        yields = [0.0] * self.n_agents\n        for i, a in enumerate(actions):\n            if a == HARVEST:\n                x, y \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/faithful_marl_env.py",
+      "file_sha256": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "id": "ENV_FAITHFUL_STEP",
+      "line_end": 157,
+      "line_start": 89,
+      "symbol": "FaithfulMARLEnv.step"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "32-D local observation: self + 4 von Neumann neighbours, each [A,M,D,B,S,resource_norm], plus normalised position. obs_mode m_ablation zeros M, resource_only zeros all five substrate fields.",
+      "excerpt": "    def _block(self, x, y):\n        st = self.grid.states[(x, y)]\n        # Normalise resource to [0,1] so it is commensurate with the substrate fields;\n        # raw resource (~100) otherwise dominates the network's first layer and saturates it.\n        res_norm = float(self.resource[y, x]) / max(1.0, float(self.initial_resource))\n        b = np.array([st.activation, st.memory, st.fieldDepth, st.baseline,\n                      st.structuralResistance, res_norm], dtype=np.float32)\n        if self.obs_mode == \"m_ablation\":\n            b[1] = 0.0\n        elif self.obs_mode == \"resource_only\":\n            b[0] = b[1] = b[2] = b[3] = b[4] = 0.0\n        return b\n\n    def _obs_single(self, i):\n        x, y = self.pos[i]\n        parts = [self._block(x, y)]\n        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < self.w and 0 <= ny < \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/faithful_marl_env.py",
+      "file_sha256": "e06d3878b7e03d0b5233545b6737306eeeaf28163b52da76d3e9be1e70377377",
+      "id": "ENV_FAITHFUL_OBS",
+      "line_end": 189,
+      "line_start": 168,
+      "symbol": "FaithfulMARLEnv._block / _obs_single"
+    },
+    {
+      "category": "environment_config",
+      "description": "W2 succession coupling optional; with kappa=0 or memory_coupling off resource update is identical to FaithfulMARLEnv except explicit coupling branch; ma_env passes coupling=False in Stage 6 so W2 is off.",
+      "excerpt": "    def step(self, actions):\n        w, h = self.w, self.h\n\n        # 1) Resolve simultaneous movements (collision -> stay put).  [identical to base]\n        proposed = {}\n        for i, a in enumerate(actions):\n            x, y = self.pos[i]\n            if a in MOVE_DELTA:\n                dx, dy = MOVE_DELTA[a]\n                proposed[i] = (max(0, min(w - 1, x + dx)), max(0, min(h - 1, y + dy)))\n            else:\n                proposed[i] = (x, y)\n        counts = {}\n        for p in proposed.values():\n            counts[p] = counts.get(p, 0) + 1\n        for i in range(self.n_agents):\n            if counts[proposed[i]] == 1:\n                self.pos[i] = proposed[i]\n\n        # 2) Harvest: deplete resource, accumulate substrate impulse + extent.  [identical to base]\n        ext, ext_blocks = {}, {}\n        yields = [0.0] * self.n_agents\n        for i, a in enumerate(actions):\n        \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/phase8_stage3_env.py",
+      "file_sha256": "6bb4f5f1a2dcb733d789cd4f4e31e8f86f163b9747859a87d597a99fd6dbaca7",
+      "id": "STAGE3_COUPLING",
+      "line_end": 170,
+      "line_start": 113,
+      "symbol": "Stage3Env.step"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "Multi-agent production wrapper: shared/private substrate modes, suppress_agents, 32-D observation fields A,M,D,B,S + resource_norm at self+4 neighbours+position; resource_only/m_ablation modes.",
+      "excerpt": "OBS_DIM = 6 + 6 * 4 + 2  # self + 4 von-Neumann neighbours + normalised position = 32\nPOS = Tuple[int, int]\n\n# The five observation-block substrate fields, in order (A, M, D, B, S).\nOBS_FIELDS = (\"activation\", \"memory\", \"fieldDepth\", \"baseline\", \"structuralResistance\")\n\n# Arm -> configuration (see MULTI_AGENT_DESIGN.md \u00a74).\nARM_SPECS = {\n    \"A\": {\"substrate_mode\": \"shared\", \"coupling_input\": \"real\", \"suppress_agents\": ()},\n    \"B\": {\"substrate_mode\": \"private\", \"coupling_input\": \"real\", \"suppress_agents\": ()},\n    \"C\": {\"substrate_mode\": \"shared\", \"coupling_input\": \"shuffle\", \"suppress_agents\": ()},\n    \"D\": {\"substrate_mode\": \"shared\", \"coupling_input\": \"real\", \"suppress_agents\": (0,)},\n}\n\n\nclass MATwoAgentEnv(Stage3Env):\n    \"\"\"Two-agent shared/private substrate env.  Default == frozen reference.\"\"\"\n\n    def __init__(self, *args,\n                 substrate_mode: str = \"shared\",\n      \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_env.py",
+      "file_sha256": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+      "id": "MA_ENV_INIT",
+      "line_end": 154,
+      "line_start": 76,
+      "symbol": "MATwoAgentEnv.__init__ / _block_on / _obs_single"
+    },
+    {
+      "category": "interaction_pathway",
+      "description": "Exact interaction pathway: HARVEST depletes resource and adds impulse_magnitude to ext and 1.0 to extent map only if agent not in _suppress; suppressed agent still depletes resource; shared grid.integrate(ext_map, extent_map); resource regeneration inhibited by A+D; reward records saved in last_records.",
+      "excerpt": "    def step(self, actions: Sequence[int]):\n        w, h = self.w, self.h\n\n        # 1) simultaneous movement (collision -> stay put).        [identical to base]\n        proposed = {}\n        for i, a in enumerate(actions):\n            x, y = self.pos[i]\n            if a in MOVE_DELTA:\n                dx, dy = MOVE_DELTA[a]\n                proposed[i] = (max(0, min(w - 1, x + dx)), max(0, min(h - 1, y + dy)))\n            else:\n                proposed[i] = (x, y)\n        counts: Dict[POS, int] = {}\n        for p in proposed.values():\n            counts[p] = counts.get(p, 0) + 1\n        for i in range(self.n_agents):\n            if counts[proposed[i]] == 1:\n                self.pos[i] = proposed[i]\n\n        # 2) harvest: deplete resource, accumulate per-agent impulse. [routing]\n        ext: List[Dict[POS, float]] = [{} for _ in range(self.n_agents)]\n        imp: List[Dict[POS, float]] = [\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_env.py",
+      "file_sha256": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+      "id": "MA_ENV_STEP",
+      "line_end": 296,
+      "line_start": 190,
+      "symbol": "MATwoAgentEnv.step"
+    },
+    {
+      "category": "environment_config",
+      "description": "Factory defaults: grid 32x32, 2 agents, impulse_magnitude=0.12, resource_regen_rate=0.02, harvest_yield=0.1, coupling True with kappa 0 default; suppress_agents override enables matched S condition.",
+      "excerpt": "def make_ma_env(arm: str, seed: int = 0,\n                grid_size=(32, 32), n_agents: int = 2, max_steps: int = 800,\n                impulse_magnitude: float = 0.12, resource_regen_rate: float = 0.02,\n                harvest_yield: float = 0.1,\n                coupling: bool = True, kappa_cap: float = 0.0, kappa_regen: float = 0.0,\n                M_ref: float = 0.05, shadow_sender: bool = False,\n                obs_mode: str = \"full\",\n                suppress_agents: Optional[Sequence[int]] = None) -> MATwoAgentEnv:\n    \"\"\"Construct the two-agent env for a multi-agent arm (A/B/C/D).\n\n    `coupling=False` (or kappa_cap=kappa_regen=0.0) reproduces the reference task.\n    Kappa values are CALIBRATED in Stage B4; defaults here are OFF.\n\n    `suppress_agents` overrides the arm's default (used by the runner to withhold the\n    *actual sender's* impulse under role reversal for Arm D).  When N\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/ma_env.py",
+      "file_sha256": "334dfd09f45f052600d1b54790a72ea192971dada57af8c75346dc090098ead5",
+      "id": "MA_ENV_FACTORY",
+      "line_end": 353,
+      "line_start": 323,
+      "symbol": "make_ma_env"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "Registered 32-D production observation order: 5 blocks x [A,M,D,B,S,resource] + position; block order self,N,S,W,E; frozen SCRAMBLED permutation (2,0,4,1,3).",
+      "excerpt": "# UTD observation constants (verified against scripts/observation_wrappers.py and ma_env.py)\nUTD_OBS_DIM = 32\nUTD_BLOCK_SIZE = 6\nUTD_N_BLOCKS = 5\nUTD_FIELD_INDEX = {\"A\": 0, \"M\": 1, \"D\": 2, \"B\": 3, \"S\": 4, \"resource\": 5}\nUTD_ARMS = (\"RAW\", \"LOG\", \"BLIND\", \"M_ONLY\", \"B_ONLY\", \"A_ONLY\", \"D_ONLY\", \"SCRAMBLED\")\nUTD_SCRAMBLE_PERM = (2, 0, 4, 1, 3)  # output block b <- input block perm[b]\n\n# Scalar comparator observation constants\nSCALAR_OBS_DIM = 12\nSCALAR_BLOCK_SIZE = 2\nSCALAR_N_BLOCKS = 5\nSCALAR_P_INDEX = 0\nSCALAR_RESOURCE_INDEX = 1\nSCALAR_ARMS = (\"RAW\", \"LOG\", \"BLIND\", \"SCRAMBLED\")\nSCALAR_SCRAMBLE_PERM = UTD_SCRAMBLE_PERM\n\n# Production action encoding (verified from faithful_marl_env.py)",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/preflight/scalar_observation_wrapper.py",
+      "file_sha256": "4065b3734384a1bb6528014119a38a5c95a55aa0df988af9238daee9a903106a",
+      "id": "OBS_WRAPPER_CONST",
+      "line_end": 39,
+      "line_start": 22,
+      "symbol": "UTD observation constants"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "RAW / LOG / BLIND / single-field / SCRAMBLED transforms; BLIND zeroes all five substrate fields and retains resource+position.",
+      "excerpt": "def transform_utd_observation(obs: np.ndarray, arm: str) -> np.ndarray:\n    \"\"\"All UTD observation arms, including SCRAMBLED; never mutates input.\"\"\"\n    if arm not in UTD_ARMS:\n        raise ValueError(f\"unknown UTD observation arm {arm!r}; expected one of {UTD_ARMS}\")\n    o = np.asarray(obs, dtype=np.float32).copy()\n    if o.shape != (UTD_OBS_DIM,):\n        raise ValueError(f\"expected UTD observation shape ({UTD_OBS_DIM},), got {o.shape}\")\n    if arm == \"RAW\":\n        return o\n    if arm == \"LOG\":\n        out = o.copy()\n        for b in range(UTD_N_BLOCKS):\n            start = b * UTD_BLOCK_SIZE\n            out[start:start + 5] = log_transform(o[start:start + 5]).astype(np.float32)\n        return out\n    if arm == \"SCRAMBLED\":\n        out = o.copy()\n        for b in range(UTD_N_BLOCKS):\n            src = UTD_SCRAMBLE_PERM[b]\n            out[b * UTD_BLOCK_SIZE + UTD_FIELD_INDEX[\"M\"]] = \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/preflight/scalar_observation_wrapper.py",
+      "file_sha256": "4065b3734384a1bb6528014119a38a5c95a55aa0df988af9238daee9a903106a",
+      "id": "OBS_WRAPPER_TRANSFORM",
+      "line_end": 90,
+      "line_start": 50,
+      "symbol": "transform_utd_observation"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "Parses 32-D obs into blocks[5,6] and position[2]; local M channel helper.",
+      "excerpt": "def parse_utd_observation(obs: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:\n    \"\"\"Return (blocks[5,6], position[2]) from a UTD observation; no env access.\"\"\"\n    o = np.asarray(obs, dtype=np.float32)\n    if o.shape != (UTD_OBS_DIM,):\n        raise ValueError(f\"expected UTD observation shape ({UTD_OBS_DIM},), got {o.shape}\")\n    blocks = o[:30].reshape(UTD_N_BLOCKS, UTD_BLOCK_SIZE)\n    position = o[30:32]\n    return blocks, position\n\n\ndef local_m_values(obs: np.ndarray) -> np.ndarray:\n    \"\"\"M channel of the five-cell block in production order (self,N,S,W,E).\"\"\"\n    blocks, _ = parse_utd_observation(obs)\n    return blocks[:, UTD_FIELD_INDEX[\"M\"]].astype(np.float64)\n\n\nclass LocalMGradientController:\n    \"\"\"Deployable local reader using only the five-cell observation block.\n\n    Rule (frozen): if max observed M < 1e-3, HARVEST in place; else ascend the\n    observed M gradient \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/preflight/scalar_observation_wrapper.py",
+      "file_sha256": "4065b3734384a1bb6528014119a38a5c95a55aa0df988af9238daee9a903106a",
+      "id": "OBS_WRAPPER_PARSE",
+      "line_end": 168,
+      "line_start": 143,
+      "symbol": "parse_utd_observation / local_m_values"
+    },
+    {
+      "category": "historical_stage5",
+      "description": "Historical Stage 5 frozen snapshot restore (global step 400), sender DwellThenLeave schedule (DWELL=400), condition observation frames; Stage 6 does not modify or call receiver policy.",
+      "excerpt": "def build_snapshot(config: Dict[str, Any], distance: int) -> Dict[str, Any]:\n    \"\"\"Run the deterministic pre-horizon sender dwell (global steps 1..400).\"\"\"\n    ma_env = _get_ma_env()\n    env = ma_env.make_ma_env(\"A\", seed=0, max_steps=TOTAL_STEPS)\n    env.reset()\n    target = tuple(int(x) for x in config[\"target\"])\n    start = tuple(int(x) for x in config[f\"start_distance_{distance}\"])\n    park = tuple(int(x) for x in config[\"park\"])\n    env.pos[0] = target\n    env.pos[1] = start\n    sf = ScalarField(env.h, env.w)\n    for _ in range(DWELL):\n        env.step([HARVEST, REST])\n        sf.step([tuple(env.pos[0])])\n    assert env.t == DWELL\n    assert tuple(env.pos[0]) == target and tuple(env.pos[1]) == start\n    return {\n        \"grid_state\": env.grid.state_matrix().copy(),\n        \"resource\": env.resource.copy(),\n        \"P\": sf.P.copy(),\n        \"target\": target,\n        \"start\": start,\n \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/stage5/env_wrapper.py",
+      "file_sha256": "2497fc4d869e6d1e0670460df52fdda562f8d7cd6a953e49bca663b89c5df100",
+      "id": "STAGE5_ENV",
+      "line_end": 240,
+      "line_start": 113,
+      "symbol": "build_snapshot / restore_env / Stage5Episode"
+    },
+    {
+      "category": "observation_definitions",
+      "description": "Java observation-model class exposes derived local tension/readiness/potential/danger scalars (A/M/D functions), not raw grid arrays; raw A/M/D/B/S exposure is via the Python production observation path above.",
+      "excerpt": "    public static double computeLocalTension(SubstrateState state) {\n        ParameterSet p = ParameterSet.runtime();\n        double wA = p.tensionActivationWeight;\n        double wM = p.tensionMemoryWeight;\n        double wD = p.tensionDepthWeight;\n        double wSum = wA + wM + wD;\n        if (wSum <= 0.0) return 0.0;\n\n        double A = Math.max(0.0, state.getActivation());\n        double M = Math.max(0.0, state.getMemory());\n        double D = Math.max(0.0, state.getFieldDepth());\n\n        return (wA * (A / (1.0 + A))\n              + wM * (M / (1.0 + M))\n              + wD * (D / (1.0 + D))) / wSum;\n    }\n\n    /**\n     * Readiness: how responsive the substrate is to new input.\n     * High memory \u2192 low readiness (already saturated).\n     */\n    public static double computeReadiness(SubstrateState state) {\n        ParameterSet p = ParameterSet.runtime();\n        double memoryScale = M\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/SubstrateObservationModel.java",
+      "file_sha256": "0f83603c18db0a8d12f2a3dfbbdca9136e69e7406373fbc0c35b5dac29640a87",
+      "id": "JAVA_OBS_MODEL",
+      "line_end": 61,
+      "line_start": 16,
+      "symbol": "SubstrateObservationModel"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "Complete Java State field set: A,M,transport,D,B,externalInput,readiness,radius,capacity,peakActivation,convergence,S,timers,burstEwma,activationExposure,flowExposure,extentE.",
+      "excerpt": "public class SubstrateState {\n    private transient Runnable mutationListener;\n    private double activation;\n    private double memory;\n    private double transport;\n    private double fieldDepth;\n    private double baseline;\n    private double externalInput;\n    private double readiness;\n    private double radius;\n    private double capacity;\n    private double peakActivation;\n    private double convergence;\n    private double structuralResistance;\n\n    /** Continuous above-threshold Activation exposure (game seconds). Resets when A drops below threshold. */\n    private double memoryTimerSeconds;\n    /** Continuous stable-condition exposure for elevated S formation (game seconds). */\n    private double stabilityTimerSeconds;\n    /** Smoothed discrete-impulse burstiness signal. */\n    private double burstEwma;\n    /** Low-pass filtered Activation history for the Depth ledger (E_A). */\n \n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/SubstrateState.java",
+      "file_sha256": "e07e640ae34663fb4f83440a5e6841fdd3c2e80e7344fb934a8712f45c4b92f1",
+      "id": "JAVA_STATE_FIELDS",
+      "line_end": 47,
+      "line_start": 14,
+      "symbol": "SubstrateState fields"
+    },
+    {
+      "category": "substrate_equations",
+      "description": "All 13 production Python state fields have Java getters; readiness/radius/capacity etc. are additional Java bookkeeping not packed in AccelGrid.",
+      "excerpt": "    public double getActivation()     { return activation; }\n    public double getMemory()         { return memory; }\n    public double getTransport()      { return transport; }\n    public double getFieldDepth()     { return fieldDepth; }\n    public double getBaseline()       { return baseline; }\n    public double getExternalInput()  { return externalInput; }\n    public double getReadiness()      { return readiness; }\n    public double getRadius()         { return radius; }\n    public double getCapacity()       { return capacity; }\n    public double getPeakActivation() { return peakActivation; }\n    public double getConvergence()    { return convergence; }\n    public double getStructuralResistance() { return structuralResistance; }\n    public double getMemoryTimerSeconds() { return memoryTimerSeconds; }\n    public double getStabilityTimerSeconds() { return stabilityTimerSeconds; }\n    pu\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/java_ref/src/com/utdmod/tension/SubstrateState.java",
+      "file_sha256": "e07e640ae34663fb4f83440a5e6841fdd3c2e80e7344fb934a8712f45c4b92f1",
+      "id": "JAVA_GETTERS",
+      "line_end": 557,
+      "line_start": 539,
+      "symbol": "SubstrateState getters"
+    },
+    {
+      "category": "stage6_implementation",
+      "description": "Stage 6 predefined grid/probe/seed configs, condition semantics, snapshot offsets, feature extraction helpers.",
+      "excerpt": "\"\"\"Shared constants and helpers for Stage 6 substrate information experiment.\n\nRead-only w.r.t. all frozen production code.  All Stage 6 artifacts live under\nresults/stage6_substrate_information_content_20261227/.\n\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport os\nimport sys\nfrom pathlib import Path\nfrom typing import Any, Dict, List, Sequence, Tuple\n\nimport numpy as np\n\nEXPERIMENT_DIR = Path(__file__).resolve().parent.parent\nCOMP_DIR = EXPERIMENT_DIR.parents[1]                 # .../comprehensive_resolution\nRES_ROOT = COMP_DIR.parents[1]                       # .../UTD_MARL_RESEARCH_RESUMPTION\nRAW_DIR = EXPERIMENT_DIR / \"raw_results\"\nEPISODE_DIR = RAW_DIR / \"episodes\"\nSCRIPTS_DIR = EXPERIMENT_DIR / \"scripts\"\nTESTS_DIR = EXPERIMENT_DIR / \"tests\"\n\n# Make production imports resolve exactly as the frozen Stage 5 preflight does.\nfor _p in (str(COMP_DIR), str(RES_ROO\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage6_substrate_information_content_20261227/scripts/stage6_common.py",
+      "file_sha256": "9572e6d8d321d5ac5e14c44570fbac9db53f0e6d3f6e44d11fa08b9b5d395b9b",
+      "id": "S6_COMMON",
+      "line_end": 180,
+      "line_start": 1,
+      "symbol": "stage6_common constants"
+    },
+    {
+      "category": "stage6_implementation",
+      "description": "Stage 6 controlled episode execution; P/S/N conditions matched by seed config, saves full raw state/resource/obs snapshots and failure log.",
+      "excerpt": "\"\"\"Run controlled Stage 6 P/S/N substrate production and persistence episodes.\n\nEach episode uses only frozen production code read-only.  Raw full-grid states,\nresources and production 32-D receiver-local observations are saved per episode.\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport os\nimport time\nimport traceback\nfrom concurrent.futures import ProcessPoolExecutor, as_completed\nfrom pathlib import Path\nfrom typing import Any, Dict, List, Tuple\n\nimport numpy as np\n\nfrom stage6_common import (\n    COMP_DIR, EXPERIMENT_DIR, GRID_W, GRID_H, PROBE, FOLLOW_OFFSETS, SEED_BY_ID,\n    SEED_CONFIGS, CONDITIONS, EPISODE_DIR, local_observation_from_env, sha256_file,\n    write_json,\n)\n\n_MA_ENV = None\n_BACKEND_INFO: Dict[str, Any] = {}\n\n\ndef _init_worker() -> None:\n    global _MA_ENV, _BACKEND_INFO\n    if _MA_ENV is None:\n        from preflight.common import init_product\n...[truncated]",
+      "file": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage6_substrate_information_content_20261227/scripts/stage6_run_episodes.py",
+      "file_sha256": "4e7ff2014586ba5dc5e52a40b20a6a64a1c3248c37daf354474e3e758458a205",
+      "id": "S6_RUN",
+      "line_end": 211,
+      "line_start": 1,
+      "symbol": "stage6_run_episodes"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "artifact": "stage5b_statistical_analysis",
+  "descriptive_statistics": {
+    "eval_episodes": 128,
+    "per_seed_ba_A": null,
+    "per_seed_ba_B": null,
+    "per_seed_delta_ba": null,
+    "test_seeds": 16,
+    "train_episodes": 768,
+    "train_seeds": 32
+  },
+  "experiment_id": "stage5b_substrate_informed_consequential_action_20261227",
+  "hypothesis_testing": {
+    "bootstrap_resamples": 2000,
+    "h0": "Adding substrate information does not produce a reproducible improvement in held-out decision performance",
+    "h1": "Adding substrate information produces a reproducible improvement in held-out decision performance",
+    "holm_correction": "applied across 3 secondary contrasts (B-A, B-C, B-D)",
+    "sign_flip_permutations": 10000,
+    "significance_level": 0.05,
+    "test_statistic": "paired difference in balanced accuracy (B - A) across 16 test seeds"
+  },
+  "notes": "Statistical analysis to be completed from raw episode records after experiment execution.",
+  "primary_endpoint": {
+    "ba_A": null,
+    "ba_B": null,
+    "bootstrap_ci": [
+      null,
+      null
+    ],
+    "criterion": "NOT_ASSESSED",
+    "delta_BA": null,
+    "n_test_seeds": 16,
+    "signflip_p": null
+  },
+  "secondary_endpoints": {
+    "ablation_ba": null,
+    "b_vs_c_delta": null,
+    "b_vs_d_delta": null,
+    "b_vs_e_ceil": null,
+    "ordinary_ba": null
+  },
+  "verified_from_raw": false
+}

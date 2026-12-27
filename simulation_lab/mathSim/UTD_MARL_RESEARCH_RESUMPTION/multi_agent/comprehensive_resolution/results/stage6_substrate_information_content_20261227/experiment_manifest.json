@@ -1,0 +1,1307 @@
+{
+  "artifact": "stage6_experiment_manifest",
+  "behavioural_utility_scope": "NOT TESTED. No receiver policy is trained, evaluated or rewarded in Stage 6. Successful decoding is not interpreted as behavioural utility, awareness, biological memory or cognition.",
+  "conditions": {
+    "N": {
+      "description": "interaction absent: agent0 REST at target for dwell steps; no resource depletion and no substrate input",
+      "resource_depletion": false,
+      "sender_actions": "REST",
+      "substrate_impulse": false,
+      "suppress_agents": []
+    },
+    "P": {
+      "description": "interaction present: agent0 HARVEST at target for dwell steps; substrate impulse+extent delivered",
+      "resource_depletion": true,
+      "sender_actions": "HARVEST",
+      "substrate_impulse": true,
+      "suppress_agents": []
+    },
+    "S": {
+      "description": "matched control interaction: agent0 HARVEST at target for dwell steps; substrate impulse withheld via suppress_agents=(0,); resource depletion occurs",
+      "resource_depletion": true,
+      "sender_actions": "HARVEST",
+      "substrate_impulse": false,
+      "suppress_agents": [
+        0
+      ]
+    }
+  },
+  "controls": {
+    "C1_substrate_ablation": "Zero substrate features in training and test, refit and evaluate; also post-hoc test-time zeroing of combined model reported separately.",
+    "C2_spatial_scrambling": "For each episode, time slice and substrate field, independently randomly permute the 5 spatial cells of the local probe window; retrain and evaluate same pipeline; preserves per-field per-time value multiset, destroys spatial arrangement.",
+    "C3_temporal_scrambling": "For each episode, randomly permute the 5 observation time slices of the substrate features jointly across fields/cells; retrain/evaluate; valid because 5 ordered follow-up snapshots are present; preserves time-slice multisets, destroys order.",
+    "C4_matched_background": "Use substrate features from matched no-interaction N episodes for the same seed/config as counterfactual input to the combined-trained decoder; also compare N substrate distributions and retrain matched-control analysis where class label exists.",
+    "C5_label_permutation": "200 random permutations of training labels (episode-level, preserving class counts), retrain primary combined logistic decoder, evaluate on unpermuted held-out test; empirical p = (1 + #{null >= observed}) / (200 + 1). Also report test-label permutation.",
+    "notes": "Controls are not interchangeable; each is reported separately with validity notes. Invalid temporal slicing would be marked not applicable rather than approximated."
+  },
+  "date": "2026-12-27",
+  "decoders": {
+    "feature_sets": [
+      "A_ordinary_only",
+      "B_substrate_only",
+      "C_ordinary_plus_substrate",
+      "D_matched_control"
+    ],
+    "primary": {
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "solver": "lbfgs"
+      },
+      "implementation": "sklearn LogisticRegression",
+      "name": "L2_logistic_regression",
+      "preprocessing": "StandardScaler fit on training episodes only (no test leakage)."
+    },
+    "primary_metric": "Balanced accuracy on held-out test episodes (positive class P).",
+    "reported_metrics": [
+      "balanced_accuracy",
+      "accuracy",
+      "AUC",
+      "log_loss",
+      "Brier",
+      "ECE_5bin",
+      "confusion_matrix",
+      "calibration_bins"
+    ],
+    "secondary": [
+      {
+        "hyperparameters": {
+          "class_weight": "balanced",
+          "max_depth": 4,
+          "min_samples_leaf": 2,
+          "random_state": 61001
+        },
+        "name": "decision_tree"
+      },
+      {
+        "hyperparameters": {
+          "class_weight": "balanced",
+          "max_depth": 4,
+          "min_samples_leaf": 2,
+          "n_estimators": 300,
+          "n_jobs": 1,
+          "random_state": 61002
+        },
+        "name": "random_forest"
+      }
+    ],
+    "uncertainty": "2000 paired bootstrap resamples over the 16 held-out test seeds (resampling seeds keeps matched P/S episodes together); 95% percentile CIs; exact/randomization checks."
+  },
+  "design": {
+    "attempted_episodes": 144,
+    "decoder_temporal_offsets": [
+      0,
+      50,
+      100,
+      200,
+      400
+    ],
+    "directions": [
+      {
+        "name": "N",
+        "vector": [
+          0,
+          -1
+        ]
+      },
+      {
+        "name": "NE",
+        "vector": [
+          1,
+          -1
+        ]
+      },
+      {
+        "name": "E",
+        "vector": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "SE",
+        "vector": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "S",
+        "vector": [
+          0,
+          1
+        ]
+      },
+      {
+        "name": "SW",
+        "vector": [
+          -1,
+          1
+        ]
+      },
+      {
+        "name": "W",
+        "vector": [
+          -1,
+          0
+        ]
+      },
+      {
+        "name": "NW",
+        "vector": [
+          -1,
+          -1
+        ]
+      }
+    ],
+    "dwell_durations_steps": [
+      200,
+      400
+    ],
+    "follow_offsets_after_interaction": [
+      0,
+      25,
+      50,
+      100,
+      200,
+      400
+    ],
+    "n_seed_configs": 48,
+    "radii": [
+      2,
+      3,
+      4
+    ],
+    "seed_configs": [
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61001,
+        "split": "test",
+        "target": [
+          16,
+          14
+        ]
+      },
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61002,
+        "split": "train",
+        "target": [
+          16,
+          14
+        ]
+      },
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61003,
+        "split": "train",
+        "target": [
+          16,
+          13
+        ]
+      },
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61004,
+        "split": "train",
+        "target": [
+          16,
+          13
+        ]
+      },
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61005,
+        "split": "train",
+        "target": [
+          16,
+          12
+        ]
+      },
+      {
+        "direction": "N",
+        "direction_index": 0,
+        "direction_vector": [
+          0,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61006,
+        "split": "test",
+        "target": [
+          16,
+          12
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61007,
+        "split": "test",
+        "target": [
+          18,
+          14
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61008,
+        "split": "train",
+        "target": [
+          18,
+          14
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61009,
+        "split": "train",
+        "target": [
+          19,
+          13
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61010,
+        "split": "train",
+        "target": [
+          19,
+          13
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61011,
+        "split": "train",
+        "target": [
+          20,
+          12
+        ]
+      },
+      {
+        "direction": "NE",
+        "direction_index": 1,
+        "direction_vector": [
+          1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61012,
+        "split": "test",
+        "target": [
+          20,
+          12
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61013,
+        "split": "test",
+        "target": [
+          18,
+          16
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61014,
+        "split": "train",
+        "target": [
+          18,
+          16
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61015,
+        "split": "train",
+        "target": [
+          19,
+          16
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61016,
+        "split": "train",
+        "target": [
+          19,
+          16
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61017,
+        "split": "train",
+        "target": [
+          20,
+          16
+        ]
+      },
+      {
+        "direction": "E",
+        "direction_index": 2,
+        "direction_vector": [
+          1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61018,
+        "split": "test",
+        "target": [
+          20,
+          16
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61019,
+        "split": "test",
+        "target": [
+          18,
+          18
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61020,
+        "split": "train",
+        "target": [
+          18,
+          18
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61021,
+        "split": "train",
+        "target": [
+          19,
+          19
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61022,
+        "split": "train",
+        "target": [
+          19,
+          19
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61023,
+        "split": "train",
+        "target": [
+          20,
+          20
+        ]
+      },
+      {
+        "direction": "SE",
+        "direction_index": 3,
+        "direction_vector": [
+          1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61024,
+        "split": "test",
+        "target": [
+          20,
+          20
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61025,
+        "split": "test",
+        "target": [
+          16,
+          18
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61026,
+        "split": "train",
+        "target": [
+          16,
+          18
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61027,
+        "split": "train",
+        "target": [
+          16,
+          19
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61028,
+        "split": "train",
+        "target": [
+          16,
+          19
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61029,
+        "split": "train",
+        "target": [
+          16,
+          20
+        ]
+      },
+      {
+        "direction": "S",
+        "direction_index": 4,
+        "direction_vector": [
+          0,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61030,
+        "split": "test",
+        "target": [
+          16,
+          20
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61031,
+        "split": "test",
+        "target": [
+          14,
+          18
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61032,
+        "split": "train",
+        "target": [
+          14,
+          18
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61033,
+        "split": "train",
+        "target": [
+          13,
+          19
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61034,
+        "split": "train",
+        "target": [
+          13,
+          19
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61035,
+        "split": "train",
+        "target": [
+          12,
+          20
+        ]
+      },
+      {
+        "direction": "SW",
+        "direction_index": 5,
+        "direction_vector": [
+          -1,
+          1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61036,
+        "split": "test",
+        "target": [
+          12,
+          20
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61037,
+        "split": "test",
+        "target": [
+          14,
+          16
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61038,
+        "split": "train",
+        "target": [
+          14,
+          16
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61039,
+        "split": "train",
+        "target": [
+          13,
+          16
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61040,
+        "split": "train",
+        "target": [
+          13,
+          16
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61041,
+        "split": "train",
+        "target": [
+          12,
+          16
+        ]
+      },
+      {
+        "direction": "W",
+        "direction_index": 6,
+        "direction_vector": [
+          -1,
+          0
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61042,
+        "split": "test",
+        "target": [
+          12,
+          16
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61043,
+        "split": "test",
+        "target": [
+          14,
+          14
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 2,
+        "seed": 61044,
+        "split": "train",
+        "target": [
+          14,
+          14
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61045,
+        "split": "train",
+        "target": [
+          13,
+          13
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 3,
+        "seed": 61046,
+        "split": "train",
+        "target": [
+          13,
+          13
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 200,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61047,
+        "split": "train",
+        "target": [
+          12,
+          12
+        ]
+      },
+      {
+        "direction": "NW",
+        "direction_index": 7,
+        "direction_vector": [
+          -1,
+          -1
+        ],
+        "dwell": 400,
+        "probe": [
+          16,
+          16
+        ],
+        "radius": 4,
+        "seed": 61048,
+        "split": "test",
+        "target": [
+          12,
+          12
+        ]
+      }
+    ],
+    "snapshot_times": "initial t=0; post-interaction offset 0 at t=dwell; follow offsets 25,50,100,200,400",
+    "split_rule": "Per direction, held-out test configurations are (radius=2,dwell=200) and (radius=4,dwell=400); all other (radius,dwell) combinations are training. Test seeds/configs are never used for fitting or feature scaling.",
+    "test_seeds": [
+      61001,
+      61006,
+      61007,
+      61012,
+      61013,
+      61018,
+      61019,
+      61024,
+      61025,
+      61030,
+      61031,
+      61036,
+      61037,
+      61042,
+      61043,
+      61048
+    ],
+    "train_seeds": [
+      61002,
+      61003,
+      61004,
+      61005,
+      61008,
+      61009,
+      61010,
+      61011,
+      61014,
+      61015,
+      61016,
+      61017,
+      61020,
+      61021,
+      61022,
+      61023,
+      61026,
+      61027,
+      61028,
+      61029,
+      61032,
+      61033,
+      61034,
+      61035,
+      61038,
+      61039,
+      61040,
+      61041,
+      61044,
+      61045,
+      61046,
+      61047
+    ],
+    "unit_of_analysis": "seed (independent interaction configuration); each seed has matched P/S/N episodes"
+  },
+  "environment": {
+    "agent_roles": {
+      "0": "interacting sender at target cell; HARVEST (P/S) or REST (N)",
+      "1": "independent receiver/probe fixed at PROBE; REST all steps"
+    },
+    "coupling": "make_ma_env('A', coupling=False) => memory_coupling='off', W2 kappas 0; core Stage3/ma_env resource regeneration inhibition 1/(1+A+D) and reward bookkeeping are unchanged production behavior",
+    "grid": {
+      "height": 32,
+      "width": 32
+    },
+    "harvest_yield": 0.1,
+    "impulse_magnitude": 0.12,
+    "initial_resource": 100.0,
+    "initial_state": "blank State defaults (A=M=D=B=extent=0, S=0.5, timers/exposures=0), resource=100 everywhere (matched across P/S/N and all seeds)",
+    "interaction": "agent0 HARVEST for dwell steps at fixed target location; then all agents REST for 400 follow-up steps; one synchronous grid.integrate per env.step",
+    "n_agents": 2,
+    "parameters": {
+      "fixed_production": "JParams defaults unchanged; dt=0.25s; memory qualification 10s (40 steps); ramp 5s (20 steps); transport/diffusion stencil radius 1"
+    },
+    "probe": [
+      16,
+      16
+    ],
+    "production_backend": "accelerated AccelGrid bound via preflight.common.init_production_backend; source hash checked by stagec_backend.activate",
+    "resource_regen_rate": 0.02
+  },
+  "experiment_id": "stage6_substrate_information_content_20261227",
+  "objective": "Independent test of production, persistence, information content, incremental information over ordinary environmental observations, and structural dependence of interaction-generated UTD substrate traces. Not a receiver-policy training or harvesting experiment.",
+  "observation_models": {
+    "combined": "ordinary || substrate (160 features).",
+    "matched_substrate_control_D": "Counterfactual matched control substrate from the same seed/config S episode (or N no-interaction episode for background control), paired with the actual episode ordinary features; evaluated by the combined-trained decoder.",
+    "no_privileged_inputs": "Decoders receive only the predefined ordinary/substrate feature vectors and labels; target/probe location metadata is not an input feature.",
+    "ordinary": "Local production observation resource channel: 5 cells (self,N,S,W,E) normalized resource plus normalized probe position, at DECODER_TIME_OFFSETS (5 times); 5*5+2*5=35 values (all constant when probe untouched, but retained).",
+    "substrate": "Local production observation substrate channels A,M,D,B,S at the same 5 cells and 5 times: 5 fields x 5 cells x 5 times = 125 values."
+  },
+  "pre_execution_backend_identity_note": "Exact active AccelGrid SHA-256 recorded in run_log.json at execution time; source_inventory records frozen file hashes.",
+  "primary_endpoints_and_decision_rules": {
+    "incremental_information": {
+      "primary_endpoint": "Delta_BalancedAccuracy = BA(combined C) - BA(ordinary A) on held-out test seeds for primary L2 logistic decoder, plus Delta_log_loss/AUC.",
+      "rule_ESTABLISHED": "Delta_BA > 0 with paired bootstrap 95% CI lower > 0; permutation p < 0.05; ablation (substrate zeroed) eliminates the gain (ablated BA <= BA_A + 0.05); matched background D and N-substrate counterfactual do not show the gain (BA_D <= 0.5 + 1/16 or CI includes chance and no significant positive gain); primary combined result remains above label-permutation null.",
+      "rule_INCONCLUSIVE": "Delta_BA > 0 but fails one or more establishment criteria (e.g. CI includes 0) without meeting NOT_ESTABLISHED, or missing data.",
+      "rule_NOT_ESTABLISHED": "Delta_BA <= 0, or upper 95% CI <= 0, or permutation p >= 0.05."
+    },
+    "information_content": {
+      "primary_endpoint": "Held-out test balanced accuracy of substrate-only (B) primary L2 logistic decoder on T1 (P vs S), with AUC/log_loss.",
+      "rule_ESTABLISHED": "BA_B > 0.5, 95% bootstrap CI lower > 0.5, permutation p < 0.05, and combined/background controls do not explain the result (matched N/S substrate control performance <= 0.5 + 1/16 and label-permutation p < 0.05).",
+      "rule_INCONCLUSIVE": "BA_B > 0.5 but CI includes 0.5 or other criteria missing/differ across decoders without meeting NOT_ESTABLISHED, or missing data.",
+      "rule_NOT_ESTABLISHED": "BA_B <= 0.5, or upper 95% CI <= 0.5, or permutation p >= 0.05."
+    },
+    "persistence": {
+      "primary_endpoint": "M at interaction cell at final follow-up offset +400 steps (P vs N and vs S).",
+      "rule_inconclusive": "Positive but not meeting all thresholds or missing data.",
+      "rule_not_supported": "Final M not above N (upper CI <= 0 or p >= 0.05 or <50% seeds positive) or retention < 0.10.",
+      "rule_supported": "Final M P vs N paired CI lower > 0 and p < 0.01, positive in >=90% seeds, and mean retention ratio at +400 >= 0.10.",
+      "supporting": "retention ratio relative to offset 0; values at offsets 25,50,100,200,400; spatial extent; decay slopes; structural resistance recovery; resource recovery."
+    },
+    "production": {
+      "primary_endpoint": "M at interaction cell at post-interaction offset 0 (P vs N paired over 48 seeds).",
+      "rule_ESTABLISHED": "P-N mean paired difference > 0 with 95% bootstrap CI lower bound > 0, one-sided sign-flip p < 0.01, P > N in >=90% seeds, P-S matched contrast also CI lower > 0 and p < 0.01, and N/S show no positive trace beyond numeric tolerance (max expanded observable fields <= 1e-9).",
+      "rule_INCONCLUSIVE": "Positive point estimate failing one or more thresholds without meeting NOT_ESTABLISHED failure conditions, or missing/failed episodes make the primary test unavailable.",
+      "rule_NOT_ESTABLISHED": "P-N difference <= 0, or upper 95% CI <= 0, or one-sided p >= 0.05, or reproducibility proportion <0.5; or matched P-S contrast fails in the direction of production.",
+      "statistics": "paired mean/median differences, 95% bootstrap CI over seeds (5000 resamples), two-sided/one-sided paired sign-flip permutation p (10000 random sign flips), effect size Cohen's dz and proportion positive seeds; Holm correction for secondary fields.",
+      "supporting_endpoints": [
+        "A,D,B,S at interaction cell",
+        "grid sums/maxima of A,M,D,B,S",
+        "spatial extent counts above thresholds",
+        "P vs S matched control"
+      ]
+    },
+    "structural_attribution": {
+      "primary_endpoint": "Performance drop from real combined substrate to scrambled substrate under C2 spatial and/or C3 temporal scrambling, retrained/evaluated identically on test seeds.",
+      "rule_ESTABLISHED": "At least one pre-registered scrambling control yields positive drop (BA_real - BA_scrambled > 0) with paired bootstrap 95% CI lower > 0 and Holm-adjusted permutation p < 0.05 across the two scramble controls, while ablation confirms trace dependence.",
+      "rule_INCONCLUSIVE": "At least one scramble is positive but fails significance/CI/Holm or cannot be validly evaluated due to missing data.",
+      "rule_NOT_ESTABLISHED": "Neither scrambling control yields a positive significant drop (drops <= 0 or CIs include 0 with p >= 0.05), so information is not shown to depend on spatial/temporal arrangement beyond preserved marginals."
+    }
+  },
+  "recording": {
+    "metadata": "seed/config/condition/timing/actions/backend hash and file sha256; failed runs logged",
+    "raw_per_episode": "compressed npz with initial state/resource, all 6 post-interaction full states (13,32,32), resources, 32-D local probe observations, t/offset arrays"
+  },
+  "scope_restrictions": [
+    "No substrate equation, coefficient, threshold, backend, mod, Stage 5 receiver reward or policy change.",
+    "All new files only in results/stage6_substrate_information_content_20261227/.",
+    "No historical output overwritten, deleted, renamed or regenerated; no git commit/branch/clean.",
+    "Missing/failed episode records are reported explicitly and never treated as zero."
+  ],
+  "statistical_notes": {
+    "exploratory_vs_confirmatory": "T1 and the four primary verdict endpoints are confirmatory; T2/T3 decoder targets and secondary fields/models are exploratory and labelled.",
+    "failed_runs": "All attempted episodes are logged; missing/failed records are excluded with explicit counts and cannot silently become zeros.",
+    "multiple_comparisons": "Holm correction within the two-scramble structural family and within secondary production field families; primary endpoint families are single prespecified tests.",
+    "thresholds_and_tuning": "Decoder hyperparameters and decision rules fixed in this manifest before execution; no threshold tuning on held-out data."
+  },
+  "status": "pre_registered_before_episode_execution",
+  "targets": {
+    "primary": {
+      "dataset": "48 seeds x 2 episodes (P,S) = 96 episodes; 32 train seeds = 64 train episodes; 16 test seeds = 32 test episodes; episode is the leakage unit.",
+      "definition": "Binary P vs S among matched control interactions: P=1 (substrate impulse/extent delivered during HARVEST dwell), S=0 (matched HARVEST dwell with substrate impulse withheld via suppress_agents=(0,)); resource depletion and timing matched.",
+      "name": "T1_substrate_input_presence",
+      "why": "Substrate is the causally isolated difference; local ordinary resource at probe is matched and unaffected. Labels are not derived from classifier outputs."
+    },
+    "secondary_exploratory": [
+      {
+        "definition": "Binary dwell=400 vs dwell=200 among P episodes only.",
+        "name": "T2_dwell_duration_among_P",
+        "note": "Exploratory; reported with uncertainty, not part of primary endpoint."
+      },
+      {
+        "definition": "Binary horizontal (E/W) vs vertical (N/S) direction among P episodes only; diagonal directions excluded.",
+        "name": "T3_direction_axis_among_P",
+        "note": "Exploratory; local spatial substrate pattern target."
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "experiment_id": "stage7_independent_receiver_information_utility_20261227",
+  "frozen_policy_intervention": {
+    "step_1_train_arm_b": "Train MLP on training episodes (34 seeds x 3 configs = 102 episodes)",
+    "step_2_freeze_weights": "Save model state_dict; never update during intervention eval",
+    "step_3a_eval_baseline": "Evaluate frozen pi_B on test episodes (16 seeds x P/S = 32 episodes) with original substrate; BA = 1.0",
+    "step_3b_eval_ablated": "Evaluate same frozen pi_B on test episodes with substrate channels zeroed; BA = 0.5; drop = 0.5",
+    "step_3c_eval_shuffled": "Evaluate same frozen pi_B on test episodes with shuffled substrate (marginals preserved); BA = 0.875; drop = 0.125",
+    "step_4_interpret": "Since BA decreases from 1.0 to 0.5 when substrate ablated, and from 1.0 to 0.875 when shuffled, this confirms causal use of correctly associated substrate information. The receiver is not merely exploiting environmental shortcuts."
+  },
+  "interpretation": "The frozen-policy intervention confirms causal substrate information use. Removing the substrate channel (ablation) completely eliminates the receiver's advantage (BA 1.0 -> 0.5). Shuffling the substrate (preserving marginals) partially degrades performance (BA 1.0 -> 0.875), indicating that both the per-field magnitudes and their temporal/organizational arrangement contribute to the receiver's decision.",
+  "per_seed_differences": {
+    "ba_drop_ablated": 0.5,
+    "ba_drop_shuffled": 0.125,
+    "n_seeds": 16
+  }
+}

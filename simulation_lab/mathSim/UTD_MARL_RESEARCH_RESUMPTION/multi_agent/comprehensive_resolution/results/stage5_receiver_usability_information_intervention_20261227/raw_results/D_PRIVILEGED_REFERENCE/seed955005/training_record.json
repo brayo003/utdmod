@@ -1,0 +1,2242 @@
+{
+  "artifact": "STAGE5_USABILITY_INTERVENTION_TRAINING_RECORD",
+  "checkpoint": "checkpoints/D_PRIVILEGED_REFERENCE/seed955005.pt",
+  "checkpoint_sha256": "b7f23d08c1b905aaa331510c1c1695488221162124e3e84f438fb5884523c569",
+  "condition": "D_PRIVILEGED_REFERENCE",
+  "condition_spec": {
+    "base_pilot_condition": "PRIVILEGED",
+    "channel": "privileged",
+    "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+    "obs_dim": 32,
+    "observation_mode": "privileged_reference",
+    "preprocessing": "identity",
+    "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+    "short": "D"
+  },
+  "episodes": [
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 174,
+          "harvest_away_pre_steps": 174,
+          "harvest_selected_rate_all_steps": 0.2175,
+          "harvest_selected_steps": 174,
+          "moves_attempted_steps": 539,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.003644046370444993,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 17.400000259280205,
+          "reward_objective_total": 5.096356039866805,
+          "reward_original_total": 25.39635598473251,
+          "shaping_reward_total": -2.9000000432133675,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 17.400000259280205
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 174,
+        "1": 87,
+        "2": 147,
+        "3": 95,
+        "4": 174,
+        "5": 123
+      },
+      "config_id": "C6",
+      "distance": 6,
+      "episode_index": 0,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep00_C6_d6.npz",
+      "raw_file_sha256": "d0196f7d687e23546d7dcaadd0255e7bf9bd1e8a4b34ec27a97b20582464bb31",
+      "update": {
+        "actor_loss": -0.08381523191928864,
+        "approx_kl": 0.04337472468614578,
+        "critic_loss": 0.02400960586965084,
+        "entropy": 1.7656090259552002
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 205,
+          "harvest_away_pre_steps": 205,
+          "harvest_selected_rate_all_steps": 0.25625,
+          "harvest_selected_steps": 205,
+          "moves_attempted_steps": 489,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.004477078786825471,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 20.500000305473804,
+          "reward_objective_total": 6.095522818155587,
+          "reward_original_total": 28.49552292842418,
+          "shaping_reward_total": -1.9000000283122063,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 20.500000305473804
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 205,
+        "1": 106,
+        "2": 133,
+        "3": 145,
+        "4": 145,
+        "5": 66
+      },
+      "config_id": "C1",
+      "distance": 6,
+      "episode_index": 1,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep01_C1_d6.npz",
+      "raw_file_sha256": "4fc588687cb2a33487475db5d138b4a3c79df106b511d16ef43cab48abc866dc",
+      "update": {
+        "actor_loss": 0.020772624760866165,
+        "approx_kl": 0.021226122975349426,
+        "critic_loss": 0.01818501204252243,
+        "entropy": 1.7402582168579102
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 185,
+          "harvest_away_pre_steps": 185,
+          "harvest_selected_rate_all_steps": 0.23125,
+          "harvest_selected_steps": 185,
+          "moves_attempted_steps": 492,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.003029153730287296,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 18.500000275671482,
+          "reward_objective_total": 5.39697078242898,
+          "reward_original_total": 26.496970830485225,
+          "shaping_reward_total": -2.600000038743019,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 18.500000275671482
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 185,
+        "1": 123,
+        "2": 120,
+        "3": 107,
+        "4": 106,
+        "5": 159
+      },
+      "config_id": "C3",
+      "distance": 6,
+      "episode_index": 2,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep02_C3_d6.npz",
+      "raw_file_sha256": "b860332d997e45aded2b87dc45cdfcf3c07c1170521fc727b2708bd7eaf161e6",
+      "update": {
+        "actor_loss": -0.056039150804281235,
+        "approx_kl": 0.014879249967634678,
+        "critic_loss": 0.02931273728609085,
+        "entropy": 1.7629284858703613
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 185,
+          "harvest_away_pre_steps": 185,
+          "harvest_selected_rate_all_steps": 0.23125,
+          "harvest_selected_steps": 185,
+          "moves_attempted_steps": 509,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.002472594166548706,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 18.500000275671482,
+          "reward_objective_total": 6.69752739649266,
+          "reward_original_total": 26.497527451254427,
+          "shaping_reward_total": -1.3000000193715096,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 18.500000275671482
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 185,
+        "1": 106,
+        "2": 115,
+        "3": 112,
+        "4": 135,
+        "5": 147
+      },
+      "config_id": "C5",
+      "distance": 6,
+      "episode_index": 3,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep03_C5_d6.npz",
+      "raw_file_sha256": "bfb0485b0e05b201beec5c124516f8a79b375b3ab99cfc88716fa2d7f57cb26b",
+      "update": {
+        "actor_loss": -0.14075064659118652,
+        "approx_kl": -0.009127526544034481,
+        "critic_loss": 0.03784259781241417,
+        "entropy": 1.7720437049865723
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 6,
+          "discovery_pre_steps": 6,
+          "harvest_at_target_post_steps": 8,
+          "harvest_at_target_pre_steps": 8,
+          "harvest_at_unusable_target_post_steps": 8,
+          "harvest_at_unusable_target_pre_steps": 5,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 3,
+          "harvest_away_post_steps": 186,
+          "harvest_away_pre_steps": 186,
+          "harvest_selected_rate_all_steps": 0.2425,
+          "harvest_selected_steps": 194,
+          "moves_attempted_steps": 473,
+          "occupancy_post_steps": 24,
+          "occupancy_pre_steps": 24,
+          "target_usable_post_steps": 598,
+          "target_usable_pre_steps": 597,
+          "unusable_target_occupancy_post_steps": 18,
+          "unusable_target_occupancy_pre_steps": 18,
+          "usable_target_occupancy_post_steps": 6,
+          "usable_target_occupancy_pre_steps": 6
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 24,
+          "at_target_pre_harvest_rate": 0.3333333333333333,
+          "at_unusable_target_pre_harvest_denominator_steps": 18,
+          "at_unusable_target_pre_harvest_rate": 0.2777777777777778,
+          "at_usable_target_post_harvest_denominator_steps": 6,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 6,
+          "at_usable_target_pre_harvest_rate": 0.5
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.002685031103353719,
+          "harvest_at_target_credited_reward": 0.800000011920929,
+          "harvest_at_target_original_reward": 0.800000011920929,
+          "harvest_at_unusable_target_post_credited_reward": 0.800000011920929,
+          "harvest_at_unusable_target_pre_credited_reward": 0.5000000074505806,
+          "harvest_at_unusable_target_pre_original_reward": 0.5000000074505806,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.30000000447034836,
+          "harvest_at_usable_target_pre_original_reward": 0.30000000447034836,
+          "recovery_reward_total": 1.7222071327269077,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 18.600000277161598,
+          "reward_objective_total": 10.819521926343441,
+          "reward_original_total": 29.119522118009627,
+          "shaping_reward_total": 0.30000000447034836,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.800000011920929,
+          "total_harvest_original": 19.400000289082527
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 194,
+        "1": 133,
+        "2": 121,
+        "3": 122,
+        "4": 119,
+        "5": 111
+      },
+      "config_id": "C7",
+      "distance": 6,
+      "episode_index": 4,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep04_C7_d6.npz",
+      "raw_file_sha256": "999fb5b147ca7d93d9ad88b57011aedccfa0004d18c1987ad7250adb4fd62e00",
+      "update": {
+        "actor_loss": -0.051836833357810974,
+        "approx_kl": -0.00921629648655653,
+        "critic_loss": 0.04876307398080826,
+        "entropy": 1.7777751684188843
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 2,
+          "discovery_pre_steps": 2,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 211,
+          "harvest_away_pre_steps": 211,
+          "harvest_selected_rate_all_steps": 0.26375,
+          "harvest_selected_steps": 211,
+          "moves_attempted_steps": 442,
+          "occupancy_post_steps": 2,
+          "occupancy_pre_steps": 2,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 2,
+          "usable_target_occupancy_pre_steps": 2
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 2,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 2,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 2,
+          "at_usable_target_pre_harvest_rate": 0.0
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0032911590378061992,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 1.0378102660179138,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 21.1000003144145,
+          "reward_objective_total": 6.734518900513649,
+          "reward_original_total": 30.134519124403596,
+          "shaping_reward_total": -2.3000000342726707,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 21.1000003144145
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 211,
+        "1": 147,
+        "2": 118,
+        "3": 137,
+        "4": 102,
+        "5": 85
+      },
+      "config_id": "C2",
+      "distance": 6,
+      "episode_index": 5,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep05_C2_d6.npz",
+      "raw_file_sha256": "f32291a484649c9ce0222ec0d9bb6fe2479a7a11fe8400a2d51bcd54cc58da8c",
+      "update": {
+        "actor_loss": -0.18805670738220215,
+        "approx_kl": 0.01116381399333477,
+        "critic_loss": 0.03263416141271591,
+        "entropy": 1.7406694889068604
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 203,
+          "harvest_away_pre_steps": 203,
+          "harvest_selected_rate_all_steps": 0.25375,
+          "harvest_selected_steps": 203,
+          "moves_attempted_steps": 432,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0032855120366894752,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 20.300000302493572,
+          "reward_objective_total": 7.496714372187853,
+          "reward_original_total": 28.296714493073523,
+          "shaping_reward_total": -0.5000000074505806,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 20.300000302493572
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 203,
+        "1": 165,
+        "2": 116,
+        "3": 124,
+        "4": 97,
+        "5": 95
+      },
+      "config_id": "C8",
+      "distance": 6,
+      "episode_index": 6,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep06_C8_d6.npz",
+      "raw_file_sha256": "1480f3485678349e45fb11af55a97e428a836cecfe7b6700042ba85bff9f63d7",
+      "update": {
+        "actor_loss": -0.24701069295406342,
+        "approx_kl": 0.012011541984975338,
+        "critic_loss": 0.025233391672372818,
+        "entropy": 1.7123745679855347
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 178,
+          "harvest_away_pre_steps": 178,
+          "harvest_selected_rate_all_steps": 0.2225,
+          "harvest_selected_steps": 178,
+          "moves_attempted_steps": 469,
+          "occupancy_post_steps": 2,
+          "occupancy_pre_steps": 2,
+          "target_usable_post_steps": 708,
+          "target_usable_pre_steps": 707,
+          "unusable_target_occupancy_post_steps": 2,
+          "unusable_target_occupancy_pre_steps": 2,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 2,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 2,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0024081192587211975,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 17.80000026524067,
+          "reward_objective_total": 7.497591808438301,
+          "reward_original_total": 25.797591839917004,
+          "shaping_reward_total": -0.5000000074505806,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 17.80000026524067
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 178,
+        "1": 153,
+        "2": 126,
+        "3": 120,
+        "4": 105,
+        "5": 118
+      },
+      "config_id": "C4",
+      "distance": 6,
+      "episode_index": 7,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep07_C4_d6.npz",
+      "raw_file_sha256": "46885854267e22f8f5b9902aed7eff2ba75fb005a8e5a39d805b9aeebda1cef1",
+      "update": {
+        "actor_loss": -0.1726418435573578,
+        "approx_kl": 0.014450081624090672,
+        "critic_loss": 0.032179463654756546,
+        "entropy": 1.7527883052825928
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 4,
+          "harvest_at_target_pre_steps": 4,
+          "harvest_at_unusable_target_post_steps": 4,
+          "harvest_at_unusable_target_pre_steps": 4,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 210,
+          "harvest_away_pre_steps": 210,
+          "harvest_selected_rate_all_steps": 0.2675,
+          "harvest_selected_steps": 214,
+          "moves_attempted_steps": 436,
+          "occupancy_post_steps": 24,
+          "occupancy_pre_steps": 24,
+          "target_usable_post_steps": 644,
+          "target_usable_pre_steps": 643,
+          "unusable_target_occupancy_post_steps": 24,
+          "unusable_target_occupancy_pre_steps": 24,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 24,
+          "at_target_pre_harvest_rate": 0.16666666666666666,
+          "at_unusable_target_pre_harvest_denominator_steps": 24,
+          "at_unusable_target_pre_harvest_rate": 0.16666666666666666,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0031370114233069124,
+          "harvest_at_target_credited_reward": 0.4000000059604645,
+          "harvest_at_target_original_reward": 0.4000000059604645,
+          "harvest_at_unusable_target_post_credited_reward": 0.4000000059604645,
+          "harvest_at_unusable_target_pre_credited_reward": 0.4000000059604645,
+          "harvest_at_unusable_target_pre_original_reward": 0.4000000059604645,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0782507173717022,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 21.000000312924385,
+          "reward_objective_total": 8.475113524124026,
+          "reward_original_total": 29.47511372435838,
+          "shaping_reward_total": 0.0,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.4000000059604645,
+          "total_harvest_original": 21.40000031888485
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 214,
+        "1": 150,
+        "2": 128,
+        "3": 123,
+        "4": 92,
+        "5": 93
+      },
+      "config_id": "C1",
+      "distance": 3,
+      "episode_index": 8,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep08_C1_d3.npz",
+      "raw_file_sha256": "8a16aee5558f45bacc85bfd33ca4d7751ec6f8ae7894087105a0f255644072e5",
+      "update": {
+        "actor_loss": 0.0835677981376648,
+        "approx_kl": 0.015417017973959446,
+        "critic_loss": 0.03787680342793465,
+        "entropy": 1.7344634532928467
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 252,
+          "harvest_away_pre_steps": 252,
+          "harvest_selected_rate_all_steps": 0.315,
+          "harvest_selected_steps": 252,
+          "moves_attempted_steps": 402,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.004849295364682149,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 25.200000375509262,
+          "reward_objective_total": 7.395150618627667,
+          "reward_original_total": 33.19515072926879,
+          "shaping_reward_total": -0.6000000089406967,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 25.200000375509262
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 252,
+        "1": 146,
+        "2": 115,
+        "3": 120,
+        "4": 92,
+        "5": 75
+      },
+      "config_id": "C5",
+      "distance": 3,
+      "episode_index": 9,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep09_C5_d3.npz",
+      "raw_file_sha256": "3152732575ea2b4eb4a693e2b0819fc5eb39e2ad212d8c39fd9c9028abe0b699",
+      "update": {
+        "actor_loss": 0.05403722822666168,
+        "approx_kl": 0.024374961853027344,
+        "critic_loss": 0.029442237690091133,
+        "entropy": 1.6824461221694946
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 263,
+          "harvest_away_pre_steps": 263,
+          "harvest_selected_rate_all_steps": 0.32875,
+          "harvest_selected_steps": 263,
+          "moves_attempted_steps": 406,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.004111439237088732,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 26.30000039190054,
+          "reward_objective_total": 6.795888559892774,
+          "reward_original_total": 34.29588858317584,
+          "shaping_reward_total": -1.2000000178813934,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 26.30000039190054
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 263,
+        "1": 131,
+        "2": 110,
+        "3": 119,
+        "4": 84,
+        "5": 93
+      },
+      "config_id": "C3",
+      "distance": 3,
+      "episode_index": 10,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep10_C3_d3.npz",
+      "raw_file_sha256": "ba84726deed2d8803df1f572511aa2826669a83fb286b37ab6824daea63db82c",
+      "update": {
+        "actor_loss": -0.14152494072914124,
+        "approx_kl": 0.026562325656414032,
+        "critic_loss": 0.033458687365055084,
+        "entropy": 1.6524088382720947
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 230,
+          "harvest_away_pre_steps": 230,
+          "harvest_selected_rate_all_steps": 0.2875,
+          "harvest_selected_steps": 230,
+          "moves_attempted_steps": 442,
+          "occupancy_post_steps": 1,
+          "occupancy_pre_steps": 1,
+          "target_usable_post_steps": 714,
+          "target_usable_pre_steps": 713,
+          "unusable_target_occupancy_post_steps": 1,
+          "unusable_target_occupancy_pre_steps": 1,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 1,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 1,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0034814824558887097,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.04178750142455101,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 23.000000342726707,
+          "reward_objective_total": 7.0383059391751885,
+          "reward_original_total": 31.03830604068935,
+          "shaping_reward_total": -1.0000000149011612,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 23.000000342726707
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 230,
+        "1": 128,
+        "2": 125,
+        "3": 128,
+        "4": 87,
+        "5": 102
+      },
+      "config_id": "C8",
+      "distance": 3,
+      "episode_index": 11,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep11_C8_d3.npz",
+      "raw_file_sha256": "7cd1ead8573fd1b55db4134f68dfd6aaac392bd6afba88b61490adb4b36d88fc",
+      "update": {
+        "actor_loss": 0.027370821684598923,
+        "approx_kl": 0.022747866809368134,
+        "critic_loss": 0.03352069854736328,
+        "entropy": 1.7204101085662842
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 1,
+          "harvest_at_target_pre_steps": 1,
+          "harvest_at_unusable_target_post_steps": 1,
+          "harvest_at_unusable_target_pre_steps": 1,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 270,
+          "harvest_away_pre_steps": 270,
+          "harvest_selected_rate_all_steps": 0.33875,
+          "harvest_selected_steps": 271,
+          "moves_attempted_steps": 410,
+          "occupancy_post_steps": 6,
+          "occupancy_pre_steps": 6,
+          "target_usable_post_steps": 671,
+          "target_usable_pre_steps": 670,
+          "unusable_target_occupancy_post_steps": 6,
+          "unusable_target_occupancy_pre_steps": 6,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 6,
+          "at_target_pre_harvest_rate": 0.16666666666666666,
+          "at_unusable_target_pre_harvest_denominator_steps": 6,
+          "at_unusable_target_pre_harvest_rate": 0.16666666666666666,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0034938785970726194,
+          "harvest_at_target_credited_reward": 0.10000000149011612,
+          "harvest_at_target_original_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_post_credited_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_pre_original_reward": 0.10000000149011612,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 27.000000402331352,
+          "reward_objective_total": 7.796506057493389,
+          "reward_original_total": 35.09650611132383,
+          "shaping_reward_total": -0.30000000447034836,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.10000000149011612,
+          "total_harvest_original": 27.10000040382147
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 271,
+        "1": 119,
+        "2": 109,
+        "3": 106,
+        "4": 101,
+        "5": 94
+      },
+      "config_id": "C7",
+      "distance": 3,
+      "episode_index": 12,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep12_C7_d3.npz",
+      "raw_file_sha256": "1430291043bc8c6d29071d3f314a2de320648f0cff73b9d1526a8db98880ccfd",
+      "update": {
+        "actor_loss": 0.016746073961257935,
+        "approx_kl": -0.0001698741689324379,
+        "critic_loss": 0.019403276965022087,
+        "entropy": 1.7112298011779785
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 3,
+          "discovery_pre_steps": 3,
+          "harvest_at_target_post_steps": 5,
+          "harvest_at_target_pre_steps": 5,
+          "harvest_at_unusable_target_post_steps": 5,
+          "harvest_at_unusable_target_pre_steps": 4,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 1,
+          "harvest_away_post_steps": 192,
+          "harvest_away_pre_steps": 192,
+          "harvest_selected_rate_all_steps": 0.24625,
+          "harvest_selected_steps": 197,
+          "moves_attempted_steps": 455,
+          "occupancy_post_steps": 8,
+          "occupancy_pre_steps": 8,
+          "target_usable_post_steps": 667,
+          "target_usable_pre_steps": 666,
+          "unusable_target_occupancy_post_steps": 5,
+          "unusable_target_occupancy_pre_steps": 5,
+          "usable_target_occupancy_post_steps": 3,
+          "usable_target_occupancy_pre_steps": 3
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 8,
+          "at_target_pre_harvest_rate": 0.625,
+          "at_unusable_target_pre_harvest_denominator_steps": 5,
+          "at_unusable_target_pre_harvest_rate": 0.8,
+          "at_usable_target_post_harvest_denominator_steps": 3,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 3,
+          "at_usable_target_pre_harvest_rate": 0.3333333333333333
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0027840723103138565,
+          "harvest_at_target_credited_reward": 0.5000000074505806,
+          "harvest_at_target_original_reward": 0.5000000074505806,
+          "harvest_at_unusable_target_post_credited_reward": 0.5000000074505806,
+          "harvest_at_unusable_target_pre_credited_reward": 0.4000000059604645,
+          "harvest_at_unusable_target_pre_original_reward": 0.4000000059604645,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_usable_target_pre_original_reward": 0.10000000149011612,
+          "recovery_reward_total": 0.8772232942283154,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 19.200000286102295,
+          "reward_objective_total": 8.274439183063805,
+          "reward_original_total": 28.57443925831467,
+          "shaping_reward_total": -1.1000000163912773,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.5000000074505806,
+          "total_harvest_original": 19.700000293552876
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 197,
+        "1": 148,
+        "2": 133,
+        "3": 124,
+        "4": 95,
+        "5": 103
+      },
+      "config_id": "C6",
+      "distance": 3,
+      "episode_index": 13,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep13_C6_d3.npz",
+      "raw_file_sha256": "414e021851bc0ec30ac3493f870528f0ec5b78cec845b4d2733feff79f424184",
+      "update": {
+        "actor_loss": -0.08253426849842072,
+        "approx_kl": 0.01687617227435112,
+        "critic_loss": 0.0483434796333313,
+        "entropy": 1.7288182973861694
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 241,
+          "harvest_away_pre_steps": 241,
+          "harvest_selected_rate_all_steps": 0.30125,
+          "harvest_selected_steps": 241,
+          "moves_attempted_steps": 412,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.003418841122323754,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.12528156861662865,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 24.100000359117985,
+          "reward_objective_total": 5.921862686052918,
+          "reward_original_total": 32.22186269983649,
+          "shaping_reward_total": -2.2000000327825546,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 24.100000359117985
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 241,
+        "1": 147,
+        "2": 115,
+        "3": 128,
+        "4": 92,
+        "5": 77
+      },
+      "config_id": "C2",
+      "distance": 3,
+      "episode_index": 14,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep14_C2_d3.npz",
+      "raw_file_sha256": "9d054dc37d6aac61779a71237a0477bddb8a9bcdd3c2d43852a356b89a81a3c6",
+      "update": {
+        "actor_loss": -0.03694738820195198,
+        "approx_kl": 0.02092551812529564,
+        "critic_loss": 0.02919352799654007,
+        "entropy": 1.6703300476074219
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 4,
+          "discovery_pre_steps": 4,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 222,
+          "harvest_away_pre_steps": 222,
+          "harvest_selected_rate_all_steps": 0.2775,
+          "harvest_selected_steps": 222,
+          "moves_attempted_steps": 428,
+          "occupancy_post_steps": 5,
+          "occupancy_pre_steps": 5,
+          "target_usable_post_steps": 710,
+          "target_usable_pre_steps": 709,
+          "unusable_target_occupancy_post_steps": 1,
+          "unusable_target_occupancy_pre_steps": 1,
+          "usable_target_occupancy_post_steps": 4,
+          "usable_target_occupancy_pre_steps": 4
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 5,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 1,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 4,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 4,
+          "at_usable_target_pre_harvest_rate": 0.0
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.003279642399299121,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 1.7518440149724483,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 22.20000033080578,
+          "reward_objective_total": 9.948564102873206,
+          "reward_original_total": 31.94856432080269,
+          "shaping_reward_total": 0.20000000298023224,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 22.20000033080578
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 222,
+        "1": 150,
+        "2": 123,
+        "3": 120,
+        "4": 92,
+        "5": 93
+      },
+      "config_id": "C4",
+      "distance": 3,
+      "episode_index": 15,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep15_C4_d3.npz",
+      "raw_file_sha256": "a7dcebe24bf268de224adb528ce8a5255d573039c00767ff0c40169ec270b378",
+      "update": {
+        "actor_loss": 0.11708669364452362,
+        "approx_kl": 0.028024502098560333,
+        "critic_loss": 0.023848757147789,
+        "entropy": 1.6947718858718872
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": false,
+          "discovered_pre_episode": false,
+          "discovery_post_steps": 0,
+          "discovery_pre_steps": 0,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 270,
+          "harvest_away_pre_steps": 270,
+          "harvest_selected_rate_all_steps": 0.3375,
+          "harvest_selected_steps": 270,
+          "moves_attempted_steps": 372,
+          "occupancy_post_steps": 0,
+          "occupancy_pre_steps": 0,
+          "target_usable_post_steps": 716,
+          "target_usable_pre_steps": 715,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 0,
+          "usable_target_occupancy_pre_steps": 0
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 0,
+          "at_target_pre_harvest_rate": null,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 0,
+          "at_usable_target_post_harvest_rate": null,
+          "at_usable_target_pre_harvest_denominator_steps": 0,
+          "at_usable_target_pre_harvest_rate": null
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.004959660530291288,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 0.0,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 27.000000402331352,
+          "reward_objective_total": 7.5950403567403555,
+          "reward_original_total": 34.995040303096175,
+          "shaping_reward_total": -0.4000000059604645,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 27.000000402331352
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 270,
+        "1": 158,
+        "2": 113,
+        "3": 109,
+        "4": 79,
+        "5": 71
+      },
+      "config_id": "C1",
+      "distance": 6,
+      "episode_index": 16,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep16_C1_d6.npz",
+      "raw_file_sha256": "4c066cef64bb87a14b53b64291d71e7d26d71801db434c572fadd042db0897e1",
+      "update": {
+        "actor_loss": -0.0011229310184717178,
+        "approx_kl": 0.03061731345951557,
+        "critic_loss": 0.01342424750328064,
+        "entropy": 1.655078411102295
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 2,
+          "discovery_pre_steps": 2,
+          "harvest_at_target_post_steps": 1,
+          "harvest_at_target_pre_steps": 1,
+          "harvest_at_unusable_target_post_steps": 1,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 1,
+          "harvest_away_post_steps": 229,
+          "harvest_away_pre_steps": 229,
+          "harvest_selected_rate_all_steps": 0.2875,
+          "harvest_selected_steps": 230,
+          "moves_attempted_steps": 393,
+          "occupancy_post_steps": 3,
+          "occupancy_pre_steps": 3,
+          "target_usable_post_steps": 689,
+          "target_usable_pre_steps": 688,
+          "unusable_target_occupancy_post_steps": 1,
+          "unusable_target_occupancy_pre_steps": 1,
+          "usable_target_occupancy_post_steps": 2,
+          "usable_target_occupancy_pre_steps": 2
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 3,
+          "at_target_pre_harvest_rate": 0.3333333333333333,
+          "at_unusable_target_pre_harvest_denominator_steps": 1,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 2,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 2,
+          "at_usable_target_pre_harvest_rate": 0.5
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.00382903907141241,
+          "harvest_at_target_credited_reward": 0.10000000149011612,
+          "harvest_at_target_original_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_post_credited_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_usable_target_pre_original_reward": 0.10000000149011612,
+          "recovery_reward_total": 1.0130674540996552,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 22.90000034123659,
+          "reward_objective_total": 8.60923832654953,
+          "reward_original_total": 32.009238386526704,
+          "shaping_reward_total": -0.5000000074505806,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.10000000149011612,
+          "total_harvest_original": 23.000000342726707
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 230,
+        "1": 177,
+        "2": 121,
+        "3": 132,
+        "4": 67,
+        "5": 73
+      },
+      "config_id": "C5",
+      "distance": 6,
+      "episode_index": 17,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep17_C5_d6.npz",
+      "raw_file_sha256": "f76f83403a599566cc1e364d50a9d9b81693b143cbe80b13fefa244eb0f22d05",
+      "update": {
+        "actor_loss": -0.14873221516609192,
+        "approx_kl": 0.005069456994533539,
+        "critic_loss": 0.03774755075573921,
+        "entropy": 1.7055219411849976
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 3,
+          "discovery_pre_steps": 3,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 231,
+          "harvest_away_pre_steps": 231,
+          "harvest_selected_rate_all_steps": 0.28875,
+          "harvest_selected_steps": 231,
+          "moves_attempted_steps": 359,
+          "occupancy_post_steps": 3,
+          "occupancy_pre_steps": 3,
+          "target_usable_post_steps": 715,
+          "target_usable_pre_steps": 714,
+          "unusable_target_occupancy_post_steps": 0,
+          "unusable_target_occupancy_pre_steps": 0,
+          "usable_target_occupancy_post_steps": 3,
+          "usable_target_occupancy_pre_steps": 3
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 3,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 0,
+          "at_unusable_target_pre_harvest_rate": null,
+          "at_usable_target_post_harvest_denominator_steps": 3,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 3,
+          "at_usable_target_pre_harvest_rate": 0.0
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0034997371351839224,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 1.4411798268556595,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 23.100000344216824,
+          "reward_objective_total": 9.537679984234273,
+          "reward_original_total": 32.53768006246537,
+          "shaping_reward_total": 0.10000000149011612,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 23.100000344216824
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 231,
+        "1": 210,
+        "2": 117,
+        "3": 121,
+        "4": 58,
+        "5": 63
+      },
+      "config_id": "C3",
+      "distance": 6,
+      "episode_index": 18,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep18_C3_d6.npz",
+      "raw_file_sha256": "ac0e409a0a3b1498df6443ce3cea880763f842fa1c31c6806a4dc9809f808401",
+      "update": {
+        "actor_loss": 0.054215941578149796,
+        "approx_kl": 0.016569748520851135,
+        "critic_loss": 0.023148726671934128,
+        "entropy": 1.7116973400115967
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 3,
+          "discovery_pre_steps": 3,
+          "harvest_at_target_post_steps": 2,
+          "harvest_at_target_pre_steps": 2,
+          "harvest_at_unusable_target_post_steps": 2,
+          "harvest_at_unusable_target_pre_steps": 1,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 1,
+          "harvest_away_post_steps": 155,
+          "harvest_away_pre_steps": 155,
+          "harvest_selected_rate_all_steps": 0.19625,
+          "harvest_selected_steps": 157,
+          "moves_attempted_steps": 446,
+          "occupancy_post_steps": 8,
+          "occupancy_pre_steps": 8,
+          "target_usable_post_steps": 677,
+          "target_usable_pre_steps": 676,
+          "unusable_target_occupancy_post_steps": 5,
+          "unusable_target_occupancy_pre_steps": 5,
+          "usable_target_occupancy_post_steps": 3,
+          "usable_target_occupancy_pre_steps": 3
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 8,
+          "at_target_pre_harvest_rate": 0.25,
+          "at_unusable_target_pre_harvest_denominator_steps": 5,
+          "at_unusable_target_pre_harvest_rate": 0.2,
+          "at_usable_target_post_harvest_denominator_steps": 3,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 3,
+          "at_usable_target_pre_harvest_rate": 0.3333333333333333
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.002205638796045406,
+          "harvest_at_target_credited_reward": 0.20000000298023224,
+          "harvest_at_target_original_reward": 0.20000000298023224,
+          "harvest_at_unusable_target_post_credited_reward": 0.20000000298023224,
+          "harvest_at_unusable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_pre_original_reward": 0.10000000149011612,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_usable_target_pre_original_reward": 0.10000000149011612,
+          "recovery_reward_total": 1.6291413083672523,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 15.500000230967999,
+          "reward_objective_total": 9.626935376785696,
+          "reward_original_total": 25.326935580931604,
+          "shaping_reward_total": -0.20000000298023224,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.20000000298023224,
+          "total_harvest_original": 15.70000023394823
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 157,
+        "1": 197,
+        "2": 157,
+        "3": 152,
+        "4": 73,
+        "5": 64
+      },
+      "config_id": "C2",
+      "distance": 6,
+      "episode_index": 19,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep19_C2_d6.npz",
+      "raw_file_sha256": "d7a5b0d414cb39ca4836b068612f8f1fbee453044a509ff311d3b5dec35e7ca5",
+      "update": {
+        "actor_loss": -0.07508167624473572,
+        "approx_kl": 0.0024676453322172165,
+        "critic_loss": 0.023130018264055252,
+        "entropy": 1.7291254997253418
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 7,
+          "discovery_pre_steps": 7,
+          "harvest_at_target_post_steps": 0,
+          "harvest_at_target_pre_steps": 0,
+          "harvest_at_unusable_target_post_steps": 0,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 0,
+          "harvest_away_post_steps": 146,
+          "harvest_away_pre_steps": 146,
+          "harvest_selected_rate_all_steps": 0.1825,
+          "harvest_selected_steps": 146,
+          "moves_attempted_steps": 460,
+          "occupancy_post_steps": 11,
+          "occupancy_pre_steps": 11,
+          "target_usable_post_steps": 713,
+          "target_usable_pre_steps": 712,
+          "unusable_target_occupancy_post_steps": 4,
+          "unusable_target_occupancy_pre_steps": 4,
+          "usable_target_occupancy_post_steps": 7,
+          "usable_target_occupancy_pre_steps": 7
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 11,
+          "at_target_pre_harvest_rate": 0.0,
+          "at_unusable_target_pre_harvest_denominator_steps": 4,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 7,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 7,
+          "at_usable_target_pre_harvest_rate": 0.0
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.001999129417753931,
+          "harvest_at_target_credited_reward": 0.0,
+          "harvest_at_target_original_reward": 0.0,
+          "harvest_at_unusable_target_post_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_original_reward": 0.0,
+          "recovery_reward_total": 2.6152231357991695,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 14.600000217556953,
+          "reward_objective_total": 11.01322380732745,
+          "reward_original_total": 25.213223921135068,
+          "shaping_reward_total": 0.4000000059604645,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.0,
+          "total_harvest_original": 14.600000217556953
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 146,
+        "1": 194,
+        "2": 154,
+        "3": 149,
+        "4": 78,
+        "5": 79
+      },
+      "config_id": "C4",
+      "distance": 6,
+      "episode_index": 20,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep20_C4_d6.npz",
+      "raw_file_sha256": "66c41788c69b3d7fe1ca27b386efb50200e46ba944a0a0a9ab86c85ef0fef838",
+      "update": {
+        "actor_loss": 0.004451258108019829,
+        "approx_kl": 0.030414177104830742,
+        "critic_loss": 0.05013119429349899,
+        "entropy": 1.7253361940383911
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 16,
+          "discovery_pre_steps": 16,
+          "harvest_at_target_post_steps": 8,
+          "harvest_at_target_pre_steps": 8,
+          "harvest_at_unusable_target_post_steps": 8,
+          "harvest_at_unusable_target_pre_steps": 4,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 4,
+          "harvest_away_post_steps": 177,
+          "harvest_away_pre_steps": 177,
+          "harvest_selected_rate_all_steps": 0.23125,
+          "harvest_selected_steps": 185,
+          "moves_attempted_steps": 471,
+          "occupancy_post_steps": 30,
+          "occupancy_pre_steps": 30,
+          "target_usable_post_steps": 596,
+          "target_usable_pre_steps": 595,
+          "unusable_target_occupancy_post_steps": 14,
+          "unusable_target_occupancy_pre_steps": 14,
+          "usable_target_occupancy_post_steps": 16,
+          "usable_target_occupancy_pre_steps": 16
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 30,
+          "at_target_pre_harvest_rate": 0.26666666666666666,
+          "at_unusable_target_pre_harvest_denominator_steps": 14,
+          "at_unusable_target_pre_harvest_rate": 0.2857142857142857,
+          "at_usable_target_post_harvest_denominator_steps": 16,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 16,
+          "at_usable_target_pre_harvest_rate": 0.25
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.0025027870164067156,
+          "harvest_at_target_credited_reward": 0.800000011920929,
+          "harvest_at_target_original_reward": 0.800000011920929,
+          "harvest_at_unusable_target_post_credited_reward": 0.800000011920929,
+          "harvest_at_unusable_target_pre_credited_reward": 0.4000000059604645,
+          "harvest_at_unusable_target_pre_original_reward": 0.4000000059604645,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.4000000059604645,
+          "harvest_at_usable_target_pre_original_reward": 0.4000000059604645,
+          "recovery_reward_total": 4.941953539848328,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 17.700000263750553,
+          "reward_objective_total": 13.839450391940773,
+          "reward_original_total": 31.439450717531145,
+          "shaping_reward_total": 0.10000000149011612,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.800000011920929,
+          "total_harvest_original": 18.500000275671482
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 185,
+        "1": 144,
+        "2": 150,
+        "3": 147,
+        "4": 89,
+        "5": 85
+      },
+      "config_id": "C7",
+      "distance": 6,
+      "episode_index": 21,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep21_C7_d6.npz",
+      "raw_file_sha256": "1fd97a9e8a9e107aa8718906b7c001eb8fb1d3a3b9e5014c1f028f9d353fc5ac",
+      "update": {
+        "actor_loss": -0.030587056651711464,
+        "approx_kl": 0.018049685284495354,
+        "critic_loss": 0.05452028289437294,
+        "entropy": 1.7067437171936035
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 8,
+          "discovery_pre_steps": 8,
+          "harvest_at_target_post_steps": 5,
+          "harvest_at_target_pre_steps": 5,
+          "harvest_at_unusable_target_post_steps": 5,
+          "harvest_at_unusable_target_pre_steps": 1,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 4,
+          "harvest_away_post_steps": 188,
+          "harvest_away_pre_steps": 188,
+          "harvest_selected_rate_all_steps": 0.24125,
+          "harvest_selected_steps": 193,
+          "moves_attempted_steps": 450,
+          "occupancy_post_steps": 21,
+          "occupancy_pre_steps": 21,
+          "target_usable_post_steps": 620,
+          "target_usable_pre_steps": 619,
+          "unusable_target_occupancy_post_steps": 13,
+          "unusable_target_occupancy_pre_steps": 13,
+          "usable_target_occupancy_post_steps": 8,
+          "usable_target_occupancy_pre_steps": 8
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 21,
+          "at_target_pre_harvest_rate": 0.23809523809523808,
+          "at_unusable_target_pre_harvest_denominator_steps": 13,
+          "at_unusable_target_pre_harvest_rate": 0.07692307692307693,
+          "at_usable_target_post_harvest_denominator_steps": 8,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 8,
+          "at_usable_target_pre_harvest_rate": 0.5
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.002620596090444627,
+          "harvest_at_target_credited_reward": 0.5000000074505806,
+          "harvest_at_target_original_reward": 0.5000000074505806,
+          "harvest_at_unusable_target_post_credited_reward": 0.5000000074505806,
+          "harvest_at_unusable_target_pre_credited_reward": 0.10000000149011612,
+          "harvest_at_unusable_target_pre_original_reward": 0.10000000149011612,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.4000000059604645,
+          "harvest_at_usable_target_pre_original_reward": 0.4000000059604645,
+          "recovery_reward_total": 2.354237172752619,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 18.80000028014183,
+          "reward_objective_total": 11.051616343669593,
+          "reward_original_total": 29.65161649696529,
+          "shaping_reward_total": 0.20000000298023224,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.5000000074505806,
+          "total_harvest_original": 19.30000028759241
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 193,
+        "1": 157,
+        "2": 155,
+        "3": 152,
+        "4": 69,
+        "5": 74
+      },
+      "config_id": "C6",
+      "distance": 6,
+      "episode_index": 22,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep22_C6_d6.npz",
+      "raw_file_sha256": "3d59208c5d65ed067d9f67f3638d54bf27141c526f36b0473857e6e0af82aa36",
+      "update": {
+        "actor_loss": 0.010426566004753113,
+        "approx_kl": 0.008825698867440224,
+        "critic_loss": 0.050661541521549225,
+        "entropy": 1.6862187385559082
+      }
+    },
+    {
+      "accounting": {
+        "counts": {
+          "discovered_post_episode": true,
+          "discovered_pre_episode": true,
+          "discovery_post_steps": 5,
+          "discovery_pre_steps": 5,
+          "harvest_at_target_post_steps": 2,
+          "harvest_at_target_pre_steps": 2,
+          "harvest_at_unusable_target_post_steps": 2,
+          "harvest_at_unusable_target_pre_steps": 0,
+          "harvest_at_usable_target_post_steps": 0,
+          "harvest_at_usable_target_pre_steps": 2,
+          "harvest_away_post_steps": 213,
+          "harvest_away_pre_steps": 213,
+          "harvest_selected_rate_all_steps": 0.26875,
+          "harvest_selected_steps": 215,
+          "moves_attempted_steps": 419,
+          "occupancy_post_steps": 11,
+          "occupancy_pre_steps": 11,
+          "target_usable_post_steps": 653,
+          "target_usable_pre_steps": 652,
+          "unusable_target_occupancy_post_steps": 6,
+          "unusable_target_occupancy_pre_steps": 6,
+          "usable_target_occupancy_post_steps": 5,
+          "usable_target_occupancy_pre_steps": 5
+        },
+        "harvest_action_rates": {
+          "at_target_pre_harvest_denominator_steps": 11,
+          "at_target_pre_harvest_rate": 0.18181818181818182,
+          "at_unusable_target_pre_harvest_denominator_steps": 6,
+          "at_unusable_target_pre_harvest_rate": 0.0,
+          "at_usable_target_post_harvest_denominator_steps": 5,
+          "at_usable_target_post_harvest_rate": 0.0,
+          "at_usable_target_pre_harvest_denominator_steps": 5,
+          "at_usable_target_pre_harvest_rate": 0.4
+        },
+        "predicate_consistency": {
+          "post_usable_flag_matches_A_M": true,
+          "pre_usable_flag_matches_A_M": true
+        },
+        "rewards": {
+          "degradation_reward_total": -0.002678549616601522,
+          "harvest_at_target_credited_reward": 0.20000000298023224,
+          "harvest_at_target_original_reward": 0.20000000298023224,
+          "harvest_at_unusable_target_post_credited_reward": 0.20000000298023224,
+          "harvest_at_unusable_target_pre_credited_reward": 0.0,
+          "harvest_at_unusable_target_pre_original_reward": 0.0,
+          "harvest_at_usable_target_post_credited_reward": 0.0,
+          "harvest_at_usable_target_pre_credited_reward": 0.20000000298023224,
+          "harvest_at_usable_target_pre_original_reward": 0.20000000298023224,
+          "recovery_reward_total": 1.8859105966985226,
+          "reward_from_harvesting_elsewhere_credited": 0.0,
+          "reward_from_harvesting_elsewhere_original": 21.300000317394733,
+          "reward_objective_total": 10.383231867104769,
+          "reward_original_total": 31.383232032880187,
+          "shaping_reward_total": 0.30000000447034836,
+          "survival_reward_total": 7.999999821186066,
+          "total_harvest_credited": 0.20000000298023224,
+          "total_harvest_original": 21.500000320374966
+        },
+        "steps": 800
+      },
+      "action_counts": {
+        "0": 215,
+        "1": 166,
+        "2": 145,
+        "3": 142,
+        "4": 63,
+        "5": 69
+      },
+      "config_id": "C8",
+      "distance": 6,
+      "episode_index": 23,
+      "raw_file": "raw_results/D_PRIVILEGED_REFERENCE/seed955005/training_episodes/ep23_C8_d6.npz",
+      "raw_file_sha256": "c095ba0488b1f120446f5eeb62756cc63001bf54822e7be8350986a267148cbf",
+      "update": {
+        "actor_loss": -0.0233379565179348,
+        "approx_kl": 0.004767314530909061,
+        "critic_loss": 0.03505164384841919,
+        "entropy": 1.7030174732208252
+      }
+    }
+  ],
+  "errors": [],
+  "reward_mode": "target_harvest_shaped",
+  "summary": {
+    "c_marginal_rate": null,
+    "channel": "privileged",
+    "complete": true,
+    "condition": "D_PRIVILEGED_REFERENCE",
+    "condition_spec": {
+      "base_pilot_condition": "PRIVILEGED",
+      "channel": "privileged",
+      "description": "Existing pilot-v2 PRIVILEGED 32-d observation and identity preprocessing",
+      "obs_dim": 32,
+      "observation_mode": "privileged_reference",
+      "preprocessing": "identity",
+      "role": "PRIVILEGED-REFERENCE reproducing existing privileged implementation/access",
+      "short": "D"
+    },
+    "episodes_completed": 24,
+    "episodes_planned": 24,
+    "errors": [],
+    "mean_episode_at_target_steps": 6.625,
+    "mean_episode_discovery_rate": 0.4583333333333333,
+    "mean_episode_harvest_at_usable_target_pre_reward": 0.06666666766007741,
+    "mean_episode_harvest_at_usable_target_pre_steps": 0.6666666666666666,
+    "mean_episode_harvest_credited": 0.15000000223517418,
+    "mean_episode_harvest_original": 21.050000313669443,
+    "mean_episode_reward_objective": 8.297373798753446,
+    "mean_episode_reward_original": 29.94320723915007,
+    "obs_dim": 32,
+    "preprocessing": "identity",
+    "reward_mode": "target_harvest_shaped",
+    "train_schedule": [
+      {
+        "config_id": "C6",
+        "distance": 6
+      },
+      {
+        "config_id": "C1",
+        "distance": 6
+      },
+      {
+        "config_id": "C3",
+        "distance": 6
+      },
+      {
+        "config_id": "C5",
+        "distance": 6
+      },
+      {
+        "config_id": "C7",
+        "distance": 6
+      },
+      {
+        "config_id": "C2",
+        "distance": 6
+      },
+      {
+        "config_id": "C8",
+        "distance": 6
+      },
+      {
+        "config_id": "C4",
+        "distance": 6
+      },
+      {
+        "config_id": "C1",
+        "distance": 3
+      },
+      {
+        "config_id": "C5",
+        "distance": 3
+      },
+      {
+        "config_id": "C3",
+        "distance": 3
+      },
+      {
+        "config_id": "C8",
+        "distance": 3
+      },
+      {
+        "config_id": "C7",
+        "distance": 3
+      },
+      {
+        "config_id": "C6",
+        "distance": 3
+      },
+      {
+        "config_id": "C2",
+        "distance": 3
+      },
+      {
+        "config_id": "C4",
+        "distance": 3
+      },
+      {
+        "config_id": "C1",
+        "distance": 6
+      },
+      {
+        "config_id": "C5",
+        "distance": 6
+      },
+      {
+        "config_id": "C3",
+        "distance": 6
+      },
+      {
+        "config_id": "C2",
+        "distance": 6
+      },
+      {
+        "config_id": "C4",
+        "distance": 6
+      },
+      {
+        "config_id": "C7",
+        "distance": 6
+      },
+      {
+        "config_id": "C6",
+        "distance": 6
+      },
+      {
+        "config_id": "C8",
+        "distance": 6
+      }
+    ],
+    "training_seed": 955005,
+    "training_wall_seconds": 148.4434814453125
+  },
+  "train_schedule": [
+    {
+      "config_id": "C6",
+      "distance": 6
+    },
+    {
+      "config_id": "C1",
+      "distance": 6
+    },
+    {
+      "config_id": "C3",
+      "distance": 6
+    },
+    {
+      "config_id": "C5",
+      "distance": 6
+    },
+    {
+      "config_id": "C7",
+      "distance": 6
+    },
+    {
+      "config_id": "C2",
+      "distance": 6
+    },
+    {
+      "config_id": "C8",
+      "distance": 6
+    },
+    {
+      "config_id": "C4",
+      "distance": 6
+    },
+    {
+      "config_id": "C1",
+      "distance": 3
+    },
+    {
+      "config_id": "C5",
+      "distance": 3
+    },
+    {
+      "config_id": "C3",
+      "distance": 3
+    },
+    {
+      "config_id": "C8",
+      "distance": 3
+    },
+    {
+      "config_id": "C7",
+      "distance": 3
+    },
+    {
+      "config_id": "C6",
+      "distance": 3
+    },
+    {
+      "config_id": "C2",
+      "distance": 3
+    },
+    {
+      "config_id": "C4",
+      "distance": 3
+    },
+    {
+      "config_id": "C1",
+      "distance": 6
+    },
+    {
+      "config_id": "C5",
+      "distance": 6
+    },
+    {
+      "config_id": "C3",
+      "distance": 6
+    },
+    {
+      "config_id": "C2",
+      "distance": 6
+    },
+    {
+      "config_id": "C4",
+      "distance": 6
+    },
+    {
+      "config_id": "C7",
+      "distance": 6
+    },
+    {
+      "config_id": "C6",
+      "distance": 6
+    },
+    {
+      "config_id": "C8",
+      "distance": 6
+    }
+  ],
+  "training_seed": 955005,
+  "version": "1.0"
+}

@@ -1,0 +1,61 @@
+{
+  "artifact": "stage5b_condition_definitions",
+  "conditions": {
+    "A": {
+      "condition_id": "A",
+      "description": "Receiver gets only the 32-D production local observation (resource_norm at 5 cells + position). No substrate fields (A,M,D,B,S) are provided. The receiver must make HARVEST/REST decisions based solely on resource_norm and position information.",
+      "extra_features": "none",
+      "name": "Ordinary observation only",
+      "notes": "This establishes baseline decision performance without substrate information. From Stage 5, p(HARVEST) at usable targets is only 0.0429 with ordinary-only observations.",
+      "obs_dim": 32,
+      "preprocessing": "log transformation as in Stage 5 pilot-v2"
+    },
+    "B": {
+      "condition_id": "B",
+      "description": "Receiver gets ordinary 32-D observations plus the 5 substrate fields (A,M,D,B,S) at the 5 local cells (self,N,S,W,E) at each of the 5 decoder time offsets. The substrate fields carry information about target usability (A<0.01 & M>0.1 = usable target). This is the primary treatment condition.",
+      "extra_features": "5 substrate fields \u00d7 5 cells \u00d7 5 time offsets = 125 additional features (combined with ordinary = 160 total if using combined input)",
+      "name": "Substrate-informed receiver",
+      "notes": "This is the primary treatment condition. From Stage 6, substrate-only BA=1.0 on held-out T1, indicating substrate information strongly distinguishes P/S. The question is whether this translates to better HARVEST/REST decisions.",
+      "obs_dim": 32,
+      "preprocessing": "Same log transformation as A; substrate fields are not zeroed or shuffled"
+    },
+    "C": {
+      "condition_id": "C",
+      "description": "Receiver gets the same substrate information quantities as B, but the relevant associations are disrupted. For each episode, for each decoder time step and each of the 5 substrate fields (A,M,D,B,S), the 5 cell values are independently permuted, preserving the per-field value multiset but breaking the interaction-specific correspondence between substrate trace and correct decision.",
+      "extra_features": "Same 125 substrate features as B, but spatially/temporally shuffled per episode",
+      "name": "Substrate-shuffled receiver",
+      "notes": "This is the critical negative control. From Stage 6, spatial scrambling preserved BA=1.0 for substrate decoding, but temporal scrambling dropped BA to 0.875. This condition tests whether the specific substrate-action correspondence (not just per-field magnitudes) matters for the consequential decision.",
+      "obs_dim": 32,
+      "preprocessing": "Same as B, but with episode-specific substrate shuffling applied before model input"
+    },
+    "D": {
+      "condition_id": "D",
+      "description": "Receiver gets ordinary observations with all substrate information removed or zeroed. The receiver receives the 32-D observation but with A,M,D,B,S channels completely zeroed at all cells and times. Only resource_norm and position information remains.",
+      "extra_features": "Substrate channels (A,M,D,B,S) zeroed; only resource_norm (5 values per cell \u00d7 5 cells = 25) + position (2) = 27 features out of 32, with 5 substrate entries zeroed",
+      "name": "Substrate-ablation receiver",
+      "notes": "This tests whether the advantage from B is specifically due to the substrate information channel being present, rather than some other aspect of the observation. If C BA drops to ~0.5 but D BA also drops to ~0.5, both ablation and scrambling confirm substrate dependence.",
+      "obs_dim": 32,
+      "preprocessing": "Same transformation as A/B, but with substrate channels (first 125 of 160 combined features, or first 25 of 32-D observation's substrate portion) zeroed"
+    },
+    "E": {
+      "condition_id": "E",
+      "description": "Oracle receives the ground-truth condition label (HARVEST vs REST) at evaluation time only. Used to establish task solvability and performance ceiling. Never used to train or guide arms A-D.",
+      "extra_features": "Ground-truth condition label provided at evaluation time only",
+      "name": "Privileged oracle (diagnostic only)",
+      "notes": "Oracle BA=1.0 by definition; establishes performance ceiling. Not used for training or hyperparameter guidance.",
+      "obs_dim": 32,
+      "preprocessing": "N/A - oracle provides label, not observation modification",
+      "training_usage": "forbidden"
+    }
+  },
+  "matched_across_conditions": [
+    "Environment configurations (grid 32\u00d732, 2 agents, initial blank substrate state, resource 100 everywhere)",
+    "Sender schedule (HARVEST for dwell steps, then REST for 400 follow-up steps)",
+    "Training episode counts (24 episodes per seed per condition)",
+    "Evaluation episode counts (8 episodes per seed per condition)",
+    "Action spaces (HARVEST, REST for all conditions)",
+    "Reward definitions (HARVEST at usable target: 0.11; REST: 0.2785; HARVEST at unusable target: 0.0)",
+    "PPO architecture and hyperparameters (same across all arms)",
+    "Parametern: JParams defaults unchanged; dt=0.25s; memory qualification 10s (40 steps); ramp 5s (20 steps); transport/diffusion stencil radius 1"
+  ]
+}

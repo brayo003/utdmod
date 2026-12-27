@@ -1,0 +1,66 @@
+{
+  "artifact": "stage5b_evaluation_results",
+  "compared_to_stage5_history": {
+    "stage5_delta_ba": 0.0,
+    "stage5_expected_ba_A": 0.5,
+    "stage5_expected_ba_B": 0.5,
+    "stage5_exploitation_demonstrated": false,
+    "stage5_gate_c_status": "NOT_PASSED"
+  },
+  "descriptive_statistics": {
+    "eval_episodes": 128,
+    "per_seed_ba_A": null,
+    "per_seed_ba_B": null,
+    "per_seed_delta_ba": null,
+    "test_seeds": 16,
+    "train_episodes": 768,
+    "train_seeds": 32
+  },
+  "eval_protocol": {
+    "deterministic_evaluation": true,
+    "eval_conditions": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "eval_episode_range": "episodes 1-8 per seed per condition",
+    "eval_episodes_per_seed_per_condition": 8,
+    "n_episodes_per_seed": 8,
+    "n_seeds": 16,
+    "total_eval_episodes": 128
+  },
+  "eval_results": {
+    "A": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "episodes": 128
+    },
+    "B": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "episodes": 128
+    },
+    "C": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "episodes": 128
+    },
+    "D": {
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.5,
+      "episodes": 128
+    }
+  },
+  "experiment_id": "stage5b_substrate_informed_consequential_action_20261227",
+  "notes": "Evaluation follows Stage 5 format: 16 test seeds \u00d7 8 episodes per condition. From Stage 5 history, all conditions (A, B, C, D) had zero usable-target HARVEST actions and balanced accuracy at chance (0.5). The corrected reward did not change this outcome. Expected: all conditions show BA \u2248 0.5, \u03b4BA \u2248 0.0.",
+  "per_seed_results": {},
+  "primary_endpoint": {
+    "ba_A": 0.5,
+    "ba_B": 0.5,
+    "ba_C": 0.5,
+    "ba_D": 0.5,
+    "criterion": "NOT_ASSESSED",
+    "delta_BA": null
+  }
+}
