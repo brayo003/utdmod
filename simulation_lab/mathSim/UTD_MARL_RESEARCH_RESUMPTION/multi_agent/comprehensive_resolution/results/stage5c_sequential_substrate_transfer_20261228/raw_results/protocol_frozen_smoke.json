@@ -1,0 +1,133 @@
+{
+  "conditions": {
+    "A": "substrate fields zeroed",
+    "B": "production UTD observation",
+    "C": "substrate fields zeroed, independent weights",
+    "D": "per-configuration spatial block permutation of substrate fields",
+    "E": "scalar pheromone in the memory slot, other substrate fields zero"
+  },
+  "configs": [
+    {
+      "config_id": "y16_W_true_first",
+      "east": [
+        17,
+        16
+      ],
+      "entry": [
+        16,
+        16
+      ],
+      "order": "true_first",
+      "perm": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "side": "W",
+      "split": "train",
+      "west": [
+        15,
+        16
+      ],
+      "y": 16
+    },
+    {
+      "config_id": "y16_W_false_first",
+      "east": [
+        17,
+        16
+      ],
+      "entry": [
+        16,
+        16
+      ],
+      "order": "false_first",
+      "perm": [
+        2,
+        0,
+        4,
+        1,
+        3
+      ],
+      "side": "W",
+      "split": "train",
+      "west": [
+        15,
+        16
+      ],
+      "y": 16
+    },
+    {
+      "config_id": "y16_E_true_first",
+      "east": [
+        17,
+        16
+      ],
+      "entry": [
+        16,
+        16
+      ],
+      "order": "true_first",
+      "perm": [
+        2,
+        0,
+        1,
+        3,
+        4
+      ],
+      "side": "E",
+      "split": "train",
+      "west": [
+        15,
+        16
+      ],
+      "y": 16
+    },
+    {
+      "config_id": "y16_E_false_first",
+      "east": [
+        17,
+        16
+      ],
+      "entry": [
+        16,
+        16
+      ],
+      "order": "false_first",
+      "perm": [
+        0,
+        1,
+        3,
+        2,
+        4
+      ],
+      "side": "E",
+      "split": "train",
+      "west": [
+        15,
+        16
+      ],
+      "y": 16
+    }
+  ],
+  "depositor": "scheduled HARVEST, not a learned policy",
+  "dwell": 400,
+  "epochs": 25,
+  "experiment": "stage5c_sequential_substrate_transfer_20261228",
+  "exploit_steps": 8,
+  "git": {
+    "branch": "defect-correction-baseline",
+    "head": "20450d0e134ae5d7192d9a6795cc04c95e52eb7b"
+  },
+  "mode": "smoke",
+  "note": "Smoke mode is a mechanism check on y=16 and is not a held-out test.",
+  "practical_margin": 0.5,
+  "primary_information": "held-out mean return B-A > 0.5 and sign-flip p < 0.05",
+  "primary_superiority": "held-out mean return B-E > 0.5 and sign-flip p < 0.05",
+  "receiver": "independent two-head linear REINFORCE policy per condition",
+  "resource_equalization": "all cells set to initial_resource after the depositor leaves and before receiver entry",
+  "secondary_alpha_bonferroni": 0.025,
+  "status": "pre_evaluation"
+}
