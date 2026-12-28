@@ -1,0 +1,105 @@
+{
+  "depends_on": "exp1",
+  "empirical_means": {
+    "E_false": 0.7812161381943102,
+    "E_true": 0.7051121637243561,
+    "F_false": 0.7812161381943102,
+    "F_true": 0.7051121637243561,
+    "memory_false": 0.03893748759201595,
+    "memory_true": 0.7993233164914026
+  },
+  "experiment": 2,
+  "interpretation_rule": "A return advantage is an advantage on this scheduled impulse-versus-harvest task. It is not a general stigmergy-superiority claim.",
+  "observation_dimension": 32,
+  "representation": {
+    "E": "one scalar, Stage 5C deposit-on-every-HARVEST",
+    "F": "one scalar, deposit iff yield >= 0.05, weight = yield/harvest_yield",
+    "UTD": "five substrate fields in each of five local blocks"
+  },
+  "return_contrasts": [
+    {
+      "alpha": 0.0125,
+      "ci95": [
+        0.25738536688885694,
+        0.8546074945324943
+      ],
+      "cohens_dz": 1.1528904657168189,
+      "contrast": "B-A",
+      "margin": 0.5,
+      "mean_difference": 0.5422668573280149,
+      "meets_margin_and_alpha": true,
+      "n_seeds": 8,
+      "per_seed_difference": [
+        0.651248079426087,
+        0.5647883007264901,
+        0.004805224367764427,
+        1.0104036400356566,
+        0.694495308575788,
+        0.06706778663959845,
+        1.2830877627589152,
+        0.062238756093820125
+      ],
+      "signflip_p_greater": 0.00390625,
+      "unit": "training_seed"
+    },
+    {
+      "alpha": 0.0125,
+      "ci95": [
+        0.2270385297329965,
+        0.8337060932248128
+      ],
+      "cohens_dz": 1.1251095350587756,
+      "contrast": "B-E",
+      "margin": 0.5,
+      "mean_difference": 0.5248992491181919,
+      "meets_margin_and_alpha": true,
+      "n_seeds": 8,
+      "per_seed_difference": [
+        0.6065346964462086,
+        0.5647883007264901,
+        0.0,
+        1.0104036400356566,
+        0.694495308575788,
+        0.027173069652154713,
+        1.2383743797790367,
+        0.05742459773019981
+      ],
+      "signflip_p_greater": 0.0078125,
+      "unit": "training_seed"
+    },
+    {
+      "alpha": 0.0125,
+      "ci95": [
+        0.24170150915619612,
+        0.8519311461858459
+      ],
+      "cohens_dz": 1.1374754611466638,
+      "contrast": "B-F",
+      "margin": 0.5,
+      "mean_difference": 0.5412786066174374,
+      "meets_margin_and_alpha": true,
+      "n_seeds": 8,
+      "per_seed_difference": [
+        0.651248079426087,
+        0.5744076834578749,
+        -0.022349947568860884,
+        1.0152177983992772,
+        0.6993109337327875,
+        0.06706778663959845,
+        1.2830877627589152,
+        0.062238756093820125
+      ],
+      "signflip_p_greater": 0.0078125,
+      "unit": "training_seed"
+    }
+  ],
+  "reward_coupling": "recovery reads UTD activation and memory only; E and F are not reward inputs",
+  "transport": {
+    "decay": 0.9998,
+    "diffusion": 0.0006723946508132617,
+    "shared_by": [
+      "E",
+      "F"
+    ]
+  }
+}
