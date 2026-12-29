@@ -1,0 +1,27 @@
+{
+  "artifact": "leakage_analysis",
+  "investigation": "Investigation B: Train/test seed overlap",
+  "findings": {
+    "manifest_seed_arrays": {
+      "train_seeds_overlap_with_test": [
+        61013
+      ],
+      "test_seeds_overlap_with_train": [
+        61013
+      ]
+    },
+    "actual_episode_data": {
+      "train_seeds_overlap_with_test": [],
+      "test_seeds_overlap_with_train": []
+    },
+    "seed_configs_field": {
+      "description": "seed_configs comprehension places seeds 61002..61034 + 61049,61050 in train",
+      "issue": "61013 would be classified as \"train\" by seed_configs logic, but actual execution placed it in test only",
+      "resolution": "Actual episode data takes precedence; manifest seed arrays are inaccurate metadata"
+    },
+    "leakage_classification": "METADATA_ONLY_OVERLAP"
+  },
+  "summary": "The manifest contained seed arrays with 61013 listed in both train and test. However, the actual episode data has no seed overlap between train and test partitions. The split is valid for actual execution. The mismatch is in the manifest metadata, not in the data.",
+  "classification": "METADATA_ONLY_OVERLAP",
+  "recommendation": "The existing Stage 7 evaluation is valid despite the manifest metadata inaccuracy. No retraining or data reassignment is needed."
+}

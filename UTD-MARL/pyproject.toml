@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utd-marl"
+version = "0.1.0"
+description = "Standalone reproducible UTD-MARL research package preserving validated substrate dynamics and historical evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "See LICENSE"}
+authors = [{name = "UTD-MARL research package maintainers"}]
+dependencies = [
+  "numpy>=1.24",
+  "numba>=0.57",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+docs = []
+
+[project.scripts]
+utd-marl = "utd_marl.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+utd_marl = ["configs/*.json", "_canonical/*.py"]

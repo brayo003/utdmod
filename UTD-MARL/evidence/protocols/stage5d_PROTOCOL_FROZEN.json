@@ -1,0 +1,888 @@
+{
+  "bonferroni_alpha": 0.0125,
+  "causal_alpha": 0.05,
+  "chain_alpha": 0.025,
+  "conditions": {
+    "A": "32-d production observation with five substrate fields zeroed",
+    "B": "production 32-d UTD observation",
+    "C": "same observation transform as A, independent weights",
+    "D": "per-layout permutation of the five spatial substrate blocks",
+    "E": "Stage 5C scalar pheromone in the memory slot; deposit on every HARVEST",
+    "F": "same transport as E; deposit only when harvest yield >= 0.05, weight = yield/harvest_yield; no UTD read"
+  },
+  "depositor_epochs": 15,
+  "depositor_learned": "4-direction move plus HARVEST-versus-REST repeated for 400 steps; own environmental reward only; suppress is never used",
+  "depositor_scheduled": "HARVEST dwell 400 on the true cell with impulse, then the false cell with impulse suppressed",
+  "dwell": 400,
+  "epochs": 40,
+  "experiment": "stage5d_replication_stigmergy_chain_20261228",
+  "exploit_steps": 8,
+  "git": {
+    "branch": "defect-correction-baseline",
+    "head": "1b7dfb01e6a210f2dc26fa28ba3450c5a86bff93",
+    "status": "?? simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/multi_agent/comprehensive_resolution/results/stage5d_replication_stigmergy_chain_20261228/"
+  },
+  "layouts": [
+    {
+      "entry": [
+        6,
+        7
+      ],
+      "false_cell": [
+        6,
+        8
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        6,
+        5
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 0,
+      "layout_id": "train_00_NS_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        1,
+        3,
+        4,
+        0
+      ],
+      "split": "train",
+      "true_cell": [
+        6,
+        6
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        8,
+        22
+      ],
+      "false_cell": [
+        8,
+        21
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        8,
+        24
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 1,
+      "layout_id": "train_01_SN_false_first",
+      "order": "false_first",
+      "perm": [
+        2,
+        1,
+        4,
+        0,
+        3
+      ],
+      "split": "train",
+      "true_cell": [
+        8,
+        23
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        11,
+        5
+      ],
+      "false_cell": [
+        10,
+        5
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        12,
+        4
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 2,
+      "layout_id": "train_02_EW_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        0,
+        3,
+        4,
+        1
+      ],
+      "split": "train",
+      "true_cell": [
+        12,
+        5
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        13,
+        25
+      ],
+      "false_cell": [
+        14,
+        25
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        12,
+        24
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 3,
+      "layout_id": "train_03_WE_false_first",
+      "order": "false_first",
+      "perm": [
+        2,
+        3,
+        0,
+        1,
+        4
+      ],
+      "split": "train",
+      "true_cell": [
+        12,
+        25
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    },
+    {
+      "entry": [
+        17,
+        8
+      ],
+      "false_cell": [
+        18,
+        8
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        17,
+        6
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 4,
+      "layout_id": "train_04_NE_true_first",
+      "order": "true_first",
+      "perm": [
+        3,
+        0,
+        4,
+        2,
+        1
+      ],
+      "split": "train",
+      "true_cell": [
+        17,
+        7
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        19,
+        20
+      ],
+      "false_cell": [
+        19,
+        19
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        20,
+        19
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 5,
+      "layout_id": "train_05_EN_false_first",
+      "order": "false_first",
+      "perm": [
+        1,
+        2,
+        3,
+        4,
+        0
+      ],
+      "split": "train",
+      "true_cell": [
+        20,
+        20
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        22,
+        6
+      ],
+      "false_cell": [
+        21,
+        6
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        22,
+        4
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 6,
+      "layout_id": "train_06_NW_true_first",
+      "order": "true_first",
+      "perm": [
+        0,
+        4,
+        1,
+        2,
+        3
+      ],
+      "split": "train",
+      "true_cell": [
+        22,
+        5
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        24,
+        18
+      ],
+      "false_cell": [
+        24,
+        17
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        23,
+        17
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 7,
+      "layout_id": "train_07_WN_false_first",
+      "order": "false_first",
+      "perm": [
+        1,
+        4,
+        0,
+        2,
+        3
+      ],
+      "split": "train",
+      "true_cell": [
+        23,
+        18
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    },
+    {
+      "entry": [
+        9,
+        14
+      ],
+      "false_cell": [
+        10,
+        14
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        9,
+        16
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 8,
+      "layout_id": "train_08_SE_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        0,
+        4,
+        1,
+        3
+      ],
+      "split": "train",
+      "true_cell": [
+        9,
+        15
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        15,
+        11
+      ],
+      "false_cell": [
+        15,
+        12
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        16,
+        10
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 9,
+      "layout_id": "train_09_ES_false_first",
+      "order": "false_first",
+      "perm": [
+        1,
+        2,
+        4,
+        3,
+        0
+      ],
+      "split": "train",
+      "true_cell": [
+        16,
+        11
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        21,
+        24
+      ],
+      "false_cell": [
+        20,
+        24
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        21,
+        26
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 10,
+      "layout_id": "train_10_SW_true_first",
+      "order": "true_first",
+      "perm": [
+        3,
+        4,
+        2,
+        1,
+        0
+      ],
+      "split": "train",
+      "true_cell": [
+        21,
+        25
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        26,
+        12
+      ],
+      "false_cell": [
+        26,
+        13
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        25,
+        11
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 11,
+      "layout_id": "train_11_WS_false_first",
+      "order": "false_first",
+      "perm": [
+        3,
+        2,
+        4,
+        0,
+        1
+      ],
+      "split": "train",
+      "true_cell": [
+        25,
+        12
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    },
+    {
+      "entry": [
+        7,
+        19
+      ],
+      "false_cell": [
+        7,
+        20
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        7,
+        17
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 0,
+      "layout_id": "test_00_NS_true_first",
+      "order": "true_first",
+      "perm": [
+        4,
+        2,
+        1,
+        3,
+        0
+      ],
+      "split": "test",
+      "true_cell": [
+        7,
+        18
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        10,
+        8
+      ],
+      "false_cell": [
+        10,
+        7
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        10,
+        10
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 1,
+      "layout_id": "test_01_SN_false_first",
+      "order": "false_first",
+      "perm": [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      "split": "test",
+      "true_cell": [
+        10,
+        9
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        12,
+        23
+      ],
+      "false_cell": [
+        11,
+        23
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        13,
+        22
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 2,
+      "layout_id": "test_02_EW_true_first",
+      "order": "true_first",
+      "perm": [
+        4,
+        1,
+        0,
+        2,
+        3
+      ],
+      "split": "test",
+      "true_cell": [
+        13,
+        23
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        14,
+        6
+      ],
+      "false_cell": [
+        15,
+        6
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        13,
+        5
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 3,
+      "layout_id": "test_03_WE_false_first",
+      "order": "false_first",
+      "perm": [
+        2,
+        0,
+        3,
+        1,
+        4
+      ],
+      "split": "test",
+      "true_cell": [
+        13,
+        6
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    },
+    {
+      "entry": [
+        16,
+        21
+      ],
+      "false_cell": [
+        17,
+        21
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        16,
+        19
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 4,
+      "layout_id": "test_04_NE_true_first",
+      "order": "true_first",
+      "perm": [
+        1,
+        0,
+        4,
+        3,
+        2
+      ],
+      "split": "test",
+      "true_cell": [
+        16,
+        20
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        18,
+        9
+      ],
+      "false_cell": [
+        18,
+        8
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        19,
+        8
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 5,
+      "layout_id": "test_05_EN_false_first",
+      "order": "false_first",
+      "perm": [
+        0,
+        4,
+        2,
+        1,
+        3
+      ],
+      "split": "test",
+      "true_cell": [
+        19,
+        9
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        20,
+        26
+      ],
+      "false_cell": [
+        19,
+        26
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        20,
+        24
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 6,
+      "layout_id": "test_06_NW_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        1,
+        0,
+        3,
+        4
+      ],
+      "split": "test",
+      "true_cell": [
+        20,
+        25
+      ],
+      "true_dir": "N",
+      "true_dir_index": 0
+    },
+    {
+      "entry": [
+        23,
+        13
+      ],
+      "false_cell": [
+        23,
+        12
+      ],
+      "false_dir": "N",
+      "false_dir_index": 0,
+      "flank": [
+        22,
+        12
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 7,
+      "layout_id": "test_07_WN_false_first",
+      "order": "false_first",
+      "perm": [
+        0,
+        3,
+        4,
+        2,
+        1
+      ],
+      "split": "test",
+      "true_cell": [
+        22,
+        13
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    },
+    {
+      "entry": [
+        25,
+        7
+      ],
+      "false_cell": [
+        26,
+        7
+      ],
+      "false_dir": "E",
+      "false_dir_index": 2,
+      "flank": [
+        25,
+        9
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 8,
+      "layout_id": "test_08_SE_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        4,
+        1,
+        0,
+        3
+      ],
+      "split": "test",
+      "true_cell": [
+        25,
+        8
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        27,
+        16
+      ],
+      "false_cell": [
+        27,
+        17
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        28,
+        15
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 9,
+      "layout_id": "test_09_ES_false_first",
+      "order": "false_first",
+      "perm": [
+        2,
+        0,
+        3,
+        4,
+        1
+      ],
+      "split": "test",
+      "true_cell": [
+        28,
+        16
+      ],
+      "true_dir": "E",
+      "true_dir_index": 2
+    },
+    {
+      "entry": [
+        5,
+        15
+      ],
+      "false_cell": [
+        4,
+        15
+      ],
+      "false_dir": "W",
+      "false_dir_index": 3,
+      "flank": [
+        5,
+        17
+      ],
+      "flank_dir": "N",
+      "flank_dir_index": 0,
+      "index": 10,
+      "layout_id": "test_10_SW_true_first",
+      "order": "true_first",
+      "perm": [
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      "split": "test",
+      "true_cell": [
+        5,
+        16
+      ],
+      "true_dir": "S",
+      "true_dir_index": 1
+    },
+    {
+      "entry": [
+        11,
+        27
+      ],
+      "false_cell": [
+        11,
+        28
+      ],
+      "false_dir": "S",
+      "false_dir_index": 1,
+      "flank": [
+        10,
+        26
+      ],
+      "flank_dir": "S",
+      "flank_dir_index": 1,
+      "index": 11,
+      "layout_id": "test_11_WS_false_first",
+      "order": "false_first",
+      "perm": [
+        4,
+        3,
+        0,
+        2,
+        1
+      ],
+      "split": "test",
+      "true_cell": [
+        10,
+        27
+      ],
+      "true_dir": "W",
+      "true_dir_index": 3
+    }
+  ],
+  "margin": 0.5,
+  "not_gate_c": "Stage 5D does not replace Gate C or the December 23 amendment",
+  "primary_family": [
+    "B-A",
+    "B-C",
+    "B-E",
+    "B-F"
+  ],
+  "resource_equalization": "initial_resource written after an actor leaves and before the next actor's observation; substrate arrays are not edited",
+  "seeds": [
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700
+  ],
+  "statistical_unit": "training_seed",
+  "status": "pre_evaluation"
+}

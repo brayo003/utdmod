@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "backend": "accelerated",
+  "status": "validated_reference",
+  "environment": {
+    "grid_size": [
+      32,
+      32
+    ],
+    "n_agents": 2,
+    "max_steps": 800,
+    "impulse_magnitude": 0.12,
+    "resource_regen_rate": 0.02,
+    "harvest_yield": 0.1,
+    "coupling": false,
+    "kappa_cap": 0.0,
+    "kappa_regen": 0.0,
+    "M_ref": 0.05,
+    "shadow_sender": false,
+    "obs_mode": "full",
+    "suppress_agents": null
+  },
+  "model_invariants": {
+    "utd_equations_modified": false,
+    "validated_parameters_preserved": true,
+    "parameters": "java_faithful_substrate.JParams defaults (unmodified)",
+    "integration_order": "synchronous frozen snapshot; ProductionEpochScheduler divisor=1",
+    "actions": [
+      "HARVEST",
+      "REST",
+      "MOVE_N",
+      "MOVE_S",
+      "MOVE_E",
+      "MOVE_W"
+    ],
+    "action_ids": {
+      "HARVEST": 0,
+      "REST": 1,
+      "MOVE_N": 2,
+      "MOVE_S": 3,
+      "MOVE_E": 4,
+      "MOVE_W": 5
+    },
+    "observation_dim": 32,
+    "observation_blocks": "self + 4 von Neumann neighbours, each [A,M,D,B,S,resource_norm], plus normalized (x,y)",
+    "reward_coefficients": {
+      "resource": 1.0,
+      "degradation": -0.5,
+      "recovery": 0.3,
+      "survival": 0.01,
+      "initial_resource": 100.0
+    },
+    "recovery_eligibility": "activation < 0.01 and memory > 0.1",
+    "future_controls_in_reference": false
+  },
+  "provenance": {
+    "canonical_sources": [
+      "scripts/java_faithful_substrate.py",
+      "accelerated_backend/accelerated_substrate.py",
+      "accelerated_backend/stagec_backend.py",
+      "scripts/faithful_marl_env.py",
+      "scripts/phase8_stage3_env.py",
+      "multi_agent/ma_env.py"
+    ],
+    "reference_note": "Explicitly sets coupling=false, matching Stage 5C/5D/5E validated task runs. Factory make_ma_env default has coupling=True; passing the explicit reference config avoids that ambiguity."
+  },
+  "profile": "reference",
+  "description": "Canonical validated reference configuration. No unvalidated controls are active."
+}

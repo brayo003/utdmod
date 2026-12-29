@@ -1,0 +1,43 @@
+{
+  "source": "Recomputed from raw_results seed JSON and episode files. Experiment 1 episode npz returns, recovery, and correct_choice matched all 576 JSON rows.",
+  "exp1": {
+    "held_out_rows_per_condition": 96,
+    "mean_return": {"A": 0.9545784669059878, "B": 1.4968453242340027, "C": 0.9509698937656418, "D": 0.9940901602624165, "E": 0.9719460751158109, "F": 0.9555667176165653},
+    "correct_side_rate": {"A": 0.25, "B": 0.5625, "C": 0.25, "D": 0.25, "E": 0.3125, "F": 0.2604166666666667},
+    "B_minus_A": {"mean": 0.5422668573280149, "signflip_p_greater": 0.00390625, "meets_margin_0.5": true},
+    "B_minus_E": {"mean": 0.5248992491181919, "signflip_p_greater": 0.0078125, "meets_margin_0.5": true},
+    "B_minus_F": {"mean": 0.5412786066174374, "signflip_p_greater": 0.0078125, "meets_margin_0.5": true},
+    "npz_mismatches": 0
+  },
+  "exp3": {
+    "learned_snapshots": 192,
+    "all_harvested_and_chosen_cell_eligible": true,
+    "chosen_equals_scheduled_true": 48,
+    "chosen_equals_scheduled_false": 48,
+    "test_depositor_direction_constant_within_seed": true,
+    "receiver_matches_depositor_direction": {"A": 1.0, "B": 1.0, "E": 1.0, "F": 1.0, "B_zeroshot": 0.625},
+    "mean_return": {"A": 2.4995236690957814, "B": 2.4995236690957814, "E": 2.4995236690957814, "F": 2.4995236690957814, "B_zeroshot": 1.7282816384077702},
+    "B_minus_A_mean": 0.0,
+    "layout_max_abs_B_minus_A": 0.0
+  },
+  "exp4": {
+    "R1_B_minus_A": {"mean": 0.5422668573280149, "signflip_p_greater": 0.00390625, "side_B": 0.5625, "mean_return_B": 1.496845324234003},
+    "R2_B_minus_A": {"mean": 0.35254723729490967, "signflip_p_greater": 0.0078125, "side_B": 0.5625, "mean_return_B": 1.3046775631127623, "meets_margin_0.5": false},
+    "R3_B_minus_A": {"mean": 0.08728715659907459, "signflip_p_greater": 0.1796875, "side_B": 0.34375, "mean_return_B": 1.0338539570472487, "meets_margin_0.5": false}
+  },
+  "exp5": {
+    "rest_k_mean": 1.4614648235196341,
+    "harvest_long_mean": 0.5648942247434524,
+    "difference": 0.8965705987761817,
+    "signflip_p_greater": 0.00390625
+  },
+  "exp6": {
+    "episode_files": 96,
+    "mean_joint_B": 2.5907646930916055,
+    "mean_joint_A": 2.4260979105377585,
+    "mean_forced_same_cell": 0.923621207833061,
+    "mean_collision_rate": 0.0,
+    "joint_minus_forced": {"mean": 1.6671434852585447, "signflip_p_greater": 0.00390625},
+    "joint_minus_A": {"mean": 0.1646667825538468, "signflip_p_greater": 0.03125, "meets_margin_0.5": false}
+  }
+}
