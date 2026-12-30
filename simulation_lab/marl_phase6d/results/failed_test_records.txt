@@ -1,0 +1,5 @@
+Earlier failed attempts (corrected; final suite passed):
+- Initial compileTestJava: 7 test-source errors (missing Map import, obsolete model accessors, InputStream/Reader mismatch, incorrect JsonParser use).
+- First fully compiled suite: TaskDConfigTest.testDefaultValues failed from static state leakage; TaskDPolicyModelTest A1/A2 expected seed 4105 but frozen metadata says 4101.
+- Corrections were limited to test sources: reset config before each test, use supported model accessors/Reader, fix JsonParser call, correct expected metadata. Frozen model resources were not changed.
+- Final: 1779 tests, 0 failures, 0 skipped.

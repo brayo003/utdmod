@@ -100,22 +100,22 @@ public final class TaskDContract {
         m.put("substrate_feature_names", Arrays.asList(SUBSTRATE_FEATURES));
         m.put("conditions", CONDITIONS);
         m.put("condition_semantics", CONDITION_SEMANTICS);
-        m.put("geometry", Map.of(
-            "hub", List.of(HUB.x, HUB.z),
-            "site_0", List.of(SITE_0.x, SITE_0.z),
-            "site_1", List.of(SITE_1.x, SITE_1.z),
-            "relay_site_0", List.of(RELAY_SITE_0.x, RELAY_SITE_0.z),
-            "relay_decider", List.of(RELAY_DECIDER.x, RELAY_DECIDER.z),
-            "relay_site_1", List.of(RELAY_SITE_1.x, RELAY_SITE_1.z),
-            "producer_substeps", PRODUCER_SUBSTEPS,
-            "relay_steps", RELAY_STEPS,
-            "contrib_count", CONTRIB_COUNT,
-            "inter_phase_advance", INTER_PHASE_ADVANCE,
-            "tick_step", TICK_STEP,
-            "per_unit_impulse", PER_UNIT_IMPULSE,
-            "max_units", MAX_UNITS,
-            "max_impulse_per_call", MAX_IMPULSE_PER_CALL
-        ));
+        Map<String, Object> geometry = new LinkedHashMap<>();
+        geometry.put("hub", List.of(HUB.x, HUB.z));
+        geometry.put("site_0", List.of(SITE_0.x, SITE_0.z));
+        geometry.put("site_1", List.of(SITE_1.x, SITE_1.z));
+        geometry.put("relay_site_0", List.of(RELAY_SITE_0.x, RELAY_SITE_0.z));
+        geometry.put("relay_decider", List.of(RELAY_DECIDER.x, RELAY_DECIDER.z));
+        geometry.put("relay_site_1", List.of(RELAY_SITE_1.x, RELAY_SITE_1.z));
+        geometry.put("producer_substeps", PRODUCER_SUBSTEPS);
+        geometry.put("relay_steps", RELAY_STEPS);
+        geometry.put("contrib_count", CONTRIB_COUNT);
+        geometry.put("inter_phase_advance", INTER_PHASE_ADVANCE);
+        geometry.put("tick_step", TICK_STEP);
+        geometry.put("per_unit_impulse", PER_UNIT_IMPULSE);
+        geometry.put("max_units", MAX_UNITS);
+        geometry.put("max_impulse_per_call", MAX_IMPULSE_PER_CALL);
+        m.put("geometry", geometry);
         m.put("actions", Map.of(
             "relay", Arrays.asList(ACTIONS_RELAY),
             "decider", Arrays.asList(ACTIONS_DECIDER)

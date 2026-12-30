@@ -1,0 +1,5 @@
+# Phase 6D live readiness report
+
+**Status: PARTIAL.** The three concrete Minecraft entity classes, entity-type and renderer registration, server world-tick coordinator, validated commands, authoritative substrate calls, published observation sequencing, frozen inference, actual block-break dispatch, telemetry, passing unit suite, and buildable JAR are now present in source and artifact.
+
+`PRE_LIVE_READY` is not justified. No actual Fabric server integration test established entity construction, NBT round-trip, lifecycle callback execution, contribution/publication through an actual world, A2 block change, or durable live telemetry. There is no Task D causal cohort. Scheduler state does not resume after process restart or entity unload; unload interrupts and cleans the active trial. The live coordinator supports the primary pair only, not all corrected secondary controls. Seed 4105 has not been run. Chunk load requirements must be verified in the chosen fresh world. No Minecraft process or world was launched.

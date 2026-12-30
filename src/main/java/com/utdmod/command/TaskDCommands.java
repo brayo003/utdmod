@@ -1,0 +1,215 @@
+package com.utdmod.command;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.utdmod.entity.TaskDProducerEntity;
+import com.utdmod.entity.TaskDReceiverEntity;
+import com.utdmod.entity.TaskDRelayEntity;
+import com.utdmod.entity.TaskDAgentEntity;
+import com.utdmod.core.TensionTraceClock;
+import com.utdmod.marl.taskd.TaskDConfig;
+import com.utdmod.marl.taskd.TaskDPolicyModel;
+import com.utdmod.marl.taskd.TaskDRole;
+import com.utdmod.marl.taskd.TaskDServerCoordinator;
+import com.utdmod.marl.taskd.TaskDTelemetry;
+import com.utdmod.registry.ModEntities;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.server.command.CommandManager;
+import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.world.ServerWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.ChunkPos;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.Heightmap;
+
+import java.util.List;
+import java.util.Map;
+
+/** Validated operator entry points for the independently gated Task D experiment. */
+public final class TaskDCommands {
+    private TaskDCommands() { }
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) ->
+            dispatcher.register(CommandManager.literal("utdtaskd")
+                .requires(source -> source.hasPermissionLevel(2))
+                .then(CommandManager.literal("status").executes(TaskDCommands::status))
+                .then(CommandManager.literal("spawn").executes(TaskDCommands::spawn))
+                .then(CommandManager.literal("assign")
+                    .then(CommandManager.argument("trialId", StringArgumentType.word())
+                        .then(CommandManager.argument("condition", StringArgumentType.word())
+                            .then(CommandManager.argument("seed", IntegerArgumentType.integer(4101, 4110))
+                                .executes(TaskDCommands::assign)))))
+                .then(CommandManager.literal("start")
+                    .then(CommandManager.argument("trialId", StringArgumentType.word())
+                        .executes(TaskDCommands::start)))
+                .then(CommandManager.literal("stop").executes(TaskDCommands::stop))
+                .then(CommandManager.literal("export").executes(TaskDCommands::export))));
+    }
+
+    private static int status(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        String message = "enabled=" + TaskDConfig.enabled + ", activation="
+            + TaskDConfig.taskActivationEnabled + ", telemetry=" + TaskDConfig.telemetryEnabled
+            + ", experiment=" + TaskDConfig.experimentId + ", modelSeed=" + TaskDConfig.policySeed
+            + ", relayPlacement=" + TaskDConfig.relayPlacement + ", episode="
+            + TaskDServerCoordinator.status(source.getWorld()) + ", telemetry="
+            + TaskDTelemetry.getInstance().telemetryPath().toAbsolutePath();
+        source.sendFeedback(() -> Text.literal("[utdtaskd] " + message), false);
+        return 1;
+    }
+
+    private static int spawn(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        ServerWorld world = source.getWorld();
+        try {
+            requireCandidateChunksLoaded(world);
+            int y = BlockPos.ofFloored(source.getPosition()).getY();
+            BlockPos producerPos = surface(world, 8, 8, y);
+            BlockPos relayPos = surface(world, 9, 8, y);
+            BlockPos receiverPos = surface(world, 184, 8, y);
+            TaskDProducerEntity producer = ModEntities.TASKD_PRODUCER.create(world);
+            TaskDRelayEntity relay = ModEntities.TASKD_RELAY.create(world);
+            TaskDReceiverEntity receiver = ModEntities.TASKD_RECEIVER.create(world);
+            if (producer == null || relay == null || receiver == null) {
+                throw new IllegalStateException("Minecraft failed to construct one or more Task D entity types");
+            }
+            place(producer, producerPos);
+            place(relay, relayPos);
+            place(receiver, receiverPos);
+            if (!world.spawnEntity(producer) || !world.spawnEntity(relay) || !world.spawnEntity(receiver)) {
+                producer.discard(); relay.discard(); receiver.discard();
+                throw new IllegalStateException("server rejected one or more Task D entities");
+            }
+            for (TaskDAgentEntity entity : List.of(producer, relay, receiver)) {
+                TaskDTelemetry.getInstance().recordEvent("entity_spawned", Map.of(
+                    "entity_uuid", entity.getUuidAsString(), "role", entity.taskRole().name(),
+                    "position", List.of(entity.getBlockX(), entity.getBlockY(), entity.getBlockZ()),
+                    "server_tick", TensionTraceClock.getServerTick() + 1L));
+            }
+            auditOperator(source, "spawn", "roles=A0,A1,A2");
+            source.sendFeedback(() -> Text.literal("[utdtaskd] spawned A0, A1, and A2 at their contract sites"), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] spawn refused: " + error.getMessage()));
+            return 0;
+        }
+    }
+
+    private static int assign(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        String trialId = StringArgumentType.getString(context, "trialId");
+        String condition = StringArgumentType.getString(context, "condition").toUpperCase(java.util.Locale.ROOT);
+        int seed = IntegerArgumentType.getInteger(context, "seed");
+        if (!"B_SHARED".equals(condition) && !"D_RELAY_WRONG".equals(condition)) {
+            source.sendError(Text.literal("[utdtaskd] condition must be B_SHARED or D_RELAY_WRONG"));
+            return 0;
+        }
+        try {
+            requireCandidateChunksLoaded(source.getWorld());
+            TaskDProducerEntity producer = unassigned(source.getWorld(), TaskDProducerEntity.class);
+            TaskDRelayEntity relay = unassigned(source.getWorld(), TaskDRelayEntity.class);
+            TaskDReceiverEntity receiver = unassigned(source.getWorld(), TaskDReceiverEntity.class);
+            // Load both immutable checkpoints before assigning any entity.
+            TaskDPolicyModel relayModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.RELAY);
+            TaskDPolicyModel receiverModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.DECIDER);
+            String experimentId = TaskDConfig.experimentId;
+            producer.assign(experimentId, trialId, producer.getBlockPos());
+            relay.assign(experimentId, trialId, relay.getBlockPos());
+            receiver.assign(experimentId, trialId, receiver.getBlockPos());
+            relay.setModelIdentity(relayModel.policyId());
+            receiver.setModelIdentity(receiverModel.policyId());
+            TaskDConfig.setPolicySeed(seed);
+            TaskDConfig.setRelayPlacement("D_RELAY_WRONG".equals(condition)
+                ? TaskDConfig.PLACEMENT_WRONG : TaskDConfig.PLACEMENT_CORRECT);
+            auditOperator(source, "assign", "trial=" + trialId + " condition=" + condition + " seed=" + seed);
+            source.sendFeedback(() -> Text.literal("[utdtaskd] assigned exactly one producer, relay, and receiver; "
+                + "condition=" + condition + " seed=" + seed), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] assignment refused: " + error.getMessage()));
+            return 0;
+        }
+    }
+
+    private static int start(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        String trialId = StringArgumentType.getString(context, "trialId");
+        String condition = TaskDConfig.PLACEMENT_WRONG.equals(TaskDConfig.relayPlacement)
+            ? "D_RELAY_WRONG" : "B_SHARED";
+        try {
+            TaskDServerCoordinator.start(source.getWorld(), trialId, condition, TaskDConfig.policySeed);
+            auditOperator(source, "start", "trial=" + trialId + " condition=" + condition);
+            source.sendFeedback(() -> Text.literal("[utdtaskd] started trial=" + trialId + " condition=" + condition), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] start refused: " + error.getMessage()));
+            return 0;
+        }
+    }
+
+    private static int stop(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        TaskDServerCoordinator.stop(source.getWorld(), "operator_stop");
+        auditOperator(source, "stop", "world=" + source.getWorld().getRegistryKey().getValue());
+        source.sendFeedback(() -> Text.literal("[utdtaskd] stop requested"), false);
+        return 1;
+    }
+
+    private static int export(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        try {
+            TaskDTelemetry.getInstance().flush();
+            auditOperator(source, "export", "path=" + TaskDTelemetry.getInstance().telemetryPath().toAbsolutePath());
+            source.sendFeedback(() -> Text.literal("[utdtaskd] telemetry flushed to "
+                + TaskDTelemetry.getInstance().telemetryPath().toAbsolutePath()), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] export failed: " + error.getMessage()));
+            return 0;
+        }
+    }
+
+    private static <T extends TaskDAgentEntity> T unassigned(ServerWorld world, Class<T> type) {
+        List<T> found = world.getEntitiesByClass(type, allWorld(world),
+            entity -> entity.isAlive() && entity.trialId().isBlank());
+        if (found.size() != 1) {
+            throw new IllegalStateException("exactly one unassigned " + type.getSimpleName()
+                + " is required; found " + found.size());
+        }
+        return found.get(0);
+    }
+
+    private static void requireCandidateChunksLoaded(ServerWorld world) {
+        for (ChunkPos chunk : com.utdmod.marl.taskd.TaskDContract.CANDIDATE_CHUNKS) {
+            if (!world.isChunkLoaded(chunk.x, chunk.z)) {
+                throw new IllegalStateException("required chunk not loaded: " + chunk.x + "," + chunk.z
+                    + "; load all Task D geometry before spawn/assign");
+            }
+        }
+    }
+
+    private static Box allWorld(ServerWorld world) {
+        return new Box(-30_000_000, world.getBottomY(), -30_000_000,
+            30_000_000, world.getTopY(), 30_000_000);
+    }
+
+    private static BlockPos surface(ServerWorld world, int x, int z, int fallbackY) {
+        int top = world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
+        int y = Math.max(world.getBottomY() + 1, Math.min(world.getTopY() - 2,
+            top > world.getBottomY() ? top : fallbackY));
+        return new BlockPos(x, y, z);
+    }
+
+    private static void place(TaskDAgentEntity entity, BlockPos pos) {
+        entity.refreshPositionAndAngles(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0f, 0.0f);
+    }
+
+    private static void auditOperator(ServerCommandSource source, String action, String details) {
+        TaskDTelemetry.getInstance().recordEvent("operator_action", Map.of(
+            "action", action, "operator", source.getName(), "details", details,
+            "server_tick", source.getWorld().getTime()));
+    }
+}

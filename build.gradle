@@ -120,6 +120,9 @@ def generateBuildProvenance = tasks.register('generateBuildProvenance') {
     description = 'Generates the UTD build provenance manifest embedded in the jar.'
     def outDir = provenanceDir
     outputs.dir(outDir)
+    // Git branch and dirty state are inputs too, but Gradle cannot infer them from output
+    // timestamps. Regenerate every build so an old manifest can never identify another branch.
+    outputs.upToDateWhen { false }
     doLast {
         def runGit = { List<String> args ->
             try {

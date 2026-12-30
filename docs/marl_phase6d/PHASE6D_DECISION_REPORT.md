@@ -1,0 +1,5 @@
+# Phase 6D decision report
+
+**Final status: PARTIAL.** The correct checkout/branch and frozen model provenance are preserved. The live Task D source path now exists through actual entity classes, authoritative Java substrate contributions/publication, independent A1/A2 frozen-policy inference, an A2 Minecraft block action, actual world-state measurement, and durable telemetry. The pinned Gradle 8.6 build and 1,779-test suite pass, and a JAR was built and inspected with branch/source provenance.
+
+The acceptance gate remains unmet because no real Fabric server integration or causal campaign ran, scheduler restart recovery is incomplete, and only the primary condition pair is live-wired. This is source/build/unit verification, not live Minecraft validation. The gameplay protocol was inspected; Minecraft was not launched, and the JAR was not installed. A later separately authorized campaign must use a fresh identified world and verify the complete A0 → substrate → A1 → substrate → A2 → objective pathway in the actual server.

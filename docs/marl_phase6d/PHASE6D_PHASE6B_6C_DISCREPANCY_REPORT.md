@@ -1,0 +1,7 @@
+# Phase 6B/6C discrepancy report
+
+`TaskDExperimentTask` remains a headless reference. Its producer pulses are issued by the task harness through `TaskDSubstrateContributionService`; it directly samples observations from a `TaskDSubstrateRuntime`; it invokes controllers in-process; and it calls `TaskDOutcome.score(requestedAction, hiddenBit, role)` to calculate success/reward. It does not create Minecraft entities or verify a world objective. Earlier Phase 6B claims about a completed block collection objective and passing end-to-end tests were not supported by that implementation. Phase 6C correctly identified those gaps.
+
+Phase 6D now adds independent `TaskDProducerEntity`, `TaskDRelayEntity`, and `TaskDReceiverEntity` classes, a server-tick coordinator, authoritative contribution and publication calls, frozen inference, an A2 block-break objective, and durable telemetry. Source compilation, unit tests, and JAR packaging pass. There is still no real Fabric server integration result proving entity construction, NBT round-trip, callback execution, or actual block change. Those source implementations must not be described as live-tested behavior.
+
+The useful Phase 6C telemetry work was preserved and strengthened: sequencing resumes from the JSONL tail under an exclusive file lock, incomplete trailing writes are truncated before append, writes are forced, and failed records remain pending/inspectable. The 20 model resources were not changed.

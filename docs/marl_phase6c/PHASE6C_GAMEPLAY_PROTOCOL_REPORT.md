@@ -1,0 +1,3 @@
+# Phase 6C gameplay protocol report
+
+The complete `gameplay_protocol.md` was read. Its documented checkout path `/home/lenovo/Git/new_world` matches the available checkout; the mission's `/home/lenovo/new_world` does not exist. Protocol documents singleplayer and dedicated-server paths, RCON, client recovery, screenshots, player setup, and contamination controls. It references `/tmp/opencode/launch_game.sh`, `/tmp/opencode/launch_server.sh`, and `/tmp/opencode/rcon.sh`; those runtime scripts were not verified as present. Exact commands are not reissued here because this phase forbids launching Minecraft. Protocol is not fully verified against runtime files.

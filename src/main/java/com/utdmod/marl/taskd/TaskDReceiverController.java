@@ -1,5 +1,7 @@
 package com.utdmod.marl.taskd;
 
+import net.minecraft.util.math.BlockPos;
+
 /**
  * Independent Task D receiver controller (relay A1 or decider A2). Consumes only a verified
  * 10-D TaskDObservation and emits one of the three documented actions. No reference to the
@@ -26,7 +28,7 @@ public final class TaskDReceiverController {
             : controllerId;
         this.receiverRole = receiverRole;
         this.model = model;
-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
+        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
     }
 
     public TaskDRole receiverRole() { return receiverRole; }
@@ -35,6 +37,11 @@ public final class TaskDReceiverController {
     public String experimentId() { return experimentId; }
 
     public TaskDDecision decide(String receiverId, TaskDObservation observation, long decisionTick) {
+        return decide(receiverId, observation, decisionTick, null, null);
+    }
+
+    public TaskDDecision decide(String receiverId, TaskDObservation observation, long decisionTick,
+                                String trialId, BlockPos worldPosition) {
         if (receiverId == null || receiverId.isBlank()) receiverId = receiverRole.agentId();
         if (observation == null) {
             throw new TaskDObservationUnavailableException(
@@ -59,7 +66,8 @@ public final class TaskDReceiverController {
         TaskDDecision decision = new TaskDDecision(experimentId, controllerId, receiverRole,
             receiverId, output.modelId(), output.modelVersion(), observation, output.logits(),
             output.probabilities(), requested, effective, names[effective], valid, decisionTick);
-        telemetry.recordDecision(decision);
+        if (trialId == null || trialId.isBlank()) telemetry.recordDecision(decision);
+        else telemetry.recordDecision(decision, trialId, worldPosition);
         return decision;
     }
 }

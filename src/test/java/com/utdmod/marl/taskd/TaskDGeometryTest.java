@@ -2,6 +2,8 @@ package com.utdmod.marl.taskd;
 
 import java.util.List;
 
+import net.minecraft.util.math.ChunkPos;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

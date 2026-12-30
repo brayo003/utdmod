@@ -59,7 +59,7 @@ public final class TaskDExperimentTask {
         this.runtime = runtime;
         this.relayController = relayController;
         this.deciderController = deciderController;
-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
+        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
         Random rng = new Random(seed * 6364136223846793005L + 1442695040888963407L);
         this.hiddenBit = rng.nextInt(2);
         this.receiverSite = rng.nextInt(2);

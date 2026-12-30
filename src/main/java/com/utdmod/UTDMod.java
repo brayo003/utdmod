@@ -16,6 +16,8 @@ import com.utdmod.mob.MobConditioningConfig;
 import com.utdmod.mob.MobConditioningService;
 import com.utdmod.mob.ZombieSubstrateContributionConfig;
 import com.utdmod.mob.ZombieSubstrateContributionService;
+import com.utdmod.marl.taskd.TaskDConfig;
+import com.utdmod.marl.taskd.TaskDLiveRuntime;
 import com.utdmod.marl.MarlSkeletonConfig;
 import com.utdmod.marl.MarlSkeletonService;
 import com.utdmod.network.DebugSpikeTensionPacket;
@@ -26,6 +28,7 @@ import com.utdmod.research.agent.ResearchClientAgentManager;
 import com.utdmod.network.UseCrystalPacket;
 import com.utdmod.registry.ModBlockEntities;
 import com.utdmod.registry.ModBlocks;
+import com.utdmod.registry.ModEntities;
 import com.utdmod.registry.ModEntityAttributes;
 import com.utdmod.registry.ModItemGroups;
 import com.utdmod.registry.ModItems;
@@ -60,6 +63,7 @@ public class UTDMod implements ModInitializer {
         ModItemGroups.registerItemGroups();
 
         ModEntityAttributes.registerAllAttributes();
+        ModEntities.registerModEntities();
 
         System.out.println("[UTDMOD_DIAG] terminal: [GLOBAL_FLOW]/20t [REGION]/200t [TENSION_STATE] [EVENT_EFFECT] transitions [STORM] on trigger/end");
 
@@ -73,6 +77,7 @@ public class UTDMod implements ModInitializer {
         com.utdmod.command.HarnessCommands.register();
         com.utdmod.command.HeadlessTestCommands.register();
         com.utdmod.command.ServerConsoleTestCommands.register();
+        com.utdmod.command.TaskDCommands.register();
         // Optional companion integrations (JustQuests, Scriptor, Jade). Companion-free entry point:
         // it loads each isolated integration class reflectively only when the mod is present, so
         // this entrypoint never statically references an optional dependency.
@@ -171,6 +176,8 @@ public class UTDMod implements ModInitializer {
         });
 
         System.out.println("[UTDMod] Mod initialized!");
+        System.out.println("[UTD] marl_taskd_enabled=" + TaskDConfig.enabled);
+        TaskDLiveRuntime.registerLifecycle();
     }
 
     private static void loadConfig() {
@@ -191,6 +198,7 @@ public class UTDMod implements ModInitializer {
                 MobConditioningConfig.load(props);
                 MarlSkeletonConfig.load(props);
                 ZombieSubstrateContributionConfig.load(props);
+                TaskDConfig.load(props);
                 com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             }
         } catch (IOException e) {

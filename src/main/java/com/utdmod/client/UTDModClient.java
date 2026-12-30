@@ -14,6 +14,7 @@ import com.utdmod.network.ResearchSyncPacket;
 import com.utdmod.network.SubstrateOverlayPacket;
 import com.utdmod.network.TensionSyncPacket;
 import com.utdmod.registry.ModEntities;
+import com.utdmod.renderer.TaskDAgentRenderer;
 import com.utdmod.renderer.TensionWraithRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -33,7 +34,11 @@ public class UTDModClient implements ClientModInitializer {
                 TensionWraithModel.LAYER_LOCATION, TensionWraithModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.TENSION_WRAITH, TensionWraithRenderer::new);
         EntityRendererRegistry.register(ModEntities.TENSION_SERPENT, TensionSerpentRenderer::new);
-        UTDMod.LOGGER.info("[UTDMod] Registered entity renderers: tension_wraith, tension_serpent (with wraith model layer)");
+        EntityRendererRegistry.register(ModEntities.TASKD_PRODUCER, TaskDAgentRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TASKD_RELAY, TaskDAgentRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TASKD_RECEIVER, TaskDAgentRenderer::new);
+        UTDMod.LOGGER.info("[UTDMod] Registered entity renderers: tension_wraith, tension_serpent, " +
+            "taskd_producer, taskd_relay, taskd_receiver (Task D agents render their role name only)");
 
         TensionSyncPacket.registerReceiver();
         ResearchSyncPacket.registerReceiver();

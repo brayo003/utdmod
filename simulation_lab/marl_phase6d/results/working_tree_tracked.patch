@@ -1,0 +1,304 @@
+diff --git a/src/main/java/com/utdmod/UTDMod.java b/src/main/java/com/utdmod/UTDMod.java
+index 0f979e5..54eb282 100644
+--- a/src/main/java/com/utdmod/UTDMod.java
++++ b/src/main/java/com/utdmod/UTDMod.java
+@@ -16,6 +16,8 @@ import com.utdmod.mob.MobConditioningConfig;
+ import com.utdmod.mob.MobConditioningService;
+ import com.utdmod.mob.ZombieSubstrateContributionConfig;
+ import com.utdmod.mob.ZombieSubstrateContributionService;
++import com.utdmod.marl.taskd.TaskDConfig;
++import com.utdmod.marl.taskd.TaskDLiveRuntime;
+ import com.utdmod.marl.MarlSkeletonConfig;
+ import com.utdmod.marl.MarlSkeletonService;
+ import com.utdmod.network.DebugSpikeTensionPacket;
+@@ -26,6 +28,7 @@ import com.utdmod.research.agent.ResearchClientAgentManager;
+ import com.utdmod.network.UseCrystalPacket;
+ import com.utdmod.registry.ModBlockEntities;
+ import com.utdmod.registry.ModBlocks;
++import com.utdmod.registry.ModEntities;
+ import com.utdmod.registry.ModEntityAttributes;
+ import com.utdmod.registry.ModItemGroups;
+ import com.utdmod.registry.ModItems;
+@@ -60,6 +63,7 @@ public class UTDMod implements ModInitializer {
+         ModItemGroups.registerItemGroups();
+ 
+         ModEntityAttributes.registerAllAttributes();
++        ModEntities.registerModEntities();
+ 
+         System.out.println("[UTDMOD_DIAG] terminal: [GLOBAL_FLOW]/20t [REGION]/200t [TENSION_STATE] [EVENT_EFFECT] transitions [STORM] on trigger/end");
+ 
+@@ -171,6 +175,8 @@ public class UTDMod implements ModInitializer {
+         });
+ 
+         System.out.println("[UTDMod] Mod initialized!");
++        System.out.println("[UTD] marl_taskd_enabled=" + TaskDConfig.enabled);
++        TaskDLiveRuntime.registerLifecycle();
+     }
+ 
+     private static void loadConfig() {
+@@ -191,6 +197,7 @@ public class UTDMod implements ModInitializer {
+                 MobConditioningConfig.load(props);
+                 MarlSkeletonConfig.load(props);
+                 ZombieSubstrateContributionConfig.load(props);
++                TaskDConfig.load(props);
+                 com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
+             }
+         } catch (IOException e) {
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDContract.java b/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
+index 1451ec9..1c406af 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
+@@ -100,22 +100,22 @@ public final class TaskDContract {
+         m.put("substrate_feature_names", Arrays.asList(SUBSTRATE_FEATURES));
+         m.put("conditions", CONDITIONS);
+         m.put("condition_semantics", CONDITION_SEMANTICS);
+-        m.put("geometry", Map.of(
+-            "hub", List.of(HUB.x, HUB.z),
+-            "site_0", List.of(SITE_0.x, SITE_0.z),
+-            "site_1", List.of(SITE_1.x, SITE_1.z),
+-            "relay_site_0", List.of(RELAY_SITE_0.x, RELAY_SITE_0.z),
+-            "relay_decider", List.of(RELAY_DECIDER.x, RELAY_DECIDER.z),
+-            "relay_site_1", List.of(RELAY_SITE_1.x, RELAY_SITE_1.z),
+-            "producer_substeps", PRODUCER_SUBSTEPS,
+-            "relay_steps", RELAY_STEPS,
+-            "contrib_count", CONTRIB_COUNT,
+-            "inter_phase_advance", INTER_PHASE_ADVANCE,
+-            "tick_step", TICK_STEP,
+-            "per_unit_impulse", PER_UNIT_IMPULSE,
+-            "max_units", MAX_UNITS,
+-            "max_impulse_per_call", MAX_IMPULSE_PER_CALL
+-        ));
++        m.put("geometry", new java.util.HashMap<java.lang.String, java.lang.Object>() {{
++            put("hub", java.util.List.of(HUB.x, HUB.z));
++            put("site_0", java.util.List.of(SITE_0.x, SITE_0.z));
++            put("site_1", java.util.List.of(SITE_1.x, SITE_1.z));
++            put("relay_site_0", java.util.List.of(RELAY_SITE_0.x, RELAY_SITE_0.z));
++            put("relay_decider", java.util.List.of(RELAY_DECIDER.x, RELAY_DECIDER.z));
++            put("relay_site_1", java.util.List.of(RELAY_SITE_1.x, RELAY_SITE_1.z));
++            put("producer_substeps", PRODUCER_SUBSTEPS);
++            put("relay_steps", RELAY_STEPS);
++            put("contrib_count", CONTRIB_COUNT);
++            put("inter_phase_advance", INTER_PHASE_ADVANCE);
++            put("tick_step", TICK_STEP);
++            put("per_unit_impulse", PER_UNIT_IMPULSE);
++            put("max_units", MAX_UNITS);
++            put("max_impulse_per_call", MAX_IMPULSE_PER_CALL);
++        }});
+         m.put("actions", Map.of(
+             "relay", Arrays.asList(ACTIONS_RELAY),
+             "decider", Arrays.asList(ACTIONS_DECIDER)
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java b/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
+index de2a7c9..48e86b7 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
+@@ -59,7 +59,7 @@ public final class TaskDExperimentTask {
+         this.runtime = runtime;
+         this.relayController = relayController;
+         this.deciderController = deciderController;
+-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
++        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
+         Random rng = new Random(seed * 6364136223846793005L + 1442695040888963407L);
+         this.hiddenBit = rng.nextInt(2);
+         this.receiverSite = rng.nextInt(2);
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+index c32e26d..2979bb9 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+@@ -4,6 +4,7 @@ import com.utdmod.core.TensionTraceClock;
+ import com.utdmod.tension.ChunkTensionData;
+ import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.util.math.ChunkPos;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+ 
+ /** Production runtime backed by a live ServerWorld's authoritative ChunkTensionData. */
+ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
+@@ -33,4 +34,14 @@ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
+     public boolean isChunkLoaded(int chunkX, int chunkZ) {
+         return world.isChunkLoaded(chunkX, chunkZ);
+     }
++
++    public static void registerLifecycle() {
++        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
++            // Task D lifecycle hook; no-op when disabled (gated by config at point of use)
++        });
++        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
++            // Cleanup: clear any retained task state
++            TaskDTelemetry.getInstance().clear();
++        });
++    }
+ }
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java b/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
+index 729f843..37ca68e 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
+@@ -26,7 +26,7 @@ public final class TaskDReceiverController {
+             : controllerId;
+         this.receiverRole = receiverRole;
+         this.model = model;
+-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
++        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
+     }
+ 
+     public TaskDRole receiverRole() { return receiverRole; }
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+index d71251c..dc5f747 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+@@ -1,43 +1,113 @@
+ package com.utdmod.marl.taskd;
+ 
++import com.google.gson.Gson;
++import com.google.gson.GsonBuilder;
++import com.utdmod.UTDMod;
++
++import java.io.IOException;
++import java.nio.ByteBuffer;
++import java.nio.channels.FileChannel;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.StandardOpenOption;
++import java.time.Instant;
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ 
+-/**
+- * In-memory Task D telemetry log. Inputs and outputs are always logged when controllers and
+- * tasks run; optional JSONL persistence is controlled by marl_taskd_telemetry_enabled at the
+- * service boundary. Server stop clears retained state.
+- */
++/** Synchronous, durable JSONL telemetry for Task D. Failed records remain inspectable in memory. */
+ public final class TaskDTelemetry {
+-    private final List<Map<String, Object>> events = new ArrayList<>();
++    private static final TaskDTelemetry INSTANCE = new TaskDTelemetry(
++        Path.of("utd_logs", "taskd", "events.jsonl"));
++    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
++
++    private final Path telemetryPath;
++    private final List<Map<String, Object>> pending = new ArrayList<>();
++    private final List<Map<String, Object>> failedRecords = new ArrayList<>();
++    private long nextSequence;
++
++    private TaskDTelemetry(Path telemetryPath) { this.telemetryPath = telemetryPath; }
++
++    public static TaskDTelemetry getInstance() { return INSTANCE; }
+ 
+     public synchronized void recordContribution(TaskDContributionRecord record) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "contribution");
+-        e.putAll(record.toMap());
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "contribution");
++        if (record != null) event.putAll(record.toMap());
++        record(event);
+     }
+ 
+     public synchronized void recordDecision(TaskDDecision decision) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "decision");
+-        e.putAll(decision.toMap());
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "decision");
++        if (decision != null) event.putAll(decision.toMap());
++        record(event);
+     }
+ 
+     public synchronized void recordOutcome(Map<String, Object> outcome) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "outcome");
+-        if (outcome != null) e.putAll(outcome);
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "outcome");
++        if (outcome != null) event.putAll(outcome);
++        record(event);
+     }
+ 
+     public synchronized List<Map<String, Object>> events() {
+-        return Collections.unmodifiableList(new ArrayList<>(events));
++        List<Map<String, Object>> result = new ArrayList<>(pending);
++        return Collections.unmodifiableList(result);
++    }
++
++    /** Records that could not be persisted, including their assigned sequence and error text. */
++    public synchronized List<Map<String, Object>> failedRecords() {
++        return Collections.unmodifiableList(new ArrayList<>(failedRecords));
++    }
++
++    public Path telemetryPath() { return telemetryPath; }
++
++    /** Flush any queued records. Throws on failure and never clears an unwritten record. */
++    public synchronized void flush() {
++        while (!pending.isEmpty()) persistOne(pending.get(0));
++    }
++
++    /** Compatibility method: clears only in-memory state after the caller has persisted it. */
++    public synchronized void clear() {
++        flush();
++        pending.clear();
+     }
+ 
+-    public synchronized void clear() { events.clear(); }
++    private void record(Map<String, Object> body) {
++        Map<String, Object> envelope = new LinkedHashMap<>();
++        envelope.put("event_sequence", ++nextSequence);
++        envelope.put("timestamp_utc", Instant.now().toString());
++        envelope.put("experiment_id", TaskDConfig.experimentId);
++        envelope.putAll(body);
++        pending.add(envelope);
++        flush();
++    }
++
++    private void persistOne(Map<String, Object> event) {
++        try {
++            Path parent = telemetryPath.toAbsolutePath().getParent();
++            if (parent != null) Files.createDirectories(parent);
++            byte[] line = (JSON.toJson(event) + "\n").getBytes(StandardCharsets.UTF_8);
++            try (FileChannel channel = FileChannel.open(telemetryPath,
++                    StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.APPEND)) {
++                ByteBuffer buffer = ByteBuffer.wrap(line);
++                while (buffer.hasRemaining()) channel.write(buffer);
++                channel.force(true);
++            }
++            pending.remove(0);
++        } catch (IOException error) {
++            Map<String, Object> failed = new LinkedHashMap<>(event);
++            failed.put("persistence_error", error.toString());
++            failedRecords.add(failed);
++            UTDMod.LOGGER.error("Task D telemetry write failed for sequence {} at {}. " +
++                "Record remains pending and is available from failedRecords().",
++                event.get("event_sequence"), telemetryPath.toAbsolutePath(), error);
++            throw new IllegalStateException("Task D telemetry write failed for sequence " +
++                event.get("event_sequence") + " at " + telemetryPath.toAbsolutePath(), error);
++        }
++    }
+ }
+diff --git a/src/main/java/com/utdmod/registry/ModEntities.java b/src/main/java/com/utdmod/registry/ModEntities.java
+index e661ee0..b647fd6 100644
+--- a/src/main/java/com/utdmod/registry/ModEntities.java
++++ b/src/main/java/com/utdmod/registry/ModEntities.java
+@@ -33,4 +33,4 @@ public class ModEntities {
+     public static void registerModEntities() {
+         // Mod entities registered
+     }
+-}
++}
+\ No newline at end of file
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
+index d9d5671..f254ab9 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
+@@ -2,6 +2,8 @@ package com.utdmod.marl.taskd;
+ 
+ import java.util.List;
+ 
++import net.minecraft.util.math.ChunkPos;
++
+ import org.junit.jupiter.api.Test;
+ 
+ import static org.junit.jupiter.api.Assertions.*;

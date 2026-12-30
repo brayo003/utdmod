@@ -1,0 +1,5 @@
+# Phase 6D Minecraft objective report
+
+`TaskDMinecraftObjective` provides the live action mapping: action 1 breaks target 0, action 2 breaks target 1, and action 0 is a no-op. Before a trial the coordinator verifies two loaded air positions adjacent to A2, arms both as stone, and logs baseline/armed identities and positions. A2 receives only target positions and the policy decision; no hidden bit is passed to it. The objective checks loaded state and range, invokes the real `ServerWorld.breakBlock` call, and independently records before/after block IDs and whether the world changed. The coordinator records collective success only after the measured objective result.
+
+After recording outcome, Task D removes only its own remaining stone marker blocks to restore the verified air baseline for later matched trials. The trial seed determines the hidden bit independently of condition, so paired conditions with the same seed remain matched. This objective has source-level and action-mapping unit coverage only. It has not been executed in a real Minecraft world; no actual block change is claimed as observed evidence.

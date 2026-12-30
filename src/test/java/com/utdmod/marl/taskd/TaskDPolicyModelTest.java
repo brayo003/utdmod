@@ -14,18 +14,32 @@ import static org.junit.jupiter.api.Assertions.*;
 class TaskDPolicyModelTest {
 
     @Test
+    void testAllTwentyFrozenModelsLoadAndInfer() {
+        for (int seed = 4101; seed <= 4110; seed++) {
+            for (TaskDRole role : new TaskDRole[]{TaskDRole.RELAY, TaskDRole.DECIDER}) {
+                TaskDPolicyModel model = TaskDPolicyModel.loadBundled(seed, role);
+                assertEquals(seed, model.trainingSeed());
+                assertEquals(role.modelRoleSuffix(), model.role());
+                TaskDPolicyOutput output = model.infer(new double[TaskDContract.FULL_DIM]);
+                assertTrue(output.greedyAction() >= 0 && output.greedyAction() < TaskDContract.ACTION_DIM);
+                assertEquals(1.0, java.util.Arrays.stream(output.probabilities()).sum(), 1e-12);
+            }
+        }
+    }
+
+    @Test
     void testLoadSeed4101A1() throws Exception {
         InputStream in = TaskDPolicyModel.class
             .getResourceAsStream("/com/utdmod/marl/taskd/models/D_B_SHARED_seed4101_A1.model.json");
         assertNotNull(in, "model resource not found on classpath: /com/utdmod/marl/taskd/models/D_B_SHARED_seed4101_A1.model.json");
         TaskDPolicyModel model = TaskDPolicyModel.load(new InputStreamReader(in, StandardCharsets.UTF_8), "load-seed4101-A1");
         assertNotNull(model);
-        assertEquals(4105, model.trainingSeed());
+        assertEquals(4101, model.trainingSeed());
         assertEquals("A1", model.role());
         assertEquals("B_SHARED", model.condition());
         assertEquals(32, model.hiddenSize());
-        assertEquals(10, model.inputOffset().length);
-        assertEquals(10, model.inputScale().length);
+        assertEquals(10, model.copyInputOffset().length);
+        assertEquals(10, model.copyInputScale().length);
     }
 
     @Test
@@ -35,12 +49,12 @@ class TaskDPolicyModelTest {
         assertNotNull(in);
         TaskDPolicyModel model = TaskDPolicyModel.load(new InputStreamReader(in, StandardCharsets.UTF_8), "load-seed4101-A2");
         assertNotNull(model);
-        assertEquals(4105, model.trainingSeed());
+        assertEquals(4101, model.trainingSeed());
         assertEquals("A2", model.role());
         assertEquals("B_SHARED", model.condition());
         assertEquals(32, model.hiddenSize());
-        assertEquals(10, model.inputOffset().length);
-        assertEquals(10, model.inputScale().length);
+        assertEquals(10, model.copyInputOffset().length);
+        assertEquals(10, model.copyInputScale().length);
     }
 
     @Test
@@ -48,12 +62,7 @@ class TaskDPolicyModelTest {
         InputStream in = TaskDPolicyModel.class
             .getResourceAsStream("/com/utdmod/marl/taskd/models/NOTFOUND.model.json");
         assertNull(in);
-        try {
-            TaskDPolicyModel.load(in, "test");
-            fail("should have thrown exception for missing model");
-        } catch (TaskDPolicyException e) {
-            // expected
-        }
+        assertThrows(TaskDPolicyException.class, () -> TaskDPolicyModel.load(null, "test"));
     }
 
     @Test
@@ -62,7 +71,7 @@ class TaskDPolicyModelTest {
             new java.io.InputStreamReader(
                 TaskDPolicyModel.class.getResourceAsStream(
                     "/com/utdmod/marl/taskd/models/D_B_SHARED_seed4101_A1.model.json"),
-                java.nio.charset.StandardCharsets.UTF_8))).readLine();
+                java.nio.charset.StandardCharsets.UTF_8))).getAsJsonObject();
 
         assertTrue(root.has("schema"));
         assertTrue(root.has("model_type"));

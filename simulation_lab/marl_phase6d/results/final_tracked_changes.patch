@@ -1,0 +1,667 @@
+diff --git a/build.gradle b/build.gradle
+index b4ffcb8..96d0053 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -120,6 +120,9 @@ def generateBuildProvenance = tasks.register('generateBuildProvenance') {
+     description = 'Generates the UTD build provenance manifest embedded in the jar.'
+     def outDir = provenanceDir
+     outputs.dir(outDir)
++    // Git branch and dirty state are inputs too, but Gradle cannot infer them from output
++    // timestamps. Regenerate every build so an old manifest can never identify another branch.
++    outputs.upToDateWhen { false }
+     doLast {
+         def runGit = { List<String> args ->
+             try {
+diff --git a/src/main/java/com/utdmod/UTDMod.java b/src/main/java/com/utdmod/UTDMod.java
+index 0f979e5..c4ec425 100644
+--- a/src/main/java/com/utdmod/UTDMod.java
++++ b/src/main/java/com/utdmod/UTDMod.java
+@@ -16,6 +16,8 @@ import com.utdmod.mob.MobConditioningConfig;
+ import com.utdmod.mob.MobConditioningService;
+ import com.utdmod.mob.ZombieSubstrateContributionConfig;
+ import com.utdmod.mob.ZombieSubstrateContributionService;
++import com.utdmod.marl.taskd.TaskDConfig;
++import com.utdmod.marl.taskd.TaskDLiveRuntime;
+ import com.utdmod.marl.MarlSkeletonConfig;
+ import com.utdmod.marl.MarlSkeletonService;
+ import com.utdmod.network.DebugSpikeTensionPacket;
+@@ -26,6 +28,7 @@ import com.utdmod.research.agent.ResearchClientAgentManager;
+ import com.utdmod.network.UseCrystalPacket;
+ import com.utdmod.registry.ModBlockEntities;
+ import com.utdmod.registry.ModBlocks;
++import com.utdmod.registry.ModEntities;
+ import com.utdmod.registry.ModEntityAttributes;
+ import com.utdmod.registry.ModItemGroups;
+ import com.utdmod.registry.ModItems;
+@@ -60,6 +63,7 @@ public class UTDMod implements ModInitializer {
+         ModItemGroups.registerItemGroups();
+ 
+         ModEntityAttributes.registerAllAttributes();
++        ModEntities.registerModEntities();
+ 
+         System.out.println("[UTDMOD_DIAG] terminal: [GLOBAL_FLOW]/20t [REGION]/200t [TENSION_STATE] [EVENT_EFFECT] transitions [STORM] on trigger/end");
+ 
+@@ -73,6 +77,7 @@ public class UTDMod implements ModInitializer {
+         com.utdmod.command.HarnessCommands.register();
+         com.utdmod.command.HeadlessTestCommands.register();
+         com.utdmod.command.ServerConsoleTestCommands.register();
++        com.utdmod.command.TaskDCommands.register();
+         // Optional companion integrations (JustQuests, Scriptor, Jade). Companion-free entry point:
+         // it loads each isolated integration class reflectively only when the mod is present, so
+         // this entrypoint never statically references an optional dependency.
+@@ -171,6 +176,8 @@ public class UTDMod implements ModInitializer {
+         });
+ 
+         System.out.println("[UTDMod] Mod initialized!");
++        System.out.println("[UTD] marl_taskd_enabled=" + TaskDConfig.enabled);
++        TaskDLiveRuntime.registerLifecycle();
+     }
+ 
+     private static void loadConfig() {
+@@ -191,6 +198,7 @@ public class UTDMod implements ModInitializer {
+                 MobConditioningConfig.load(props);
+                 MarlSkeletonConfig.load(props);
+                 ZombieSubstrateContributionConfig.load(props);
++                TaskDConfig.load(props);
+                 com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
+             }
+         } catch (IOException e) {
+diff --git a/src/main/java/com/utdmod/client/UTDModClient.java b/src/main/java/com/utdmod/client/UTDModClient.java
+index ab86a55..1eb6273 100644
+--- a/src/main/java/com/utdmod/client/UTDModClient.java
++++ b/src/main/java/com/utdmod/client/UTDModClient.java
+@@ -14,6 +14,7 @@ import com.utdmod.network.ResearchSyncPacket;
+ import com.utdmod.network.SubstrateOverlayPacket;
+ import com.utdmod.network.TensionSyncPacket;
+ import com.utdmod.registry.ModEntities;
++import com.utdmod.renderer.TaskDAgentRenderer;
+ import com.utdmod.renderer.TensionWraithRenderer;
+ import net.fabricmc.api.ClientModInitializer;
+ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+@@ -33,7 +34,11 @@ public class UTDModClient implements ClientModInitializer {
+                 TensionWraithModel.LAYER_LOCATION, TensionWraithModel::getTexturedModelData);
+         EntityRendererRegistry.register(ModEntities.TENSION_WRAITH, TensionWraithRenderer::new);
+         EntityRendererRegistry.register(ModEntities.TENSION_SERPENT, TensionSerpentRenderer::new);
+-        UTDMod.LOGGER.info("[UTDMod] Registered entity renderers: tension_wraith, tension_serpent (with wraith model layer)");
++        EntityRendererRegistry.register(ModEntities.TASKD_PRODUCER, TaskDAgentRenderer::new);
++        EntityRendererRegistry.register(ModEntities.TASKD_RELAY, TaskDAgentRenderer::new);
++        EntityRendererRegistry.register(ModEntities.TASKD_RECEIVER, TaskDAgentRenderer::new);
++        UTDMod.LOGGER.info("[UTDMod] Registered entity renderers: tension_wraith, tension_serpent, " +
++            "taskd_producer, taskd_relay, taskd_receiver (Task D agents render their role name only)");
+ 
+         TensionSyncPacket.registerReceiver();
+         ResearchSyncPacket.registerReceiver();
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDContract.java b/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
+index 1451ec9..700b251 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDContract.java
+@@ -100,22 +100,22 @@ public final class TaskDContract {
+         m.put("substrate_feature_names", Arrays.asList(SUBSTRATE_FEATURES));
+         m.put("conditions", CONDITIONS);
+         m.put("condition_semantics", CONDITION_SEMANTICS);
+-        m.put("geometry", Map.of(
+-            "hub", List.of(HUB.x, HUB.z),
+-            "site_0", List.of(SITE_0.x, SITE_0.z),
+-            "site_1", List.of(SITE_1.x, SITE_1.z),
+-            "relay_site_0", List.of(RELAY_SITE_0.x, RELAY_SITE_0.z),
+-            "relay_decider", List.of(RELAY_DECIDER.x, RELAY_DECIDER.z),
+-            "relay_site_1", List.of(RELAY_SITE_1.x, RELAY_SITE_1.z),
+-            "producer_substeps", PRODUCER_SUBSTEPS,
+-            "relay_steps", RELAY_STEPS,
+-            "contrib_count", CONTRIB_COUNT,
+-            "inter_phase_advance", INTER_PHASE_ADVANCE,
+-            "tick_step", TICK_STEP,
+-            "per_unit_impulse", PER_UNIT_IMPULSE,
+-            "max_units", MAX_UNITS,
+-            "max_impulse_per_call", MAX_IMPULSE_PER_CALL
+-        ));
++        Map<String, Object> geometry = new LinkedHashMap<>();
++        geometry.put("hub", List.of(HUB.x, HUB.z));
++        geometry.put("site_0", List.of(SITE_0.x, SITE_0.z));
++        geometry.put("site_1", List.of(SITE_1.x, SITE_1.z));
++        geometry.put("relay_site_0", List.of(RELAY_SITE_0.x, RELAY_SITE_0.z));
++        geometry.put("relay_decider", List.of(RELAY_DECIDER.x, RELAY_DECIDER.z));
++        geometry.put("relay_site_1", List.of(RELAY_SITE_1.x, RELAY_SITE_1.z));
++        geometry.put("producer_substeps", PRODUCER_SUBSTEPS);
++        geometry.put("relay_steps", RELAY_STEPS);
++        geometry.put("contrib_count", CONTRIB_COUNT);
++        geometry.put("inter_phase_advance", INTER_PHASE_ADVANCE);
++        geometry.put("tick_step", TICK_STEP);
++        geometry.put("per_unit_impulse", PER_UNIT_IMPULSE);
++        geometry.put("max_units", MAX_UNITS);
++        geometry.put("max_impulse_per_call", MAX_IMPULSE_PER_CALL);
++        m.put("geometry", geometry);
+         m.put("actions", Map.of(
+             "relay", Arrays.asList(ACTIONS_RELAY),
+             "decider", Arrays.asList(ACTIONS_DECIDER)
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java b/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
+index de2a7c9..48e86b7 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDExperimentTask.java
+@@ -59,7 +59,7 @@ public final class TaskDExperimentTask {
+         this.runtime = runtime;
+         this.relayController = relayController;
+         this.deciderController = deciderController;
+-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
++        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
+         Random rng = new Random(seed * 6364136223846793005L + 1442695040888963407L);
+         this.hiddenBit = rng.nextInt(2);
+         this.receiverSite = rng.nextInt(2);
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+index c32e26d..454e1f7 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+@@ -4,28 +4,34 @@ import com.utdmod.core.TensionTraceClock;
+ import com.utdmod.tension.ChunkTensionData;
+ import net.minecraft.server.world.ServerWorld;
+ import net.minecraft.util.math.ChunkPos;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
++import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
++
++import java.util.concurrent.atomic.AtomicBoolean;
+ 
+ /** Production runtime backed by a live ServerWorld's authoritative ChunkTensionData. */
+ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
++    private static final AtomicBoolean LIFECYCLE_REGISTERED = new AtomicBoolean();
+     private final ServerWorld world;
+     private final ChunkTensionData data;
+-    private long tick;
+ 
+     public TaskDLiveRuntime(ServerWorld world) {
+         if (world == null) throw new IllegalArgumentException("world is null");
+         this.world = world;
+         this.data = ChunkTensionData.getServerState(world);
+         if (this.data == null) throw new IllegalStateException("ChunkTensionData unavailable");
+-        this.tick = TensionTraceClock.getServerTick();
+     }
+ 
+     @Override public ChunkTensionData data() { return data; }
+-    @Override public long tick() { return tick; }
++    @Override public long tick() { return TensionTraceClock.getServerTick() + 1L; }
+ 
+     @Override
+     public void integrate(Iterable<ChunkPos> candidates, long atTick) {
+-        tick = atTick;
+-        TensionTraceClock.setServerTick(atTick);
++        if (atTick != tick()) {
++            throw new IllegalStateException("Task D integration tick does not match the server tick clock");
++        }
+         data.integrateAllSubstrateStates(world, candidates);
+     }
+ 
+@@ -33,4 +39,16 @@ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
+     public boolean isChunkLoaded(int chunkX, int chunkZ) {
+         return world.isChunkLoaded(chunkX, chunkZ);
+     }
++
++    public static void registerLifecycle() {
++        if (!LIFECYCLE_REGISTERED.compareAndSet(false, true)) return;
++        ServerTickEvents.END_WORLD_TICK.register(TaskDServerCoordinator::tick);
++        ServerEntityEvents.ENTITY_UNLOAD.register(TaskDServerCoordinator::entityUnloaded);
++        ServerWorldEvents.UNLOAD.register((server, world) ->
++            TaskDServerCoordinator.stop(world, "world_unload"));
++        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
++            TaskDServerCoordinator.stopAll("server_stopping");
++            TaskDTelemetry.getInstance().clear();
++        });
++    }
+ }
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java b/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
+index 729f843..20f7296 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDReceiverController.java
+@@ -1,5 +1,7 @@
+ package com.utdmod.marl.taskd;
+ 
++import net.minecraft.util.math.BlockPos;
++
+ /**
+  * Independent Task D receiver controller (relay A1 or decider A2). Consumes only a verified
+  * 10-D TaskDObservation and emits one of the three documented actions. No reference to the
+@@ -26,7 +28,7 @@ public final class TaskDReceiverController {
+             : controllerId;
+         this.receiverRole = receiverRole;
+         this.model = model;
+-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
++        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
+     }
+ 
+     public TaskDRole receiverRole() { return receiverRole; }
+@@ -35,6 +37,11 @@ public final class TaskDReceiverController {
+     public String experimentId() { return experimentId; }
+ 
+     public TaskDDecision decide(String receiverId, TaskDObservation observation, long decisionTick) {
++        return decide(receiverId, observation, decisionTick, null, null);
++    }
++
++    public TaskDDecision decide(String receiverId, TaskDObservation observation, long decisionTick,
++                                String trialId, BlockPos worldPosition) {
+         if (receiverId == null || receiverId.isBlank()) receiverId = receiverRole.agentId();
+         if (observation == null) {
+             throw new TaskDObservationUnavailableException(
+@@ -59,7 +66,8 @@ public final class TaskDReceiverController {
+         TaskDDecision decision = new TaskDDecision(experimentId, controllerId, receiverRole,
+             receiverId, output.modelId(), output.modelVersion(), observation, output.logits(),
+             output.probabilities(), requested, effective, names[effective], valid, decisionTick);
+-        telemetry.recordDecision(decision);
++        if (trialId == null || trialId.isBlank()) telemetry.recordDecision(decision);
++        else telemetry.recordDecision(decision, trialId, worldPosition);
+         return decision;
+     }
+ }
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+index d71251c..c240f0e 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+@@ -1,43 +1,210 @@
+ package com.utdmod.marl.taskd;
+ 
++import com.google.gson.Gson;
++import com.google.gson.GsonBuilder;
++import com.utdmod.UTDMod;
++
++import java.io.IOException;
++import java.nio.ByteBuffer;
++import java.nio.channels.FileChannel;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.nio.file.StandardOpenOption;
++import java.time.Instant;
++import net.minecraft.util.math.BlockPos;
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ 
+-/**
+- * In-memory Task D telemetry log. Inputs and outputs are always logged when controllers and
+- * tasks run; optional JSONL persistence is controlled by marl_taskd_telemetry_enabled at the
+- * service boundary. Server stop clears retained state.
+- */
++/** Synchronous, durable JSONL telemetry for Task D. Failed records remain inspectable in memory. */
+ public final class TaskDTelemetry {
+-    private final List<Map<String, Object>> events = new ArrayList<>();
++    private static final TaskDTelemetry INSTANCE = new TaskDTelemetry(
++        Path.of("utd_logs", "taskd", "events.jsonl"));
++    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
++
++    private final Path telemetryPath;
++    private final List<Map<String, Object>> pending = new ArrayList<>();
++    private final List<Map<String, Object>> failedRecords = new ArrayList<>();
++    private long nextSequence;
++
++    TaskDTelemetry(Path telemetryPath) {
++        this.telemetryPath = telemetryPath;
++        this.nextSequence = readLastSequence(telemetryPath);
++    }
++
++    public static TaskDTelemetry getInstance() { return INSTANCE; }
+ 
+     public synchronized void recordContribution(TaskDContributionRecord record) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "contribution");
+-        e.putAll(record.toMap());
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "contribution");
++        if (record != null) event.putAll(record.toMap());
++        record(event);
++    }
++
++    public synchronized void recordContribution(TaskDContributionRecord record, String trialId,
++                                                String entityUuid, BlockPos worldPosition) {
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "contribution");
++        if (record != null) event.putAll(record.toMap());
++        event.put("trial_id", trialId);
++        event.put("entity_uuid", entityUuid);
++        event.put("world_position", worldPosition == null ? null : java.util.List.of(
++            worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()));
++        record(event);
+     }
+ 
+     public synchronized void recordDecision(TaskDDecision decision) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "decision");
+-        e.putAll(decision.toMap());
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "decision");
++        if (decision != null) event.putAll(decision.toMap());
++        record(event);
++    }
++
++    public synchronized void recordDecision(TaskDDecision decision, String trialId,
++                                            BlockPos worldPosition) {
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "decision");
++        if (decision != null) event.putAll(decision.toMap());
++        event.put("trial_id", trialId);
++        event.put("world_position", worldPosition == null ? null : java.util.List.of(
++            worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()));
++        event.put("server_tick", decision == null ? null : decision.decisionTick());
++        record(event);
+     }
+ 
+     public synchronized void recordOutcome(Map<String, Object> outcome) {
+-        Map<String, Object> e = new LinkedHashMap<>();
+-        e.put("event", "outcome");
+-        if (outcome != null) e.putAll(outcome);
+-        events.add(e);
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", "outcome");
++        if (outcome != null) event.putAll(outcome);
++        record(event);
++    }
++
++    /** Persists an explicit Task D lifecycle or world-state event. */
++    public synchronized void recordEvent(String eventType, Map<String, Object> fields) {
++        if (eventType == null || eventType.isBlank()) {
++            throw new IllegalArgumentException("Task D telemetry event type is required");
++        }
++        Map<String, Object> event = new LinkedHashMap<>();
++        event.put("event", eventType);
++        if (fields != null) event.putAll(fields);
++        record(event);
+     }
+ 
+     public synchronized List<Map<String, Object>> events() {
+-        return Collections.unmodifiableList(new ArrayList<>(events));
++        List<Map<String, Object>> result = new ArrayList<>(pending);
++        return Collections.unmodifiableList(result);
++    }
++
++    /** Records that could not be persisted, including their assigned sequence and error text. */
++    public synchronized List<Map<String, Object>> failedRecords() {
++        return Collections.unmodifiableList(new ArrayList<>(failedRecords));
+     }
+ 
+-    public synchronized void clear() { events.clear(); }
++    public Path telemetryPath() { return telemetryPath; }
++
++    /** Flush any queued records. Throws on failure and never clears an unwritten record. */
++    public synchronized void flush() {
++        while (!pending.isEmpty()) persistOne(pending.get(0));
++    }
++
++    /** Compatibility method: clears only in-memory state after the caller has persisted it. */
++    public synchronized void clear() {
++        flush();
++        pending.clear();
++    }
++
++    private void record(Map<String, Object> body) {
++        Map<String, Object> envelope = new LinkedHashMap<>();
++        envelope.put("event_sequence", nextSequence + 1L);
++        envelope.put("timestamp_utc", Instant.now().toString());
++        envelope.put("experiment_id", TaskDConfig.experimentId);
++        envelope.putAll(body);
++        pending.add(envelope);
++        flush();
++    }
++
++    private void persistOne(Map<String, Object> event) {
++        try {
++            Path parent = telemetryPath.toAbsolutePath().getParent();
++            if (parent != null) Files.createDirectories(parent);
++            byte[] line = (JSON.toJson(event) + "\n").getBytes(StandardCharsets.UTF_8);
++            try (FileChannel channel = FileChannel.open(telemetryPath,
++                    StandardOpenOption.CREATE, StandardOpenOption.READ, StandardOpenOption.WRITE);
++                 java.nio.channels.FileLock ignored = channel.lock()) {
++                long persistedSequence = recoverTailAndReadLastSequence(channel);
++                long sequence = Math.max(nextSequence, persistedSequence) + 1;
++                event.put("event_sequence", sequence);
++                line = (JSON.toJson(event) + "\n").getBytes(StandardCharsets.UTF_8);
++                channel.position(channel.size());
++                ByteBuffer buffer = ByteBuffer.wrap(line);
++                while (buffer.hasRemaining()) channel.write(buffer);
++                channel.force(true);
++                nextSequence = sequence;
++            }
++            pending.remove(0);
++        } catch (IOException error) {
++            Map<String, Object> failed = new LinkedHashMap<>(event);
++            failed.put("persistence_error", error.toString());
++            failedRecords.add(failed);
++            UTDMod.LOGGER.error("Task D telemetry write failed for sequence {} at {}. " +
++                "Record remains pending and is available from failedRecords().",
++                event.get("event_sequence"), telemetryPath.toAbsolutePath(), error);
++            throw new IllegalStateException("Task D telemetry write failed for sequence " +
++                event.get("event_sequence") + " at " + telemetryPath.toAbsolutePath(), error);
++        }
++    }
++
++    private static long readLastSequence(Path path) {
++        if (path == null || !Files.isRegularFile(path)) return 0L;
++        try (FileChannel channel = FileChannel.open(path, StandardOpenOption.READ,
++                StandardOpenOption.WRITE);
++             java.nio.channels.FileLock ignored = channel.lock()) {
++            return recoverTailAndReadLastSequence(channel);
++        } catch (IOException error) {
++            throw new IllegalStateException("cannot inspect Task D telemetry sequence at " + path, error);
++        }
++    }
++
++    /** Truncates an incomplete trailing JSONL record and returns the last durable sequence. */
++    private static long recoverTailAndReadLastSequence(FileChannel channel) throws IOException {
++        long size = channel.size();
++        if (size == 0) return 0L;
++        ByteBuffer tailByte = ByteBuffer.allocate(1);
++        channel.read(tailByte, size - 1);
++        boolean terminated = tailByte.array()[0] == (byte) '\n';
++        if (!terminated) {
++            long start = Math.max(0L, size - 1_048_576L);
++            int length = Math.toIntExact(size - start);
++            ByteBuffer tail = ByteBuffer.allocate(length);
++            channel.read(tail, start);
++            int lastNewline = -1;
++            byte[] bytes = tail.array();
++            for (int i = bytes.length - 1; i >= 0; i--) {
++                if (bytes[i] == (byte) '\n') { lastNewline = i; break; }
++            }
++            channel.truncate(lastNewline < 0 ? 0L : start + lastNewline + 1L);
++            size = channel.size();
++            if (size == 0) return 0L;
++        }
++
++        long windowStart = Math.max(0L, size - 1_048_576L);
++        int windowLength = Math.toIntExact(size - windowStart);
++        ByteBuffer window = ByteBuffer.allocate(windowLength);
++        channel.read(window, windowStart);
++        byte[] bytes = window.array();
++        int end = bytes.length;
++        if (end > 0 && bytes[end - 1] == (byte) '\n') end--;
++        int start = end - 1;
++        while (start >= 0 && bytes[start] != (byte) '\n') start--;
++        String lastLine = new String(bytes, start + 1, end - start - 1, StandardCharsets.UTF_8);
++        try {
++            return JSON.fromJson(lastLine, Map.class).get("event_sequence") instanceof Number n
++                ? n.longValue() : 0L;
++        } catch (RuntimeException error) {
++            throw new IOException("invalid final complete Task D JSONL record", error);
++        }
++    }
+ }
+diff --git a/src/main/java/com/utdmod/registry/ModEntities.java b/src/main/java/com/utdmod/registry/ModEntities.java
+index e661ee0..7f1616a 100644
+--- a/src/main/java/com/utdmod/registry/ModEntities.java
++++ b/src/main/java/com/utdmod/registry/ModEntities.java
+@@ -3,6 +3,9 @@ package com.utdmod.registry;
+ import com.utdmod.UTDMod;
+ import com.utdmod.entity.TensionWraithEntity;
+ import com.utdmod.entity.TensionSerpentEntity;
++import com.utdmod.entity.TaskDProducerEntity;
++import com.utdmod.entity.TaskDRelayEntity;
++import com.utdmod.entity.TaskDReceiverEntity;
+ import net.minecraft.entity.EntityDimensions;
+ import net.minecraft.entity.EntityType;
+ import net.minecraft.entity.SpawnGroup;
+@@ -30,6 +33,36 @@ public class ModEntities {
+                     .build("tension_serpent")
+     );
+ 
++    public static final EntityType<TaskDProducerEntity> TASKD_PRODUCER = Registry.register(
++            Registries.ENTITY_TYPE,
++            new Identifier(UTDMod.MOD_ID, "taskd_producer"),
++            EntityType.Builder.create(TaskDProducerEntity::new, SpawnGroup.MISC)
++                    .setDimensions(0.6f, 1.8f)
++                    .maxTrackingRange(10)
++                    .trackingTickInterval(1)
++                    .build("taskd_producer")
++    );
++
++    public static final EntityType<TaskDRelayEntity> TASKD_RELAY = Registry.register(
++            Registries.ENTITY_TYPE,
++            new Identifier(UTDMod.MOD_ID, "taskd_relay"),
++            EntityType.Builder.create(TaskDRelayEntity::new, SpawnGroup.MISC)
++                    .setDimensions(0.6f, 1.8f)
++                    .maxTrackingRange(10)
++                    .trackingTickInterval(1)
++                    .build("taskd_relay")
++    );
++
++    public static final EntityType<TaskDReceiverEntity> TASKD_RECEIVER = Registry.register(
++            Registries.ENTITY_TYPE,
++            new Identifier(UTDMod.MOD_ID, "taskd_receiver"),
++            EntityType.Builder.create(TaskDReceiverEntity::new, SpawnGroup.MISC)
++                    .setDimensions(0.6f, 1.8f)
++                    .maxTrackingRange(10)
++                    .trackingTickInterval(1)
++                    .build("taskd_receiver")
++    );
++
+     public static void registerModEntities() {
+         // Mod entities registered
+     }
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDConfigTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDConfigTest.java
+index 9a9feda..9fb177c 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDConfigTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDConfigTest.java
+@@ -2,12 +2,18 @@ package com.utdmod.marl.taskd;
+ 
+ import java.util.Properties;
+ 
++import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ 
+ import static org.junit.jupiter.api.Assertions.*;
+ 
+ class TaskDConfigTest {
+ 
++    @BeforeEach
++    void resetConfig() {
++        TaskDConfig.reset();
++    }
++
+     @Test
+     void testDefaultValues() {
+         assertFalse(TaskDConfig.enabled);
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDContractTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDContractTest.java
+index 8de9663..0afd17d 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDContractTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDContractTest.java
+@@ -1,6 +1,7 @@
+ package com.utdmod.marl.taskd;
+ 
+ import java.util.List;
++import java.util.Map;
+ 
+ import org.junit.jupiter.api.Test;
+ 
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
+index d9d5671..f254ab9 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDGeometryTest.java
+@@ -2,6 +2,8 @@ package com.utdmod.marl.taskd;
+ 
+ import java.util.List;
+ 
++import net.minecraft.util.math.ChunkPos;
++
+ import org.junit.jupiter.api.Test;
+ 
+ import static org.junit.jupiter.api.Assertions.*;
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDPolicyModelTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDPolicyModelTest.java
+index 776b53a..f94f26a 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDPolicyModelTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDPolicyModelTest.java
+@@ -13,6 +13,20 @@ import static org.junit.jupiter.api.Assertions.*;
+ 
+ class TaskDPolicyModelTest {
+ 
++    @Test
++    void testAllTwentyFrozenModelsLoadAndInfer() {
++        for (int seed = 4101; seed <= 4110; seed++) {
++            for (TaskDRole role : new TaskDRole[]{TaskDRole.RELAY, TaskDRole.DECIDER}) {
++                TaskDPolicyModel model = TaskDPolicyModel.loadBundled(seed, role);
++                assertEquals(seed, model.trainingSeed());
++                assertEquals(role.modelRoleSuffix(), model.role());
++                TaskDPolicyOutput output = model.infer(new double[TaskDContract.FULL_DIM]);
++                assertTrue(output.greedyAction() >= 0 && output.greedyAction() < TaskDContract.ACTION_DIM);
++                assertEquals(1.0, java.util.Arrays.stream(output.probabilities()).sum(), 1e-12);
++            }
++        }
++    }
++
+     @Test
+     void testLoadSeed4101A1() throws Exception {
+         InputStream in = TaskDPolicyModel.class
+@@ -20,12 +34,12 @@ class TaskDPolicyModelTest {
+         assertNotNull(in, "model resource not found on classpath: /com/utdmod/marl/taskd/models/D_B_SHARED_seed4101_A1.model.json");
+         TaskDPolicyModel model = TaskDPolicyModel.load(new InputStreamReader(in, StandardCharsets.UTF_8), "load-seed4101-A1");
+         assertNotNull(model);
+-        assertEquals(4105, model.trainingSeed());
++        assertEquals(4101, model.trainingSeed());
+         assertEquals("A1", model.role());
+         assertEquals("B_SHARED", model.condition());
+         assertEquals(32, model.hiddenSize());
+-        assertEquals(10, model.inputOffset().length);
+-        assertEquals(10, model.inputScale().length);
++        assertEquals(10, model.copyInputOffset().length);
++        assertEquals(10, model.copyInputScale().length);
+     }
+ 
+     @Test
+@@ -35,12 +49,12 @@ class TaskDPolicyModelTest {
+         assertNotNull(in);
+         TaskDPolicyModel model = TaskDPolicyModel.load(new InputStreamReader(in, StandardCharsets.UTF_8), "load-seed4101-A2");
+         assertNotNull(model);
+-        assertEquals(4105, model.trainingSeed());
++        assertEquals(4101, model.trainingSeed());
+         assertEquals("A2", model.role());
+         assertEquals("B_SHARED", model.condition());
+         assertEquals(32, model.hiddenSize());
+-        assertEquals(10, model.inputOffset().length);
+-        assertEquals(10, model.inputScale().length);
++        assertEquals(10, model.copyInputOffset().length);
++        assertEquals(10, model.copyInputScale().length);
+     }
+ 
+     @Test
+@@ -48,12 +62,7 @@ class TaskDPolicyModelTest {
+         InputStream in = TaskDPolicyModel.class
+             .getResourceAsStream("/com/utdmod/marl/taskd/models/NOTFOUND.model.json");
+         assertNull(in);
+-        try {
+-            TaskDPolicyModel.load(in, "test");
+-            fail("should have thrown exception for missing model");
+-        } catch (TaskDPolicyException e) {
+-            // expected
+-        }
++        assertThrows(TaskDPolicyException.class, () -> TaskDPolicyModel.load(null, "test"));
+     }
+ 
+     @Test
+@@ -62,7 +71,7 @@ class TaskDPolicyModelTest {
+             new java.io.InputStreamReader(
+                 TaskDPolicyModel.class.getResourceAsStream(
+                     "/com/utdmod/marl/taskd/models/D_B_SHARED_seed4101_A1.model.json"),
+-                java.nio.charset.StandardCharsets.UTF_8))).readLine();
++                java.nio.charset.StandardCharsets.UTF_8))).getAsJsonObject();
+ 
+         assertTrue(root.has("schema"));
+         assertTrue(root.has("model_type"));

@@ -2,11 +2,17 @@ package com.utdmod.marl.taskd;
 
 import java.util.Properties;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TaskDConfigTest {
+
+    @BeforeEach
+    void resetConfig() {
+        TaskDConfig.reset();
+    }
 
     @Test
     void testDefaultValues() {
