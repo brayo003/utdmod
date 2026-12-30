@@ -1,0 +1,80 @@
+{
+  "compatibility": {
+    "compatible_with_historical_policy": false,
+    "reasons": [
+      "resource_norm is unsupported and fixed to a sentinel (historical values were in [0,1])",
+      "position uses local in-chunk block coordinates rather than 32x32 grid coordinates",
+      "published substrate snapshot is the authoritative Java source"
+    ]
+  },
+  "dimension": 32,
+  "finite_validation": "Non-finite substrate values or entity coordinates are rejected with an explicit fallback status; no action is emitted.",
+  "layout": {
+    "blocks": [
+      {
+        "chunk_dx": 0,
+        "chunk_dz": 0,
+        "name": "SELF"
+      },
+      {
+        "chunk_dx": 0,
+        "chunk_dz": -1,
+        "name": "N"
+      },
+      {
+        "chunk_dx": 0,
+        "chunk_dz": 1,
+        "name": "S"
+      },
+      {
+        "chunk_dx": -1,
+        "chunk_dz": 0,
+        "name": "W"
+      },
+      {
+        "chunk_dx": 1,
+        "chunk_dz": 0,
+        "name": "E"
+      }
+    ],
+    "features_per_block": [
+      "activation",
+      "memory",
+      "field_depth",
+      "baseline",
+      "structural_resistance",
+      "resource_norm"
+    ],
+    "position_slice": {
+      "formula": [
+        "(entity_x - chunk_start_x) / 16.0",
+        "(entity_z - chunk_start_z) / 16.0"
+      ],
+      "indices": [
+        30,
+        31
+      ],
+      "note": "Local in-chunk position, not historical grid position."
+    }
+  },
+  "metadata": [
+    "schema_id",
+    "published_epoch_id",
+    "published_world_tick",
+    "chunk_x",
+    "chunk_z",
+    "entity_x",
+    "entity_z",
+    "chunk_presence_mask",
+    "resource_supported=false"
+  ],
+  "missing_chunk": "All six features for an absent/unpublished cardinal chunk are 0.0; presence is also recorded in metadata.",
+  "resource_norm": {
+    "meaning": "UNSUPPORTED_SENTINEL; the Java substrate has no resource field. A zero here must not be interpreted as a depleted resource.",
+    "supported": false,
+    "wire_value": 0.0
+  },
+  "schema_id": "utd-minecraft-skeleton-obs-v1",
+  "schema_version": 1,
+  "source": "ChunkTensionData.getPublishedSubstrateView() only"
+}

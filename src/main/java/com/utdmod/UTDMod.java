@@ -14,6 +14,10 @@ import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.field.FieldActuatorRegistry;
 import com.utdmod.mob.MobConditioningConfig;
 import com.utdmod.mob.MobConditioningService;
+import com.utdmod.mob.ZombieSubstrateContributionConfig;
+import com.utdmod.mob.ZombieSubstrateContributionService;
+import com.utdmod.marl.MarlSkeletonConfig;
+import com.utdmod.marl.MarlSkeletonService;
 import com.utdmod.network.DebugSpikeTensionPacket;
 import com.utdmod.network.ExperimentClientReportPacket;
 import com.utdmod.network.ResearchAgentRegisterPacket;
@@ -101,6 +105,10 @@ public class UTDMod implements ModInitializer {
         // Per-entity conditioning latch cleanup (ENTITY_UNLOAD) + server-stop reset. Registered
         // here so it is guaranteed present before the first substrate tick can condition a mob.
         MobConditioningService.registerLifecycle();
+        // Phase 1 separate MARL skeleton controller and bounded zombie substrate contribution:
+        // both independently opt-in (default false) and have their own per-entity/chunk latches.
+        MarlSkeletonService.registerLifecycle();
+        ZombieSubstrateContributionService.registerLifecycle();
         TensionServerTick.register();
         TensionSpawnEcology.register();
         RegionEcologyManager.register();
@@ -181,6 +189,8 @@ public class UTDMod implements ModInitializer {
                     props.getProperty("causal_telemetry_persist", "false"));
                 UTDConfig.causalExperimentId = props.getProperty("causal_experiment_id", "");
                 MobConditioningConfig.load(props);
+                MarlSkeletonConfig.load(props);
+                ZombieSubstrateContributionConfig.load(props);
                 com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             }
         } catch (IOException e) {

@@ -1,0 +1,53 @@
+{
+  "action_selection_note": "Stage 5E rolls out one committed direction move (MOVE_*) then a repeated exploit action (HARVEST/REST) for EXPLOIT_STEPS. The two heads are sampled/selected sequentially by the Stage 5D receiver rollout; no targeting, line-of-sight, aim, draw, fire or evade action exists.",
+  "direction_head": {
+    "greedy_tie_break": "lowest index wins (numpy argmax semantics)",
+    "index_to_environment_action": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "index_to_name": [
+      "N",
+      "S",
+      "E",
+      "W"
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "size": 4
+  },
+  "environment_actions": {
+    "0": "HARVEST",
+    "1": "REST",
+    "2": "MOVE_N",
+    "3": "MOVE_S",
+    "4": "MOVE_E",
+    "5": "MOVE_W"
+  },
+  "exploit_head": {
+    "greedy_tie_break": "lowest index wins (numpy argmax semantics)",
+    "index_to_environment_action": [
+      0,
+      1
+    ],
+    "index_to_name": [
+      "HARVEST",
+      "REST"
+    ],
+    "indices": [
+      0,
+      1
+    ],
+    "size": 2
+  },
+  "provenance": "stage5d_core.py::TwoHeadPolicy and faithful_marl_env.py action constants",
+  "schema_id": "utd-marl-historical-action-v1",
+  "schema_version": 1,
+  "type": "two independent linear softmax heads over one 32-D observation"
+}

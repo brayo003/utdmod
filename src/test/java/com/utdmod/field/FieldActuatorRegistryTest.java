@@ -26,13 +26,15 @@ class FieldActuatorRegistryTest {
         "particle_visual",
         "grass_wear",
         "settlement_structure",
-        "ecological_vegetation");
+        "ecological_vegetation",
+        "marl_skeleton",
+        "zombie_substrate_contribution");
 
     @Test
-    void initializeRegistersExactlyTheEightProductionActuators() {
+    void initializeRegistersExactlyTheTenProductionActuators() {
         FieldActuatorRegistry.initialize();
-        assertEquals(8, FieldActuatorRegistry.registeredCount(),
-            "exactly eight actuators must be registered");
+        assertEquals(10, FieldActuatorRegistry.registeredCount(),
+            "exactly ten actuators must be registered");
         assertEquals(EXPECTED_IDS, FieldActuatorRegistry.registeredIds(),
             "the registered IDs must match the production registrations");
     }
@@ -41,7 +43,7 @@ class FieldActuatorRegistryTest {
     void initializeIsIdempotent() {
         FieldActuatorRegistry.initialize();
         FieldActuatorRegistry.initialize();
-        assertEquals(8, FieldActuatorRegistry.registeredCount(),
+        assertEquals(10, FieldActuatorRegistry.registeredCount(),
             "re-initialization must clear and re-register, never duplicate");
         assertEquals(EXPECTED_IDS, FieldActuatorRegistry.registeredIds());
     }

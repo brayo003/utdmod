@@ -1,0 +1,74 @@
+package com.utdmod.marl;
+
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.RangedAttackMob;
+import net.minecraft.entity.mob.AbstractSkeletonEntity;
+import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.item.Items;
+import net.minecraft.util.math.Vec3d;
+
+/**
+ * Conservative application layer for validated skeleton actions. It does not inject or clear
+ * targets, does not remove vanilla goals, and never overrides active vanilla navigation
+ * (the contract suppresses movement actions in that case before this class is called).
+ */
+public final class VanillaSkeletonActionExecutor {
+    private VanillaSkeletonActionExecutor() {}
+
+    public static boolean apply(MobEntity mob, SkeletonAction action, LivingEntity target) {
+        if (mob == null || action == null) return false;
+        if (action == SkeletonAction.HOLD) return true; // advisory: leave vanilla state untouched
+        if (mob.getNavigation() == null) return false;
+        switch (action) {
+            case APPROACH -> {
+                if (target == null) return false;
+                return mob.getNavigation().startMovingTo(target, 1.0);
+            }
+            case RETREAT -> {
+                if (target == null) return false;
+                Vec3d away = horizontalAway(mob, target, 8.0);
+                return mob.getNavigation().startMovingTo(away.x, mob.getY(), away.z, 1.0);
+            }
+            case REPOSITION -> {
+                if (target == null) return false;
+                Vec3d away = horizontalAway(mob, target, 0.0);
+                Vec3d perp = new Vec3d(-away.z, 0.0, away.x);
+                if (perp.lengthSquared() < 1e-9) perp = new Vec3d(1.0, 0.0, 0.0);
+                double side = (mob.getUuid().getLeastSignificantBits() & 1L) == 0L ? 1.0 : -1.0;
+                Vec3d dest = mob.getPos().add(perp.normalize().multiply(6.0 * side));
+                return mob.getNavigation().startMovingTo(dest.x, mob.getY(), dest.z, 1.0);
+            }
+            case EVADE -> {
+                if (target == null) return false;
+                Vec3d away = horizontalAway(mob, target, 8.0);
+                Vec3d perp = new Vec3d(-away.z, 0.0, away.x);
+                if (perp.lengthSquared() < 1e-9) perp = new Vec3d(1.0, 0.0, 0.0);
+                Vec3d dest = mob.getPos().add(away.subtract(mob.getPos()).normalize().multiply(4.0))
+                    .add(perp.normalize().multiply(4.0));
+                return mob.getNavigation().startMovingTo(dest.x, mob.getY(), dest.z, 1.0);
+            }
+            case AIM -> {
+                if (target == null) return false;
+                mob.getLookControl().lookAt(target, 30.0f, 30.0f);
+                return true;
+            }
+            case FIRE -> {
+                if (target == null || !mob.isHolding(Items.BOW)) return false;
+                if (!(mob instanceof AbstractSkeletonEntity skeleton)) return false;
+                if (!(skeleton instanceof RangedAttackMob)) return false;
+                skeleton.shootAt(target, 1.0f);
+                return true;
+            }
+            default -> {
+                return false;
+            }
+        }
+    }
+
+    private static Vec3d horizontalAway(MobEntity mob, LivingEntity target, double distance) {
+        Vec3d delta = mob.getPos().subtract(target.getPos());
+        Vec3d horizontal = new Vec3d(delta.x, 0.0, delta.z);
+        if (horizontal.lengthSquared() < 1e-9) return mob.getPos().add(distance, 0.0, 0.0);
+        return mob.getPos().add(horizontal.normalize().multiply(distance));
+    }
+}

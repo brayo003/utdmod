@@ -19,8 +19,10 @@ import net.minecraft.entity.mob.MobEntity;
  * identical by design: the audit found no source-grounded species-specific behavioural
  * difference between them, and inventing one would contradict the "do not invent
  * species-specific behaviour" constraint. The three hostile species differ concretely
- * ({@link #attributeTarget()}): zombies are conditioned on movement speed, skeletons on
- * attack speed — matching the intent recorded in the (inactive) {@code TensionHostileEscalationGoal}.
+ * ({@link #attributeTarget()}): both hostile species are conditioned on
+ * {@code GENERIC_MOVEMENT_SPEED}. Minecraft 1.20.4 skeletons do not expose
+ * {@code GENERIC_ATTACK_SPEED}, and vanilla {@code BowAttackGoal} timing is independent of it;
+ * movement speed is present and feeds vanilla path speed.
  */
 public enum SpeciesConditioning {
 
@@ -28,7 +30,7 @@ public enum SpeciesConditioning {
   SHEEP(Group.PASSIVE, AttributeTarget.MOVEMENT_SPEED),
   PIG(Group.PASSIVE, AttributeTarget.MOVEMENT_SPEED),
   ZOMBIE(Group.HOSTILE, AttributeTarget.MOVEMENT_SPEED),
-  SKELETON(Group.HOSTILE, AttributeTarget.ATTACK_SPEED),
+  SKELETON(Group.HOSTILE, AttributeTarget.MOVEMENT_SPEED),
   /** Villagers are conditioned by the dedicated {@code VillageActuator}; this descriptor exists
    *  for parity/testing and is intentionally not re-applied by the General Mobs layer. */
   VILLAGER(Group.VILLAGER, AttributeTarget.NONE);
@@ -37,7 +39,8 @@ public enum SpeciesConditioning {
   public enum Group { PASSIVE, HOSTILE, VILLAGER }
 
   /** Which vanilla attribute a hostile species' stress modifier is written to. */
-  public enum AttributeTarget { MOVEMENT_SPEED, ATTACK_SPEED, NONE }
+  /** Effective vanilla attribute target. ATTACK_SPEED is not a valid live target. */
+  public enum AttributeTarget { MOVEMENT_SPEED, NONE }
 
   private final Group group;
   private final AttributeTarget attributeTarget;

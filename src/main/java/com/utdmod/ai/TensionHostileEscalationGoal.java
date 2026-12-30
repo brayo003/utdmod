@@ -43,9 +43,13 @@ public class TensionHostileEscalationGoal extends Goal {
         }
 
         if (mob instanceof SkeletonEntity skeleton) {
-            // setAttackCooldown removed in 1.20.4 - using alternative approach
-            skeleton.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_SPEED)
-                     .setBaseValue(1.0 + tension * 0.5);
+            // Phase 1 correction: vanilla 1.20.4 skeletons lack GENERIC_ATTACK_SPEED and
+            // bow timing is independent of it. Use the available movement-speed attribute
+            // (this goal remains inactive/commented out in UTDMod).
+            var speed = skeleton.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+            if (speed != null) {
+                speed.setBaseValue(0.25 + tension * 0.15);
+            }
         }
     }
 }

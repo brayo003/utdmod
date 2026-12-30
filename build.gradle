@@ -468,3 +468,64 @@ tasks.register('runSustainedLoadPerformance', JavaExec) {
     classpath = sourceSets.reference.runtimeClasspath
     mainClass = 'com.utdmod.reference.epoch.SustainedLoadPerformanceHarness'
 }
+
+// ---------------------------------------------------------------------------
+// Phase 2 MARL headless substrate bridge (no Minecraft launch; real Java
+// ChunkTensionData integration/publication through a constructor-bypassed world).
+// ---------------------------------------------------------------------------
+tasks.register('phase2SubstrateBridge', JavaExec) {
+    group = 'phase2'
+    description = 'Generates Java-authoritative substrate trace fixtures for Phase 2 MARL.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.utdmod.marl.phase2.Phase2SubstrateBridge'
+    if (project.hasProperty('phase2Args')) {
+        args project.property('phase2Args').toString().trim().split('\\s+')
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Phase 4 MARL Java-authoritative headless bridge (no Minecraft launch).
+// Additive test-source harness; production substrate/equations untouched.
+// ---------------------------------------------------------------------------
+tasks.register('writePhase4Classpath') {
+    group = 'phase4'
+    description = 'Writes the test runtime classpath for the Phase 4 JSON-lines bridge.'
+    dependsOn tasks.named('testClasses')
+    doLast {
+        def out = file("${buildDir}/phase4-classpath.txt")
+        out.text = sourceSets.test.runtimeClasspath.asPath
+    }
+}
+
+tasks.register('phase4Bridge', JavaExec) {
+    group = 'phase4'
+    description = 'Runs the Phase 4 Java-authoritative JSON-lines headless harness.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.utdmod.marl.phase4.Phase4BridgeCli'
+    standardInput = System.in
+}
+
+// ---------------------------------------------------------------------------
+// Phase 4 Corrective Extension Java-authoritative headless bridge (additive;
+// separate package/classpath output; no Phase 4 or production file modification).
+// ---------------------------------------------------------------------------
+tasks.register('writePhase4CorrectiveClasspath') {
+    group = 'phase4-corrective'
+    description = 'Writes the test runtime classpath for the corrective Phase 4 JSON-lines bridge.'
+    dependsOn tasks.named('testClasses')
+    doLast {
+        def out = file("${buildDir}/phase4-corrective-classpath.txt")
+        out.text = sourceSets.test.runtimeClasspath.asPath
+    }
+}
+
+tasks.register('phase4CorrectiveBridge', JavaExec) {
+    group = 'phase4-corrective'
+    description = 'Runs the corrective Phase 4 Java-authoritative JSON-lines headless harness.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.utdmod.marl.phase4corrective.CorrectiveBridgeCli'
+    standardInput = System.in
+}

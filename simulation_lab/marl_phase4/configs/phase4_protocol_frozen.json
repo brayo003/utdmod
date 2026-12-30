@@ -1,0 +1,91 @@
+{
+  "protocol_id": "utd-marl-phase4-protocol-v1",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "created_utc": "2026-12-30",
+  "implementation_version": "utd-marl-phase4-v1",
+  "observation_schema_id": "utd-phase4-agent-obs-v1",
+  "action_schema_id": "utd-phase4-action-v1",
+  "telemetry_schema_id": "utd-phase4-telemetry-v1",
+  "preserved_phase3_definitions_basis": "docs/marl_phase3/PHASE3_EXPERIMENT_PROTOCOL.md",
+  "tasks": ["A", "B", "C", "D", "E"],
+  "training_conditions": ["A_BASELINE", "B_SHARED", "C_ABLATION", "D_INTERVENTION"],
+  "evaluation_conditions": [
+    "A_BASELINE", "B_SHARED", "C_ABLATION", "D_INTERVENTION",
+    "C_CLEARED", "C_SHUFFLED", "C_IRRELEVANT", "C_DELAYED", "C_WRONG"
+  ],
+  "train_seeds": [4101, 4102, 4103, 4104, 4105, 4106, 4107, 4108, 4109, 4110],
+  "train_scenario_base": 700000,
+  "dev_scenario_base": 800000,
+  "heldout_scenario_base": 900000,
+  "calibration_scenarios": 32,
+  "dev_scenarios": 64,
+  "heldout_scenarios": 200,
+  "episodes_by_task": {"A": 400, "B": 400, "C": 200, "D": 400, "E": 400},
+  "batch_size": 16,
+  "hidden_size": 32,
+  "learning_rate": 0.0015,
+  "gamma": 1.0,
+  "gae_lambda": 1.0,
+  "ppo_epochs": 4,
+  "ppo_clip_eps": 0.2,
+  "entropy_coef": 0.01,
+  "value_coef": 0.5,
+  "grad_clip_norm": 5.0,
+  "minibatch_size": 64,
+  "retention_deltas": [0, 5, 10, 20, 40, 80, 160],
+  "conditions": {
+    "A_BASELINE": "Producer activity executes through production seam; observation ordinary 4-D only (no substrate slice).",
+    "B_SHARED": "Producer activity executes through production seam; observation ordinary 4-D + compact 6-D published Java substrate (self/W/E activation+memory).",
+    "C_ABLATION": "Same full 10-D observation width as B; production contribution service called with enabled=false (pathway removed).",
+    "D_INTERVENTION": "Producer action replaced by controlled fixed 2x production-seam contribution at task-designated site; full 10-D observation.",
+    "C_CLEARED": "Contribution executes normally; receiver substrate slice zeroed at observation time.",
+    "C_SHUFFLED": "Contribution executes normally; receiver observes substrate from mismatched opposite-hidden independent Java scenario.",
+    "C_IRRELEVANT": "Contribution executes normally; receiver observes fixed constant substrate vector independent of contribution/state.",
+    "C_DELAYED": "Producer contribution delayed until after receiver decision.",
+    "C_WRONG": "Producer contribution executes at opposite/sham site."
+  },
+  "normalization": {
+    "rule": "offset=0; ordinary scale=1; substrate scale=1/max(train_std,1e-4); no upper clamp",
+    "source": "B_SHARED train-cohort calibration scenarios only",
+    "note": "A_BASELINE uses 4-D offset=0 scale=1."
+  },
+  "model_selection": {
+    "rule": "Final checkpoint at fixed pre-registered budet per seed; no held-out selection. All 10 seeds reported. Primary seed 4101 pre-registered.",
+    "deployment_primary_seed": 4101
+  },
+  "evaluation_modes": ["greedy_heldout", "stochastic_heldout_diagnostic", "dev_diagnostic", "intervention_controls"],
+  "statistics": {
+    "primary_unit": "independent_training_seed",
+    "paired_across_conditions": true,
+    "ci_method": "paired_t_interval_95",
+    "effect_size": "cohens_dz_paired",
+    "scenario_level_reported_as_descriptive_only": true,
+    "multiplicity": "primary contrast per task; Holm-Bonferroni on secondary controls"
+  },
+  "thresholds": {
+    "adaptation_from_phase3": "Phase 3 combat thresholds (+1.5 reward, >10% rel) and hit/kill criteria were combat-specific. Phase 4 reward is bounded per decision in [-1,+1]; we pre-register scaled MIDs.",
+    "primary_reward_mid": 0.20,
+    "success_mid": 0.10,
+    "retrieval_accuracy_min": 0.75,
+    "decode_chance_margin": 0.20,
+    "behavior_change_mid": 0.10,
+    "min_seeds": 10,
+    "min_heldout_scenarios": 200,
+    "support_rule": "point estimate >= MID AND paired 95% CI lower > 0 AND directional superiority over pre-registered controls AND retrieval >= threshold where applicable; otherwise NOT ESTABLISHED."
+  },
+  "primary_contrasts": {
+    "A": ["B_SHARED_vs_A_BASELINE", "B_SHARED_vs_C_ABLATION", "B_SHARED_vs_C_DELAYED"],
+    "B": ["B_SHARED_vs_A_BASELINE", "B_SHARED_vs_C_ABLATION", "B_SHARED_vs_C_DELAYED"],
+    "C": ["B_SHARED_vs_C_ABLATION", "B_SHARED_vs_C_DELAYED", "B_SHARED_vs_C_CLEARED", "B_SHARED_vs_C_SHUFFLED"],
+    "D": ["B_SHARED_vs_A_BASELINE", "B_SHARED_vs_C_ABLATION", "B_SHARED_vs_C_WRONG"],
+    "E": ["B_SHARED_vs_A_BASELINE", "B_SHARED_vs_C_ABLATION", "B_SHARED_vs_C_CLEARED"]
+  },
+  "provenance_requirements": {
+    "record_code_hashes": true,
+    "record_config_hash": true,
+    "record_checkpoint_hashes": true,
+    "record_java_bridge_classpath_hash": true,
+    "record_frozen_phase1_phase2_hashes": true,
+    "separate_train_dev_heldout": true
+  }
+}

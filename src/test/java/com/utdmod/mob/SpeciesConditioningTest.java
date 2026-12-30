@@ -40,14 +40,19 @@ class SpeciesConditioningTest {
   }
 
   @Test
-  void attributeTarget_isSpeciesSpecificNotGeneric() {
-    // Hostile species differ: zombies are conditioned on movement speed, skeletons on attack speed.
+  void attributeTarget_usesExistingEffectiveVanillaAttributes() {
+    // Phase 1 correction: vanilla 1.20.4 skeletons have no GENERIC_ATTACK_SPEED and
+    // BowAttackGoal timing ignores it, so both approved hostile species target the
+    // existing GENERIC_MOVEMENT_SPEED attribute that feeds vanilla navigation speed.
     assertEquals(SpeciesConditioning.AttributeTarget.MOVEMENT_SPEED,
         SpeciesConditioning.ZOMBIE.attributeTarget());
-    assertEquals(SpeciesConditioning.AttributeTarget.ATTACK_SPEED,
+    assertEquals(SpeciesConditioning.AttributeTarget.MOVEMENT_SPEED,
         SpeciesConditioning.SKELETON.attributeTarget());
-    assertTrue(SpeciesConditioning.ZOMBIE.attributeTarget() != SpeciesConditioning.SKELETON.attributeTarget(),
-        "zombie and skeleton must not share a single generic attribute target");
+    for (SpeciesConditioning s : SpeciesConditioning.values()) {
+      assertTrue(s.attributeTarget() == SpeciesConditioning.AttributeTarget.MOVEMENT_SPEED
+              || s.attributeTarget() == SpeciesConditioning.AttributeTarget.NONE,
+          "only existing effective attributes may be targeted");
+    }
   }
 
   @Test

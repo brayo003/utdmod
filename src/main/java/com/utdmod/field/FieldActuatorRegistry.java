@@ -76,6 +76,10 @@ public final class FieldActuatorRegistry {
     register(new GrassWearActuator());
     register(new SettlementStructureActuator());
     register(new EcologicalVegetationActuator());
+    // Phase 1 MARL/skeleton and zombie-contribution actuators. Both are independently
+    // disabled by default; registration only makes them reachable on the existing path.
+    register(new com.utdmod.marl.MarlSkeletonActuator());
+    register(new com.utdmod.mob.ZombieSubstrateActuator());
   }
 
   /** Immutable view of the registered actuator ids, for reachability evidence. */

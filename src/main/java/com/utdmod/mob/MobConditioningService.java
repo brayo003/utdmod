@@ -47,7 +47,6 @@ public final class MobConditioningService {
   private static final UUID UTD_STRESS_FOLLOW = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000002");
   private static final UUID UTD_MODAL_SPEED = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000003");
   private static final UUID UTD_MODAL_FOLLOW = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000004");
-  private static final UUID UTD_STRESS_ATTACK = UUID.fromString("6d2c3b1d-0b0a-4c2e-9f1a-000000000005");
 
   /** Magnitude equality tolerance — avoids rewriting a modifier that is effectively unchanged. */
   private static final double MODIFIER_EPSILON = 1e-6;
@@ -219,22 +218,17 @@ public final class MobConditioningService {
 
     boolean stress = MobConditioningEngine.has(next, MobConditioningEngine.BAND_STRESS);
 
-    // Stress modifier — species-specific attribute target.
-    if (species.attributeTarget() == SpeciesConditioning.AttributeTarget.ATTACK_SPEED) {
-      EntityAttributeInstance attack = mob.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_SPEED);
-      int r = setModifier(attack, UTD_STRESS_ATTACK, "utd_stress_attack_speed",
-          stress ? MobConditioningEngine.stressAttackAdd(semantics) : 0.0);
-      applications += r == 1 ? 1 : 0;
-      removals += r == -1 ? 1 : 0;
-      changed |= r != 0;
-    } else {
-      EntityAttributeInstance move = mob.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
-      int r = setModifier(move, UTD_STRESS_SPEED, "utd_stress_speed",
-          stress ? MobConditioningEngine.stressSpeedAdd(semantics) : 0.0);
-      applications += r == 1 ? 1 : 0;
-      removals += r == -1 ? 1 : 0;
-      changed |= r != 0;
-    }
+    // Stress modifier. Both approved hostile species use GENERIC_MOVEMENT_SPEED.
+    // Correction (Phase 1): the former skeleton ATTACK_SPEED target was a no-op because
+    // vanilla 1.20.4 skeletons do not have GENERIC_ATTACK_SPEED and BowAttackGoal timing
+    // is independent of it. Movement speed exists on both and affects vanilla navigation
+    // path speed (including BowAttackGoal's speed=1.0 pathing).
+    EntityAttributeInstance move = mob.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+    int r = setModifier(move, UTD_STRESS_SPEED, "utd_stress_speed",
+        stress ? MobConditioningEngine.stressSpeedAdd(semantics) : 0.0);
+    applications += r == 1 ? 1 : 0;
+    removals += r == -1 ? 1 : 0;
+    changed |= r != 0;
 
     EntityAttributeInstance follow = mob.getAttributeInstance(EntityAttributes.GENERIC_FOLLOW_RANGE);
     int rf = setModifier(follow, UTD_STRESS_FOLLOW, "utd_stress_follow",

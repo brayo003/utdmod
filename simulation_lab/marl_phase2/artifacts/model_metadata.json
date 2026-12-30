@@ -1,0 +1,30 @@
+{
+  "action_schema_id": "utd-minecraft-skeleton-action-v1",
+  "artifact_path": "simulation_lab/marl_phase2/artifacts/phase2_B_seed2001.model.json",
+  "artifact_sha256": "cebe20a14325242481344796c37bc1852e7b26ae6b0d721d7a9e322b2f10d61e",
+  "condition": "B",
+  "hidden_size": 32,
+  "model_id": "phase2_B_seed2001_mlp_tanh_softmax_v1",
+  "model_version": "phase2-v1",
+  "numeric_dtype": "float64",
+  "observation_dimension": 55,
+  "observation_schema_id": "utd-minecraft-skeleton-phase2-full-obs-v1",
+  "parameters_sha256": "f8098415f74e523ba2e78864cfee1fe10c04ad883866c9c345877fdd49472ec1",
+  "provenance": {
+    "export_script": "simulation_lab/marl_phase2/scripts/export_phase2_model.py",
+    "minecraft_launched": false,
+    "source_checkpoint": "simulation_lab/marl_phase2/results/checkpoints/B_seed2001.model.json",
+    "source_checkpoint_sha256": "af7a30d0d3405faf62f27952e55a063df17469a20fe6c056c9630a6af3cd68a3",
+    "stage5e_parameters_used": false,
+    "stage5e_policy_modified": false,
+    "training_script": "simulation_lab/marl_phase2/scripts/train_policy.py",
+    "training_trace_file": "simulation_lab/marl_phase2/substrate_traces/train_traces.json",
+    "training_trace_generator": "com.utdmod.marl.phase2.Phase2SubstrateBridge",
+    "training_trace_schema": "utd-phase2-substrate-traces-v1",
+    "training_trace_sha256": "a4d82f2476624b5db45cf13e1f1315baac68b6b75ad6ca513ca0f34a17b8bc2a",
+    "utd_equations_modified": false
+  },
+  "selection_rationale": "Protocol-defined before held-out evaluation: condition B (UTD-conditioned), first pre-registered training seed 2001, final checkpoint after the fixed 3000-episode PPO budget. Selected by protocol position, never by held-out return.",
+  "training_config_ref": "simulation_lab/marl_phase2/configs/training_config.json",
+  "training_seed": 2001
+}

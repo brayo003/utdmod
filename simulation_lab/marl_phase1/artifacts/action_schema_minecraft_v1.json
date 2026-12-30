@@ -1,0 +1,86 @@
+{
+  "actions": [
+    {
+      "description": "Stop issuing controller movement.",
+      "id": 0,
+      "name": "HOLD"
+    },
+    {
+      "description": "Move toward current valid target.",
+      "id": 1,
+      "name": "APPROACH"
+    },
+    {
+      "description": "Move away from current valid target.",
+      "id": 2,
+      "name": "RETREAT"
+    },
+    {
+      "description": "Strafe/relocate while retaining target.",
+      "id": 3,
+      "name": "REPOSITION"
+    },
+    {
+      "description": "Face the current valid target without firing.",
+      "id": 4,
+      "name": "AIM"
+    },
+    {
+      "description": "Release one bow shot when validation passes.",
+      "id": 5,
+      "name": "FIRE"
+    },
+    {
+      "description": "Break line of sight/move defensively.",
+      "id": 6,
+      "name": "EVADE"
+    }
+  ],
+  "compatibility": {
+    "compatible_with_historical_policy": false,
+    "reasons": [
+      "historical action space has only HARVEST/REST/MOVE_N/S/E/W",
+      "no action maps to target selection, AIM, FIRE, line-of-sight or EVADE",
+      "relabeling grid moves as combat actions would fabricate policy semantics"
+    ]
+  },
+  "preconditions": {
+    "fallback_action": "HOLD",
+    "fire_cooldown_ticks": 20,
+    "global_decision_cooldown_ticks": 5,
+    "requires_bow_for": [
+      "AIM",
+      "FIRE"
+    ],
+    "requires_line_of_sight_for": [
+      "AIM",
+      "FIRE"
+    ],
+    "requires_target_for": [
+      "APPROACH",
+      "AIM",
+      "FIRE"
+    ],
+    "targeted_actions": [
+      "APPROACH",
+      "RETREAT",
+      "REPOSITION",
+      "AIM",
+      "FIRE",
+      "EVADE"
+    ]
+  },
+  "schema_id": "utd-minecraft-skeleton-action-v1",
+  "schema_version": 1,
+  "validation_failure_rules": [
+    "target missing/null -> HOLD (no targetless combat action)",
+    "AIM/FIRE without line of sight -> HOLD",
+    "AIM/FIRE without bow -> HOLD",
+    "FIRE while fire cooldown active -> HOLD",
+    "FIRE with no target -> HOLD",
+    "any action requested during decision cooldown -> HOLD",
+    "navigation unavailable for movement action -> HOLD with NAVIGATION_UNAVAILABLE status",
+    "non-finite or schema-incompatible observation -> HOLD with fallback status"
+  ],
+  "vanilla_goal_arbitration": "The controller is a separate, opt-in layer. It never injects or clears targets and never removes vanilla goals. When vanilla is actively attacking/using an item or a vanilla goal owns navigation/target, controller actions are advisory/suppressed unless the live adapter explicitly reports idle ownership. Default disabled."
+}

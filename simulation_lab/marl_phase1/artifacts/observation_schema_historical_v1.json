@@ -1,0 +1,60 @@
+{
+  "condition_B": "Full 32-D observation; apply_condition(B) is identity.",
+  "dimension": 32,
+  "dtype": "float32-in-historical-env; policy arithmetic float64",
+  "feature_semantics": {
+    "position": "Normalised historical grid coordinates. Chunk coordinates and local in-chunk positions are NOT the same feature semantics.",
+    "resource_norm": "resource[y][x] / max(1, initial_resource) in the historical foraging environment. There is no Java/Minecraft substrate equivalent; adapters must not silently substitute a value."
+  },
+  "layout": {
+    "blocks": [
+      {
+        "dx": 0,
+        "dy": 0,
+        "name": "SELF"
+      },
+      {
+        "dx": 0,
+        "dy": -1,
+        "name": "N"
+      },
+      {
+        "dx": 0,
+        "dy": 1,
+        "name": "S"
+      },
+      {
+        "dx": -1,
+        "dy": 0,
+        "name": "W"
+      },
+      {
+        "dx": 1,
+        "dy": 0,
+        "name": "E"
+      }
+    ],
+    "features_per_block": [
+      "activation",
+      "memory",
+      "field_depth",
+      "baseline",
+      "structural_resistance",
+      "resource_norm"
+    ],
+    "position_slice": {
+      "domain": "32x32 historical grid",
+      "formula": [
+        "x / max(1, width - 1)",
+        "y / max(1, height - 1)"
+      ],
+      "indices": [
+        30,
+        31
+      ]
+    }
+  },
+  "provenance": "simulation_lab/mathSim/UTD_MARL_RESEARCH_RESUMPTION/scripts/faithful_marl_env.py::_obs_single/_block",
+  "schema_id": "utd-marl-historical-obs-v1",
+  "schema_version": 1
+}
