@@ -1,0 +1,3 @@
+# Phase 6C telemetry report
+
+`TaskDTelemetry` now emits Gson JSONL records with monotonically assigned event sequence, UTC timestamp, and experiment ID. It forces each append to storage. Failed writes are logged and thrown, remain pending, and are listed by `failedRecords()` with `persistence_error`. Serialization/write behavior has not been built or exercised in this environment. Evidence sample is intentionally empty; no event is fabricated. The singleton still does not supply the full requested trial/world/entity/action schema because no operational trial pathway exists. Cross-process file locking and restart recovery are not implemented.

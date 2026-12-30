@@ -1,96 +1,113 @@
 package com.utdmod.marl.taskd;
 
-import java.io.File;
-import java.io.FileWriter;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.utdmod.UTDMod;
+
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Singleton Task D telemetry log with optional JSONL persistence.
- * Inputs and outputs are always logged when controllers and tasks run.
- * JSONL records appended under simulation_lab/marl_phase6b/results/telemetry.jsonl.
- * Server stop clears retained state.
- */
+/** Synchronous, durable JSONL telemetry for Task D. Failed records remain inspectable in memory. */
 public final class TaskDTelemetry {
-    private static final TaskDTelemetry INSTANCE = new TaskDTelemetry();
+    private static final TaskDTelemetry INSTANCE = new TaskDTelemetry(
+        Path.of("utd_logs", "taskd", "events.jsonl"));
+    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
 
-    private TaskDTelemetry() {}
+    private final Path telemetryPath;
+    private final List<Map<String, Object>> pending = new ArrayList<>();
+    private final List<Map<String, Object>> failedRecords = new ArrayList<>();
+    private long nextSequence;
+
+    private TaskDTelemetry(Path telemetryPath) { this.telemetryPath = telemetryPath; }
 
     public static TaskDTelemetry getInstance() { return INSTANCE; }
 
-    private final List<Map<String, Object>> events = new ArrayList<>();
-
-    private final String telemetryPath = "simulation_lab/marl_phase6b/results/telemetry.jsonl";
-
     public synchronized void recordContribution(TaskDContributionRecord record) {
-        Map<String, Object> e = new LinkedHashMap<>();
-        e.put("event", "contribution");
-        e.putAll(record.toMap());
-        events.add(e);
-        flush();
+        Map<String, Object> event = new LinkedHashMap<>();
+        event.put("event", "contribution");
+        if (record != null) event.putAll(record.toMap());
+        record(event);
     }
 
     public synchronized void recordDecision(TaskDDecision decision) {
-        Map<String, Object> e = new LinkedHashMap<>();
-        e.put("event", "decision");
-        e.putAll(decision.toMap());
-        events.add(e);
-        flush();
+        Map<String, Object> event = new LinkedHashMap<>();
+        event.put("event", "decision");
+        if (decision != null) event.putAll(decision.toMap());
+        record(event);
     }
 
     public synchronized void recordOutcome(Map<String, Object> outcome) {
-        Map<String, Object> e = new LinkedHashMap<>();
-        e.put("event", "outcome");
-        if (outcome != null) e.putAll(outcome);
-        events.add(e);
-        flush();
+        Map<String, Object> event = new LinkedHashMap<>();
+        event.put("event", "outcome");
+        if (outcome != null) event.putAll(outcome);
+        record(event);
     }
 
     public synchronized List<Map<String, Object>> events() {
-        return Collections.unmodifiableList(new ArrayList<>(events));
+        List<Map<String, Object>> result = new ArrayList<>(pending);
+        return Collections.unmodifiableList(result);
     }
 
-    public synchronized void clear() { events.clear(); }
+    /** Records that could not be persisted, including their assigned sequence and error text. */
+    public synchronized List<Map<String, Object>> failedRecords() {
+        return Collections.unmodifiableList(new ArrayList<>(failedRecords));
+    }
 
-    private void flush() {
+    public Path telemetryPath() { return telemetryPath; }
+
+    /** Flush any queued records. Throws on failure and never clears an unwritten record. */
+    public synchronized void flush() {
+        while (!pending.isEmpty()) persistOne(pending.get(0));
+    }
+
+    /** Compatibility method: clears only in-memory state after the caller has persisted it. */
+    public synchronized void clear() {
+        flush();
+        pending.clear();
+    }
+
+    private void record(Map<String, Object> body) {
+        Map<String, Object> envelope = new LinkedHashMap<>();
+        envelope.put("event_sequence", ++nextSequence);
+        envelope.put("timestamp_utc", Instant.now().toString());
+        envelope.put("experiment_id", TaskDConfig.experimentId);
+        envelope.putAll(body);
+        pending.add(envelope);
+        flush();
+    }
+
+    private void persistOne(Map<String, Object> event) {
         try {
-            File dir = new File(telemetryPath).getParentFile();
-            if (dir != null) dir.mkdirs();
-            try (FileWriter writer = new FileWriter(new File(telemetryPath), true)) {
-                for (Map<String, Object> e : events) {
-                    writer.write(jsonify(e) + "\n");
-                }
+            Path parent = telemetryPath.toAbsolutePath().getParent();
+            if (parent != null) Files.createDirectories(parent);
+            byte[] line = (JSON.toJson(event) + "\n").getBytes(StandardCharsets.UTF_8);
+            try (FileChannel channel = FileChannel.open(telemetryPath,
+                    StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.APPEND)) {
+                ByteBuffer buffer = ByteBuffer.wrap(line);
+                while (buffer.hasRemaining()) channel.write(buffer);
+                channel.force(true);
             }
-            events.clear();
-        } catch (IOException e) {
-            // I/O failures never abort field simulation; silently drop
+            pending.remove(0);
+        } catch (IOException error) {
+            Map<String, Object> failed = new LinkedHashMap<>(event);
+            failed.put("persistence_error", error.toString());
+            failedRecords.add(failed);
+            UTDMod.LOGGER.error("Task D telemetry write failed for sequence {} at {}. " +
+                "Record remains pending and is available from failedRecords().",
+                event.get("event_sequence"), telemetryPath.toAbsolutePath(), error);
+            throw new IllegalStateException("Task D telemetry write failed for sequence " +
+                event.get("event_sequence") + " at " + telemetryPath.toAbsolutePath(), error);
         }
-    }
-
-    private String jsonify(Map<String, Object> map) {
-        StringBuilder sb = new StringBuilder();
-        sb.append('{');
-        boolean first = true;
-        for (Map.Entry<String, Object> entry : map.entrySet()) {
-            if (!first) sb.append(',');
-            first = false;
-            sb.append('"').append(entry.getKey()).append('"');
-            sb.append(':');
-            sb.append(jsonValue(entry.getValue()));
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    private String jsonValue(Object val) {
-        if (val == null) return "null";
-        if (val instanceof String) return '"' + val.toString().replace("\\", "\\\\").replace("\"", "\\\"") + '"';
-        if (val instanceof Number) return val.toString();
-        if (val instanceof Boolean) return val.toString();
-        return '"' + val.toString().replace("\\", "\\\\").replace("\"", "\\\"") + '"';
     }
 }
