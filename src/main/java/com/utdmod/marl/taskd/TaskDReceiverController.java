@@ -26,7 +26,7 @@ public final class TaskDReceiverController {
             : controllerId;
         this.receiverRole = receiverRole;
         this.model = model;
-        this.telemetry = telemetry == null ? new TaskDTelemetry() : telemetry;
+        this.telemetry = telemetry == null ? TaskDTelemetry.getInstance() : telemetry;
     }
 
     public TaskDRole receiverRole() { return receiverRole; }
