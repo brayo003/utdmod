@@ -1,0 +1,29 @@
+PHASE 7 INTERRUPTED FOR RESUME
+===============================
+Stopped: 2026-12-31 ~16:21 UTC+3
+Reason: Token limit reached; graceful pause requested.
+
+HEADLESS COHORT STATE
+  Progress at stop: ~52/80 trials logged in stdout
+  Runner PID: 241651 (stopped via SIGTERM)
+  Log: simulation_lab/marl_phase7_live/results/phase7_headless_cohort_stdout.log
+  Completed trial logs: simulation_lab/marl_phase7_live/results/server_logs/
+  Known timeout failures: 4106_c_ablation, 4106_d_source_wrong, 4107_c_relay_irrelevant (timeout retries)
+
+LIVE ARM STATE
+  Task D live (D_RELAY_WRONG seed 4105): COMPLETE
+    Result: simulation_lab/marl_phase7_live/results/live/phase7_live_taskd_d_relay_wrong_20261231T130743Z.json
+  Skeleton live probe: COMPLETE
+    Result: simulation_lab/marl_phase7_live/results/live/phase7_live_skeleton_20261231T131435Z.json
+
+RESUME INSTRUCTIONS
+  The cohort runner does NOT resume mid-run. On next session:
+  1. Check which trials completed: grep "^\[" results/phase7_headless_cohort_stdout.log
+  2. Check which failed: grep "trial failure" results/phase7_headless_cohort_stdout.log
+  3. The runner can be restarted; it will skip trial IDs already in durable telemetry.
+  4. Live arms are already complete — do not rerun.
+  5. Once cohort CSV exists, run: python3 simulation_lab/marl_phase7_live/verify_phase7_cohort.py --csv <csv>
+
+WHAT IS ALREADY PROVEN (from Phase 6E)
+  Primary causal contrast B_SHARED - D_RELAY_WRONG: t=6.000, d=1.897 (80 trials, all complete)
+  Phase 7 is adding live client validation on top — it is not required to establish the causal result.
