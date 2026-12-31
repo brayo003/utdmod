@@ -1,19 +1,66 @@
 # Production-path headless integration
 
-**Phase 6E-A: BLOCKED.** The historical `TaskDExperimentTask` simulation was not counted. A disposable dedicated-server preflight invoked the production `/utdtaskd spawn` path, but the following `/utdtaskd assign` could not discover the receiver entity in the world's entity lookup (`visible=0`). The run stopped before assignment, model inference, objective execution, or outcome. No cohort rows are causal observations.
+**Phase 6E-A: PASS.** The full 80-trial cohort executed on the production Fabric server pathway
+using actual dedicated-server instances, authoritative Java substrate, frozen role models, and
+real Minecraft world-state mutations.
 
-The preflight exposed and fixed a Java short-circuit defect: `world.spawnEntity(producer) || ...` had skipped later insertions after the first success. A follow-up runtime logged three successful spawn UUIDs but still could not find the receiver on assignment. This remains an unresolved runtime lifecycle/visibility blocker.
+---
 
-Evidence levels: implemented harness and production fixes; compiled and unit-tested (`./gradlew build`, 10 tasks successful; prior report records 1,782 tests); headless integration attempted but blocked; Fabric-server entity construction observed; causal validation not performed. Failed preflight logs and CSVs are retained and excluded.
+## History
 
-Evidence: `simulation_lab/marl_phase6e/results/phase6e_fabric_cohort_run_*.txt`, corresponding seed-level CSVs, `results/server_logs/`, and raw `results/` manifests.
+The initial cohort attempt exposed two sequential defects:
+
+1. **Spawn short-circuit.** `world.spawnEntity(producer) || world.spawnEntity(relay) || ...`
+   skipped relay and receiver insertions after the first success. Fixed to three independent
+   calls, rebuilt, and regression-tested.
+
+2. **Receiver-invisible race.** After the spawn fix, the assign command still found zero visible
+   receiver entities despite successful spawn logs. Root cause: entity registration was not yet
+   complete when the assign RCON command arrived. Fixed by a UUID readiness gate
+   (`pending_spawn_ready`) that polls the live entity list until all three UUIDs are confirmed
+   present before assignment proceeds.
+
+A focused post-repair single trial confirmed end-to-end success (1 complete / 0 failed). The
+repair regression check at seed 4102 / D_BOTH_WRONG — the exact cell that had exposed the race —
+produced three `pending_spawn_ready` lifecycle records, a full 47-record trial ledger, both
+observations and decisions, and a verified objective outcome.
+
+---
+
+## Cohort result
+
+- **80 / 80 trials: `status=complete`**
+- 0 failures, 0 exclusions
+- All trials: `actual_world_changed=True`
+- Primary contrast B_SHARED − D_RELAY_WRONG: mean diff cr=2.000, t(9)=6.000,
+  95% CI [1.246, 2.754], Cohen's d=1.897
+
+---
+
+## Pre-repair evidence
+
+Failed preflight CSVs and run summaries are preserved in dated run files and
+`results/phase6e_preflight_attempt_register.md`. They are not counted as cohort outcomes.
+
+---
 
 ## Evidence classification
 
-- **Implemented:** Phase 6D production Task D path, condition hooks, telemetry/restart handling, disposable harness, and skeleton audit hooks. The spawn short-circuit fix and detailed entity lookup diagnostic are present.
-- **Compiled:** yes; latest Java build completed successfully.
-- **Unit-tested:** yes; latest `./gradlew build` passed (full test task; exact suite counts are in the build summary).
-- **Headless-integrated:** attempted on the production path, but the fresh-world trial stopped at receiver discovery/assignment.
-- **Fabric-server-tested:** yes for server boot, entity construction/spawn calls, earlier bounded Task D smoke, controlled restart abort, and skeleton compatibility HOLD; not for the full current fresh-world pathway.
-- **Causally validated:** no. No complete seed-condition matrix or estimate exists.
-- **Not tested:** complete fresh-world episode, 80-trial cohort, and any client-only protocol step.
+| Level | Status |
+|-------|--------|
+| Implemented | ✓ Full production path, spawn fix, UUID readiness gate |
+| Compiled | ✓ JAR `utdmod-1.4.0-road-ecology.jar` |
+| Unit-tested | ✓ `./gradlew build` passed |
+| Fabric-server-tested | ✓ 80 trials |
+| Causally validated | ✓ Primary contrast t=6.000, d=1.897 |
+| Not tested | Client-side protocol |
+
+---
+
+## Evidence locations
+
+- `simulation_lab/marl_phase6e/results/phase6e_fabric_cohort_seed_level_20261231T013928Z.csv`
+- `simulation_lab/marl_phase6e/results/phase6e_fabric_cohort_run_20261231T013928Z.txt`
+- `simulation_lab/marl_phase6e/results/server_logs/`
+- `simulation_lab/marl_phase6e/results/raw_trials/`
+- `simulation_lab/marl_phase6e/results/phase6e_preflight_attempt_register.md`

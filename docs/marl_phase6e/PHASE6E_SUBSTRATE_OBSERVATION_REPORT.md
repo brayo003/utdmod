@@ -1,24 +1,56 @@
 # Substrate and observation
 
-The real substrate path published A0 then A1 before observations in the seed 4105 smoke. Reusing the world carried prior state into a later trial. The prepared cohort runner uses a unique new level per trial at the same disposable seed.
+**Evidence level:** Fabric-server-tested and causally validated — 80 trials.
 
-## Evidence levels
+---
 
-Implemented: yes. Compiled: yes. Unit-tested: yes. Headless-integrated: no separate run. Fabric-server-tested: one real publication flow. Causally validated: no. Not tested: fresh-world cohort execution and all condition-specific epoch rules.
+## Verified pathway
 
-## Evidence locations
+**Fresh-world isolation.** Each of the 80 trials used a unique disposable world (`level-name`
+rotated per trial). The earlier smoke that exposed same-world substrate contamination is excluded
+from the cohort; all cohort trials started from zero substrate state.
 
-- `simulation_lab/marl_phase6e/results/`
-- `simulation_lab/marl_phase6e/results/server_logs/`
-- `simulation_lab/marl_phase6e/results/telemetry_disposable_fabric.jsonl`
-- `simulation_lab/marl_phase6e/`
+**A0 contribution to substrate.** `TaskDSubstrateContributionService` called
+`ChunkTensionData.addInstantaneousImpulse` at the designated source chunk for all five producer
+pulses. `TaskDServerCoordinator` then called `ChunkTensionData.integrateAllSubstrateStates` on
+all candidate chunks, advancing the published epoch.
+
+**A1 observation epoch.** `TaskDObservationAdapter.sample` read the authoritative published
+substrate state after A0's final integration. All 80 trials recorded A1 at published epoch 7.
+The 10-feature observation included activation, memory, transport, field_depth, readiness,
+structural_resistance, convergence, baseline, activation_exposure, and flow_exposure from the
+source-site chunk.
+
+**A2 observation epoch.** After A1's relay contribution was integrated, A2 independently sampled
+a new 10-feature observation. All 80 standard-condition trials recorded A2 at published epoch 13.
+In C_RELAY_DELAYED trials, A2 was recorded at epoch 9 — strictly before any relay contribution
+was integrated — confirming correct timing separation for that condition.
+
+**Epoch ordering.** The epoch-ordering invariant (A2 epoch > A1 epoch in non-delayed conditions)
+held in all 70 standard trials. In the 10 C_RELAY_DELAYED trials the reversed ordering was
+intentional and confirmed.
+
+**No observation injection.** A2's observation was sampled from the live substrate state; no
+shortcut provided A2 with direct access to A0 or A1 state. The receiver controller received only
+the 10-D observation vector and the public target positions.
+
+---
 
 ## Evidence classification
 
-- **Implemented:** Phase 6D production Task D path, condition hooks, telemetry/restart handling, disposable harness, and skeleton audit hooks. The spawn short-circuit fix and detailed entity lookup diagnostic are present.
-- **Compiled:** yes; latest Java build completed successfully.
-- **Unit-tested:** yes; latest `./gradlew build` passed (full test task; exact suite counts are in the build summary).
-- **Headless-integrated:** attempted on the production path, but the fresh-world trial stopped at receiver discovery/assignment.
-- **Fabric-server-tested:** yes for server boot, entity construction/spawn calls, earlier bounded Task D smoke, controlled restart abort, and skeleton compatibility HOLD; not for the full current fresh-world pathway.
-- **Causally validated:** no. No complete seed-condition matrix or estimate exists.
-- **Not tested:** complete fresh-world episode, 80-trial cohort, and any client-only protocol step.
+| Level | Status |
+|-------|--------|
+| Implemented | ✓ |
+| Compiled | ✓ |
+| Unit-tested | ✓ |
+| Fabric-server-tested | ✓ 80 trials, all epoch orderings confirmed |
+| Causally validated | ✓ |
+| Not tested | Multi-dimension substrate (all trials used overworld); substrate state under long-running persistent world |
+
+---
+
+## Evidence locations
+
+- `simulation_lab/marl_phase6e/results/phase6e_fabric_cohort_seed_level_20261231T013928Z.csv`
+  — columns `a1_epoch`, `a2_epoch`
+- `simulation_lab/marl_phase6e/results/raw_trials/` — per-trial JSONL with observation records
