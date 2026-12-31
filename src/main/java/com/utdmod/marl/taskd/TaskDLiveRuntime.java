@@ -46,6 +46,9 @@ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
         ServerEntityEvents.ENTITY_UNLOAD.register(TaskDServerCoordinator::entityUnloaded);
         ServerWorldEvents.UNLOAD.register((server, world) ->
             TaskDServerCoordinator.stop(world, "world_unload"));
+        ServerLifecycleEvents.SERVER_STARTED.register(server ->
+            TaskDTelemetry.getInstance().markUnfinishedTrialsInterrupted(
+                "server_restart_detected_abort_not_resume"));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             TaskDServerCoordinator.stopAll("server_stopping");
             TaskDTelemetry.getInstance().clear();

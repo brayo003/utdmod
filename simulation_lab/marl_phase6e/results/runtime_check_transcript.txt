@@ -1,0 +1,55 @@
+Phase 6E disposable runtime transcript summary
+==============================================
+
+Artifact source: build/libs/utdmod-1.4.0-road-ecology.jar
+Artifact SHA-256: 5eca81b83c8c8a96ceedcc7304db0f9e01cf25b5087edea5e68f60a9c779e2dd
+Server target: /tmp/utd-marl-phase6e-server
+Server world: phase6e_disposable_world
+No client was launched.
+
+Successful Fabric boot evidence:
+- Minecraft 1.20.4
+- Fabric Loader 0.18.1
+- Java 17
+- UTD mod 1.4.0-road-ecology
+- RCON 127.0.0.1:25595
+- Logs: server_logs/phase6e_static_fix_restart.log, phase6e_recovery_probe.log,
+  phase6e_recovery_after_kill.log, phase6e_skeleton_disabledtaskd_rerun.log,
+  phase6e_combined_enabled.log
+
+Task D B_SHARED smoke (seed 4105):
+- RCON spawned producer, relay and receiver, assigned trial phase6e_resume_4105,
+  and started it.
+- A1 observation publication epoch: 7.
+- A2 observation publication epoch: 13.
+- Both observations had 10 features.
+- A1 action: 2. A2 action: 2.
+- Actual objective completed: true. Actual world changed: true.
+- Joint success: true for this smoke only; no cohort inference is made.
+- Trial was retired only after its durable outcome.
+
+Restart recovery:
+- Trial phase6e_restart_probe_4105 was initialized and then the verified disposable
+  server PID was interrupted.
+- On restart, telemetry recorded one trial_interrupted with reason
+  server_restart_detected_abort_not_resume and recovery_policy abort_not_resume.
+- The trial had one initialization, zero outcomes and one interruption record.
+- After respawning/reassigning entities, reusing the same trial ID was refused because
+  it already appeared in durable telemetry.
+
+Skeleton audit:
+- With Task D disabled and skeleton enabled, an actual skeleton was summoned.
+- Policy: stage5e_A_seed2000_B_receiver_two_head_v1.
+- Compatibility: false; historical observation and action schemas are incompatible.
+- Production actuator probe returned HOLD fallback; applied=0, executed=0.
+- Task D enabled / skeleton disabled was also observed in a separate server profile.
+- The combined enabled profile booted and was stopped before more probe commands.
+
+Contamination finding:
+- A second trial in the same world started with nonzero carried substrate values.
+- Same-world episodes are not independent causal replicates.
+- The prepared full cohort runner uses one distinct fresh world per trial.
+
+See telemetry_disposable_fabric.jsonl for the complete durable event ledger and
+server_logs/ for raw server output. Earlier pre-fix restart failure is retained in
+server_restart_failure_before_fix.log and server_restart_failure_before_fix.txt.

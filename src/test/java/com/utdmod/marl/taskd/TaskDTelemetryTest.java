@@ -53,6 +53,54 @@ class TaskDTelemetryTest {
         assertTrue(telemetry.failedRecords().get(0).containsKey("persistence_error"));
     }
 
+    @Test
+    void restartRecoveryMarksUnfinishedTrialAbortedAndPreventsReuse() {
+        Path file = tempDir.resolve("recovery.jsonl");
+        TaskDTelemetry firstProcess = new TaskDTelemetry(file);
+        firstProcess.recordEvent("trial_initialized", java.util.Map.of(
+            "trial_id", "trial-crash", "experiment_id", "experiment"));
+        firstProcess.recordEvent("contribution", java.util.Map.of("trial_id", "trial-crash"));
+
+        TaskDTelemetry restarted = new TaskDTelemetry(file);
+        assertTrue(restarted.hasTrialInitialization("trial-crash"));
+        assertEquals(List.of("trial-crash"), restarted.markUnfinishedTrialsInterrupted(
+            "server_restart_detected_abort_not_resume"));
+        assertTrue(restarted.markUnfinishedTrialsInterrupted("second_start").isEmpty());
+        assertTrue(restarted.hasTrialInitialization("trial-crash"));
+        List<String> lines;
+        try {
+            lines = Files.readAllLines(file);
+        } catch (IOException error) {
+            throw new AssertionError(error);
+        }
+        JsonObject last = parse(lines.get(lines.size() - 1));
+        assertEquals("trial_interrupted", last.get("event").getAsString());
+        assertEquals("abort_not_resume", last.get("recovery_policy").getAsString());
+    }
+
+    @Test
+    void completedTrialIsNotRecoveredAsInterrupted() {
+        Path file = tempDir.resolve("completed.jsonl");
+        TaskDTelemetry telemetry = new TaskDTelemetry(file);
+        telemetry.recordEvent("trial_initialized", java.util.Map.of("trial_id", "trial-done"));
+        telemetry.recordOutcome(java.util.Map.of("trial_id", "trial-done", "joint_success", false));
+
+        TaskDTelemetry restarted = new TaskDTelemetry(file);
+        assertTrue(restarted.markUnfinishedTrialsInterrupted("server_restart").isEmpty());
+    }
+
+    @Test
+    void onlyDurableOutcomeMakesTrialEligibleForRetirement() {
+        Path file = tempDir.resolve("retirement.jsonl");
+        TaskDTelemetry telemetry = new TaskDTelemetry(file);
+        telemetry.recordEvent("trial_initialized", java.util.Map.of("trial_id", "trial-open"));
+        telemetry.recordEvent("trial_initialized", java.util.Map.of("trial_id", "trial-done"));
+        telemetry.recordOutcome(java.util.Map.of("trial_id", "trial-done", "joint_success", false));
+
+        assertFalse(telemetry.hasTrialOutcome("trial-open"));
+        assertTrue(telemetry.hasTrialOutcome("trial-done"));
+    }
+
     private static JsonObject parse(String line) {
         return JsonParser.parseString(line).getAsJsonObject();
     }

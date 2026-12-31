@@ -46,6 +46,9 @@ public final class TaskDCommands {
                     .then(CommandManager.argument("trialId", StringArgumentType.word())
                         .executes(TaskDCommands::start)))
                 .then(CommandManager.literal("stop").executes(TaskDCommands::stop))
+                .then(CommandManager.literal("retire")
+                    .then(CommandManager.argument("trialId", StringArgumentType.word())
+                        .executes(TaskDCommands::retire)))
                 .then(CommandManager.literal("export").executes(TaskDCommands::export))));
     }
 
@@ -79,7 +82,12 @@ public final class TaskDCommands {
             place(producer, producerPos);
             place(relay, relayPos);
             place(receiver, receiverPos);
-            if (!world.spawnEntity(producer) || !world.spawnEntity(relay) || !world.spawnEntity(receiver)) {
+            // Keep each insertion as a separate statement: boolean OR short-circuits after the
+            // first successful spawn, which previously left the relay and receiver uncreated.
+            boolean producerSpawned = world.spawnEntity(producer);
+            boolean relaySpawned = world.spawnEntity(relay);
+            boolean receiverSpawned = world.spawnEntity(receiver);
+            if (!producerSpawned || !relaySpawned || !receiverSpawned) {
                 producer.discard(); relay.discard(); receiver.discard();
                 throw new IllegalStateException("server rejected one or more Task D entities");
             }
@@ -103,8 +111,9 @@ public final class TaskDCommands {
         String trialId = StringArgumentType.getString(context, "trialId");
         String condition = StringArgumentType.getString(context, "condition").toUpperCase(java.util.Locale.ROOT);
         int seed = IntegerArgumentType.getInteger(context, "seed");
-        if (!"B_SHARED".equals(condition) && !"D_RELAY_WRONG".equals(condition)) {
-            source.sendError(Text.literal("[utdtaskd] condition must be B_SHARED or D_RELAY_WRONG"));
+        if (!com.utdmod.marl.taskd.TaskDContract.isValidCondition(condition)) {
+            source.sendError(Text.literal("[utdtaskd] condition must be one of "
+                + String.join(", ", com.utdmod.marl.taskd.TaskDContract.CONDITIONS)));
             return 0;
         }
         try {
@@ -116,9 +125,9 @@ public final class TaskDCommands {
             TaskDPolicyModel relayModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.RELAY);
             TaskDPolicyModel receiverModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.DECIDER);
             String experimentId = TaskDConfig.experimentId;
-            producer.assign(experimentId, trialId, producer.getBlockPos());
-            relay.assign(experimentId, trialId, relay.getBlockPos());
-            receiver.assign(experimentId, trialId, receiver.getBlockPos());
+            producer.assign(experimentId, trialId, condition, producer.getBlockPos());
+            relay.assign(experimentId, trialId, condition, relay.getBlockPos());
+            receiver.assign(experimentId, trialId, condition, receiver.getBlockPos());
             relay.setModelIdentity(relayModel.policyId());
             receiver.setModelIdentity(receiverModel.policyId());
             TaskDConfig.setPolicySeed(seed);
@@ -137,9 +146,15 @@ public final class TaskDCommands {
     private static int start(CommandContext<ServerCommandSource> context) {
         ServerCommandSource source = context.getSource();
         String trialId = StringArgumentType.getString(context, "trialId");
-        String condition = TaskDConfig.PLACEMENT_WRONG.equals(TaskDConfig.relayPlacement)
-            ? "D_RELAY_WRONG" : "B_SHARED";
         try {
+            TaskDProducerEntity producer = exactlyAssigned(source.getWorld(), TaskDProducerEntity.class, trialId);
+            TaskDRelayEntity relay = exactlyAssigned(source.getWorld(), TaskDRelayEntity.class, trialId);
+            TaskDReceiverEntity receiver = exactlyAssigned(source.getWorld(), TaskDReceiverEntity.class, trialId);
+            String condition = producer.conditionId();
+            if (condition.isBlank() || !condition.equals(relay.conditionId())
+                    || !condition.equals(receiver.conditionId())) {
+                throw new IllegalStateException("all three entities must carry the same assigned corrected condition");
+            }
             TaskDServerCoordinator.start(source.getWorld(), trialId, condition, TaskDConfig.policySeed);
             auditOperator(source, "start", "trial=" + trialId + " condition=" + condition);
             source.sendFeedback(() -> Text.literal("[utdtaskd] started trial=" + trialId + " condition=" + condition), false);
@@ -158,6 +173,36 @@ public final class TaskDCommands {
         return 1;
     }
 
+    private static int retire(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        String trialId = StringArgumentType.getString(context, "trialId");
+        try {
+            if (TaskDServerCoordinator.activeTrial(source.getWorld(), trialId)) {
+                throw new IllegalStateException("cannot retire entities while their trial is active");
+            }
+            if (!TaskDTelemetry.getInstance().hasTrialOutcome(trialId)) {
+                throw new IllegalStateException("only a trial with a durable outcome can be retired");
+            }
+            TaskDProducerEntity producer = exactlyAssigned(source.getWorld(), TaskDProducerEntity.class, trialId);
+            TaskDRelayEntity relay = exactlyAssigned(source.getWorld(), TaskDRelayEntity.class, trialId);
+            TaskDReceiverEntity receiver = exactlyAssigned(source.getWorld(), TaskDReceiverEntity.class, trialId);
+            List<String> uuids = List.of(producer.getUuidAsString(), relay.getUuidAsString(),
+                receiver.getUuidAsString());
+            producer.discard();
+            relay.discard();
+            receiver.discard();
+            TaskDTelemetry.getInstance().recordEvent("entities_retired", Map.of(
+                "trial_id", trialId, "entity_uuids", uuids,
+                "server_tick", TensionTraceClock.getServerTick() + 1L));
+            auditOperator(source, "retire", "trial=" + trialId + " entities=" + uuids);
+            source.sendFeedback(() -> Text.literal("[utdtaskd] retired completed trial " + trialId), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] retire refused: " + error.getMessage()));
+            return 0;
+        }
+    }
+
     private static int export(CommandContext<ServerCommandSource> context) {
         ServerCommandSource source = context.getSource();
         try {
@@ -173,11 +218,27 @@ public final class TaskDCommands {
     }
 
     private static <T extends TaskDAgentEntity> T unassigned(ServerWorld world, Class<T> type) {
+        List<T> all = world.getEntitiesByClass(type, allWorld(world), entity -> true);
         List<T> found = world.getEntitiesByClass(type, allWorld(world),
             entity -> entity.isAlive() && entity.trialId().isBlank());
         if (found.size() != 1) {
             throw new IllegalStateException("exactly one unassigned " + type.getSimpleName()
-                + " is required; found " + found.size());
+                + " is required; found " + found.size() + "; visible=" + all.size()
+                + "; states=" + all.stream().map(entity -> entity.getUuidAsString()
+                    + ":alive=" + entity.isAlive() + ":trial=" + entity.trialId())
+                    .collect(java.util.stream.Collectors.joining(",")));
+        }
+        return found.get(0);
+    }
+
+    private static <T extends TaskDAgentEntity> T exactlyAssigned(ServerWorld world,
+                                                                  Class<T> type,
+                                                                  String trialId) {
+        List<T> found = world.getEntitiesByClass(type, allWorld(world),
+            entity -> entity.isAlive() && trialId.equals(entity.trialId()));
+        if (found.size() != 1) {
+            throw new IllegalStateException("exactly one assigned " + type.getSimpleName()
+                + " is required for " + trialId + "; found " + found.size());
         }
         return found.get(0);
     }

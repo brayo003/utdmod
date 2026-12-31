@@ -1,0 +1,432 @@
+diff --git a/src/main/java/com/utdmod/command/TaskDCommands.java b/src/main/java/com/utdmod/command/TaskDCommands.java
+index 8e7bbfa..ac27c8d 100644
+--- a/src/main/java/com/utdmod/command/TaskDCommands.java
++++ b/src/main/java/com/utdmod/command/TaskDCommands.java
+@@ -103,8 +103,9 @@ public final class TaskDCommands {
+         String trialId = StringArgumentType.getString(context, "trialId");
+         String condition = StringArgumentType.getString(context, "condition").toUpperCase(java.util.Locale.ROOT);
+         int seed = IntegerArgumentType.getInteger(context, "seed");
+-        if (!"B_SHARED".equals(condition) && !"D_RELAY_WRONG".equals(condition)) {
+-            source.sendError(Text.literal("[utdtaskd] condition must be B_SHARED or D_RELAY_WRONG"));
++        if (!com.utdmod.marl.taskd.TaskDContract.isValidCondition(condition)) {
++            source.sendError(Text.literal("[utdtaskd] condition must be one of "
++                + String.join(", ", com.utdmod.marl.taskd.TaskDContract.CONDITIONS)));
+             return 0;
+         }
+         try {
+@@ -116,9 +117,9 @@ public final class TaskDCommands {
+             TaskDPolicyModel relayModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.RELAY);
+             TaskDPolicyModel receiverModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.DECIDER);
+             String experimentId = TaskDConfig.experimentId;
+-            producer.assign(experimentId, trialId, producer.getBlockPos());
+-            relay.assign(experimentId, trialId, relay.getBlockPos());
+-            receiver.assign(experimentId, trialId, receiver.getBlockPos());
++            producer.assign(experimentId, trialId, condition, producer.getBlockPos());
++            relay.assign(experimentId, trialId, condition, relay.getBlockPos());
++            receiver.assign(experimentId, trialId, condition, receiver.getBlockPos());
+             relay.setModelIdentity(relayModel.policyId());
+             receiver.setModelIdentity(receiverModel.policyId());
+             TaskDConfig.setPolicySeed(seed);
+@@ -137,9 +138,15 @@ public final class TaskDCommands {
+     private static int start(CommandContext<ServerCommandSource> context) {
+         ServerCommandSource source = context.getSource();
+         String trialId = StringArgumentType.getString(context, "trialId");
+-        String condition = TaskDConfig.PLACEMENT_WRONG.equals(TaskDConfig.relayPlacement)
+-            ? "D_RELAY_WRONG" : "B_SHARED";
+         try {
++            TaskDProducerEntity producer = exactlyAssigned(source.getWorld(), TaskDProducerEntity.class, trialId);
++            TaskDRelayEntity relay = exactlyAssigned(source.getWorld(), TaskDRelayEntity.class, trialId);
++            TaskDReceiverEntity receiver = exactlyAssigned(source.getWorld(), TaskDReceiverEntity.class, trialId);
++            String condition = producer.conditionId();
++            if (condition.isBlank() || !condition.equals(relay.conditionId())
++                    || !condition.equals(receiver.conditionId())) {
++                throw new IllegalStateException("all three entities must carry the same assigned corrected condition");
++            }
+             TaskDServerCoordinator.start(source.getWorld(), trialId, condition, TaskDConfig.policySeed);
+             auditOperator(source, "start", "trial=" + trialId + " condition=" + condition);
+             source.sendFeedback(() -> Text.literal("[utdtaskd] started trial=" + trialId + " condition=" + condition), false);
+@@ -182,6 +189,18 @@ public final class TaskDCommands {
+         return found.get(0);
+     }
+ 
++    private static <T extends TaskDAgentEntity> T exactlyAssigned(ServerWorld world,
++                                                                  Class<T> type,
++                                                                  String trialId) {
++        List<T> found = world.getEntitiesByClass(type, allWorld(world),
++            entity -> entity.isAlive() && trialId.equals(entity.trialId()));
++        if (found.size() != 1) {
++            throw new IllegalStateException("exactly one assigned " + type.getSimpleName()
++                + " is required for " + trialId + "; found " + found.size());
++        }
++        return found.get(0);
++    }
++
+     private static void requireCandidateChunksLoaded(ServerWorld world) {
+         for (ChunkPos chunk : com.utdmod.marl.taskd.TaskDContract.CANDIDATE_CHUNKS) {
+             if (!world.isChunkLoaded(chunk.x, chunk.z)) {
+diff --git a/src/main/java/com/utdmod/entity/TaskDAgentEntity.java b/src/main/java/com/utdmod/entity/TaskDAgentEntity.java
+index 665c424..b15a643 100644
+--- a/src/main/java/com/utdmod/entity/TaskDAgentEntity.java
++++ b/src/main/java/com/utdmod/entity/TaskDAgentEntity.java
+@@ -18,6 +18,7 @@ import java.util.Set;
+ public abstract class TaskDAgentEntity extends Entity {
+     private String experimentId = TaskDConfig.DEFAULT_EXPERIMENT_ID;
+     private String trialId = "";
++    private String conditionId = "";
+     private BlockPos assignedPosition;
+     private String modelIdentity = "";
+     private final Set<String> completedOperations = new LinkedHashSet<>();
+@@ -33,6 +34,7 @@ public abstract class TaskDAgentEntity extends Entity {
+ 
+     public String experimentId() { return experimentId; }
+     public String trialId() { return trialId; }
++    public String conditionId() { return conditionId; }
+     public BlockPos assignedPosition() { return assignedPosition; }
+     public String modelIdentity() { return modelIdentity; }
+     public boolean persistedRoleValid() { return persistedRoleValid; }
+@@ -41,6 +43,11 @@ public abstract class TaskDAgentEntity extends Entity {
+     }
+ 
+     public void assign(String experimentId, String trialId, BlockPos assignedPosition) {
++        assign(experimentId, trialId, "", assignedPosition);
++    }
++
++    public void assign(String experimentId, String trialId, String conditionId,
++                       BlockPos assignedPosition) {
+         if (!persistedRoleValid) throw new IllegalStateException("saved Task D role does not match entity type");
+         if (experimentId == null || experimentId.isBlank()) {
+             throw new IllegalArgumentException("experiment id must be non-blank");
+@@ -48,9 +55,13 @@ public abstract class TaskDAgentEntity extends Entity {
+         if (trialId == null || trialId.isBlank()) {
+             throw new IllegalArgumentException("trial id must be non-blank");
+         }
++        if (!conditionId.isBlank() && !com.utdmod.marl.taskd.TaskDContract.isValidCondition(conditionId)) {
++            throw new IllegalArgumentException("condition is not in the corrected Task D contract: " + conditionId);
++        }
+         if (assignedPosition == null) throw new IllegalArgumentException("assigned position is required");
+         this.experimentId = experimentId;
+         this.trialId = trialId;
++        this.conditionId = conditionId == null ? "" : conditionId;
+         this.assignedPosition = assignedPosition.toImmutable();
+     }
+ 
+@@ -71,6 +82,7 @@ public abstract class TaskDAgentEntity extends Entity {
+     protected void readCustomDataFromNbt(NbtCompound nbt) {
+         experimentId = nbt.getString("TaskDExperimentId");
+         trialId = nbt.getString("TaskDTrialId");
++        conditionId = nbt.getString("TaskDConditionId");
+         modelIdentity = nbt.getString("TaskDModelIdentity");
+         persistedRoleValid = nbt.contains("TaskDRole")
+             && taskRole().name().equals(nbt.getString("TaskDRole"));
+@@ -91,6 +103,7 @@ public abstract class TaskDAgentEntity extends Entity {
+         nbt.putString("TaskDRole", taskRole().name());
+         nbt.putString("TaskDExperimentId", experimentId);
+         nbt.putString("TaskDTrialId", trialId);
++        nbt.putString("TaskDConditionId", conditionId);
+         nbt.putString("TaskDModelIdentity", modelIdentity);
+         if (assignedPosition != null) {
+             nbt.putInt("TaskDAssignedX", assignedPosition.getX());
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+index 454e1f7..1579100 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDLiveRuntime.java
+@@ -46,6 +46,9 @@ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
+         ServerEntityEvents.ENTITY_UNLOAD.register(TaskDServerCoordinator::entityUnloaded);
+         ServerWorldEvents.UNLOAD.register((server, world) ->
+             TaskDServerCoordinator.stop(world, "world_unload"));
++        ServerLifecycleEvents.SERVER_STARTED.register(server ->
++            TaskDTelemetry.getInstance().markUnfinishedTrialsInterrupted(
++                "server_restart_detected_abort_not_resume"));
+         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+             TaskDServerCoordinator.stopAll("server_stopping");
+             TaskDTelemetry.getInstance().clear();
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDServerCoordinator.java b/src/main/java/com/utdmod/marl/taskd/TaskDServerCoordinator.java
+index 01f6b66..21a45d1 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDServerCoordinator.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDServerCoordinator.java
+@@ -42,10 +42,13 @@ public final class TaskDServerCoordinator {
+         if (!TaskDConfig.telemetryEnabled) {
+             throw new IllegalStateException("marl_taskd_telemetry_enabled must be true");
+         }
+-        if (!"B_SHARED".equals(condition) && !"D_RELAY_WRONG".equals(condition)) {
+-            throw new IllegalArgumentException("live condition must be B_SHARED or D_RELAY_WRONG");
++        if (!TaskDContract.isValidCondition(condition)) {
++            throw new IllegalArgumentException("condition is outside corrected Task D contract: " + condition);
+         }
+         if (trialId == null || trialId.isBlank()) throw new IllegalArgumentException("trial id is required");
++        if (TaskDTelemetry.getInstance().hasTrialInitialization(trialId)) {
++            throw new IllegalStateException("trial id already appears in durable telemetry and cannot be reused: " + trialId);
++        }
+         if (seed < TaskDConfig.MIN_POLICY_SEED || seed > TaskDConfig.MAX_POLICY_SEED) {
+             throw new IllegalArgumentException("seed must be in the frozen 4101..4110 cohort");
+         }
+@@ -180,7 +183,10 @@ public final class TaskDServerCoordinator {
+             this.condition = condition;
+             this.seed = seed;
+             // Same scenario seed yields the same hidden answer in paired B_SHARED / D_RELAY_WRONG trials.
+-            this.hiddenBit = new Random(seed).nextInt(2);
++            Random scenario = new Random(seed * 6364136223846793005L + 1442695040888963407L);
++            this.hiddenBit = scenario.nextInt(2);
++            scenario.nextInt(2); // receiver-site draw retained from the Phase 4 corrective scenario
++            scenario.nextInt(4); // distance draw retained from the Phase 4 corrective scenario
+             this.producer = producer;
+             this.relay = relay;
+             this.receiver = receiver;
+@@ -210,8 +216,9 @@ public final class TaskDServerCoordinator {
+ 
+         private void producerPulse() {
+             ChunkPos source = TaskDGeometry.sourceChunk(hiddenBit);
++            if (sourceWrong()) source = TaskDGeometry.oppositeSource(source);
+             requireApplied(producer.contribute(trialId + ":A0:" + pulse, runtime, source,
+-                TaskDContract.CONTRIB_COUNT, true), "A0 producer contribution");
++                TaskDContract.CONTRIB_COUNT, usesContribution()), "A0 producer contribution", usesContribution());
+             publish("A0");
+             pulse++;
+             if (pulse >= TaskDContract.PRODUCER_SUBSTEPS) {
+@@ -236,6 +243,10 @@ public final class TaskDServerCoordinator {
+                 phase = Phase.RELAY_NOOP_ADVANCE;
+                 pulse = 0;
+                 dueTick = currentServerTick() + TaskDContract.TICK_STEP;
++            } else if (relayDelayed()) {
++                phase = Phase.INTERPHASE_TO_DECIDER;
++                pulse = 0;
++                dueTick = currentServerTick() + TaskDContract.TICK_STEP;
+             } else {
+                 phase = Phase.RELAY_CONTRIBUTE;
+                 pulse = 0;
+@@ -245,10 +256,19 @@ public final class TaskDServerCoordinator {
+ 
+         private void relayPulse() {
+             ChunkPos intended = TaskDGeometry.relayChunkForAction(relayAction);
+-            ChunkPos target = "D_RELAY_WRONG".equals(condition)
++            ChunkPos target = relayWrong()
+                 ? TaskDGeometry.oppositeRelay(intended) : intended;
+-            requireApplied(relay.contribute(trialId + ":A1:" + pulse, runtime, target,
+-                TaskDContract.CONTRIB_COUNT, true), "A1 relay contribution");
++            if (relayIrrelevant()) {
++                requireApplied(relay.contribute(trialId + ":A1:" + pulse + ":0", runtime,
++                    TaskDContract.RELAY_SITE_0, TaskDContract.RELAY_IRRELEVANT_COUNT_PER_SITE,
++                    usesContribution()), "A1 irrelevant relay site 0", usesContribution());
++                requireApplied(relay.contribute(trialId + ":A1:" + pulse + ":1", runtime,
++                    TaskDContract.RELAY_SITE_1, TaskDContract.RELAY_IRRELEVANT_COUNT_PER_SITE,
++                    usesContribution()), "A1 irrelevant relay site 1", usesContribution());
++            } else {
++                requireApplied(relay.contribute(trialId + ":A1:" + pulse, runtime, target,
++                    TaskDContract.CONTRIB_COUNT, usesContribution()), "A1 relay contribution", usesContribution());
++            }
+             publish("A1");
+             pulse++;
+             if (pulse >= TaskDContract.RELAY_STEPS) {
+@@ -265,6 +285,11 @@ public final class TaskDServerCoordinator {
+                 receiver.getUuidAsString(), TaskDRole.DECIDER,
+                 TaskDContract.RELAY_DECIDER.x, TaskDContract.RELAY_DECIDER.z,
+                 1.0, 0.0, (seed & 0xFFFF) / 65535.0, currentServerTick(), runtime::isChunkLoaded);
++            TaskDObservation rawObservation = observation;
++            if (relayCleared()) {
++                observation = observation.withControlledSubstrateOverride(
++                    new double[TaskDContract.SUBSTRATE_DIM], "C_RELAY_CLEARED");
++            }
+             recordObservation("A2", observation);
+             TaskDDecision decision = receiver.infer(observation, currentServerTick());
+             recordActionRequested(receiver.getUuidAsString(), "minecraft_objective",
+@@ -274,20 +299,38 @@ public final class TaskDServerCoordinator {
+             int selectedBit = TaskDMinecraftObjective.targetIndexForAction(decision.effectiveAction());
+             boolean a1Success = relayAction > 0 && relayAction - 1 == hiddenBit;
+             boolean a2Success = worldAction.executed() && selectedBit == hiddenBit;
++            double a1Reward = relayAction == 0 ? -0.2 : a1Success ? 1.0 : -1.0;
++            double a2Reward = decision.effectiveAction() == 0 ? -0.2 : a2Success ? 1.0 : -1.0;
++            boolean jointSuccess = a1Success && a2Success;
++            double collectiveReward = a1Reward + a2Reward + (jointSuccess ? 0.5 : 0.0);
+             Map<String, Object> outcome = identityEvent();
+             outcome.put("condition", condition);
+             outcome.put("seed", seed);
+             outcome.put("a1_action", relayAction);
+             outcome.put("a1_success", a1Success);
++            outcome.put("a1_reward", a1Reward);
+             outcome.put("a2_action", decision.effectiveAction());
+             outcome.put("a2_success", a2Success);
++            outcome.put("a2_reward", a2Reward);
+             outcome.put("actual_objective_completed", worldAction.executed());
+             outcome.put("actual_world_changed", worldAction.changedWorld());
+             outcome.put("hidden_bit", hiddenBit);
+-            outcome.put("joint_success", a1Success && a2Success);
++            outcome.put("joint_success", jointSuccess);
++            outcome.put("collective_reward", collectiveReward);
++            outcome.put("a2_raw_observation", rawObservation.toMap());
++            outcome.put("a2_effective_observation", observation.toMap());
+             outcome.put("server_tick", currentServerTick());
+             outcome.put("published_epoch_id", runtime.data().getPublishedEpochId());
+             outcome.put("published_tick", runtime.data().getPublishedTick());
++            if (relayDelayed() && relayAction > 0) {
++                ChunkPos delayedTarget = TaskDGeometry.relayChunkForAction(relayAction);
++                for (int i = 0; i < TaskDContract.RELAY_STEPS; i++) {
++                    requireApplied(relay.contribute(trialId + ":A1:delayed:" + i, runtime,
++                        delayedTarget, TaskDContract.CONTRIB_COUNT, usesContribution()),
++                        "delayed A1 relay contribution", usesContribution());
++                    publish("A1_DELAYED_AFTER_A2");
++                }
++            }
+             TaskDTelemetry.getInstance().recordOutcome(outcome);
+             cleanupObjective();
+             done = true;
+@@ -338,13 +381,26 @@ public final class TaskDServerCoordinator {
+         }
+ 
+         private void requireApplied(TaskDSubstrateContributionService.ContributionReport report,
+-                                    String label) {
++                                    String label, boolean expectedApplied) {
+             if (report == null || report.records().isEmpty()
+-                    || report.records().stream().anyMatch(record -> !record.applied())) {
++                    || report.records().stream().anyMatch(record -> record.applied() != expectedApplied)) {
+                 throw new IllegalStateException(label + " was not applied through the UTD substrate");
+             }
+         }
+ 
++        private boolean sourceWrong() {
++            return "D_SOURCE_WRONG".equals(condition) || "D_BOTH_WRONG".equals(condition);
++        }
++
++        private boolean relayWrong() {
++            return "D_RELAY_WRONG".equals(condition) || "D_BOTH_WRONG".equals(condition);
++        }
++
++        private boolean relayCleared() { return "C_RELAY_CLEARED".equals(condition); }
++        private boolean relayDelayed() { return "C_RELAY_DELAYED".equals(condition); }
++        private boolean relayIrrelevant() { return "C_RELAY_IRRELEVANT".equals(condition); }
++        private boolean usesContribution() { return !"C_ABLATION".equals(condition); }
++
+         private void recordObservation(String role, TaskDObservation observation) {
+             Map<String, Object> event = identityEvent();
+             event.put("role", role);
+@@ -391,13 +447,14 @@ public final class TaskDServerCoordinator {
+ 
+         private void interrupt(String reason) {
+             if (done) return;
++            Phase interruptedPhase = phase;
+             done = true;
+             phase = Phase.DONE;
+             cleanupObjective();
+             Map<String, Object> event = identityEvent();
+             event.put("condition", condition);
+             event.put("server_tick", currentServerTick());
+-            event.put("phase", phase.name());
++            event.put("phase", interruptedPhase.name());
+             event.put("reason", reason);
+             TaskDTelemetry.getInstance().recordEvent("trial_interrupted", event);
+         }
+diff --git a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+index c240f0e..86e57d5 100644
+--- a/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
++++ b/src/main/java/com/utdmod/marl/taskd/TaskDTelemetry.java
+@@ -105,6 +105,64 @@ public final class TaskDTelemetry {
+ 
+     public Path telemetryPath() { return telemetryPath; }
+ 
++    /** True when the JSONL ledger contains a trial initialization, regardless of its outcome. */
++    public synchronized boolean hasTrialInitialization(String trialId) {
++        if (trialId == null || trialId.isBlank() || !Files.isRegularFile(telemetryPath)) return false;
++        try {
++            for (String line : Files.readAllLines(telemetryPath, StandardCharsets.UTF_8)) {
++                if (line.isBlank()) continue;
++                Map<?, ?> event = JSON.fromJson(line, Map.class);
++                if (event != null && "trial_initialized".equals(event.get("event"))
++                        && trialId.equals(event.get("trial_id"))) return true;
++            }
++            return false;
++        } catch (IOException | RuntimeException error) {
++            throw new IllegalStateException("cannot inspect Task D trial ledger at "
++                + telemetryPath.toAbsolutePath(), error);
++        }
++    }
++
++    /**
++     * On process startup, mark every durably initialized but unterminated trial interrupted.
++     * The recovery policy is abort-only: an in-memory scheduler is never reconstructed and
++     * the old trial ID cannot be started a second time.
++     */
++    public synchronized List<String> markUnfinishedTrialsInterrupted(String reason) {
++        if (!Files.isRegularFile(telemetryPath)) return List.of();
++        Map<String, Map<String, Object>> open = new LinkedHashMap<>();
++        try {
++            for (String line : Files.readAllLines(telemetryPath, StandardCharsets.UTF_8)) {
++                if (line.isBlank()) continue;
++                Map<?, ?> event = JSON.fromJson(line, Map.class);
++                if (event == null || !(event.get("trial_id") instanceof String trialId)
++                        || trialId.isBlank()) continue;
++                String type = String.valueOf(event.get("event"));
++                if ("trial_initialized".equals(type)) {
++                    Map<String, Object> copy = new LinkedHashMap<>();
++                    for (Map.Entry<?, ?> entry : event.entrySet()) {
++                        if (entry.getKey() instanceof String key) copy.put(key, entry.getValue());
++                    }
++                    open.put(trialId, copy);
++                } else if ("outcome".equals(type) || "trial_interrupted".equals(type)) {
++                    open.remove(trialId);
++                }
++            }
++        } catch (IOException | RuntimeException error) {
++            throw new IllegalStateException("cannot inspect Task D trial ledger at "
++                + telemetryPath.toAbsolutePath(), error);
++        }
++        for (Map.Entry<String, Map<String, Object>> entry : open.entrySet()) {
++            Map<String, Object> interrupted = new LinkedHashMap<>();
++            interrupted.put("trial_id", entry.getKey());
++            interrupted.put("experiment_id", entry.getValue().get("experiment_id"));
++            interrupted.put("reason", reason == null ? "server_restart_abort_only" : reason);
++            interrupted.put("recovery_policy", "abort_not_resume");
++            interrupted.put("server_tick", null);
++            recordEvent("trial_interrupted", interrupted);
++        }
++        return List.copyOf(open.keySet());
++    }
++
+     /** Flush any queued records. Throws on failure and never clears an unwritten record. */
+     public synchronized void flush() {
+         while (!pending.isEmpty()) persistOne(pending.get(0));
+diff --git a/src/test/java/com/utdmod/marl/taskd/TaskDTelemetryTest.java b/src/test/java/com/utdmod/marl/taskd/TaskDTelemetryTest.java
+index 1e7bfc7..1361103 100644
+--- a/src/test/java/com/utdmod/marl/taskd/TaskDTelemetryTest.java
++++ b/src/test/java/com/utdmod/marl/taskd/TaskDTelemetryTest.java
+@@ -53,6 +53,42 @@ class TaskDTelemetryTest {
+         assertTrue(telemetry.failedRecords().get(0).containsKey("persistence_error"));
+     }
+ 
++    @Test
++    void restartRecoveryMarksUnfinishedTrialAbortedAndPreventsReuse() {
++        Path file = tempDir.resolve("recovery.jsonl");
++        TaskDTelemetry firstProcess = new TaskDTelemetry(file);
++        firstProcess.recordEvent("trial_initialized", java.util.Map.of(
++            "trial_id", "trial-crash", "experiment_id", "experiment"));
++        firstProcess.recordEvent("contribution", java.util.Map.of("trial_id", "trial-crash"));
++
++        TaskDTelemetry restarted = new TaskDTelemetry(file);
++        assertTrue(restarted.hasTrialInitialization("trial-crash"));
++        assertEquals(List.of("trial-crash"), restarted.markUnfinishedTrialsInterrupted(
++            "server_restart_detected_abort_not_resume"));
++        assertTrue(restarted.markUnfinishedTrialsInterrupted("second_start").isEmpty());
++        assertTrue(restarted.hasTrialInitialization("trial-crash"));
++        List<String> lines;
++        try {
++            lines = Files.readAllLines(file);
++        } catch (IOException error) {
++            throw new AssertionError(error);
++        }
++        JsonObject last = parse(lines.get(lines.size() - 1));
++        assertEquals("trial_interrupted", last.get("event").getAsString());
++        assertEquals("abort_not_resume", last.get("recovery_policy").getAsString());
++    }
++
++    @Test
++    void completedTrialIsNotRecoveredAsInterrupted() {
++        Path file = tempDir.resolve("completed.jsonl");
++        TaskDTelemetry telemetry = new TaskDTelemetry(file);
++        telemetry.recordEvent("trial_initialized", java.util.Map.of("trial_id", "trial-done"));
++        telemetry.recordOutcome(java.util.Map.of("trial_id", "trial-done", "joint_success", false));
++
++        TaskDTelemetry restarted = new TaskDTelemetry(file);
++        assertTrue(restarted.markUnfinishedTrialsInterrupted("server_restart").isEmpty());
++    }
++
+     private static JsonObject parse(String line) {
+         return JsonParser.parseString(line).getAsJsonObject();
+     }

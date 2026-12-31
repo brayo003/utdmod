@@ -18,6 +18,7 @@ import java.util.Set;
 public abstract class TaskDAgentEntity extends Entity {
     private String experimentId = TaskDConfig.DEFAULT_EXPERIMENT_ID;
     private String trialId = "";
+    private String conditionId = "";
     private BlockPos assignedPosition;
     private String modelIdentity = "";
     private final Set<String> completedOperations = new LinkedHashSet<>();
@@ -33,6 +34,7 @@ public abstract class TaskDAgentEntity extends Entity {
 
     public String experimentId() { return experimentId; }
     public String trialId() { return trialId; }
+    public String conditionId() { return conditionId; }
     public BlockPos assignedPosition() { return assignedPosition; }
     public String modelIdentity() { return modelIdentity; }
     public boolean persistedRoleValid() { return persistedRoleValid; }
@@ -41,6 +43,11 @@ public abstract class TaskDAgentEntity extends Entity {
     }
 
     public void assign(String experimentId, String trialId, BlockPos assignedPosition) {
+        assign(experimentId, trialId, "", assignedPosition);
+    }
+
+    public void assign(String experimentId, String trialId, String conditionId,
+                       BlockPos assignedPosition) {
         if (!persistedRoleValid) throw new IllegalStateException("saved Task D role does not match entity type");
         if (experimentId == null || experimentId.isBlank()) {
             throw new IllegalArgumentException("experiment id must be non-blank");
@@ -48,9 +55,13 @@ public abstract class TaskDAgentEntity extends Entity {
         if (trialId == null || trialId.isBlank()) {
             throw new IllegalArgumentException("trial id must be non-blank");
         }
+        if (!conditionId.isBlank() && !com.utdmod.marl.taskd.TaskDContract.isValidCondition(conditionId)) {
+            throw new IllegalArgumentException("condition is not in the corrected Task D contract: " + conditionId);
+        }
         if (assignedPosition == null) throw new IllegalArgumentException("assigned position is required");
         this.experimentId = experimentId;
         this.trialId = trialId;
+        this.conditionId = conditionId == null ? "" : conditionId;
         this.assignedPosition = assignedPosition.toImmutable();
     }
 
@@ -71,6 +82,7 @@ public abstract class TaskDAgentEntity extends Entity {
     protected void readCustomDataFromNbt(NbtCompound nbt) {
         experimentId = nbt.getString("TaskDExperimentId");
         trialId = nbt.getString("TaskDTrialId");
+        conditionId = nbt.getString("TaskDConditionId");
         modelIdentity = nbt.getString("TaskDModelIdentity");
         persistedRoleValid = nbt.contains("TaskDRole")
             && taskRole().name().equals(nbt.getString("TaskDRole"));
@@ -91,6 +103,7 @@ public abstract class TaskDAgentEntity extends Entity {
         nbt.putString("TaskDRole", taskRole().name());
         nbt.putString("TaskDExperimentId", experimentId);
         nbt.putString("TaskDTrialId", trialId);
+        nbt.putString("TaskDConditionId", conditionId);
         nbt.putString("TaskDModelIdentity", modelIdentity);
         if (assignedPosition != null) {
             nbt.putInt("TaskDAssignedX", assignedPosition.getX());

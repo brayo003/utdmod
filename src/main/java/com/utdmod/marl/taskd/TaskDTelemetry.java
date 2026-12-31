@@ -21,9 +21,10 @@ import java.util.Map;
 
 /** Synchronous, durable JSONL telemetry for Task D. Failed records remain inspectable in memory. */
 public final class TaskDTelemetry {
+    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
+    // JSON must be ready before the singleton scans an existing file at class initialization.
     private static final TaskDTelemetry INSTANCE = new TaskDTelemetry(
         Path.of("utd_logs", "taskd", "events.jsonl"));
-    private static final Gson JSON = new GsonBuilder().serializeNulls().create();
 
     private final Path telemetryPath;
     private final List<Map<String, Object>> pending = new ArrayList<>();
@@ -53,6 +54,7 @@ public final class TaskDTelemetry {
         event.put("entity_uuid", entityUuid);
         event.put("world_position", worldPosition == null ? null : java.util.List.of(
             worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()));
+        event.put("server_tick", record == null ? null : record.atTick());
         record(event);
     }
 
@@ -104,6 +106,81 @@ public final class TaskDTelemetry {
     }
 
     public Path telemetryPath() { return telemetryPath; }
+
+    /** True when the JSONL ledger contains a trial initialization, regardless of its outcome. */
+    public synchronized boolean hasTrialInitialization(String trialId) {
+        if (trialId == null || trialId.isBlank() || !Files.isRegularFile(telemetryPath)) return false;
+        try {
+            for (String line : Files.readAllLines(telemetryPath, StandardCharsets.UTF_8)) {
+                if (line.isBlank()) continue;
+                Map<?, ?> event = JSON.fromJson(line, Map.class);
+                if (event != null && "trial_initialized".equals(event.get("event"))
+                        && trialId.equals(event.get("trial_id"))) return true;
+            }
+            return false;
+        } catch (IOException | RuntimeException error) {
+            throw new IllegalStateException("cannot inspect Task D trial ledger at "
+                + telemetryPath.toAbsolutePath(), error);
+        }
+    }
+
+    /** A trial is eligible for entity retirement only after a durable outcome exists. */
+    public synchronized boolean hasTrialOutcome(String trialId) {
+        if (trialId == null || trialId.isBlank() || !Files.isRegularFile(telemetryPath)) return false;
+        try {
+            for (String line : Files.readAllLines(telemetryPath, StandardCharsets.UTF_8)) {
+                if (line.isBlank()) continue;
+                Map<?, ?> event = JSON.fromJson(line, Map.class);
+                if (event != null && "outcome".equals(event.get("event"))
+                        && trialId.equals(event.get("trial_id"))) return true;
+            }
+            return false;
+        } catch (IOException | RuntimeException error) {
+            throw new IllegalStateException("cannot inspect Task D trial ledger at "
+                + telemetryPath.toAbsolutePath(), error);
+        }
+    }
+
+    /**
+     * On process startup, mark every durably initialized but unterminated trial interrupted.
+     * The recovery policy is abort-only: an in-memory scheduler is never reconstructed and
+     * the old trial ID cannot be started a second time.
+     */
+    public synchronized List<String> markUnfinishedTrialsInterrupted(String reason) {
+        if (!Files.isRegularFile(telemetryPath)) return List.of();
+        Map<String, Map<String, Object>> open = new LinkedHashMap<>();
+        try {
+            for (String line : Files.readAllLines(telemetryPath, StandardCharsets.UTF_8)) {
+                if (line.isBlank()) continue;
+                Map<?, ?> event = JSON.fromJson(line, Map.class);
+                if (event == null || !(event.get("trial_id") instanceof String trialId)
+                        || trialId.isBlank()) continue;
+                String type = String.valueOf(event.get("event"));
+                if ("trial_initialized".equals(type)) {
+                    Map<String, Object> copy = new LinkedHashMap<>();
+                    for (Map.Entry<?, ?> entry : event.entrySet()) {
+                        if (entry.getKey() instanceof String key) copy.put(key, entry.getValue());
+                    }
+                    open.put(trialId, copy);
+                } else if ("outcome".equals(type) || "trial_interrupted".equals(type)) {
+                    open.remove(trialId);
+                }
+            }
+        } catch (IOException | RuntimeException error) {
+            throw new IllegalStateException("cannot inspect Task D trial ledger at "
+                + telemetryPath.toAbsolutePath(), error);
+        }
+        for (Map.Entry<String, Map<String, Object>> entry : open.entrySet()) {
+            Map<String, Object> interrupted = new LinkedHashMap<>();
+            interrupted.put("trial_id", entry.getKey());
+            interrupted.put("experiment_id", entry.getValue().get("experiment_id"));
+            interrupted.put("reason", reason == null ? "server_restart_abort_only" : reason);
+            interrupted.put("recovery_policy", "abort_not_resume");
+            interrupted.put("server_tick", null);
+            recordEvent("trial_interrupted", interrupted);
+        }
+        return List.copyOf(open.keySet());
+    }
 
     /** Flush any queued records. Throws on failure and never clears an unwritten record. */
     public synchronized void flush() {

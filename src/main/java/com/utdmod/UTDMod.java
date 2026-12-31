@@ -78,6 +78,7 @@ public class UTDMod implements ModInitializer {
         com.utdmod.command.HeadlessTestCommands.register();
         com.utdmod.command.ServerConsoleTestCommands.register();
         com.utdmod.command.TaskDCommands.register();
+        com.utdmod.command.MarlSkeletonAuditCommands.register();
         // Optional companion integrations (JustQuests, Scriptor, Jade). Companion-free entry point:
         // it loads each isolated integration class reflectively only when the mod is present, so
         // this entrypoint never statically references an optional dependency.
