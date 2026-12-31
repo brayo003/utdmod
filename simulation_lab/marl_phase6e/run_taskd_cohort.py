@@ -179,11 +179,32 @@ def one_trial(trial_id, condition, seed):
     process, rcon = start_server(trial_id)
     log = SERVER / "logs" / f"{trial_id}.log"
     try:
-        for command in [
+        commands_before_assignment = [
             # forceload syntax is x z [x z]; these coordinates pin the six z=0 contract chunks.
             "forceload add -16 0 -16 0", "forceload add 0 0 0 0", "forceload add 16 0 16 0",
             "forceload add 160 0 160 0", "forceload add 176 0 176 0", "forceload add 192 0 192 0",
-            "utdtaskd spawn", f"utdtaskd assign {trial_id} {condition} {seed}",
+            "utdtaskd spawn",
+        ]
+        for command in commands_before_assignment:
+            reply = rcon.cmd(command)
+            if "refused" in reply.lower():
+                raise RuntimeError(f"{command}: {reply}")
+
+        # Chunk-loaded and fixed tick-delay checks are insufficient: the server entity
+        # manager can finish indexing a forced remote entity later. Poll the production
+        # UUID + typed-lookup readiness gate; never assign by elapsed time alone.
+        deadline = time.monotonic() + 180
+        ready_reply = ""
+        while time.monotonic() < deadline:
+            ready_reply = rcon.cmd("utdtaskd ready")
+            if "ready=true entities=3/3 uuid_lookup=true" in ready_reply:
+                break
+            time.sleep(0.25)
+        else:
+            raise TimeoutError(f"Task D entities never became production-discoverable: {ready_reply}")
+
+        for command in [
+            f"utdtaskd assign {trial_id} {condition} {seed}",
             f"utdtaskd start {trial_id}",
         ]:
             reply = rcon.cmd(command)
@@ -201,6 +222,14 @@ def one_trial(trial_id, condition, seed):
         all_events = [json.loads(line) for line in
                       (SERVER / "utd_logs/taskd/events.jsonl").read_text().splitlines() if line.strip()]
         events = [event for event in all_events if event.get("trial_id") == trial_id]
+        identities = next((event for event in events if event.get("event") == "trial_initialized"), {})
+        agent_ids = {identities.get(key) for key in ("producer_uuid", "relay_uuid", "receiver_uuid")}
+        agent_ids.discard(None)
+        events.extend(event for event in all_events
+                      if event.get("event") in ("entity_spawned", "entity_lifecycle_diagnostic")
+                      and event.get("entity_uuid") in agent_ids
+                      and event not in events)
+        events.sort(key=lambda event: int(event.get("event_sequence", 0)))
         validate_trial(events, condition, seed)
         raw_dir = RESULTS / "raw_trials"
         raw_dir.mkdir(parents=True, exist_ok=True)

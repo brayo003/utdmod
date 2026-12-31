@@ -168,16 +168,20 @@ public final class TaskDServerCoordinator {
 
     private static <T extends net.minecraft.entity.Entity> T exactlyOne(
             ServerWorld world, Class<T> type, String trialId) {
-        net.minecraft.util.math.Box all = new net.minecraft.util.math.Box(-30_000_000, world.getBottomY(),
-            -30_000_000, 30_000_000, world.getTopY(), 30_000_000);
-        java.util.List<T> found = world.getEntitiesByClass(type, all,
-            entity -> entity.isAlive() && entity instanceof com.utdmod.entity.TaskDAgentEntity agent
-                && trialId.equals(agent.trialId()));
+        if (!com.utdmod.entity.TaskDAgentEntity.class.isAssignableFrom(type)) {
+            throw new IllegalArgumentException("Task D lookup type must be a TaskDAgentEntity");
+        }
+        @SuppressWarnings("unchecked")
+        Class<? extends com.utdmod.entity.TaskDAgentEntity> agentType =
+            (Class<? extends com.utdmod.entity.TaskDAgentEntity>) type;
+        java.util.List<? extends com.utdmod.entity.TaskDAgentEntity> found =
+            TaskDAgentEntityLookup.inCandidateChunks(world, agentType,
+                entity -> entity.isAlive() && trialId.equals(entity.trialId()));
         if (found.size() != 1) {
             throw new IllegalStateException("trial " + trialId + " requires exactly one "
                 + type.getSimpleName() + "; found " + found.size());
         }
-        return found.get(0);
+        return type.cast(found.get(0));
     }
 
     private static final class Episode {

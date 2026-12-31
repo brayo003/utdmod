@@ -11,6 +11,7 @@ import com.utdmod.core.TensionTraceClock;
 import com.utdmod.marl.taskd.TaskDConfig;
 import com.utdmod.marl.taskd.TaskDPolicyModel;
 import com.utdmod.marl.taskd.TaskDRole;
+import com.utdmod.marl.taskd.TaskDAgentEntityLookup;
 import com.utdmod.marl.taskd.TaskDServerCoordinator;
 import com.utdmod.marl.taskd.TaskDTelemetry;
 import com.utdmod.registry.ModEntities;
@@ -18,17 +19,20 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.world.ServerWorld;
+import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
-import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Heightmap;
 
 import java.util.List;
 import java.util.Map;
+import java.util.IdentityHashMap;
+import java.util.UUID;
 
 /** Validated operator entry points for the independently gated Task D experiment. */
 public final class TaskDCommands {
+    private static final Map<ServerWorld, List<UUID>> PENDING_SPAWNS = new IdentityHashMap<>();
     private TaskDCommands() { }
 
     public static void register() {
@@ -37,6 +41,7 @@ public final class TaskDCommands {
                 .requires(source -> source.hasPermissionLevel(2))
                 .then(CommandManager.literal("status").executes(TaskDCommands::status))
                 .then(CommandManager.literal("spawn").executes(TaskDCommands::spawn))
+                .then(CommandManager.literal("ready").executes(TaskDCommands::ready))
                 .then(CommandManager.literal("assign")
                     .then(CommandManager.argument("trialId", StringArgumentType.word())
                         .then(CommandManager.argument("condition", StringArgumentType.word())
@@ -45,6 +50,9 @@ public final class TaskDCommands {
                 .then(CommandManager.literal("start")
                     .then(CommandManager.argument("trialId", StringArgumentType.word())
                         .executes(TaskDCommands::start)))
+                .then(CommandManager.literal("inspect")
+                    .then(CommandManager.argument("trialId", StringArgumentType.word())
+                        .executes(TaskDCommands::inspect)))
                 .then(CommandManager.literal("stop").executes(TaskDCommands::stop))
                 .then(CommandManager.literal("retire")
                     .then(CommandManager.argument("trialId", StringArgumentType.word())
@@ -69,6 +77,15 @@ public final class TaskDCommands {
         ServerWorld world = source.getWorld();
         try {
             requireCandidateChunksLoaded(world);
+            if (PENDING_SPAWNS.containsKey(world)) {
+                throw new IllegalStateException("a Task D spawn group is already pending in this world; retry would duplicate entities");
+            }
+            int existing = TaskDAgentEntityLookup.inCandidateChunks(world, TaskDAgentEntity.class,
+                entity -> entity.isAlive()).size();
+            if (existing != 0) {
+                throw new IllegalStateException("Task D entities already exist in candidate chunks (count="
+                    + existing + "); refusing duplicate spawn");
+            }
             int y = BlockPos.ofFloored(source.getPosition()).getY();
             BlockPos producerPos = surface(world, 8, 8, y);
             BlockPos relayPos = surface(world, 9, 8, y);
@@ -91,7 +108,9 @@ public final class TaskDCommands {
                 producer.discard(); relay.discard(); receiver.discard();
                 throw new IllegalStateException("server rejected one or more Task D entities");
             }
+            PENDING_SPAWNS.put(world, List.of(producer.getUuid(), relay.getUuid(), receiver.getUuid()));
             for (TaskDAgentEntity entity : List.of(producer, relay, receiver)) {
+                recordEntityDiagnostic(world, entity, true, "immediate_after_spawn", null);
                 TaskDTelemetry.getInstance().recordEvent("entity_spawned", Map.of(
                     "entity_uuid", entity.getUuidAsString(), "role", entity.taskRole().name(),
                     "position", List.of(entity.getBlockX(), entity.getBlockY(), entity.getBlockZ()),
@@ -121,6 +140,16 @@ public final class TaskDCommands {
             TaskDProducerEntity producer = unassigned(source.getWorld(), TaskDProducerEntity.class);
             TaskDRelayEntity relay = unassigned(source.getWorld(), TaskDRelayEntity.class);
             TaskDReceiverEntity receiver = unassigned(source.getWorld(), TaskDReceiverEntity.class);
+            List<UUID> pending = PENDING_SPAWNS.get(source.getWorld());
+            if (pending != null && (pending.size() != 3
+                    || !pending.contains(producer.getUuid())
+                    || !pending.contains(relay.getUuid())
+                    || !pending.contains(receiver.getUuid()))) {
+                throw new IllegalStateException("visible role entities do not match the pending spawn UUIDs");
+            }
+            for (TaskDAgentEntity entity : List.of(producer, relay, receiver)) {
+                recordEntityDiagnostic(source.getWorld(), entity, true, "before_assignment", trialId);
+            }
             // Load both immutable checkpoints before assigning any entity.
             TaskDPolicyModel relayModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.RELAY);
             TaskDPolicyModel receiverModel = TaskDPolicyModel.loadBundled(seed, TaskDRole.DECIDER);
@@ -133,6 +162,21 @@ public final class TaskDCommands {
             TaskDConfig.setPolicySeed(seed);
             TaskDConfig.setRelayPlacement("D_RELAY_WRONG".equals(condition)
                 ? TaskDConfig.PLACEMENT_WRONG : TaskDConfig.PLACEMENT_CORRECT);
+            PENDING_SPAWNS.remove(source.getWorld());
+            Map<String, Object> assigned = new java.util.LinkedHashMap<>();
+            assigned.put("trial_id", trialId);
+            assigned.put("condition", condition);
+            assigned.put("seed", seed);
+            assigned.put("producer_uuid", producer.getUuidAsString());
+            assigned.put("relay_uuid", relay.getUuidAsString());
+            assigned.put("receiver_uuid", receiver.getUuidAsString());
+            assigned.put("producer_position", List.of(producer.getBlockX(), producer.getBlockY(), producer.getBlockZ()));
+            assigned.put("relay_position", List.of(relay.getBlockX(), relay.getBlockY(), relay.getBlockZ()));
+            assigned.put("receiver_position", List.of(receiver.getBlockX(), receiver.getBlockY(), receiver.getBlockZ()));
+            assigned.put("relay_model", relay.modelIdentity());
+            assigned.put("receiver_model", receiver.modelIdentity());
+            assigned.put("server_tick", TensionTraceClock.getServerTick() + 1L);
+            TaskDTelemetry.getInstance().recordEvent("trial_assigned", assigned);
             auditOperator(source, "assign", "trial=" + trialId + " condition=" + condition + " seed=" + seed);
             source.sendFeedback(() -> Text.literal("[utdtaskd] assigned exactly one producer, relay, and receiver; "
                 + "condition=" + condition + " seed=" + seed), false);
@@ -141,6 +185,42 @@ public final class TaskDCommands {
             source.sendError(Text.literal("[utdtaskd] assignment refused: " + error.getMessage()));
             return 0;
         }
+    }
+
+    /** Reports readiness only after each spawned UUID resolves to its same live typed world entity. */
+    private static int ready(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        ServerWorld world = source.getWorld();
+        List<UUID> pending = PENDING_SPAWNS.get(world);
+        if (pending == null || pending.size() != 3) {
+            source.sendError(Text.literal("[utdtaskd] ready=false reason=no-pending-spawn-group"));
+            return 0;
+        }
+        List<Class<? extends TaskDAgentEntity>> types = List.of(
+            TaskDProducerEntity.class, TaskDRelayEntity.class, TaskDReceiverEntity.class);
+        List<TaskDAgentEntity> typed = new java.util.ArrayList<>();
+        for (Class<? extends TaskDAgentEntity> type : types) {
+            List<? extends TaskDAgentEntity> matches = TaskDAgentEntityLookup.inCandidateChunks(
+                world, type, entity -> entity.isAlive());
+            if (matches.size() != 1) {
+                source.sendFeedback(() -> Text.literal("[utdtaskd] ready=false visible="
+                    + typed.size() + "/3 missing=" + type.getSimpleName() + " count=" + matches.size()), false);
+                return 1;
+            }
+            TaskDAgentEntity entity = matches.get(0);
+            if (!pending.contains(entity.getUuid()) || world.getEntity(entity.getUuid()) != entity
+                    || entity.isRemoved() || !entity.isAlive()) {
+                source.sendFeedback(() -> Text.literal("[utdtaskd] ready=false visible="
+                    + typed.size() + "/3 identity-or-uuid-lookup-mismatch=" + entity.getUuidAsString()), false);
+                return 1;
+            }
+            typed.add(entity);
+        }
+        for (TaskDAgentEntity entity : typed) {
+            recordEntityDiagnostic(world, entity, true, "pending_spawn_ready", null);
+        }
+        source.sendFeedback(() -> Text.literal("[utdtaskd] ready=true entities=3/3 uuid_lookup=true"), false);
+        return 1;
     }
 
     private static int start(CommandContext<ServerCommandSource> context) {
@@ -172,6 +252,33 @@ public final class TaskDCommands {
         source.sendFeedback(() -> Text.literal("[utdtaskd] stop requested"), false);
         return 1;
     }
+
+    private static int inspect(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        String trialId = StringArgumentType.getString(context, "trialId");
+        try {
+            List<TaskDAgentEntity> agents = List.of(
+                exactlyAssigned(source.getWorld(), TaskDProducerEntity.class, trialId),
+                exactlyAssigned(source.getWorld(), TaskDRelayEntity.class, trialId),
+                exactlyAssigned(source.getWorld(), TaskDReceiverEntity.class, trialId));
+            List<String> details = new java.util.ArrayList<>();
+            for (TaskDAgentEntity entity : agents) {
+                recordEntityDiagnostic(source.getWorld(), entity, true, "inspect", trialId);
+                details.add(entity.taskRole().name() + " uuid=" + entity.getUuidAsString()
+                    + " type=" + Registries.ENTITY_TYPE.getId(entity.getType())
+                    + " condition=" + entity.conditionId() + " pos=" + entity.getBlockPos()
+                    + " model=" + entity.modelIdentity() + " operations=" + entity.completedOperations().size());
+            }
+            source.sendFeedback(() -> Text.literal("[utdtaskd] trial=" + trialId + " "
+                + String.join(" | ", details)), false);
+            return 1;
+        } catch (RuntimeException error) {
+            source.sendError(Text.literal("[utdtaskd] inspect refused: " + error.getMessage()));
+            return 0;
+        }
+    }
+
+    public static synchronized void clearSpawnRegistry() { PENDING_SPAWNS.clear(); }
 
     private static int retire(CommandContext<ServerCommandSource> context) {
         ServerCommandSource source = context.getSource();
@@ -218,8 +325,8 @@ public final class TaskDCommands {
     }
 
     private static <T extends TaskDAgentEntity> T unassigned(ServerWorld world, Class<T> type) {
-        List<T> all = world.getEntitiesByClass(type, allWorld(world), entity -> true);
-        List<T> found = world.getEntitiesByClass(type, allWorld(world),
+        List<T> all = TaskDAgentEntityLookup.inCandidateChunks(world, type, entity -> true);
+        List<T> found = TaskDAgentEntityLookup.inCandidateChunks(world, type,
             entity -> entity.isAlive() && entity.trialId().isBlank());
         if (found.size() != 1) {
             throw new IllegalStateException("exactly one unassigned " + type.getSimpleName()
@@ -234,13 +341,35 @@ public final class TaskDCommands {
     private static <T extends TaskDAgentEntity> T exactlyAssigned(ServerWorld world,
                                                                   Class<T> type,
                                                                   String trialId) {
-        List<T> found = world.getEntitiesByClass(type, allWorld(world),
+        List<T> found = TaskDAgentEntityLookup.inCandidateChunks(world, type,
             entity -> entity.isAlive() && trialId.equals(entity.trialId()));
         if (found.size() != 1) {
             throw new IllegalStateException("exactly one assigned " + type.getSimpleName()
                 + " is required for " + trialId + "; found " + found.size());
         }
         return found.get(0);
+    }
+
+    private static void recordEntityDiagnostic(ServerWorld world, TaskDAgentEntity entity,
+                                               boolean spawnReturn, String stage, String trialId) {
+        Map<String, Object> diagnostic = new java.util.LinkedHashMap<>();
+        diagnostic.put("stage", stage);
+        if (trialId != null && !trialId.isBlank()) diagnostic.put("trial_id", trialId);
+        diagnostic.put("entity_type", Registries.ENTITY_TYPE.getId(entity.getType()).toString());
+        diagnostic.put("java_class", entity.getClass().getName());
+        diagnostic.put("entity_uuid", entity.getUuidAsString());
+        diagnostic.put("world_key", world.getRegistryKey().getValue().toString());
+        diagnostic.put("position", List.of(entity.getBlockX(), entity.getBlockY(), entity.getBlockZ()));
+        diagnostic.put("chunk", List.of(entity.getChunkPos().x, entity.getChunkPos().z));
+        diagnostic.put("spawn_entity_return", spawnReturn);
+        diagnostic.put("alive", entity.isAlive());
+        diagnostic.put("removed", entity.isRemoved());
+        diagnostic.put("uuid_lookup_same_object", world.getEntity(entity.getUuid()) == entity);
+        diagnostic.put("typed_lookup_count", TaskDAgentEntityLookup.inCandidateChunks(world,
+            TaskDAgentEntity.class, candidate -> entity.getClass().isInstance(candidate)).size());
+        diagnostic.put("chunk_loaded", world.isChunkLoaded(entity.getChunkPos().x, entity.getChunkPos().z));
+        diagnostic.put("server_tick", TensionTraceClock.getServerTick() + 1L);
+        TaskDTelemetry.getInstance().recordEvent("entity_lifecycle_diagnostic", diagnostic);
     }
 
     private static void requireCandidateChunksLoaded(ServerWorld world) {
@@ -250,11 +379,6 @@ public final class TaskDCommands {
                     + "; load all Task D geometry before spawn/assign");
             }
         }
-    }
-
-    private static Box allWorld(ServerWorld world) {
-        return new Box(-30_000_000, world.getBottomY(), -30_000_000,
-            30_000_000, world.getTopY(), 30_000_000);
     }
 
     private static BlockPos surface(ServerWorld world, int x, int z, int fallbackY) {

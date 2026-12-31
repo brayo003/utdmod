@@ -35,10 +35,12 @@ cp "$SOURCE_SERVER/mods/fabric-api-0.97.3+1.20.4.jar" "$SERVER/mods/fabric-api-0
 cp "$ARTIFACT" "$SERVER/mods/utdmod-1.4.0-road-ecology.jar"
 printf 'eula=true\n' > "$SERVER/eula.txt"
 
-python3 - "$ARTIFACT" "$SERVER/mods/utdmod-1.4.0-road-ecology.jar" "$TASKD_ENABLED" "$SKELETON_ENABLED" <<'PY'
+CONFIG_DIR=$(mktemp -d /tmp/utd-taskd-config.XXXXXX)
+trap 'rm -rf "$CONFIG_DIR"' EXIT
+python3 - "$ARTIFACT" "$CONFIG_DIR/utd-mod-config.properties" "$TASKD_ENABLED" "$SKELETON_ENABLED" <<'PY'
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
-import os, sys
+from zipfile import ZipFile
+import sys
 
 src, dst = map(Path, sys.argv[1:3])
 taskd_enabled, skeleton_enabled = sys.argv[3:5]
@@ -65,12 +67,12 @@ for key, value in settings.items():
     else:
         lines.append(f"{key}={value}")
 config = ("\n".join(lines) + "\n").encode()
-temp = dst.with_suffix(".jar.tmp")
-with ZipFile(src) as source, ZipFile(temp, "w", ZIP_DEFLATED) as output:
-    for info in source.infolist():
-        output.writestr(info, config if info.filename == name else source.read(info.filename))
-os.replace(temp, dst)
+dst.write_bytes(config)
 PY
+cp "$ARTIFACT" "$SERVER/mods/utdmod-1.4.0-road-ecology.jar"
+"${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}/bin/jar" \
+  --update --file "$SERVER/mods/utdmod-1.4.0-road-ecology.jar" \
+  -C "$CONFIG_DIR" utd-mod-config.properties
 
 cat > "$SERVER/server.properties" <<'EOF'
 motd=UTD Phase 6E disposable integration only

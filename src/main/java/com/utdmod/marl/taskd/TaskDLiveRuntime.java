@@ -51,6 +51,7 @@ public final class TaskDLiveRuntime implements TaskDSubstrateRuntime {
                 "server_restart_detected_abort_not_resume"));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
             TaskDServerCoordinator.stopAll("server_stopping");
+            com.utdmod.command.TaskDCommands.clearSpawnRegistry();
             TaskDTelemetry.getInstance().clear();
         });
     }
