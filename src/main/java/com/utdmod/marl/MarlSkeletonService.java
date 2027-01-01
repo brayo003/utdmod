@@ -9,7 +9,12 @@ import com.utdmod.marl.phase2.Phase2MlpSkeletonPolicy;
 import com.utdmod.marl.phase2.Phase2Observation;
 import com.utdmod.marl.phase2.Phase2ObservationAdapter;
 import com.utdmod.marl.phase2.Phase2PolicyModel;
+import com.utdmod.marl.comm.CoordinationEvaluation;
+import com.utdmod.marl.comm.MarlPhase8Telemetry;
+import com.utdmod.marl.comm.SkeletonContributionService;
+import com.utdmod.marl.comm.SkeletonCoordinationLayer;
 import com.utdmod.tension.ChunkTensionData;
+import com.utdmod.tension.SubstrateState;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.entity.Entity;
@@ -68,14 +73,19 @@ public final class MarlSkeletonService {
 
     public static void registerLifecycle() {
         ServerEntityEvents.ENTITY_UNLOAD.register((Entity entity, ServerWorld world) -> {
-            if (entity != null) controller().removeEntity(entity.getUuid());
+            if (entity != null) {
+                controller().removeEntity(entity.getUuid());
+                SkeletonContributionService.onEntityUnload(entity.getUuid());
+            }
         });
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> clear());
+        SkeletonContributionService.registerLifecycle();
     }
 
     public static void clear() {
         synchronized (MarlSkeletonService.class) {
             if (controller != null) controller.clear();
+            SkeletonContributionService.clear();
         }
     }
 
@@ -83,6 +93,107 @@ public final class MarlSkeletonService {
     public static synchronized void resetForTests() {
         telemetry = new MarlTelemetry();
         controller = buildController();
+    }
+
+    /** Emit a bounded contribution from this skeleton's own observation/action state. */
+    private static void emitContribution(ServerWorld world, MobEntity mob, LivingEntity target,
+                                         long tick, SkeletonAction previousAction) {
+        if (!SkeletonContributionConfigChannel.enabled()) return;
+        boolean engaged = mob.isUsingItem()
+            || (previousAction != null && previousAction != SkeletonAction.HOLD);
+        SkeletonContributionService.maybeContribute(world, mob, target, tick, engaged);
+    }
+
+    /** Local indirection keeps the config reference explicit and inspectable. */
+    private static final class SkeletonContributionConfigChannel {
+        static boolean enabled() {
+            return com.utdmod.marl.comm.SkeletonContributionConfig.enabled;
+        }
+    }
+
+    private static void observeTelemetry(String phase, ChunkTensionData data, MobEntity mob,
+                                         LivingEntity target, boolean hasLos, long tick,
+                                         ChunkPos chunkPos) {
+        if (!MarlPhase8Telemetry.isEnabled()) return;
+        SubstrateState published = data == null || data.getPublishedSubstrateView() == null
+            ? null : data.getPublishedSubstrateView().get(chunkPos);
+        MarlPhase8Telemetry.event("skeleton_observed", MarlPhase8Telemetry.fields(
+            "phase", phase,
+            "tick", tick,
+            "entity_id", mob.getUuid().toString(),
+            "entity_type", mob.getType().toString(),
+            "chunk_x", chunkPos.x,
+            "chunk_z", chunkPos.z,
+            "x", mob.getX(),
+            "y", mob.getY(),
+            "z", mob.getZ(),
+            "health", mob.getHealth(),
+            "max_health", mob.getMaxHealth(),
+            "target_id", target == null ? null : target.getUuid().toString(),
+            "has_target", target != null && target.isAlive(),
+            "has_line_of_sight", hasLos,
+            "published_epoch", data == null ? 0L : data.getPublishedEpochId(),
+            "published_tick", data == null ? 0L : data.getPublishedTick(),
+            "published_chunk_activation", published == null ? 0.0 : published.getActivation(),
+            "published_ledger_entries", data == null ? 0
+                : data.getPublishedSkeletonContributions(chunkPos).size()
+        ));
+    }
+
+    private static void decisionTelemetry(String phase, SkeletonDecision decision,
+                                          CoordinationEvaluation coordination, long tick) {
+        if (decision == null || !MarlPhase8Telemetry.isEnabled()) return;
+        MarlPhase8Telemetry.event("policy_decision", MarlPhase8Telemetry.fields(
+            "phase", phase,
+            "tick", tick,
+            "entity_id", decision.entityId() == null ? null : decision.entityId().toString(),
+            "entity_type", decision.entityType(),
+            "chunk_x", decision.chunkX(),
+            "chunk_z", decision.chunkZ(),
+            "published_epoch", decision.publishedEpochId(),
+            "observation_schema", decision.observationSchemaId(),
+            "policy_id", decision.policyId(),
+            "requested_action", decision.requestedAction() == null ? null
+                : decision.requestedAction().name(),
+            "effective_action", decision.effectiveAction() == null ? null
+                : decision.effectiveAction().name(),
+            "status", decision.status() == null ? null : decision.status().name(),
+            "reason", decision.reason(),
+            "action_probabilities", decision.actionProbabilities(),
+            "coordination_applied", decision.coordinationApplied(),
+            "coordination_reason", decision.coordinationReason(),
+            "coordination_recommended_action", decision.coordinationRecommendedAction() == null
+                ? null : decision.coordinationRecommendedAction().name(),
+            "coordination_salience", decision.coordinationSalience(),
+            "coordination_enabled",
+            com.utdmod.marl.comm.SkeletonContributionConfig.coordinationEnabled,
+            "observed_contribution_ids", decision.observedContributionIds(),
+            "coordination_observed_count",
+            coordination == null ? 0 : coordination.observed().size(),
+            "policy_incorporated", true
+        ));
+    }
+
+    private static void executionTelemetry(String phase, MobEntity mob, SkeletonAction action,
+                                           boolean ok, long tick, double beforeX, double beforeY,
+                                           double beforeZ, double beforeHealth, LivingEntity target) {
+        if (!MarlPhase8Telemetry.isEnabled()) return;
+        MarlPhase8Telemetry.event("action_execution", MarlPhase8Telemetry.fields(
+            "phase", phase,
+            "tick", tick,
+            "entity_id", mob.getUuid().toString(),
+            "action", action == null ? null : action.name(),
+            "applied", ok,
+            "before_x", beforeX,
+            "before_y", beforeY,
+            "before_z", beforeZ,
+            "after_x", mob.getX(),
+            "after_y", mob.getY(),
+            "after_z", mob.getZ(),
+            "before_health", beforeHealth,
+            "after_health", mob.getHealth(),
+            "target_id", target == null ? null : target.getUuid().toString()
+        ));
     }
 
     public static ActuatorOutcome actuateChunk(ServerWorld world, ChunkInterpretation interpretation) {
@@ -125,6 +236,11 @@ public final class MarlSkeletonService {
                 MarlSkeletonController.StateSnapshot state = c.stateSnapshot(mob.getUuid());
                 long nextDecisionTick = state == null ? Long.MIN_VALUE : state.nextDecisionTick();
                 long nextFireTick = state == null ? Long.MIN_VALUE : state.nextFireTick();
+                observeTelemetry("phase2", data, mob, target, hasLos, tick, chunkPos);
+                emitContribution(world, mob, target, tick,
+                    state == null ? null : state.lastAction());
+                CoordinationEvaluation coordination = SkeletonCoordinationLayer.evaluate(
+                    data, mob.getUuid(), chunkPos, tick, ctx);
                 Phase2Observation p2obs;
                 try {
                     double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
@@ -132,16 +248,24 @@ public final class MarlSkeletonService {
                     p2obs = Phase2ObservationAdapter.sample(data, chunkPos.x, chunkPos.z,
                         mob.getX(), mob.getZ(), tick, combat);
                 } catch (RuntimeException invalid) {
-                    c.decidePhase2(mob.getUuid(), mob.getType().toString(), tick,
-                        chunkPos.x, chunkPos.z, null, ctx);
+                    SkeletonDecision failed = c.decidePhase2Coordinated(mob.getUuid(),
+                        mob.getType().toString(), tick, chunkPos.x, chunkPos.z, null, ctx,
+                        coordination);
+                    decisionTelemetry("phase2", failed, coordination, tick);
                     continue;
                 }
-                SkeletonDecision decision = c.decidePhase2(mob.getUuid(),
-                    mob.getType().toString(), tick, chunkPos.x, chunkPos.z, p2obs, ctx);
+                SkeletonDecision decision = c.decidePhase2Coordinated(mob.getUuid(),
+                    mob.getType().toString(), tick, chunkPos.x, chunkPos.z, p2obs, ctx,
+                    coordination);
+                decisionTelemetry("phase2", decision, coordination, tick);
                 if (decision.status() == DecisionStatus.APPLIED) {
+                    double bx = mob.getX(), by = mob.getY(), bz = mob.getZ(),
+                        bh = mob.getHealth();
                     boolean ok = VanillaSkeletonActionExecutor.apply(mob,
                         decision.effectiveAction(), target);
                     telemetry.recordExecution(ok);
+                    executionTelemetry("phase2", mob, decision.effectiveAction(), ok, tick,
+                        bx, by, bz, bh, target);
                     if (ok) applied = true;
                 }
                 continue;
@@ -166,11 +290,20 @@ public final class MarlSkeletonService {
             boolean vanillaUsingItem = mob.isUsingItem();
             SkeletonActionContext ctx = new SkeletonActionContext(hasTarget, hasLos, hasBow,
                 navAvailable, vanillaOwnsNav, vanillaUsingItem, tick, Long.MIN_VALUE, Long.MIN_VALUE);
+            observeTelemetry("phase1", data, mob, target, hasLos, tick, chunkPos);
+            MarlSkeletonController.StateSnapshot state = c.stateSnapshot(mob.getUuid());
+            emitContribution(world, mob, target, tick,
+                state == null ? null : state.lastAction());
             SkeletonDecision decision = c.decide(mob.getUuid(), mob.getType().toString(), tick,
                 chunkPos.x, chunkPos.z, obs, ctx);
+            decisionTelemetry("phase1", decision, null, tick);
             if (decision.status() == DecisionStatus.APPLIED) {
+                double bx = mob.getX(), by = mob.getY(), bz = mob.getZ(), bh = mob.getHealth();
                 boolean ok = VanillaSkeletonActionExecutor.apply(mob, decision.effectiveAction(),
                     target);
+                telemetry.recordExecution(ok);
+                executionTelemetry("phase1", mob, decision.effectiveAction(), ok, tick,
+                    bx, by, bz, bh, target);
                 if (ok) applied = true;
             }
         }

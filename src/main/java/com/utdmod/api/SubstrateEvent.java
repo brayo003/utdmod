@@ -1,5 +1,6 @@
 package com.utdmod.api;
 
+import com.utdmod.marl.comm.SkeletonContributionPayload;
 import com.utdmod.tension.AspectType;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.ChunkPos;
@@ -25,6 +26,12 @@ public final class SubstrateEvent {
     public final long gameTime;
     public final Map<AspectType, Double> aspectInputs;
     public final double disturbanceMagnitude;
+    /**
+     * Optional versioned skeleton-contribution provenance payload. Null for ordinary
+     * third-party/integration events. The sink processes it through the same validated
+     * boundary as all other events.
+     */
+    public final SkeletonContributionPayload skeletonContribution;
 
     public SubstrateEvent(Identifier sourceId,
                           int mappingVersion,
@@ -34,6 +41,19 @@ public final class SubstrateEvent {
                           long gameTime,
                           Map<AspectType, Double> aspectInputs,
                           double disturbanceMagnitude) {
+        this(sourceId, mappingVersion, eventType, dimension, chunk, gameTime, aspectInputs,
+            disturbanceMagnitude, null);
+    }
+
+    public SubstrateEvent(Identifier sourceId,
+                          int mappingVersion,
+                          Identifier eventType,
+                          Identifier dimension,
+                          ChunkPos chunk,
+                          long gameTime,
+                          Map<AspectType, Double> aspectInputs,
+                          double disturbanceMagnitude,
+                          SkeletonContributionPayload skeletonContribution) {
         this.sourceId = sourceId;
         this.mappingVersion = mappingVersion;
         this.eventType = eventType;
@@ -46,5 +66,6 @@ public final class SubstrateEvent {
         }
         this.aspectInputs = Collections.unmodifiableMap(copy);
         this.disturbanceMagnitude = disturbanceMagnitude;
+        this.skeletonContribution = skeletonContribution;
     }
 }

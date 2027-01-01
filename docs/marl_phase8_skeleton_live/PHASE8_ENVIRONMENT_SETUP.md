@@ -1,163 +1,31 @@
-# Phase 8 — Environment Setup
+# Phase 8 — Environment Setup (updated)
 
-**Date:** 2026-12-31
 **Branch:** `defect-correction-baseline`
-**HEAD:** `e53085c67f42781486e11a26072510215a1b7fcd`
+**HEAD:** `23b5e2e88e19e622fe5faca124e8e732402efdef` (no commits/pushes made; working tree has uncommitted Phase 8 changes)
+**Campaign date:** 2027-01-01 (supersedes the 2026-12-31 pre-implementation draft)
+**Artifact:** `build/libs/utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` (deployed to both repo-local server and client mods)
+**Live evidence root:** `simulation_lab/marl_phase8_skeleton_live/results/`
 
-## 1. Verified Minecraft launch procedure
 
-### Preferred: Dedicated server + repo-local client
+## 1. Verified live environment
 
-Use the existing verified scripts from Phase 7 and `gameplay_protocol.md` §10:
+- Dedicated Fabric server script `analysis/AWE_LIVE_VALIDATION/runtime/server/start_server.sh <log>` with RCON `127.0.0.1:25575`, password `awelive`.
+- Repo-local client started via `analysis/AWE_LIVE_VALIDATION/runtime/launch_client_local.py` with `DISPLAY=:0`, `UTD_USERNAME=Dev`, `UTD_SERVER=localhost:25565`.
+- Client mods include `baritone-api-fabric-1.10.4.jar`; client startup log confirms `baritone 1.10.4` loaded and Baritone cache under `client_utd/baritone/...`. Baritone commands were accepted via client chat in E7 r5.
+- Mod jar `utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` deployed to server/client; pre-Phase 8 backups `*.jar.bak-pre-phase8-20270101` retained.
+- Fresh disposable world `world_phase8_live_skeleton_20270101`; original `world_phase7_live_skeleton_20261231` retained.
+- Config overlay mechanism: bundled `utd-mod-config.properties` then optional `-Dutd.config=<path>` or cwd `config/utd-mod-config.properties` override, loaded at startup. Because startup-only, each live condition used separate server/client restart with disposable overlay; overlay removed after campaign.
 
-**Server start:**
-```bash
-# From the repo-local runtime directory
-cd analysis/AWE_LIVE_VALIDATION/runtime/server
-./start_server.sh <log>
-```
-- Starts Fabric dedicated server at RCON `127.0.0.1:25575`, password `awelive`
-- Log file passed as argument for session recording
+## 2. Player/skeleton setup commands used
 
-**Client launch:**
-```bash
-# From the repo-local runtime directory
-cd analysis/AWE_LIVE_VALIDATION/runtime
-DISPLAY=:0 python3 launch_client_local.py
-```
-- `DISPLAY=:0` X11 display
-- `UTD_SERVER=localhost:25565` server address
-- `UTD_USERNAME=Dev` player username
-- Window size: `854x480`
-- Launches repo-local Minecraft client
+- Setup gamerules: `time set midnight`, `doDaylightCycle false`, `doMobSpawning false`, `doWeatherCycle false`, `doFireTick false`, `keepInventory true`, `difficulty easy`, `weather clear`.
+- Player: `gamemode survival Dev`, clear effects, resistance/regeneration infinite 255, knockback resistance 1.0, max health 100, instant health infinite 255, teleport to activity area.
+- Skeleton spawning: `summon minecraft:skeleton <x> <y> <z> {Tags:["phase8-exp","phase8-exp-A"],PersistenceRequired:1b}` (and B tag), bow equipped via `item replace entity ... weapon.mainhand with minecraft:bow`, `effect give ... slowness infinite 255 true`, `resistance infinite 255 true`, optional `attribute ... limit=1 ... movement_speed base set 0.0`.
+- Leftover cleanup: `forceload add -16 -16 32 32`, kill skeletons/armor stands, `forceload remove all`. This removed leftover skeletons from earlier attempts (E7 r5 contains only the two fresh UUIDs).
 
-### Fallback: Standalone server launch
+## 3. Restored runtime state after campaign
 
-If the repo-local runtime is unavailable, use:
-```bash
-cd /home/lenovo/Git/new_world
-./gradlew run --args="--server" --offline --no-daemon  # deprecated; use dedicated server instead
-```
-Do not substitute a headless server run for client evidence. The client must actually launch and join.
-
-## 2. Per-experiment environment setup
-
-### Step-by-step per experiment
-
-#### A. Backup installed configuration
-
-```bash
-# Server configuration backup
-cp analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties      analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties.bak-pre-phase8-$(date +%Y%m%d)
-
-# utd-mod-config.properties backup (if exists)
-cp analysis/AWE_LIVE_VALIDATION/runtime/server/utd-mod-config.properties      analysis/AWE_LIVE_VALIDATION/runtime/server/utd-mod-config.properties.bak-pre-phase8-$(date +%Y%m%d)
-```
-
-Record pre-backup SHA-256 hashes for restoration verification.
-
-#### B. Apply disposable configuration overlay
-
-Create experiment-specific overlay at `/tmp/utd-phase8-<EXP>/`:
-
-```bash
-mkdir -p /tmp/utd-phase8-<EXP>
-cat > /tmp/utd-phase8-<EXP>/utd-mod-config.properties << 'EOF'
-# Phase 8 experiment overlay
-marl_skeleton_controller_enabled=true
-marl_skeleton_policy_mode=recovered
-marl_skeleton_decision_cooldown_ticks=5
-marl_skeleton_max_entities_per_chunk=8
-marl_taskd_enabled=false
-marl_taskd_task_activation_enabled=false
-marl_taskd_telemetry_enabled=false
-EOF
-```
-
-**Never modify repository files or installed runtime JARs.** Overlays are temporary and disposable.
-
-#### C. Server start and client join
-
-```bash
-# Start dedicated server (if not already running)
-cd analysis/AWE_LIVE_VALIDATION/runtime/server
-./start_server.sh phase8_<exp>_log.txt
-
-# Wait for server readiness (RCON list shows online players or timeout)
-# Launch client
-cd analysis/AWE_LIVE_VALIDATION/runtime
-DISPLAY=:0 python3 launch_client_local.py
-
-# Verify join: client log shows connection evidence
-# RCON list should show Dev online
-```
-
-#### D. Spawn skeletons
-
-```bash
-# In-game, as Dev (or via RCON):
-# Summon skeleton with identifying tags
-/execute at Dev run summon minecraft:skeleton ~ ~ ~ {Tags:["phase8-exp"], PersistenceRequired:1b}
-
-# Verify entity existence
-/data get entity @e[tags=phase8-exp,limit=1] UUID
-/data get entity @e[tags=phase8-exp,limit=1] Pos
-
-# If using spawn egg: right-click egg; verify skeleton spawns with tags
-```
-
-#### E. Apply experiment-specific configuration
-
-Based on the experiment (see Experiment Protocol):
-- `marl_skeleton_controller_enabled true/false`
-- `marl_skeleton_policy_mode recovered/phase2`
-- Any experiment-specific overlay keys
-
-#### F. Execute experiment
-
-Follow the specific experiment's measurement protocol (Section 5 of Experiment Protocol).
-
-#### G. Cleanup
-
-```bash
-# Remove experiment-created entities (not existing world structures)
-/kill @e[tags=phase8-exp]
-
-# Restore original installed configuration from backups
-cp analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties.bak-pre-phase8-*      analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties
-cp analysis/AWE_LIVE_VALIDATION/runtime/server/utd-mod-config.properties.bak-pre-phase8-*      analysis/AWE_LIVE_VALIDATION/runtime/server/utd-mod-config.properties
-
-# Verify restoration
-sha256sum analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties
-# Should match pre-campaign backup hash
-```
-
-## 3. Configuration key reference
-
-| Key | Default | Valid values | Experiment usage |
-|---|---|---|---|
-| `marl_skeleton_controller_enabled` | `false` | `true`, `false` | E2–E7: enable/disable |
-| `marl_skeleton_policy_mode` | `recovered` | `recovered`, `phase2` | E2–E4: policy mode |
-| `marl_skeleton_decision_cooldown_ticks` | `5` | 0–200 | All experiments |
-| `marl_skeleton_max_entities_per_chunk` | `8` | 1–256 | All experiments |
-| `marl_taskd_enabled` | (varies) | `true`, `false` | Default `false` for skeleton-only; E5 may require `true` for substrate but will report finding honestly |
-
-## 4. Preservation and restoration pledge
-
-- **Before first experiment**: record SHA-256 of
-  - `analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties`
-  - `analysis/AWE_LIVE_VALIDATION/runtime/server/utd-mod-config.properties` (if present)
-  - Both installed JARs
-- **After each experiment**: restore original files from backups; verify SHA-256 matches pre-experiment values
-- **After all experiments**: verify all original files unchanged
-- **No existing world data deleted, reset, or terraformed** — only experiment-created skeleton entities removed via `/kill @e[tags=phase8-exp]`
-- **No UTD source files modified** at any point
-- **No mathematical substrate files modified** at any point
-- **No frozen model checkpoints modified** at any point
-
-## 5. Evidence locations
-
-- `simulation_lab/marl_phase8_skeleton_live/results/environment_setup.txt` (this document)
-- `simulation_lab/marl_phase8_skeleton_live/results/config_backup_*.json` (per-experiment backup hashes)
-- `simulation_lab/marl_phase8_skeleton_live/results/disposable_overlays/` (overlay files)
-- `docs/marl_phase8_skeleton_live/PHASE8_ENVIRONMENT_SETUP.md`
+- `analysis/AWE_LIVE_VALIDATION/runtime/server/server.properties` restored from `results/artifacts/server.properties.pre-phase8` (diff only timestamp? verified level-name returns to `world_phase7_live_skeleton_20261231`).
+- Disposable `analysis/AWE_LIVE_VALIDATION/runtime/server/config/utd-mod-config.properties` removed.
+- No live `KnotClient`/`FabricServerLauncher` processes remain.
+- Evidence preserved under `simulation_lab/marl_phase8_skeleton_live/results/` and docs under `docs/marl_phase8_skeleton_live/`.

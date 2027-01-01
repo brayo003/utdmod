@@ -20,6 +20,8 @@ import com.utdmod.marl.taskd.TaskDConfig;
 import com.utdmod.marl.taskd.TaskDLiveRuntime;
 import com.utdmod.marl.MarlSkeletonConfig;
 import com.utdmod.marl.MarlSkeletonService;
+import com.utdmod.marl.comm.MarlPhase8Telemetry;
+import com.utdmod.marl.comm.SkeletonContributionConfig;
 import com.utdmod.network.DebugSpikeTensionPacket;
 import com.utdmod.network.ExperimentClientReportPacket;
 import com.utdmod.network.ResearchAgentRegisterPacket;
@@ -42,6 +44,10 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 public class UTDMod implements ModInitializer {
@@ -152,6 +158,7 @@ public class UTDMod implements ModInitializer {
             com.utdmod.api.UTDActuationProvider.clearOutcomes();
             // Clear source registry rate-limit state on server stop.
             com.utdmod.api.SubstrateSourceRegistry.clearAll();
+            com.utdmod.marl.comm.MarlPhase8Telemetry.close();
         });
         // Reinitialize the experiment logger whenever a world is loaded.  This handles the
         // dual-world-in-one-JVM pattern (e.g. implement → inna) where SERVER_STOPPING never
@@ -186,24 +193,60 @@ public class UTDMod implements ModInitializer {
         try (InputStream is = UTDMod.class.getClassLoader().getResourceAsStream("utd-mod-config.properties")) {
             if (is != null) {
                 props.load(is);
-                UTDConfig.modalEnabled = Boolean.parseBoolean(props.getProperty("modal_enabled", "false"));
-                UTDConfig.semanticTelemetryEnabled = Boolean.parseBoolean(
-                    props.getProperty("semantic_telemetry_enabled", "false"));
-                UTDConfig.semanticTelemetryPersist = Boolean.parseBoolean(
-                    props.getProperty("semantic_telemetry_persist", "false"));
-                UTDConfig.causalTelemetryEnabled = Boolean.parseBoolean(
-                    props.getProperty("causal_telemetry_enabled", "false"));
-                UTDConfig.causalTelemetryPersist = Boolean.parseBoolean(
-                    props.getProperty("causal_telemetry_persist", "false"));
-                UTDConfig.causalExperimentId = props.getProperty("causal_experiment_id", "");
-                MobConditioningConfig.load(props);
-                MarlSkeletonConfig.load(props);
-                ZombieSubstrateContributionConfig.load(props);
-                TaskDConfig.load(props);
-                com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             }
         } catch (IOException e) {
-            LOGGER.warn("[UTDMod] Failed to load config: " + e.getMessage());
+            LOGGER.warn("[UTDMod] Failed to load bundled config: " + e.getMessage());
+        }
+        // External overlay: -Dutd.config=<path> or cwd config/utd-mod-config.properties.
+        // Only keys present in the overlay replace bundled values.
+        Path overlay = null;
+        String systemPath = System.getProperty("utd.config");
+        if (systemPath != null && !systemPath.isBlank()) {
+            overlay = Path.of(systemPath);
+        } else {
+            Path cwdOverlay = Path.of("config", "utd-mod-config.properties");
+            if (Files.isRegularFile(cwdOverlay)) overlay = cwdOverlay;
+        }
+        if (overlay != null) {
+            if (Files.isRegularFile(overlay)) {
+                try (Reader reader = Files.newBufferedReader(overlay, StandardCharsets.UTF_8)) {
+                    Properties override = new Properties();
+                    override.load(reader);
+                    for (String name : override.stringPropertyNames()) {
+                        props.setProperty(name, override.getProperty(name));
+                    }
+                    LOGGER.info("[UTDMod] Applied external config overlay: {} ({} keys)",
+                        overlay.toAbsolutePath(), override.size());
+                } catch (IOException e) {
+                    LOGGER.warn("[UTDMod] Failed to load external config overlay " + overlay
+                        + ": " + e.getMessage());
+                }
+            } else {
+                LOGGER.warn("[UTDMod] External config overlay not found: " + overlay);
+            }
+        } else {
+            LOGGER.info("[UTDMod] No external config overlay; using bundled defaults");
+        }
+        try {
+            UTDConfig.modalEnabled = Boolean.parseBoolean(props.getProperty("modal_enabled", "false"));
+            UTDConfig.semanticTelemetryEnabled = Boolean.parseBoolean(
+                props.getProperty("semantic_telemetry_enabled", "false"));
+            UTDConfig.semanticTelemetryPersist = Boolean.parseBoolean(
+                props.getProperty("semantic_telemetry_persist", "false"));
+            UTDConfig.causalTelemetryEnabled = Boolean.parseBoolean(
+                props.getProperty("causal_telemetry_enabled", "false"));
+            UTDConfig.causalTelemetryPersist = Boolean.parseBoolean(
+                props.getProperty("causal_telemetry_persist", "false"));
+            UTDConfig.causalExperimentId = props.getProperty("causal_experiment_id", "");
+            MobConditioningConfig.load(props);
+            MarlSkeletonConfig.load(props);
+            SkeletonContributionConfig.load(props);
+            ZombieSubstrateContributionConfig.load(props);
+            TaskDConfig.load(props);
+            com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
+            MarlPhase8Telemetry.configure(props);
+        } catch (RuntimeException e) {
+            LOGGER.warn("[UTDMod] Failed to apply config: " + e.getMessage());
         }
     }
 }

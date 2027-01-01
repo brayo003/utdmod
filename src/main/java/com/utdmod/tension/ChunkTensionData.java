@@ -9,6 +9,9 @@ import com.utdmod.coupling.EndogenousSource;
 import com.utdmod.diag.DiagnosticLogs;
 import com.utdmod.experiment.ExperimentLogger;
 import com.utdmod.experiment.ExperimentTelemetry;
+import com.utdmod.marl.comm.SkeletonContribution;
+import com.utdmod.marl.comm.SkeletonContributionConfig;
+import com.utdmod.marl.comm.SkeletonContributionLedger;
 import com.utdmod.replay.SemanticFieldSnapshot;
 import com.utdmod.replay.SemanticTelemetry;
 import net.minecraft.nbt.NbtCompound;
@@ -123,6 +126,11 @@ public class ChunkTensionData extends PersistentState {
     private volatile Map<ChunkPos, SubstrateState> publishedSubstrateSnapshot;
     private volatile long publishedEpochId;
     private volatile long publishedTick;
+    /**
+     * Versioned skeleton contribution ledger. Updated only through the authoritative
+     * SubstrateEventSink; publication is atomic with each completed substrate epoch.
+     */
+    private final SkeletonContributionLedger skeletonContributions = new SkeletonContributionLedger();
     /** Contributions from currently loaded chunks only; global aggregates are updated by deltas. */
     private final Map<ChunkPos, TensionManager.MetricContribution> metricContributions = new HashMap<>();
     private transient ServerWorld metricWorld;
@@ -351,6 +359,7 @@ public class ChunkTensionData extends PersistentState {
             snapshot.put(entry.getKey(), entry.getValue().snapshotCopy());
         }
         // Atomic publication: all three fields are written together on the server thread.
+        skeletonContributions.publish(epochId, tick);
         this.publishedSubstrateSnapshot = java.util.Collections.unmodifiableMap(snapshot);
         this.publishedEpochId = epochId;
         this.publishedTick = tick;
@@ -385,10 +394,35 @@ public class ChunkTensionData extends PersistentState {
             }
         }
 
+        skeletonContributions.publish(epoch.epochId(), tick);
         this.publishedSubstrateSnapshot = java.util.Collections.unmodifiableMap(snapshot);
         this.publishedEpochId = epoch.epochId();
         this.publishedTick = tick;
         com.utdmod.core.TickBudget.record(com.utdmod.core.TickBudget.Subsystem.PUBLICATION, publishedCount);
+    }
+
+    /** Versioned skeleton contribution ledger (working + published views). */
+    public SkeletonContributionLedger getSkeletonContributionLedger() {
+        return skeletonContributions;
+    }
+
+    /** Published contribution snapshot for a chunk; never reads working state. */
+    public List<SkeletonContribution> getPublishedSkeletonContributions(ChunkPos pos) {
+        return skeletonContributions.publishedForChunk(pos);
+    }
+
+    /**
+     * Integration-cadence lifecycle update for contribution entries. Called once per
+     * substrate integration boundary; publication happens with the epoch commit.
+     */
+    public void advanceSkeletonContributions(ServerWorld world, long tick) {
+        skeletonContributions.advance(
+            tick,
+            SkeletonContributionConfig.decayFactor,
+            SkeletonContributionConfig.propagationEnabled,
+            SkeletonContributionConfig.propagationMaxHops,
+            SkeletonContributionConfig.propagationDecay,
+            (x, z) -> world == null || world.isChunkLoaded(x, z));
     }
 
     // ---- Production scheduler lifecycle ----
@@ -848,6 +882,7 @@ public class ChunkTensionData extends PersistentState {
      * apply order are unchanged from the previous inline implementation.
      */
     public void integrateAllSubstrateStates(ServerWorld world, Iterable<ChunkPos> positions) {
+        advanceSkeletonContributions(world, TensionTraceClock.getServerTick());
         ParameterSet parameters = ParameterSet.runtime();
 
         List<ChunkPos> candidates = new ArrayList<>();
@@ -1297,6 +1332,9 @@ public class ChunkTensionData extends PersistentState {
         }
 
         nbt.put("substrateChunks", chunkList);
+        if (skeletonContributions.workingSize() > 0 || skeletonContributions.publishedSize() > 0) {
+            nbt.put("skeletonContributions", skeletonContributions.toNbt());
+        }
         return nbt;
     }
 
@@ -1477,6 +1515,13 @@ public class ChunkTensionData extends PersistentState {
             }
             // If "modal" key is absent: no ModalState entry created.
             // getOrCreateModalState() will return a fresh zero-initialized ModalState.
+        }
+        if (nbt.contains("skeletonContributions", NbtElement.COMPOUND_TYPE)) {
+            SkeletonContributionLedger restored = SkeletonContributionLedger.fromNbt(
+                nbt.getCompound("skeletonContributions"));
+            for (SkeletonContribution entry : restored.workingEntries()) {
+                data.skeletonContributions.acceptRestored(entry);
+            }
         }
         return data;
     }

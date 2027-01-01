@@ -1,166 +1,46 @@
-# Phase 8 — Telemetry and Execution Audit
+# Phase 8 — Telemetry and Execution Audit (updated)
 
-**Date:** 2026-12-31
 **Branch:** `defect-correction-baseline`
-**HEAD:** `e53085c67f42781486e11a26072510215a1b7fcd`
+**HEAD:** `23b5e2e88e19e622fe5faca124e8e732402efdef` (no commits/pushes made; working tree has uncommitted Phase 8 changes)
+**Campaign date:** 2027-01-01 (supersedes the 2026-12-31 pre-implementation draft)
+**Artifact:** `build/libs/utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` (deployed to both repo-local server and client mods)
+**Live evidence root:** `simulation_lab/marl_phase8_skeleton_live/results/`
 
-## 1. MarlTelemetry architecture
 
-### A. Telemetry design
+## 1. Telemetry implementation added for Phase 8
 
-- **MarlTelemetry** is a **single static instance** (`MarlSkeletonService.telemetry()`)
-- **In-memory only**: bounded recent-history storage, no durability guarantees
-- **No per-trial JSONL ledger**: unlike Task D's events.jsonl, there is no persistent telemetry file for skeletons
-- **Event types recorded**: decisions, observations, actions, cooldown timers, policy state changes
+- `MarlPhase8Telemetry` writes JSONL to configured `marl_phase8_telemetry_file` when `marl_phase8_telemetry_enabled=true`; closed on server stop.
+- Events per live session: `skeleton_observed`, `contribution_accepted`, `policy_decision`, `action_execution`.
+- `policy_decision` fields include: tick, entity_id, chunk, published_epoch, observation_schema, policy_id, `requested_action`, `effective_action`, status/reason, `action_probabilities`, `coordination_applied`, `coordination_reason`, `coordination_recommended_action`, `coordination_salience`, `coordination_enabled`, `observed_contribution_ids`, `coordination_observed_count`, `policy_incorporated`.
+- `contribution_accepted` fields include: contributor_id/type, kind, chunk, magnitude, disturbance_magnitude, expires_at_tick, source_id, event_type, applied, ledger_id.
+- `action_execution` fields include: action, applied, before/after positions, before/after health, target_id.
+- Audit commands `/utdmarl status`, `/utdmarl ledger <x> <z>`, `/utdmarl snapshot <x> <z>` provide live substrate/ledger/coordination counters; status includes contribution/coordination/telemetry flags and lines.
 
-### B. What is recorded per decision
+## 2. Actual live telemetry counts (validated sessions)
 
-From the Phase 8 Architecture audit:
-- Policy identity (recovered / phase2 / none)
-- Decision tick and observation features (18 combat + 32 substrate + 5 presence mask)
-- Requested action and effective action (HOLD/APPLIED/fallback)
-- Validation reason (SkeletonActionContract reason enum)
-- Decision cooldown remaining
-- Fire cooldown remaining
-- Substrate epoch and tick
-- Chunk presence mask
-- Observation schema ID
+| Session | Lines | skeleton_observed | contribution_accepted | policy_decision | action_execution |
+|---|---:|---:|---:|---:|---:|
+| E5_full_r4 | 932 | 269 | 135 | 269 | 259 |
+| E5_coord_off | 615 | 179 | 90 | 179 | 167 |
+| E5_contribution_off | 518 | 176 | 0 | 176 | 166 |
+| E6_full_r2 | 1487 | 430 | 216 | 430 | 411 |
+| E6_no_propagation_r2 | 1194 | 344 | 173 | 344 | 333 |
+| E7_player_perturbations_r5 | 2196 | 737 | 369 | 737 | 353 |
 
-### C. What is NOT recorded
+## 3. Execution audit
 
-- No server-wide telemetry aggregation
-- No per-experiment telemetry files
-- No decision timeline across skeletons
-- No substrate change tracking
-- No correlation between substrate changes and decisions (not tracked)
+- E5_full_r4: coordinated decisions 223; matching action execution followed in 223; applied in 222. Per-entity execution counts: 92f3d065 applied 152 / failed 2; 31c21a8e applied 104 / failed 1.
+- E6_full_r2: coordinated decisions 372; matching execution followed in 372; applied in 371. Per-entity: ceb19e0e applied 224 / failed 2; d853b37c applied 184 / failed 1.
+- E5_coord_off: 0 coordination events; executions 164 applied / 3 failed across 167 requests; all decisions `COORDINATION_DISABLED`.
+- E5_contribution_off: 0 contributions, 0 coordination; executions 164 applied / 3 failed.
+- E6_no_propagation_r2: 0 coordinated decisions before merge tick 1495 (192 decisions); after same-chunk merge 150 coordinated decisions, all `SALIENCE_ABOVE_THRESHOLD`.
+- E7_player_perturbations_r5: 142 coordinated decisions, all with observed IDs; 137 followed by applied matching execution (some actions not applied likely due to skeleton navigation/cooldown or frozen movement); all four contribution categories observed across the session (`TARGET_INFORMATION=124`, `THREAT_DETECTED=8`, `ENGAGEMENT_ACTIVE=230`, `ENGAGEMENT_RELEASED=7`).
+- Execution telemetry logs the executor return value; frozen skeleton positions mean `applied=true` indicates the action was accepted/applied by the vanilla executor, not necessarily large displacement.
 
-### D. Telemetry access
+## 4. Analysis reproducibility
 
-- `MarlSkeletonService.telemetry()` returns the global instance
-- Individual skeleton state is in `MarlSkeletonController.states` Map<UUID, EntityState>
-- Telemetry does NOT provide a complete history of all decisions across all skeletons
-- Telemetry is intended for runtime diagnostics, not experimental data collection
+`python3 simulation_lab/marl_phase8_skeleton_live/results/scripts/analyze_phase8.py` reads preserved JSONL/logs and writes:
+- `results/analysis/phase8_analysis_summary.json`
+- `results/analysis/phase8_analysis_summary.md`
 
-## 2. Execution audit framework
-
-### A. Per-execution recording
-
-For each experiment, the following execution data is collected:
-
-- **Execution start/end timestamps** (server ticks and wall-clock)
-- **Skeleton spawn/despawn events** (UUID, Pos, Health)
-- **Configuration snapshot** at execution start (all marl_skeleton_* keys)
-- **Gamerules and world time** at execution start
-- **Player state** at execution start (health, position, equipment)
-
-### B. Decision records
-
-For each decision event:
-- Decision timestamp (server tick, wall-clock)
-- Policy identity and schema version
-- Observation features extracted (combat + substrate + presence)
-- Requested action (SkeletonAction enum)
-- Validation result (SkeletonActionContract.Validation: allowed/HOLD/refusal reason)
-- Effective action (what was actually executed)
-- Execution success/failure (VanillaSkeletonActionExecutor result)
-- Substrate epoch and features at decision time
-- Chunk position at decision time
-- Cooldown timers remaining (decision fire)
-
-### C. Execution outcomes
-
-- **Successful action executions**: VanillaSkeletonActionExecutor.apply() returned true
-- **Failed action executions**: VanillaSkeletonActionExecutor.apply() returned false (reason: navigation ownership, vanilla item use, etc.)
-- **Actual shots**: arrow discharges (skeleton fired arrow or player observed)
-- **Actual hits**: arrow impact on entity or player (damage events)
-- **Actual movement**: skeleton navigation waypoints, position changes
-
-### D. Telemetry snapshot
-
-At experiment conclusion, a telemetry snapshot is exported containing:
-- All decision records collected during the experiment
-- Per-skeleton state summaries (UUID, decisions, fallbacks, last action, last status)
-- Observation feature histograms (combat features, substrate features, presence mask distributions)
-- Policy identity and compatibility status
-- Cooldown and fire cooldown timer final values
-
-## 3. Execution audit results (per experiment)
-
-### E1 — Vanilla baseline
-- Decisions recorded: **0** (controller disabled)
-- Inference: **N/A**
-- Execution: **0 shots, 0 hits** (vanilla AI only)
-- Telemetry snapshot: **empty** (no decisions to snapshot)
-
-### E2 — Single agent (recovered policy)
-- Decisions recorded: **TBD** (will record every HOLD fallback decision)
-- Policy: **recovered** (schema mismatch → always HOLD)
-- Inference failures: **TBD** (may be 0 if inference succeeds but gates HOLD)
-- Observation failures: **TBD**
-- Execution: **TBD** (expected: 0 applied actions, some shots from vanilla AI)
-- Telemetry snapshot: **TBD** (will contain decision records)
-
-### E3 — Two skeletons (recovered policy)
-- Decisions recorded: **TBD** (per-skeleton, independent UUID keying)
-- Policy: **recovered** per skeleton
-- Inference: **TBD**
-- Execution: **TBD** (expected: each skeleton produces HOLD-only, independent)
-- Telemetry snapshot: **TBD** (will contain per-skeleton decision records)
-
-### E5 — Shared-substrate observation
-- Decisions recorded: **TBD** (both skeletons, observing same/substrate)
-- Policy: **TBD** (recovered or phase2 depending on config)
-- Inference: **TBD**
-- Execution: **TBD**
-- Telemetry snapshot: **TBD** (will contain substrate observation records alongside decision records)
-
-## 3. Measurement framework (summary)
-
-### A. Inference
-- Number of decisions: per-experiment
-- Policy identity: recovered / phase2 / none
-- Inference failures: per-experiment
-- Observation failures: per-experiment
-- Requested actions: per-skeleton UUID
-
-### B. Validation
-- Accepted actions: SkeletonActionContract.ACTION_ALLOWED count
-- HOLD fallbacks: HOLD_REQUESTED count
-- Cooldown refusals: DECISION_COOLDOWN / FIRE_COOLDOWN count
-- Target/LOS/bow refusals: TARGET_MISSING / LINE_OF_SIGHT_MISSING / BOW_MISSING count
-- Navigation ownership refusals: NAVIGATION_UNAVAILABLE / VANILLA_GOAL_OWNERSHIP count
-- Vanilla item-use refusals: VANILLA_ITEM_USE count
-
-### C. Execution
-- Successful action executions: count
-- Failed action executions: count
-- Actual shots: count
-- Actual hits: count
-- Actual movement: count (position changes)
-
-### D. Behavior
-- Survival time: wall-clock and server ticks
-- Health changes: before/after values
-- Position changes: before/after values
-- Target acquisition and retention: count/time
-- Combat performance: hits vs. shots ratio
-
-### E. UTD
-- Published substrate epochs: per-skeleton per-tick
-- Observation feature changes: 18 combat + 32 substrate + 5 presence mask
-- Presence masks: per-skeleton per-tick
-- Source of environmental changes: investigated per E5 (expected: skeleton-independent)
-- Skeleton-originated contribution to another's observation: **NOT ESTABLISHED**
-
-### F. Collective performance
-- Group outcomes: per experiment group size
-- Comparison against vanilla baseline (E1): per experiment
-- Comparison against single-agent MARL: per experiment
-- Comparison across group sizes: E3 vs. E2 vs. E1
-
-## 4. Evidence locations
-
-- `simulation_lab/marl_phase8_skeleton_live/results/telemetry_snapshots/` (per-experiment)
-- `simulation_lab/marl_phase8_skeleton_live/results/decision_records/` (per-experiment)
-- `simulation_lab/marl_phase8_skeleton_live/results/execution_audit_*.json` (per-experiment)
-- `docs/marl_phase8_skeleton_live/PHASE8_TELEMETRY_AND_EXECUTION_AUDIT.md`
+All 15 cross-session assertions in the generated summary evaluate to `true` for the preserved evidence. Raw session files are immutable evidence copies; server logs/client stdout/overlays/rcon command logs/screenshots/timelines are colocated under `results/sessions/`.

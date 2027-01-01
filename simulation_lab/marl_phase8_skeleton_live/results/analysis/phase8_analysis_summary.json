@@ -1,0 +1,1141 @@
+{
+  "generated_from": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions",
+  "sessions": {
+    "E5_full_r4": {
+      "name": "E5_full_r4",
+      "description": "E5 positive: contributions + coordination + propagation enabled",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E5_full_r4_telemetry.jsonl",
+      "telemetry_lines": 932,
+      "event_counts": {
+        "skeleton_observed": 269,
+        "contribution_accepted": 135,
+        "policy_decision": 269,
+        "action_execution": 259
+      },
+      "entities": {
+        "92f3d065-e769-435a-a280-94cd62a76a6f": {
+          "decisions": 160,
+          "coordination_applied": 118,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 39,
+            "SALIENCE_ABOVE_THRESHOLD": 118,
+            "NO_EXECUTABLE_ACTION": 3
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 36,
+            "APPROACH->HOLD": 6,
+            "APPROACH->RETREAT": 118
+          },
+          "observed_nonempty": 159,
+          "executions_total": 154,
+          "executions_applied": 152,
+          "executions_failed": 2,
+          "executed_actions": {
+            "APPROACH": 35,
+            "RETREAT": 117
+          },
+          "chunks": {
+            "0,0": 160
+          },
+          "contributions_accepted": 80,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 79
+          },
+          "tick_min": 975,
+          "tick_max": 1770,
+          "coord_tick_min": 1000,
+          "coord_tick_max": 1600,
+          "below_threshold_tick_min": 975,
+          "below_threshold_tick_max": 1770,
+          "prior_own_contribution_for_coord": true,
+          "coord_then_below_threshold": true
+        },
+        "31c21a8e-1be3-4e25-9cff-23b553927914": {
+          "decisions": 109,
+          "coordination_applied": 105,
+          "coordination_reasons": {
+            "SALIENCE_ABOVE_THRESHOLD": 105,
+            "NO_EXECUTABLE_ACTION": 4
+          },
+          "requested_vs_effective": {
+            "APPROACH->RETREAT": 105,
+            "APPROACH->HOLD": 4
+          },
+          "observed_nonempty": 109,
+          "executions_total": 105,
+          "executions_applied": 104,
+          "executions_failed": 1,
+          "executed_actions": {
+            "RETREAT": 104
+          },
+          "chunks": {
+            "0,0": 109
+          },
+          "contributions_accepted": 55,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 54
+          },
+          "tick_min": 995,
+          "tick_max": 1535,
+          "coord_tick_min": 995,
+          "coord_tick_max": 1535,
+          "prior_own_contribution_for_coord": true
+        }
+      },
+      "contributions_by_kind": {
+        "THREAT_DETECTED": 2,
+        "ENGAGEMENT_ACTIVE": 133
+      },
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 223,
+        "coord_decisions_with_observed_ids": 223,
+        "coord_decisions_with_salience_above_threshold": 223,
+        "coord_decisions_followed_by_matching_action_execution": 223,
+        "coord_decisions_followed_by_applied_execution": 222,
+        "coord_decisions_with_own_prior_contribution_in_log": 223,
+        "coord_decisions_with_unexplained_observed_id": 0
+      },
+      "ledger_console": {
+        "LEDGER_ACTIVE": [
+          {
+            "chunk": "0,0",
+            "visible_entries": 7,
+            "hop_gt0_entries": 0,
+            "hop1_entries": 0,
+            "cross_chunk_origin_entries": 0,
+            "contributors": [
+              "31c21a8e-1be3-4e25-9cff-23b553927914",
+              "92f3d065-e769-435a-a280-94cd62a76a6f"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 7
+            },
+            "max_hop": 0,
+            "sample_cross_chunk": []
+          }
+        ]
+      }
+    },
+    "E5_coord_off": {
+      "name": "E5_coord_off",
+      "description": "E5 negative control: contribution enabled, coordination disabled",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E5_coord_off_telemetry.jsonl",
+      "telemetry_lines": 615,
+      "event_counts": {
+        "skeleton_observed": 179,
+        "contribution_accepted": 90,
+        "policy_decision": 179,
+        "action_execution": 167
+      },
+      "entities": {
+        "c6fe8702-fa70-42e0-94ab-c4c774596721": {
+          "decisions": 90,
+          "coordination_applied": 0,
+          "coordination_reasons": {
+            "COORDINATION_DISABLED": 90
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 84,
+            "APPROACH->HOLD": 6
+          },
+          "observed_nonempty": 89,
+          "executions_total": 84,
+          "executions_applied": 83,
+          "executions_failed": 1,
+          "executed_actions": {
+            "APPROACH": 83
+          },
+          "chunks": {
+            "0,0": 90
+          },
+          "contributions_accepted": 45,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 44
+          },
+          "tick_min": 985,
+          "tick_max": 1430,
+          "prior_own_contribution_for_coord": false
+        },
+        "a1dbe112-adc7-4f6b-9036-402690a1e3e4": {
+          "decisions": 89,
+          "coordination_applied": 0,
+          "coordination_reasons": {
+            "COORDINATION_DISABLED": 89
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 83,
+            "APPROACH->HOLD": 6
+          },
+          "observed_nonempty": 89,
+          "executions_total": 83,
+          "executions_applied": 81,
+          "executions_failed": 2,
+          "executed_actions": {
+            "APPROACH": 81
+          },
+          "chunks": {
+            "0,0": 89
+          },
+          "contributions_accepted": 45,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 44
+          },
+          "tick_min": 990,
+          "tick_max": 1430,
+          "prior_own_contribution_for_coord": false
+        }
+      },
+      "contributions_by_kind": {
+        "THREAT_DETECTED": 2,
+        "ENGAGEMENT_ACTIVE": 88
+      },
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 0,
+        "coord_decisions_with_observed_ids": 0,
+        "coord_decisions_with_salience_above_threshold": 0,
+        "coord_decisions_followed_by_matching_action_execution": 0,
+        "coord_decisions_followed_by_applied_execution": 0,
+        "coord_decisions_with_own_prior_contribution_in_log": 0,
+        "coord_decisions_with_unexplained_observed_id": 0
+      },
+      "ledger_console": {}
+    },
+    "E5_contribution_off": {
+      "name": "E5_contribution_off",
+      "description": "E5 negative control: contribution disabled, coordination enabled",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E5_contribution_off_telemetry.jsonl",
+      "telemetry_lines": 518,
+      "event_counts": {
+        "skeleton_observed": 176,
+        "policy_decision": 176,
+        "action_execution": 166
+      },
+      "entities": {
+        "d1397103-69e2-4877-a457-d86467f7988f": {
+          "decisions": 89,
+          "coordination_applied": 0,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 89
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 84,
+            "APPROACH->HOLD": 5
+          },
+          "observed_nonempty": 0,
+          "executions_total": 84,
+          "executions_applied": 83,
+          "executions_failed": 1,
+          "executed_actions": {
+            "APPROACH": 83
+          },
+          "chunks": {
+            "0,0": 89
+          },
+          "contributions_accepted": 0,
+          "contribution_kinds": {},
+          "tick_min": 1015,
+          "tick_max": 1455,
+          "below_threshold_tick_min": 1015,
+          "below_threshold_tick_max": 1455,
+          "prior_own_contribution_for_coord": false
+        },
+        "3b074723-df92-41b1-a819-7c58fcbf6a36": {
+          "decisions": 87,
+          "coordination_applied": 0,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 87
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 82,
+            "APPROACH->HOLD": 5
+          },
+          "observed_nonempty": 0,
+          "executions_total": 82,
+          "executions_applied": 81,
+          "executions_failed": 1,
+          "executed_actions": {
+            "APPROACH": 81
+          },
+          "chunks": {
+            "0,0": 87
+          },
+          "contributions_accepted": 0,
+          "contribution_kinds": {},
+          "tick_min": 1025,
+          "tick_max": 1455,
+          "below_threshold_tick_min": 1025,
+          "below_threshold_tick_max": 1455,
+          "prior_own_contribution_for_coord": false
+        }
+      },
+      "contributions_by_kind": {},
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 0,
+        "coord_decisions_with_observed_ids": 0,
+        "coord_decisions_with_salience_above_threshold": 0,
+        "coord_decisions_followed_by_matching_action_execution": 0,
+        "coord_decisions_followed_by_applied_execution": 0,
+        "coord_decisions_with_own_prior_contribution_in_log": 0,
+        "coord_decisions_with_unexplained_observed_id": 0
+      },
+      "ledger_console": {}
+    },
+    "E6_full_r2": {
+      "name": "E6_full_r2",
+      "description": "E6 positive: separate chunks + propagation + spatial reversal + decay",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E6_full_r2_telemetry.jsonl",
+      "telemetry_lines": 1487,
+      "event_counts": {
+        "skeleton_observed": 430,
+        "contribution_accepted": 216,
+        "policy_decision": 430,
+        "action_execution": 411
+      },
+      "entities": {
+        "ceb19e0e-a65e-4444-8a4c-08b87838c98d": {
+          "decisions": 239,
+          "coordination_applied": 188,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 39,
+            "NO_EXECUTABLE_ACTION": 12,
+            "SALIENCE_ABOVE_THRESHOLD": 188
+          },
+          "requested_vs_effective": {
+            "APPROACH->HOLD": 13,
+            "APPROACH->APPROACH": 38,
+            "APPROACH->RETREAT": 169,
+            "APPROACH->AIM": 19
+          },
+          "observed_nonempty": 238,
+          "executions_total": 226,
+          "executions_applied": 224,
+          "executions_failed": 2,
+          "executed_actions": {
+            "APPROACH": 38,
+            "RETREAT": 167,
+            "AIM": 19
+          },
+          "chunks": {
+            "0,0": 109,
+            "1,0": 130
+          },
+          "contributions_accepted": 120,
+          "contribution_kinds": {
+            "TARGET_INFORMATION": 1,
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 118
+          },
+          "tick_min": 1105,
+          "tick_max": 2295,
+          "coord_tick_min": 1120,
+          "coord_tick_max": 2110,
+          "below_threshold_tick_min": 1105,
+          "below_threshold_tick_max": 2295,
+          "prior_own_contribution_for_coord": true,
+          "coord_then_below_threshold": true
+        },
+        "d853b37c-867b-44f6-ad4e-e2103f09c038": {
+          "decisions": 191,
+          "coordination_applied": 184,
+          "coordination_reasons": {
+            "SAME_AS_POLICY": 1,
+            "NO_EXECUTABLE_ACTION": 6,
+            "SALIENCE_ABOVE_THRESHOLD": 184
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 1,
+            "APPROACH->HOLD": 6,
+            "APPROACH->RETREAT": 179,
+            "APPROACH->AIM": 5
+          },
+          "observed_nonempty": 191,
+          "executions_total": 185,
+          "executions_applied": 184,
+          "executions_failed": 1,
+          "executed_actions": {
+            "APPROACH": 1,
+            "RETREAT": 178,
+            "AIM": 5
+          },
+          "chunks": {
+            "1,0": 110,
+            "0,0": 81
+          },
+          "contributions_accepted": 96,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 2,
+            "ENGAGEMENT_ACTIVE": 93,
+            "ENGAGEMENT_RELEASED": 1
+          },
+          "tick_min": 1110,
+          "tick_max": 2060,
+          "coord_tick_min": 1140,
+          "coord_tick_max": 2060,
+          "prior_own_contribution_for_coord": true
+        }
+      },
+      "contributions_by_kind": {
+        "TARGET_INFORMATION": 1,
+        "THREAT_DETECTED": 3,
+        "ENGAGEMENT_ACTIVE": 211,
+        "ENGAGEMENT_RELEASED": 1
+      },
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 372,
+        "coord_decisions_with_observed_ids": 372,
+        "coord_decisions_with_salience_above_threshold": 372,
+        "coord_decisions_followed_by_matching_action_execution": 372,
+        "coord_decisions_followed_by_applied_execution": 371,
+        "coord_decisions_with_own_prior_contribution_in_log": 372,
+        "coord_decisions_with_unexplained_observed_id": 372
+      },
+      "ledger_console": {
+        "LEDGER_00_ACTIVE": [
+          {
+            "chunk": "0,0",
+            "visible_entries": 8,
+            "hop_gt0_entries": 4,
+            "hop1_entries": 4,
+            "cross_chunk_origin_entries": 4,
+            "contributors": [
+              "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+              "d853b37c-867b-44f6-ad4e-e2103f09c038"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 8
+            },
+            "max_hop": 1,
+            "sample_cross_chunk": [
+              {
+                "id": 419,
+                "origin": 416,
+                "contributor": "d853b37c-867b-44f6-ad4e-e2103f09c038",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1520,
+                "propagated_tick": 0,
+                "magnitude": 0.034941687640500686,
+                "status": "PUBLISHED",
+                "epoch": 319,
+                "expires_at": 1600,
+                "hop": 1
+              },
+              {
+                "id": 429,
+                "origin": 426,
+                "contributor": "d853b37c-867b-44f6-ad4e-e2103f09c038",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1530,
+                "propagated_tick": 0,
+                "magnitude": 0.04836219742629853,
+                "status": "PUBLISHED",
+                "epoch": 319,
+                "expires_at": 1610,
+                "hop": 1
+              },
+              {
+                "id": 439,
+                "origin": 436,
+                "contributor": "d853b37c-867b-44f6-ad4e-e2103f09c038",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1540,
+                "propagated_tick": 0,
+                "magnitude": 0.06693729747584572,
+                "status": "PUBLISHED",
+                "epoch": 319,
+                "expires_at": 1620,
+                "hop": 1
+              }
+            ]
+          }
+        ],
+        "LEDGER_10_ACTIVE": [
+          {
+            "chunk": "1,0",
+            "visible_entries": 4,
+            "hop_gt0_entries": 2,
+            "hop1_entries": 2,
+            "cross_chunk_origin_entries": 2,
+            "contributors": [
+              "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+              "d853b37c-867b-44f6-ad4e-e2103f09c038"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 4
+            },
+            "max_hop": 1,
+            "sample_cross_chunk": [
+              {
+                "id": 425,
+                "origin": 421,
+                "contributor": "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "0,0",
+                "chunk": "1,0",
+                "created_tick": 1525,
+                "propagated_tick": 0,
+                "magnitude": 0.034941687640500686,
+                "status": "PUBLISHED",
+                "epoch": 320,
+                "expires_at": 1605,
+                "hop": 1
+              },
+              {
+                "id": 435,
+                "origin": 431,
+                "contributor": "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "0,0",
+                "chunk": "1,0",
+                "created_tick": 1535,
+                "propagated_tick": 0,
+                "magnitude": 0.04836219742629853,
+                "status": "PUBLISHED",
+                "epoch": 320,
+                "expires_at": 1615,
+                "hop": 1
+              }
+            ]
+          }
+        ],
+        "LEDGER_00_REVERSE": [
+          {
+            "chunk": "0,0",
+            "visible_entries": 6,
+            "hop_gt0_entries": 3,
+            "hop1_entries": 3,
+            "cross_chunk_origin_entries": 3,
+            "contributors": [
+              "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+              "d853b37c-867b-44f6-ad4e-e2103f09c038"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 6
+            },
+            "max_hop": 1,
+            "sample_cross_chunk": [
+              {
+                "id": 834,
+                "origin": 831,
+                "contributor": "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1935,
+                "propagated_tick": 0,
+                "magnitude": 0.034941687640500686,
+                "status": "PUBLISHED",
+                "epoch": 402,
+                "expires_at": 2015,
+                "hop": 1
+              },
+              {
+                "id": 844,
+                "origin": 841,
+                "contributor": "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1945,
+                "propagated_tick": 0,
+                "magnitude": 0.04836219742629853,
+                "status": "PUBLISHED",
+                "epoch": 402,
+                "expires_at": 2025,
+                "hop": 1
+              },
+              {
+                "id": 854,
+                "origin": 851,
+                "contributor": "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "1,0",
+                "chunk": "0,0",
+                "created_tick": 1955,
+                "propagated_tick": 0,
+                "magnitude": 0.06693729747584572,
+                "status": "PUBLISHED",
+                "epoch": 402,
+                "expires_at": 2035,
+                "hop": 1
+              }
+            ]
+          }
+        ],
+        "LEDGER_10_REVERSE": [
+          {
+            "chunk": "1,0",
+            "visible_entries": 4,
+            "hop_gt0_entries": 2,
+            "hop1_entries": 2,
+            "cross_chunk_origin_entries": 2,
+            "contributors": [
+              "ceb19e0e-a65e-4444-8a4c-08b87838c98d",
+              "d853b37c-867b-44f6-ad4e-e2103f09c038"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 4
+            },
+            "max_hop": 1,
+            "sample_cross_chunk": [
+              {
+                "id": 840,
+                "origin": 836,
+                "contributor": "d853b37c-867b-44f6-ad4e-e2103f09c038",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "0,0",
+                "chunk": "1,0",
+                "created_tick": 1940,
+                "propagated_tick": 0,
+                "magnitude": 0.034941687640500686,
+                "status": "PUBLISHED",
+                "epoch": 403,
+                "expires_at": 2020,
+                "hop": 1
+              },
+              {
+                "id": 850,
+                "origin": 846,
+                "contributor": "d853b37c-867b-44f6-ad4e-e2103f09c038",
+                "kind": "ENGAGEMENT_ACTIVE",
+                "origin_chunk": "0,0",
+                "chunk": "1,0",
+                "created_tick": 1950,
+                "propagated_tick": 0,
+                "magnitude": 0.04836219742629853,
+                "status": "PUBLISHED",
+                "epoch": 403,
+                "expires_at": 2030,
+                "hop": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "E6_no_propagation_r2": {
+      "name": "E6_no_propagation_r2",
+      "description": "E6 negative control: propagation disabled, then same-chunk merge",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E6_no_propagation_r2_telemetry.jsonl",
+      "telemetry_lines": 1194,
+      "event_counts": {
+        "skeleton_observed": 344,
+        "contribution_accepted": 173,
+        "policy_decision": 344,
+        "action_execution": 333
+      },
+      "entities": {
+        "760d642a-35bc-4f7c-91e6-0c656a9bcf62": {
+          "decisions": 173,
+          "coordination_applied": 74,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 99,
+            "SALIENCE_ABOVE_THRESHOLD": 74
+          },
+          "requested_vs_effective": {
+            "APPROACH->APPROACH": 95,
+            "APPROACH->HOLD": 4,
+            "APPROACH->RETREAT": 74
+          },
+          "observed_nonempty": 172,
+          "executions_total": 169,
+          "executions_applied": 163,
+          "executions_failed": 6,
+          "executed_actions": {
+            "APPROACH": 89,
+            "RETREAT": 74
+          },
+          "chunks": {
+            "0,0": 173
+          },
+          "contributions_accepted": 87,
+          "contribution_kinds": {
+            "THREAT_DETECTED": 2,
+            "ENGAGEMENT_ACTIVE": 84,
+            "ENGAGEMENT_RELEASED": 1
+          },
+          "tick_min": 1010,
+          "tick_max": 1870,
+          "coord_tick_min": 1505,
+          "coord_tick_max": 1870,
+          "below_threshold_tick_min": 1010,
+          "below_threshold_tick_max": 1500,
+          "prior_own_contribution_for_coord": true,
+          "coord_then_below_threshold": false
+        },
+        "340cbb44-6f32-46c9-a24c-b585cf1e2e71": {
+          "decisions": 171,
+          "coordination_applied": 76,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 95,
+            "SALIENCE_ABOVE_THRESHOLD": 76
+          },
+          "requested_vs_effective": {
+            "APPROACH->HOLD": 7,
+            "APPROACH->APPROACH": 88,
+            "APPROACH->RETREAT": 76
+          },
+          "observed_nonempty": 170,
+          "executions_total": 164,
+          "executions_applied": 163,
+          "executions_failed": 1,
+          "executed_actions": {
+            "APPROACH": 88,
+            "RETREAT": 75
+          },
+          "chunks": {
+            "1,0": 95,
+            "0,0": 76
+          },
+          "contributions_accepted": 86,
+          "contribution_kinds": {
+            "TARGET_INFORMATION": 2,
+            "THREAT_DETECTED": 1,
+            "ENGAGEMENT_ACTIVE": 83
+          },
+          "tick_min": 1020,
+          "tick_max": 1870,
+          "coord_tick_min": 1495,
+          "coord_tick_max": 1870,
+          "below_threshold_tick_min": 1020,
+          "below_threshold_tick_max": 1490,
+          "prior_own_contribution_for_coord": true,
+          "coord_then_below_threshold": false
+        }
+      },
+      "contributions_by_kind": {
+        "THREAT_DETECTED": 3,
+        "ENGAGEMENT_ACTIVE": 167,
+        "TARGET_INFORMATION": 2,
+        "ENGAGEMENT_RELEASED": 1
+      },
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 150,
+        "coord_decisions_with_observed_ids": 150,
+        "coord_decisions_with_salience_above_threshold": 150,
+        "coord_decisions_followed_by_matching_action_execution": 150,
+        "coord_decisions_followed_by_applied_execution": 150,
+        "coord_decisions_with_own_prior_contribution_in_log": 150,
+        "coord_decisions_with_unexplained_observed_id": 0
+      },
+      "ledger_console": {
+        "LEDGER_00_SEPARATE": [
+          {
+            "chunk": "0,0",
+            "visible_entries": 22,
+            "hop_gt0_entries": 0,
+            "hop1_entries": 0,
+            "cross_chunk_origin_entries": 0,
+            "contributors": [
+              "340cbb44-6f32-46c9-a24c-b585cf1e2e71",
+              "760d642a-35bc-4f7c-91e6-0c656a9bcf62"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 22
+            },
+            "max_hop": 0,
+            "sample_cross_chunk": []
+          }
+        ],
+        "LEDGER_10_SEPARATE": [
+          {
+            "chunk": "1,0",
+            "visible_entries": 24,
+            "hop_gt0_entries": 0,
+            "hop1_entries": 0,
+            "cross_chunk_origin_entries": 0,
+            "contributors": [
+              "340cbb44-6f32-46c9-a24c-b585cf1e2e71",
+              "760d642a-35bc-4f7c-91e6-0c656a9bcf62"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 24
+            },
+            "max_hop": 0,
+            "sample_cross_chunk": []
+          }
+        ],
+        "LEDGER_00_MERGED": [
+          {
+            "chunk": "0,0",
+            "visible_entries": 4,
+            "hop_gt0_entries": 0,
+            "hop1_entries": 0,
+            "cross_chunk_origin_entries": 0,
+            "contributors": [
+              "340cbb44-6f32-46c9-a24c-b585cf1e2e71",
+              "760d642a-35bc-4f7c-91e6-0c656a9bcf62"
+            ],
+            "kinds": {
+              "ENGAGEMENT_ACTIVE": 4
+            },
+            "max_hop": 0,
+            "sample_cross_chunk": []
+          }
+        ]
+      }
+    },
+    "E7_player_perturbations_r5": {
+      "name": "E7_player_perturbations_r5",
+      "description": "Player perturbations A-E with real client/Baritone input",
+      "telemetry_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E7_player_perturbations_r5_telemetry.jsonl",
+      "telemetry_lines": 2196,
+      "event_counts": {
+        "skeleton_observed": 737,
+        "contribution_accepted": 369,
+        "policy_decision": 737,
+        "action_execution": 353
+      },
+      "entities": {
+        "079efde2-093c-4fc2-b653-576397f42f0b": {
+          "decisions": 369,
+          "coordination_applied": 95,
+          "coordination_reasons": {
+            "BELOW_THRESHOLD": 2,
+            "NO_EXECUTABLE_ACTION": 190,
+            "SALIENCE_ABOVE_THRESHOLD": 95,
+            "SAME_AS_POLICY": 82
+          },
+          "requested_vs_effective": {
+            "APPROACH->HOLD": 192,
+            "APPROACH->RETREAT": 87,
+            "APPROACH->APPROACH": 82,
+            "APPROACH->AIM": 8
+          },
+          "observed_nonempty": 368,
+          "executions_total": 177,
+          "executions_applied": 175,
+          "executions_failed": 2,
+          "executed_actions": {
+            "RETREAT": 85,
+            "APPROACH": 82,
+            "AIM": 8
+          },
+          "chunks": {
+            "0,0": 369
+          },
+          "contributions_accepted": 185,
+          "contribution_kinds": {
+            "TARGET_INFORMATION": 74,
+            "THREAT_DETECTED": 4,
+            "ENGAGEMENT_ACTIVE": 104,
+            "ENGAGEMENT_RELEASED": 3
+          },
+          "tick_min": 1175,
+          "tick_max": 3015,
+          "coord_tick_min": 1195,
+          "coord_tick_max": 3010,
+          "below_threshold_tick_min": 1175,
+          "below_threshold_tick_max": 1180,
+          "prior_own_contribution_for_coord": true,
+          "coord_then_below_threshold": false
+        },
+        "9d76c3d3-5c39-49a1-8845-28c1b195b078": {
+          "decisions": 368,
+          "coordination_applied": 47,
+          "coordination_reasons": {
+            "NO_EXECUTABLE_ACTION": 192,
+            "SAME_AS_POLICY": 129,
+            "SALIENCE_ABOVE_THRESHOLD": 47
+          },
+          "requested_vs_effective": {
+            "APPROACH->HOLD": 192,
+            "APPROACH->APPROACH": 129,
+            "APPROACH->RETREAT": 33,
+            "APPROACH->AIM": 14
+          },
+          "observed_nonempty": 368,
+          "executions_total": 176,
+          "executions_applied": 168,
+          "executions_failed": 8,
+          "executed_actions": {
+            "APPROACH": 125,
+            "RETREAT": 29,
+            "AIM": 14
+          },
+          "chunks": {
+            "0,0": 368
+          },
+          "contributions_accepted": 184,
+          "contribution_kinds": {
+            "TARGET_INFORMATION": 50,
+            "THREAT_DETECTED": 4,
+            "ENGAGEMENT_ACTIVE": 126,
+            "ENGAGEMENT_RELEASED": 4
+          },
+          "tick_min": 1180,
+          "tick_max": 3015,
+          "coord_tick_min": 1525,
+          "coord_tick_max": 2930,
+          "prior_own_contribution_for_coord": true
+        }
+      },
+      "contributions_by_kind": {
+        "TARGET_INFORMATION": 124,
+        "THREAT_DETECTED": 8,
+        "ENGAGEMENT_ACTIVE": 230,
+        "ENGAGEMENT_RELEASED": 7
+      },
+      "checks": {
+        "telemetry_present": true,
+        "coord_decision_events": 142,
+        "coord_decisions_with_observed_ids": 142,
+        "coord_decisions_with_salience_above_threshold": 142,
+        "coord_decisions_followed_by_matching_action_execution": 142,
+        "coord_decisions_followed_by_applied_execution": 137,
+        "coord_decisions_with_own_prior_contribution_in_log": 142,
+        "coord_decisions_with_unexplained_observed_id": 0
+      },
+      "ledger_console": {}
+    }
+  },
+  "perturbations": {
+    "name": "E7_player_perturbations_r5",
+    "timeline_file": "/home/lenovo/Git/new_world/simulation_lab/marl_phase8_skeleton_live/results/sessions/E7_player_perturbations_r5_timeline.json",
+    "phases": {
+      "A": {
+        "label": "A",
+        "description": "stationary baseline",
+        "samples": 6,
+        "start_pos": [
+          8.5,
+          77.0,
+          8.5
+        ],
+        "end_pos": [
+          8.5,
+          77.0,
+          8.5
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal_displacement": 0.0,
+        "yaw_delta_deg": 0.0,
+        "pitch_delta_deg": 0.0,
+        "max_y": 77.0,
+        "samples_above_start_y": 0,
+        "telemetry_events_in_phase": 295,
+        "contributions_accepted": 49,
+        "decisions": 98,
+        "coordinated_decisions": 1,
+        "coordinated_reasons": {
+          "SALIENCE_ABOVE_THRESHOLD": 1
+        },
+        "executed_applied": 49,
+        "executed_failed": 1
+      },
+      "B": {
+        "label": "B",
+        "description": "Baritone approach #goto 7 8",
+        "samples": 7,
+        "start_pos": [
+          10.013757685633612,
+          69.9375,
+          8.5
+        ],
+        "end_pos": [
+          7.505614739615411,
+          68.0,
+          8.495460423262648
+        ],
+        "displacement": [
+          -2.5081,
+          -1.9375,
+          -0.0045
+        ],
+        "horizontal_displacement": 2.5081,
+        "yaw_delta_deg": 0.0,
+        "pitch_delta_deg": 0.0,
+        "max_y": 69.9375,
+        "samples_above_start_y": 0,
+        "telemetry_events_in_phase": 433,
+        "contributions_accepted": 72,
+        "decisions": 144,
+        "coordinated_decisions": 16,
+        "coordinated_reasons": {
+          "SALIENCE_ABOVE_THRESHOLD": 16
+        },
+        "executed_applied": 67,
+        "executed_failed": 6
+      },
+      "C": {
+        "label": "C",
+        "description": "Baritone retreat #goto 10 8",
+        "samples": 7,
+        "start_pos": [
+          6.5,
+          77.0,
+          8.5
+        ],
+        "end_pos": [
+          10.427293555091595,
+          69.9375,
+          8.524861827426081
+        ],
+        "displacement": [
+          3.9273,
+          -7.0625,
+          0.0249
+        ],
+        "horizontal_displacement": 3.9274,
+        "yaw_delta_deg": 0.0,
+        "pitch_delta_deg": 0.0,
+        "max_y": 77.0,
+        "samples_above_start_y": 0,
+        "telemetry_events_in_phase": 419,
+        "contributions_accepted": 71,
+        "decisions": 142,
+        "coordinated_decisions": 27,
+        "coordinated_reasons": {
+          "SALIENCE_ABOVE_THRESHOLD": 27
+        },
+        "executed_applied": 64,
+        "executed_failed": 0
+      },
+      "D": {
+        "label": "D",
+        "description": "Baritone strafe #goto 8 11",
+        "samples": 7,
+        "start_pos": [
+          8.5,
+          77.0,
+          8.5
+        ],
+        "end_pos": [
+          8.346886348165164,
+          70.9375,
+          11.529929756252299
+        ],
+        "displacement": [
+          -0.1531,
+          -6.0625,
+          3.0299
+        ],
+        "horizontal_displacement": 3.0338,
+        "yaw_delta_deg": 0.0,
+        "pitch_delta_deg": 0.0,
+        "max_y": 77.0,
+        "samples_above_start_y": 0,
+        "telemetry_events_in_phase": 419,
+        "contributions_accepted": 71,
+        "decisions": 142,
+        "coordinated_decisions": 25,
+        "coordinated_reasons": {
+          "SALIENCE_ABOVE_THRESHOLD": 25
+        },
+        "executed_applied": 64,
+        "executed_failed": 0
+      },
+      "E": {
+        "label": "E",
+        "description": "client jump/rotation input",
+        "samples": 19,
+        "start_pos": [
+          8.5,
+          77.0,
+          8.5
+        ],
+        "end_pos": [
+          8.5,
+          77.0,
+          8.5
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "horizontal_displacement": 0.0,
+        "yaw_delta_deg": 60.0,
+        "pitch_delta_deg": 0.0,
+        "max_y": 78.25220334025373,
+        "samples_above_start_y": 6,
+        "telemetry_events_in_phase": 506,
+        "contributions_accepted": 84,
+        "decisions": 168,
+        "coordinated_decisions": 61,
+        "coordinated_reasons": {
+          "SALIENCE_ABOVE_THRESHOLD": 61
+        },
+        "executed_applied": 86,
+        "executed_failed": 0
+      }
+    },
+    "telemetry_lines": 2196,
+    "baritone_chat_commands": [
+      "#goto 7 8",
+      "#cancel",
+      "#goto 10 8",
+      "#cancel",
+      "#goto 8 11",
+      "#cancel"
+    ],
+    "probes": [
+      {
+        "wall": 1798764376.4977772,
+        "kind": "probe",
+        "x": 7.5,
+        "z": 8.5,
+        "out": "Armor Stand has the following entity data: [7.5d, 77.0d, 8.5d]"
+      },
+      {
+        "wall": 1798764376.652521,
+        "kind": "probe",
+        "x": 10.5,
+        "z": 8.5,
+        "out": "Armor Stand has the following entity data: [10.5d, 69.9375d, 8.5d]"
+      },
+      {
+        "wall": 1798764376.8047767,
+        "kind": "probe",
+        "x": 8.5,
+        "z": 5.5,
+        "out": "Armor Stand has the following entity data: [8.5d, 77.0d, 5.5d]"
+      },
+      {
+        "wall": 1798764376.961771,
+        "kind": "probe",
+        "x": 8.5,
+        "z": 11.5,
+        "out": "Armor Stand has the following entity data: [8.5d, 70.9375d, 11.5d]"
+      }
+    ]
+  },
+  "e6_no_propagation_merge_tick": 1495,
+  "e6_no_propagation_separated_decisions": 192,
+  "e6_no_propagation_separated_coordinated_decisions": 0,
+  "assertions": {
+    "E5_positive_both_entities_coordinated": true,
+    "E5_positive_contributions_present": true,
+    "E5_positive_coord_observed_ids": true,
+    "E5_positive_matching_execution_followed": true,
+    "E5_positive_decay_transition_present": true,
+    "E5_coord_off_contributions_present": true,
+    "E5_coord_off_no_coordination": true,
+    "E5_contribution_off_no_contributions": true,
+    "E5_contribution_off_no_coordination": true,
+    "E6_positive_cross_chunk_ledger_entries": true,
+    "E6_positive_both_contributors_coordinated": true,
+    "E6_positive_cross_chunk_observed_ids_unexplained_in_local_chunk": true,
+    "E6_no_propagation_has_no_cross_chunk_entries_before_merge": true,
+    "E6_no_propagation_has_local_only_entries": true,
+    "E6_no_propagation_no_coordination_while_separated": true
+  }
+}

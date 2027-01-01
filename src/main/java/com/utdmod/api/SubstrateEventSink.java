@@ -21,23 +21,31 @@ public final class SubstrateEventSink {
         public final boolean applied;
         public final SubstrateEventValidator.RejectReason rejectReason;
         public final String detail;
+        /** Ledger id for an accepted skeleton contribution, or -1 for ordinary events. */
+        public final long ledgerId;
 
-        private ApplyResult(boolean applied, SubstrateEventValidator.RejectReason rejectReason, String detail) {
+        private ApplyResult(boolean applied, SubstrateEventValidator.RejectReason rejectReason,
+                            String detail, long ledgerId) {
             this.applied = applied;
             this.rejectReason = rejectReason;
             this.detail = detail;
+            this.ledgerId = ledgerId;
         }
 
         public static ApplyResult ok() {
-            return new ApplyResult(true, null, null);
+            return new ApplyResult(true, null, null, -1L);
+        }
+
+        public static ApplyResult ok(long ledgerId) {
+            return new ApplyResult(true, null, null, ledgerId);
         }
 
         public static ApplyResult rejected(SubstrateEventValidator.Result v) {
-            return new ApplyResult(false, v.reason, v.detail);
+            return new ApplyResult(false, v.reason, v.detail, -1L);
         }
 
         public static ApplyResult skipped(String detail) {
-            return new ApplyResult(false, null, detail);
+            return new ApplyResult(false, null, detail, -1L);
         }
     }
 
@@ -96,6 +104,12 @@ public final class SubstrateEventSink {
                 event.chunk.x, event.chunk.z,
                 event.disturbanceMagnitude));
         }
-        return ApplyResult.ok();
+        long ledgerId = -1L;
+        if (event.skeletonContribution != null) {
+            var accepted = data.getSkeletonContributionLedger().accept(
+                event.skeletonContribution, event.gameTime);
+            if (accepted != null) ledgerId = accepted.ledgerId();
+        }
+        return ApplyResult.ok(ledgerId);
     }
 }

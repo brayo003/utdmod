@@ -1,5 +1,9 @@
 package com.utdmod.api;
 
+import com.utdmod.marl.comm.ContributionKind;
+import com.utdmod.marl.comm.SkeletonContributionConfig;
+import com.utdmod.marl.comm.SkeletonContributionPayload;
+import com.utdmod.marl.comm.SkeletonContributionProtocol;
 import com.utdmod.tension.AspectType;
 
 /**
@@ -23,7 +27,8 @@ public final class SubstrateEventValidator {
         DIMENSION_MISMATCH,
         WRONG_THREAD,
         UNREGISTERED_SOURCE,
-        RATE_LIMITED
+        RATE_LIMITED,
+        INVALID_CONTRIBUTION
     }
 
     public static final class Result {
@@ -80,6 +85,65 @@ public final class SubstrateEventValidator {
                 return Result.reject(RejectReason.BAD_ASPECT_VALUE,
                     "aspect " + entry.getKey().contractId + " out of range");
             }
+        }
+        if (event.skeletonContribution != null) {
+            return validateSkeletonContribution(event, event.skeletonContribution);
+        }
+        return Result.ok();
+    }
+
+    private static Result validateSkeletonContribution(SubstrateEvent event,
+                                                       SkeletonContributionPayload payload) {
+        if (!SkeletonContributionProtocol.EVENT_TYPE.equals(event.eventType)) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "skeleton payload requires eventType " + SkeletonContributionProtocol.EVENT_TYPE);
+        }
+        if (event.mappingVersion != SkeletonContributionProtocol.MAPPING_VERSION) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "unsupported skeleton contribution mapping version");
+        }
+        if (payload.contributorId() == null) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION, "contributorId required");
+        }
+        if (payload.contributorType() == null || payload.contributorType().isBlank()) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION, "contributorType required");
+        }
+        if (payload.kind() == null) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION, "kind required");
+        }
+        if (payload.originChunk() == null || !payload.originChunk().equals(event.chunk)) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "origin chunk must match event chunk");
+        }
+        if (event.sourceId == null
+            || !SkeletonContributionProtocol.sourceId(payload.contributorId())
+                .equals(event.sourceId.toString())) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "sourceId must be the per-contributor skeleton source id");
+        }
+        if (event.gameTime != payload.createdTick()) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "event gameTime must equal contribution createdTick");
+        }
+        if (!Double.isFinite(payload.magnitude()) || payload.magnitude() <= 0.0
+            || payload.magnitude() > 1.0) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "contribution magnitude must be finite in (0,1]");
+        }
+        if (payload.expiresAtTick() <= payload.createdTick()) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "expiry must be after creation tick");
+        }
+        if (!event.aspectInputs.isEmpty()) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "skeleton contributions must not submit arbitrary aspect inputs");
+        }
+        double expected = SkeletonContributionConfig.disturbanceMagnitude(
+            payload.kind(), payload.magnitude());
+        if (!Double.isFinite(event.disturbanceMagnitude)
+            || Math.abs(event.disturbanceMagnitude - expected) > 1e-9) {
+            return Result.reject(RejectReason.INVALID_CONTRIBUTION,
+                "disturbance magnitude must equal deterministic category mapping");
         }
         return Result.ok();
     }

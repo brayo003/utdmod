@@ -6,6 +6,8 @@ import com.utdmod.marl.phase2.Phase2ObservationContract;
 import com.utdmod.marl.phase2.Phase2PolicyCompatibilityReport;
 import com.utdmod.marl.phase2.Phase2PolicyOutput;
 import com.utdmod.marl.phase2.Phase2SkeletonPolicy;
+import com.utdmod.marl.comm.CoordinationEvaluation;
+import com.utdmod.marl.comm.SkeletonContribution;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -155,7 +157,8 @@ public final class MarlSkeletonController {
         SkeletonActionContract.Validation validation = validateWithState(
             output.requestedAction(), context, tick, state);
         return finalizeDecision(id, type, tick, chunkX, chunkZ, epoch, schema,
-            output.requestedAction(), validation, output.inferenceNanos(), state);
+            output.requestedAction(), output.requestedAction(), validation,
+            output.inferenceNanos(), state, null, false, null, null, 0.0, java.util.List.of());
     }
 
     /**
@@ -165,6 +168,20 @@ public final class MarlSkeletonController {
     public SkeletonDecision decidePhase2(UUID entityId, String entityType, long tick,
                                          int chunkX, int chunkZ, Phase2Observation observation,
                                          SkeletonActionContext context) {
+        return decidePhase2Coordinated(entityId, entityType, tick, chunkX, chunkZ,
+            observation, context, null);
+    }
+
+    /**
+     * Phase 2 decision with an optional deterministic coordination evaluation. Ordinary
+     * policy inference always runs and is preserved on the returned decision; coordination
+     * may only override the validated requested action and is explicitly recorded.
+     */
+    public SkeletonDecision decidePhase2Coordinated(UUID entityId, String entityType, long tick,
+                                                    int chunkX, int chunkZ,
+                                                    Phase2Observation observation,
+                                                    SkeletonActionContext context,
+                                                    CoordinationEvaluation coordination) {
         UUID id = entityId == null ? FALLBACK_ID : entityId;
         String type = entityType == null ? "unknown" : entityType;
         EntityState state = states.computeIfAbsent(id, ignored -> new EntityState());
@@ -213,10 +230,37 @@ public final class MarlSkeletonController {
                 SkeletonAction.HOLD, label + message, 0L, state, false);
         }
 
+        SkeletonAction policyAction = output.requestedAction();
+        SkeletonAction actionToValidate = policyAction;
+        boolean coordApplied = false;
+        String coordReason = null;
+        SkeletonAction coordRecommended = null;
+        double coordSalience = 0.0;
+        java.util.List<Long> observedIds = java.util.List.of();
+        if (coordination != null) {
+            coordRecommended = coordination.recommendedAction();
+            coordSalience = coordination.salience();
+            java.util.List<Long> ids = new java.util.ArrayList<>();
+            for (SkeletonContribution c : coordination.observed()) ids.add(c.ledgerId());
+            observedIds = ids;
+            if (coordination.eligible() && coordRecommended != null) {
+                if (coordRecommended != policyAction) {
+                    actionToValidate = coordRecommended;
+                    coordApplied = true;
+                    coordReason = coordination.reason();
+                } else {
+                    coordReason = "SAME_AS_POLICY";
+                }
+            } else {
+                coordReason = coordination.reason();
+            }
+        }
         SkeletonActionContract.Validation validation = validateWithState(
-            output.requestedAction(), context, tick, state);
+            actionToValidate, context, tick, state);
         return finalizeDecision(id, type, tick, chunkX, chunkZ, epoch, schema,
-            output.requestedAction(), validation, output.inferenceNanos(), state);
+            policyAction, actionToValidate, validation, output.inferenceNanos(), state,
+            output.actionProbabilities(), coordApplied, coordReason, coordRecommended,
+            coordSalience, observedIds);
     }
 
     private SkeletonActionContract.Validation validateWithState(SkeletonAction requested,
@@ -232,11 +276,19 @@ public final class MarlSkeletonController {
     private SkeletonDecision finalizeDecision(UUID id, String type, long tick, int chunkX,
                                               int chunkZ, long epoch, String schema,
                                               SkeletonAction requested,
+                                              SkeletonAction actionToValidate,
                                               SkeletonActionContract.Validation validation,
-                                              long inferenceNanos, EntityState state) {
+                                              long inferenceNanos, EntityState state,
+                                              double[] probabilities,
+                                              boolean coordApplied, String coordReason,
+                                              SkeletonAction coordRecommended,
+                                              double coordSalience,
+                                              java.util.List<Long> observedIds) {
         if (!validation.allowed()) {
             return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema, requested,
-                validation.reason().name(), inferenceNanos, state, false);
+                validation.reason().name(), inferenceNanos, state, false,
+                probabilities, coordApplied, coordReason, coordRecommended,
+                coordSalience, observedIds);
         }
         SkeletonAction effective = validation.effectiveAction();
         DecisionStatus status = effective == SkeletonAction.HOLD
@@ -252,7 +304,9 @@ public final class MarlSkeletonController {
         state.lastStatus = status;
         state.lastReason = reason;
         SkeletonDecision decision = new SkeletonDecision(id, type, tick, chunkX, chunkZ,
-            epoch, schema, policyId(), requested, effective, status, reason, inferenceNanos);
+            epoch, schema, policyId(), requested, effective, status, reason, inferenceNanos,
+            probabilities, coordApplied, coordReason, coordRecommended, coordSalience,
+            observedIds);
         telemetry.record(decision);
         return decision;
     }
@@ -261,6 +315,20 @@ public final class MarlSkeletonController {
                                             long epoch, String schema, SkeletonAction requested,
                                             String reason, long inferenceNanos, EntityState state,
                                             boolean policyIncompatible) {
+        return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema, requested,
+            reason, inferenceNanos, state, policyIncompatible, null, false, null, null,
+            0.0, java.util.List.of());
+    }
+
+    private SkeletonDecision recordFallback(UUID id, String type, long tick, int chunkX, int chunkZ,
+                                            long epoch, String schema, SkeletonAction requested,
+                                            String reason, long inferenceNanos, EntityState state,
+                                            boolean policyIncompatible,
+                                            double[] probabilities,
+                                            boolean coordApplied, String coordReason,
+                                            SkeletonAction coordRecommended,
+                                            double coordSalience,
+                                            java.util.List<Long> observedIds) {
         state.fallbacks++;
         state.lastAction = SkeletonAction.HOLD;
         state.lastStatus = DecisionStatus.FALLBACK;
@@ -270,7 +338,8 @@ public final class MarlSkeletonController {
         }
         SkeletonDecision decision = new SkeletonDecision(id, type, tick, chunkX, chunkZ, epoch,
             schema, policyId(), requested, SkeletonAction.HOLD, DecisionStatus.FALLBACK,
-            reason, inferenceNanos);
+            reason, inferenceNanos, probabilities, coordApplied, coordReason,
+            coordRecommended, coordSalience, observedIds);
         telemetry.record(decision);
         return decision;
     }

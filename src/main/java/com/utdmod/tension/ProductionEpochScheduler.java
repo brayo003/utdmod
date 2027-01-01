@@ -115,6 +115,7 @@ public final class ProductionEpochScheduler {
      */
     public int onBoundary(long tick) {
         currentTick = tick;
+        data.advanceSkeletonContributions(world, tick);
         List<ChunkPos> candidates = data.collectLoadedIntegrationCandidates(
             (x, z) -> world.isChunkLoaded(x, z));
         int budget = candidates.isEmpty()

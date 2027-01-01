@@ -1,55 +1,44 @@
-# Phase 8 — Multi-Agent Results
+# Phase 8 — Multi-Agent Results (updated)
 
-**Date:** 2026-12-31
 **Branch:** `defect-correction-baseline`
-**HEAD:** `e53085c67f42781486e11a26072510215a1b7fcd`
-**Experiment:** E3 — Two MARL skeletons
-**Experiment date:** pending
+**HEAD:** `23b5e2e88e19e622fe5faca124e8e732402efdef` (no commits/pushes made; working tree has uncommitted Phase 8 changes)
+**Campaign date:** 2027-01-01 (supersedes the 2026-12-31 pre-implementation draft)
+**Artifact:** `build/libs/utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` (deployed to both repo-local server and client mods)
+**Live evidence root:** `simulation_lab/marl_phase8_skeleton_live/results/`
 
-## 1. Experiment summary
 
-E3 tests two vanilla skeletons controlled by independent per-entity controller states, both in the same loaded chunk with the same player target. Verifies that UUID-keyed controller states are independent.
+## 1. Status correction for E3/E4
 
-**Status**: `PENDING` — experiment not yet executed
+The previous draft marked E4 `COMPLETED` and reported aggregate decisions (e.g., 6554 decisions, 4681 for E3) while leaving many metrics `TBD`. Those raw session artifacts are **not present** in the preserved results tree and cannot be independently verified from this campaign. E3/E4 are therefore **NOT RE-VALIDATED** here; treat any old numbers as historical claims, not validated evidence.
 
-## 2. Configuration
+## 2. E5 — two skeletons, same chunk (new validated live results)
 
-- `marl_skeleton_controller_enabled=true`
-- `marl_skeleton_policy_mode=recovered` (default; Phase 2 also available)
-- `marl_taskd_enabled=false` (default)
-- Two skeletons in same chunk with player target
-- Disposable overlay at `/tmp/utd-phase8-e3/` with above keys
+- Positive `E5_full_r4`:
+  - UUIDs: A `92f3d065-e769-435a-a280-94cd62a76a6f` (spawned at x5.5), B `31c21a8e-1be3-4e25-9cff-23b553927914` (spawned at x9.5); both chunk `0,0`.
+  - Telemetry: 932 lines; 135 accepted contributions; 269 decisions; 259 executions.
+  - Contributions: A `THREAT_DETECTED=1, ENGAGEMENT_ACTIVE=79`; B `THREAT_DETECTED=1, ENGAGEMENT_ACTIVE=54`.
+  - Coordination: A 118 coordinated decisions; B 105 coordinated decisions; all coordinated reasons `SALIENCE_ABOVE_THRESHOLD`; requested `APPROACH` overridden to effective `RETREAT`; observed contribution IDs present in all 223 coordinated decisions; matching execution after coordinated decision in 223, with 222 applied and 1 unapplied.
+  - Decay: B killed (last observed tick 1535); A remaining transitioned to `BELOW_THRESHOLD` (decisions from ~1605 onward; `AFTER_9_5S` snapshot shows all recent `BELOW_THRESHOLD`).
+  - Screenshots: `E5_full_r4_active.png`, `E5_full_r4_decay.png`.
+- Negative controls:
+  - `E5_coord_off`: contributions 90 accepted, ledger populated (working_total=76), 0 coordinated decisions, all `COORDINATION_DISABLED`; executions 164 (163 applied/3 failed total across entities? exact per summary: 83/1 and 81/2 = 164 applied? telemetry execution totals 167: 164 applied + 3 failed).
+  - `E5_contribution_off`: 0 contributions, 0 coordinated decisions, all `BELOW_THRESHOLD`.
+- Earlier E5 attempts `E5_full`, `E5_full_r2`, `E5_full_r3` are preserved but discarded as primary: leftover skeleton contamination, initial world load contamination, or `NoGravity` causing all movement executions to fail (`executed=0, execution_failed=41+` in r3).
 
-## 3. Measurement protocol
+## 3. E6 — two skeletons, separate chunks (new validated live results)
 
-See Section 4 of the Phase 8 Experiment Protocol for full measurements.
+- Positive `E6_full_r2`:
+  - UUIDs: A `ceb19e0e-a65e-4444-8a4c-08b87838c98d` chunk `0,0`; B `d853b37c-867b-44f6-ad4e-e2103f09c038` chunk `1,0`.
+  - Telemetry: 1487 lines; 216 accepted contributions (`ENGAGEMENT_ACTIVE=211`, `THREAT_DETECTED=3`, `TARGET_INFORMATION=1`, `ENGAGEMENT_RELEASED=1`); 430 decisions; 411 executions.
+  - Coordination: A 188 coordinated, B 184 coordinated; all 372 coordinated decisions had observed IDs and `SALIENCE_ABOVE_THRESHOLD`; 371 matching executions applied.
+  - Propagation: active ledger dumps show hop-1 cross-chunk entries both directions; spatial swap reverses direction; decay after kill transitions remaining skeleton to `BELOW_THRESHOLD`.
+  - Screenshots: `E6_full_r2_active.png`, `E6_full_r2_reverse.png`, `E6_full_r2_decay.png`.
+- Negative `E6_no_propagation_r2`:
+  - UUIDs A `760d642a-35bc-4f7c-91e6-0c656a9bcf62` chunk `0,0`, B `340cbb44-6f32-46c9-a24c-b585cf1e2e71` chunk `1,0`.
+  - Telemetry: 1194 lines; 173 contributions; 344 decisions; 333 executions. 0/192 decisions before merge tick 1495 were coordinated; ledger dumps have no cross-chunk/hop entries while separated; after B teleported into chunk `0,0`, coordination occurred (150 coordinated decisions after merge, all `SALIENCE_ABOVE_THRESHOLD`).
+  - Earlier `E6_full` attempt discarded as primary (B lacked LOS/target information and ended as TARGET_INFORMATION not cooperation; B crossed chunk boundary in earlier no-propagation attempt).
 
-Key additions for E3:
-- Record each skeleton separately (all E2 measurements per skeleton)
-- Verify UUID-keyed controller states are independent (each skeleton has its own UUID in the controller's `Map<UUID, EntityState>`)
-- Do not call this UTD-mediated coordination merely because two skeletons are active simultaneously
-- Look for: congestion, repeated navigation conflicts, redundant shooting, independent repositioning, changes in target acquisition, survival and combat effectiveness
+## 4. What is and is not claimed
 
-## 3. Success criterion
-
-Two skeletons operate independently with distinguishable behavior patterns. If both skeletons produce identical HOLD-only decisions (as expected with recovered policy), this confirms independent control — but does not constitute UTD-mediated coordination.
-
-## 4. Evidence to collect
-
-- `simulation_lab/marl_phase8_skeleton_live/results/e3_*.json` (per-experiment record)
-- Server and client logs for both skeletons
-- Screenshots
-- Entity UUID and position records per skeleton
-- Decision and execution records per skeleton
-- Substrate observation records per skeleton
-- Experiment timeline
-
-## 4. Status tracking
-
-**Pending**: E3 execution setup and execution
-
-## 5. Comparison with E2 (single agent)
-
-- Single agent (E2): one skeleton, controller + recovered policy → HOLD-only decisions
-- Two skeletons (E3): two skeletons, each with independent controller states + recovered policy → each produces HOLD-only decisions, confirming independent control states but no UTD coordination
-- Key question: do the two skeletons' behavior patterns differ? (Expected: yes, due to independent UUID-keyed state, but both limited to HOLD by recovered policy schema mismatch)
+- Claimed: two-skeleton UTD contribution→substrate→publication/propagation→observation→coordination→execution pathway works live in same-chunk and cross-chunk conditions with controls and decay.
+- Not claimed: learned cooperative policy or vanilla-AI-independent group performance improvement. The coordination is a deterministic threshold/override layer; vanilla skeleton AI remains active and skeleton/player visibility correlation is not used as coordination evidence.

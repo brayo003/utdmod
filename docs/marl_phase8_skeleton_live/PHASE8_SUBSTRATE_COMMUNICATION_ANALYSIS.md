@@ -1,102 +1,35 @@
-# Phase 8 — Substrate Communication Analysis
+# Phase 8 — Substrate Communication Analysis (updated)
 
-**Date:** 2026-12-31
 **Branch:** `defect-correction-baseline`
-**HEAD:** `e53085c67f42781486e11a26072510215a1b7fcd`
+**HEAD:** `23b5e2e88e19e622fe5faca124e8e732402efdef` (no commits/pushes made; working tree has uncommitted Phase 8 changes)
+**Campaign date:** 2027-01-01 (supersedes the 2026-12-31 pre-implementation draft)
+**Artifact:** `build/libs/utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` (deployed to both repo-local server and client mods)
+**Live evidence root:** `simulation_lab/marl_phase8_skeleton_live/results/`
 
-## 1. Critical finding: No skeleton-originated contribution pathway
 
-Based on the Phase 8 Architecture and Policy Audit, the current MARL skeleton implementation does **not** establish a skeleton-originated contribution → substrate → receiving skeleton observation pathway. This is the critical finding for E5 (Shared-substrate observation) and the overall Phase 8 causal analysis.
+## 1. Superseding the old "no skeleton-originated pathway" finding
 
-### A. Trace analysis (as verified from source)
+The 2026-12-31 draft correctly observed that the original code had **no** skeleton contribution pathway. During this campaign the permitted UTD implementation changes were made for skeleton contribution work, so the old finding is superseded:
 
-**Skeleton A action → execution pathway:**
+- New `com.utdmod.marl.comm` package implements contribution kinds/config/payload/ledger/protocol/service, telemetry, coordination evaluation/layer.
+- `SubstrateEventSink.apply()` accepts validated skeleton contribution payloads and updates the working ledger attached to `ChunkTensionData`.
+- Ledger entries are published atomically with substrate epochs and propagated to loaded cardinal neighbors with decay/provenance.
+- `MarlSkeletonService` emits contributions before decisions for phase2, evaluates coordination against published-only state, records telemetry, preserves 55-D observation contract, and preserves phase1 behavior.
+- `/utdmarl ledger` and `/utdmarl snapshot` expose the ledger and substrate snapshots for audit.
 
-```
-Skeleton A entity event
-  → MarlSkeletonService.actuateChunk(world, interpretation)
-    → MarlSkeletonController.decide(uuid, entity, world, tick)
-      → SkeletonActionContract.validate(requested, ctx)
-        → if ACTION_ALLOWED: VanillaSkeletonActionExecutor.apply(action)
-          → vanilla Minecraft: navigation, look, shoot controls
-        → if HOLD or fallback: no vanilla action executed (or execution refused)
-      → MarlTelemetry.recordDecision()
-    → ActuatorOutcome returned to field actuator
-```
+## 2. Live communication evidence
 
-**Key constraint**: `VanillaSkeletonActionExecutor.apply()` applies vanilla Minecraft controls only.
-There is no `ChunkTensionData` writer in the skeleton controller code path. The skeleton actions do not modify the authoritative substrate.
+### Same-chunk (E5)
+- `E5_full_r4` ledger active dump shows published entries from both contributors in chunk `0,0` with `hop=0`; both UUIDs coordinated (`APPROACH→RETREAT`) and decayed after one skeleton was killed.
+- `E5_coord_off` had ledger entries from both contributors but no coordination (`COORDINATION_DISABLED`); `E5_contribution_off` had no contributions and no coordination (`BELOW_THRESHOLD`).
 
-**Substrate reading pathway:**
+### Cross-chunk (E6)
+- `E6_full_r2` live ledger dumps show entries in chunk `0,0` with `contributor=d853b37c...` (was in chunk `1,0`) and `originChunk=1,0, chunk=0,0, hop=1`, plus reverse-direction entries in chunk `1,0` from contributor `ceb19e0e...` with `originChunk=0,0, chunk=1,0, hop=1`. Magnitudes are decayed relative to source entries.
+- Spatial reversal moved `ceb19e0e` to chunk `1,0` and `d853b37c` to `0,0`; reverse-phase ledger dumps show cross-chunk entries now originating from the swapped chunks, and both entities recorded coordinated decisions in their new locations.
+- `E6_no_propagation_r2` with `marl_skeleton_contribution_propagation_enabled=false`: separated-chunk ledger outputs have zero cross-chunk-origin and zero `hop=1` entries; 192 decisions before merge had 0 coordinated decisions; teleporting B into chunk `0,0` produced same-chunk coordination (150 coordinated decision events after merge) even with propagation still disabled.
 
-```
-ChunkTensionData (published substrate)
-  → MinecraftObservationAdapter.sample(data, cx, cz, entityX, entityZ, tick)
-    → substrate features (10-D), chunk presence mask
-  → Phase2ObservationAdapter.sample(data, cx, cz, entityX, entityZ, tick, combatFeatures18)
-    → full 55-D observation: [18 combat features | 32 substrate features | 5 presence mask]
-  → Phase2MlpSkeletonPolicy.infer(observation) → 7-action distribution
-```
+## 3. Scope and limits
 
-**Key constraint**: `Phase2ObservationAdapter.sample()` **never reads mutable working state**. It only reads `ChunkTensionData`, which is the *published* substrate from previous epochs. The substrate is read-only from the skeleton perspective.
-
-**Skeleton A → substrate → Skeleton B (does NOT exist):**
-
-The pathway is broken at the write step. Skeleton A's actions (via `VanillaSkeletonActionExecutor`) apply vanilla Minecraft controls — they do **not** modify `ChunkTensionData` or any other authoritative substrate. The observation adapter reads *previously published* substrate but never writes to it. There is no `ChunkTensionData` writer in the skeleton controller code path.
-
-### B. Why this matters for E5 (Shared-substrate observation)
-
-E5 investigates: "Place two skeletons in the same chunk. Record the published substrate and both skeleton observations over time. Investigate whether an identifiable substrate change precedes a change in the second skeleton's policy decisions."
-
-**The honest answer**: No identifiable substrate change can be attributed to a skeleton's actions, because skeleton actions do not produce substrate changes. Any observed substrate changes come from other UTD systems (Task D, ecological systems, tension trace systems) that publish substrate independently of skeleton activity.
-
-**If a skeleton-originated contribution existed**: we would need to identify its exact production code path and correlate its event with the receiving skeleton's observation epoch. **No such code path exists**.
-
-**If no such contribution exists**: we report that the current architecture does not establish skeleton-to-skeleton environmental communication. **This is the finding.**
-
-### B. What the substrate actually contains
-
-The `ChunkTensionData` substrate is produced by other UTD systems:
-
-1. **Task D contribution/publication**: The primary UTD substrate contributor. Task D entities (producer, relay, receiver) emit `substrate_published` events that update the ChunkTensionData. This is the main source of substrate changes during Phase 7.
-
-2. **Ecological/ tension systems**: The `ChunkTensionData` is also influenced by tension trace systems, ecological actuators, and other UTD subsystems that write to the substrate based on world state, not skeleton actions.
-
-3. **Skeleton-only consumption**: Skeletons are consumers of the published substrate, not producers. The `Phase2ObservationAdapter.sample()` method reads substrate features but never writes to them.
-
-### C. Experimental evidence for E5
-
-When E5 is executed (two skeletons in same chunk, observing substrate over time):
-
-- **Substrate epochs will change** — but due to Task D, ecological systems, or tension trace activity, **not** due to skeleton actions
-- **Both skeletons' observations will reflect the same substrate** — because they share the same chunk and observe the same published ChunkTensionData
-- **Policy decisions for both skeletons** will correlate with the substrate features they observe, but **the source of substrate changes is skeleton-independent**
-- **No identifiable skeleton-originated contribution** can be causally linked to another skeleton's observation changes
-
-**Expected E5 result**: The architecture does not establish skeleton-to-skeleton environmental communication. Substrate changes are produced by other UTD systems, not by skeleton actions. Any correlation between substrate changes and skeleton decisions is coincidental (both respond to the same world state, not to each other).
-
-### D. What would be required to establish skeleton-to-skeleton coordination
-
-To establish a genuine skeleton-originated contribution → substrate → receiving skeleton observation pathway, the following would need to be added (**which is explicitly prohibited** by the "DO NOT MODIFY THE UTD IMPLEMENTATION" restriction):
-
-1. A skeleton-produced contribution that modifies `ChunkTensionData` or another authoritative substrate field
-2. A production code path from skeleton action → substrate modification → new substrate value
-3. A receiving skeleton that can observe and react to that change
-
-**Such modifications are outside the scope of Phase 8** and violate the absolute restriction against modifying UDT implementation.
-
-## 2. Summary of substrate communication findings
-
-| Question | Answer | Evidence |
-|---|---|---|
-| Do skeleton actions modify substrate? | **No** | No ChunkTensionData writer in skeleton path; VanillaSkeletonActionExecutor applies vanilla Minecraft controls only |
-| Do skeletons read substrate? | **Yes** | Phase2ObservationAdapter.sample() reads ChunkTensionData (published substrate) |
-| Can skeleton A's changes affect Skeleton B's observations? | **No** | No writer → substrate from skeletons; substrate changes from Task D/ecological systems |
-| Does substrate change precede skeleton decision changes? | **Not attributable to skeletons** | Substrate changes from other systems; both skeletons respond to same world state |
-| Can we claim UTD-mediated skeleton coordination? | **No** | No skeleton → substrate → skeleton pathway exists |
-
-## 3. Evidence locations
-
-- `simulation_lab/marl_phase8_skeleton_live/results/substrate_communication_analysis.txt` (detailed trace)
-- `simulation_lab/marl_phase8_skeleton_live/results/e5_shared_substrate_*.json` (E5 experiment records)
-- `docs/marl_phase8_skeleton_live/PHASE8_SUBSTRATE_COMMUNICATION_ANALYSIS.md`
+- Live runs used the fresh disposable world `world_phase8_live_skeleton_20270101`, midnight, `doDaylightCycle=false`, `doMobSpawning=false`, manual skeletons with bows, stationary player.
+- Cross-chunk propagation verified for loaded cardinal neighbors within one hop configured (`propagation_hops=1`, `propagation_decay=0.5`). Unloaded-chunk persistence and multi-hop/multi-world behavior are covered by unit tests/persistence code but not live-validated here.
+- The coordination response remains a deterministic, ablatable layer; substrate communication itself is real and visible in ledger dumps and telemetry.

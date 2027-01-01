@@ -1,64 +1,36 @@
-# Phase 8 — Spatial Analysis
+# Phase 8 — Spatial Analysis (updated)
 
-**Date:** 2026-12-31
 **Branch:** `defect-correction-baseline`
-**HEAD:** `e53085c67f42781486e11a26072510215a1b7fcd`
+**HEAD:** `23b5e2e88e19e622fe5faca124e8e732402efdef` (no commits/pushes made; working tree has uncommitted Phase 8 changes)
+**Campaign date:** 2027-01-01 (supersedes the 2026-12-31 pre-implementation draft)
+**Artifact:** `build/libs/utdmod-1.4.0-road-ecology.jar` SHA-256 `7601450ab65cd73aaef0fa94a56eed661b59098e7de8ab094a1751841a37ee19` (deployed to both repo-local server and client mods)
+**Live evidence root:** `simulation_lab/marl_phase8_skeleton_live/results/`
 
-## 1. Experiment matrix spatial configuration
 
-### E3 — Two skeletons (same chunk)
+## 1. Spatial conditions actually tested
 
-- **Skeleton positions**: both in the same loaded chunk initially
-- **Chunk coordinates**: (cx, cz) recorded for both skeletons
-- **Player target**: same position for both
-- **After observation**: brought into same chunk and measurements repeated
-- **Goal**: determine whether observed behavior change corresponds to a demonstrable difference in substrate access
+### E5 — same chunk `0,0`
+- Two skeletons at approximately `(5.5, 77, 8.5)` and `(9.5, 77, 8.5)` in chunk `0,0` with player `Dev` between them (`8.5,77,8.5`).
+- Both observed shared published ledger/substrate and coordinated (`coord=true`, `SALIENCE_ABOVE_THRESHOLD`). `observed_contribution_ids` matched accepted ledger IDs (0 unexplained IDs in analysis summary), confirming same-chunk published ledger visibility.
 
-### E4 — Three skeletons
+### E6 — separate chunks `0,0` and `1,0`
+- Skeleton A (`ceb19e0e...`) in chunk `0,0` at x≈6.5; skeleton B (`d853b37c...`) in chunk `1,0` at x≈19.5, z≈0.5, y≈75 (ground probed with falling armor stand; initial attempt at z≈8.5 had terrain/cliff and missing LOS).
+- Propagation ON: bidirectional hop-1 entries appeared in both chunks (`E6_full_r2` console ledger dumps). Both entities coordinated in separate chunks.
+- Propagation OFF control (`E6_no_propagation_r2`): local-only entries, no cross-chunk coordination while separated (0/192 pre-merge decisions coordinated); same-chunk merge restored coordination.
 
-- **Skeleton positions**: three skeletons in same chunk initially
-- **Chunk coordinates**: (cx, cz) for all three
-- **Player target**: same position
-- **Goal**: measure group performance and compare against E2 and E3
-- **Look for**: congestion, repeated navigation conflicts, redundant shooting, independent repositioning, changes in target acquisition, survival and combat effectiveness
+## 2. Spatial reversal (E6)
 
-### E5 — Shared-substrate observation
+- After active phase, tagged A and B were teleported to swap chunks: A moved to chunk `1,0` position `(19.5, 75, 0.5)`, B moved to chunk `0,0` position `(6.5, 77, 8.5)`.
+- `E6_full_r2` reverse ledger dumps confirm cross-chunk entries now flow in the new direction (`chunk=0,0` receives from `originChunk=1,0` contributor `ceb19e0e`; `chunk=1,0` receives from `originChunk=0,0` contributor `d853b37c`). Coordinated decisions continue in both new chunks, demonstrating spatial rather than hardcoded-entity directionality.
+- Screenshot: `E6_full_r2_reverse.png`.
 
-- **Skeletons in same chunk**: both in chunk (cx, cz)
-- **Substrate observation masks**: both skeletons observe the same chunk's substrate features
-- **Published epochs**: both observe the same epoch/tick values
-- **Substrate features**: both see the same 32-D feature vector
-- **Then brought into separate chunks** and measurements repeated
-- **Goal**: determine whether any observed behavior change corresponds to a demonstrable difference in substrate access
+## 3. Decay and lifecycle
 
-### E6 — Spatial separation
+- E6 after killing B (in chunk `0,0` post-swap), A remained in chunk `1,0`; snapshots at ~4.5s and ~9.5s post-kill show its recent decisions changing to `BELOW_THRESHOLD`, and ledger entries expire after TTL (80 ticks configured). Screenshot `E6_full_r2_decay.png`.
+- E5 same-chunk decay similarly transitioned remaining skeleton to `BELOW_THRESHOLD`; screenshot `E5_full_r4_decay.png`.
 
-- **Skeletons in separate chunks**: chunk coordinates cx1,cz1 and cx2,cz2
-- **Within player-target protocol's valid range**: both skeletons within range of player target
-- **Substrate observation masks**: different chunks may have different substrate features
-- **Published epochs**: may differ between chunks
-- **Substrate features**: may differ between chunks' 32-D feature vectors
-- **Policy decisions**: recorded for both skeletons in separate chunks
-- **Then brought into same chunk and repeat**: measurements repeated
-- **Goal**: determine whether observed behavior change corresponds to a demonstrable difference in substrate access
-- **Do not assume** that being in different chunks automatically means isolated substrate
-- **Inspect the actual observation adapter and neighboring-chunk integration** (from Phase 8 Architecture audit)
+## 4. Terrain/setup limitations observed live
 
-## 2. Substrate access by chunk position
-
-The `Phase2ObservationAdapter.sample()` method reads `ChunkTensionData` for the chunk containing the skeleton. Each chunk has its own independent `ChunkTensionData` instance. Therefore:
-
-- **Skeletons in different chunks**: observe different substrate data (different chunk instances)
-- **Skeletons in same chunk**: observe the same substrate data (same chunk instance)
-- **Neighboring-chunk integration**: the observation adapter does NOT integrate neighboring chunks' substrate; each chunk's substrate is independent
-
-**Key finding from Phase 8 Architecture audit**: Being in different chunks does not automatically mean isolated substrate, because the ChunkTensionData system may propagate or share data across chunks through other mechanisms. However, the default state is that each chunk has independent substrate.
-
-**E6 expectation**: When skeletons are in separate chunks, their substrate observations will differ (different chunk data). When brought into the same chunk, their substrate observations will converge (same chunk data). Any behavior change corresponding to this substrate switch would demonstrate substrate access differentiation.
-
-## 2. Evidence locations
-
-- `simulation_lab/marl_phase8_skeleton_live/results/spatial_analysis.txt` (spatial configuration per experiment)
-- `simulation_lab/marl_phase8_skeleton_live/results/e5_shared_substrate_*.json` (E5 experiment records)
-- `simulation_lab/marl_phase8_skeleton_live/results/e6_spatial_*.json` (E6 experiment records)
-- `docs/marl_phase8_skeleton_live/PHASE8_SPATIAL_ANALYSIS.md`
+- Ground probe in the fresh world showed uneven terrain: `(19.5,8.5)` y=72, `(19.5,0.5)` y=75, `(19.5,4.5)` y=72, `(19.5,12.5)` y=73, `(19.5,15.5)` y=69, `(4.5,24.5)` y=69, etc. First E6 attempt placed B at an unfavorable/cliff location and lacked LOS; corrected B placement used `(19.5, 75, 0.5)`.
+- Player perturbation B/C/D Baritone paths crossed drops (`y` decreased by ~6–7 blocks); recorded honestly rather than interpreted as flat-ground movement.
+- No multi-seed or larger spatial grid was tested.

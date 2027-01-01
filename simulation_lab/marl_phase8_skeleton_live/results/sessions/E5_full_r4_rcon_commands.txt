@@ -1,0 +1,54 @@
+>>> gamerule doDaylightCycle false
+Gamerule doDaylightCycle is now set to: false
+>>> gamerule doMobSpawning false
+Gamerule doMobSpawning is now set to: false
+>>> gamerule doWeatherCycle false
+Gamerule doWeatherCycle is now set to: false
+>>> gamerule doFireTick false
+Gamerule doFireTick is now set to: false
+>>> gamerule keepInventory true
+Gamerule keepInventory is now set to: true
+>>> time set midnight
+Set the time to 18000
+>>> weather clear
+Set the weather to clear
+>>> difficulty easy
+The difficulty did not change; it is already set to easy
+>>> spreadplayers 8 8 0 1 false Dev
+Spread 1 player(s) around 8.5, 8.5 with an average distance of 0.00 blocks apart
+>>> gamemode survival Dev
+
+>>> effect clear Dev
+Removed every effect from Dev
+>>> effect give Dev minecraft:resistance infinite 255 true
+Applied effect Resistance to Dev
+>>> effect give Dev minecraft:regeneration infinite 255 true
+Applied effect Regeneration to Dev
+>>> attribute Dev minecraft:generic.knockback_resistance base set 1.0
+Base value for attribute Knockback Resistance for entity Dev set to 1.0
+>>> attribute Dev minecraft:generic.max_health base set 100.0
+Base value for attribute Max Health for entity Dev set to 100.0
+>>> effect give Dev minecraft:instant_health infinite 255 true
+Applied effect Instant Health to Dev
+>>> tp Dev 7.5 77 8.5
+Teleported Dev to 7.500000, 77.000000, 8.500000
+>>> kill @e[type=minecraft:skeleton]
+No entity was found
+>>> summon minecraft:skeleton 5.5 77 8.5 {Tags:["phase8-exp","phase8-exp-A"],PersistenceRequired:1b}
+Summoned new Skeleton
+>>> summon minecraft:skeleton 9.5 77 8.5 {Tags:["phase8-exp","phase8-exp-B"],PersistenceRequired:1b}
+Summoned new Skeleton
+>>> item replace entity @e[tag=phase8-exp-A,limit=1] weapon.mainhand with minecraft:bow
+Replaced a slot on Skeleton with [Bow]
+>>> item replace entity @e[tag=phase8-exp-B,limit=1] weapon.mainhand with minecraft:bow
+Replaced a slot on Skeleton with [Bow]
+>>> effect give @e[tag=phase8-exp] minecraft:slowness infinite 255 true
+Applied effect Slowness to 2 targets
+>>> effect give @e[tag=phase8-exp-A] minecraft:resistance infinite 255 true
+Applied effect Resistance to Skeleton
+>>> effect give @e[tag=phase8-exp-B] minecraft:resistance infinite 255 true
+Applied effect Resistance to Skeleton
+>>> say E5_R4_DECAY_KILL_B
+
+>>> kill @e[tag=phase8-exp-B]
+Killed Skeleton
