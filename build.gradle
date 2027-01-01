@@ -532,3 +532,26 @@ tasks.register('phase4CorrectiveBridge', JavaExec) {
     mainClass = 'com.utdmod.marl.phase4corrective.CorrectiveBridgeCli'
     standardInput = System.in
 }
+
+// ---------------------------------------------------------------------------
+// Phase 9 emergent substrate MARL headless bridge (additive test-source
+// harness using real production substrate/contribution/observation classes).
+// ---------------------------------------------------------------------------
+tasks.register('writePhase9Classpath') {
+    group = 'phase9'
+    description = 'Writes the test runtime classpath for the Phase 9 JSON-lines bridge.'
+    dependsOn tasks.named('testClasses')
+    doLast {
+        def out = file("${buildDir}/phase9-classpath.txt")
+        out.text = sourceSets.test.runtimeClasspath.asPath
+    }
+}
+
+tasks.register('phase9Bridge', JavaExec) {
+    group = 'phase9'
+    description = 'Runs the Phase 9 Java-authoritative JSON-lines headless bridge.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.utdmod.marl.phase9.Phase9BridgeCli'
+    standardInput = System.in
+}

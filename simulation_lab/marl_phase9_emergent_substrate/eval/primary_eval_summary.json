@@ -1,0 +1,2150 @@
+{
+  "schema": "utd-phase9-eval-summary-v1",
+  "model_path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/checkpoints/phase9_primary.model.json",
+  "model_sha256": "62af7fb78f90ef8460d1401ed40cdd8178d1e719424ca1e70d8044a21b3ef646",
+  "model_id": "phase9_shared_mlp_tanh_softmax",
+  "model_version": "phase9-v1",
+  "parameters_sha256": "3f4f76be0c7c54774cd6ce5609b55b4f0bb9d855ff560d76ce4c9c0ef6d2604e",
+  "observation_schema_id": "utd-minecraft-skeleton-phase9-full-obs-v1",
+  "eval_seed_start": 9400000,
+  "episodes_per_condition": 200,
+  "conditions": {
+    "FULL": {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.003307499999999999,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999997
+        }
+      },
+      "mean_b_prob_approach": 0.4895534088536005,
+      "mean_b_prob_retreat": 0.5097673599667195,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_default.jsonl",
+      "raw_sha256": "ebfe6753691c960edc6f6ae39b777878d700ddf3106b9e9e770acb243c1e8ce4"
+    },
+    "ORDINARY_ONLY": {
+      "condition": "ORDINARY_ONLY",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 102,
+      "a_correct_side": 200,
+      "both_correct": 102,
+      "b_accuracy": 0.51,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.51,
+      "mean_reward_a": 0.755,
+      "mean_reward_b": 0.51,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 200,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.0006474904422364025,
+      "mean_b_prob_retreat": 0.8476911979641085,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_ORDINARY_ONLY_default.jsonl",
+      "raw_sha256": "5a59073156c28f46d091367e5336fa205cfc647c3761830b876f9219c1ce60ac"
+    },
+    "LEDGER_ONLY": {
+      "condition": "LEDGER_ONLY",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.4869711170455392,
+      "mean_b_prob_retreat": 0.5087479365797895,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_LEDGER_ONLY_default.jsonl",
+      "raw_sha256": "4acbf8a9f47cc813a362a3991a83da29526074584b2abb3900d24b473f41ce75"
+    },
+    "SUBSTRATE_ONLY": {
+      "condition": "SUBSTRATE_ONLY",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.003307499999999999,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999997
+        }
+      },
+      "mean_b_prob_approach": 0.4434510051690998,
+      "mean_b_prob_retreat": 0.5074786592105036,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_SUBSTRATE_ONLY_default.jsonl",
+      "raw_sha256": "772e3ae41bd6f175c8a29ad60342a87d2a27e67f4482ad716e1d6ea0fd172014"
+    },
+    "SUBSTRATE_DISABLED": {
+      "condition": "SUBSTRATE_DISABLED",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 102,
+      "a_correct_side": 200,
+      "both_correct": 102,
+      "b_accuracy": 0.51,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.51,
+      "mean_reward_a": 0.755,
+      "mean_reward_b": 0.51,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 200,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.0004874041036297328,
+      "mean_b_prob_retreat": 0.8892347046606113,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_SUBSTRATE_DISABLED_default.jsonl",
+      "raw_sha256": "ee15d633c19e1a6229910164c0a9b11a7a2f8376ae3017d30dd3eb01a443c5b5"
+    },
+    "SPATIALLY_SCRAMBLED": {
+      "condition": "SPATIALLY_SCRAMBLED",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 102,
+      "a_correct_side": 200,
+      "both_correct": 102,
+      "b_accuracy": 0.51,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.51,
+      "mean_reward_a": 0.755,
+      "mean_reward_b": 0.51,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 200,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.021984423749793612,
+      "mean_b_prob_retreat": 0.7169684450772545,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_SPATIALLY_SCRAMBLED_default.jsonl",
+      "raw_sha256": "6c0c11dd261bb696db0ffa1c8e83e15416492261254305d342427bf0271ee4c6"
+    },
+    "SPATIAL_REVERSAL": {
+      "condition": "SPATIAL_REVERSAL",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 0,
+      "a_correct_side": 200,
+      "both_correct": 0,
+      "b_accuracy": 0.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.0,
+      "mean_reward_a": 0.5,
+      "mean_reward_b": 0.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 102,
+        "RETREAT": 98,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.003307499999999999
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0033074999999999997,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.5095349147499258,
+      "mean_b_prob_retreat": 0.48977649651568184,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_SPATIAL_REVERSAL_default.jsonl",
+      "raw_sha256": "3a70612ca42126678ecdb6a186e24548431ce53d81492c2fbd6de9b882c0c6f7"
+    },
+    "FROZEN_SUBSTRATE": {
+      "condition": "FROZEN_SUBSTRATE",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 102,
+      "a_correct_side": 200,
+      "both_correct": 102,
+      "b_accuracy": 0.51,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.51,
+      "mean_reward_a": 0.755,
+      "mean_reward_b": 0.51,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 200,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0
+        }
+      },
+      "mean_b_prob_approach": 0.0004874041036297328,
+      "mean_b_prob_retreat": 0.8892347046606113,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FROZEN_SUBSTRATE_default.jsonl",
+      "raw_sha256": "c883167698f481e3ef37d9faf6ca925fe04f77aecdd670bcea7d49a433d47cc2"
+    },
+    "EXPIRY_DECAY": {
+      "condition": "EXPIRY_DECAY",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 102,
+      "a_correct_side": 200,
+      "both_correct": 102,
+      "b_accuracy": 0.51,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.51,
+      "mean_reward_a": 0.755,
+      "mean_reward_b": 0.51,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 200,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0007747053830307034,
+          "mean_b_activation_W": 3.826631273297142e-05
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 3.826631273297142e-05,
+          "mean_b_activation_W": 0.0007747053830307034
+        }
+      },
+      "mean_b_prob_approach": 0.004925154258858592,
+      "mean_b_prob_retreat": 0.6878894970482556,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_EXPIRY_DECAY_default.jsonl",
+      "raw_sha256": "3ce9c0a02dd27c4a6547b62399c8f1eb0aa3c6954c8bf34004ec26319bc2182a"
+    }
+  },
+  "layouts": {
+    "default": {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.003307499999999999,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999997
+        }
+      },
+      "mean_b_prob_approach": 0.4895534088536005,
+      "mean_b_prob_retreat": 0.5097673599667195,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_default.jsonl",
+      "raw_sha256": "ebfe6753691c960edc6f6ae39b777878d700ddf3106b9e9e770acb243c1e8ce4"
+    },
+    "translated": {
+      "condition": "FULL",
+      "layout": "translated",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.003307499999999999,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999997
+        }
+      },
+      "mean_b_prob_approach": 0.4895534088536005,
+      "mean_b_prob_retreat": 0.5097673599667195,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_translated.jsonl",
+      "raw_sha256": "5379cdf1d9d7a6a137a356e41fad1b18087ea87b1e72e5b12638c46602564998"
+    },
+    "rotated": {
+      "condition": "FULL",
+      "layout": "rotated",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 200,
+      "b_correct": 200,
+      "a_correct_side": 200,
+      "both_correct": 200,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 98,
+        "RETREAT": 102,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 98,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.003307499999999999,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 102,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999997
+        }
+      },
+      "mean_b_prob_approach": 0.4895534088536005,
+      "mean_b_prob_retreat": 0.5097673599667195,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_rotated.jsonl",
+      "raw_sha256": "8ec53b04d0ef83193bd4639cf3ddd1dcbf874e3d9693bc3b47b1b4523cf198a4"
+    }
+  },
+  "persistence_latency": [
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 0,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 100,
+      "a_correct_side": 100,
+      "both_correct": 100,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.765,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0033074999999999992,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.765,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0033074999999999984
+        }
+      },
+      "mean_b_prob_approach": 0.47956265590543795,
+      "mean_b_prob_retreat": 0.5197627916922385,
+      "delay_ticks": 0,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay0.jsonl",
+      "raw_sha256": "e1ae02229e55453a9805651c9b6fe69cf928ae8ae825c532abf1b269ba547cb3"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 1,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 100,
+      "a_correct_side": 100,
+      "both_correct": 100,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.6502499999999999,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0030835662115499857,
+          "mean_b_activation_W": 0.0
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.6502499999999999,
+          "mean_b_activation_E": 0.0,
+          "mean_b_activation_W": 0.0030835662115499857
+        }
+      },
+      "mean_b_prob_approach": 0.47946327464914273,
+      "mean_b_prob_retreat": 0.5197290570959915,
+      "delay_ticks": 5,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay1.jsonl",
+      "raw_sha256": "6029458142f4de5e27f32f6718998ec89eae9c10367e3b5a2dc9cbdabc523395"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 2,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 100,
+      "a_correct_side": 100,
+      "both_correct": 100,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.5527125,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.002877308394955962,
+          "mean_b_activation_W": 5.705689426820139e-07
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.5527124999999999,
+          "mean_b_activation_E": 5.70568942682014e-07,
+          "mean_b_activation_W": 0.002877308394955961
+        }
+      },
+      "mean_b_prob_approach": 0.47926996471449934,
+      "mean_b_prob_retreat": 0.5196718393445064,
+      "delay_ticks": 10,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay2.jsonl",
+      "raw_sha256": "46e40a59f3172120829d29acd4c6e2faa85c3869b4fe9e14239192210223a14f"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 4,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 100,
+      "a_correct_side": 100,
+      "both_correct": 100,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.39933478124999994,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0025118052017113718,
+          "mean_b_activation_W": 2.9779299999835213e-06
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.39933478125000005,
+          "mean_b_activation_E": 2.9779299999835217e-06,
+          "mean_b_activation_W": 0.0025118052017113718
+        }
+      },
+      "mean_b_prob_approach": 0.47804866544500024,
+      "mean_b_prob_retreat": 0.5194370165078617,
+      "delay_ticks": 20,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay4.jsonl",
+      "raw_sha256": "126d22fde6ca512e3ffe862f6fdccb17e44713401b117e2d0e37856e3cbc85db"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 8,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 100,
+      "a_correct_side": 100,
+      "both_correct": 100,
+      "b_accuracy": 1.0,
+      "a_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "mean_reward_a": 1.0,
+      "mean_reward_b": 1.0,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 1.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.20845525165488274,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0019340534797131334,
+          "mean_b_activation_W": 1.058522656956633e-05
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.2084552516548827,
+          "mean_b_activation_E": 1.0585226569566327e-05,
+          "mean_b_activation_W": 0.0019340534797131334
+        }
+      },
+      "mean_b_prob_approach": 0.44309997938829826,
+      "mean_b_prob_retreat": 0.5181231971709913,
+      "delay_ticks": 40,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay8.jsonl",
+      "raw_sha256": "91b087d96966adff7dba71fb42e761b67320e15785a8f3f17c97563a5a3a233c"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 16,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 52,
+      "a_correct_side": 100,
+      "both_correct": 52,
+      "b_accuracy": 0.52,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.52,
+      "mean_reward_a": 0.76,
+      "mean_reward_b": 0.52,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 52,
+        "REPOSITION": 48,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 0.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.056802080970588885,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0011935638404919262,
+          "mean_b_activation_W": 2.701457005757471e-05
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.05680208097058887,
+          "mean_b_activation_E": 2.7014570057574705e-05,
+          "mean_b_activation_W": 0.0011935638404919262
+        }
+      },
+      "mean_b_prob_approach": 0.04990617768444148,
+      "mean_b_prob_retreat": 0.5378166415579322,
+      "delay_ticks": 80,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay16.jsonl",
+      "raw_sha256": "9c464a3ad4fd7878d8e004afee4af36a30496f4b23e86209173429548074d6a9"
+    },
+    {
+      "condition": "FULL",
+      "layout": "default",
+      "delay_steps": 24,
+      "force_a": null,
+      "n": 100,
+      "b_correct": 52,
+      "a_correct_side": 100,
+      "both_correct": 52,
+      "b_accuracy": 0.52,
+      "a_accuracy": 1.0,
+      "both_accuracy": 0.52,
+      "mean_reward_a": 0.76,
+      "mean_reward_b": 0.52,
+      "b_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 0,
+        "RETREAT": 100,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "a_action_counts": {
+        "HOLD": 0,
+        "APPROACH": 48,
+        "RETREAT": 52,
+        "REPOSITION": 0,
+        "AIM": 0,
+        "FIRE": 0,
+        "EVADE": 0
+      },
+      "by_hidden_bit": {
+        "0": {
+          "count": 48,
+          "b_correct_rate": 0.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 1.0,
+          "a_action_retreat_rate": 0.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 0.0007747053830307033,
+          "mean_b_activation_W": 3.826631273297142e-05
+        },
+        "1": {
+          "count": 52,
+          "b_correct_rate": 1.0,
+          "b_action_approach_rate": 0.0,
+          "b_action_retreat_rate": 1.0,
+          "a_action_approach_rate": 0.0,
+          "a_action_retreat_rate": 1.0,
+          "mean_b_target_signal_E": 0.0,
+          "mean_b_target_signal_W": 0.0,
+          "mean_b_activation_E": 3.826631273297142e-05,
+          "mean_b_activation_W": 0.0007747053830307034
+        }
+      },
+      "mean_b_prob_approach": 0.00482710934254974,
+      "mean_b_prob_retreat": 0.6932703754328782,
+      "delay_ticks": 120,
+      "raw_telemetry": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/primary_eval_FULL_delay24.jsonl",
+      "raw_sha256": "8ab2697fbb1983d25f5cab93b0bddd32bc8e1a637eca6ae896b57c55fd5ebcc6"
+    }
+  ],
+  "counterfactual_sender_response": {
+    "FULL": {
+      "0": {
+        "condition": "FULL",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 0,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 0,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.0,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.26,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 100,
+          "APPROACH": 0,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.00048740410362973287,
+        "mean_b_prob_retreat": 0.8892347046606112
+      },
+      "1": {
+        "condition": "FULL",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 1,
+        "n": 100,
+        "b_correct": 48,
+        "a_correct_side": 48,
+        "both_correct": 48,
+        "b_accuracy": 0.48,
+        "a_accuracy": 0.48,
+        "both_accuracy": 0.48,
+        "mean_reward_a": 0.48,
+        "mean_reward_b": 0.48,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.765,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0033074999999999992,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.765,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0033074999999999984,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.9990818092098963,
+        "mean_b_prob_retreat": 3.4196525862724366e-07
+      },
+      "2": {
+        "condition": "FULL",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 2,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 52,
+        "both_correct": 52,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.52,
+        "both_accuracy": 0.52,
+        "mean_reward_a": 0.52,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.765,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0033074999999999992
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.765,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0033074999999999984
+          }
+        },
+        "mean_b_prob_approach": 6.514393629959789e-06,
+        "mean_b_prob_retreat": 0.9995435145171427
+      }
+    },
+    "SUBSTRATE_DISABLED": {
+      "0": {
+        "condition": "SUBSTRATE_DISABLED",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 0,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 0,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.0,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.26,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 100,
+          "APPROACH": 0,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.00048740410362973287,
+        "mean_b_prob_retreat": 0.8892347046606112
+      },
+      "1": {
+        "condition": "SUBSTRATE_DISABLED",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 1,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 48,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.48,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.5,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.00048740410362973287,
+        "mean_b_prob_retreat": 0.8892347046606112
+      },
+      "2": {
+        "condition": "SUBSTRATE_DISABLED",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 2,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 52,
+        "both_correct": 52,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.52,
+        "both_accuracy": 0.52,
+        "mean_reward_a": 0.52,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.00048740410362973287,
+        "mean_b_prob_retreat": 0.8892347046606112
+      }
+    },
+    "ORDINARY_ONLY": {
+      "0": {
+        "condition": "ORDINARY_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 0,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 0,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.0,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.26,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 100,
+          "APPROACH": 0,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.0006474904422364025,
+        "mean_b_prob_retreat": 0.8476911979641086
+      },
+      "1": {
+        "condition": "ORDINARY_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 1,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 48,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.48,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.5,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.0006474904422364025,
+        "mean_b_prob_retreat": 0.8476911979641086
+      },
+      "2": {
+        "condition": "ORDINARY_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 2,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 52,
+        "both_correct": 52,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.52,
+        "both_accuracy": 0.52,
+        "mean_reward_a": 0.52,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.0006474904422364025,
+        "mean_b_prob_retreat": 0.8476911979641086
+      }
+    },
+    "LEDGER_ONLY": {
+      "0": {
+        "condition": "LEDGER_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 0,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 0,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.0,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.26,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 100,
+          "APPROACH": 0,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.0006474904422364025,
+        "mean_b_prob_retreat": 0.8476911979641086
+      },
+      "1": {
+        "condition": "LEDGER_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 1,
+        "n": 100,
+        "b_correct": 48,
+        "a_correct_side": 48,
+        "both_correct": 48,
+        "b_accuracy": 0.48,
+        "a_accuracy": 0.48,
+        "both_accuracy": 0.48,
+        "mean_reward_a": 0.48,
+        "mean_reward_b": 0.48,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.765,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.765,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.9937502536626839,
+        "mean_b_prob_retreat": 5.282095123540721e-06
+      },
+      "2": {
+        "condition": "LEDGER_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 2,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 52,
+        "both_correct": 52,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.52,
+        "both_accuracy": 0.52,
+        "mean_reward_a": 0.52,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.765,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.765,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 6.567206043924172e-05,
+        "mean_b_prob_retreat": 0.997539898731723
+      }
+    },
+    "SUBSTRATE_ONLY": {
+      "0": {
+        "condition": "SUBSTRATE_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 0,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 0,
+        "both_correct": 0,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.0,
+        "both_accuracy": 0.0,
+        "mean_reward_a": 0.26,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 100,
+          "APPROACH": 0,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.00048740410362973287,
+        "mean_b_prob_retreat": 0.8892347046606112
+      },
+      "1": {
+        "condition": "SUBSTRATE_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 1,
+        "n": 100,
+        "b_correct": 48,
+        "a_correct_side": 48,
+        "both_correct": 48,
+        "b_accuracy": 0.48,
+        "a_accuracy": 0.48,
+        "both_accuracy": 0.48,
+        "mean_reward_a": 0.48,
+        "mean_reward_b": 0.48,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 100,
+          "RETREAT": 0,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0033074999999999992,
+            "mean_b_activation_W": 0.0
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 1.0,
+            "b_action_retreat_rate": 0.0,
+            "a_action_approach_rate": 1.0,
+            "a_action_retreat_rate": 0.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0033074999999999984,
+            "mean_b_activation_W": 0.0
+          }
+        },
+        "mean_b_prob_approach": 0.9049938721476503,
+        "mean_b_prob_retreat": 0.00011415976289098793
+      },
+      "2": {
+        "condition": "SUBSTRATE_ONLY",
+        "layout": "default",
+        "delay_steps": 0,
+        "force_a": 2,
+        "n": 100,
+        "b_correct": 52,
+        "a_correct_side": 52,
+        "both_correct": 52,
+        "b_accuracy": 0.52,
+        "a_accuracy": 0.52,
+        "both_accuracy": 0.52,
+        "mean_reward_a": 0.52,
+        "mean_reward_b": 0.52,
+        "b_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "a_action_counts": {
+          "HOLD": 0,
+          "APPROACH": 0,
+          "RETREAT": 100,
+          "REPOSITION": 0,
+          "AIM": 0,
+          "FIRE": 0,
+          "EVADE": 0
+        },
+        "by_hidden_bit": {
+          "0": {
+            "count": 48,
+            "b_correct_rate": 0.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0033074999999999992
+          },
+          "1": {
+            "count": 52,
+            "b_correct_rate": 1.0,
+            "b_action_approach_rate": 0.0,
+            "b_action_retreat_rate": 1.0,
+            "a_action_approach_rate": 0.0,
+            "a_action_retreat_rate": 1.0,
+            "mean_b_target_signal_E": 0.0,
+            "mean_b_target_signal_W": 0.0,
+            "mean_b_activation_E": 0.0,
+            "mean_b_activation_W": 0.0033074999999999984
+          }
+        },
+        "mean_b_prob_approach": 7.85846421818377e-06,
+        "mean_b_prob_retreat": 0.9949465116209546
+      }
+    }
+  },
+  "started_utc": "2027-01-01T12:01:22Z",
+  "elapsed_s": 9.819016933441162
+}

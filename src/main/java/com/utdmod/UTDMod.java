@@ -22,6 +22,10 @@ import com.utdmod.marl.MarlSkeletonConfig;
 import com.utdmod.marl.MarlSkeletonService;
 import com.utdmod.marl.comm.MarlPhase8Telemetry;
 import com.utdmod.marl.comm.SkeletonContributionConfig;
+import com.utdmod.marl.phase9.Phase9ExecutionTracker;
+import com.utdmod.marl.phase9.Phase9ObservationConfig;
+import com.utdmod.marl.phase9.Phase9TaskConfig;
+import com.utdmod.marl.phase9.Phase9Telemetry;
 import com.utdmod.network.DebugSpikeTensionPacket;
 import com.utdmod.network.ExperimentClientReportPacket;
 import com.utdmod.network.ResearchAgentRegisterPacket;
@@ -122,6 +126,9 @@ public class UTDMod implements ModInitializer {
         MarlSkeletonService.registerLifecycle();
         ZombieSubstrateContributionService.registerLifecycle();
         TensionServerTick.register();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(
+            server -> Phase9ExecutionTracker.tick(server,
+                com.utdmod.core.TensionTraceClock.getServerTick()));
         TensionSpawnEcology.register();
         RegionEcologyManager.register();
         com.utdmod.experiment.harness.ExperimentHarnessManager.register();
@@ -159,6 +166,8 @@ public class UTDMod implements ModInitializer {
             // Clear source registry rate-limit state on server stop.
             com.utdmod.api.SubstrateSourceRegistry.clearAll();
             com.utdmod.marl.comm.MarlPhase8Telemetry.close();
+            Phase9ExecutionTracker.clear(server, TensionServerTick.getTickCounter());
+            Phase9Telemetry.close();
         });
         // Reinitialize the experiment logger whenever a world is loaded.  This handles the
         // dual-world-in-one-JVM pattern (e.g. implement → inna) where SERVER_STOPPING never
@@ -245,6 +254,9 @@ public class UTDMod implements ModInitializer {
             TaskDConfig.load(props);
             com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             MarlPhase8Telemetry.configure(props);
+            Phase9ObservationConfig.load(props);
+            Phase9TaskConfig.load(props);
+            Phase9Telemetry.configure(props);
         } catch (RuntimeException e) {
             LOGGER.warn("[UTDMod] Failed to apply config: " + e.getMessage());
         }

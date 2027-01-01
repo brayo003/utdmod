@@ -13,6 +13,14 @@ import com.utdmod.marl.comm.CoordinationEvaluation;
 import com.utdmod.marl.comm.MarlPhase8Telemetry;
 import com.utdmod.marl.comm.SkeletonContributionService;
 import com.utdmod.marl.comm.SkeletonCoordinationLayer;
+import com.utdmod.marl.phase9.Phase9Channels;
+import com.utdmod.marl.phase9.Phase9ExecutionTracker;
+import com.utdmod.marl.phase9.Phase9MlpSkeletonPolicy;
+import com.utdmod.marl.phase9.Phase9Observation;
+import com.utdmod.marl.phase9.Phase9ObservationAdapter;
+import com.utdmod.marl.phase9.Phase9ObservationConfig;
+import com.utdmod.marl.phase9.Phase9PolicyModel;
+import com.utdmod.marl.phase9.Phase9Telemetry;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateState;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -45,6 +53,20 @@ public final class MarlSkeletonService {
     }
 
     private static MarlSkeletonController buildController() {
+        if (MarlSkeletonConfig.isPhase9Enabled()) {
+            try {
+                String configured = Phase9ObservationConfig.modelPath;
+                Phase9PolicyModel model = (configured != null && !configured.isBlank())
+                    ? Phase9PolicyModel.load(java.nio.file.Path.of(configured))
+                    : Phase9PolicyModel.loadBundled();
+                Phase9MlpSkeletonPolicy policy = new Phase9MlpSkeletonPolicy(model);
+                return MarlSkeletonController.forPhase9(policy, telemetry,
+                    MarlSkeletonConfig.decisionCooldownTicks);
+            } catch (Throwable failure) {
+                return MarlSkeletonController.forPhase9(null, telemetry,
+                    MarlSkeletonConfig.decisionCooldownTicks);
+            }
+        }
         if (MarlSkeletonConfig.isPhase2Enabled()) {
             try {
                 Phase2PolicyModel model = Phase2PolicyModel.loadBundled();
@@ -86,6 +108,7 @@ public final class MarlSkeletonService {
         synchronized (MarlSkeletonService.class) {
             if (controller != null) controller.clear();
             SkeletonContributionService.clear();
+            Phase9ExecutionTracker.resetForTests();
         }
     }
 
@@ -222,6 +245,72 @@ public final class MarlSkeletonService {
         boolean applied = false;
         for (int i = 0; i < limit; i++) {
             MobEntity mob = skeletons.get(i);
+            if (c.isPhase9()) {
+                LivingEntity target = mob.getTarget();
+                boolean hasTarget = target != null && target.isAlive();
+                boolean hasLos = hasTarget && mob.canSee(target);
+                boolean hasBow = mob.isHolding(Items.BOW);
+                boolean navAvailable = mob.getNavigation() != null;
+                boolean vanillaOwnsNav = navAvailable && !mob.getNavigation().isIdle();
+                boolean vanillaUsingItem = mob.isUsingItem();
+                SkeletonActionContext ctx = new SkeletonActionContext(hasTarget, hasLos,
+                    hasBow, navAvailable, vanillaOwnsNav, vanillaUsingItem, tick,
+                    Long.MIN_VALUE, Long.MIN_VALUE);
+                MarlSkeletonController.StateSnapshot state = c.stateSnapshot(mob.getUuid());
+                long nextDecisionTick = state == null ? Long.MIN_VALUE : state.nextDecisionTick();
+                long nextFireTick = state == null ? Long.MIN_VALUE : state.nextFireTick();
+                observeTelemetry("phase9", data, mob, target, hasLos, tick, chunkPos);
+                emitContribution(world, mob, target, tick,
+                    state == null ? null : state.lastAction());
+                CoordinationEvaluation coordination = SkeletonCoordinationLayer.evaluate(
+                    data, mob.getUuid(), chunkPos, tick, ctx);
+                Phase9Channels channels = Phase9ObservationConfig.channels();
+                Phase9Observation p9obs = null;
+                String observationFailure = null;
+                try {
+                    double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
+                        nextDecisionTick, nextFireTick);
+                    p9obs = Phase9ObservationAdapter.sample(data, chunkPos.x, chunkPos.z,
+                        mob.getX(), mob.getZ(), tick, combat, mob.getUuid(), channels);
+                } catch (RuntimeException invalid) {
+                    observationFailure = invalid.getMessage();
+                }
+                String decisionId = Phase9ExecutionTracker.newDecisionId(mob.getUuid(), tick);
+                SkeletonDecision decision = c.decidePhase9(mob.getUuid(),
+                    mob.getType().toString(), tick, chunkPos.x, chunkPos.z, p9obs, ctx,
+                    coordination);
+                decisionTelemetry("phase9", decision, coordination, tick);
+                if (observationFailure != null) {
+                    Phase9Telemetry.event("OBSERVATION_UNAVAILABLE", Phase9Telemetry.fields(
+                        "decision_id", decisionId,
+                        "tick", tick,
+                        "entity_id", mob.getUuid().toString(),
+                        "uuid", mob.getUuid().toString(),
+                        "chunk_x", chunkPos.x, "chunk_z", chunkPos.z,
+                        "reason", observationFailure,
+                        "published_epoch", data == null ? 0L : data.getPublishedEpochId()));
+                }
+                Phase9ExecutionTracker.recordDecision(decisionId, decision, p9obs, coordination,
+                    tick);
+                if (decision.status() == DecisionStatus.APPLIED) {
+                    double bx = mob.getX(), by = mob.getY(), bz = mob.getZ(),
+                        byaw = mob.getYaw(), bpitch = mob.getPitch();
+                    double targetHealthBefore = target == null ? -1.0 : target.getHealth();
+                    long publishedEpoch = data == null ? 0L : data.getPublishedEpochId();
+                    boolean ok = VanillaSkeletonActionExecutor.apply(mob,
+                        decision.effectiveAction(), target);
+                    telemetry.recordExecution(ok);
+                    executionTelemetry("phase9", mob, decision.effectiveAction(), ok, tick,
+                        bx, by, bz, mob.getHealth(), target);
+                    Phase9ExecutionTracker.recordCommand(world, mob, target, decision,
+                        decisionId, decision.effectiveAction(), ok, bx, by, bz, byaw, bpitch,
+                        targetHealthBefore, tick, publishedEpoch);
+                    if (ok) applied = true;
+                } else {
+                    Phase9ExecutionTracker.recordNoCommand(decisionId, decision, tick);
+                }
+                continue;
+            }
             if (c.isPhase2()) {
                 LivingEntity target = mob.getTarget();
                 boolean hasTarget = target != null && target.isAlive();

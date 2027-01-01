@@ -49,14 +49,22 @@ public final class MarlSkeletonAuditCommands {
     private static int status(CommandContext<ServerCommandSource> context) {
         MarlSkeletonController controller = MarlSkeletonService.controller();
         var snapshot = MarlSkeletonService.telemetry().snapshot();
-        boolean compatible = controller.isPhase2()
-            ? controller.phase2Compatibility() != null
-                && controller.phase2Compatibility().compatible()
-            : controller.compatibility().compatible();
-        String reason = controller.isPhase2()
-            ? (controller.phase2Compatibility() == null ? "PHASE2_COMPATIBILITY_NULL"
-                : controller.phase2Compatibility().reasonSummary())
-            : controller.compatibility().reasonSummary();
+        boolean compatible;
+        String reason;
+        if (controller.isPhase9()) {
+            compatible = controller.phase9Compatibility() != null
+                && controller.phase9Compatibility().compatible();
+            reason = controller.phase9Compatibility() == null ? "PHASE9_COMPATIBILITY_NULL"
+                : controller.phase9Compatibility().reasonSummary();
+        } else if (controller.isPhase2()) {
+            compatible = controller.phase2Compatibility() != null
+                && controller.phase2Compatibility().compatible();
+            reason = controller.phase2Compatibility() == null ? "PHASE2_COMPATIBILITY_NULL"
+                : controller.phase2Compatibility().reasonSummary();
+        } else {
+            compatible = controller.compatibility().compatible();
+            reason = controller.compatibility().reasonSummary();
+        }
         context.getSource().sendFeedback(() -> Text.literal("[utdmarl] enabled="
             + com.utdmod.marl.MarlSkeletonConfig.enabled + ", policy=" + controller.policyId()
             + ", compatible=" + compatible + ", reason="
@@ -68,7 +76,14 @@ public final class MarlSkeletonAuditCommands {
             + SkeletonContributionConfig.enabled + ", coordination_enabled="
             + SkeletonContributionConfig.coordinationEnabled + ", telemetry_enabled="
             + MarlPhase8Telemetry.isEnabled() + ", telemetry_lines="
-            + MarlPhase8Telemetry.linesWritten()), false);
+            + MarlPhase8Telemetry.linesWritten() + ", phase9_mode="
+            + com.utdmod.marl.MarlSkeletonConfig.isPhase9Enabled()
+            + ", phase9_channels=" + com.utdmod.marl.phase9.Phase9ObservationConfig.channels().label()
+            + ", phase9_coordination_override=DISABLED_IN_PHASE9"
+            + ", phase9_telemetry_enabled="
+            + com.utdmod.marl.phase9.Phase9Telemetry.isEnabled()
+            + ", phase9_telemetry_lines="
+            + com.utdmod.marl.phase9.Phase9Telemetry.linesWritten()), false);
         return 1;
     }
 

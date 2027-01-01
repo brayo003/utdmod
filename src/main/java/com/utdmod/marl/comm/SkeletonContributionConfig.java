@@ -100,6 +100,7 @@ public final class SkeletonContributionConfig {
     public static void setCoordinationEnabled(boolean value) { coordinationEnabled = value; }
     public static void setPropagationEnabled(boolean value) { propagationEnabled = value; }
     public static void setPropagationMaxHops(int value) { propagationMaxHops = Math.max(0, value); }
+    public static void setPropagationDecay(double value) { propagationDecay = value; }
     public static void setTtlTicks(int value) { ttlTicks = Math.max(1, value); }
     public static void setDecayFactor(double value) { decayFactor = value; }
     public static void setImpulseScale(double value) { impulseScale = Math.max(0.0, value); }

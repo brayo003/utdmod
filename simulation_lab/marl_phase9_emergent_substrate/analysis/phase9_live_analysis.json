@@ -1,0 +1,1327 @@
+{
+  "schema": "utd-phase9-live-analysis-v1",
+  "script_version": "phase9-live-analysis-v1",
+  "generated_utc": "2027-01-01T12:42:49Z",
+  "primary_sessions": {
+    "FULL": "FULL_substrate_enabled_final2",
+    "SUBSTRATE_DISABLED": "SUBSTRATE_DISABLED_final2"
+  },
+  "conditions": {
+    "FULL": {
+      "condition": "FULL",
+      "session": "FULL_substrate_enabled_final2",
+      "experiment_id": "phase9-live-FULL_substrate_enabled_final2",
+      "world": "world_phase9_final2_full_20270101",
+      "world_seed": "20270110",
+      "substrate_enabled": true,
+      "coordination_mode": "disabled_phase9_override_disabled",
+      "noai": false,
+      "artifact": {
+        "built_jar_sha256": "02a8238eed7793e7fd63f2342d3465036d57738db99d85dd67ef0efad4150b3c",
+        "git_branch": "defect-correction-baseline",
+        "git_head": "e49458c377b00bf5eeb89556b3357782803586a4"
+      },
+      "started_utc": "2027-01-01T12:39:06Z",
+      "ended_utc": "2027-01-01T12:40:52Z",
+      "setup_marker": {
+        "setup_complete_utc": "2027-01-01T12:40:24Z",
+        "setup_complete_wall_time_ms": 1798807223768,
+        "gametime_tick": 960,
+        "entity_uuids": [
+          "e34fd997-6b7d-49e9-85b7-e2aaf0655092",
+          "b1d258a1-a8cd-4d30-94aa-25bd74d122ae",
+          "17d54dd1-1cb7-4a16-946d-1154c18bebbe",
+          "06b0eb6d-1527-4bfe-a82a-09b2740320c7"
+        ],
+        "entity_count": 4
+      },
+      "analysis_window": {
+        "rule": "wall_time_ms >= setup_complete_wall_time_ms, entity_id in spawned UUIDs",
+        "raw_event_counts": {
+          "COMMAND_ACCEPTED": 364,
+          "DECISION_SELECTED": 402,
+          "NO_PHYSICAL_RESPONSE": 39,
+          "PHYSICAL_RESPONSE_BLOCKED": 14,
+          "PHYSICAL_RESPONSE_OBSERVED": 344,
+          "TASK_OUTCOME_RECORDED": 359
+        },
+        "linked_event_counts": {
+          "COMMAND_ACCEPTED": 351,
+          "DECISION_SELECTED": 378,
+          "NO_PHYSICAL_RESPONSE": 28,
+          "PHYSICAL_RESPONSE_BLOCKED": 12,
+          "PHYSICAL_RESPONSE_OBSERVED": 333,
+          "TASK_OUTCOME_RECORDED": 346
+        },
+        "excluded_decisions_pre_marker_or_other_entity": 24,
+        "excluded_p9_rows": 74,
+        "raw_phase8_event_counts": {
+          "action_execution": 364,
+          "contribution_accepted": 380,
+          "policy_decision": 402,
+          "skeleton_observed": 402
+        },
+        "post_marker_phase8_event_counts": {
+          "action_execution": 351,
+          "contribution_accepted": 356,
+          "policy_decision": 378,
+          "skeleton_observed": 378
+        },
+        "first_decision_tick": 965,
+        "last_decision_tick": 1405,
+        "active_tick_span": 440
+      },
+      "decisions": {
+        "n": 378,
+        "unique_entities": 4,
+        "requested_actions": {
+          "APPROACH": 274,
+          "RETREAT": 104
+        },
+        "effective_actions": {
+          "APPROACH": 263,
+          "HOLD": 27,
+          "RETREAT": 88
+        },
+        "effective_action_rates": {
+          "HOLD": 0.07142857142857142,
+          "APPROACH": 0.6957671957671958,
+          "RETREAT": 0.2328042328042328
+        },
+        "status_counts": {
+          "APPLIED": 351,
+          "FALLBACK": 27
+        },
+        "status_reason_counts": {
+          "APPLIED:ACTION_ALLOWED": 351,
+          "FALLBACK:DECISION_COOLDOWN": 22,
+          "FALLBACK:TARGET_MISSING": 2,
+          "FALLBACK:VANILLA_GOAL_OWNERSHIP": 3
+        },
+        "coordination_modes": {
+          "(False, False, 'PHASE9_DETERMINISTIC_OVERRIDE_DISABLED')": 378
+        },
+        "observation_channel_modes": {
+          "('full', True, True, True, True)": 378
+        },
+        "published_epoch_mismatch_or_missing": 0,
+        "observed_contribution_ids_nonempty_decisions": 378,
+        "observed_contribution_ids_total_unique": 1630,
+        "observed_contribution_ids_mean_per_decision": 163.54761904761904,
+        "mean_action_probabilities": {
+          "HOLD": 0.0036445516592765333,
+          "APPROACH": 0.7056573497481436,
+          "RETREAT": 0.2749742840875323,
+          "REPOSITION": 0.003861018387086141,
+          "AIM": 0.004311952526930375,
+          "FIRE": 0.005549655392401087,
+          "EVADE": 0.0020011881986299633
+        },
+        "inference_nanos": {
+          "n": 378,
+          "mean": 97779.70370370371,
+          "median": 26716.0,
+          "min": 11087,
+          "max": 9330652,
+          "p95": 121468
+        },
+        "per_entity": {
+          "06b0eb6d-1527-4bfe-a82a-09b2740320c7": {
+            "decisions": 99,
+            "actions": {
+              "HOLD": 12,
+              "APPROACH": 80,
+              "RETREAT": 7
+            },
+            "first_tick": 965,
+            "last_tick": 1405,
+            "first_observed_pos": [
+              24.534354782473024,
+              64.0,
+              27.454029063810268
+            ],
+            "last_observed_pos": [
+              16.519281924106078,
+              64.0,
+              38.32299504984056
+            ],
+            "net_displacement": 13.504658993488649,
+            "first_observed_tick": 965,
+            "last_observed_tick": 1405,
+            "final_distance_to_task_zone": 16.15887774966947
+          },
+          "17d54dd1-1cb7-4a16-946d-1154c18bebbe": {
+            "decisions": 93,
+            "actions": {
+              "APPROACH": 87,
+              "HOLD": 6
+            },
+            "first_tick": 965,
+            "last_tick": 1405,
+            "first_observed_pos": [
+              24.420792790690385,
+              64.0,
+              22.938250070014778
+            ],
+            "last_observed_pos": [
+              19.39484725460421,
+              64.0,
+              17.730533479130578
+            ],
+            "net_displacement": 7.237433289687381,
+            "first_observed_tick": 965,
+            "last_observed_tick": 1405,
+            "final_distance_to_task_zone": 7.779051501611808
+          },
+          "b1d258a1-a8cd-4d30-94aa-25bd74d122ae": {
+            "decisions": 91,
+            "actions": {
+              "APPROACH": 17,
+              "HOLD": 3,
+              "RETREAT": 71
+            },
+            "first_tick": 965,
+            "last_tick": 1405,
+            "first_observed_pos": [
+              27.607422001217063,
+              64.0,
+              23.388708614867703
+            ],
+            "last_observed_pos": [
+              39.32064577800715,
+              64.0,
+              22.914450869546126
+            ],
+            "net_displacement": 11.722820976802387,
+            "first_observed_tick": 965,
+            "last_observed_tick": 1405,
+            "final_distance_to_task_zone": 15.359056089805694
+          },
+          "e34fd997-6b7d-49e9-85b7-e2aaf0655092": {
+            "decisions": 95,
+            "actions": {
+              "APPROACH": 79,
+              "HOLD": 6,
+              "RETREAT": 10
+            },
+            "first_tick": 965,
+            "last_tick": 1405,
+            "first_observed_pos": [
+              21.86595644743509,
+              64.0,
+              27.590591744672956
+            ],
+            "last_observed_pos": [
+              24.450031577688055,
+              64.0,
+              35.02205203993425
+            ],
+            "net_displacement": 7.867912454955062,
+            "first_observed_tick": 965,
+            "last_observed_tick": 1405,
+            "final_distance_to_task_zone": 11.031235633052864
+          }
+        }
+      },
+      "commands": {
+        "command_accepted_events": 351,
+        "accepted_true": 342,
+        "accepted_false": 9,
+        "acceptance_rate": 0.9743589743589743,
+        "interpretation": "COMMAND_ACCEPTED records dispatcher/executor return only; not proof of physical execution"
+      },
+      "physical": {
+        "state_counts": {
+          "NO_PHYSICAL_RESPONSE": 28,
+          "PHYSICAL_RESPONSE_BLOCKED": 12,
+          "PHYSICAL_RESPONSE_OBSERVED": 333
+        },
+        "state_by_action": {
+          "('APPROACH', 'NO_PHYSICAL_RESPONSE')": 1,
+          "('APPROACH', 'PHYSICAL_RESPONSE_BLOCKED')": 10,
+          "('APPROACH', 'PHYSICAL_RESPONSE_OBSERVED')": 252,
+          "('HOLD', 'NO_PHYSICAL_RESPONSE')": 27,
+          "('RETREAT', 'PHYSICAL_RESPONSE_BLOCKED')": 2,
+          "('RETREAT', 'PHYSICAL_RESPONSE_OBSERVED')": 81
+        },
+        "observed": {
+          "n": 333,
+          "horizontal_displacement": {
+            "n": 333,
+            "mean": 0.9059950749355515,
+            "median": 0.9506907244095504,
+            "min": 0.35026957052182983,
+            "max": 2.2060937100319453,
+            "p95": 0.9539361400807947
+          },
+          "orientation_delta_deg": {
+            "n": 333,
+            "mean": 6.817022329336172,
+            "median": 3.861907958984375,
+            "min": 0.002777099609375,
+            "max": 171.3472900390625,
+            "p95": 16.148681640625
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 333,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 252,
+            "RETREAT": 81
+          },
+          "reasons": {
+            "MEASURED_HORIZONTAL_DISPLACEMENT": 333
+          }
+        },
+        "blocked": {
+          "n": 12,
+          "horizontal_displacement": {
+            "n": 12,
+            "mean": 0.00942364114652224,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.040634600706389135,
+            "p95": 0.03963703019291894
+          },
+          "orientation_delta_deg": {
+            "n": 3,
+            "mean": 3.0663859049479165,
+            "median": 3.9852294921875,
+            "min": 0.685943603515625,
+            "max": 4.527984619140625,
+            "p95": 4.527984619140625
+          },
+          "collision_count": 0,
+          "immobilized_count": 3,
+          "navigation_failure_count": 3,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 10,
+            "RETREAT": 2
+          },
+          "reasons": {
+            "IMMOBILIZED": 3,
+            "null": 9
+          }
+        },
+        "no_physical_response": {
+          "n": 28,
+          "horizontal_displacement": {
+            "n": 1,
+            "mean": 0.15793133171890497,
+            "median": 0.15793133171890497,
+            "min": 0.15793133171890497,
+            "max": 0.15793133171890497,
+            "p95": 0.15793133171890497
+          },
+          "orientation_delta_deg": {
+            "n": 1,
+            "mean": 3.35516357421875,
+            "median": 3.35516357421875,
+            "min": 3.35516357421875,
+            "max": 3.35516357421875,
+            "p95": 3.35516357421875
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 1,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 1,
+            "HOLD": 27
+          },
+          "reasons": {
+            "NO_EXECUTABLE_COMMAND": 27,
+            "NO_MEASURED_DISPLACEMENT": 1
+          }
+        },
+        "timeouts": {
+          "n": 0,
+          "horizontal_displacement": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "orientation_delta_deg": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 0,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {},
+          "reasons": {}
+        },
+        "timeout_entities": {},
+        "observed_rate_per_decisions": 0.8809523809523809,
+        "blocked_rate_per_decisions": 0.031746031746031744,
+        "timeout_rate_per_decisions": 0.0
+      },
+      "task": {
+        "task_id": "phase9_collective_arena",
+        "zone_center": [
+          24.0,
+          64.0,
+          24.0
+        ],
+        "zone_radius": 8.0,
+        "outcome_events": 346,
+        "outcomes": {
+          "(False, False, 'OUTSIDE_TASK_ZONE')": 201,
+          "(True, True, 'IN_TASK_ZONE')": 145
+        },
+        "success_count": 145,
+        "within_zone_count": 145,
+        "success_rate": 0.4190751445086705,
+        "outcome_by_physical_state": {
+          "('NO_PHYSICAL_RESPONSE', True, 'IN_TASK_ZONE')": 1,
+          "('PHYSICAL_RESPONSE_BLOCKED', False, 'OUTSIDE_TASK_ZONE')": 8,
+          "('PHYSICAL_RESPONSE_BLOCKED', True, 'IN_TASK_ZONE')": 4,
+          "('PHYSICAL_RESPONSE_OBSERVED', False, 'OUTSIDE_TASK_ZONE')": 193,
+          "('PHYSICAL_RESPONSE_OBSERVED', True, 'IN_TASK_ZONE')": 140
+        },
+        "outcome_by_action": {
+          "('APPROACH', False)": 119,
+          "('APPROACH', True)": 144,
+          "('RETREAT', False)": 82,
+          "('RETREAT', True)": 1
+        },
+        "decisions_without_task_outcome": 32,
+        "decisions_without_task_outcome_ids": [
+          "dec-122-t1080-e34fd997",
+          "dec-126-t1085-e34fd997",
+          "dec-195-t1170-06b0eb6d",
+          "dec-221-t1200-17d54dd1",
+          "dec-25-t965-06b0eb6d",
+          "dec-254-t1240-17d54dd1",
+          "dec-29-t970-06b0eb6d",
+          "dec-307-t1305-17d54dd1",
+          "dec-312-t1310-17d54dd1",
+          "dec-321-t1320-e34fd997",
+          "dec-325-t1325-06b0eb6d",
+          "dec-330-t1330-06b0eb6d",
+          "dec-344-t1345-e34fd997",
+          "dec-357-t1360-06b0eb6d",
+          "dec-362-t1365-06b0eb6d",
+          "dec-367-t1370-e34fd997",
+          "dec-372-t1375-06b0eb6d",
+          "dec-373-t1375-e34fd997",
+          "dec-377-t1380-06b0eb6d",
+          "dec-382-t1385-06b0eb6d",
+          "dec-387-t1390-06b0eb6d",
+          "dec-392-t1395-06b0eb6d",
+          "dec-395-t1400-17d54dd1",
+          "dec-396-t1400-06b0eb6d",
+          "dec-397-t1400-e34fd997",
+          "dec-398-t1400-b1d258a1",
+          "dec-399-t1405-17d54dd1",
+          "dec-400-t1405-06b0eb6d",
+          "dec-401-t1405-e34fd997",
+          "dec-402-t1405-b1d258a1",
+          "dec-89-t1040-b1d258a1",
+          "dec-94-t1045-b1d258a1"
+        ],
+        "collective_task": {
+          "task_id": "phase9_collective_arena",
+          "definition": "All four spawned mobile skeletons remain available and inside the shared zone radius 8 around (24,64,24) at END observation; per-decision task success measures each measured post-action position.",
+          "spawned_entities": 4,
+          "mid_entities_present": 4,
+          "mid_entities_in_zone": 1,
+          "end_entities_present": 4,
+          "end_entities_in_zone": 2,
+          "end_positions": [
+            [
+              24.563622658411273,
+              64.0,
+              31.56540162927069
+            ],
+            [
+              41.007926586452314,
+              64.0,
+              21.059639681178307
+            ],
+            [
+              19.57323597903994,
+              64.0,
+              20.732720342231357
+            ],
+            [
+              15.713380378542043,
+              64.58268274250653,
+              40.39283047039857
+            ]
+          ],
+          "end_distances_to_zone": [
+            7.586367530857319,
+            17.260222639776483,
+            5.5019411173998645,
+            18.377499143255996
+          ],
+          "all_four_present_and_in_zone_at_end": false,
+          "per_decision_task_success_rate": 0.4190751445086705,
+          "per_decision_task_outcomes": 346
+        }
+      },
+      "substrate": {
+        "contribution_events": 356,
+        "applied_count": 356,
+        "rejected_or_not_applied": 0,
+        "kinds": {
+          "('ENGAGEMENT_ACTIVE', True)": 271,
+          "('ENGAGEMENT_RELEASED', True)": 2,
+          "('LOCAL_DANGER', True)": 81,
+          "('TARGET_INFORMATION', True)": 2
+        },
+        "contributors": {
+          "06b0eb6d-1527-4bfe-a82a-09b2740320c7": 89,
+          "17d54dd1-1cb7-4a16-946d-1154c18bebbe": 89,
+          "b1d258a1-a8cd-4d30-94aa-25bd74d122ae": 89,
+          "e34fd997-6b7d-49e9-85b7-e2aaf0655092": 89
+        },
+        "unique_ledger_ids": 356,
+        "observed_published_epoch_min": 193,
+        "observed_published_epoch_max": 281,
+        "observed_published_ledger_entries": {
+          "n": 378,
+          "mean": 58.08730158730159,
+          "median": 57.0,
+          "min": 24.0,
+          "max": 76.0,
+          "p95": 76.0
+        },
+        "observed_published_chunk_activation": {
+          "n": 378,
+          "mean": 0.4566244154169738,
+          "median": 0.49272862305625537,
+          "min": 0.0341219986463818,
+          "max": 0.7185036438812687,
+          "p95": 0.6384877728365221
+        },
+        "phase8_policy_decision_events": 378,
+        "phase8_action_execution_events": 351
+      },
+      "linkage": {
+        "unique_decision_ids": 378,
+        "unique_execution_ids": 351,
+        "lifecycle_events_with_decision_id": 1448,
+        "lifecycle_events_with_execution_id": 1043,
+        "lifecycle_decision_ids": 378,
+        "checks": {
+          "all_analyzed_decisions_from_spawned_uuids": true,
+          "all_decisions_published_only": true,
+          "all_decisions_no_deterministic_override": true,
+          "no_duplicate_decision_ids": true,
+          "execution_ids_unique_per_command_and_linked_to_one_decision": true,
+          "all_lifecycle_ids_link_to_decisions": true,
+          "at_most_one_task_outcome_per_decision": true,
+          "command_acceptance_distinct_from_physical_response": true,
+          "physical_response_distinct_from_task_outcome": true
+        }
+      },
+      "artifacts": {
+        "phase9_telemetry": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/FULL_substrate_enabled_final2_phase9_telemetry.jsonl",
+          "sha256": "be215bdf56d0ab1088010eb86534c71e7d68acd3c16faa9ea29ae366e92e974a",
+          "exists": true
+        },
+        "phase8_telemetry": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/FULL_substrate_enabled_final2_phase8_telemetry.jsonl",
+          "sha256": "0af80099f6fda927500cc4601f025c78c5971e5a6dabe300a2904a9a0c63e196",
+          "exists": true
+        },
+        "metadata": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/FULL_substrate_enabled_final2_metadata.json",
+          "sha256": "13fdaece1cc87a194ee4920bc330bd4d8a64f010e7cdfce0cb18a7cc40b344f4",
+          "exists": true
+        },
+        "setup_marker": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/FULL_substrate_enabled_final2_setup_marker.json",
+          "sha256": "c27d483ca02fc3d6aeffc9532f62a34d1f32330b839862dfabdbcb6d1e854af9",
+          "exists": true
+        },
+        "server_log": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/logs/FULL_substrate_enabled_final2_server_log.log",
+          "sha256": "fa3026d2126f1cfea323e7c91384c55c29969c9ca1be56908c97eab5c12ed801",
+          "exists": true
+        },
+        "client_stdout": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/logs/FULL_substrate_enabled_final2_client_stdout.log",
+          "sha256": "9aa70972cc796157ceeafaba446438e5deaa28a652a87b6e29e7f8bf3b907db5",
+          "exists": true
+        },
+        "rcon_commands": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/FULL_substrate_enabled_final2_rcon_commands.txt",
+          "sha256": "f68da929ecef1c1d117b78952bb13a1fca97e2d5d754d6b6554d8b3908d5198e",
+          "exists": true
+        },
+        "overlay": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/FULL_substrate_enabled_final2_overlay.properties",
+          "sha256": "c602309a31595369e5cff2b10053d1c1dbe2f28ac69b73adb35c41ebba88a3bb",
+          "exists": true
+        },
+        "config_metadata": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/FULL_substrate_enabled_final2_config_metadata.json",
+          "sha256": "cd7c36634a39e66737b063fbb05c63284797064aa11ce7cea99e538d2beebb4f",
+          "exists": true
+        },
+        "active_screenshot": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/screenshots/FULL_substrate_enabled_final2_active.png",
+          "sha256": "64cce83882422bc0881f67852883f304d2638c0660f249984e60fba9ab0431de",
+          "exists": true
+        },
+        "end_screenshot": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/screenshots/FULL_substrate_enabled_final2_end.png",
+          "sha256": "de4ffa0bdd6bc41933fd05b2a2c034b32e2adff10882acde14b886ff287af7ac",
+          "exists": true
+        }
+      }
+    },
+    "SUBSTRATE_DISABLED": {
+      "condition": "SUBSTRATE_DISABLED",
+      "session": "SUBSTRATE_DISABLED_final2",
+      "experiment_id": "phase9-live-SUBSTRATE_DISABLED_final2",
+      "world": "world_phase9_final2_disabled_20270101",
+      "world_seed": "20270110",
+      "substrate_enabled": false,
+      "coordination_mode": "disabled_phase9_override_disabled",
+      "noai": false,
+      "artifact": {
+        "built_jar_sha256": "02a8238eed7793e7fd63f2342d3465036d57738db99d85dd67ef0efad4150b3c",
+        "git_branch": "defect-correction-baseline",
+        "git_head": "e49458c377b00bf5eeb89556b3357782803586a4"
+      },
+      "started_utc": "2027-01-01T12:40:52Z",
+      "ended_utc": "2027-01-01T12:42:41Z",
+      "setup_marker": {
+        "setup_complete_utc": "2027-01-01T12:42:13Z",
+        "setup_complete_wall_time_ms": 1798807332382,
+        "gametime_tick": 970,
+        "entity_uuids": [
+          "3304ae94-9c5e-421d-8c22-e42c5ab60b42",
+          "c86679f7-8c25-49f3-abce-033da3ab7361",
+          "c27e81e9-45e3-45f7-8877-e56a67ac2155",
+          "bae7165a-567e-409e-9c63-bcbb485a0cdf"
+        ],
+        "entity_count": 4
+      },
+      "analysis_window": {
+        "rule": "wall_time_ms >= setup_complete_wall_time_ms, entity_id in spawned UUIDs",
+        "raw_event_counts": {
+          "ACTION_TIMEOUT": 4,
+          "COMMAND_ACCEPTED": 190,
+          "DECISION_SELECTED": 205,
+          "NO_PHYSICAL_RESPONSE": 15,
+          "PHYSICAL_RESPONSE_BLOCKED": 5,
+          "PHYSICAL_RESPONSE_OBSERVED": 180,
+          "TASK_OUTCOME_RECORDED": 189
+        },
+        "linked_event_counts": {
+          "ACTION_TIMEOUT": 4,
+          "COMMAND_ACCEPTED": 177,
+          "DECISION_SELECTED": 181,
+          "NO_PHYSICAL_RESPONSE": 4,
+          "PHYSICAL_RESPONSE_BLOCKED": 3,
+          "PHYSICAL_RESPONSE_OBSERVED": 169,
+          "TASK_OUTCOME_RECORDED": 176
+        },
+        "excluded_decisions_pre_marker_or_other_entity": 24,
+        "excluded_p9_rows": 74,
+        "raw_phase8_event_counts": {
+          "action_execution": 190,
+          "policy_decision": 205,
+          "skeleton_observed": 205
+        },
+        "post_marker_phase8_event_counts": {
+          "action_execution": 178,
+          "policy_decision": 181,
+          "skeleton_observed": 181
+        },
+        "first_decision_tick": 970,
+        "last_decision_tick": 1410,
+        "active_tick_span": 440
+      },
+      "decisions": {
+        "n": 181,
+        "unique_entities": 4,
+        "requested_actions": {
+          "APPROACH": 126,
+          "RETREAT": 55
+        },
+        "effective_actions": {
+          "APPROACH": 123,
+          "HOLD": 4,
+          "RETREAT": 54
+        },
+        "effective_action_rates": {
+          "HOLD": 0.022099447513812154,
+          "RETREAT": 0.2983425414364641,
+          "APPROACH": 0.6795580110497238
+        },
+        "status_counts": {
+          "APPLIED": 177,
+          "FALLBACK": 4
+        },
+        "status_reason_counts": {
+          "APPLIED:ACTION_ALLOWED": 177,
+          "FALLBACK:VANILLA_GOAL_OWNERSHIP": 4
+        },
+        "coordination_modes": {
+          "(False, False, 'PHASE9_DETERMINISTIC_OVERRIDE_DISABLED')": 181
+        },
+        "observation_channel_modes": {
+          "('full', True, True, True, True)": 181
+        },
+        "published_epoch_mismatch_or_missing": 0,
+        "observed_contribution_ids_nonempty_decisions": 0,
+        "observed_contribution_ids_total_unique": 0,
+        "observed_contribution_ids_mean_per_decision": 0.0,
+        "mean_action_probabilities": {
+          "HOLD": 0.013839413200892641,
+          "APPROACH": 0.6765844345476361,
+          "RETREAT": 0.24755627220652135,
+          "REPOSITION": 0.012549908775557145,
+          "AIM": 0.016698644289043156,
+          "FIRE": 0.016034199926217258,
+          "EVADE": 0.016737127054132394
+        },
+        "inference_nanos": {
+          "n": 181,
+          "mean": 153383.4585635359,
+          "median": 54194,
+          "min": 12627,
+          "max": 17917502,
+          "p95": 132749
+        },
+        "per_entity": {
+          "bae7165a-567e-409e-9c63-bcbb485a0cdf": {
+            "decisions": 38,
+            "actions": {
+              "HOLD": 2,
+              "APPROACH": 10,
+              "RETREAT": 26
+            },
+            "first_tick": 970,
+            "last_tick": 1195,
+            "first_observed_pos": [
+              24.564384614713624,
+              64.0,
+              27.853312922816453
+            ],
+            "last_observed_pos": [
+              28.148851081235552,
+              64.0,
+              32.24790609125337
+            ],
+            "net_displacement": 5.6710536027878105,
+            "first_observed_tick": 970,
+            "last_observed_tick": 1195,
+            "final_distance_to_task_zone": 9.232600943634672
+          },
+          "c27e81e9-45e3-45f7-8877-e56a67ac2155": {
+            "decisions": 53,
+            "actions": {
+              "HOLD": 2,
+              "APPROACH": 50,
+              "RETREAT": 1
+            },
+            "first_tick": 970,
+            "last_tick": 1410,
+            "first_observed_pos": [
+              24.980826107745273,
+              64.0,
+              22.871084115784605
+            ],
+            "last_observed_pos": [
+              18.933543960741833,
+              64.0,
+              18.00410639251502
+            ],
+            "net_displacement": 7.762544268747774,
+            "first_observed_tick": 970,
+            "last_observed_tick": 1410,
+            "final_distance_to_task_zone": 7.849822733668246
+          },
+          "c86679f7-8c25-49f3-abce-033da3ab7361": {
+            "decisions": 66,
+            "actions": {
+              "RETREAT": 27,
+              "APPROACH": 39
+            },
+            "first_tick": 970,
+            "last_tick": 1295,
+            "first_observed_pos": [
+              27.352835655916312,
+              64.0,
+              23.797874144353838
+            ],
+            "last_observed_pos": [
+              25.61246330183282,
+              64.0,
+              23.823207737136137
+            ],
+            "net_displacement": 1.7405567275390312,
+            "first_observed_tick": 970,
+            "last_observed_tick": 1295,
+            "final_distance_to_task_zone": 1.6221261985326911
+          },
+          "3304ae94-9c5e-421d-8c22-e42c5ab60b42": {
+            "decisions": 24,
+            "actions": {
+              "APPROACH": 24
+            },
+            "first_tick": 975,
+            "last_tick": 1290,
+            "first_observed_pos": [
+              21.88468202874576,
+              64.0,
+              27.028452590855483
+            ],
+            "last_observed_pos": [
+              16.984696187042303,
+              64.0,
+              32.01278560053324
+            ],
+            "net_displacement": 6.989523360019458,
+            "first_observed_tick": 975,
+            "last_observed_tick": 1290,
+            "final_distance_to_task_zone": 10.649846039648256
+          }
+        }
+      },
+      "commands": {
+        "command_accepted_events": 177,
+        "accepted_true": 174,
+        "accepted_false": 3,
+        "acceptance_rate": 0.9830508474576272,
+        "interpretation": "COMMAND_ACCEPTED records dispatcher/executor return only; not proof of physical execution"
+      },
+      "physical": {
+        "state_counts": {
+          "ACTION_TIMEOUT": 4,
+          "NO_PHYSICAL_RESPONSE": 4,
+          "PHYSICAL_RESPONSE_BLOCKED": 3,
+          "PHYSICAL_RESPONSE_OBSERVED": 169
+        },
+        "state_by_action": {
+          "('APPROACH', 'ACTION_TIMEOUT')": 2,
+          "('APPROACH', 'PHYSICAL_RESPONSE_BLOCKED')": 1,
+          "('APPROACH', 'PHYSICAL_RESPONSE_OBSERVED')": 120,
+          "('HOLD', 'NO_PHYSICAL_RESPONSE')": 4,
+          "('RETREAT', 'ACTION_TIMEOUT')": 2,
+          "('RETREAT', 'PHYSICAL_RESPONSE_BLOCKED')": 2,
+          "('RETREAT', 'PHYSICAL_RESPONSE_OBSERVED')": 49
+        },
+        "observed": {
+          "n": 169,
+          "horizontal_displacement": {
+            "n": 169,
+            "mean": 0.9084703927008773,
+            "median": 0.9518453808050872,
+            "min": 0.48038501883385537,
+            "max": 1.4003177368110913,
+            "p95": 0.9538663342489446
+          },
+          "orientation_delta_deg": {
+            "n": 169,
+            "mean": 7.459327788042599,
+            "median": 4.6973876953125,
+            "min": 0.48639678955078125,
+            "max": 172.77554321289062,
+            "p95": 13.97528076171875
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 169,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 120,
+            "RETREAT": 49
+          },
+          "reasons": {
+            "MEASURED_HORIZONTAL_DISPLACEMENT": 169
+          }
+        },
+        "blocked": {
+          "n": 3,
+          "horizontal_displacement": {
+            "n": 3,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "p95": 0.0
+          },
+          "orientation_delta_deg": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 0,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 1,
+            "RETREAT": 2
+          },
+          "reasons": {
+            "null": 3
+          }
+        },
+        "no_physical_response": {
+          "n": 4,
+          "horizontal_displacement": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "orientation_delta_deg": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 0,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "HOLD": 4
+          },
+          "reasons": {
+            "NO_EXECUTABLE_COMMAND": 4
+          }
+        },
+        "timeouts": {
+          "n": 4,
+          "horizontal_displacement": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "orientation_delta_deg": {
+            "n": 0,
+            "mean": null,
+            "median": null,
+            "min": null,
+            "max": null
+          },
+          "collision_count": 0,
+          "immobilized_count": 0,
+          "navigation_failure_count": 0,
+          "attack_attempted_count": 0,
+          "attack_hit_count": 0,
+          "projectile_observed_count": 0,
+          "by_action": {
+            "APPROACH": 2,
+            "RETREAT": 2
+          },
+          "reasons": {
+            "ENTITY_UNAVAILABLE_AT_SAMPLE": 4
+          }
+        },
+        "timeout_entities": {
+          "3304ae94-9c5e-421d-8c22-e42c5ab60b42": 2,
+          "c86679f7-8c25-49f3-abce-033da3ab7361": 2
+        },
+        "observed_rate_per_decisions": 0.9337016574585635,
+        "blocked_rate_per_decisions": 0.016574585635359115,
+        "timeout_rate_per_decisions": 0.022099447513812154
+      },
+      "task": {
+        "task_id": "phase9_collective_arena",
+        "zone_center": [
+          24.0,
+          64.0,
+          24.0
+        ],
+        "zone_radius": 8.0,
+        "outcome_events": 176,
+        "outcomes": {
+          "(False, False, 'NO_POSITION_MEASUREMENT')": 4,
+          "(False, False, 'OUTSIDE_TASK_ZONE')": 54,
+          "(True, True, 'IN_TASK_ZONE')": 118
+        },
+        "success_count": 118,
+        "within_zone_count": 118,
+        "success_rate": 0.6704545454545454,
+        "outcome_by_physical_state": {
+          "('ACTION_TIMEOUT', False, 'NO_POSITION_MEASUREMENT')": 4,
+          "('PHYSICAL_RESPONSE_BLOCKED', True, 'IN_TASK_ZONE')": 3,
+          "('PHYSICAL_RESPONSE_OBSERVED', False, 'OUTSIDE_TASK_ZONE')": 54,
+          "('PHYSICAL_RESPONSE_OBSERVED', True, 'IN_TASK_ZONE')": 115
+        },
+        "outcome_by_action": {
+          "('APPROACH', False)": 34,
+          "('APPROACH', True)": 89,
+          "('RETREAT', False)": 24,
+          "('RETREAT', True)": 29
+        },
+        "decisions_without_task_outcome": 5,
+        "decisions_without_task_outcome_ids": [
+          "dec-204-t1405-c27e81e9",
+          "dec-205-t1410-c27e81e9",
+          "dec-25-t970-bae7165a",
+          "dec-26-t970-c27e81e9",
+          "dec-29-t975-bae7165a"
+        ],
+        "collective_task": {
+          "task_id": "phase9_collective_arena",
+          "definition": "All four spawned mobile skeletons remain available and inside the shared zone radius 8 around (24,64,24) at END observation; per-decision task success measures each measured post-action position.",
+          "spawned_entities": 4,
+          "mid_entities_present": 4,
+          "mid_entities_in_zone": 1,
+          "end_entities_present": 1,
+          "end_entities_in_zone": 1,
+          "end_positions": [
+            [
+              19.01285979393678,
+              64.0,
+              20.220707426564225
+            ]
+          ],
+          "end_distances_to_zone": [
+            6.257365243499783
+          ],
+          "all_four_present_and_in_zone_at_end": false,
+          "per_decision_task_success_rate": 0.6704545454545454,
+          "per_decision_task_outcomes": 176
+        }
+      },
+      "substrate": {
+        "contribution_events": 0,
+        "applied_count": 0,
+        "rejected_or_not_applied": 0,
+        "kinds": {},
+        "contributors": {},
+        "unique_ledger_ids": 0,
+        "observed_published_epoch_min": 194,
+        "observed_published_epoch_max": 282,
+        "observed_published_ledger_entries": {
+          "n": 181,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "p95": 0.0
+        },
+        "observed_published_chunk_activation": {
+          "n": 181,
+          "mean": 0.007214749790805932,
+          "median": 0.008334805786742984,
+          "min": 0.00108614722823322,
+          "max": 0.011790832405654017,
+          "p95": 0.011238741774129125
+        },
+        "phase8_policy_decision_events": 181,
+        "phase8_action_execution_events": 178
+      },
+      "linkage": {
+        "unique_decision_ids": 181,
+        "unique_execution_ids": 177,
+        "lifecycle_events_with_decision_id": 714,
+        "lifecycle_events_with_execution_id": 529,
+        "lifecycle_decision_ids": 181,
+        "checks": {
+          "all_analyzed_decisions_from_spawned_uuids": true,
+          "all_decisions_published_only": true,
+          "all_decisions_no_deterministic_override": true,
+          "no_duplicate_decision_ids": true,
+          "execution_ids_unique_per_command_and_linked_to_one_decision": true,
+          "all_lifecycle_ids_link_to_decisions": true,
+          "at_most_one_task_outcome_per_decision": true,
+          "command_acceptance_distinct_from_physical_response": true,
+          "physical_response_distinct_from_task_outcome": true
+        }
+      },
+      "artifacts": {
+        "phase9_telemetry": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/SUBSTRATE_DISABLED_final2_phase9_telemetry.jsonl",
+          "sha256": "08a97a184689e2fded265bc07bd6cd32a9742c0ba692731aa7cf135549217d3e",
+          "exists": true
+        },
+        "phase8_telemetry": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/SUBSTRATE_DISABLED_final2_phase8_telemetry.jsonl",
+          "sha256": "79f122a49e02015ad290eae091628573840be4a0ba44e9145343eb083139a613",
+          "exists": true
+        },
+        "metadata": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/SUBSTRATE_DISABLED_final2_metadata.json",
+          "sha256": "e514bb914a61cc43ece15b69314d133c3d3648e74546480159bf580d0fce14ec",
+          "exists": true
+        },
+        "setup_marker": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/SUBSTRATE_DISABLED_final2_setup_marker.json",
+          "sha256": "d3cd170e35c0b78744131e3c545f1c218a7ffc2904a2b56e0998a386340c091d",
+          "exists": true
+        },
+        "server_log": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/logs/SUBSTRATE_DISABLED_final2_server_log.log",
+          "sha256": "6e841d54727552a8b0fe0143868dc6a41fb580636858476b85bbb552380bbb6a",
+          "exists": true
+        },
+        "client_stdout": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/logs/SUBSTRATE_DISABLED_final2_client_stdout.log",
+          "sha256": "1d2ed6d1cd8ef1cb74a9b399517f31989768d5f3f48f72dd731233704677e608",
+          "exists": true
+        },
+        "rcon_commands": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/SUBSTRATE_DISABLED_final2_rcon_commands.txt",
+          "sha256": "f68da929ecef1c1d117b78952bb13a1fca97e2d5d754d6b6554d8b3908d5198e",
+          "exists": true
+        },
+        "overlay": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/SUBSTRATE_DISABLED_final2_overlay.properties",
+          "sha256": "8d0c372a10e7df7f0ae234e91bb507986b7c00f77cf1384336588035e4d49858",
+          "exists": true
+        },
+        "config_metadata": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/live/sessions/SUBSTRATE_DISABLED_final2_config_metadata.json",
+          "sha256": "e00b3525fbbd3a1653feaf12ea23677ec498677bc0b004333f1e3743a25c5d0a",
+          "exists": true
+        },
+        "active_screenshot": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/screenshots/SUBSTRATE_DISABLED_final2_active.png",
+          "sha256": "1f5ce5586f716b57b80e836ca1675b23f6f06210479f39ea5393f6086ffcd22c",
+          "exists": true
+        },
+        "end_screenshot": {
+          "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/screenshots/SUBSTRATE_DISABLED_final2_end.png",
+          "sha256": "86d2efc5c34a2a3a4f59d21b2e7473864d0ebd7286792c5f1c3ba90f8b264720",
+          "exists": true
+        }
+      }
+    }
+  },
+  "conditions_common_horizon_300_ticks": {
+    "FULL": {
+      "session": "FULL_substrate_enabled_final2",
+      "horizon_tick": 1260,
+      "decisions": 247,
+      "effective_actions": {
+        "APPROACH": 195,
+        "HOLD": 9,
+        "RETREAT": 43
+      },
+      "physical_observed": 231,
+      "mean_observed_displacement": 0.8987498081164925,
+      "task_outcomes": 238,
+      "task_success_rate": 0.4789915966386555,
+      "unique_entities": 4
+    },
+    "SUBSTRATE_DISABLED": {
+      "session": "SUBSTRATE_DISABLED_final2",
+      "horizon_tick": 1270,
+      "decisions": 156,
+      "effective_actions": {
+        "APPROACH": 105,
+        "HOLD": 3,
+        "RETREAT": 48
+      },
+      "physical_observed": 150,
+      "mean_observed_displacement": 0.909550964206185,
+      "task_outcomes": 153,
+      "task_success_rate": 0.673202614379085,
+      "unique_entities": 4
+    }
+  },
+  "probes": {
+    "probe_noai": {
+      "label": "NoAI:1b negative mobility probe",
+      "session": "probe_noai",
+      "raw_phase9": {
+        "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/probes/phase9_probe_noai_telemetry.jsonl",
+        "sha256": "6b303c900f6afba81a2755fadd559313fd58c8703fcb1be59294f42060db4a49",
+        "rows": 202,
+        "events": {
+          "COMMAND_ACCEPTED": 6,
+          "DECISION_SELECTED": 95,
+          "NO_PHYSICAL_RESPONSE": 89,
+          "PHYSICAL_RESPONSE_BLOCKED": 6,
+          "TASK_OUTCOME_RECORDED": 6
+        }
+      },
+      "raw_phase8": {
+        "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/probes/phase9_probe_noai_phase8_telemetry.jsonl",
+        "sha256": "2e28acea801cc3763a933b8d6c3a30211d80cc1b0cb20fe6a4f106b796cbfa02",
+        "rows": 291,
+        "events": {
+          "action_execution": 6,
+          "contribution_accepted": 95,
+          "policy_decision": 95,
+          "skeleton_observed": 95
+        }
+      },
+      "decision_actions": {
+        "('APPROACH', 'HOLD', 'FALLBACK', 'TARGET_MISSING')": 89,
+        "('RETREAT', 'RETREAT', 'APPLIED', 'ACTION_ALLOWED')": 6
+      },
+      "command_accepted_true": 0,
+      "command_accepted_false": 6,
+      "physical_state_counts": {
+        "PHYSICAL_RESPONSE_BLOCKED": 6,
+        "NO_PHYSICAL_RESPONSE": 89
+      },
+      "known_limitation": "Probe was run before the setup marker and isolated fresh-world reruns; only used as a diagnostic negative/positive mobility probe."
+    },
+    "probe_ai": {
+      "label": "NoAI:false positive mobility probe",
+      "session": "probe_ai",
+      "raw_phase9": {
+        "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/probes/phase9_probe_ai_telemetry.jsonl",
+        "sha256": "67307fa80970e02c06e4f4f022dbb8ed374cf8a4d4a3a4ea4c19ea93e9e6d504",
+        "rows": 976,
+        "events": {
+          "COMMAND_ACCEPTED": 197,
+          "DECISION_SELECTED": 291,
+          "NO_PHYSICAL_RESPONSE": 98,
+          "PHYSICAL_RESPONSE_BLOCKED": 2,
+          "PHYSICAL_RESPONSE_OBSERVED": 191,
+          "TASK_OUTCOME_RECORDED": 197
+        }
+      },
+      "raw_phase8": {
+        "path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase9_emergent_substrate/raw_telemetry/probes/phase9_probe_ai_phase8_telemetry.jsonl",
+        "sha256": "a3acffb698360118ef6e2d6070181461079848a00de261025458374949985e3b",
+        "rows": 1042,
+        "events": {
+          "action_execution": 197,
+          "contribution_accepted": 263,
+          "policy_decision": 291,
+          "skeleton_observed": 291
+        }
+      },
+      "decision_actions": {
+        "('APPROACH', 'APPROACH', 'APPLIED', 'ACTION_ALLOWED')": 192,
+        "('APPROACH', 'HOLD', 'FALLBACK', 'DECISION_COOLDOWN')": 3,
+        "('APPROACH', 'HOLD', 'FALLBACK', 'TARGET_MISSING')": 51,
+        "('APPROACH', 'HOLD', 'FALLBACK', 'VANILLA_GOAL_OWNERSHIP')": 14,
+        "('HOLD', 'HOLD', 'HOLD', 'HOLD_REQUESTED')": 2,
+        "('RETREAT', 'HOLD', 'FALLBACK', 'DECISION_COOLDOWN')": 24,
+        "('RETREAT', 'RETREAT', 'APPLIED', 'ACTION_ALLOWED')": 5
+      },
+      "command_accepted_true": 195,
+      "command_accepted_false": 2,
+      "physical_state_counts": {
+        "NO_PHYSICAL_RESPONSE": 98,
+        "PHYSICAL_RESPONSE_BLOCKED": 2,
+        "PHYSICAL_RESPONSE_OBSERVED": 191
+      },
+      "known_limitation": "Probe was run before the setup marker and isolated fresh-world reruns; only used as a diagnostic negative/positive mobility probe."
+    }
+  },
+  "comparison": {
+    "FULL_vs_SUBSTRATE_DISABLED": {
+      "decisions": [
+        378,
+        181
+      ],
+      "decisions_per_entity": [
+        94.5,
+        45.25
+      ],
+      "effective_action_rates": {
+        "HOLD": [
+          0.07142857142857142,
+          0.022099447513812154
+        ],
+        "APPROACH": [
+          0.6957671957671958,
+          0.6795580110497238
+        ],
+        "RETREAT": [
+          0.2328042328042328,
+          0.2983425414364641
+        ],
+        "REPOSITION": [
+          0.0,
+          0.0
+        ],
+        "AIM": [
+          0.0,
+          0.0
+        ],
+        "FIRE": [
+          0.0,
+          0.0
+        ],
+        "EVADE": [
+          0.0,
+          0.0
+        ]
+      },
+      "physical_observed_rate_per_decision": [
+        0.8809523809523809,
+        0.9337016574585635
+      ],
+      "physical_blocked_rate_per_decision": [
+        0.031746031746031744,
+        0.016574585635359115
+      ],
+      "physical_timeout_rate_per_decision": [
+        0.0,
+        0.022099447513812154
+      ],
+      "mean_observed_displacement": [
+        0.9059950749355515,
+        0.9084703927008773
+      ],
+      "task_success_rate": [
+        0.4190751445086705,
+        0.6704545454545454
+      ],
+      "task_outcomes": [
+        346,
+        176
+      ],
+      "substrate_contributions_applied": [
+        356,
+        0
+      ],
+      "unique_entities_seen_in_decisions": [
+        4,
+        4
+      ],
+      "active_tick_spans": [
+        440,
+        440
+      ],
+      "caveat": "Conditions are closed-loop runs with slightly different captured tick spans; compare rates and use common-horizon sensitivity too."
+    },
+    "causal_substrate_interpretation": "Substrate-enabled adds accepted contributions and published ledger entries; in the 300-tick common horizon compare action/task distributions. Live sessions also differ because entities can leave the platform or die when executing learned RETREAT actions. Headless eval/ablations provide the controlled causal tests; live data confirms physical execution and substrate-mediated differences."
+  },
+  "notes": [
+    "Canonical live evidence uses fresh isolated flat worlds for each condition, setup completion markers, and post-marker spawned-UUID filtering.",
+    "Earlier pre-marker/mixed-world and smaller-platform live runs (FULL_substrate_enabled, SUBSTRATE_DISABLED, *_clean, *_final) are preserved under raw_telemetry/ as diagnostic superseded runs and are not used for primary metrics.",
+    "All primary raw telemetry derived from same built JAR deployed identically to server and client; configuration overlays saved per session.",
+    "Live physical responses are measured over fixed 10-tick intervals; task success is position-in-zone at the outcome instant, independent of command acceptance."
+  ]
+}
