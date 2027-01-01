@@ -11,6 +11,7 @@ public final class MarlSkeletonConfig {
     public static final String MODE_RECOVERED = "recovered";
     public static final String MODE_PHASE2 = "phase2";
     public static final String MODE_PHASE9 = "phase9";
+    public static final String MODE_PHASE10 = "phase10";
 
     public static volatile boolean enabled = false;
     public static volatile String policyMode = MODE_RECOVERED;
@@ -33,6 +34,7 @@ public final class MarlSkeletonConfig {
     public static String parseMode(String raw, String fallback) {
         if (raw == null) return fallback;
         String value = raw.trim().toLowerCase(java.util.Locale.ROOT);
+        if (MODE_PHASE10.equals(value)) return MODE_PHASE10;
         if (MODE_PHASE9.equals(value)) return MODE_PHASE9;
         if (MODE_PHASE2.equals(value)) return MODE_PHASE2;
         if (MODE_RECOVERED.equals(value)) return MODE_RECOVERED;
@@ -45,6 +47,10 @@ public final class MarlSkeletonConfig {
 
     public static boolean isPhase9Enabled() {
         return MODE_PHASE9.equals(policyMode);
+    }
+
+    public static boolean isPhase10Enabled() {
+        return MODE_PHASE10.equals(policyMode);
     }
 
     private static int parseNonNegativeInt(String raw, int fallback, int min, int max) {

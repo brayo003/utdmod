@@ -239,26 +239,44 @@ public final class Phase9ExecutionTracker {
             Pending p = it.next();
             MobEntity mob = findMob(p.world, p.entityId);
             if (tick >= p.dueTick) {
-                due.add(p);
-                it.remove();
+                if (mob == null) {
+                    due.add(p);
+                    it.remove();
+                    continue;
+                }
+                samplePhysical(p, mob);
+                // Retain the pending measurement through the full due-plus-grace window so
+                // delayed physical responses can be observed. Classify once the deadline is
+                // reached (or when the entity becomes unavailable, handled above).
+                if (tick >= p.dueTick + Math.max(0, Phase9TaskConfig.executionGraceTicks)) {
+                    due.add(p);
+                    it.remove();
+                }
                 continue;
             }
             if (mob != null) {
-                if (mob.horizontalCollision) p.sawHorizontalCollision = true;
-                if (p.action != null && p.action.isMovement() && mob.getNavigation() != null
-                    && mob.getNavigation().isIdle()) {
-                    p.sawNavigationFailure = true;
-                }
-                double dx = mob.getX() - p.beforeX;
-                double dz = mob.getZ() - p.beforeZ;
-                double disp = Math.hypot(dx, dz);
-                if (disp > p.maxHorizontalDisplacement) p.maxHorizontalDisplacement = disp;
-                p.sampleCount++;
+                samplePhysical(p, mob);
             }
         }
         for (Pending p : due) {
             complete(p, tick);
         }
+    }
+
+    private static void samplePhysical(Pending p, MobEntity mob) {
+        if (mob.horizontalCollision) p.sawHorizontalCollision = true;
+        if (p.action != null && p.action.isMovement() && mob.getNavigation() != null) {
+            // Navigation idle is a current-sample observation, not sticky: an early idle
+            // sample must not contaminate a later successfully moving execution.
+            p.sawNavigationFailure = mob.getNavigation().isIdle();
+        } else {
+            p.sawNavigationFailure = false;
+        }
+        double dx = mob.getX() - p.beforeX;
+        double dz = mob.getZ() - p.beforeZ;
+        double disp = Math.hypot(dx, dz);
+        if (disp > p.maxHorizontalDisplacement) p.maxHorizontalDisplacement = disp;
+        p.sampleCount++;
     }
 
     private static MobEntity findMob(ServerWorld world, UUID id) {

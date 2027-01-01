@@ -19,6 +19,7 @@ import com.utdmod.marl.phase9.Phase9MlpSkeletonPolicy;
 import com.utdmod.marl.phase9.Phase9Observation;
 import com.utdmod.marl.phase9.Phase9ObservationAdapter;
 import com.utdmod.marl.phase9.Phase9ObservationConfig;
+import com.utdmod.marl.phase10.Phase10ObservationConfig;
 import com.utdmod.marl.phase9.Phase9PolicyModel;
 import com.utdmod.marl.phase9.Phase9Telemetry;
 import com.utdmod.tension.ChunkTensionData;
@@ -53,6 +54,21 @@ public final class MarlSkeletonService {
     }
 
     private static MarlSkeletonController buildController() {
+        if (MarlSkeletonConfig.isPhase10Enabled()) {
+            try {
+                String configured = Phase10ObservationConfig.modelPath;
+                Phase10PolicyModel model = (configured != null && !configured.isBlank())
+                    ? Phase10PolicyModel.load(java.nio.file.Path.of(configured))
+                    : Phase10PolicyModel.loadBundled();
+                Phase10MlpSkeletonPolicy policy = new Phase10MlpSkeletonPolicy(model);
+                return new MarlSkeletonController(policy, telemetry,
+                    MarlSkeletonConfig.decisionCooldownTicks);
+            } catch (Throwable failure) {
+                // Fail closed: phase10 with a missing/broken model yields HOLD-only controller.
+                return new MarlSkeletonController(null, telemetry,
+                    MarlSkeletonConfig.decisionCooldownTicks);
+            }
+        }
         if (MarlSkeletonConfig.isPhase9Enabled()) {
             try {
                 String configured = Phase9ObservationConfig.modelPath;
@@ -109,6 +125,7 @@ public final class MarlSkeletonService {
             if (controller != null) controller.clear();
             SkeletonContributionService.clear();
             Phase9ExecutionTracker.resetForTests();
+            Phase10ExecutionTracker.resetForTests();
         }
     }
 
