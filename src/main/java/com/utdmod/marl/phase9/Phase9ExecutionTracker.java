@@ -238,27 +238,36 @@ public final class Phase9ExecutionTracker {
         while (it.hasNext()) {
             Pending p = it.next();
             MobEntity mob = findMob(p.world, p.entityId);
-            if (tick >= p.dueTick) {
-                due.add(p);
-                it.remove();
-                continue;
-            }
             if (mob != null) {
                 if (mob.horizontalCollision) p.sawHorizontalCollision = true;
-                if (p.action != null && p.action.isMovement() && mob.getNavigation() != null
-                    && mob.getNavigation().isIdle()) {
-                    p.sawNavigationFailure = true;
-                }
+                // This field describes the latest physical sample. A prior idle
+                // navigation state must not permanently label later successful motion.
+                p.sawNavigationFailure = tick >= p.dueTick && p.action != null
+                    && p.action.isMovement() && mob.getNavigation() != null
+                    && mob.getNavigation().isIdle();
                 double dx = mob.getX() - p.beforeX;
                 double dz = mob.getZ() - p.beforeZ;
                 double disp = Math.hypot(dx, dz);
                 if (disp > p.maxHorizontalDisplacement) p.maxHorizontalDisplacement = disp;
-                p.sampleCount++;
+                if (tick >= p.dueTick) p.sampleCount++;
+            }
+            // Keep the measurement alive through the grace window. The old code removed
+            // the entry as soon as dueTick arrived, so complete() could never observe a
+            // late sample or reach its deadline check. Sample before finalizing so a zero
+            // grace interval still measures the due-tick pose.
+            if (measurementDeadlineReached(tick, p.dueTick,
+                    Phase9TaskConfig.executionGraceTicks)) {
+                due.add(p);
+                it.remove();
             }
         }
         for (Pending p : due) {
             complete(p, tick);
         }
+    }
+
+    static boolean measurementDeadlineReached(long tick, long dueTick, int graceTicks) {
+        return tick >= dueTick + Math.max(0, graceTicks);
     }
 
     private static MobEntity findMob(ServerWorld world, UUID id) {

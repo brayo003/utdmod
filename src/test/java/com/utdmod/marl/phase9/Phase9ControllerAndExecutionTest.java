@@ -184,6 +184,19 @@ class Phase9ControllerAndExecutionTest {
     }
 
     @Test
+    void executionMeasurementRemainsOpenThroughGraceAndClosesAtDeadline() {
+        long due = 100L;
+        int grace = 7;
+        assertFalse(Phase9ExecutionTracker.measurementDeadlineReached(due - 1, due, grace));
+        assertFalse(Phase9ExecutionTracker.measurementDeadlineReached(due, due, grace));
+        assertFalse(Phase9ExecutionTracker.measurementDeadlineReached(due + grace - 1, due, grace));
+        assertTrue(Phase9ExecutionTracker.measurementDeadlineReached(due + grace, due, grace));
+        assertTrue(Phase9ExecutionTracker.measurementDeadlineReached(due + grace + 1, due, grace));
+        assertTrue(Phase9ExecutionTracker.measurementDeadlineReached(due, due, 0),
+            "zero grace still closes after the due-tick sample");
+    }
+
+    @Test
     void telemetryRecordsDecisionAndNoCommandWithLinkedIds() throws Exception {
         Path tmp = Files.createTempFile("phase9-telemetry-", ".jsonl");
         try {

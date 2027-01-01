@@ -11,6 +11,11 @@ import com.utdmod.marl.phase9.Phase9ObservationContract;
 import com.utdmod.marl.phase9.Phase9PolicyCompatibilityReport;
 import com.utdmod.marl.phase9.Phase9PolicyOutput;
 import com.utdmod.marl.phase9.Phase9SkeletonPolicy;
+import com.utdmod.marl.phase10.Phase10Observation;
+import com.utdmod.marl.phase10.Phase10ObservationContract;
+import com.utdmod.marl.phase10.Phase10PolicyCompatibilityReport;
+import com.utdmod.marl.phase10.Phase10PolicyOutput;
+import com.utdmod.marl.phase10.Phase10SkeletonPolicy;
 import com.utdmod.marl.comm.CoordinationEvaluation;
 import com.utdmod.marl.comm.SkeletonContribution;
 
@@ -53,6 +58,8 @@ public final class MarlSkeletonController {
     private final Phase2PolicyCompatibilityReport phase2Compatibility;
     private final Phase9SkeletonPolicy phase9Policy;
     private final Phase9PolicyCompatibilityReport phase9Compatibility;
+    private final Phase10SkeletonPolicy phase10Policy;
+    private final Phase10PolicyCompatibilityReport phase10Compatibility;
     private final MarlTelemetry telemetry;
     private final int decisionCooldownTicks;
     private final Map<UUID, EntityState> states = new HashMap<>();
@@ -69,6 +76,8 @@ public final class MarlSkeletonController {
         this.phase2Compatibility = null;
         this.phase9Policy = null;
         this.phase9Compatibility = null;
+        this.phase10Policy = null;
+        this.phase10Compatibility = null;
         this.telemetry = telemetry;
         this.decisionCooldownTicks = decisionCooldownTicks;
     }
@@ -89,6 +98,8 @@ public final class MarlSkeletonController {
         this.phase2Compatibility = Phase2PolicyCompatibilityReport.check(policy);
         this.phase9Policy = null;
         this.phase9Compatibility = null;
+        this.phase10Policy = null;
+        this.phase10Compatibility = null;
         this.telemetry = telemetry;
         this.decisionCooldownTicks = decisionCooldownTicks;
     }
@@ -105,6 +116,24 @@ public final class MarlSkeletonController {
         this.phase2Compatibility = null;
         this.phase9Policy = policy;
         this.phase9Compatibility = Phase9PolicyCompatibilityReport.check(policy);
+        this.phase10Policy = null;
+        this.phase10Compatibility = null;
+        this.telemetry = telemetry;
+        this.decisionCooldownTicks = decisionCooldownTicks;
+    }
+
+    private MarlSkeletonController(Phase10SkeletonPolicy policy, MarlTelemetry telemetry,
+                                   int decisionCooldownTicks, short phase10Marker) {
+        if (telemetry == null) throw new NullPointerException("telemetry");
+        if (decisionCooldownTicks < 0) throw new IllegalArgumentException("decisionCooldownTicks must be >= 0");
+        this.policy = null;
+        this.compatibility = PolicyCompatibilityReport.check(null);
+        this.phase2Policy = null;
+        this.phase2Compatibility = null;
+        this.phase9Policy = null;
+        this.phase9Compatibility = null;
+        this.phase10Policy = policy;
+        this.phase10Compatibility = Phase10PolicyCompatibilityReport.check(policy);
         this.telemetry = telemetry;
         this.decisionCooldownTicks = decisionCooldownTicks;
     }
@@ -133,15 +162,30 @@ public final class MarlSkeletonController {
         return forPhase9(policy, telemetry, SkeletonActionContract.DEFAULT_DECISION_COOLDOWN_TICKS);
     }
 
+    /** Learned-only Phase 10 controller path; no Phase 8 recommendation is accepted. */
+    public static MarlSkeletonController forPhase10(Phase10SkeletonPolicy policy,
+                                                    MarlTelemetry telemetry,
+                                                    int decisionCooldownTicks) {
+        return new MarlSkeletonController(policy, telemetry, decisionCooldownTicks, (short) 10);
+    }
+
+    public static MarlSkeletonController forPhase10(Phase10SkeletonPolicy policy,
+                                                    MarlTelemetry telemetry) {
+        return forPhase10(policy, telemetry, SkeletonActionContract.DEFAULT_DECISION_COOLDOWN_TICKS);
+    }
+
     public PolicyCompatibilityReport compatibility() { return compatibility; }
     public Phase2PolicyCompatibilityReport phase2Compatibility() { return phase2Compatibility; }
     public Phase9PolicyCompatibilityReport phase9Compatibility() { return phase9Compatibility; }
+    public Phase10PolicyCompatibilityReport phase10Compatibility() { return phase10Compatibility; }
     public boolean isPhase2() { return phase2Policy != null || phase2Compatibility != null; }
     public boolean isPhase9() { return phase9Policy != null || phase9Compatibility != null; }
+    public boolean isPhase10() { return phase10Policy != null || phase10Compatibility != null; }
     public MarlTelemetry telemetry() { return telemetry; }
     public int stateCount() { return states.size(); }
     public String policyId() {
         if (phase9Policy != null) return phase9Policy.policyId();
+        if (phase10Policy != null) return phase10Policy.policyId();
         if (phase2Policy != null) return phase2Policy.policyId();
         return policy == null ? "none" : policy.policyId();
     }
@@ -384,6 +428,55 @@ public final class MarlSkeletonController {
             policyAction, policyAction, validation, output.inferenceNanos(), state,
             output.actionProbabilities(), false, coordReason, coordRecommended,
             coordSalience, observedIds);
+    }
+
+    /** Phase 10 selects only from learned inference; deterministic coordination is absent. */
+    public SkeletonDecision decidePhase10(UUID entityId, String entityType, long tick,
+                                          int chunkX, int chunkZ, Phase10Observation observation,
+                                          SkeletonActionContext context) {
+        UUID id = entityId == null ? FALLBACK_ID : entityId;
+        String type = entityType == null ? "unknown" : entityType;
+        EntityState state = states.computeIfAbsent(id, ignored -> new EntityState());
+        state.decisions++;
+        state.lastTick = tick;
+        long epoch = observation == null ? 0L : observation.publishedEpochId();
+        String schema = observation == null ? "none" : observation.schemaId();
+        if (phase10Compatibility == null || !phase10Compatibility.compatible()) {
+            String reason = phase10Compatibility == null ? "PHASE10_CONTROLLER_NOT_CONFIGURED"
+                : phase10Compatibility.reasonSummary();
+            return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema,
+                SkeletonAction.HOLD, "POLICY_INCOMPATIBLE: " + reason, 0L, state, true);
+        }
+        if (observation == null || !Phase10ObservationContract.SCHEMA_ID.equals(schema)) {
+            return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema,
+                SkeletonAction.HOLD, observation == null ? "OBSERVATION_NULL"
+                    : "OBSERVATION_SCHEMA_MISMATCH", 0L, state, false);
+        }
+        if (!observation.finite() || !observation.publishedStateOnly()) {
+            return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema,
+                SkeletonAction.HOLD, observation.publishedStateOnly()
+                    ? "OBSERVATION_NON_FINITE" : "OBSERVATION_NOT_PUBLISHED", 0L, state, false);
+        }
+        if (context == null) {
+            return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema,
+                SkeletonAction.HOLD, "ACTION_CONTEXT_NULL", 0L, state, false);
+        }
+        Phase10PolicyOutput output;
+        try {
+            output = phase10Policy.decide(observation, tick);
+            if (output == null) throw new IllegalStateException("POLICY_FAILURE_NULL_OUTPUT");
+        } catch (Throwable failure) {
+            String message = failure.getMessage() == null ? failure.getClass().getSimpleName()
+                : failure.getMessage();
+            return recordFallback(id, type, tick, chunkX, chunkZ, epoch, schema,
+                SkeletonAction.HOLD, "POLICY_FAILURE: " + message, 0L, state, false);
+        }
+        SkeletonAction requested = output.requestedAction();
+        SkeletonActionContract.Validation validation = validateWithState(requested, context, tick, state);
+        return finalizeDecision(id, type, tick, chunkX, chunkZ, epoch, schema, requested,
+            requested, validation, output.inferenceNanos(), state, output.actionProbabilities(),
+            false, "PHASE10_LEARNED_ONLY", null, 0.0,
+            new java.util.ArrayList<>(observation.observedContributionIds()));
     }
 
     private SkeletonActionContract.Validation validateWithState(SkeletonAction requested,

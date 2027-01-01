@@ -1,0 +1,105 @@
+{
+  "experiment_id": "phase10_eval_20270101T191909Z",
+  "summary_path": "simulation_lab/marl_phase10_reciprocal_substrate/eval/primary/phase10_eval_20270101T191909Z_summary.json",
+  "raw_episode_path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase10_reciprocal_substrate/eval/primary/phase10_eval_20270101T191909Z_episodes.jsonl",
+  "manifest_path": "simulation_lab/marl_phase10_reciprocal_substrate/eval/primary/phase10_eval_20270101T191909Z_manifest.json",
+  "hashes_verified": true,
+  "primary_rows_verified": 1280,
+  "recomputed_primary_metrics": {
+    "FULL": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 1.0,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.5078125
+    },
+    "ORDINARY_ONLY": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.6328125,
+      "b_to_a": 0.0,
+      "complete_episode": 0.0
+    },
+    "SUBSTRATE_ONLY": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 1.0,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.5078125
+    },
+    "LEDGER_ONLY": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 1.0,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.5078125
+    },
+    "SUBSTRATE_DISABLED": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.0,
+      "b_to_a": 0.0,
+      "complete_episode": 0.0
+    },
+    "SPATIALLY_SCRAMBLED": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.296875,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.15625
+    },
+    "SPATIAL_REVERSAL": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.0,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.0
+    },
+    "FROZEN_SUBSTRATE": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.0,
+      "b_to_a": 0.0,
+      "complete_episode": 0.0
+    },
+    "EXPIRY_DECAY": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 0.0,
+      "b_to_a": 0.0,
+      "complete_episode": 0.0
+    },
+    "PROPAGATION_ON": {
+      "n": 128,
+      "a_private_cue": 1.0,
+      "b_private_cue": 0.5078125,
+      "a_to_b": 1.0,
+      "b_to_a": 0.5078125,
+      "complete_episode": 0.5078125
+    }
+  },
+  "acceptance_gates": {
+    "full_a_to_b_ge_0_85": true,
+    "full_b_to_a_ge_0_85": false,
+    "substrate_only_a_to_b_ge_0_85": true,
+    "substrate_only_b_to_a_ge_0_85": false,
+    "ordinary_only_le_0_60": false,
+    "substrate_disabled_le_0_60": true,
+    "scrambled_le_0_60": true,
+    "a_to_b_counterfactual_changes_selected_action": true,
+    "b_to_a_counterfactual_changes_selected_action": false,
+    "spatial_reversal_reverses_a_to_b": true,
+    "complete_episode_gate": false
+  },
+  "all_gates_passed": false,
+  "interpretation": "headless evidence only; no live Minecraft claim"
+}

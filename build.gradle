@@ -547,6 +547,26 @@ tasks.register('writePhase9Classpath') {
     }
 }
 
+tasks.register('writePhase10Classpath') {
+    group = 'phase10'
+    description = 'Writes the test runtime classpath for the Phase 10 reciprocal Java bridge.'
+    dependsOn tasks.named('testClasses')
+    doLast {
+        def out = file("${buildDir}/phase10-classpath.txt")
+        out.text = sourceSets.test.runtimeClasspath.asPath
+    }
+}
+
+tasks.register('phase10Bridge', JavaExec) {
+    group = 'phase10'
+    description = 'Runs the Java-authoritative Phase 10 reciprocal JSON-lines bridge.'
+    dependsOn tasks.named('writePhase10Classpath')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.utdmod.marl.phase10.Phase10BridgeCli'
+    standardInput = System.in
+    standardOutput = System.out
+}
+
 tasks.register('phase9Bridge', JavaExec) {
     group = 'phase9'
     description = 'Runs the Phase 9 Java-authoritative JSON-lines headless bridge.'

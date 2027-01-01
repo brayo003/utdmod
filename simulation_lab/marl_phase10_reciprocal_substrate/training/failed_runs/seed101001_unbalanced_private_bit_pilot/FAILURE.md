@@ -1,0 +1,3 @@
+# Failed pilot: unbalanced private cue sequence
+
+The 256-episode pilot and following quick evaluation used a flawed cue generator: Java `Random(seed).nextBoolean()` yielded A bit 0 for the tested sequential evaluation seed block. The apparent 100% directional scores in disabled conditions are therefore invalid. The pilot full-episode rate was 0%. All raw pilot and evaluation records and the exact checkpoint (SHA-256 `e5a2bf7e83807d1b961abf43b2c22ecbfd6c6623ec2e433fd7941341dbb077d2`) are retained here/by their original evidence paths. Do not use this checkpoint for claims. The generator was replaced by independently mixed SplitMix64-derived role bits and a balance test was added.
