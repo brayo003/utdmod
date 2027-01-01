@@ -129,6 +129,9 @@ public class UTDMod implements ModInitializer {
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(
             server -> Phase9ExecutionTracker.tick(server,
                 com.utdmod.core.TensionTraceClock.getServerTick()));
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(
+            server -> com.utdmod.marl.phase10.Phase10ExecutionTracker.tick(server,
+                com.utdmod.core.TensionTraceClock.getServerTick()));
         TensionSpawnEcology.register();
         RegionEcologyManager.register();
         com.utdmod.experiment.harness.ExperimentHarnessManager.register();
@@ -168,6 +171,7 @@ public class UTDMod implements ModInitializer {
             com.utdmod.marl.comm.MarlPhase8Telemetry.close();
             Phase9ExecutionTracker.clear(server, TensionServerTick.getTickCounter());
             Phase9Telemetry.close();
+            com.utdmod.marl.phase10.Phase10Telemetry.close();
         });
         // Reinitialize the experiment logger whenever a world is loaded.  This handles the
         // dual-world-in-one-JVM pattern (e.g. implement → inna) where SERVER_STOPPING never
@@ -255,8 +259,10 @@ public class UTDMod implements ModInitializer {
             com.utdmod.integration.scriptor.ScriptorActuationConfig.load(props);
             MarlPhase8Telemetry.configure(props);
             Phase9ObservationConfig.load(props);
+            com.utdmod.marl.phase10.Phase10ObservationConfig.load(props);
             Phase9TaskConfig.load(props);
             Phase9Telemetry.configure(props);
+            com.utdmod.marl.phase10.Phase10Telemetry.configure(props);
         } catch (RuntimeException e) {
             LOGGER.warn("[UTDMod] Failed to apply config: " + e.getMessage());
         }

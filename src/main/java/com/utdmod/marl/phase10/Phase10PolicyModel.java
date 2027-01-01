@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Frozen, immutable Phase 9 tanh-MLP policy artifact (separate from Phase 2). */
+/** Frozen, immutable Phase 10 tanh-MLP policy artifact (separate from Phase 2). */
 public final class Phase10PolicyModel {
     public static final String BUNDLED_RESOURCE =
         "/com/utdmod/marl/phase10/phase10_primary.model.json";
@@ -70,13 +70,13 @@ public final class Phase10PolicyModel {
     public static Phase10PolicyModel loadBundled() {
         InputStream in = Phase10PolicyModel.class.getResourceAsStream(BUNDLED_RESOURCE);
         if (in == null) {
-            throw new Phase10ModelException("bundled Phase 9 model resource missing: "
+            throw new Phase10ModelException("bundled Phase 10 model resource missing: "
                 + BUNDLED_RESOURCE);
         }
         try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
             return load(reader);
         } catch (IOException e) {
-            throw new Phase10ModelException("failed reading bundled Phase 9 model: "
+            throw new Phase10ModelException("failed reading bundled Phase 10 model: "
                 + e.getMessage(), e);
         }
     }
@@ -86,7 +86,7 @@ public final class Phase10PolicyModel {
         try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             return load(reader);
         } catch (IOException e) {
-            throw new Phase10ModelException("failed reading Phase 9 model " + path + ": "
+            throw new Phase10ModelException("failed reading Phase 10 model " + path + ": "
                 + e.getMessage(), e);
         }
     }
@@ -101,7 +101,7 @@ public final class Phase10PolicyModel {
         } catch (Phase10ModelException e) {
             throw e;
         } catch (RuntimeException e) {
-            throw new Phase10ModelException("malformed Phase 9 model JSON: " + e.getMessage(), e);
+            throw new Phase10ModelException("malformed Phase 10 model JSON: " + e.getMessage(), e);
         }
     }
 

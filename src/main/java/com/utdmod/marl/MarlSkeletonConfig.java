@@ -36,6 +36,7 @@ public final class MarlSkeletonConfig {
         String value = raw.trim().toLowerCase(java.util.Locale.ROOT);
         if (MODE_PHASE10.equals(value)) return MODE_PHASE10;
         if (MODE_PHASE9.equals(value)) return MODE_PHASE9;
+        if (MODE_PHASE10.equals(value)) return MODE_PHASE10;
         if (MODE_PHASE2.equals(value)) return MODE_PHASE2;
         if (MODE_RECOVERED.equals(value)) return MODE_RECOVERED;
         return fallback;
@@ -49,9 +50,7 @@ public final class MarlSkeletonConfig {
         return MODE_PHASE9.equals(policyMode);
     }
 
-    public static boolean isPhase10Enabled() {
-        return MODE_PHASE10.equals(policyMode);
-    }
+    public static boolean isPhase10Enabled() { return MODE_PHASE10.equals(policyMode); }
 
     private static int parseNonNegativeInt(String raw, int fallback, int min, int max) {
         if (raw == null) return fallback;

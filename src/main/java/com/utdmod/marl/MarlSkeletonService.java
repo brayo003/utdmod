@@ -22,6 +22,13 @@ import com.utdmod.marl.phase9.Phase9ObservationConfig;
 import com.utdmod.marl.phase10.Phase10ObservationConfig;
 import com.utdmod.marl.phase9.Phase9PolicyModel;
 import com.utdmod.marl.phase9.Phase9Telemetry;
+import com.utdmod.marl.phase10.Phase10ExecutionTracker;
+import com.utdmod.marl.phase10.Phase10MlpSkeletonPolicy;
+import com.utdmod.marl.phase10.Phase10Observation;
+import com.utdmod.marl.phase10.Phase10ObservationAdapter;
+import com.utdmod.marl.phase10.Phase10ObservationConfig;
+import com.utdmod.marl.phase10.Phase10PolicyModel;
+import com.utdmod.marl.phase10.Phase10StageRegistry;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateState;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -60,12 +67,10 @@ public final class MarlSkeletonService {
                 Phase10PolicyModel model = (configured != null && !configured.isBlank())
                     ? Phase10PolicyModel.load(java.nio.file.Path.of(configured))
                     : Phase10PolicyModel.loadBundled();
-                Phase10MlpSkeletonPolicy policy = new Phase10MlpSkeletonPolicy(model);
-                return new MarlSkeletonController(policy, telemetry,
-                    MarlSkeletonConfig.decisionCooldownTicks);
+                return MarlSkeletonController.forPhase10(new Phase10MlpSkeletonPolicy(model),
+                    telemetry, MarlSkeletonConfig.decisionCooldownTicks);
             } catch (Throwable failure) {
-                // Fail closed: phase10 with a missing/broken model yields HOLD-only controller.
-                return new MarlSkeletonController(null, telemetry,
+                return MarlSkeletonController.forPhase10(null, telemetry,
                     MarlSkeletonConfig.decisionCooldownTicks);
             }
         }
@@ -113,6 +118,7 @@ public final class MarlSkeletonService {
         ServerEntityEvents.ENTITY_UNLOAD.register((Entity entity, ServerWorld world) -> {
             if (entity != null) {
                 controller().removeEntity(entity.getUuid());
+                Phase10StageRegistry.remove(entity.getUuid());
                 SkeletonContributionService.onEntityUnload(entity.getUuid());
             }
         });
@@ -124,6 +130,8 @@ public final class MarlSkeletonService {
         synchronized (MarlSkeletonService.class) {
             if (controller != null) controller.clear();
             SkeletonContributionService.clear();
+            Phase10StageRegistry.clear();
+            Phase10ExecutionTracker.resetForTests();
             Phase9ExecutionTracker.resetForTests();
             Phase10ExecutionTracker.resetForTests();
         }
@@ -262,6 +270,46 @@ public final class MarlSkeletonService {
         boolean applied = false;
         for (int i = 0; i < limit; i++) {
             MobEntity mob = skeletons.get(i);
+            if (c.isPhase10()) {
+                Phase10StageRegistry.Assignment assignment = Phase10StageRegistry.assignment(mob.getUuid());
+                if (assignment == null) continue;
+                LivingEntity target = mob.getTarget();
+                boolean hasTarget = target != null && target.isAlive();
+                boolean hasLos = hasTarget && mob.canSee(target);
+                boolean hasBow = mob.isHolding(Items.BOW);
+                boolean navAvailable = mob.getNavigation() != null;
+                boolean vanillaOwnsNav = navAvailable && !mob.getNavigation().isIdle();
+                SkeletonActionContext ctx = new SkeletonActionContext(hasTarget, hasLos, hasBow,
+                    navAvailable, vanillaOwnsNav, mob.isUsingItem(), tick,
+                    Long.MIN_VALUE, Long.MIN_VALUE);
+                MarlSkeletonController.StateSnapshot state = c.stateSnapshot(mob.getUuid());
+                long nextDecisionTick = state == null ? Long.MIN_VALUE : state.nextDecisionTick();
+                long nextFireTick = state == null ? Long.MIN_VALUE : state.nextFireTick();
+                Phase10Observation obs;
+                try {
+                    double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
+                        nextDecisionTick, nextFireTick);
+                    obs = Phase10ObservationAdapter.sample(data, chunkPos.x, chunkPos.z,
+                        mob.getX(), mob.getZ(), tick, combat, mob.getUuid(),
+                        Phase10ObservationConfig.channels(), assignment.stageId());
+                } catch (RuntimeException invalid) {
+                    continue;
+                }
+                SkeletonDecision decision = c.decidePhase10(mob.getUuid(),
+                    mob.getType().toString(), tick, chunkPos.x, chunkPos.z, obs, ctx);
+                String decisionId = Phase10ExecutionTracker.recordDecision(assignment.episodeId(),
+                    assignment.stageId(), decision, obs, tick);
+                if (decision.status() == DecisionStatus.APPLIED) {
+                    boolean ok = VanillaSkeletonActionExecutor.apply(mob,
+                        decision.effectiveAction(), target);
+                    telemetry.recordExecution(ok);
+                    Phase10ExecutionTracker.recordCommand(assignment.episodeId(), assignment.stageId(),
+                        decisionId, world, mob, decision.effectiveAction(), ok,
+                        assignment.destinationX(), assignment.destinationZ(), tick);
+                    if (ok) applied = true;
+                }
+                continue;
+            }
             if (c.isPhase9()) {
                 LivingEntity target = mob.getTarget();
                 boolean hasTarget = target != null && target.isAlive();

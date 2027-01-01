@@ -238,24 +238,27 @@ public final class Phase9ExecutionTracker {
         while (it.hasNext()) {
             Pending p = it.next();
             MobEntity mob = findMob(p.world, p.entityId);
-            if (tick >= p.dueTick) {
-                if (mob == null) {
-                    due.add(p);
-                    it.remove();
-                    continue;
-                }
-                samplePhysical(p, mob);
-                // Retain the pending measurement through the full due-plus-grace window so
-                // delayed physical responses can be observed. Classify once the deadline is
-                // reached (or when the entity becomes unavailable, handled above).
-                if (tick >= p.dueTick + Math.max(0, Phase9TaskConfig.executionGraceTicks)) {
-                    due.add(p);
-                    it.remove();
-                }
-                continue;
-            }
             if (mob != null) {
-                samplePhysical(p, mob);
+                if (mob.horizontalCollision) p.sawHorizontalCollision = true;
+                // This field describes the latest physical sample. A prior idle
+                // navigation state must not permanently label later successful motion.
+                p.sawNavigationFailure = tick >= p.dueTick && p.action != null
+                    && p.action.isMovement() && mob.getNavigation() != null
+                    && mob.getNavigation().isIdle();
+                double dx = mob.getX() - p.beforeX;
+                double dz = mob.getZ() - p.beforeZ;
+                double disp = Math.hypot(dx, dz);
+                if (disp > p.maxHorizontalDisplacement) p.maxHorizontalDisplacement = disp;
+                if (tick >= p.dueTick) p.sampleCount++;
+            }
+            // Keep the measurement alive through the grace window. The old code removed
+            // the entry as soon as dueTick arrived, so complete() could never observe a
+            // late sample or reach its deadline check. Sample before finalizing so a zero
+            // grace interval still measures the due-tick pose.
+            if (measurementDeadlineReached(tick, p.dueTick,
+                    Phase9TaskConfig.executionGraceTicks)) {
+                due.add(p);
+                it.remove();
             }
         }
         for (Pending p : due) {
@@ -263,20 +266,8 @@ public final class Phase9ExecutionTracker {
         }
     }
 
-    private static void samplePhysical(Pending p, MobEntity mob) {
-        if (mob.horizontalCollision) p.sawHorizontalCollision = true;
-        if (p.action != null && p.action.isMovement() && mob.getNavigation() != null) {
-            // Navigation idle is a current-sample observation, not sticky: an early idle
-            // sample must not contaminate a later successfully moving execution.
-            p.sawNavigationFailure = mob.getNavigation().isIdle();
-        } else {
-            p.sawNavigationFailure = false;
-        }
-        double dx = mob.getX() - p.beforeX;
-        double dz = mob.getZ() - p.beforeZ;
-        double disp = Math.hypot(dx, dz);
-        if (disp > p.maxHorizontalDisplacement) p.maxHorizontalDisplacement = disp;
-        p.sampleCount++;
+    static boolean measurementDeadlineReached(long tick, long dueTick, int graceTicks) {
+        return tick >= dueTick + Math.max(0, graceTicks);
     }
 
     private static MobEntity findMob(ServerWorld world, UUID id) {

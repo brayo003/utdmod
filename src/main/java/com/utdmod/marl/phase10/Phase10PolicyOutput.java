@@ -2,7 +2,7 @@ package com.utdmod.marl.phase10;
 
 import com.utdmod.marl.SkeletonAction;
 
-/** Output of a Phase 9 learned policy (requested action before controller validation). */
+/** Output of a Phase 10 learned policy (requested action before controller validation). */
 public final class Phase10PolicyOutput {
     private final SkeletonAction requestedAction;
     private final long inferenceNanos;

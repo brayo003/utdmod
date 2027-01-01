@@ -1,6 +1,6 @@
 package com.utdmod.marl.phase10;
 
-/** Separate Phase 9 stateless learned policy interface using the 85-D observation. */
+/** Learned Phase 10 policy interface. Implementations receive the complete 91-D observation. */
 public interface Phase10SkeletonPolicy {
     String policyId();
     String modelVersion();

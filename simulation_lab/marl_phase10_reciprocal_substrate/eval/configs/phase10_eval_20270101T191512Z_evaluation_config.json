@@ -1,0 +1,44 @@
+{
+  "experiment_id": "phase10_eval_20270101T191512Z",
+  "model_path": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101001_20270101T184835Z/phase10_shared_latest.model.json",
+  "model_sha256": "598f062ba3012cf40306d07a7d8ea825a5610b9ba922dc47f88504a980aa174a",
+  "evaluation_seed_start": 20275001,
+  "evaluation_seed_count": 128,
+  "conditions": [
+    "FULL",
+    "ORDINARY_ONLY",
+    "SUBSTRATE_ONLY",
+    "LEDGER_ONLY",
+    "SUBSTRATE_DISABLED",
+    "SPATIALLY_SCRAMBLED",
+    "SPATIAL_REVERSAL",
+    "FROZEN_SUBSTRATE",
+    "EXPIRY_DECAY",
+    "PROPAGATION_ON"
+  ],
+  "layouts": [
+    "standard",
+    "rotated90",
+    "mirrored",
+    "translated",
+    "offset_chokepoints",
+    "wide_corridors",
+    "long_targets"
+  ],
+  "latency_requested_ticks": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    24
+  ],
+  "counterfactual_conditions": [
+    "FULL",
+    "SUBSTRATE_ONLY",
+    "SUBSTRATE_DISABLED",
+    "SPATIALLY_SCRAMBLED"
+  ],
+  "headless_motion": "discrete Java transition simulator; not physical Minecraft"
+}

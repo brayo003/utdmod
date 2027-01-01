@@ -1,8 +1,8 @@
 package com.utdmod.marl.phase10;
 
 /**
- * Deterministic Phase 9 MLP inference. Identical arithmetic to the frozen Phase 2 path
- * but gated to the versioned 85-D Phase 9 observation schema.
+ * Deterministic Phase 10 MLP inference. Identical arithmetic to the frozen Phase 2 path
+ * but gated to the versioned 91-D Phase 10 observation schema.
  */
 public final class Phase10Inference {
     private static final double CLIP = 60.0;

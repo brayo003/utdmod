@@ -1,6 +1,8 @@
 package com.utdmod.marl.phase10;
 
-/** Policy adapter exposing the frozen Phase 9 MLP model through the Phase 9 interface. */
+import com.utdmod.marl.SkeletonAction;
+
+/** Shared float64 tanh-MLP policy used independently by both skeleton UUIDs. */
 public final class Phase10MlpSkeletonPolicy implements Phase10SkeletonPolicy {
     private final Phase10PolicyModel model;
 
@@ -18,9 +20,7 @@ public final class Phase10MlpSkeletonPolicy implements Phase10SkeletonPolicy {
     @Override
     public Phase10PolicyOutput decide(Phase10Observation observation, long tick) {
         Phase10InferenceResult result = Phase10Inference.infer(model, observation);
-        return new Phase10PolicyOutput(
-            com.utdmod.marl.SkeletonAction.fromId(result.action()),
-            result.inferenceNanos(), "phase10_mlp:" + model.modelId(),
-            result.probabilities());
+        return new Phase10PolicyOutput(SkeletonAction.fromId(result.action()),
+            result.inferenceNanos(), "phase10_mlp:" + model.modelId(), result.probabilities());
     }
 }
