@@ -1,0 +1,1288 @@
+{
+  "diagnostic": "Phase10B stage1/2 existing-checkpoint matched cue and numeric probe",
+  "production_files_modified": false,
+  "normalizer_source": "train_phase10.collect_normalizer: offset=mean; scale=1/std only when std>1e-6, else scale=1",
+  "target_health_feature_index": 14,
+  "stage_indices": {
+    "A_PRIVATE_SEND": 85,
+    "B_PRIVATE_SEND": 89
+  },
+  "results": [
+    {
+      "checkpoint": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101001_20270101T184835Z/phase10_shared_latest.model.json",
+      "checkpoint_sha256": "598f062ba3012cf40306d07a7d8ea825a5610b9ba922dc47f88504a980aa174a",
+      "template_episode_id": "p10-60oxd-2e04c4f8",
+      "template_seed": 10110001,
+      "hidden_size": 64,
+      "A_send_contribution_accepted": true,
+      "input_scale_summary": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 986137.2550963013,
+        "max_substrate_scale_18_84": 986137.2550963013,
+        "indices_scale_gt_1e3": [
+          {
+            "index": 20,
+            "feature": "phase1.SELF.field_depth",
+            "scale": 986137.2550963013,
+            "std_estimate": 1.014057622133285e-06
+          },
+          {
+            "index": 21,
+            "feature": "phase1.SELF.baseline",
+            "scale": 295337.6865713575,
+            "std_estimate": 3.3859546054187255e-06
+          },
+          {
+            "index": 24,
+            "feature": "phase1.N.activation",
+            "scale": 1347.6199196832406,
+            "std_estimate": 0.0007420489897738014
+          },
+          {
+            "index": 30,
+            "feature": "phase1.S.activation",
+            "scale": 1258.4217367828255,
+            "std_estimate": 0.0007946461593682539
+          },
+          {
+            "index": 36,
+            "feature": "phase1.W.activation",
+            "scale": 2172.476001185095,
+            "std_estimate": 0.0004603042792898498
+          },
+          {
+            "index": 42,
+            "feature": "phase1.E.activation",
+            "scale": 1809.5847233247953,
+            "std_estimate": 0.0005526129763975212
+          },
+          {
+            "index": 61,
+            "feature": "phase9.N.activation",
+            "scale": 1347.6199196832406,
+            "std_estimate": 0.0007420489897738014
+          },
+          {
+            "index": 67,
+            "feature": "phase9.S.activation",
+            "scale": 1258.4217367828255,
+            "std_estimate": 0.0007946461593682539
+          },
+          {
+            "index": 73,
+            "feature": "phase9.W.activation",
+            "scale": 2172.476001185095,
+            "std_estimate": 0.0004603042792898498
+          },
+          {
+            "index": 79,
+            "feature": "phase9.E.activation",
+            "scale": 1809.5847233247953,
+            "std_estimate": 0.0005526129763975212
+          }
+        ],
+        "indices_scale_gt_1e5": [
+          {
+            "index": 20,
+            "feature": "phase1.SELF.field_depth",
+            "scale": 986137.2550963013,
+            "std_estimate": 1.014057622133285e-06
+          },
+          {
+            "index": 21,
+            "feature": "phase1.SELF.baseline",
+            "scale": 295337.6865713575,
+            "std_estimate": 3.3859546054187255e-06
+          }
+        ]
+      },
+      "stages": {
+        "0": {
+          "stage_name": "A_PRIVATE_SEND",
+          "stage_indicator": 0,
+          "cues": {
+            "0.2": {
+              "cue_normalized": -1.8954883457405134,
+              "max_abs_normalized_input": 2.2360679774998173,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": 2.2360679774998173,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": -1.8954883457405134,
+                  "scale": 4.922458463239524
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": -1.2176857643454961,
+                  "scale": 1.0194578492194852
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": -1.1781997676248446,
+                  "scale": 3.0747582285199826
+                },
+                {
+                  "index": 2,
+                  "feature": "ordinary[2]",
+                  "value": 0.4497383437398578,
+                  "scale": 4.341731894473473
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                },
+                {
+                  "index": 87,
+                  "feature": "stage.B_RECEIVE_A",
+                  "value": -0.44721359549996287,
+                  "scale": 2.6832815729997774
+                },
+                {
+                  "index": 88,
+                  "feature": "stage.B_RETURN",
+                  "value": -0.4472135954999626,
+                  "scale": 2.6832815729997757
+                }
+              ],
+              "hidden_preactivation_abs_max": 3.6760005380527443,
+              "hidden_abs_preactivation_ge_3": 0.03125,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.03125,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.2481202630227981,
+              "substrate_to_hidden_preactivation_abs_max": 0.6571859666689818,
+              "logits": [
+                -2.9098747985920435,
+                -1.8605923550293888,
+                9.086572143963485,
+                -2.599848498425966,
+                -2.5383122775314217,
+                -3.381543667461979,
+                -2.2256341068026106
+              ],
+              "probabilities": [
+                6.16572929018337e-06,
+                1.760686474676743e-05,
+                0.9999428110912469,
+                8.406731256697172e-06,
+                8.940298214227905e-06,
+                3.8471690109803324e-06,
+                1.2222116233989208e-05
+              ],
+              "action_id": 2,
+              "action": "RETREAT"
+            },
+            "0.9": {
+              "cue_normalized": 1.5502325785271533,
+              "max_abs_normalized_input": 2.2360679774998173,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": 2.2360679774998173,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": 1.5502325785271533,
+                  "scale": 4.922458463239524
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": -1.2176857643454961,
+                  "scale": 1.0194578492194852
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": -1.1781997676248446,
+                  "scale": 3.0747582285199826
+                },
+                {
+                  "index": 2,
+                  "feature": "ordinary[2]",
+                  "value": 0.4497383437398578,
+                  "scale": 4.341731894473473
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                },
+                {
+                  "index": 87,
+                  "feature": "stage.B_RECEIVE_A",
+                  "value": -0.44721359549996287,
+                  "scale": 2.6832815729997774
+                },
+                {
+                  "index": 88,
+                  "feature": "stage.B_RETURN",
+                  "value": -0.4472135954999626,
+                  "scale": 2.6832815729997757
+                }
+              ],
+              "hidden_preactivation_abs_max": 1.9047976554921613,
+              "hidden_abs_preactivation_ge_3": 0.0,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.0,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.2481202630227981,
+              "substrate_to_hidden_preactivation_abs_max": 0.6571859666689818,
+              "logits": [
+                -2.8465507210104564,
+                7.366203933714748,
+                -0.278817317760198,
+                -2.7797570416194564,
+                -2.3778392906977763,
+                -3.573926726454955,
+                -2.8164584068129295
+              ],
+              "probabilities": [
+                3.667471589785066e-05,
+                0.9993318975599884,
+                0.00047810050924244744,
+                3.920801761627289e-05,
+                5.860376876037002e-05,
+                1.772031235138073e-05,
+                3.7795116143176165e-05
+              ],
+              "action_id": 1,
+              "action": "APPROACH"
+            }
+          }
+        },
+        "4": {
+          "stage_name": "B_PRIVATE_SEND",
+          "stage_indicator": 4,
+          "cues": {
+            "0.2": {
+              "cue_normalized": -1.8954883457405134,
+              "max_abs_normalized_input": 2.2360679774998116,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 89,
+                  "feature": "stage.B_PRIVATE_SEND",
+                  "value": 2.2360679774998116,
+                  "scale": 2.683281572999774
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": 1.896558460895138,
+                  "scale": 3.0747582285199826
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": -1.8954883457405134,
+                  "scale": 4.922458463239524
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": 1.3862713788039422,
+                  "scale": 3.578390652584824
+                },
+                {
+                  "index": 2,
+                  "feature": "ordinary[2]",
+                  "value": 1.3489404611792302,
+                  "scale": 4.341731894473473
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": 0.8212299340934742,
+                  "scale": 1.0194578492194852
+                },
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": -0.4472135954999634,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                }
+              ],
+              "hidden_preactivation_abs_max": 3.6694033546403357,
+              "hidden_abs_preactivation_ge_3": 0.0625,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.078125,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.2481202630227981,
+              "substrate_to_hidden_preactivation_abs_max": 0.6571859666689818,
+              "logits": [
+                -1.811058284246571,
+                -4.9049403634383095,
+                9.59567964601694,
+                -1.4262132068593287,
+                -2.074124444551497,
+                -1.7391979420408394,
+                -1.2294824054376907
+              ],
+              "probabilities": [
+                1.111954394847909e-05,
+                5.040006087683783e-07,
+                0.9999316507891585,
+                1.633890957193324e-05,
+                8.54749378868583e-06,
+                1.194800857873729e-05,
+                1.989125434465985e-05
+              ],
+              "action_id": 2,
+              "action": "RETREAT",
+              "substrate_zeroed_diagnostic": {
+                "changed_raw_feature_indices": [
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51,
+                  52,
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84
+                ],
+                "max_abs_normalized_input": 2.2360679774998116,
+                "hidden_preactivation_abs_max": 3.6835901619956233,
+                "tanh_abs_ge_0_99": 0.078125,
+                "tanh_abs_ge_0_999": 0.0,
+                "logits": [
+                  -2.0146170588021066,
+                  -5.25406455915338,
+                  10.612534405532145,
+                  -1.5965535695014723,
+                  -2.3183090926188776,
+                  -1.8443218033993143,
+                  -1.5093871266105492
+                ],
+                "probabilities": [
+                  3.2816257218270117e-06,
+                  1.2859227308632126e-07,
+                  0.9999798530751088,
+                  4.984845628849493e-06,
+                  2.4221290174532107e-06,
+                  3.89087552074003e-06,
+                  5.438856729124602e-06
+                ],
+                "action_id": 2,
+                "action": "RETREAT",
+                "baseline_to_zeroed_probability_l1": 9.640457190055468e-05
+              }
+            },
+            "0.9": {
+              "cue_normalized": 1.5502325785271533,
+              "max_abs_normalized_input": 2.2360679774998116,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 89,
+                  "feature": "stage.B_PRIVATE_SEND",
+                  "value": 2.2360679774998116,
+                  "scale": 2.683281572999774
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": 1.896558460895138,
+                  "scale": 3.0747582285199826
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": 1.5502325785271533,
+                  "scale": 4.922458463239524
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": 1.3862713788039422,
+                  "scale": 3.578390652584824
+                },
+                {
+                  "index": 2,
+                  "feature": "ordinary[2]",
+                  "value": 1.3489404611792302,
+                  "scale": 4.341731894473473
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": 0.8212299340934742,
+                  "scale": 1.0194578492194852
+                },
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": -0.4472135954999634,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                }
+              ],
+              "hidden_preactivation_abs_max": 2.585347789853273,
+              "hidden_abs_preactivation_ge_3": 0.0,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.0,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.2481202630227981,
+              "substrate_to_hidden_preactivation_abs_max": 0.6571859666689818,
+              "logits": [
+                -1.2469715253710656,
+                0.004819311427303963,
+                3.595569642758961,
+                -0.9518703225116838,
+                -1.8789819880342282,
+                -1.1720341597380464,
+                -0.967312988393607
+              ],
+              "probabilities": [
+                0.007376643055295004,
+                0.025793164149360295,
+                0.9352929845848201,
+                0.009908766470945421,
+                0.003920848960491108,
+                0.007950668635342805,
+                0.009756924143745136
+              ],
+              "action_id": 2,
+              "action": "RETREAT",
+              "substrate_zeroed_diagnostic": {
+                "changed_raw_feature_indices": [
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51,
+                  52,
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84
+                ],
+                "max_abs_normalized_input": 2.2360679774998116,
+                "hidden_preactivation_abs_max": 2.400703946855412,
+                "tanh_abs_ge_0_99": 0.0,
+                "tanh_abs_ge_0_999": 0.0,
+                "logits": [
+                  -1.5297876858684036,
+                  -0.16794371795697843,
+                  4.759833498708509,
+                  -1.2704696098791222,
+                  -2.259947952158368,
+                  -1.3406136502806998,
+                  -1.3042133813425794
+                ],
+                "probabilities": [
+                  0.0018245122665379399,
+                  0.007121772691894707,
+                  0.983319295382165,
+                  0.002364651789201163,
+                  0.0008791079611124077,
+                  0.002204469158987921,
+                  0.0022861907501007936
+                ],
+                "action_id": 2,
+                "action": "RETREAT",
+                "baseline_to_zeroed_probability_l1": 0.09605262159468972
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "checkpoint": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101002_20270101T190520Z/phase10_shared_latest.model.json",
+      "checkpoint_sha256": "400c12db1a19561d7644a3b2a1fa5c334377481130f49000e2a18dea34932751",
+      "template_episode_id": "p10-64rj4-b8a1516a",
+      "template_seed": 10300000,
+      "hidden_size": 96,
+      "A_send_contribution_accepted": true,
+      "input_scale_summary": {
+        "min": 1.0,
+        "median": 1.0,
+        "max": 996890.535940736,
+        "max_substrate_scale_18_84": 996890.535940736,
+        "indices_scale_gt_1e3": [
+          {
+            "index": 18,
+            "feature": "phase1.SELF.activation",
+            "scale": 1026.9484021145136,
+            "std_estimate": 0.0009737587574419259
+          },
+          {
+            "index": 20,
+            "feature": "phase1.SELF.field_depth",
+            "scale": 996890.535940736,
+            "std_estimate": 1.0031191629844592e-06
+          },
+          {
+            "index": 21,
+            "feature": "phase1.SELF.baseline",
+            "scale": 298558.1899992473,
+            "std_estimate": 3.3494308094596936e-06
+          },
+          {
+            "index": 24,
+            "feature": "phase1.N.activation",
+            "scale": 1552.1286690142708,
+            "std_estimate": 0.0006442764829768154
+          },
+          {
+            "index": 30,
+            "feature": "phase1.S.activation",
+            "scale": 1831.2021402310324,
+            "std_estimate": 0.0005460893573845625
+          },
+          {
+            "index": 36,
+            "feature": "phase1.W.activation",
+            "scale": 2419.892370507363,
+            "std_estimate": 0.00041324151941118627
+          },
+          {
+            "index": 42,
+            "feature": "phase1.E.activation",
+            "scale": 2424.85198748797,
+            "std_estimate": 0.0004123963050775532
+          },
+          {
+            "index": 55,
+            "feature": "phase9.SELF.activation",
+            "scale": 1026.9484021145136,
+            "std_estimate": 0.0009737587574419259
+          },
+          {
+            "index": 61,
+            "feature": "phase9.N.activation",
+            "scale": 1552.1286690142708,
+            "std_estimate": 0.0006442764829768154
+          },
+          {
+            "index": 67,
+            "feature": "phase9.S.activation",
+            "scale": 1831.2021402310324,
+            "std_estimate": 0.0005460893573845625
+          },
+          {
+            "index": 73,
+            "feature": "phase9.W.activation",
+            "scale": 2419.892370507363,
+            "std_estimate": 0.00041324151941118627
+          },
+          {
+            "index": 79,
+            "feature": "phase9.E.activation",
+            "scale": 2424.85198748797,
+            "std_estimate": 0.0004123963050775532
+          }
+        ],
+        "indices_scale_gt_1e5": [
+          {
+            "index": 20,
+            "feature": "phase1.SELF.field_depth",
+            "scale": 996890.535940736,
+            "std_estimate": 1.0031191629844592e-06
+          },
+          {
+            "index": 21,
+            "feature": "phase1.SELF.baseline",
+            "scale": 298558.1899992473,
+            "std_estimate": 3.3494308094596936e-06
+          }
+        ]
+      },
+      "stages": {
+        "0": {
+          "stage_name": "A_PRIVATE_SEND",
+          "stage_indicator": 0,
+          "cues": {
+            "0.2": {
+              "cue_normalized": -1.9185303620822882,
+              "max_abs_normalized_input": 2.2360679774998173,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": 2.2360679774998173,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": -1.9185303620822882,
+                  "scale": 4.9377725136701835
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": -1.265421006061064,
+                  "scale": 1.0278359178964966
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": -0.6693887783727795,
+                  "scale": 1.9487188118404672
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": -0.4784404078163286,
+                  "scale": 2.50203855293831
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                },
+                {
+                  "index": 87,
+                  "feature": "stage.B_RECEIVE_A",
+                  "value": -0.44721359549996287,
+                  "scale": 2.6832815729997774
+                },
+                {
+                  "index": 88,
+                  "feature": "stage.B_RETURN",
+                  "value": -0.4472135954999626,
+                  "scale": 2.6832815729997757
+                }
+              ],
+              "hidden_preactivation_abs_max": 3.525816231524977,
+              "hidden_abs_preactivation_ge_3": 0.020833333333333332,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.052083333333333336,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.24280277510772988,
+              "substrate_to_hidden_preactivation_abs_max": 1.0118782096420296,
+              "logits": [
+                -4.797986658623184,
+                1.7663265469308156,
+                11.494783370646877,
+                -4.330598118338075,
+                -3.8338657746805183,
+                -5.655261501381829,
+                -5.181535101237085
+              ],
+              "probabilities": [
+                8.39679949962523e-08,
+                5.9560561834899024e-05,
+                0.9999399084196604,
+                1.3399791693589236e-07,
+                2.2020448638828712e-07,
+                3.562903415198884e-08,
+                5.7219072131126015e-08
+              ],
+              "action_id": 2,
+              "action": "RETREAT"
+            },
+            "0.9": {
+              "cue_normalized": 1.5379103974868404,
+              "max_abs_normalized_input": 2.2360679774998173,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 85,
+                  "feature": "stage.A_PRIVATE_SEND",
+                  "value": 2.2360679774998173,
+                  "scale": 2.6832815729997805
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": 1.5379103974868404,
+                  "scale": 4.9377725136701835
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": -1.265421006061064,
+                  "scale": 1.0278359178964966
+                },
+                {
+                  "index": 4,
+                  "feature": "ordinary[4]",
+                  "value": -0.6693887783727795,
+                  "scale": 1.9487188118404672
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": -0.4784404078163286,
+                  "scale": 2.50203855293831
+                },
+                {
+                  "index": 86,
+                  "feature": "stage.A_RETURN",
+                  "value": -0.4472135954999631,
+                  "scale": 2.6832815729997788
+                },
+                {
+                  "index": 87,
+                  "feature": "stage.B_RECEIVE_A",
+                  "value": -0.44721359549996287,
+                  "scale": 2.6832815729997774
+                },
+                {
+                  "index": 88,
+                  "feature": "stage.B_RETURN",
+                  "value": -0.4472135954999626,
+                  "scale": 2.6832815729997757
+                }
+              ],
+              "hidden_preactivation_abs_max": 2.7702945416721914,
+              "hidden_abs_preactivation_ge_3": 0.0,
+              "hidden_abs_preactivation_ge_5": 0.0,
+              "tanh_abs_ge_0_99": 0.010416666666666666,
+              "tanh_abs_ge_0_999": 0.0,
+              "substrate_to_hidden_preactivation_abs_mean": 0.24280277510772988,
+              "substrate_to_hidden_preactivation_abs_max": 1.0118782096420296,
+              "logits": [
+                -3.805690200659835,
+                10.950057637954382,
+                -0.8490067529852058,
+                -3.354857933748484,
+                -2.529800732473711,
+                -4.611022579518639,
+                -3.2392741309056428
+              ],
+              "probabilities": [
+                3.9053094932918823e-07,
+                0.9999892235095793,
+                7.511501584595091e-06,
+                6.12984401039649e-07,
+                1.3988373271691477e-06,
+                1.7454364813178202e-07,
+                6.880925102989656e-07
+              ],
+              "action_id": 1,
+              "action": "APPROACH"
+            }
+          }
+        },
+        "4": {
+          "stage_name": "B_PRIVATE_SEND",
+          "stage_indicator": 4,
+          "cues": {
+            "0.2": {
+              "cue_normalized": -1.9185303620822882,
+              "max_abs_normalized_input": 6.0277137733416115,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 69,
+                  "feature": "phase9.S.contribution_total",
+                  "value": 6.0277137733416115,
+                  "scale": 8.096227650227984
+                },
+                {
+                  "index": 71,
+                  "feature": "phase9.S.target",
+                  "value": 6.0277137733416115,
+                  "scale": 8.096227650227984
+                },
+                {
+                  "index": 30,
+                  "feature": "phase1.S.activation",
+                  "value": 5.882551058824875,
+                  "scale": 1831.2021402310324
+                },
+                {
+                  "index": 67,
+                  "feature": "phase9.S.activation",
+                  "value": 5.882551058824875,
+                  "scale": 1831.2021402310324
+                },
+                {
+                  "index": 89,
+                  "feature": "stage.B_PRIVATE_SEND",
+                  "value": 2.2360679774998116,
+                  "scale": 2.683281572999774
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": -1.9185303620822882,
+                  "scale": 4.9377725136701835
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": 0.7902508297319294,
+                  "scale": 1.0278359178964966
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": 0.7725788686528264,
+                  "scale": 2.50203855293831
+                }
+              ],
+              "hidden_preactivation_abs_max": 19.2952118742417,
+              "hidden_abs_preactivation_ge_3": 0.5520833333333334,
+              "hidden_abs_preactivation_ge_5": 0.2604166666666667,
+              "tanh_abs_ge_0_99": 0.6354166666666666,
+              "tanh_abs_ge_0_999": 0.4375,
+              "substrate_to_hidden_preactivation_abs_mean": 4.129657911284862,
+              "substrate_to_hidden_preactivation_abs_max": 18.885725315460572,
+              "logits": [
+                -2.3475297643107624,
+                -5.676214231015784,
+                15.334453383591988,
+                -2.403928559420134,
+                -4.448367387562571,
+                -3.8508688724090914,
+                -4.5694577743307265
+              ],
+              "probabilities": [
+                2.0932074299983222e-08,
+                7.502102123330547e-10,
+                0.9999999490483481,
+                1.9784204028765546e-08,
+                2.5611209015757367e-09,
+                4.655007537683041e-09,
+                2.2690349934103144e-09
+              ],
+              "action_id": 2,
+              "action": "RETREAT",
+              "substrate_zeroed_diagnostic": {
+                "changed_raw_feature_indices": [
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51,
+                  52,
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84
+                ],
+                "max_abs_normalized_input": 2.2360679774998116,
+                "hidden_preactivation_abs_max": 2.7065288371718785,
+                "tanh_abs_ge_0_99": 0.020833333333333332,
+                "tanh_abs_ge_0_999": 0.0,
+                "logits": [
+                  -2.714629667112679,
+                  -7.308524366098504,
+                  15.978363604037359,
+                  -3.1071876944284433,
+                  -3.3582249644598257,
+                  -2.4470335042270444,
+                  -4.665012039943414
+                ],
+                "probabilities": [
+                  7.616161768856308e-09,
+                  7.70252367317501e-11,
+                  0.999999972125765,
+                  5.1434008806561975e-09,
+                  4.001531811051181e-09,
+                  9.952947125264357e-09,
+                  1.0831680914728872e-09
+                ],
+                "action_id": 2,
+                "action": "RETREAT",
+                "baseline_to_zeroed_probability_l1": 5.963153492018898e-08
+              }
+            },
+            "0.9": {
+              "cue_normalized": 1.5379103974868404,
+              "max_abs_normalized_input": 6.0277137733416115,
+              "normalized_gt_10": 0,
+              "normalized_gt_100": 0,
+              "normalized_gt_1000": 0,
+              "largest_normalized_features": [
+                {
+                  "index": 69,
+                  "feature": "phase9.S.contribution_total",
+                  "value": 6.0277137733416115,
+                  "scale": 8.096227650227984
+                },
+                {
+                  "index": 71,
+                  "feature": "phase9.S.target",
+                  "value": 6.0277137733416115,
+                  "scale": 8.096227650227984
+                },
+                {
+                  "index": 30,
+                  "feature": "phase1.S.activation",
+                  "value": 5.882551058824875,
+                  "scale": 1831.2021402310324
+                },
+                {
+                  "index": 67,
+                  "feature": "phase9.S.activation",
+                  "value": 5.882551058824875,
+                  "scale": 1831.2021402310324
+                },
+                {
+                  "index": 89,
+                  "feature": "stage.B_PRIVATE_SEND",
+                  "value": 2.2360679774998116,
+                  "scale": 2.683281572999774
+                },
+                {
+                  "index": 14,
+                  "feature": "ordinary.target_health_frac",
+                  "value": 1.5379103974868404,
+                  "scale": 4.9377725136701835
+                },
+                {
+                  "index": 15,
+                  "feature": "ordinary[15]",
+                  "value": 0.7902508297319294,
+                  "scale": 1.0278359178964966
+                },
+                {
+                  "index": 3,
+                  "feature": "ordinary[3]",
+                  "value": 0.7725788686528264,
+                  "scale": 2.50203855293831
+                }
+              ],
+              "hidden_preactivation_abs_max": 18.736468629506035,
+              "hidden_abs_preactivation_ge_3": 0.5625,
+              "hidden_abs_preactivation_ge_5": 0.22916666666666666,
+              "tanh_abs_ge_0_99": 0.625,
+              "tanh_abs_ge_0_999": 0.4270833333333333,
+              "substrate_to_hidden_preactivation_abs_mean": 4.129657911284862,
+              "substrate_to_hidden_preactivation_abs_max": 18.885725315460572,
+              "logits": [
+                -1.616354204045648,
+                -4.557968784153482,
+                12.072406711567758,
+                -1.6307694812558753,
+                -4.091379372785501,
+                -2.750354436025124,
+                -3.725096003290056
+              ],
+              "probabilities": [
+                1.1351294869817876e-06,
+                5.991263565770148e-08,
+                0.9999970875259983,
+                1.1188836561578173e-06,
+                9.553348746588181e-08,
+                3.6522068118757674e-07,
+                1.3779405420032224e-07
+              ],
+              "action_id": 2,
+              "action": "RETREAT",
+              "substrate_zeroed_diagnostic": {
+                "changed_raw_feature_indices": [
+                  18,
+                  19,
+                  20,
+                  21,
+                  22,
+                  23,
+                  24,
+                  25,
+                  26,
+                  27,
+                  28,
+                  29,
+                  30,
+                  31,
+                  32,
+                  33,
+                  34,
+                  35,
+                  36,
+                  37,
+                  38,
+                  39,
+                  40,
+                  41,
+                  42,
+                  43,
+                  44,
+                  45,
+                  46,
+                  47,
+                  48,
+                  49,
+                  50,
+                  51,
+                  52,
+                  53,
+                  54,
+                  55,
+                  56,
+                  57,
+                  58,
+                  59,
+                  60,
+                  61,
+                  62,
+                  63,
+                  64,
+                  65,
+                  66,
+                  67,
+                  68,
+                  69,
+                  70,
+                  71,
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77,
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84
+                ],
+                "max_abs_normalized_input": 2.2360679774998116,
+                "hidden_preactivation_abs_max": 3.555818645890096,
+                "tanh_abs_ge_0_99": 0.010416666666666666,
+                "tanh_abs_ge_0_999": 0.0,
+                "logits": [
+                  -1.7276330375332096,
+                  -1.4645012640697077,
+                  6.295388885949125,
+                  -1.7115900989940738,
+                  -2.101267429493209,
+                  -0.4748535279271482,
+                  -2.5591167768597947
+                ],
+                "probabilities": [
+                  0.00032697665668365356,
+                  0.0004253960237018262,
+                  0.9974035242680442,
+                  0.0003322646269658322,
+                  0.00022503464994441032,
+                  0.0011444372284991021,
+                  0.0001423665461611238
+                ],
+                "action_id": 2,
+                "action": "RETREAT",
+                "baseline_to_zeroed_probability_l1": 0.005187126515908309
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

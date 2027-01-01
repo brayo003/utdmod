@@ -1,0 +1,169 @@
+{
+  "experiment_id": "phase10b_receiver_head_seed_balanced_32x2",
+  "started_utc": "2027-01-01T20:11:04.394996+00:00",
+  "ended_utc": "2027-01-01T20:11:08.778363+00:00",
+  "elapsed_seconds": 4.38335657119751,
+  "git_head": "4502cabca4ffca6d97fc84dfeccd53788dad56b6",
+  "git_status": "## defect-correction-baseline...origin/defect-correction-baseline\n M src/test/java/com/utdmod/marl/phase10/Phase10ContractTest.java\n M src/test/java/com/utdmod/marl/phase10/Phase10Environment.java\n?? simulation_lab/marl_phase10b_reverse_relay_diagnosis/\n",
+  "frozen_checkpoint_path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101001_20270101T184835Z/phase10_shared_latest.model.json",
+  "frozen_checkpoint_sha256": "598f062ba3012cf40306d07a7d8ea825a5610b9ba922dc47f88504a980aa174a",
+  "normalizer_unchanged": true,
+  "feature_extractor_unchanged": true,
+  "receiver_only_head_trained": true,
+  "diagnostic_head_type": "2-action linear softmax on frozen tanh hidden representation",
+  "runtime_mapping_changed": false,
+  "training_private_bit_joint_counts": {
+    "00": 8,
+    "01": 8,
+    "10": 8,
+    "11": 8
+  },
+  "heldout_private_bit_joint_counts": {
+    "00": 8,
+    "01": 8,
+    "10": 8,
+    "11": 8
+  },
+  "training_seed_groups": [
+    30777000,
+    30777001,
+    30777002,
+    30777003,
+    30777004,
+    30777005,
+    30777006,
+    30777007,
+    30777008,
+    30777009,
+    30777010,
+    30777011,
+    30777012,
+    30777013,
+    30777014,
+    30777015,
+    30777016,
+    30777017,
+    30777018,
+    30777019,
+    30777020,
+    30777021,
+    30777022,
+    30777024,
+    30777025,
+    30777027,
+    30777029,
+    30777030,
+    30777031,
+    30777032,
+    30777034,
+    30777036
+  ],
+  "heldout_seed_groups": [
+    30777023,
+    30777026,
+    30777028,
+    30777033,
+    30777035,
+    30777037,
+    30777038,
+    30777039,
+    30777040,
+    30777041,
+    30777042,
+    30777043,
+    30777044,
+    30777045,
+    30777046,
+    30777047,
+    30777048,
+    30777049,
+    30777050,
+    30777051,
+    30777052,
+    30777054,
+    30777055,
+    30777059,
+    30777061,
+    30777062,
+    30777063,
+    30777065,
+    30777066,
+    30777067,
+    30777069,
+    30777073
+  ],
+  "train_rows": 64,
+  "heldout_rows": 64,
+  "branch_counts_train": {
+    "west": 32,
+    "east": 32
+  },
+  "branch_counts_heldout": {
+    "west": 32,
+    "east": 32
+  },
+  "training_accuracy": 1.0,
+  "heldout_accuracy": 1.0,
+  "heldout_accuracy_west": 1.0,
+  "heldout_accuracy_east": 1.0,
+  "heldout_confusion_actual_west_east_pred_west_east": [
+    [
+      32,
+      0
+    ],
+    [
+      0,
+      32
+    ]
+  ],
+  "original_frozen_policy_heldout_action_distribution": {
+    "RETREAT": 64,
+    "APPROACH": 0,
+    "total": 64
+  },
+  "diagnostic_head_heldout_action_distribution": {
+    "RETREAT": 32,
+    "APPROACH": 32,
+    "total": 64
+  },
+  "paired_counterfactual_action_change_rate": 1.0,
+  "original_policy_paired_action_change_rate": 0.0,
+  "paired_counterfactual_mean_abs_probability_delta": 0.9996085428854429,
+  "loss_trace": [
+    {
+      "step": 1,
+      "loss": 0.6888075063455086
+    },
+    {
+      "step": 100,
+      "loss": 0.0027625421498286827
+    },
+    {
+      "step": 500,
+      "loss": 0.0010890309048625201
+    },
+    {
+      "step": 1000,
+      "loss": 0.0009409961971476419
+    },
+    {
+      "step": 1500,
+      "loss": 0.0009085370699346705
+    },
+    {
+      "step": 2000,
+      "loss": 0.0008979526609693589
+    },
+    {
+      "step": 2500,
+      "loss": 0.0008937832735633043
+    }
+  ],
+  "provenance_checks": {
+    "all_contributions_accepted_published_exact_id_visible_epoch_consistent": true,
+    "A_action_unforced": true,
+    "B_branch_only_intervention": true
+  },
+  "diagnostic_head_path": "/home/lenovo/Git/new_world/simulation_lab/marl_phase10b_reverse_relay_diagnosis/checkpoints/phase10b_receiver_head_diagnostic.model.json",
+  "diagnostic_head_sha256": "4ff3006eef09c8c57a36791376abe1b819f594578e40cb11726348ce1bde4ee1"
+}

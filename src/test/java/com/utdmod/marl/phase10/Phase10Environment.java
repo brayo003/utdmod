@@ -317,7 +317,8 @@ public final class Phase10Environment {
         out.put("contribution_magnitude",accepted?0.9:null);
         out.put("contribution_created_tick",accepted?lastContributionCreatedTick:null);
         out.put("contribution_expiry_tick",accepted?lastContributionExpiryTick:null);
-        out.put("published_contribution_present",stage==0?aPublished:stage==4?bPublished:false);
+        // Stage was incremented above; use the completed stage ID when reporting its event.
+        out.put("published_contribution_present",finishedStage==0?aPublished:finishedStage==4?bPublished:false);
         out.put("actual_publication_delay_ticks",accepted?lastActualPublicationDelayTicks:null);
         out.put("published_epoch",data.getPublishedEpochId());out.put("published_tick",data.getPublishedTick());
         out.put("a_to_b_receiver_arrived",bReceiveCorrect);out.put("b_to_a_receiver_arrived",aReceiveCorrect);

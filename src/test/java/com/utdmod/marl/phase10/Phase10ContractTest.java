@@ -115,6 +115,7 @@ class Phase10ContractTest {
         int sendA = aBit == 1 ? 1 : 2;
         Map<String,Object> s0 = env.stepStage(sendA, 0);
         assertEquals(true, s0.get("contribution_accepted"));
+        assertEquals(true, s0.get("published_contribution_present"));
         assertEquals("TARGET_INFORMATION",s0.get("contribution_category"));
         assertEquals(0.9,((Number)s0.get("contribution_magnitude")).doubleValue(),0.0);
         assertEquals(aBit==1?List.of(0,-1):List.of(0,1),s0.get("origin_chunk"));
@@ -130,6 +131,7 @@ class Phase10ContractTest {
         assertTrue(((List<?>)s2.get("observed_contribution_ids")).contains(contributionA));
         env.stepStage(1, 0); // B returns
         Map<String,Object> s4 = env.stepStage(bBit == 1 ? 1 : 2, 0);
+        assertEquals(true,s4.get("published_contribution_present"));
         long contributionB = ((Number) s4.get("contribution_id")).longValue();
         assertTrue(contributionB >= 0);
         Map<String,Object> s5 = env.stepStage(bBit == 1 ? 1 : 2, 0);
