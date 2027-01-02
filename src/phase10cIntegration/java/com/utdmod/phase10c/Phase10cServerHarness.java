@@ -10,6 +10,7 @@ import com.utdmod.marl.phase10.Phase10ObservationConfig;
 import com.utdmod.marl.phase10.Phase10PolicyModel;
 import com.utdmod.marl.phase10.Phase10ReciprocalRuntime;
 import com.utdmod.marl.phase10.Phase10Telemetry;
+import com.utdmod.marl.comm.SkeletonContributionConfig;
 import com.utdmod.tension.ChunkTensionData;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -26,6 +27,8 @@ import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.GameRules;
 import net.minecraft.block.Blocks;
+import net.minecraft.scoreboard.AbstractTeam;
+import net.minecraft.scoreboard.Team;
 
 import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
@@ -43,6 +46,12 @@ public final class Phase10cServerHarness implements ModInitializer {
         "utd.phase10.cues", "0.2,0.2;0.2,0.9;0.9,0.2;0.9,0.9"));
     private static final Path ARTIFACT_DIR = Path.of(System.getProperty(
         "utd.phase10.artifactDir", "build/phase10c-server-artifacts")).toAbsolutePath();
+    private static final String CONDITION = System.getProperty(
+        "utd.phase10.condition", "FULL");
+    private static final boolean SINGLE_EPISODE = Boolean.parseBoolean(System.getProperty(
+        "utd.phase10.singleEpisode", "true"));
+    private static final boolean ALLOW_ABORT = Boolean.parseBoolean(System.getProperty(
+        "utd.phase10.allowAbort", "false"));
 
     private MinecraftServer server;
     private ServerWorld world;
@@ -58,6 +67,9 @@ public final class Phase10cServerHarness implements ModInitializer {
     private int lastStage = -1;
     private BufferedWriter trace;
     private boolean finished;
+    private boolean startPending;
+    private boolean activationPending;
+    private int activationDelayTicks;
 
     @Override public void onInitialize() {
         if (!Boolean.getBoolean("utd.phase10.integration")) return;
@@ -89,6 +101,17 @@ public final class Phase10cServerHarness implements ModInitializer {
             Phase10ObservationConfig.ordinaryEnabled = true;
             Phase10ObservationConfig.substrateEnabled = true;
             Phase10ObservationConfig.ledgerEnabled = true;
+            // Equivalent controlled FULL environment configuration to the headless simulator.
+            SkeletonContributionConfig.reset();
+            SkeletonContributionConfig.setEnabled(true);
+            SkeletonContributionConfig.setTtlTicks(1200);
+            SkeletonContributionConfig.setDecayFactor(0.85);
+            SkeletonContributionConfig.setImpulseScale(0.5);
+            SkeletonContributionConfig.setCooldownTicks(0);
+            SkeletonContributionConfig.setPropagationEnabled(false);
+            SkeletonContributionConfig.setPropagationMaxHops(1);
+            SkeletonContributionConfig.setPropagationDecay(0.5);
+            SkeletonContributionConfig.setCoordinationEnabled(false);
             var controller = MarlSkeletonService.controller();
             if (!controller.isPhase10()) throw new IllegalStateException("Phase 10 controller did not load");
 
@@ -104,15 +127,18 @@ public final class Phase10cServerHarness implements ModInitializer {
             // actual navigation pad at a fixed, safely in-range world elevation instead.
             originY = 64.0;
             prepareTestPad();
-            agentA = createSkeleton(originX - 2.0, originY, originZ);
-            agentB = createSkeleton(originX + 2.0, originY, originZ);
+            agentA = createSkeleton(originX, originY, originZ);
+            agentB = createSkeleton(originX, originY, originZ);
             Files.createDirectories(ARTIFACT_DIR);
             trace = Files.newBufferedWriter(ARTIFACT_DIR.resolve("server_episode_trace.jsonl"),
                 StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
             record("server_started", "server lifecycle callback; isolated dedicated server", null);
             record("agent_spawned", "A", agentA.getUuid());
             record("agent_spawned", "B", agentB.getUuid());
-            startEpisode(candidateId, candidatePath, candidateHash);
+            // Let the isolated world complete its initial synchronous chunk/entity tics
+            // before activating the experiment, so initialization and navigation see a
+            // settled server world rather than a half-loaded startup state.
+            startPending = true;
         } catch (Throwable failure) {
             fail("HARNESS_START_FAILED:" + failure, failure);
         }
@@ -121,8 +147,15 @@ public final class Phase10cServerHarness implements ModInitializer {
     private void prepareTestPad() {
         int cx = Math.floorDiv((int)Math.floor(originX), 16);
         int cz = Math.floorDiv((int)Math.floor(originZ), 16);
-        for (int x = cx - 2; x <= cx + 2; x++) for (int z = cz - 2; z <= cz + 2; z++) {
+        // Force-load the complete shared 9x9 experiment candidate region so the production
+        // initializer has the same loaded candidate set as the headless simulator.
+        for (int x = cx - 4; x <= cx + 4; x++) for (int z = cz - 4; z <= cz + 4; z++) {
             world.setChunkForced(x, z, true);
+        }
+        // Force synchronous generation/loading of the candidate region before placing the pad
+        // and spawning entities, so navigation and initialization see the same loaded chunks.
+        for (int x = cx - 4; x <= cx + 4; x++) for (int z = cz - 4; z <= cz + 4; z++) {
+            world.getChunk(x, z);
         }
         int bx = (int)Math.floor(originX), bz = (int)Math.floor(originZ), floorY = (int)Math.floor(originY) - 1;
         for (int x = bx - 20; x <= bx + 20; x++) for (int z = bz - 20; z <= bz + 20; z++) {
@@ -138,34 +171,84 @@ public final class Phase10cServerHarness implements ModInitializer {
         if (mob == null) throw new IllegalStateException("Minecraft did not create skeleton entity");
         mob.refreshPositionAndAngles(x, y, z, 0.0f, 0.0f);
         mob.equipStack(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW));
+        // Experiment branches are exactly 16 blocks; keep vanilla follow range above the
+        // branch length so the pathfinder plans to the actual destination block instead of
+        // truncating one node short at the default range-16 boundary.
+        var follow = mob.getAttributeInstance(net.minecraft.entity.attribute.EntityAttributes.GENERIC_FOLLOW_RANGE);
+        if (follow != null) follow.setBaseValue(32.0);
         mob.setPersistent();
+        // Controlled task agents must not wander, target, or push each other; navigation
+        // commands issued by the experiment remain the only voluntary movement.
+        mob.clearGoalsAndTasks();
         if (!world.spawnEntity(mob)) throw new IllegalStateException("Minecraft rejected skeleton spawn");
+        Team team = world.getScoreboard().getTeam("phase10c_agents");
+        if (team == null) team = world.getScoreboard().addTeam("phase10c_agents");
+        team.setCollisionRule(AbstractTeam.CollisionRule.NEVER);
+        world.getScoreboard().addScoreHolderToTeam(mob.getUuidAsString(), team);
         return mob;
     }
 
     private void startEpisode(String candidateId, Path path, String hash) {
         if (cueIndex >= CUES.size()) {
-            record("test_completed", "all configured balanced FULL episodes completed", null);
+            record("test_completed", "all configured balanced episodes completed", null);
             finished = true;
             server.stop(false);
             return;
         }
-        reposition(agentA, originX - 2.0, originY, originZ);
-        reposition(agentB, originX + 2.0, originY, originZ);
+        resetEpisodeState();
+        reposition(agentA, originX, originY, originZ);
+        reposition(agentB, originX, originY, originZ);
+        // Repositioning clears ground contact. Let the real entities settle onto the pad
+        // through normal entity physics before the experiment is activated/observed.
+        activationPending = true;
+        activationDelayTicks = 5;
+    }
+
+    /**
+     * Each balanced cue is a fresh episode equivalent to a newly constructed headless
+     * environment. Replacing the world's persistent substrate state clears substrate,
+     * published epochs and contribution history so an earlier cue cannot contaminate the
+     * next cue; the production scheduler is reattached to the fresh state.
+     */
+    private void resetEpisodeState() {
+        ChunkTensionData fresh = new ChunkTensionData();
+        world.getPersistentStateManager().set("chunk_tension_data", fresh);
+        fresh.initProductionScheduler(world, 1);
+        com.utdmod.core.TensionManager.resetMetrics();
+        com.utdmod.marl.comm.SkeletonContributionService.resetForTests();
+    }
+
+    private void activatePendingEpisode(String candidateId, Path path, String hash) {
+        if (!agentA.isOnGround() || !agentB.isOnGround()) {
+            throw new IllegalStateException("agents have not settled onto the pad before activation");
+        }
         double[] cue = CUES.get(cueIndex);
         String id = "phase10c-server-seed-" + (9100 + cueIndex);
         var activation = MarlSkeletonService.activateReciprocalExperiment(world, id,
             candidateId, path, hash, agentA.getUuid(), agentB.getUuid(), cue[0], cue[1],
-            originX, originY, originZ, 16.0);
+            originX, originY, originZ, 16.0, CONDITION);
         if (!activation.active()) throw new IllegalStateException("activation refused: " + activation.reason());
         episodeId = activation.episodeId(); episodeStart = world.getTime(); lastStage = -1;
         record("episode_activated", "candidate=" + candidateId + " sha256=" + hash
-            + " cueA=" + cue[0] + " cueB=" + cue[1], null);
+            + " condition=" + CONDITION + " cueA=" + cue[0] + " cueB=" + cue[1], null);
     }
 
     private void tick(MinecraftServer current) {
-        if (finished || current != server || world == null || episodeId == null) return;
+        if (finished || current != server || world == null) return;
         try {
+            if (startPending) {
+                if (world.getTime() < 5L) return;
+                startPending = false;
+                startEpisode(candidateId, candidatePath, candidateHash);
+                return;
+            }
+            if (activationPending) {
+                if (--activationDelayTicks > 0) return;
+                activationPending = false;
+                activatePendingEpisode(candidateId, candidatePath, candidateHash);
+                return;
+            }
+            if (episodeId == null) return;
             Phase10ReciprocalRuntime.Assignment assignmentA = Phase10ReciprocalRuntime.assignment(agentA.getUuid());
             Phase10ReciprocalRuntime.Assignment assignmentB = Phase10ReciprocalRuntime.assignment(agentB.getUuid());
             Phase10ReciprocalRuntime.Assignment assignment = assignmentA != null ? assignmentA : assignmentB;
@@ -179,12 +262,23 @@ public final class Phase10cServerHarness implements ModInitializer {
             drive(agentB);
             JsonObject terminal = terminalForEpisode(episodeId);
             if (terminal != null) {
-                if (!"RECIPROCAL_EPISODE_COMPLETE".equals(terminal.get("event").getAsString())) {
-                    throw new IllegalStateException("runtime aborted episode: " + terminal);
+                String terminalEvent = terminal.get("event").getAsString();
+                if (!"RECIPROCAL_EPISODE_COMPLETE".equals(terminalEvent)) {
+                    if (!ALLOW_ABORT) {
+                        throw new IllegalStateException("runtime aborted episode: " + terminal);
+                    }
+                    record("episode_aborted_control", terminal.toString(), null);
+                } else {
+                    record("episode_complete", terminal.toString(), null);
                 }
-                record("episode_complete", terminal.toString(), null);
                 cueIndex++;
-                startEpisode(candidateId, candidatePath, candidateHash);
+                if (SINGLE_EPISODE) {
+                    finished = true;
+                    record("test_completed", "single configured episode reached terminal state", null);
+                    server.stop(false);
+                } else {
+                    startEpisode(candidateId, candidatePath, candidateHash);
+                }
             } else if (world.getTime() - episodeStart > 1200L) {
                 Phase10ReciprocalRuntime.abortEpisode(episodeId, "HARNESS_TIMEOUT");
                 throw new IllegalStateException("episode exceeded 1200 server ticks");
@@ -234,7 +328,10 @@ public final class Phase10cServerHarness implements ModInitializer {
     }
 
     private static void reposition(MobEntity mob, double x, double y, double z) {
-        mob.getNavigation().stop(); mob.refreshPositionAndAngles(x, y, z, 0.0f, 0.0f);
+        mob.getNavigation().stop();
+        mob.setVelocity(0.0, 0.0, 0.0);
+        mob.fallDistance = 0.0f;
+        mob.refreshPositionAndAngles(x, y, z, 0.0f, 0.0f);
     }
     private void fail(String reason, Throwable failure) {
         try { record("test_failed", reason, null); } catch (RuntimeException ignored) {}

@@ -62,10 +62,19 @@ public final class SkeletonContributionLedger {
     public synchronized void advance(long tick, double decayFactor, boolean propagationEnabled,
                                      int maxHops, double propagationDecay,
                                      java.util.function.BiPredicate<Integer, Integer> isChunkLoaded) {
+        advance(tick, decayFactor, propagationEnabled, maxHops, propagationDecay,
+            isChunkLoaded, null);
+    }
+
+    public synchronized void advance(long tick, double decayFactor, boolean propagationEnabled,
+                                     int maxHops, double propagationDecay,
+                                     java.util.function.BiPredicate<Integer, Integer> isChunkLoaded,
+                                     java.util.function.Predicate<ChunkPos> includeChunk) {
         List<SkeletonContribution> snapshot = new ArrayList<>(working.values());
         List<SkeletonContribution> additions = new ArrayList<>();
         List<Long> removals = new ArrayList<>();
         for (SkeletonContribution entry : snapshot) {
+            if (includeChunk != null && !includeChunk.test(entry.chunk())) continue;
             if (entry.isStale(tick)) {
                 removals.add(entry.ledgerId());
                 expiredCount++;
@@ -87,6 +96,7 @@ public final class SkeletonContributionLedger {
                     int nz = entry.chunk().z + off[1];
                     if (!isChunkLoaded.test(nx, nz)) continue;
                     ChunkPos neighbor = new ChunkPos(nx, nz);
+                    if (includeChunk != null && !includeChunk.test(neighbor)) continue;
                     if (neighbor.equals(entry.originChunk())) continue;
                     if (neighbor.equals(entry.chunk())) continue;
                     if (hasCoverage(snapshot, additions, entry.originId(), neighbor)) continue;

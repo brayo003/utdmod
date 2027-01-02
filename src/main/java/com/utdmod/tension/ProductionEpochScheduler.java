@@ -115,9 +115,13 @@ public final class ProductionEpochScheduler {
      */
     public int onBoundary(long tick) {
         currentTick = tick;
-        data.advanceSkeletonContributions(world, tick);
+        // While a Phase 10 experiment owns a chunk region, the experiment publishes those
+        // epochs through the authoritative integration path. The global scheduler continues
+        // to advance and integrate every chunk outside that experiment region.
+        data.advanceSkeletonContributions(world, tick,
+            pos -> !data.isExperimentOwned(pos));
         List<ChunkPos> candidates = data.collectLoadedIntegrationCandidates(
-            (x, z) -> world.isChunkLoaded(x, z));
+            (x, z) -> world.isChunkLoaded(x, z) && !data.isExperimentOwned(x, z));
         int budget = candidates.isEmpty()
             ? 1
             : (int) Math.max(1L, (candidates.size() + (long) divisor - 1L) / divisor);
@@ -179,6 +183,17 @@ public final class ProductionEpochScheduler {
 
     /** Number of logical epochs fully committed since this scheduler was created. */
     public long committedSteps() { return committedSteps; }
+
+    /**
+     * Continue epoch identity after an externally published epoch (for example an
+     * experiment-scoped initialization snapshot) so subsequent scheduler publications are
+     * strictly newer than the externally published epoch.
+     */
+    public void continueAfterPublishedEpoch(long publishedEpochId) {
+        if (publishedEpochId >= nextEpochId) {
+            nextEpochId = publishedEpochId + 1L;
+        }
+    }
 
     /** Candidates from the most recently committed epoch. Used to drive interpretation. */
     public List<ChunkPos> lastCommittedCandidates() { return lastCommittedCandidates; }

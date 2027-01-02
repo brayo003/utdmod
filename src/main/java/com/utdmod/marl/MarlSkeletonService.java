@@ -167,6 +167,17 @@ public final class MarlSkeletonService {
             originX, originY, originZ, branchDistance);
     }
 
+    public static Phase10ReciprocalRuntime.Activation activateReciprocalExperiment(
+            ServerWorld world, String experimentId, String candidateId,
+            java.nio.file.Path modelPath, String expectedSha256,
+            java.util.UUID agentA, java.util.UUID agentB, double cueA, double cueB,
+            double originX, double originY, double originZ, double branchDistance,
+            String condition) {
+        return Phase10ReciprocalRuntime.activate(world, experimentId, candidateId,
+            modelPath, expectedSha256, agentA, agentB, cueA, cueB,
+            originX, originY, originZ, branchDistance, condition);
+    }
+
     /** Test seam: rebuild controller after config changes. Does not enable the feature. */
     public static synchronized void resetForTests() {
         telemetry = new MarlTelemetry();
@@ -326,10 +337,14 @@ public final class MarlSkeletonService {
                 Phase10Observation obs;
                 try {
                     if (experiment != null) {
+                        String condition = Phase10ReciprocalRuntime.conditionFor(mob.getUuid());
+                        Phase9Channels channels = com.utdmod.marl.phase10.Phase10ExperimentCondition
+                            .channels(condition, Phase10ObservationConfig.channels());
                         obs = com.utdmod.marl.phase10.Phase10TaskObservationAdapter.sample(
                             data, chunkPos.x, chunkPos.z, mob.getX(), mob.getZ(), tick,
                             stageId, experiment.originChunkX(), experiment.originChunkZ(),
-                            experiment.privateCue(), mob.getUuid(), Phase10ObservationConfig.channels());
+                            experiment.privateCue(), mob.getUuid(), channels);
+                        obs = Phase10ReciprocalRuntime.applyCondition(mob.getUuid(), obs);
                     } else {
                         double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
                             nextDecisionTick, nextFireTick);

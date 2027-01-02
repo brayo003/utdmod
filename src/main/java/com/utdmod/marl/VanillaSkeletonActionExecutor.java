@@ -5,6 +5,7 @@ import net.minecraft.entity.ai.RangedAttackMob;
 import net.minecraft.entity.mob.AbstractSkeletonEntity;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Items;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 /**
@@ -75,7 +76,12 @@ public final class VanillaSkeletonActionExecutor {
         int chunkZ = Math.floorDiv((int) Math.floor(z), 16);
         if (mob.getWorld().isClient
             || !mob.getWorld().isChunkLoaded(chunkX, chunkZ)) return false;
-        return mob.getNavigation().startMovingTo(x, y, z, speed);
+        // Experiment destinations are exact measured world points. Vanilla startMovingTo
+        // pathfinds with a one-block arrival radius and can stop short of the commanded
+        // point; use the same real EntityNavigation pathfinder/executor with distance 0
+        // so the settled physical position tracks the commanded destination closely.
+        var path = mob.getNavigation().findPathTo(BlockPos.ofFloored(x, y, z), 0);
+        return mob.getNavigation().startMovingAlong(path, speed);
     }
 
     private static Vec3d horizontalAway(MobEntity mob, LivingEntity target, double distance) {

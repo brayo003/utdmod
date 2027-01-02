@@ -30,7 +30,7 @@ import java.util.UUID;
 /** Server-thread-owned lifecycle and evidence bridge for explicit reciprocal episodes. */
 public final class Phase10ReciprocalRuntime {
     /** Keep a send and its return within the existing production contribution TTL. */
-    public static final double EXPERIMENT_NAVIGATION_SPEED = 3.0;
+    public static final double EXPERIMENT_NAVIGATION_SPEED = 1.0;
     public record Activation(boolean active, String episodeId, String reason,
                              String candidateId, String verifiedSha256) {}
     public record Assignment(String episodeId, int stageId, UUID agentId, double privateCue,
@@ -41,11 +41,12 @@ public final class Phase10ReciprocalRuntime {
     private static long ids;
 
     private static final class Episode {
-        final String experimentId, episodeId, candidateId, sha256;
+        final String experimentId, episodeId, candidateId, sha256, condition;
         final ServerWorld world;
         final Phase10ReciprocalCoordinator coordinator;
         final UUID a, b;
         final double cueA, cueB, x, y, z, distance;
+        final int originChunkX, originChunkZ;
         long stageStartedTick;
         SkeletonAction selectedAction;
         Phase10Observation receiverObservation;
@@ -60,12 +61,15 @@ public final class Phase10ReciprocalRuntime {
         final java.util.Set<String> processedExecutions = new java.util.HashSet<>();
 
         Episode(String experimentId, String episodeId, String candidateId, String sha256,
-                ServerWorld world, UUID a, UUID b, double cueA, double cueB,
-                double x, double y, double z, double distance, long tick) {
+                String condition, ServerWorld world, UUID a, UUID b, double cueA, double cueB,
+                double x, double y, double z, double distance, long tick,
+                int originChunkX, int originChunkZ) {
             this.experimentId = experimentId; this.episodeId = episodeId;
-            this.candidateId = candidateId; this.sha256 = sha256; this.world = world;
+            this.candidateId = candidateId; this.sha256 = sha256;
+            this.condition = condition; this.world = world;
             this.a = a; this.b = b; this.cueA = cueA; this.cueB = cueB;
             this.x = x; this.y = y; this.z = z; this.distance = distance;
+            this.originChunkX = originChunkX; this.originChunkZ = originChunkZ;
             this.stageStartedTick = tick;
             double[][] points = new double[6][2];
             for (int i = 0; i < 6; i++) points[i] = new double[]{x, z};
@@ -104,7 +108,19 @@ public final class Phase10ReciprocalRuntime {
             String candidateId, Path modelPath, String expectedSha256,
             UUID agentA, UUID agentB, double cueA, double cueB,
             double originX, double originY, double originZ, double branchDistance) {
+        return activate(world, experimentId, candidateId, modelPath, expectedSha256,
+            agentA, agentB, cueA, cueB, originX, originY, originZ, branchDistance,
+            Phase10ExperimentCondition.FULL);
+    }
+
+    public static synchronized Activation activate(ServerWorld world, String experimentId,
+            String candidateId, Path modelPath, String expectedSha256,
+            UUID agentA, UUID agentB, double cueA, double cueB,
+            double originX, double originY, double originZ, double branchDistance,
+            String condition) {
         if (world == null || !world.getServer().isOnThread()) return rejected("SERVER_THREAD_REQUIRED");
+        if (condition == null || !Phase10ExperimentCondition.isSupported(condition))
+            return rejected("INVALID_EXPERIMENT_CONDITION");
         if (!MarlSkeletonConfig.enabled || !MarlSkeletonConfig.isPhase10Enabled()) {
             return rejected("PHASE10_CONTROLLER_NOT_ENABLED");
         }
@@ -154,10 +170,25 @@ public final class Phase10ReciprocalRuntime {
             || !model.policyId().equals(MarlSkeletonService.controller().policyId())) {
             return rejected("ACTIVE_CONTROLLER_CANDIDATE_MISMATCH");
         }
+        // Experiment-scoped initialization contract: materialize and publish the same 9x9
+        // candidate region used by the headless simulator before any observation can be taken.
+        ChunkTensionData activationData = ChunkTensionData.getServerState(world);
+        if (activationData.hasExperimentIntegrationRegion())
+            return rejected("EXPERIMENT_REGION_ALREADY_ACTIVE");
+        activationData.setExperimentIntegrationRegion(originChunkX, originChunkZ,
+            Phase10ExperimentSubstrate.REGION_RADIUS_CHUNKS);
+        Phase10ExperimentSubstrate.Initialization initialization =
+            Phase10ExperimentSubstrate.initialize(activationData, world,
+                originChunkX, originChunkZ);
+        if (activationData.getProductionScheduler() != null) {
+            activationData.getProductionScheduler()
+                .continueAfterPublishedEpoch(initialization.publishedEpochId());
+        }
         String episodeId = experimentId + "-" + (++ids) + "-" + world.getTime();
         Episode episode = new Episode(experimentId, episodeId, candidateId,
-            expectedSha256.toLowerCase(java.util.Locale.ROOT), world, agentA, agentB,
-            cueA, cueB, originX, originY, originZ, branchDistance, world.getTime());
+            expectedSha256.toLowerCase(java.util.Locale.ROOT), condition, world, agentA, agentB,
+            cueA, cueB, originX, originY, originZ, branchDistance, world.getTime(),
+            originChunkX, originChunkZ);
         EPISODES.put(episodeId, episode); CLAIMS.put(agentA, episode); CLAIMS.put(agentB, episode);
         Phase10Telemetry.event("RECIPROCAL_EXPERIMENT_ACTIVATED", Phase10Telemetry.fields(
             "experiment_id", experimentId, "episode_id", episodeId,
@@ -165,7 +196,14 @@ public final class Phase10ReciprocalRuntime {
             "expected_sha256", expectedSha256, "actual_sha256", expectedSha256,
             "observation_schema", model.observationSchemaId(), "observation_dimension", model.observationDimension(),
             "action_schema", model.actionSchemaId(), "agent_a_uuid", agentA.toString(),
-            "agent_b_uuid", agentB.toString(), "active", true));
+            "agent_b_uuid", agentB.toString(), "active", true,
+            "condition", condition, "origin_chunk_x", originChunkX, "origin_chunk_z", originChunkZ,
+            "initialization_candidates", initialization.candidates().size(),
+            "initialization_materialized", initialization.materialized().size(),
+            "initialization_existing", initialization.existing().size(),
+            "initialization_unloaded", initialization.unloaded().size(),
+            "initialization_published_epoch", initialization.publishedEpochId(),
+            "initialization_published_tick", initialization.publishedTick()));
         return new Activation(true, episodeId, "ACTIVATED", candidateId, expectedSha256);
     }
 
@@ -224,6 +262,18 @@ public final class Phase10ReciprocalRuntime {
             else dx = -distance;
         } else return null;
         return new Destination(x + dx, y, z + dz);
+    }
+
+    /** Active causal-control condition for the episode claiming this agent, FULL when none. */
+    public static synchronized String conditionFor(UUID id) {
+        Episode e = CLAIMS.get(id);
+        return e == null ? Phase10ExperimentCondition.FULL : e.condition;
+    }
+
+    /** Applies the episode condition to a freshly built production observation. */
+    public static synchronized Phase10Observation applyCondition(UUID id,
+            Phase10Observation observation) {
+        return Phase10ExperimentCondition.apply(conditionFor(id), observation);
     }
 
     /** Called before inference. Receiver stages are held until exact published provenance exists. */
@@ -287,6 +337,10 @@ public final class Phase10ReciprocalRuntime {
             SubstrateEventSink.ApplyResult applied = SkeletonContributionService.submit(e.world, payload);
             if (!applied.applied || applied.ledgerId < 0) { abort(e, "CONTRIBUTION_REJECTED"); return; }
             e.ledgerId = applied.ledgerId; e.accepted = true;
+            // Stage-boundary experiment publication: integrate the experiment-owned region
+            // through the authoritative Java lifecycle, matching the headless stage cadence.
+            Phase10ExperimentSubstrate.publishExperimentEpoch(
+                ChunkTensionData.getServerState(e.world), e.world, e.originChunkX, e.originChunkZ);
             // Hold this stage after arrival. The contributor must not execute or submit
             // again while production is still processing the accepted working-ledger row.
             e.waitingForPublication = true;
@@ -384,6 +438,14 @@ public final class Phase10ReciprocalRuntime {
     }
     private static void release(Episode e) {
         EPISODES.remove(e.episodeId); CLAIMS.remove(e.a, e); CLAIMS.remove(e.b, e);
+        boolean anySameWorld = false;
+        for (Episode other : EPISODES.values()) {
+            if (other.world == e.world) { anySameWorld = true; break; }
+        }
+        if (!anySameWorld && e.world != null) {
+            ChunkTensionData state = ChunkTensionData.getServerState(e.world);
+            if (state != null) state.clearExperimentIntegrationRegion();
+        }
     }
     public static synchronized void clearForTests() { abortAll("TEST_RESET"); EPISODES.clear(); CLAIMS.clear(); }
 }

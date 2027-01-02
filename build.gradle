@@ -257,6 +257,10 @@ loom {
             vmArg "-Dutd.phase10.candidateSha256=${project.findProperty('phase10cCandidateSha256') ?: ''}"
             vmArg "-Dutd.phase10.telemetry_dir=${project.findProperty('phase10cTelemetryDir') ?: file("${buildDir}/phase10c-telemetry")}"
             vmArg "-Dutd.phase10.artifactDir=${project.findProperty('phase10cArtifactDir') ?: file("${buildDir}/phase10c-server-artifacts")}"
+            vmArg "-Dutd.phase10.condition=${project.findProperty('phase10cCondition') ?: 'FULL'}"
+            if (project.hasProperty('phase10cCues')) vmArg "-Dutd.phase10.cues=${project.property('phase10cCues')}"
+            if (project.hasProperty('phase10cSingleEpisode')) vmArg "-Dutd.phase10.singleEpisode=${project.property('phase10cSingleEpisode')}"
+            if (project.hasProperty('phase10cAllowAbort')) vmArg "-Dutd.phase10.allowAbort=${project.property('phase10cAllowAbort')}"
         }
     }
 }

@@ -126,6 +126,13 @@ public class ChunkTensionData extends PersistentState {
     private volatile Map<ChunkPos, SubstrateState> publishedSubstrateSnapshot;
     private volatile long publishedEpochId;
     private volatile long publishedTick;
+    // Experiment-scoped integration ownership. When set, the global production scheduler
+    // neither integrates nor advances contribution-ledger entries inside this square region;
+    // the active experiment publishes those epochs through the authoritative integration path.
+    private volatile boolean experimentRegionActive;
+    private volatile int experimentRegionCenterX;
+    private volatile int experimentRegionCenterZ;
+    private volatile int experimentRegionRadius;
     /**
      * Versioned skeleton contribution ledger. Updated only through the authoritative
      * SubstrateEventSink; publication is atomic with each completed substrate epoch.
@@ -416,13 +423,20 @@ public class ChunkTensionData extends PersistentState {
      * substrate integration boundary; publication happens with the epoch commit.
      */
     public void advanceSkeletonContributions(ServerWorld world, long tick) {
+        advanceSkeletonContributions(world, tick, null);
+    }
+
+    /** Advances only ledger entries whose chunk matches {@code includeChunk}; null means all. */
+    public void advanceSkeletonContributions(ServerWorld world, long tick,
+            java.util.function.Predicate<ChunkPos> includeChunk) {
         skeletonContributions.advance(
             tick,
             SkeletonContributionConfig.decayFactor,
             SkeletonContributionConfig.propagationEnabled,
             SkeletonContributionConfig.propagationMaxHops,
             SkeletonContributionConfig.propagationDecay,
-            (x, z) -> world == null || world.isChunkLoaded(x, z));
+            (x, z) -> world == null || world.isChunkLoaded(x, z),
+            includeChunk);
     }
 
     // ---- Production scheduler lifecycle ----
@@ -456,6 +470,46 @@ public class ChunkTensionData extends PersistentState {
     /** Monotonically increasing identity of the last published epoch, or 0 if none. */
     public long getPublishedEpochId() {
         return publishedEpochId;
+    }
+
+    /**
+     * Reserve epoch identifiers at or above {@code minimumNext} for the synchronous
+     * integration path. Used by experiment-scoped initialization so a publication made after
+     * the production scheduler has advanced cannot move the epoch id backwards.
+     */
+    public long reserveNextIntegrationEpochId(long minimumNext) {
+        if (minimumNext > nextIntegrationEpochId) {
+            nextIntegrationEpochId = minimumNext;
+        }
+        return nextIntegrationEpochId;
+    }
+
+    /** Marks an experiment-owned chunk region excluded from global scheduler integration. */
+    public void setExperimentIntegrationRegion(int originChunkX, int originChunkZ, int radius) {
+        if (radius < 0) throw new IllegalArgumentException("radius must be non-negative");
+        this.experimentRegionCenterX = originChunkX;
+        this.experimentRegionCenterZ = originChunkZ;
+        this.experimentRegionRadius = radius;
+        this.experimentRegionActive = true;
+    }
+
+    public void clearExperimentIntegrationRegion() {
+        this.experimentRegionActive = false;
+    }
+
+    public boolean hasExperimentIntegrationRegion() {
+        return experimentRegionActive;
+    }
+
+    public boolean isExperimentOwned(ChunkPos pos) {
+        return pos != null && isExperimentOwned(pos.x, pos.z);
+    }
+
+    public boolean isExperimentOwned(int chunkX, int chunkZ) {
+        if (!experimentRegionActive) return false;
+        int radius = experimentRegionRadius;
+        return Math.abs(chunkX - experimentRegionCenterX) <= radius
+            && Math.abs(chunkZ - experimentRegionCenterZ) <= radius;
     }
 
     /** Server tick at which the last epoch was published, or 0 if none. */
@@ -882,7 +936,13 @@ public class ChunkTensionData extends PersistentState {
      * apply order are unchanged from the previous inline implementation.
      */
     public void integrateAllSubstrateStates(ServerWorld world, Iterable<ChunkPos> positions) {
-        advanceSkeletonContributions(world, TensionTraceClock.getServerTick());
+        integrateAllSubstrateStates(world, positions, null);
+    }
+
+    /** Integration variant restricting contribution-ledger lifecycle to matching chunks. */
+    public void integrateAllSubstrateStates(ServerWorld world, Iterable<ChunkPos> positions,
+            java.util.function.Predicate<ChunkPos> contributionFilter) {
+        advanceSkeletonContributions(world, TensionTraceClock.getServerTick(), contributionFilter);
         ParameterSet parameters = ParameterSet.runtime();
 
         List<ChunkPos> candidates = new ArrayList<>();

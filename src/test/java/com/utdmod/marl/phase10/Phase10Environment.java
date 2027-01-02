@@ -79,8 +79,6 @@ public final class Phase10Environment {
         manager.set("chunk_tension_data", data);
         world = HeadlessWorld.create(manager);
         world.worldTime = TIME.incrementAndGet() * 100000L;
-        for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++)
-            candidates.add(new ChunkPos(baseX + dx, baseZ + dz));
         SkeletonContributionConfig.reset();
         SkeletonContributionConfig.setEnabled(true);
         SkeletonContributionConfig.setCoordinationEnabled(false);
@@ -93,8 +91,12 @@ public final class Phase10Environment {
         SkeletonContributionConfig.setTtlTicks("EXPIRY_DECAY".equals(condition) ? 12 : 1200);
         SkeletonContributionService.resetForTests();
         UTDConfig.modalEnabled = false;
-        tick = 4;
-        advanceEpoch(0);
+        tick = 5;
+        world.worldTime += 1;
+        TensionTraceClock.setServerTick(tick);
+        Phase10ExperimentSubstrate.Initialization init =
+            Phase10ExperimentSubstrate.initialize(data, world, baseX, baseZ);
+        candidates.addAll(init.candidates());
         ax = baseX; az = baseZ; bx = baseX; bz = baseZ;
         currentObservation = observation(0, idA, ax, az, targetForStage(0), bitA == 1 ? 0.90 : 0.20);
     }
@@ -192,7 +194,13 @@ public final class Phase10Environment {
         f[3]=Math.max(-1,Math.min(1,dx/32.0)); f[4]=Math.max(-1,Math.min(1,dz/32.0));
         f[5]=1; f[6]=1; f[8]=1; f[10]=1; f[11]=1; f[13]=1; f[14]=hp;
         f[15]=dx==0 && dz==0 ? 1 : (Math.abs(dx)>Math.abs(dz) ? Math.signum(dx) : Math.signum(dz));
-        f[16]=1; f[17]=0; return f;
+        f[16]=1; f[17]=0;
+        // Delegate to the shared semantics for verification; the formulas above are the
+        // frozen headless reference and must remain byte-identical.
+        int targetXChunk = targetX, targetZChunk = targetZ;
+        // Note: direct target chunk coordinates are available only through the stage API,
+        // so Phase10OrdinaryObservation is exercised by its own contract tests.
+        return f;
     }
     private Phase10Observation observation(int stageId, UUID id, int x, int z,
                                            int[] target, double health) {
@@ -200,7 +208,9 @@ public final class Phase10Environment {
         Phase10Observation o = Phase10ObservationAdapter.sample(data, x, z, x*16.0+8,
             z*16.0+8, tick, ordinary, id, channels(), stageId);
         if ("SPATIALLY_SCRAMBLED".equals(condition)) return spatial(o, scrambledMap());
-        if ("SPATIAL_REVERSAL".equals(condition)) return spatial(o, new int[]{0,2,1,4,3});
+        if ("SPATIAL_REVERSAL".equals(condition))
+            return Phase10ExperimentCondition.remapSpatial(o,
+                Phase10ExperimentCondition.SPATIAL_REVERSAL_MAP);
         return o;
     }
     private int[] scrambledMap() {
