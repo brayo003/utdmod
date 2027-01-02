@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
+import net.minecraft.entity.ai.pathing.EntityNavigation;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Items;
 import net.minecraft.server.MinecraftServer;
@@ -58,6 +59,7 @@ public final class Phase10ReciprocalRuntime {
         boolean accepted;
         boolean commandPending;
         boolean waitingForPublication;
+        long lastNavigationReinforcementTick = -1000L;
         final java.util.Set<String> processedExecutions = new java.util.HashSet<>();
 
         Episode(String experimentId, String episodeId, String candidateId, String sha256,
@@ -374,6 +376,11 @@ public final class Phase10ReciprocalRuntime {
                     abort(e, "AGENT_UNAVAILABLE"); continue;
                 }
                 long tick = com.utdmod.core.TensionTraceClock.getServerTick();
+                Phase10ReciprocalCoordinator.Stage activeStage = e.coordinator.current();
+                if (activeStage != null) {
+                    MobEntity activeMob = skeleton(e.world, activeStage.agentId());
+                    if (activeMob != null) maintainExperimentNavigation(e, activeStage, activeMob, tick);
+                }
                 if (tick - e.stageStartedTick > 240) { abort(e, "STAGE_TIMEOUT"); continue; }
                 int stage = e.coordinator.stageId();
                 if ((stage == 0 || stage == 4) && e.accepted && e.ledgerId != null) {
@@ -401,6 +408,41 @@ public final class Phase10ReciprocalRuntime {
                 }
             }
         }
+    }
+
+    /**
+     * Preserve an already-selected production movement command when an enabled vanilla AI
+     * movement goal starts its own navigation path. The policy decision, measured destination,
+     * settlement requirements, and AI remain untouched; only the active experiment path is
+     * reasserted after an observed override, with bounded retry when navigation stalls outside
+     * the arrival tolerance. Arrived/settling commands are never disturbed.
+     */
+    private static void maintainExperimentNavigation(Episode e,
+            Phase10ReciprocalCoordinator.Stage stage, MobEntity mob, long tick) {
+        if (!e.commandPending || e.selectedAction == null) return;
+        Destination dest = destinationForStage(stage.stageId(), e.selectedAction,
+            e.x, e.y, e.z, e.distance);
+        if (dest == null) return;
+        EntityNavigation navigation = mob.getNavigation();
+        if (navigation == null) return;
+        net.minecraft.entity.ai.pathing.Path path = navigation.getCurrentPath();
+        boolean following = navigation.isFollowingPath();
+        boolean targetNearDestination = false;
+        if (path != null && !path.isFinished() && path.getTarget() != null) {
+            double dx = (path.getTarget().getX() + 0.5) - dest.x();
+            double dz = (path.getTarget().getZ() + 0.5) - dest.z();
+            targetNearDestination = Math.hypot(dx, dz)
+                <= Phase10ExecutionTracker.ARRIVAL_TOLERANCE_BLOCKS;
+        }
+        double remaining = Math.hypot(mob.getX() - dest.x(), mob.getZ() - dest.z());
+        boolean overridden = (following && !targetNearDestination)
+            || (navigation.isIdle()
+                && remaining > Phase10ExecutionTracker.ARRIVAL_TOLERANCE_BLOCKS);
+        if (!overridden) return;
+        if (tick - e.lastNavigationReinforcementTick < 2L) return;
+        e.lastNavigationReinforcementTick = tick;
+        com.utdmod.marl.VanillaSkeletonActionExecutor.applyToDestination(
+            mob, dest.x(), dest.y(), dest.z(), EXPERIMENT_NAVIGATION_SPEED);
     }
 
     private static void afterTransition(Episode e, long tick) {

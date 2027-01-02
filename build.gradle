@@ -262,6 +262,26 @@ loom {
             if (project.hasProperty('phase10cSingleEpisode')) vmArg "-Dutd.phase10.singleEpisode=${project.property('phase10cSingleEpisode')}"
             if (project.hasProperty('phase10cAllowAbort')) vmArg "-Dutd.phase10.allowAbort=${project.property('phase10cAllowAbort')}"
         }
+        phase10dServer {
+            server()
+            name 'Phase 10D Natural-Terrain Dedicated Server'
+            def isolatedRunPath = (project.findProperty('phase10dRunDir')
+                ?: file("${buildDir}/phase10d-server").absolutePath).toString()
+            runDir(isolatedRunPath)
+            source sourceSets.phase10cIntegration
+            vmArg "-Duser.dir=${isolatedRunPath}"
+            vmArg "-Dfabric.gameDir=${isolatedRunPath}"
+            vmArg '-Dutd.phase10d.integration=true'
+            vmArg "-Dutd.phase10d.runId=${project.findProperty('phase10dRunId') ?: 'phase10d-run'}"
+            vmArg "-Dutd.phase10d.candidatePath=${project.findProperty('phase10dCandidatePath') ?: ''}"
+            vmArg "-Dutd.phase10d.candidateSha256=${project.findProperty('phase10dCandidateSha256') ?: ''}"
+            vmArg "-Dutd.phase10d.condition=${project.findProperty('phase10dCondition') ?: 'FULL'}"
+            vmArg "-Dutd.phase10.telemetry_dir=${project.findProperty('phase10dTelemetryDir') ?: file("${buildDir}/phase10d-telemetry")}"
+            vmArg "-Dutd.phase10d.artifactDir=${project.findProperty('phase10dArtifactDir') ?: file("${buildDir}/phase10d-server-artifacts")}"
+            if (project.hasProperty('phase10dCues')) vmArg "-Dutd.phase10d.cues=${project.property('phase10dCues')}"
+            if (project.hasProperty('phase10dSingleEpisode')) vmArg "-Dutd.phase10d.singleEpisode=${project.property('phase10dSingleEpisode')}"
+            if (project.hasProperty('phase10dScanOnly')) vmArg "-Dutd.phase10d.scanOnly=${project.property('phase10dScanOnly')}"
+        }
     }
 }
 
@@ -286,6 +306,32 @@ view-distance=4
 simulation-distance=4
 motd=Phase 10C disposable integration server
 '''.trim() + '\n', 'UTF-8')
+    }
+}
+
+tasks.named('runPhase10dServer') {
+    dependsOn tasks.named('phase10cIntegrationClasses')
+    def isolatedServerDir = file(project.findProperty('phase10dRunDir')
+        ?: "${buildDir}/phase10d-server").absoluteFile
+    workingDir = isolatedServerDir
+    doFirst {
+        isolatedServerDir.mkdirs()
+        new File(isolatedServerDir, 'eula.txt').setText('eula=true\n', 'UTF-8')
+        def seed = project.findProperty('phase10dSeed') ?: '101002'
+        new File(isolatedServerDir, 'server.properties').setText("""
+level-name=phase10d-world
+level-seed=${seed}
+level-type=minecraft:normal
+generate-structures=true
+difficulty=easy
+server-port=0
+online-mode=false
+enable-command-block=true
+spawn-protection=0
+view-distance=4
+simulation-distance=4
+motd=Phase 10D natural-terrain dedicated server
+""".trim() + '\n', 'UTF-8')
     }
 }
 
