@@ -65,6 +65,19 @@ public final class VanillaSkeletonActionExecutor {
         }
     }
 
+    /** Explicit experiment-only navigation command to a measured world destination. */
+    public static boolean applyToDestination(MobEntity mob, double x, double y, double z,
+                                             double speed) {
+        if (mob == null || !mob.isAlive() || mob.getNavigation() == null
+            || !Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)
+            || !Double.isFinite(speed) || speed <= 0.0) return false;
+        int chunkX = Math.floorDiv((int) Math.floor(x), 16);
+        int chunkZ = Math.floorDiv((int) Math.floor(z), 16);
+        if (mob.getWorld().isClient
+            || !mob.getWorld().isChunkLoaded(chunkX, chunkZ)) return false;
+        return mob.getNavigation().startMovingTo(x, y, z, speed);
+    }
+
     private static Vec3d horizontalAway(MobEntity mob, LivingEntity target, double distance) {
         Vec3d delta = mob.getPos().subtract(target.getPos());
         Vec3d horizontal = new Vec3d(delta.x, 0.0, delta.z);

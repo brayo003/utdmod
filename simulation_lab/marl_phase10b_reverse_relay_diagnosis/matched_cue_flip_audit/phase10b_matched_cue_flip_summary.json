@@ -1,0 +1,4310 @@
+{
+  "experiment_id": "phase10b_matched_cue_flip_audit_20270102",
+  "created_utc": "2027-01-01T22:11:56.279917+00:00",
+  "branch": "defect-correction-baseline",
+  "git_head": "e8bc5f52c00e285158137e7f87e4f536466c802e",
+  "checkpoint_files": {
+    "seed101001_episode1664": {
+      "path": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101001_20270101T184835Z/phase10_shared_seed101001_episode001664.model.json",
+      "sha256": "54fbdfc45449a29af6700cfd37200eec97d43f26f2fdc956021899acbabf8d9a",
+      "training_seed": 101001,
+      "episodes_done": 1664,
+      "hidden_size": 64,
+      "normalizer_sha256": "a0214817474dde328559446e6dad5b1924431eaea065cfc9386f3ebcab564ed4",
+      "parameter_sha256": "3f7c8473978fa78241fe8262f140360aaffc3c1937ad9500114723829b0c5488"
+    },
+    "seed101002_episode60000": {
+      "path": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101002_20270101T190520Z/phase10_shared_seed101002_episode060000.model.json",
+      "sha256": "400c12db1a19561d7644a3b2a1fa5c334377481130f49000e2a18dea34932751",
+      "training_seed": 101002,
+      "episodes_done": 60000,
+      "hidden_size": 96,
+      "normalizer_sha256": "b5670da29db5d0999da1203be37dd99cda559200c90b2ab46f132d9aa38fe8f3",
+      "parameter_sha256": "8798a3bf58d103949b70b819704da70381a47003a644cb7b22dd61dba228e2db"
+    }
+  },
+  "input_artifact_hashes": {
+    "stage_specific_report": "90aa1f7c762f3a4c6c1443288880a6cc711423a31d9a49a57a35823cca165d11",
+    "stage_specific_raw": "74e0240ead6dee6f99f1c552bdcc345a36702172e1635542fd26edecb782a01c",
+    "stage_specific_summary": "50dcc6d242ecc470a9055e19f2d440354f0f3fb372d85c2752b43f0d205e1f94",
+    "stage_specific_cue_probe": "5adb88e51877ec087ee0a56326287188ab24f7c2518a991a80155bbaf3393ba2",
+    "heldout_feature_contexts": "25f77c54fb15098a0478e447540f20f8a173618ad318ddae611228cc2548132d",
+    "receiver_pair_contexts": "a2c56d8469cee121d734c1b2468fa2eb01461d6f1e2dbf658de4b71cb49d261d"
+  },
+  "heldout_contexts": {
+    "count": 64,
+    "actual_private_bit_counts": {
+      "0": 32,
+      "1": 32
+    },
+    "joint_bit_counts": {
+      "00": 16,
+      "01": 16,
+      "10": 16,
+      "11": 16
+    },
+    "seed_ids": [
+      72000000,
+      72000001,
+      72000002,
+      72000003,
+      72000004,
+      72000005,
+      72000006,
+      72000007,
+      72000008,
+      72000009,
+      72000010,
+      72000011,
+      72000012,
+      72000013,
+      72000014,
+      72000015,
+      72000016,
+      72000017,
+      72000018,
+      72000019,
+      72000020,
+      72000021,
+      72000022,
+      72000023,
+      72000024,
+      72000025,
+      72000026,
+      72000027,
+      72000028,
+      72000029,
+      72000030,
+      72000031,
+      72000032,
+      72000033,
+      72000034,
+      72000035,
+      72000036,
+      72000037,
+      72000038,
+      72000039,
+      72000040,
+      72000041,
+      72000042,
+      72000043,
+      72000044,
+      72000045,
+      72000046,
+      72000047,
+      72000048,
+      72000049,
+      72000050,
+      72000051,
+      72000052,
+      72000053,
+      72000054,
+      72000055,
+      72000056,
+      72000057,
+      72000059,
+      72000060,
+      72000062,
+      72000065,
+      72000067,
+      72000070
+    ],
+    "pairing_rule": "For each exact held-out B_PRIVATE_SEND observation, copy it twice and change only feature 14: 0.20 versus 0.90. No observations are joined across episodes."
+  },
+  "semantic_source_indices": {
+    "published_activation": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      55,
+      61,
+      67,
+      73,
+      79
+    ],
+    "target_information_ledger": [
+      57,
+      59,
+      63,
+      65,
+      69,
+      71,
+      75,
+      77,
+      81,
+      83
+    ],
+    "both": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      55,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83
+    ]
+  },
+  "conditions": {
+    "unmodified": "no mask",
+    "activation_mask_B_PRIVATE_SEND": "mask all activation duplicate indices at stage 4 only",
+    "ledger_mask_B_PRIVATE_SEND": "mask total and target ledger indices at stage 4 only",
+    "both_sources_mask_B_PRIVATE_SEND": "mask both semantic sources at stage 4 only",
+    "activation_sources_global_reference": "mask activation duplicate indices at all stages",
+    "target_ledger_global_reference": "mask ledger duplicate indices at all stages",
+    "both_sources_global_reference": "mask both sources at all stages; stage-4 input transform matches stage-4-only condition"
+  },
+  "checkpoints": {
+    "seed101001_episode1664": {
+      "unmodified": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 32,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "selected_action_changed_on_cue_flip": 32,
+        "cue_flip_action_change_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "mean_probabilities_lowcue": [
+          0.0011083641174143737,
+          0.003686878290488636,
+          0.9924261938719391,
+          0.000599798761851082,
+          0.0009024991744779926,
+          0.00046606358588552365,
+          0.0008102021979430757
+        ],
+        "mean_probabilities_highcue": [
+          0.0076836306534197206,
+          0.31608170158487475,
+          0.6499685667140314,
+          0.005324113430901656,
+          0.007564299862826693,
+          0.004907701561187582,
+          0.00846998619275867
+        ],
+        "mean_correct_probability": {
+          "low": 0.9924261938719392,
+          "high": 0.3160817015848747
+        },
+        "mean_incorrect_probability": {
+          "low": 0.0036868782904886342,
+          "high": 0.6499685667140311
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.31239482329438606,
+            "bootstrap95": [
+              0.23477306810942924,
+              0.39001657847934285
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.34245762715790823,
+            "bootstrap95": [
+              0.26188209947952623,
+              0.42303315483629034
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 7.357029466093504,
+          "high_approach_minus_retreat": -2.770344079531043
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.31239482329438606,
+            "bootstrap95": [
+              0.23477306810942924,
+              0.39001657847934285
+            ]
+          },
+          "retreat": {
+            "mean": -0.34245762715790823,
+            "bootstrap95": [
+              -0.42303315483629034,
+              -0.26188209947952623
+            ]
+          },
+          "each_action": [
+            -0.04809352343922302,
+            2.023981254560675,
+            -2.562704132001783,
+            0.19066694449442095,
+            0.1455483123651309,
+            0.36514343628488544,
+            0.32243253146548045
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 4.586685386562461,
+          "bootstrap95": [
+            4.339745788936468,
+            4.833624984188455
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 7.094002763988177,
+          "mean_hidden_l2_high": 6.46141197647137,
+          "mean_low_high_hidden_delta_l2": 2.9487992427032186,
+          "hidden_delta_l2_bootstrap95": [
+            2.88163009944747,
+            3.0159683859589657
+          ],
+          "mean_low_high_hidden_cosine": 0.9083377881421837,
+          "mean_abs_activation_low_high": [
+            0.8710409761466253,
+            0.7581342357940432
+          ],
+          "saturation_fraction_low_high": [
+            0.2109375,
+            0.1953125
+          ],
+          "max_abs_preactivation_low_high": [
+            5.744455943947534,
+            5.304830967229577
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "activation_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 32,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "selected_action_changed_on_cue_flip": 32,
+        "cue_flip_action_change_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "mean_probabilities_lowcue": [
+          0.0018124988617317503,
+          0.002044631102127089,
+          0.991645714214948,
+          0.0009931635719470956,
+          0.0014380085412624881,
+          0.0009377744279177109,
+          0.0011282092800647477
+        ],
+        "mean_probabilities_highcue": [
+          0.017653997792241187,
+          0.4074500005656964,
+          0.5123406503955965,
+          0.014598626452733366,
+          0.014609121859212867,
+          0.017287955853774527,
+          0.016059647080745643
+        ],
+        "mean_correct_probability": {
+          "low": 0.9916457142149491,
+          "high": 0.40745000056569647
+        },
+        "mean_incorrect_probability": {
+          "low": 0.0020446311021270888,
+          "high": 0.512340650395596
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.4054053694635694,
+            "bootstrap95": [
+              0.3075071680706698,
+              0.503303570856469
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.47930506381935317,
+            "bootstrap95": [
+              0.38500292229714095,
+              0.5736072053415654
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 7.5319991603826,
+          "high_approach_minus_retreat": -1.1766219893611674
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.4054053694635694,
+            "bootstrap95": [
+              0.3075071680706698,
+              0.503303570856469
+            ]
+          },
+          "retreat": {
+            "mean": -0.47930506381935317,
+            "bootstrap95": [
+              -0.5736072053415654,
+              -0.38500292229714095
+            ]
+          },
+          "each_action": [
+            -0.1113798869210613,
+            2.8650019734990764,
+            -3.490375197522356,
+            0.18687600597549245,
+            0.1332598605982347,
+            0.41903985774813957,
+            0.36047195983037195
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 6.355377171021432,
+          "bootstrap95": [
+            6.115318366543647,
+            6.595435975499219
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.140202803878553,
+          "mean_hidden_l2_high": 5.6530821980560635,
+          "mean_low_high_hidden_delta_l2": 3.5768381023841225,
+          "hidden_delta_l2_bootstrap95": [
+            3.5254392533661654,
+            3.6282369514020796
+          ],
+          "mean_low_high_hidden_cosine": 0.818258588144984,
+          "mean_abs_activation_low_high": [
+            0.7173491140520709,
+            0.6411644764475416
+          ],
+          "saturation_fraction_low_high": [
+            0.0625,
+            0.03125
+          ],
+          "max_abs_preactivation_low_high": [
+            3.59510800642128,
+            3.56606101945343
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "ledger_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 32,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "selected_action_changed_on_cue_flip": 32,
+        "cue_flip_action_change_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "mean_probabilities_lowcue": [
+          0.0023385802391028255,
+          0.0010101827709981226,
+          0.9904293728049148,
+          0.0014205613213083218,
+          0.00195986819412107,
+          0.001039701315627216,
+          0.0018017333539270262
+        ],
+        "mean_probabilities_highcue": [
+          0.03619715095353237,
+          0.20553449327879422,
+          0.6239058532822114,
+          0.028462328512400596,
+          0.035159502285111964,
+          0.027444772615092178,
+          0.043295899072856255
+        ],
+        "mean_correct_probability": {
+          "low": 0.9904293728049154,
+          "high": 0.2055344932787943
+        },
+        "mean_incorrect_probability": {
+          "low": 0.001010182770998123,
+          "high": 0.6239058532822122
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.2045243105077962,
+            "bootstrap95": [
+              0.15584232179233787,
+              0.25320629922325455
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.36652351952270323,
+            "bootstrap95": [
+              0.3019921801325859,
+              0.4310548589128206
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 8.022085691815404,
+          "high_approach_minus_retreat": -2.196561797608915
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.2045243105077962,
+            "bootstrap95": [
+              0.15584232179233787,
+              0.25320629922325455
+            ]
+          },
+          "retreat": {
+            "mean": -0.36652351952270323,
+            "bootstrap95": [
+              -0.4310548589128206,
+              -0.3019921801325859
+            ]
+          },
+          "each_action": [
+            -0.000295575305614304,
+            2.4575673420411555,
+            -3.3679565521653365,
+            0.2317243735763652,
+            0.22364129252570375,
+            0.5106963684900723,
+            0.4683130099453904
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 5.82552389420649,
+          "bootstrap95": [
+            5.700882401488987,
+            5.950165386923993
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.108735410106907,
+          "mean_hidden_l2_high": 5.360360416419379,
+          "mean_low_high_hidden_delta_l2": 3.523059407512576,
+          "hidden_delta_l2_bootstrap95": [
+            3.480440112028554,
+            3.5656787029965975
+          ],
+          "mean_low_high_hidden_cosine": 0.8175525061616167,
+          "mean_abs_activation_low_high": [
+            0.7224173494756523,
+            0.5912591997593417
+          ],
+          "saturation_fraction_low_high": [
+            0.0703125,
+            0.03125
+          ],
+          "max_abs_preactivation_low_high": [
+            4.485051721457023,
+            3.0105554625733233
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "both_sources_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 64,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            64,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "selected_action_changed_on_cue_flip": 64,
+        "cue_flip_action_change_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "mean_probabilities_lowcue": [
+          0.00355209559363495,
+          0.0002902753571573463,
+          0.9868064583192662,
+          0.002467995526886171,
+          0.002422975003918359,
+          0.0023127649654906793,
+          0.0021474352336457846
+        ],
+        "mean_probabilities_highcue": [
+          0.07218492693203302,
+          0.38849495864884426,
+          0.2446686695530328,
+          0.06533187508204429,
+          0.06532733789593423,
+          0.08644768819020111,
+          0.07754454369791064
+        ],
+        "mean_correct_probability": {
+          "low": 0.9868064583192667,
+          "high": 0.3884949586488439
+        },
+        "mean_incorrect_probability": {
+          "low": 0.0002902753571573463,
+          "high": 0.24466866955303293
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.38820468329168645,
+            "bootstrap95": [
+              0.38820468329168645,
+              0.38820468329168645
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.742137788766234,
+            "bootstrap95": [
+              0.742137788766234,
+              0.742137788766234
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 8.131399228402755,
+          "high_approach_minus_retreat": 0.46237526717569727
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.38820468329168645,
+            "bootstrap95": [
+              0.38820468329168645,
+              0.38820468329168645
+            ]
+          },
+          "retreat": {
+            "mean": -0.742137788766234,
+            "bootstrap95": [
+              -0.742137788766234,
+              -0.742137788766234
+            ]
+          },
+          "each_action": [
+            -0.2035191837825861,
+            3.9839927900905803,
+            -4.609781705487875,
+            0.06086105430223199,
+            0.079201771600526,
+            0.4058830044353803,
+            0.37136561093306497
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 8.59377449557845,
+          "bootstrap95": [
+            8.59377449557845,
+            8.59377449557845
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 4.180705930974622,
+          "mean_hidden_l2_high": 3.232736045547057,
+          "mean_low_high_hidden_delta_l2": 4.49945689641308,
+          "hidden_delta_l2_bootstrap95": [
+            4.49945689641308,
+            4.49945689641308
+          ],
+          "mean_low_high_hidden_cosine": 0.28426579876441244,
+          "mean_abs_activation_low_high": [
+            0.4351762383952821,
+            0.35123910151688076
+          ],
+          "saturation_fraction_low_high": [
+            0.0,
+            0.0
+          ],
+          "max_abs_preactivation_low_high": [
+            2.4322637361361013,
+            1.0424039152180693
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 32,
+            "paired_accuracy_difference": 0.5
+          }
+        }
+      },
+      "activation_sources_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 32,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "selected_action_changed_on_cue_flip": 32,
+        "cue_flip_action_change_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "mean_probabilities_lowcue": [
+          0.0018124988617317503,
+          0.002044631102127089,
+          0.991645714214948,
+          0.0009931635719470956,
+          0.0014380085412624881,
+          0.0009377744279177109,
+          0.0011282092800647477
+        ],
+        "mean_probabilities_highcue": [
+          0.017653997792241187,
+          0.4074500005656964,
+          0.5123406503955965,
+          0.014598626452733366,
+          0.014609121859212867,
+          0.017287955853774527,
+          0.016059647080745643
+        ],
+        "mean_correct_probability": {
+          "low": 0.9916457142149491,
+          "high": 0.40745000056569647
+        },
+        "mean_incorrect_probability": {
+          "low": 0.0020446311021270888,
+          "high": 0.512340650395596
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.4054053694635694,
+            "bootstrap95": [
+              0.3075071680706698,
+              0.503303570856469
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.47930506381935317,
+            "bootstrap95": [
+              0.38500292229714095,
+              0.5736072053415654
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 7.5319991603826,
+          "high_approach_minus_retreat": -1.1766219893611674
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.4054053694635694,
+            "bootstrap95": [
+              0.3075071680706698,
+              0.503303570856469
+            ]
+          },
+          "retreat": {
+            "mean": -0.47930506381935317,
+            "bootstrap95": [
+              -0.5736072053415654,
+              -0.38500292229714095
+            ]
+          },
+          "each_action": [
+            -0.1113798869210613,
+            2.8650019734990764,
+            -3.490375197522356,
+            0.18687600597549245,
+            0.1332598605982347,
+            0.41903985774813957,
+            0.36047195983037195
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 6.355377171021432,
+          "bootstrap95": [
+            6.115318366543647,
+            6.595435975499219
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.140202803878553,
+          "mean_hidden_l2_high": 5.6530821980560635,
+          "mean_low_high_hidden_delta_l2": 3.5768381023841225,
+          "hidden_delta_l2_bootstrap95": [
+            3.5254392533661654,
+            3.6282369514020796
+          ],
+          "mean_low_high_hidden_cosine": 0.818258588144984,
+          "mean_abs_activation_low_high": [
+            0.7173491140520709,
+            0.6411644764475416
+          ],
+          "saturation_fraction_low_high": [
+            0.0625,
+            0.03125
+          ],
+          "max_abs_preactivation_low_high": [
+            3.59510800642128,
+            3.56606101945343
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "target_ledger_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 32,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            32,
+            32,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "selected_action_changed_on_cue_flip": 32,
+        "cue_flip_action_change_95pct_wilson": [
+          0.3810209474394701,
+          0.6189790525605299
+        ],
+        "mean_probabilities_lowcue": [
+          0.0023385802391028255,
+          0.0010101827709981226,
+          0.9904293728049148,
+          0.0014205613213083218,
+          0.00195986819412107,
+          0.001039701315627216,
+          0.0018017333539270262
+        ],
+        "mean_probabilities_highcue": [
+          0.03619715095353237,
+          0.20553449327879422,
+          0.6239058532822114,
+          0.028462328512400596,
+          0.035159502285111964,
+          0.027444772615092178,
+          0.043295899072856255
+        ],
+        "mean_correct_probability": {
+          "low": 0.9904293728049154,
+          "high": 0.2055344932787943
+        },
+        "mean_incorrect_probability": {
+          "low": 0.001010182770998123,
+          "high": 0.6239058532822122
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.2045243105077962,
+            "bootstrap95": [
+              0.15584232179233787,
+              0.25320629922325455
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.36652351952270323,
+            "bootstrap95": [
+              0.3019921801325859,
+              0.4310548589128206
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 8.022085691815404,
+          "high_approach_minus_retreat": -2.196561797608915
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.2045243105077962,
+            "bootstrap95": [
+              0.15584232179233787,
+              0.25320629922325455
+            ]
+          },
+          "retreat": {
+            "mean": -0.36652351952270323,
+            "bootstrap95": [
+              -0.4310548589128206,
+              -0.3019921801325859
+            ]
+          },
+          "each_action": [
+            -0.000295575305614304,
+            2.4575673420411555,
+            -3.3679565521653365,
+            0.2317243735763652,
+            0.22364129252570375,
+            0.5106963684900723,
+            0.4683130099453904
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 5.82552389420649,
+          "bootstrap95": [
+            5.700882401488987,
+            5.950165386923993
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.108735410106907,
+          "mean_hidden_l2_high": 5.360360416419379,
+          "mean_low_high_hidden_delta_l2": 3.523059407512576,
+          "hidden_delta_l2_bootstrap95": [
+            3.480440112028554,
+            3.5656787029965975
+          ],
+          "mean_low_high_hidden_cosine": 0.8175525061616167,
+          "mean_abs_activation_low_high": [
+            0.7224173494756523,
+            0.5912591997593417
+          ],
+          "saturation_fraction_low_high": [
+            0.0703125,
+            0.03125
+          ],
+          "max_abs_preactivation_low_high": [
+            4.485051721457023,
+            3.0105554625733233
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "both_sources_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 64,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            64,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "selected_action_changed_on_cue_flip": 64,
+        "cue_flip_action_change_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "mean_probabilities_lowcue": [
+          0.00355209559363495,
+          0.0002902753571573463,
+          0.9868064583192662,
+          0.002467995526886171,
+          0.002422975003918359,
+          0.0023127649654906793,
+          0.0021474352336457846
+        ],
+        "mean_probabilities_highcue": [
+          0.07218492693203302,
+          0.38849495864884426,
+          0.2446686695530328,
+          0.06533187508204429,
+          0.06532733789593423,
+          0.08644768819020111,
+          0.07754454369791064
+        ],
+        "mean_correct_probability": {
+          "low": 0.9868064583192667,
+          "high": 0.3884949586488439
+        },
+        "mean_incorrect_probability": {
+          "low": 0.0002902753571573463,
+          "high": 0.24466866955303293
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.38820468329168645,
+            "bootstrap95": [
+              0.38820468329168645,
+              0.38820468329168645
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.742137788766234,
+            "bootstrap95": [
+              0.742137788766234,
+              0.742137788766234
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 8.131399228402755,
+          "high_approach_minus_retreat": 0.46237526717569727
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.38820468329168645,
+            "bootstrap95": [
+              0.38820468329168645,
+              0.38820468329168645
+            ]
+          },
+          "retreat": {
+            "mean": -0.742137788766234,
+            "bootstrap95": [
+              -0.742137788766234,
+              -0.742137788766234
+            ]
+          },
+          "each_action": [
+            -0.2035191837825861,
+            3.9839927900905803,
+            -4.609781705487875,
+            0.06086105430223199,
+            0.079201771600526,
+            0.4058830044353803,
+            0.37136561093306497
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 8.59377449557845,
+          "bootstrap95": [
+            8.59377449557845,
+            8.59377449557845
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 4.180705930974622,
+          "mean_hidden_l2_high": 3.232736045547057,
+          "mean_low_high_hidden_delta_l2": 4.49945689641308,
+          "hidden_delta_l2_bootstrap95": [
+            4.49945689641308,
+            4.49945689641308
+          ],
+          "mean_low_high_hidden_cosine": 0.28426579876441244,
+          "mean_abs_activation_low_high": [
+            0.4351762383952821,
+            0.35123910151688076
+          ],
+          "saturation_fraction_low_high": [
+            0.0,
+            0.0
+          ],
+          "max_abs_preactivation_low_high": [
+            2.4322637361361013,
+            1.0424039152180693
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 32,
+            "paired_accuracy_difference": 0.5
+          }
+        }
+      }
+    },
+    "seed101002_episode60000": {
+      "unmodified": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          1.0587543969507355e-08,
+          4.27566974959663e-10,
+          0.9999999702543308,
+          1.3730812763351275e-08,
+          1.4398928813908735e-09,
+          2.3852018445217037e-09,
+          1.1746495679763746e-09
+        ],
+        "mean_probabilities_highcue": [
+          5.687494880022153e-07,
+          3.102793130769933e-08,
+          0.9999985001070678,
+          5.987222878392651e-07,
+          4.8925796914373164e-08,
+          1.832208423057361e-07,
+          6.924658617589753e-08
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999999702543318,
+          "high": 3.102793130769934e-08
+        },
+        "mean_incorrect_probability": {
+          "low": 4.275669749596633e-10,
+          "high": 0.9999985001070674
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 3.0600364332739674e-08,
+            "bootstrap95": [
+              2.3459849054582487e-08,
+              3.7740879610896855e-08
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 1.470147264648336e-06,
+            "bootstrap95": [
+              1.1223034933477427e-06,
+              1.8179910359489293e-06
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 21.994227472215616,
+          "high_approach_minus_retreat": -18.295664313970228
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 3.0600364332739674e-08,
+            "bootstrap95": [
+              2.3459849054582487e-08,
+              3.774087961089686e-08
+            ]
+          },
+          "retreat": {
+            "mean": -1.470147264648336e-06,
+            "bootstrap95": [
+              -1.8179910359489293e-06,
+              -1.1223034933477427e-06
+            ]
+          },
+          "each_action": [
+            0.5639703869832747,
+            1.1272663701194598,
+            -2.5712967881259288,
+            0.609101436525277,
+            0.23040356954586105,
+            0.7895124430606159,
+            0.5641558626412593
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 3.69856315824539,
+          "bootstrap95": [
+            3.5281309180851044,
+            3.868995398405676
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 9.42791997145054,
+          "mean_hidden_l2_high": 9.398126252347236,
+          "mean_low_high_hidden_delta_l2": 3.7329129638730887,
+          "hidden_delta_l2_bootstrap95": [
+            3.5286013497825093,
+            3.937224577963668
+          ],
+          "mean_low_high_hidden_cosine": 0.9176350766110868,
+          "mean_abs_activation_low_high": [
+            0.9521798026225112,
+            0.9498057642519159
+          ],
+          "saturation_fraction_low_high": [
+            0.6822916666666666,
+            0.6458333333333334
+          ],
+          "max_abs_preactivation_low_high": [
+            19.2952118742417,
+            18.736468629506035
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "activation_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          8.26036469059946e-09,
+          5.643024488824392e-10,
+          0.9999999522604294,
+          3.187531967386988e-08,
+          2.826496824009184e-09,
+          2.7888525464307226e-09,
+          1.424233464247074e-09
+        ],
+        "mean_probabilities_highcue": [
+          8.009004468474371e-07,
+          1.2060886321188116e-07,
+          0.9999970144500708,
+          1.5576175753889044e-06,
+          1.1905314955229468e-07,
+          2.5973272368448795e-07,
+          1.2763716966532273e-07
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999999522604304,
+          "high": 1.2060886321188119e-07
+        },
+        "mean_incorrect_probability": {
+          "low": 5.643024488824388e-10,
+          "high": 0.9999970144500718
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 1.2004456076299876e-07,
+            "bootstrap95": [
+              9.34242933566035e-08,
+              1.4666482816939402e-07
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 2.937810358538684e-06,
+            "bootstrap95": [
+              2.499202452710403e-06,
+              3.376418264366965e-06
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 22.152965390486585,
+          "high_approach_minus_retreat": -16.70381446593197
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 1.2004456076299876e-07,
+            "bootstrap95": [
+              9.34242933566035e-08,
+              1.4666482816939402e-07
+            ]
+          },
+          "retreat": {
+            "mean": -2.937810358538684e-06,
+            "bootstrap95": [
+              -3.376418264366965e-06,
+              -2.499202452710403e-06
+            ]
+          },
+          "each_action": [
+            0.509232997161488,
+            2.0653813314921785,
+            -3.3837695930624356,
+            0.5821795433674123,
+            0.12834069771260023,
+            0.6231538237845963,
+            0.4503665357026908
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 5.4491509245546155,
+          "bootstrap95": [
+            5.425609363644839,
+            5.472692485464392
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 8.763416102296127,
+          "mean_hidden_l2_high": 8.835696367809671,
+          "mean_low_high_hidden_delta_l2": 4.300905904329649,
+          "hidden_delta_l2_bootstrap95": [
+            4.2162927531962495,
+            4.385519055463047
+          ],
+          "mean_low_high_hidden_cosine": 0.8806443548221259,
+          "mean_abs_activation_low_high": [
+            0.8621027457274857,
+            0.8738129559521441
+          ],
+          "saturation_fraction_low_high": [
+            0.421875,
+            0.4166666666666667
+          ],
+          "max_abs_preactivation_low_high": [
+            7.19951863222579,
+            6.748543880852635
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "ledger_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          1.5281086885621733e-07,
+          2.71446965005205e-10,
+          0.9999996572529704,
+          7.81758690540796e-08,
+          1.8515541274774475e-08,
+          7.51386993531938e-08,
+          1.7834603947544957e-08
+        ],
+        "mean_probabilities_highcue": [
+          0.00026842036539975387,
+          2.5199807472245257e-06,
+          0.9993473003002504,
+          0.00017946872057985786,
+          2.278177207039356e-05,
+          0.0001400460941229804,
+          3.9462766829460135e-05
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999996572529704,
+          "high": 2.5199807472245266e-06
+        },
+        "mean_incorrect_probability": {
+          "low": 2.714469650052048e-10,
+          "high": 0.9993473003002502
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 2.5197093002595216e-06,
+            "bootstrap95": [
+              2.071180264182283e-06,
+              2.9682383363367608e-06
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.0006523569527202566,
+            "bootstrap95": [
+              0.0004923163889838378,
+              0.0008123975164566755
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 22.460527117424256,
+          "high_approach_minus_retreat": -13.244227746907258
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 2.5197093002595216e-06,
+            "bootstrap95": [
+              2.071180264182283e-06,
+              2.9682383363367608e-06
+            ]
+          },
+          "retreat": {
+            "mean": -0.0006523569527202566,
+            "bootstrap95": [
+              -0.0008123975164566755,
+              -0.0004923163889838378
+            ]
+          },
+          "each_action": [
+            1.2365210761917014,
+            3.26282860018996,
+            -5.953470770327039,
+            1.2499766025180832,
+            0.7928065820435907,
+            1.313154926903929,
+            1.4278893773324013
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 9.216299370516996,
+          "bootstrap95": [
+            9.189132469200908,
+            9.243466271833086
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 8.600724298953928,
+          "mean_hidden_l2_high": 8.384234711362815,
+          "mean_low_high_hidden_delta_l2": 5.01797037676057,
+          "hidden_delta_l2_bootstrap95": [
+            4.957998567529602,
+            5.077942185991539
+          ],
+          "mean_low_high_hidden_cosine": 0.8244264549862343,
+          "mean_abs_activation_low_high": [
+            0.8415752848471064,
+            0.8127450612370971
+          ],
+          "saturation_fraction_low_high": [
+            0.3697916666666667,
+            0.3697916666666667
+          ],
+          "max_abs_preactivation_low_high": [
+            12.293412065704707,
+            11.734668820969038
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "both_sources_mask_B_PRIVATE_SEND": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          2.4646103262311536e-09,
+          9.145850685473694e-11,
+          0.9999999903180536,
+          1.933060471091665e-09,
+          1.570452328391198e-09,
+          3.2434556992479135e-09,
+          3.7890827120828085e-10
+        ],
+        "mean_probabilities_highcue": [
+          8.551954175659013e-05,
+          0.0003333466973505726,
+          0.9990866687883493,
+          9.866474077788268e-05,
+          6.753620226580094e-05,
+          0.0002901637973031984,
+          3.810023219800876e-05
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999999903180542,
+          "high": 0.00033334669735057306
+        },
+        "mean_incorrect_probability": {
+          "low": 9.1458506854737e-11,
+          "high": 0.9990866687883477
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.00033334660589206616,
+            "bootstrap95": [
+              0.00033334660589206616,
+              0.00033334660589206616
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.0009133215297062458,
+            "bootstrap95": [
+              0.0009133215297062458,
+              0.0009133215297062458
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 23.115135713814325,
+          "high_approach_minus_retreat": -8.005413727849456
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.00033334660589206616,
+            "bootstrap95": [
+              0.00033334660589206616,
+              0.00033334660589206616
+            ]
+          },
+          "retreat": {
+            "mean": -0.0009133215297062458,
+            "bootstrap95": [
+              -0.0009133215297062458,
+              -0.0009133215297062458
+            ]
+          },
+          "each_action": [
+            0.9900570730274864,
+            5.644398845089067,
+            -9.465323140875807,
+            1.3759690400180395,
+            1.2046459758250312,
+            1.9371521235343003,
+            2.054027385194647
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 15.10972198596487,
+          "bootstrap95": [
+            15.10972198596487,
+            15.10972198596487
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.596524243511204,
+          "mean_hidden_l2_high": 6.551230355937753,
+          "mean_low_high_hidden_delta_l2": 7.03121723406067,
+          "hidden_delta_l2_bootstrap95": [
+            7.03121723406067,
+            7.03121723406067
+          ],
+          "mean_low_high_hidden_cosine": 0.42802772154379165,
+          "mean_abs_activation_low_high": [
+            0.6114154979747967,
+            0.6118674079288898
+          ],
+          "saturation_fraction_low_high": [
+            0.020833333333333332,
+            0.010416666666666666
+          ],
+          "max_abs_preactivation_low_high": [
+            2.777824498937104,
+            3.6491280447984233
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "activation_sources_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          8.26036469059946e-09,
+          5.643024488824392e-10,
+          0.9999999522604294,
+          3.187531967386988e-08,
+          2.826496824009184e-09,
+          2.7888525464307226e-09,
+          1.424233464247074e-09
+        ],
+        "mean_probabilities_highcue": [
+          8.009004468474371e-07,
+          1.2060886321188116e-07,
+          0.9999970144500708,
+          1.5576175753889044e-06,
+          1.1905314955229468e-07,
+          2.5973272368448795e-07,
+          1.2763716966532273e-07
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999999522604304,
+          "high": 1.2060886321188119e-07
+        },
+        "mean_incorrect_probability": {
+          "low": 5.643024488824388e-10,
+          "high": 0.9999970144500718
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 1.2004456076299876e-07,
+            "bootstrap95": [
+              9.34242933566035e-08,
+              1.4666482816939402e-07
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 2.937810358538684e-06,
+            "bootstrap95": [
+              2.499202452710403e-06,
+              3.376418264366965e-06
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 22.152965390486585,
+          "high_approach_minus_retreat": -16.70381446593197
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 1.2004456076299876e-07,
+            "bootstrap95": [
+              9.34242933566035e-08,
+              1.4666482816939402e-07
+            ]
+          },
+          "retreat": {
+            "mean": -2.937810358538684e-06,
+            "bootstrap95": [
+              -3.376418264366965e-06,
+              -2.499202452710403e-06
+            ]
+          },
+          "each_action": [
+            0.509232997161488,
+            2.0653813314921785,
+            -3.3837695930624356,
+            0.5821795433674123,
+            0.12834069771260023,
+            0.6231538237845963,
+            0.4503665357026908
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 5.4491509245546155,
+          "bootstrap95": [
+            5.425609363644839,
+            5.472692485464392
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 8.763416102296127,
+          "mean_hidden_l2_high": 8.835696367809671,
+          "mean_low_high_hidden_delta_l2": 4.300905904329649,
+          "hidden_delta_l2_bootstrap95": [
+            4.2162927531962495,
+            4.385519055463047
+          ],
+          "mean_low_high_hidden_cosine": 0.8806443548221259,
+          "mean_abs_activation_low_high": [
+            0.8621027457274857,
+            0.8738129559521441
+          ],
+          "saturation_fraction_low_high": [
+            0.421875,
+            0.4166666666666667
+          ],
+          "max_abs_preactivation_low_high": [
+            7.19951863222579,
+            6.748543880852635
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "target_ledger_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          1.5281086885621733e-07,
+          2.71446965005205e-10,
+          0.9999996572529704,
+          7.81758690540796e-08,
+          1.8515541274774475e-08,
+          7.51386993531938e-08,
+          1.7834603947544957e-08
+        ],
+        "mean_probabilities_highcue": [
+          0.00026842036539975387,
+          2.5199807472245257e-06,
+          0.9993473003002504,
+          0.00017946872057985786,
+          2.278177207039356e-05,
+          0.0001400460941229804,
+          3.9462766829460135e-05
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999996572529704,
+          "high": 2.5199807472245266e-06
+        },
+        "mean_incorrect_probability": {
+          "low": 2.714469650052048e-10,
+          "high": 0.9993473003002502
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 2.5197093002595216e-06,
+            "bootstrap95": [
+              2.071180264182283e-06,
+              2.9682383363367608e-06
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.0006523569527202566,
+            "bootstrap95": [
+              0.0004923163889838378,
+              0.0008123975164566755
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 22.460527117424256,
+          "high_approach_minus_retreat": -13.244227746907258
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 2.5197093002595216e-06,
+            "bootstrap95": [
+              2.071180264182283e-06,
+              2.9682383363367608e-06
+            ]
+          },
+          "retreat": {
+            "mean": -0.0006523569527202566,
+            "bootstrap95": [
+              -0.0008123975164566755,
+              -0.0004923163889838378
+            ]
+          },
+          "each_action": [
+            1.2365210761917014,
+            3.26282860018996,
+            -5.953470770327039,
+            1.2499766025180832,
+            0.7928065820435907,
+            1.313154926903929,
+            1.4278893773324013
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 9.216299370516996,
+          "bootstrap95": [
+            9.189132469200908,
+            9.243466271833086
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 8.600724298953928,
+          "mean_hidden_l2_high": 8.384234711362815,
+          "mean_low_high_hidden_delta_l2": 5.01797037676057,
+          "hidden_delta_l2_bootstrap95": [
+            4.957998567529602,
+            5.077942185991539
+          ],
+          "mean_low_high_hidden_cosine": 0.8244264549862343,
+          "mean_abs_activation_low_high": [
+            0.8415752848471064,
+            0.8127450612370971
+          ],
+          "saturation_fraction_low_high": [
+            0.3697916666666667,
+            0.3697916666666667
+          ],
+          "max_abs_preactivation_low_high": [
+            12.293412065704707,
+            11.734668820969038
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      },
+      "both_sources_global_reference": {
+        "n_context_pairs": 64,
+        "lowcue_retreat_correct": 64,
+        "highcue_approach_correct": 0,
+        "selected_action_counts": {
+          "lowcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highcue": [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "low_to_high_selected_action_transition_counts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            64,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "lowcue_accuracy_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "highcue_accuracy_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "selected_action_changed_on_cue_flip": 0,
+        "cue_flip_action_change_95pct_wilson": [
+          0.0,
+          0.05662405979280534
+        ],
+        "mean_probabilities_lowcue": [
+          2.4646103262311536e-09,
+          9.145850685473694e-11,
+          0.9999999903180536,
+          1.933060471091665e-09,
+          1.570452328391198e-09,
+          3.2434556992479135e-09,
+          3.7890827120828085e-10
+        ],
+        "mean_probabilities_highcue": [
+          8.551954175659013e-05,
+          0.0003333466973505726,
+          0.9990866687883493,
+          9.866474077788268e-05,
+          6.753620226580094e-05,
+          0.0002901637973031984,
+          3.810023219800876e-05
+        ],
+        "mean_correct_probability": {
+          "low": 0.9999999903180542,
+          "high": 0.00033334669735057306
+        },
+        "mean_incorrect_probability": {
+          "low": 9.1458506854737e-11,
+          "high": 0.9990866687883477
+        },
+        "paired_correct_probability_delta": {
+          "high_approach_minus_low_approach": {
+            "mean": 0.00033334660589206616,
+            "bootstrap95": [
+              0.00033334660589206616,
+              0.00033334660589206616
+            ]
+          },
+          "low_retreat_minus_high_retreat": {
+            "mean": 0.0009133215297062458,
+            "bootstrap95": [
+              0.0009133215297062458,
+              0.0009133215297062458
+            ]
+          }
+        },
+        "mean_logit_margin_correct_minus_incorrect": {
+          "low_retreat_minus_approach": 23.115135713814325,
+          "high_approach_minus_retreat": -8.005413727849456
+        },
+        "paired_probability_delta_high_minus_low": {
+          "approach": {
+            "mean": 0.00033334660589206616,
+            "bootstrap95": [
+              0.00033334660589206616,
+              0.00033334660589206616
+            ]
+          },
+          "retreat": {
+            "mean": -0.0009133215297062458,
+            "bootstrap95": [
+              -0.0009133215297062458,
+              -0.0009133215297062458
+            ]
+          },
+          "each_action": [
+            0.9900570730274864,
+            5.644398845089067,
+            -9.465323140875807,
+            1.3759690400180395,
+            1.2046459758250312,
+            1.9371521235343003,
+            2.054027385194647
+          ]
+        },
+        "paired_logit_margin_delta_high_minus_low": {
+          "mean": 15.10972198596487,
+          "bootstrap95": [
+            15.10972198596487,
+            15.10972198596487
+          ],
+          "positive_contexts": 64,
+          "positive_context_rate_95pct_wilson": [
+            0.9433759402071946,
+            1.0
+          ]
+        },
+        "paired_approach_probability_delta_positive_contexts": 64,
+        "paired_approach_delta_positive_rate_95pct_wilson": [
+          0.9433759402071946,
+          1.0
+        ],
+        "hidden_representation": {
+          "mean_hidden_l2_low": 6.596524243511204,
+          "mean_hidden_l2_high": 6.551230355937753,
+          "mean_low_high_hidden_delta_l2": 7.03121723406067,
+          "hidden_delta_l2_bootstrap95": [
+            7.03121723406067,
+            7.03121723406067
+          ],
+          "mean_low_high_hidden_cosine": 0.42802772154379165,
+          "mean_abs_activation_low_high": [
+            0.6114154979747967,
+            0.6118674079288898
+          ],
+          "saturation_fraction_low_high": [
+            0.020833333333333332,
+            0.010416666666666666
+          ],
+          "max_abs_preactivation_low_high": [
+            2.777824498937104,
+            3.6491280447984233
+          ]
+        },
+        "raw_pair_inference_index": 64,
+        "paired_accuracy_transition_vs_unmodified": {
+          "low": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          },
+          "high": {
+            "baseline_correct_to_condition_wrong": 0,
+            "baseline_wrong_to_condition_correct": 0,
+            "paired_accuracy_difference": 0.0
+          }
+        }
+      }
+    }
+  },
+  "receiver_communication": {
+    "seed101001_episode1664": {
+      "unmodified": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0028372746622166113,
+            0.9571366024493377,
+            0.025842359657631785,
+            0.0020076473903881415,
+            0.005396541989872929,
+            0.0014728410525387885,
+            0.005306732798014971
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.002359045096322371,
+            0.0006566276526985272,
+            0.9892204252980179,
+            0.003051152222229052,
+            0.0010576267964207268,
+            0.0015831243657662135,
+            0.0020719985685456045
+          ],
+          "mean_max_probability_delta": 0.9633780656403859,
+          "mean_max_probability_delta_bootstrap95": [
+            0.9633780656403859,
+            0.9633780656403859
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0630144162995241,
+            0.001868008444840974,
+            0.8896130911752363,
+            0.010927826324276883,
+            0.012410634607541902,
+            0.01669872514574861,
+            0.00546729800283081
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0019836680064005026,
+            0.0011204039068475004,
+            0.9911826397857142,
+            0.001213190458867709,
+            0.0010585323028613183,
+            0.0023756577751747362,
+            0.0010659077641335384
+          ],
+          "mean_max_probability_delta": 0.10156954861047807,
+          "mean_max_probability_delta_bootstrap95": [
+            0.08790122268199027,
+            0.11523787453896586
+          ]
+        }
+      },
+      "activation_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0028372746622166113,
+            0.9571366024493377,
+            0.025842359657631785,
+            0.0020076473903881415,
+            0.005396541989872929,
+            0.0014728410525387885,
+            0.005306732798014971
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.002359045096322371,
+            0.0006566276526985272,
+            0.9892204252980179,
+            0.003051152222229052,
+            0.0010576267964207268,
+            0.0015831243657662135,
+            0.0020719985685456045
+          ],
+          "mean_max_probability_delta": 0.9633780656403859,
+          "mean_max_probability_delta_bootstrap95": [
+            0.9633780656403859,
+            0.9633780656403859
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0630144162995241,
+            0.001868008444840974,
+            0.8896130911752363,
+            0.010927826324276883,
+            0.012410634607541902,
+            0.01669872514574861,
+            0.00546729800283081
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0019836680064005026,
+            0.0011204039068475004,
+            0.9911826397857142,
+            0.001213190458867709,
+            0.0010585323028613183,
+            0.0023756577751747362,
+            0.0010659077641335384
+          ],
+          "mean_max_probability_delta": 0.10156954861047807,
+          "mean_max_probability_delta_bootstrap95": [
+            0.08790122268199027,
+            0.11523787453896586
+          ]
+        }
+      },
+      "ledger_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0028372746622166113,
+            0.9571366024493377,
+            0.025842359657631785,
+            0.0020076473903881415,
+            0.005396541989872929,
+            0.0014728410525387885,
+            0.005306732798014971
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.002359045096322371,
+            0.0006566276526985272,
+            0.9892204252980179,
+            0.003051152222229052,
+            0.0010576267964207268,
+            0.0015831243657662135,
+            0.0020719985685456045
+          ],
+          "mean_max_probability_delta": 0.9633780656403859,
+          "mean_max_probability_delta_bootstrap95": [
+            0.9633780656403859,
+            0.9633780656403859
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0630144162995241,
+            0.001868008444840974,
+            0.8896130911752363,
+            0.010927826324276883,
+            0.012410634607541902,
+            0.01669872514574861,
+            0.00546729800283081
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0019836680064005026,
+            0.0011204039068475004,
+            0.9911826397857142,
+            0.001213190458867709,
+            0.0010585323028613183,
+            0.0023756577751747362,
+            0.0010659077641335384
+          ],
+          "mean_max_probability_delta": 0.10156954861047807,
+          "mean_max_probability_delta_bootstrap95": [
+            0.08790122268199027,
+            0.11523787453896586
+          ]
+        }
+      },
+      "both_sources_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0028372746622166113,
+            0.9571366024493377,
+            0.025842359657631785,
+            0.0020076473903881415,
+            0.005396541989872929,
+            0.0014728410525387885,
+            0.005306732798014971
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.002359045096322371,
+            0.0006566276526985272,
+            0.9892204252980179,
+            0.003051152222229052,
+            0.0010576267964207268,
+            0.0015831243657662135,
+            0.0020719985685456045
+          ],
+          "mean_max_probability_delta": 0.9633780656403859,
+          "mean_max_probability_delta_bootstrap95": [
+            0.9633780656403859,
+            0.9633780656403859
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0630144162995241,
+            0.001868008444840974,
+            0.8896130911752363,
+            0.010927826324276883,
+            0.012410634607541902,
+            0.01669872514574861,
+            0.00546729800283081
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0019836680064005026,
+            0.0011204039068475004,
+            0.9911826397857142,
+            0.001213190458867709,
+            0.0010585323028613183,
+            0.0023756577751747362,
+            0.0010659077641335384
+          ],
+          "mean_max_probability_delta": 0.10156954861047807,
+          "mean_max_probability_delta_bootstrap95": [
+            0.08790122268199027,
+            0.11523787453896586
+          ]
+        }
+      },
+      "activation_sources_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.008778586021098427,
+            0.8955750071943891,
+            0.04754229359528494,
+            0.007955991796314428,
+            0.017360294065660937,
+            0.006104963793083839,
+            0.016682863534167876
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.013527000244796474,
+            0.003722673054542828,
+            0.9381853535394358,
+            0.01619577149328411,
+            0.007032767259362131,
+            0.010389084479493382,
+            0.01094734992908447
+          ],
+          "mean_max_probability_delta": 0.8918523341398467,
+          "mean_max_probability_delta_bootstrap95": [
+            0.8918523341398467,
+            0.8918523341398467
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.25520339650941326,
+            0.0033976205586683924,
+            0.4201055959122556,
+            0.08067526421361623,
+            0.050850026546505604,
+            0.14407118863285148,
+            0.04569690762668927
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.021582285717154998,
+            0.004285901453504886,
+            0.8965607532809193,
+            0.015703505122018905,
+            0.01423685628572654,
+            0.032403939196986586,
+            0.01522675894368919
+          ],
+          "mean_max_probability_delta": 0.4764551573686634,
+          "mean_max_probability_delta_bootstrap95": [
+            0.47645515477811085,
+            0.4764551599592159
+          ]
+        }
+      },
+      "target_ledger_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 32,
+          "action_change_wilson95": [
+            0.8928208017449293,
+            1.0
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.07118957991111059,
+            0.45132703487503123,
+            0.1390138774696865,
+            0.0640323168579578,
+            0.09944469782213176,
+            0.03898495607731169,
+            0.1360075369867708
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.023151481913470266,
+            0.0034333530027663155,
+            0.8687808455322783,
+            0.039270338603623126,
+            0.015418378538694598,
+            0.019686275316502678,
+            0.030259327092664406
+          ],
+          "mean_max_probability_delta": 0.7297669680625923,
+          "mean_max_probability_delta_bootstrap95": [
+            0.7297669680625923,
+            0.7297669680625923
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.09881583141687224,
+            0.0019970955287778695,
+            0.791158721077803,
+            0.024603170550795847,
+            0.03765708184299573,
+            0.023111218371180648,
+            0.022656881211574807
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0031117355067234575,
+            0.0005950128832473662,
+            0.989319333574675,
+            0.0015476959102291457,
+            0.0014882683713332747,
+            0.002543157075100318,
+            0.0013947966786915112
+          ],
+          "mean_max_probability_delta": 0.19816061249687217,
+          "mean_max_probability_delta_bootstrap95": [
+            0.15393759624105566,
+            0.24238362875268868
+          ]
+        }
+      },
+      "both_sources_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 0,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.11883989906351278,
+            0.09875530688690227,
+            0.1256288959739771,
+            0.18588852912204928,
+            0.132527375731185,
+            0.12306196626794771,
+            0.21529802695442596
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.11883989906351278,
+            0.09875530688690227,
+            0.1256288959739771,
+            0.18588852912204928,
+            0.132527375731185,
+            0.12306196626794771,
+            0.21529802695442596
+          ],
+          "mean_max_probability_delta": 0.0,
+          "mean_max_probability_delta_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 0,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.21930449175735703,
+            0.0027955658157877076,
+            0.07960693997081603,
+            0.1910457079263988,
+            0.12403041507121099,
+            0.18314540201684695,
+            0.2000714774415826
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.21930449175735703,
+            0.0027955658157877076,
+            0.07960693997081603,
+            0.1910457079263988,
+            0.12403041507121099,
+            0.18314540201684695,
+            0.2000714774415826
+          ],
+          "mean_max_probability_delta": 0.0,
+          "mean_max_probability_delta_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "seed101002_episode60000": {
+      "unmodified": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            4.012936139591666e-09,
+            1.8690705355337505e-08,
+            0.9999998359812643,
+            1.3216446216962454e-07,
+            6.467299208536196e-09,
+            1.1706012909715795e-09,
+            1.5127312249965403e-09
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.4088363130107226e-07,
+            1.329257807746038e-06,
+            0.9999978964430065,
+            3.655400092007528e-07,
+            6.754016551057105e-08,
+            3.3714806980365355e-08,
+            6.662057197610281e-08
+          ],
+          "mean_max_probability_delta": 1.9395382574449727e-06,
+          "mean_max_probability_delta_bootstrap95": [
+            1.9395382574449727e-06,
+            1.9395382574449727e-06
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            9.993776308324444e-07,
+            2.6122726861036707e-09,
+            0.999989401334653,
+            7.605575960632683e-06,
+            9.393622923481273e-07,
+            5.324940716352981e-07,
+            5.192431192108404e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            8.330737697174461e-06,
+            5.862366007171145e-06,
+            0.9999332380025372,
+            1.3379325506804038e-05,
+            7.813138942297358e-07,
+            2.221116278354831e-05,
+            1.6197091574259085e-05
+          ],
+          "mean_max_probability_delta": 5.616333211577729e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            4.683876967682271e-05,
+            6.548789455473186e-05
+          ]
+        }
+      },
+      "activation_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            4.012936139591666e-09,
+            1.8690705355337505e-08,
+            0.9999998359812643,
+            1.3216446216962454e-07,
+            6.467299208536196e-09,
+            1.1706012909715795e-09,
+            1.5127312249965403e-09
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.4088363130107226e-07,
+            1.329257807746038e-06,
+            0.9999978964430065,
+            3.655400092007528e-07,
+            6.754016551057105e-08,
+            3.3714806980365355e-08,
+            6.662057197610281e-08
+          ],
+          "mean_max_probability_delta": 1.9395382574449727e-06,
+          "mean_max_probability_delta_bootstrap95": [
+            1.9395382574449727e-06,
+            1.9395382574449727e-06
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            9.993776308324444e-07,
+            2.6122726861036707e-09,
+            0.999989401334653,
+            7.605575960632683e-06,
+            9.393622923481273e-07,
+            5.324940716352981e-07,
+            5.192431192108404e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            8.330737697174461e-06,
+            5.862366007171145e-06,
+            0.9999332380025372,
+            1.3379325506804038e-05,
+            7.813138942297358e-07,
+            2.221116278354831e-05,
+            1.6197091574259085e-05
+          ],
+          "mean_max_probability_delta": 5.616333211577729e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            4.683876967682271e-05,
+            6.548789455473186e-05
+          ]
+        }
+      },
+      "ledger_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            4.012936139591666e-09,
+            1.8690705355337505e-08,
+            0.9999998359812643,
+            1.3216446216962454e-07,
+            6.467299208536196e-09,
+            1.1706012909715795e-09,
+            1.5127312249965403e-09
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.4088363130107226e-07,
+            1.329257807746038e-06,
+            0.9999978964430065,
+            3.655400092007528e-07,
+            6.754016551057105e-08,
+            3.3714806980365355e-08,
+            6.662057197610281e-08
+          ],
+          "mean_max_probability_delta": 1.9395382574449727e-06,
+          "mean_max_probability_delta_bootstrap95": [
+            1.9395382574449727e-06,
+            1.9395382574449727e-06
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            9.993776308324444e-07,
+            2.6122726861036707e-09,
+            0.999989401334653,
+            7.605575960632683e-06,
+            9.393622923481273e-07,
+            5.324940716352981e-07,
+            5.192431192108404e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            8.330737697174461e-06,
+            5.862366007171145e-06,
+            0.9999332380025372,
+            1.3379325506804038e-05,
+            7.813138942297358e-07,
+            2.221116278354831e-05,
+            1.6197091574259085e-05
+          ],
+          "mean_max_probability_delta": 5.616333211577729e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            4.683876967682271e-05,
+            6.548789455473186e-05
+          ]
+        }
+      },
+      "both_sources_mask_B_PRIVATE_SEND": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            4.012936139591666e-09,
+            1.8690705355337505e-08,
+            0.9999998359812643,
+            1.3216446216962454e-07,
+            6.467299208536196e-09,
+            1.1706012909715795e-09,
+            1.5127312249965403e-09
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.4088363130107226e-07,
+            1.329257807746038e-06,
+            0.9999978964430065,
+            3.655400092007528e-07,
+            6.754016551057105e-08,
+            3.3714806980365355e-08,
+            6.662057197610281e-08
+          ],
+          "mean_max_probability_delta": 1.9395382574449727e-06,
+          "mean_max_probability_delta_bootstrap95": [
+            1.9395382574449727e-06,
+            1.9395382574449727e-06
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            9.993776308324444e-07,
+            2.6122726861036707e-09,
+            0.999989401334653,
+            7.605575960632683e-06,
+            9.393622923481273e-07,
+            5.324940716352981e-07,
+            5.192431192108404e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            8.330737697174461e-06,
+            5.862366007171145e-06,
+            0.9999332380025372,
+            1.3379325506804038e-05,
+            7.813138942297358e-07,
+            2.221116278354831e-05,
+            1.6197091574259085e-05
+          ],
+          "mean_max_probability_delta": 5.616333211577729e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            4.683876967682271e-05,
+            6.548789455473186e-05
+          ]
+        }
+      },
+      "activation_sources_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            4.1437364026263844e-07,
+            4.112615217752555e-05,
+            0.9999456362684953,
+            1.192283647354936e-05,
+            5.613388531497666e-07,
+            7.196685486804803e-08,
+            2.6706350569169665e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.279134345277435e-06,
+            0.00010215249526541796,
+            0.9998907017314709,
+            3.453612454190724e-06,
+            6.211405412552973e-07,
+            1.8305209946347955e-07,
+            6.088338226592866e-07
+          ],
+          "mean_max_probability_delta": 6.1026343087892414e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            6.1026343087892414e-05,
+            6.1026343087892414e-05
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            1.2661638603551458e-05,
+            1.6549892289511116e-06,
+            0.99991936656985,
+            3.0854350985757175e-05,
+            1.761103476546031e-05,
+            8.378553915110872e-06,
+            9.472862651434412e-06
+          ],
+          "mean_action_probabilities_south_or_west": [
+            1.8007440784966722e-05,
+            5.88445133501048e-05,
+            0.9998310111855363,
+            1.4367788738016423e-05,
+            2.0012106303201113e-06,
+            4.703487804412435e-05,
+            2.8732982916109096e-05
+          ],
+          "mean_max_probability_delta": 8.835538431356538e-05,
+          "mean_max_probability_delta_bootstrap95": [
+            8.83553496342053e-05,
+            8.835541899292546e-05
+          ]
+        }
+      },
+      "target_ledger_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            3.5592676196480497e-05,
+            0.20811785959179216,
+            0.7913532464604751,
+            0.0003436049439041675,
+            0.00010955716281265186,
+            8.54655597180037e-06,
+            3.159260884721668e-05
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0007742253994655242,
+            0.000820586076388727,
+            0.9969671241170638,
+            0.0008267589034365033,
+            0.00017878667814016556,
+            0.00012870028661695964,
+            0.0003038185388877727
+          ],
+          "mean_max_probability_delta": 0.20729727351540356,
+          "mean_max_probability_delta_bootstrap95": [
+            0.20729727351540356,
+            0.20729727351540356
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            1.9668684819983025e-06,
+            5.319322825523013e-10,
+            0.999988218981706,
+            7.273108804303295e-06,
+            8.582052876822013e-07,
+            1.1391587906177041e-06,
+            5.431449967585232e-07
+          ],
+          "mean_action_probabilities_south_or_west": [
+            1.9840406002099277e-05,
+            1.0948530055713171e-06,
+            0.9998834881031389,
+            2.5900677028552025e-05,
+            1.4049156677770941e-06,
+            4.547596536057024e-05,
+            2.2795079796094575e-05
+          ],
+          "mean_max_probability_delta": 0.00010473087856743835,
+          "mean_max_probability_delta_bootstrap95": [
+            7.683085731684247e-05,
+            0.00013263089981803422
+          ]
+        }
+      },
+      "both_sources_global_reference": {
+        "A_to_B_B_RECEIVE_A": {
+          "n_pairs": 32,
+          "north_or_east_correct": 32,
+          "south_or_west_correct": 0,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            2.2201562668733912e-06,
+            0.9997532046958951,
+            0.00022905111630758411,
+            5.531704528253217e-06,
+            6.229527849509365e-06,
+            3.8315374879097406e-07,
+            3.3796454045007373e-06
+          ],
+          "mean_action_probabilities_south_or_west": [
+            2.2201562668733912e-06,
+            0.9997532046958951,
+            0.00022905111630758411,
+            5.531704528253217e-06,
+            6.229527849509365e-06,
+            3.8315374879097406e-07,
+            3.3796454045007373e-06
+          ],
+          "mean_max_probability_delta": 0.0,
+          "mean_max_probability_delta_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_to_A_A_RECEIVE_B": {
+          "n_pairs": 32,
+          "north_or_east_correct": 0,
+          "south_or_west_correct": 32,
+          "paired_action_changes": 0,
+          "action_change_wilson95": [
+            0.0,
+            0.1071791982550706
+          ],
+          "mean_action_probabilities_north_or_east": [
+            0.0003670229753784043,
+            6.231479929924948e-07,
+            0.9984669111415873,
+            6.698789454884646e-05,
+            0.0001829025832301277,
+            0.0008118853875786514,
+            0.00010366686968440792
+          ],
+          "mean_action_probabilities_south_or_west": [
+            0.0003670229753784043,
+            6.231479929924948e-07,
+            0.9984669111415873,
+            6.698789454884646e-05,
+            0.0001829025832301277,
+            0.0008118853875786514,
+            0.00010366686968440792
+          ],
+          "mean_max_probability_delta": 0.0,
+          "mean_max_probability_delta_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "baseline_reproduction": {
+    "primary_checkpoint_baseline_highcue_correct": "32/64 matched-pair contexts (50%)",
+    "primary_checkpoint_both_stage4_mask_highcue_correct": "64/64 (100%)",
+    "primary_checkpoint_a_to_b_baseline_actions_changed": "32/32",
+    "source_values_match_previous_report": true,
+    "independent_checkpoint_baseline_highcue_correct": 0,
+    "independent_checkpoint_both_stage4_mask_highcue_correct": 0
+  },
+  "ended_utc": "2027-01-01T22:11:57.733166+00:00",
+  "raw_pair_path": "simulation_lab/marl_phase10b_reverse_relay_diagnosis/matched_cue_flip_audit/phase10b_matched_cue_flip_raw.json",
+  "raw_pair_sha256": "1bdbeefebd1ce09cee8617f14c6c01e6d628d60395d0363092953068521a68ce"
+}

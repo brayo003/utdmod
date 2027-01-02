@@ -1,0 +1,566 @@
+{
+  "experiment_id": "phase10b_feature_group_semantic_source_probe_20270102",
+  "created_utc": "2027-01-01T21:39:17.954756+00:00",
+  "checkpoint_path": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101001_20270101T184835Z/phase10_shared_seed101001_episode001664.model.json",
+  "checkpoint_sha256": "54fbdfc45449a29af6700cfd37200eec97d43f26f2fdc956021899acbabf8d9a",
+  "raw_context_sha256": "25f77c54fb15098a0478e447540f20f8a173618ad318ddae611228cc2548132d",
+  "semantic_groups": {
+    "published_activation_source_both_contract_encodings": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      55,
+      61,
+      67,
+      73,
+      79
+    ],
+    "target_information_source_both_ledger_encodings": [
+      57,
+      59,
+      63,
+      65,
+      69,
+      71,
+      75,
+      77,
+      81,
+      83
+    ]
+  },
+  "reason_for_grouping": "Phase9ObservationAdapter copies the same published SubstrateState activation into both the preserved Phase1 slice and the Phase9 channel block. With only TARGET_INFORMATION events in the relay episodes, other_contribution_total and target_magnitude encode the same ledger magnitudes. Single-copy ablations leave a duplicate copy available.",
+  "splits": {
+    "diagnostic": {
+      "baseline": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.53125
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 17,
+            "2": 15,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9924261938719392,
+          "1": 0.34499691380743536
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.003686878290488621,
+          "1": 0.6211013060963471
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 7.357029466093506,
+          "1": -2.4872382587637363
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.204833984375,
+        "hidden_preactivation_absolute_max": 6.547616209948294
+      },
+      "full_slice_zero": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.96875
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 31,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9821890904901338,
+          "1": 0.29956362567257155
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.00024229643505092904,
+          "1": 0.22720172588647258
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.307377210548307,
+          "1": 0.27273537874397347
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.0,
+        "hidden_preactivation_absolute_max": 2.3704815989086043
+      },
+      "full_slice_clip_3": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.53125
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.13427734375,
+        "hidden_preactivation_absolute_max": 4.86069101630617
+      },
+      "published_activation_source_both_contract_encodings": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 16,
+            "2": 16,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9916457142149491,
+          "1": 0.41686633330040923
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.002044631102127087,
+          "1": 0.5023001239430016
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 7.531999160382602,
+          "1": -1.0651207365518505
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.051513671875,
+        "hidden_preactivation_absolute_max": 6.599997125960856
+      },
+      "target_information_source_both_ledger_encodings": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.53125
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 17,
+            "2": 15,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9904293728049154,
+          "1": 0.2354016121021607
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.0010101827709981222,
+          "1": 0.5963800832115762
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.022085691815406,
+          "1": -1.9012104993580645
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.050048828125,
+        "hidden_preactivation_absolute_max": 4.485051721457024
+      },
+      "both_semantic_groups_zero": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.96875
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 31,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.986806458319267,
+          "1": 0.38381252542252875
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.0002902753571573453,
+          "1": 0.24619502075605348
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.131399228402756,
+          "1": 0.4414607139335702
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.0,
+        "hidden_preactivation_absolute_max": 2.4322637361361017
+      }
+    },
+    "heldout": {
+      "baseline": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 16,
+            "2": 16,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9924261938719392,
+          "1": 0.3160817015848746
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.0036868782904886216,
+          "1": 0.6499685667140311
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 7.357029466093506,
+          "1": -2.7703440795310437
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.203125,
+        "hidden_preactivation_absolute_max": 5.7444559439475364
+      },
+      "full_slice_zero": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 32,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9821890904901338,
+          "1": 0.30360824989091234
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.00024229643505092904,
+          "1": 0.22635736323163555
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.307377210548307,
+          "1": 0.2936232150609585
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.0,
+        "hidden_preactivation_absolute_max": 2.3704815989086043
+      },
+      "full_slice_clip_3": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.13671875,
+        "hidden_preactivation_absolute_max": 4.86069101630617
+      },
+      "published_activation_source_both_contract_encodings": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 16,
+            "2": 16,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9916457142149491,
+          "1": 0.40745000056569636
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.002044631102127087,
+          "1": 0.512340650395596
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 7.531999160382602,
+          "1": -1.1766219893611676
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.046875,
+        "hidden_preactivation_absolute_max": 3.5951080064212806
+      },
+      "target_information_source_both_ledger_encodings": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.5
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 16,
+            "2": 16,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9904293728049154,
+          "1": 0.20553449327879442
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.0010101827709981222,
+          "1": 0.6239058532822123
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.022085691815404,
+          "1": -2.1965617976089145
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.05078125,
+        "hidden_preactivation_absolute_max": 4.485051721457024
+      },
+      "both_semantic_groups_zero": {
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 1.0
+        },
+        "action_counts_by_cue": {
+          "0": {
+            "0": 0,
+            "1": 0,
+            "2": 32,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          },
+          "1": {
+            "0": 0,
+            "1": 32,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0
+          }
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.986806458319267,
+          "1": 0.3884949586488437
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 0.0002902753571573453,
+          "1": 0.24466866955303296
+        },
+        "correct_minus_incorrect_logit_margin_by_cue": {
+          "0": 8.131399228402756,
+          "1": 0.46237526717569677
+        },
+        "hidden_tanh_abs_ge_0_99_fraction": 0.0,
+        "hidden_preactivation_absolute_max": 2.4322637361361017
+      }
+    }
+  },
+  "a_to_b_message_sensitivity": {
+    "baseline": {
+      "paired_count": 32,
+      "receiver_ordinary_features_equal": true,
+      "receiver_stage_features_equal": true,
+      "north_correct_rate": 1.0,
+      "south_correct_rate": 1.0,
+      "paired_receiver_action_changed": 32,
+      "mean_max_probability_delta": 0.9633780656403859,
+      "mean_abs_approach_probability_delta": 0.9564799747966383,
+      "mean_abs_retreat_probability_delta": 0.9633780656403859
+    },
+    "published_activation_source_both_contract_encodings": {
+      "paired_count": 32,
+      "receiver_ordinary_features_equal": true,
+      "receiver_stage_features_equal": true,
+      "north_correct_rate": 1.0,
+      "south_correct_rate": 1.0,
+      "paired_receiver_action_changed": 32,
+      "mean_max_probability_delta": 0.8918523341398467,
+      "mean_abs_approach_probability_delta": 0.8918523341398467,
+      "mean_abs_retreat_probability_delta": 0.8906430599441517
+    },
+    "target_information_source_both_ledger_encodings": {
+      "paired_count": 32,
+      "receiver_ordinary_features_equal": true,
+      "receiver_stage_features_equal": true,
+      "north_correct_rate": 1.0,
+      "south_correct_rate": 1.0,
+      "paired_receiver_action_changed": 32,
+      "mean_max_probability_delta": 0.7297669680625922,
+      "mean_abs_approach_probability_delta": 0.4478936818722647,
+      "mean_abs_retreat_probability_delta": 0.7297669680625922
+    },
+    "both_semantic_groups_zero": {
+      "paired_count": 32,
+      "receiver_ordinary_features_equal": true,
+      "receiver_stage_features_equal": true,
+      "north_correct_rate": 0.0,
+      "south_correct_rate": 0.0,
+      "paired_receiver_action_changed": 0,
+      "mean_max_probability_delta": 0.0,
+      "mean_abs_approach_probability_delta": 0.0,
+      "mean_abs_retreat_probability_delta": 0.0
+    }
+  },
+  "same_seed_empirical_context_swap": {
+    "published_activation_source_both_contract_encodings": {
+      "accuracy_by_cue": {
+        "0": 1.0,
+        "1": 0.0
+      },
+      "actions_by_cue": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 32,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 0,
+          "2": 32,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        }
+      },
+      "correct_minus_incorrect_logit_margin_by_cue": {
+        "0": 8.568207038730225,
+        "1": -3.5763662315461966
+      },
+      "hidden_tanh_abs_ge_0_99_fraction": 0.08203125
+    },
+    "target_information_source_both_ledger_encodings": {
+      "accuracy_by_cue": {
+        "0": 1.0,
+        "1": 0.0
+      },
+      "actions_by_cue": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 32,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 0,
+          "2": 32,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0
+        }
+      },
+      "correct_minus_incorrect_logit_margin_by_cue": {
+        "0": 8.568207038730225,
+        "1": -3.5763662315461966
+      },
+      "hidden_tanh_abs_ge_0_99_fraction": 0.08203125
+    }
+  }
+}

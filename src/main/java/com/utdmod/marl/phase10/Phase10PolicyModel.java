@@ -12,6 +12,9 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 
 /** Frozen, immutable Phase 10 tanh-MLP policy artifact (separate from Phase 2). */
 public final class Phase10PolicyModel {
@@ -91,6 +94,28 @@ public final class Phase10PolicyModel {
         }
     }
 
+    /** Loads a frozen candidate only when the exact artifact bytes match the requested digest. */
+    public static Phase10PolicyModel loadVerified(Path path, String expectedSha256) {
+        if (path == null || expectedSha256 == null || !expectedSha256.matches("[0-9a-fA-F]{64}")) {
+            throw new Phase10ModelException("candidate path and 64-character SHA-256 are required");
+        }
+        try {
+            byte[] bytes = Files.readAllBytes(path);
+            String actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+            if (!actual.equalsIgnoreCase(expectedSha256)) {
+                throw new Phase10ModelException("candidate SHA-256 mismatch: expected "
+                    + expectedSha256.toLowerCase(java.util.Locale.ROOT) + ", actual " + actual);
+            }
+            try (Reader reader = new InputStreamReader(new java.io.ByteArrayInputStream(bytes),
+                    StandardCharsets.UTF_8)) {
+                return load(reader);
+            }
+        } catch (IOException | NoSuchAlgorithmException e) {
+            throw new Phase10ModelException("failed verifying Phase 10 candidate " + path
+                + ": " + e.getMessage(), e);
+        }
+    }
+
     public static Phase10PolicyModel load(Reader reader) {
         try {
             JsonElement parsed = JsonParser.parseReader(reader);
@@ -135,6 +160,18 @@ public final class Phase10PolicyModel {
         }
         if (!root.has("output_selection") || !root.get("output_selection").isJsonObject()) {
             throw new Phase10ModelException("missing output_selection object");
+        }
+        JsonObject outputSelection = root.getAsJsonObject("output_selection");
+        requireString(outputSelection, "method", "greedy_argmax_lowest_index_tie_break");
+        JsonArray actionIds = requireArray(outputSelection, "action_ids");
+        if (actionIds.size() != com.utdmod.marl.SkeletonAction.values().length) {
+            throw new Phase10ModelException("output action ordering must contain seven action IDs");
+        }
+        for (int i = 0; i < actionIds.size(); i++) {
+            if (!actionIds.get(i).isJsonPrimitive() || !actionIds.get(i).getAsJsonPrimitive().isString()
+                || !com.utdmod.marl.SkeletonAction.values()[i].name().equals(actionIds.get(i).getAsString())) {
+                throw new Phase10ModelException("output action ordering mismatch at index " + i);
+            }
         }
         String parametersSha = requireNonBlankString(root, "parameters_sha256");
         String rationale = requireNonBlankString(root, "selection_rationale");

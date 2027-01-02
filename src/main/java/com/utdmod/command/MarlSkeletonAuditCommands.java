@@ -1,6 +1,8 @@
 package com.utdmod.command;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.utdmod.experiment.ActuatorOutcome;
 import com.utdmod.interpretation.ChunkInterpretation;
@@ -22,6 +24,7 @@ import net.minecraft.util.math.ChunkPos;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 /** Status and bounded production-actuator probe for disposable skeleton audits. */
 public final class MarlSkeletonAuditCommands {
@@ -32,6 +35,17 @@ public final class MarlSkeletonAuditCommands {
             dispatcher.register(CommandManager.literal("utdmarl")
                 .requires(source -> source.hasPermissionLevel(2))
                 .then(CommandManager.literal("status").executes(MarlSkeletonAuditCommands::status))
+                .then(CommandManager.literal("reciprocal")
+                    .then(CommandManager.literal("start")
+                        .then(CommandManager.argument("experimentId", StringArgumentType.word())
+                            .then(CommandManager.argument("agentA", StringArgumentType.word())
+                                .then(CommandManager.argument("agentB", StringArgumentType.word())
+                                    .then(CommandManager.argument("cueA", DoubleArgumentType.doubleArg(0.0, 1.0))
+                                        .then(CommandManager.argument("cueB", DoubleArgumentType.doubleArg(0.0, 1.0))
+                                            .executes(MarlSkeletonAuditCommands::startReciprocal)))))))
+                    .then(CommandManager.literal("stop")
+                        .then(CommandManager.argument("episodeId", StringArgumentType.greedyString())
+                            .executes(MarlSkeletonAuditCommands::stopReciprocal))))
                 .then(CommandManager.literal("probe")
                     .then(CommandManager.argument("chunkX", IntegerArgumentType.integer())
                         .then(CommandManager.argument("chunkZ", IntegerArgumentType.integer())
@@ -44,6 +58,57 @@ public final class MarlSkeletonAuditCommands {
                     .then(CommandManager.argument("chunkX", IntegerArgumentType.integer())
                         .then(CommandManager.argument("chunkZ", IntegerArgumentType.integer())
                             .executes(MarlSkeletonAuditCommands::snapshot))))));
+    }
+
+    private static int startReciprocal(CommandContext<ServerCommandSource> context) {
+        ServerCommandSource source = context.getSource();
+        try {
+            UUID a = UUID.fromString(StringArgumentType.getString(context, "agentA"));
+            UUID b = UUID.fromString(StringArgumentType.getString(context, "agentB"));
+            String path = com.utdmod.marl.phase10.Phase10ObservationConfig.modelPath;
+            String sha = com.utdmod.marl.phase10.Phase10ObservationConfig.modelSha256;
+            if (path == null || path.isBlank() || sha == null || sha.isBlank()) {
+                source.sendError(Text.literal("[utdmarl] reciprocal activation refused: configure explicit Phase 10 candidate path and SHA-256"));
+                return 0;
+            }
+            var model = com.utdmod.marl.phase10.Phase10PolicyModel.loadVerified(
+                java.nio.file.Path.of(path), sha);
+            ChunkPos origin = new ChunkPos(
+                Math.floorDiv((int)Math.floor(source.getPosition().x), 16),
+                Math.floorDiv((int)Math.floor(source.getPosition().z), 16));
+            double x = origin.getStartX() + 8.0;
+            double z = origin.getStartZ() + 8.0;
+            var result = MarlSkeletonService.activateReciprocalExperiment(source.getWorld(),
+                StringArgumentType.getString(context, "experimentId"), model.modelId(),
+                java.nio.file.Path.of(path), sha, a, b,
+                DoubleArgumentType.getDouble(context, "cueA"),
+                DoubleArgumentType.getDouble(context, "cueB"), x,
+                source.getPosition().y, z, 16.0);
+            if (!result.active()) {
+                source.sendError(Text.literal("[utdmarl] reciprocal activation refused: " + result.reason()));
+                return 0;
+            }
+            source.sendFeedback(() -> Text.literal("[utdmarl] reciprocal episode active: "
+                + result.episodeId() + " candidate=" + result.candidateId()
+                + " sha256=" + result.verifiedSha256()), false);
+            return 1;
+        } catch (RuntimeException invalid) {
+            source.sendError(Text.literal("[utdmarl] reciprocal activation refused: " + invalid.getMessage()));
+            return 0;
+        }
+    }
+
+    private static int stopReciprocal(CommandContext<ServerCommandSource> context) {
+        String episodeId = StringArgumentType.getString(context, "episodeId");
+        boolean stopped = com.utdmod.marl.phase10.Phase10ReciprocalRuntime
+            .abortEpisode(episodeId, "OPERATOR_ABORT");
+        if (stopped) {
+            context.getSource().sendFeedback(() -> Text.literal(
+                "[utdmarl] reciprocal episode aborted: " + episodeId), false);
+            return 1;
+        }
+        context.getSource().sendError(Text.literal("[utdmarl] no active reciprocal episode " + episodeId));
+        return 0;
     }
 
     private static int status(CommandContext<ServerCommandSource> context) {

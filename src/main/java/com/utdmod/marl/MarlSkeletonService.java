@@ -28,11 +28,14 @@ import com.utdmod.marl.phase10.Phase10Observation;
 import com.utdmod.marl.phase10.Phase10ObservationAdapter;
 import com.utdmod.marl.phase10.Phase10ObservationConfig;
 import com.utdmod.marl.phase10.Phase10PolicyModel;
+import com.utdmod.marl.phase10.Phase10ReciprocalRuntime;
+import com.utdmod.marl.phase10.Phase10StageScheduler;
 import com.utdmod.marl.phase10.Phase10StageRegistry;
 import com.utdmod.tension.ChunkTensionData;
 import com.utdmod.tension.SubstrateState;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -64,9 +67,21 @@ public final class MarlSkeletonService {
         if (MarlSkeletonConfig.isPhase10Enabled()) {
             try {
                 String configured = Phase10ObservationConfig.modelPath;
-                Phase10PolicyModel model = (configured != null && !configured.isBlank())
-                    ? Phase10PolicyModel.load(java.nio.file.Path.of(configured))
-                    : Phase10PolicyModel.loadBundled();
+                Phase10PolicyModel model;
+                if (configured != null && !configured.isBlank()) {
+                    String digest = Phase10ObservationConfig.modelSha256;
+                    if (digest == null || digest.isBlank()) {
+                        throw new IllegalStateException("explicit Phase 10 model path requires "
+                            + Phase10ObservationConfig.KEY_MODEL_SHA256);
+                    }
+                    model = Phase10PolicyModel.loadVerified(java.nio.file.Path.of(configured), digest);
+                } else {
+                    if (Phase10ObservationConfig.modelSha256 != null
+                        && !Phase10ObservationConfig.modelSha256.isBlank()) {
+                        throw new IllegalStateException("Phase 10 model SHA-256 configured without model path");
+                    }
+                    model = Phase10PolicyModel.loadBundled();
+                }
                 return MarlSkeletonController.forPhase10(new Phase10MlpSkeletonPolicy(model),
                     telemetry, MarlSkeletonConfig.decisionCooldownTicks);
             } catch (Throwable failure) {
@@ -119,15 +134,19 @@ public final class MarlSkeletonService {
             if (entity != null) {
                 controller().removeEntity(entity.getUuid());
                 Phase10StageRegistry.remove(entity.getUuid());
+                Phase10ReciprocalRuntime.abortAgent(entity.getUuid(), "ENTITY_UNLOAD");
                 SkeletonContributionService.onEntityUnload(entity.getUuid());
             }
         });
+        ServerWorldEvents.UNLOAD.register((server, world) ->
+            Phase10ReciprocalRuntime.abortWorld(world, "WORLD_UNLOAD"));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> clear());
         SkeletonContributionService.registerLifecycle();
     }
 
     public static void clear() {
         synchronized (MarlSkeletonService.class) {
+            Phase10ReciprocalRuntime.abortAll("SERVICE_CLEAR");
             if (controller != null) controller.clear();
             SkeletonContributionService.clear();
             Phase10StageRegistry.clear();
@@ -135,6 +154,17 @@ public final class MarlSkeletonService {
             Phase9ExecutionTracker.resetForTests();
             Phase10ExecutionTracker.resetForTests();
         }
+    }
+
+    /** Explicit opt-in activation; ordinary/default controller configuration is not changed. */
+    public static Phase10ReciprocalRuntime.Activation activateReciprocalExperiment(
+            ServerWorld world, String experimentId, String candidateId,
+            java.nio.file.Path modelPath, String expectedSha256,
+            java.util.UUID agentA, java.util.UUID agentB, double cueA, double cueB,
+            double originX, double originY, double originZ, double branchDistance) {
+        return Phase10ReciprocalRuntime.activate(world, experimentId, candidateId,
+            modelPath, expectedSha256, agentA, agentB, cueA, cueB,
+            originX, originY, originZ, branchDistance);
     }
 
     /** Test seam: rebuild controller after config changes. Does not enable the feature. */
@@ -271,41 +301,77 @@ public final class MarlSkeletonService {
         for (int i = 0; i < limit; i++) {
             MobEntity mob = skeletons.get(i);
             if (c.isPhase10()) {
-                Phase10StageRegistry.Assignment assignment = Phase10StageRegistry.assignment(mob.getUuid());
-                if (assignment == null) continue;
+                Phase10ReciprocalRuntime.Assignment experiment =
+                    Phase10ReciprocalRuntime.assignment(mob.getUuid());
+                if (experiment != null && !Phase10ReciprocalRuntime.readyToDecide(mob.getUuid())) continue;
+                Phase10StageRegistry.Assignment legacy = experiment == null
+                    ? Phase10StageRegistry.assignment(mob.getUuid()) : null;
+                if (experiment == null && legacy == null) continue;
+                String episodeId = experiment != null ? experiment.episodeId() : legacy.episodeId();
+                int stageId = experiment != null ? experiment.stageId() : legacy.stageId();
                 LivingEntity target = mob.getTarget();
                 boolean hasTarget = target != null && target.isAlive();
                 boolean hasLos = hasTarget && mob.canSee(target);
                 boolean hasBow = mob.isHolding(Items.BOW);
                 boolean navAvailable = mob.getNavigation() != null;
                 boolean vanillaOwnsNav = navAvailable && !mob.getNavigation().isIdle();
-                SkeletonActionContext ctx = new SkeletonActionContext(hasTarget, hasLos, hasBow,
-                    navAvailable, vanillaOwnsNav, mob.isUsingItem(), tick,
-                    Long.MIN_VALUE, Long.MIN_VALUE);
+                SkeletonActionContext ctx = experiment == null
+                    ? new SkeletonActionContext(hasTarget, hasLos, hasBow, navAvailable,
+                        vanillaOwnsNav, mob.isUsingItem(), tick, Long.MIN_VALUE, Long.MIN_VALUE)
+                    : new SkeletonActionContext(true, true, true, navAvailable, false,
+                        false, tick, Long.MIN_VALUE, Long.MIN_VALUE);
                 MarlSkeletonController.StateSnapshot state = c.stateSnapshot(mob.getUuid());
                 long nextDecisionTick = state == null ? Long.MIN_VALUE : state.nextDecisionTick();
                 long nextFireTick = state == null ? Long.MIN_VALUE : state.nextFireTick();
                 Phase10Observation obs;
                 try {
-                    double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
-                        nextDecisionTick, nextFireTick);
-                    obs = Phase10ObservationAdapter.sample(data, chunkPos.x, chunkPos.z,
-                        mob.getX(), mob.getZ(), tick, combat, mob.getUuid(),
-                        Phase10ObservationConfig.channels(), assignment.stageId());
+                    if (experiment != null) {
+                        obs = com.utdmod.marl.phase10.Phase10TaskObservationAdapter.sample(
+                            data, chunkPos.x, chunkPos.z, mob.getX(), mob.getZ(), tick,
+                            stageId, experiment.originChunkX(), experiment.originChunkZ(),
+                            experiment.privateCue(), mob.getUuid(), Phase10ObservationConfig.channels());
+                    } else {
+                        double[] combat = Phase2CombatFeatures.sample(mob, target, tick,
+                            nextDecisionTick, nextFireTick);
+                        obs = Phase10ObservationAdapter.sample(data, chunkPos.x, chunkPos.z,
+                            mob.getX(), mob.getZ(), tick, combat, mob.getUuid(),
+                            Phase10ObservationConfig.channels(), stageId);
+                    }
+                    if (experiment != null && (stageId == Phase10StageScheduler.B_RECEIVE_A
+                        || stageId == Phase10StageScheduler.A_RECEIVE_B)
+                        && !Phase10ReciprocalRuntime.receiverEligible(mob.getUuid(), obs,
+                            data, chunkPos.x, chunkPos.z)) continue;
                 } catch (RuntimeException invalid) {
                     continue;
                 }
                 SkeletonDecision decision = c.decidePhase10(mob.getUuid(),
                     mob.getType().toString(), tick, chunkPos.x, chunkPos.z, obs, ctx);
-                String decisionId = Phase10ExecutionTracker.recordDecision(assignment.episodeId(),
-                    assignment.stageId(), decision, obs, tick);
+                String decisionId = Phase10ExecutionTracker.recordDecision(episodeId,
+                    stageId, decision, obs, tick);
                 if (decision.status() == DecisionStatus.APPLIED) {
+                    if (experiment != null) {
+                        Phase10ReciprocalRuntime.selected(mob.getUuid(), decision.effectiveAction());
+                        if (!Phase10ReciprocalRuntime.beginCommand(mob.getUuid())) continue;
+                        Phase10ReciprocalRuntime.Destination destination =
+                            Phase10ReciprocalRuntime.destination(mob.getUuid(), decision.effectiveAction());
+                        boolean ok = destination != null && VanillaSkeletonActionExecutor.applyToDestination(
+                            mob, destination.x(), destination.y(), destination.z(),
+                            Phase10ReciprocalRuntime.EXPERIMENT_NAVIGATION_SPEED);
+                        telemetry.recordExecution(ok);
+                        Phase10ExecutionTracker.recordCommand(episodeId, stageId, decisionId,
+                            world, mob, decision.effectiveAction(), ok,
+                            destination == null ? mob.getX() : destination.x(),
+                            destination == null ? mob.getZ() : destination.z(), tick,
+                            Phase10ReciprocalRuntime::onExecution);
+                        if (ok) applied = true;
+                        continue;
+                    }
                     boolean ok = VanillaSkeletonActionExecutor.apply(mob,
                         decision.effectiveAction(), target);
                     telemetry.recordExecution(ok);
-                    Phase10ExecutionTracker.recordCommand(assignment.episodeId(), assignment.stageId(),
+                    Phase10ExecutionTracker.recordCommand(episodeId, stageId,
                         decisionId, world, mob, decision.effectiveAction(), ok,
-                        assignment.destinationX(), assignment.destinationZ(), tick);
+                        legacy.destinationX(), legacy.destinationZ(), tick);
                     if (ok) applied = true;
                 }
                 continue;

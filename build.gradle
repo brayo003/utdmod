@@ -215,11 +215,74 @@ sourceSets {
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
     }
+
+    // Separate Fabric mod used only by the disposable Phase 10C dedicated-server harness.
+    // It is never included in the normal utdmod artifact.
+    phase10cIntegration {
+        java.srcDirs = ['src/phase10cIntegration/java']
+        resources.srcDirs = ['src/phase10cIntegration/resources']
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
 }
 
 configurations {
     referenceImplementation.extendsFrom implementation
     referenceRuntimeOnly.extendsFrom runtimeOnly
+    phase10cIntegrationImplementation.extendsFrom implementation
+    phase10cIntegrationRuntimeOnly.extendsFrom runtimeOnly
+}
+
+loom {
+    mods {
+        utdmod {
+            sourceSet sourceSets.main
+        }
+        phase10cIntegration {
+            sourceSet sourceSets.phase10cIntegration
+        }
+    }
+    runs {
+        phase10cServer {
+            server()
+            name 'Phase 10C Disposable Integration Server'
+            def isolatedRunPath = (project.findProperty('phase10cRunDir')
+                ?: file("${buildDir}/phase10c-server").absolutePath).toString()
+            runDir(isolatedRunPath)
+            source sourceSets.phase10cIntegration
+            vmArg "-Duser.dir=${isolatedRunPath}"
+            vmArg "-Dfabric.gameDir=${isolatedRunPath}"
+            vmArg '-Dutd.phase10.integration=true'
+            vmArg "-Dutd.phase10.candidatePath=${project.findProperty('phase10cCandidatePath') ?: ''}"
+            vmArg "-Dutd.phase10.candidateSha256=${project.findProperty('phase10cCandidateSha256') ?: ''}"
+            vmArg "-Dutd.phase10.telemetry_dir=${project.findProperty('phase10cTelemetryDir') ?: file("${buildDir}/phase10c-telemetry")}"
+            vmArg "-Dutd.phase10.artifactDir=${project.findProperty('phase10cArtifactDir') ?: file("${buildDir}/phase10c-server-artifacts")}"
+        }
+    }
+}
+
+tasks.named('runPhase10cServer') {
+    dependsOn tasks.named('phase10cIntegrationClasses')
+    def isolatedServerDir = file(project.findProperty('phase10cRunDir')
+        ?: "${buildDir}/phase10c-server").absoluteFile
+    workingDir = isolatedServerDir
+    doFirst {
+        isolatedServerDir.mkdirs()
+        new File(isolatedServerDir, 'eula.txt').setText('eula=true\n', 'UTF-8')
+        new File(isolatedServerDir, 'server.properties').setText('''
+level-name=phase10c-disposable
+level-seed=101002
+level-type=minecraft:flat
+generate-structures=false
+server-port=0
+online-mode=false
+enable-command-block=true
+spawn-protection=0
+view-distance=4
+simulation-distance=4
+motd=Phase 10C disposable integration server
+'''.trim() + '\n', 'UTF-8')
+    }
 }
 
 tasks.register('runReference', JavaExec) {

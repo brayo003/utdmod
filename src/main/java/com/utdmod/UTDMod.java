@@ -132,6 +132,9 @@ public class UTDMod implements ModInitializer {
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(
             server -> com.utdmod.marl.phase10.Phase10ExecutionTracker.tick(server,
                 com.utdmod.core.TensionTraceClock.getServerTick()));
+        // Runs after the substrate scheduler and physical execution tracker, so only committed
+        // publications and measured terminal movement results can release reciprocal stages.
+        com.utdmod.marl.phase10.Phase10ReciprocalRuntime.registerLifecycle();
         TensionSpawnEcology.register();
         RegionEcologyManager.register();
         com.utdmod.experiment.harness.ExperimentHarnessManager.register();

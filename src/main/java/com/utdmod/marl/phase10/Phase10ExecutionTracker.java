@@ -15,6 +15,10 @@ import java.util.concurrent.atomic.AtomicLong;
 
 /** Linked decision/execution telemetry with repeated measured physical samples. */
 public final class Phase10ExecutionTracker {
+    /** Leaves time inside the coordinator's 240-tick stage budget for production publication. */
+    public static final int DESTINATION_TIMEOUT_TICKS = 220;
+    /** Minecraft path nodes can stop at a nearby block center; require a measured 2-block radius. */
+    public static final double ARRIVAL_TOLERANCE_BLOCKS = 2.0;
     public static final String DECISION_SELECTED = "DECISION_SELECTED";
     public static final String COMMAND_ACCEPTED = "COMMAND_ACCEPTED";
     public static final String PHYSICAL_RESPONSE_OBSERVED = "PHYSICAL_RESPONSE_OBSERVED";
@@ -26,6 +30,12 @@ public final class Phase10ExecutionTracker {
     public static final String TASK_EPISODE_OUTCOME_RECORDED = "TASK_EPISODE_OUTCOME_RECORDED";
     private static final AtomicLong IDS = new AtomicLong();
     private static final List<Pending> PENDING = new ArrayList<>();
+    @FunctionalInterface public interface CompletionListener { void completed(ExecutionResult result); }
+    public record ExecutionResult(String episodeId, int stageId, String decisionId,
+                                  String executionId, UUID agentId, boolean commandAccepted,
+                                  boolean physicalResponse, boolean destinationReached,
+                                  double finalX, double finalY, double finalZ,
+                                  long tick, String failureReason) {}
     private Phase10ExecutionTracker() {}
 
     private static final class Pending {
@@ -38,6 +48,7 @@ public final class Phase10ExecutionTracker {
         int sampleCount;
         double beforeX, beforeY, beforeZ, targetX, targetZ, maxDisplacement;
         boolean collision, navigationFailure;
+        CompletionListener listener;
     }
 
     private static String id(String prefix, UUID agent, long tick) {
@@ -70,6 +81,14 @@ public final class Phase10ExecutionTracker {
     public static synchronized String recordCommand(String episodeId, int stageId,
             String decisionId, ServerWorld world, MobEntity mob, SkeletonAction action,
             boolean accepted, double targetX, double targetZ, long tick) {
+        return recordCommand(episodeId, stageId, decisionId, world, mob, action, accepted,
+            targetX, targetZ, tick, null);
+    }
+
+    public static synchronized String recordCommand(String episodeId, int stageId,
+            String decisionId, ServerWorld world, MobEntity mob, SkeletonAction action,
+            boolean accepted, double targetX, double targetZ, long tick,
+            CompletionListener listener) {
         String executionId = id("execution", mob == null ? null : mob.getUuid(), tick);
         Phase10Telemetry.event(COMMAND_ACCEPTED, Phase10Telemetry.fields(
             "episode_id", episodeId, "stage_id", stageId, "decision_id", decisionId,
@@ -77,13 +96,21 @@ public final class Phase10ExecutionTracker {
             "requested_action", action == null ? null : action.name(), "command_accepted", accepted,
             "tick", tick, "position_before", mob == null ? null
                 : List.of(mob.getX(), mob.getY(), mob.getZ())));
-        if (!accepted || mob == null || world == null) return executionId;
+        if (!accepted || mob == null || world == null) {
+            if (listener != null) listener.completed(new ExecutionResult(episodeId, stageId,
+                decisionId, executionId, mob == null ? null : mob.getUuid(), false,
+                false, false, mob == null ? Double.NaN : mob.getX(),
+                mob == null ? Double.NaN : mob.getY(), mob == null ? Double.NaN : mob.getZ(),
+                tick, "COMMAND_REJECTED_OR_ENTITY_UNAVAILABLE"));
+            return executionId;
+        }
         Pending p = new Pending();
         p.episodeId = episodeId; p.stageId = stageId; p.decisionId = decisionId;
         p.executionId = executionId; p.agentId = mob.getUuid(); p.action = action; p.world = world;
         p.startTick = tick; p.nextSampleTick = tick + 10;
         p.beforeX = mob.getX(); p.beforeY = mob.getY(); p.beforeZ = mob.getZ();
         p.targetX = targetX; p.targetZ = targetZ;
+        p.listener = listener;
         PENDING.add(p);
         return executionId;
     }
@@ -92,11 +119,16 @@ public final class Phase10ExecutionTracker {
         Iterator<Pending> it = PENDING.iterator();
         while (it.hasNext()) {
             Pending p = it.next();
-            if (tick < p.nextSampleTick && tick - p.startTick < 100) continue;
+            if (tick < p.nextSampleTick && tick - p.startTick < DESTINATION_TIMEOUT_TICKS) continue;
             MobEntity mob = find(p.world, p.agentId);
             if (mob == null) {
-                if (tick - p.startTick >= 100) {
-                    emitTimeout(p, tick, "ENTITY_UNAVAILABLE"); it.remove();
+                if (tick - p.startTick >= DESTINATION_TIMEOUT_TICKS) {
+                    emitTimeout(p, tick, "ENTITY_UNAVAILABLE");
+                    if (p.listener != null) p.listener.completed(new ExecutionResult(p.episodeId,
+                        p.stageId, p.decisionId, p.executionId, p.agentId, true,
+                        p.maxDisplacement >= 0.25, false, Double.NaN, Double.NaN, Double.NaN,
+                        tick, "ENTITY_UNAVAILABLE"));
+                    it.remove();
                 }
                 continue;
             }
@@ -104,9 +136,11 @@ public final class Phase10ExecutionTracker {
             p.collision |= mob.horizontalCollision;
             p.navigationFailure = p.action != null && p.action.isMovement()
                 && mob.getNavigation() != null && mob.getNavigation().isIdle();
+            var path = mob.getNavigation() == null ? null : mob.getNavigation().getCurrentPath();
             double displacement = Math.hypot(mob.getX() - p.beforeX, mob.getZ() - p.beforeZ);
             p.maxDisplacement = Math.max(p.maxDisplacement, displacement);
-            boolean reached = Math.hypot(mob.getX() - p.targetX, mob.getZ() - p.targetZ) <= 1.5;
+            boolean reached = Math.hypot(mob.getX() - p.targetX, mob.getZ() - p.targetZ)
+                <= ARRIVAL_TOLERANCE_BLOCKS;
             boolean response = displacement >= 0.25;
             String state = reached ? STAGE_TARGET_REACHED
                 : response ? PHYSICAL_RESPONSE_OBSERVED
@@ -120,10 +154,18 @@ public final class Phase10ExecutionTracker {
                 "displacement", displacement, "collision", mob.horizontalCollision,
                 "navigation_status", mob.getNavigation() == null ? "UNAVAILABLE"
                     : (mob.getNavigation().isIdle() ? "IDLE" : "MOVING"),
+                "navigation_path_target", path == null || path.getTarget() == null ? null
+                    : List.of(path.getTarget().getX(), path.getTarget().getY(), path.getTarget().getZ()),
+                "navigation_path_length", path == null ? 0 : path.getLength(),
+                "navigation_path_node_index", path == null ? -1 : path.getCurrentNodeIndex(),
                 "navigation_failure", p.navigationFailure, "sample_index", p.sampleCount,
                 "destination_reached", reached, "destination_x", p.targetX, "destination_z", p.targetZ));
-            if (reached || tick - p.startTick >= 100) {
-                if (!reached) emitTimeout(p, tick, "DESTINATION_NOT_REACHED_AT_NAVIGATION_DEADLINE");
+            if (reached || tick - p.startTick >= DESTINATION_TIMEOUT_TICKS) {
+                String reason = reached ? null : "DESTINATION_NOT_REACHED_AT_NAVIGATION_DEADLINE";
+                if (!reached) emitTimeout(p, tick, reason);
+                if (p.listener != null) p.listener.completed(new ExecutionResult(p.episodeId,
+                    p.stageId, p.decisionId, p.executionId, p.agentId, true, response,
+                    reached, mob.getX(), mob.getY(), mob.getZ(), tick, reason));
                 it.remove();
             } else {
                 p.nextSampleTick += 5;

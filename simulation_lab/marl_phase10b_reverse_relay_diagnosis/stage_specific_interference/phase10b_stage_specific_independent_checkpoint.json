@@ -1,0 +1,365 @@
+{
+  "experiment_id": "phase10b_stage_specific_independent_checkpoint_probe_20270102",
+  "created_utc": "2027-01-01T21:50:47.597957+00:00",
+  "checkpoint_path": "simulation_lab/marl_phase10_reciprocal_substrate/checkpoints/phase10_seed101002_20270101T190520Z/phase10_shared_seed101002_episode060000.model.json",
+  "checkpoint_sha256": "400c12db1a19561d7644a3b2a1fa5c334377481130f49000e2a18dea34932751",
+  "checkpoint_training_seed": 101002,
+  "checkpoint_episode": 60000,
+  "hidden_size": 96,
+  "heldout_context_path": "simulation_lab/marl_phase10b_reverse_relay_diagnosis/feature_group_interference/phase10b_feature_group_interference_raw.json",
+  "heldout_context_sha256": "25f77c54fb15098a0478e447540f20f8a173618ad318ddae611228cc2548132d",
+  "condition_semantic_indices": {
+    "activation": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      55,
+      61,
+      67,
+      73,
+      79
+    ],
+    "ledger_target": [
+      57,
+      59,
+      63,
+      65,
+      69,
+      71,
+      75,
+      77,
+      81,
+      83
+    ],
+    "both": [
+      18,
+      24,
+      30,
+      36,
+      42,
+      55,
+      57,
+      59,
+      61,
+      63,
+      65,
+      67,
+      69,
+      71,
+      73,
+      75,
+      77,
+      79,
+      81,
+      83
+    ]
+  },
+  "results": {
+    "BASELINE": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.999999970254332,
+          "1": 3.1027931307699336e-08
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 4.275669749596633e-10,
+          "1": 0.9999985001070673
+        },
+        "logit_margin_by_cue": {
+          "0": 21.99422747221562,
+          "1": -18.295664313970228
+        },
+        "saturation_fraction": 0.6640625,
+        "max_abs_preactivation": 19.2952118742417
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 1.9395382574449727e-06
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 5.616333211577729e-05
+      }
+    },
+    "ACTIVATION_GLOBAL": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9999999522604304,
+          "1": 1.2060886321188119e-07
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 5.643024488824388e-10,
+          "1": 0.9999970144500718
+        },
+        "logit_margin_by_cue": {
+          "0": 22.152965390486585,
+          "1": -16.70381446593197
+        },
+        "saturation_fraction": 0.4192708333333333,
+        "max_abs_preactivation": 7.19951863222579
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 6.1026343087892414e-05
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 8.835538431356538e-05
+      }
+    },
+    "LEDGER_GLOBAL": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9999996572529706,
+          "1": 2.519980747224527e-06
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 2.714469650052048e-10,
+          "1": 0.9993473003002502
+        },
+        "logit_margin_by_cue": {
+          "0": 22.460527117424256,
+          "1": -13.24422774690726
+        },
+        "saturation_fraction": 0.3697916666666667,
+        "max_abs_preactivation": 12.293412065704707
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.20729727351540356
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.00010473087856743835
+      }
+    },
+    "BOTH_GLOBAL": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9999999903180542,
+          "1": 0.00033334669735057306
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 9.145850685473699e-11,
+          "1": 0.999086668788348
+        },
+        "logit_margin_by_cue": {
+          "0": 23.115135713814325,
+          "1": -8.005413727849456
+        },
+        "saturation_fraction": 0.015625,
+        "max_abs_preactivation": 3.6491280447984233
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 32,
+        "south_or_west_correct": 0,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.0
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.0
+      }
+    },
+    "BOTH_STAGE4": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9999999903180542,
+          "1": 0.00033334669735057306
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 9.145850685473699e-11,
+          "1": 0.999086668788348
+        },
+        "logit_margin_by_cue": {
+          "0": 23.115135713814325,
+          "1": -8.005413727849456
+        },
+        "saturation_fraction": 0.015625,
+        "max_abs_preactivation": 3.6491280447984233
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 1.9395382574449727e-06
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 5.616333211577729e-05
+      }
+    },
+    "BOTH_STAGE2": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.999999970254332,
+          "1": 3.1027931307699336e-08
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 4.275669749596633e-10,
+          "1": 0.9999985001070673
+        },
+        "logit_margin_by_cue": {
+          "0": 21.99422747221562,
+          "1": -18.295664313970228
+        },
+        "saturation_fraction": 0.6640625,
+        "max_abs_preactivation": 19.2952118742417
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 32,
+        "south_or_west_correct": 0,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.0
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 5.616333211577729e-05
+      }
+    },
+    "FULL_SLICE_ZERO_GLOBAL": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.999999972125765,
+          "1": 0.0004253960237018262
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 7.70252367317501e-11,
+          "1": 0.9974035242680442
+        },
+        "logit_margin_by_cue": {
+          "0": 23.28688797013586,
+          "1": -7.759890150018832
+        },
+        "saturation_fraction": 0.015625,
+        "max_abs_preactivation": 3.555818645890096
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 32,
+        "south_or_west_correct": 0,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.0
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.0
+      }
+    },
+    "CLIP3_GLOBAL": {
+      "B_PRIVATE_SEND": {
+        "low_n": 32,
+        "high_n": 32,
+        "accuracy_by_cue": {
+          "0": 1.0,
+          "1": 0.0
+        },
+        "mean_correct_probability_by_cue": {
+          "0": 0.9999999821582,
+          "1": 7.994045402428973e-08
+        },
+        "mean_incorrect_probability_by_cue": {
+          "0": 1.1085818542859322e-10,
+          "1": 0.9999958983501358
+        },
+        "logit_margin_by_cue": {
+          "0": 22.92418081801557,
+          "1": -16.834383197540056
+        },
+        "saturation_fraction": 0.4088541666666667,
+        "max_abs_preactivation": 9.903821645492659
+      },
+      "A_to_B_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 0.00019101288126466276
+      },
+      "B_to_A_RECEIVE": {
+        "n_pairs": 32,
+        "north_or_east_correct": 0,
+        "south_or_west_correct": 32,
+        "receiver_action_changed": 0,
+        "mean_max_probability_delta": 9.55053072198564e-05
+      }
+    }
+  }
+}
